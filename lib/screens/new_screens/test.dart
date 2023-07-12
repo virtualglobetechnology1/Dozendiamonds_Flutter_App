@@ -36,6 +36,7 @@ class _testPageState extends State<testPage> {
 
   bool isLoading = true;
   int currentPage = 1;
+  int currentPage1 = 0;
   List<int> stockIdList = [];
   @override
   void initState() {
@@ -195,7 +196,7 @@ class _testPageState extends State<testPage> {
         print("jetray1: ");
         if (widget.refreshProviderState == true) {
           print("jetray");
-          await getStockList(currentPage);
+          await getStockList(currentPage1);
         }
         Navigator.of(context).pop();
         return true;
