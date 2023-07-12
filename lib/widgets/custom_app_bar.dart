@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../Provider/api_data_provider.dart';
-import '../Provider/dataProvider.dart';
 import '../Provider/socketProvider.dart';
+import '../models/api_models/get_account_details_response.dart';
 import '../models/api_models/get_stock_name_list_request.dart';
 import '../models/sector_stock_selected_model.dart';
 
@@ -24,6 +24,19 @@ class _CustomAppBarState extends State<CustomAppBar> {
   var _isExpanded = false;
   bool isLoading = true;
   int currentPage = 1;
+  GetUserAccountDetailsResponse? getUserAccountDetails;
+
+  @override
+  void initState() {
+    super.initState();
+    print("books");
+    ApiDataProvider().getUserAccountDetails().then((res) {
+      setState(() {
+        getUserAccountDetails = res;
+      });
+      print("kitab: ${getUserAccountDetails?.data?.usrAccuntBalance}");
+    });
+  }
 
   _ontap() {
     if (mounted) {
@@ -108,7 +121,7 @@ class _CustomAppBarState extends State<CustomAppBar> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
-                "₹50,249.00",
+                "₹${getUserAccountDetails?.data?.usrAccuntTca ?? ""}",
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 18,
@@ -173,15 +186,22 @@ class _CustomAppBarState extends State<CustomAppBar> {
           const SizedBox(
             height: 10,
           ),
-          _rowElement("NAV", "50,249.00"),
-          _rowElement("Total Cash Available", "10,250.00"),
-          _rowElement("Unrealized P/L", "-1,282.50"),
-          _rowElement("Balance",
-              "${double.parse("50249.00") - double.parse("-1282.50")}"),
-          _rowElement("Realized P/L", "2,696.15"),
-          _rowElement("Position Value", "105,209.00"),
-          _rowElement("Trades", "46"),
-          _rowElement("Orders", "7"),
+          _rowElement("NAV", getUserAccountDetails?.data?.usrAccuntNva ?? ""),
+          _rowElement("Total Cash Available",
+              getUserAccountDetails?.data?.usrAccuntBalance ?? ""),
+          _rowElement("Unrealized P/L",
+              getUserAccountDetails?.data?.usrAccuntUnrealizedPOrL ?? ""),
+          _rowElement("Balance", getUserAccountDetails?.data?.usrAccuntTca ?? ""
+              // "${double.parse("50249.00") - double.parse("-1282.50")}"
+              ),
+          _rowElement("Realized P/L",
+              getUserAccountDetails?.data?.usrAccuntRealizedPOrL ?? ""),
+          _rowElement("Position Value",
+              getUserAccountDetails?.data?.usrAccuntPositionValue ?? ""),
+          _rowElement(
+              "Trades", getUserAccountDetails?.data?.usrAccuntTrade ?? ""),
+          _rowElement(
+              "Orders", getUserAccountDetails?.data?.usrAccuntOrders ?? ""),
         ],
       ),
     );
