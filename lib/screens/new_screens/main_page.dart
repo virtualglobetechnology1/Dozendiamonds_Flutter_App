@@ -579,12 +579,12 @@ class _MainPageState extends State<MainPage>
 
   Future<void> customInitState() async {
     await getTradingStatus();
-    // bool ladderLoaded = await initialGetLadderData();
-    // if (ladderLoaded) {
-    //   setState(() {
-    //     ladderDataNotLoaded = true;
-    //   });
-    // }
+    bool ladderLoaded = await initialGetLadderData();
+    if (ladderLoaded) {
+      setState(() {
+        ladderDataNotLoaded = true;
+      });
+    }
     _onItemTapped(widget.goToIndex);
     if (widget.goT0LadderTab) {
       _onItemTapped(4);
