@@ -111,8 +111,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Deleted At: ${getUserNewActivityResponse?.data?[index].createdAt?.trim()}"
-                  .trim(),
+              "Deleted At: ${formattedDateTime.trim()}".trim(),
               style: const TextStyle(
                 fontSize: 16,
                 color: Colors.white,
@@ -235,8 +234,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Trading Started At: ${getUserNewActivityResponse?.data?[index].createdAt}"
-                  .trim(),
+              "Ladder Closed At: ${formattedDateTime.trim()}".trim(),
               style: const TextStyle(
                 fontSize: 16,
                 color: Colors.white,
@@ -253,20 +251,12 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             ),
             Text(
-              "All Open Order Closed".trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            Text(
               "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
                 color: Colors.white,
-                fontWeight: FontWeight.normal,
+                fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(
