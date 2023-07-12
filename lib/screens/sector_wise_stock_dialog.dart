@@ -102,6 +102,7 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
             SectorWiseStockListModel(
               stockName: res[i].secName!,
               route: testPage(
+                  refreshProviderState: true,
                   selectedSector: res[i].secName!,
                   updateIndex: widget.updateIndex),
               // BankingSectorStockSelectedPage(),

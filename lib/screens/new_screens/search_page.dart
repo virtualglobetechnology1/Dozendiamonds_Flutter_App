@@ -11,11 +11,16 @@ import '../../core/custom_colors_light.dart';
 import '../../models/api_models/add_user_stocks_draft_request.dart';
 import '../../models/api_models/delete_user_stocks_draft_request.dart';
 import '../../models/api_models/get_searching_stocks_by_name_request.dart';
+import '../../models/api_models/get_stock_name_list_request.dart';
 import '../../models/sector_stock_selected_model.dart';
 
 class SearchPage extends StatefulWidget {
   final Function updateIndex;
-  const SearchPage({super.key, required this.updateIndex});
+  final bool refreshProviderState;
+  const SearchPage(
+      {super.key,
+      required this.updateIndex,
+      required this.refreshProviderState});
 
   @override
   State<SearchPage> createState() => _SearchPageState();
@@ -144,275 +149,330 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
+  Future<void> getStockList(int pageNunmber) async {
+    setState(() {
+      isLoading = true;
+    });
+    final res =
+        await ApiDataProvider().getStockNameList(GetStockNameListRequest(
+      sector: "",
+      pageNumber: pageNunmber,
+    ));
+    print("truck${res?.length}");
+    try {
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
+      final List<SectorStockSelectedModel> stockListTemp = [];
+      for (var i = 0; i < res!.length; i++) {
+        stockListTemp.add(
+          SectorStockSelectedModel(
+              symExchange: res[i].symExchange!,
+              symGroup: res[i].symGroup!,
+              symSecurityId: res[i].symSecurityId!,
+              symId: res[i].symId!,
+              currentValue: "",
+              changeInValue: "",
+              percentVariation: "",
+              symSymbol: res[i].symSymbol!,
+              stockName: res[i].symIssuerName!,
+              subStockDetail: res[i].symSecurityName!),
+        );
+      }
+      _socketProvider?.updateSectorList(stockListTemp);
+      _socketProvider?.initSocket();
+      Future.delayed(const Duration(milliseconds: 300)).then((value) {
+        _socketProvider?.emitStock();
+      });
+    } catch (e) {
+      print(e.toString());
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     print("called");
-    return Scaffold(
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      resizeToAvoidBottomInset: false,
-      backgroundColor: const Color(0xFF15181F),
-      appBar: AppBar(
-        elevation: 0,
+    return WillPopScope(
+      onWillPop: () async {
+        print("jetray1: ");
+        if (widget.refreshProviderState == true) {
+          print("jetray");
+          await getStockList(currentPage);
+        }
+        Navigator.of(context).pop();
+        return true;
+      },
+      child: Scaffold(
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        resizeToAvoidBottomInset: false,
         backgroundColor: const Color(0xFF15181F),
-        centerTitle: true,
-        title: const Text("Search Stocks"),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
-          onPressed: () {
-            Navigator.of(context).pop(true);
-          },
-        ),
-      ),
-      body: Column(
-        children: [
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 20),
-            alignment: Alignment.topLeft,
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.transparent.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: TextField(
-                inputFormatters: [
-                  FilteringTextInputFormatter.deny(RegExp(r'\s')),
-                ],
-                onChanged: (value) {
-                  currentPage = 0;
-                  searchingStocKByName(currentPage,
-                      query: textEditingController.text);
-                },
-                textInputAction: TextInputAction.search,
-                controller: textEditingController,
-                decoration: const InputDecoration(
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(
-                      width: 1,
-                      color: Colors.white,
-                    ),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(
-                      width: 0.7,
-                      color: Colors.white,
-                    ),
-                  ),
-                  hintText: 'Search Stocks',
-                  hintStyle: TextStyle(color: Colors.white),
-                  contentPadding: EdgeInsets.symmetric(vertical: 10),
-                  border: InputBorder.none,
-                  prefixIcon: Padding(
-                    padding: EdgeInsets.all(5.0),
-                    child: Icon(
-                      Icons.search,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                style: kBodyText,
-              ),
-            ),
-            // IconButton(
-            //   onPressed: () {
-            //     showSearch(
-            //         context: context,
-            //         delegate: CustomSearchDelegate());
-            //   },
-            //   icon: const Icon(
-            //     Icons.search,
-            //     color: Colors.white,
-            //   ),
-            // ),
+        appBar: AppBar(
+          elevation: 0,
+          backgroundColor: const Color(0xFF15181F),
+          centerTitle: true,
+          title: const Text("Search Stocks"),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
+            onPressed: () {
+              Navigator.of(context).pop(true);
+            },
           ),
-          Expanded(
-            child: _socketProvider!.bankingSectorStockSelectedList.isEmpty
-                ? Container(
-                    margin: EdgeInsets.only(
-                        top: MediaQuery.of(context).size.height * 0.25),
-                    child: Text(
-                      "Does not match any result",
-                      style: TextStyle(
+        ),
+        body: Column(
+          children: [
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              alignment: Alignment.topLeft,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.transparent.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: TextField(
+                  inputFormatters: [
+                    FilteringTextInputFormatter.deny(RegExp(r'\s')),
+                  ],
+                  onChanged: (value) {
+                    currentPage = 0;
+                    searchingStocKByName(currentPage,
+                        query: textEditingController.text);
+                  },
+                  textInputAction: TextInputAction.search,
+                  controller: textEditingController,
+                  decoration: const InputDecoration(
+                    enabledBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                        width: 1,
                         color: Colors.white,
                       ),
                     ),
-                  )
-                : Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: isLoading
-                        ? const Center(
-                            child: CircularProgressIndicator(
-                              color: Colors.white,
-                            ),
-                          )
-                        : ListView.separated(
-                            itemBuilder: (context, index) {
-                              return Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 10, vertical: 5),
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(20),
-                                            color: index % 2 == 0
-                                                ? Colors.green
-                                                : Colors.green,
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                        width: 0.7,
+                        color: Colors.white,
+                      ),
+                    ),
+                    hintText: 'Search Stocks',
+                    hintStyle: TextStyle(color: Colors.white),
+                    contentPadding: EdgeInsets.symmetric(vertical: 10),
+                    border: InputBorder.none,
+                    prefixIcon: Padding(
+                      padding: EdgeInsets.all(5.0),
+                      child: Icon(
+                        Icons.search,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  style: kBodyText,
+                ),
+              ),
+              // IconButton(
+              //   onPressed: () {
+              //     showSearch(
+              //         context: context,
+              //         delegate: CustomSearchDelegate());
+              //   },
+              //   icon: const Icon(
+              //     Icons.search,
+              //     color: Colors.white,
+              //   ),
+              // ),
+            ),
+            Expanded(
+              child: _socketProvider!.bankingSectorStockSelectedList.isEmpty
+                  ? Container(
+                      margin: EdgeInsets.only(
+                          top: MediaQuery.of(context).size.height * 0.25),
+                      child: Text(
+                        "Does not match any result",
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
+                      ),
+                    )
+                  : Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: isLoading
+                          ? const Center(
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                              ),
+                            )
+                          : ListView.separated(
+                              itemBuilder: (context, index) {
+                                return Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Row(
+                                        children: [
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 10, vertical: 5),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(20),
+                                              color: index % 2 == 0
+                                                  ? Colors.green
+                                                  : Colors.green,
+                                            ),
+                                            child: Text(
+                                              _socketProvider!
+                                                  .bankingSectorStockSelectedList[
+                                                      index]
+                                                  .symExchange,
+                                              style: const TextStyle(),
+                                            ),
                                           ),
-                                          child: Text(
-                                            _socketProvider!
+                                          const SizedBox(width: 20),
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  _socketProvider!
+                                                      .bankingSectorStockSelectedList[
+                                                          index]
+                                                      .symSecurityId,
+                                                  style: const TextStyle(
+                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 18,
+                                                  ),
+                                                ),
+                                                const SizedBox(height: 5),
+                                                Text(
+                                                  _socketProvider!
+                                                      .bankingSectorStockSelectedList[
+                                                          index]
+                                                      .symIssuerName,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Flexible(
+                                      child: Theme(
+                                        data: ThemeData(
+                                            unselectedWidgetColor:
+                                                Colors.white),
+                                        child: _socketProvider!
                                                 .bankingSectorStockSelectedList[
                                                     index]
-                                                .symExchange,
-                                            style: const TextStyle(),
-                                          ),
-                                        ),
-                                        const SizedBox(width: 20),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                _socketProvider!
-                                                    .bankingSectorStockSelectedList[
-                                                        index]
-                                                    .symSecurityId,
-                                                style: const TextStyle(
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 18,
+                                                .isSelected
+                                            ? IconButton(
+                                                onPressed: () async {
+                                                  _socketProviderWithoutListener!
+                                                      .updateSelectedStock(
+                                                          index, false);
+                                                  await _deleteStockDraftList(
+                                                      index);
+                                                },
+                                                icon: Icon(
+                                                  Icons.remove_circle_outline,
+                                                  color: Colors.red,
+                                                ),
+                                              )
+                                            : IconButton(
+                                                onPressed: () async {
+                                                  _socketProviderWithoutListener!
+                                                      .updateSelectedStock(
+                                                          index, true);
+                                                  await updateSelectedStockList(
+                                                      index);
+                                                },
+                                                icon: Icon(
+                                                  Icons.add,
+                                                  color: Colors.green,
                                                 ),
                                               ),
-                                              const SizedBox(height: 5),
-                                              Text(
-                                                _socketProvider!
-                                                    .bankingSectorStockSelectedList[
-                                                        index]
-                                                    .symIssuerName,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
+                                      ),
                                     ),
-                                  ),
-                                  Flexible(
-                                    child: Theme(
-                                      data: ThemeData(
-                                          unselectedWidgetColor: Colors.white),
-                                      child: _socketProvider!
-                                              .bankingSectorStockSelectedList[
-                                                  index]
-                                              .isSelected
-                                          ? IconButton(
-                                              onPressed: () async {
-                                                _socketProviderWithoutListener!
-                                                    .updateSelectedStock(
-                                                        index, false);
-                                                await _deleteStockDraftList(
-                                                    index);
-                                              },
-                                              icon: Icon(
-                                                Icons.remove_circle_outline,
-                                                color: Colors.red,
-                                              ),
-                                            )
-                                          : IconButton(
-                                              onPressed: () async {
-                                                _socketProviderWithoutListener!
-                                                    .updateSelectedStock(
-                                                        index, true);
-                                                await updateSelectedStockList(
-                                                    index);
-                                              },
-                                              icon: Icon(
-                                                Icons.add,
-                                                color: Colors.green,
-                                              ),
-                                            ),
-                                    ),
-                                  ),
-                                ],
-                              );
-                            },
-                            itemCount: _socketProvider!
-                                .bankingSectorStockSelectedList.length,
-                            separatorBuilder: (context, index) => const Divider(
-                              color: Colors.white24,
+                                  ],
+                                );
+                              },
+                              itemCount: _socketProvider!
+                                  .bankingSectorStockSelectedList.length,
+                              separatorBuilder: (context, index) =>
+                                  const Divider(
+                                color: Colors.white24,
+                              ),
                             ),
-                          ),
-                  ),
-          ),
-          if (!isLoading)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                if (currentPage > 0)
-                  Container(
-                    margin: const EdgeInsets.only(left: 40, bottom: 0),
-                    child: InkWell(
-                      child: const Icon(
-                        Icons.keyboard_double_arrow_left_outlined,
-                        textDirection: TextDirection.rtl,
-                        color: Colors.blue,
-                        size: 40,
+                    ),
+            ),
+            if (!isLoading)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  if (currentPage > 0)
+                    Container(
+                      margin: const EdgeInsets.only(left: 40, bottom: 0),
+                      child: InkWell(
+                        child: const Icon(
+                          Icons.keyboard_double_arrow_left_outlined,
+                          textDirection: TextDirection.rtl,
+                          color: Colors.blue,
+                          size: 40,
+                        ),
+                        onTap: () async {
+                          if (currentPage > 0) {
+                            currentPage -= 1;
+                            await _socketProviderWithoutListener
+                                ?.unsubscribeStock();
+                            searchingStocKByName(currentPage,
+                                query: textEditingController.text);
+                            print("redrocky:$currentPage");
+                          }
+                        },
                       ),
-                      onTap: () async {
-                        if (currentPage > 0) {
-                          currentPage -= 1;
+                    )
+                  else
+                    const SizedBox(),
+                  if (_socketProvider!.bankingSectorStockSelectedList.length >=
+                      10)
+                    Container(
+                      margin: const EdgeInsets.only(right: 40, bottom: 0),
+                      child: InkWell(
+                        child: const Icon(
+                          Icons.keyboard_double_arrow_right_outlined,
+                          color: Colors.blue,
+                          size: 40,
+                        ),
+                        onTap: () async {
+                          currentPage += 1;
                           await _socketProviderWithoutListener
                               ?.unsubscribeStock();
                           searchingStocKByName(currentPage,
                               query: textEditingController.text);
-                          print("redrocky:$currentPage");
-                        }
-                      },
-                    ),
-                  )
-                else
-                  const SizedBox(),
-                if (_socketProvider!.bankingSectorStockSelectedList.length >=
-                    10)
-                  Container(
-                    margin: const EdgeInsets.only(right: 40, bottom: 0),
-                    child: InkWell(
-                      child: const Icon(
-                        Icons.keyboard_double_arrow_right_outlined,
-                        color: Colors.blue,
-                        size: 40,
+                          print("redrock:$currentPage");
+                        },
                       ),
-                      onTap: () async {
-                        currentPage += 1;
-                        await _socketProviderWithoutListener
-                            ?.unsubscribeStock();
-                        searchingStocKByName(currentPage,
-                            query: textEditingController.text);
-                        print("redrock:$currentPage");
-                      },
-                    ),
-                  )
-                else
-                  const SizedBox()
-              ],
-            ),
-        ],
+                    )
+                  else
+                    const SizedBox()
+                ],
+              ),
+          ],
+        ),
+        // floatingActionButton: check.isNotEmpty
+        //     ? FloatingActionButton.extended(
+        //         backgroundColor: const Color(0xff2596be),
+        //         elevation: 20,
+        //         onPressed: () async {
+        //           await updateSelectedStockList();
+        //           Navigator.of(context).pop();
+        //           widget.updateIndex(1);
+        //         },
+        //         label: const Text("Continue"),
+        //       )
+        //     : const SizedBox(),
       ),
-      // floatingActionButton: check.isNotEmpty
-      //     ? FloatingActionButton.extended(
-      //         backgroundColor: const Color(0xff2596be),
-      //         elevation: 20,
-      //         onPressed: () async {
-      //           await updateSelectedStockList();
-      //           Navigator.of(context).pop();
-      //           widget.updateIndex(1);
-      //         },
-      //         label: const Text("Continue"),
-      //       )
-      //     : const SizedBox(),
     );
   }
 }

@@ -277,6 +277,7 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
                                 .push(MaterialPageRoute(
                               builder: (context) {
                                 return SearchPage(
+                                  refreshProviderState: true,
                                   updateIndex: widget.updateIndex,
                                 );
                               },
