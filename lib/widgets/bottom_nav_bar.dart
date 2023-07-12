@@ -1,0 +1,127 @@
+import 'package:dozen_diamond/screens/addFunds.dart';
+import 'package:dozen_diamond/screens/new_screens/create_portfolio1.dart';
+import 'package:dozen_diamond/screens/new_screens/main_page.dart';
+import 'package:dozen_diamond/screens/selected_stocks.dart';
+import 'package:flutter/material.dart';
+
+import '../constants/constants.dart';
+
+class BottomNavigationbar extends StatefulWidget {
+  final int? switchIndex;
+
+  final bool enableBackButton;
+  final bool enableMenuButton;
+  const BottomNavigationbar({
+    super.key,
+    this.switchIndex,
+    this.enableBackButton = false,
+    this.enableMenuButton = true,
+  });
+
+  @override
+  State<BottomNavigationbar> createState() => _BottomNavigationbarState();
+}
+
+class _BottomNavigationbarState extends State<BottomNavigationbar> {
+  int selectedIndex = 0;
+
+  bool displayFilterDialog = true;
+
+  List get pages => [
+        CreatePortfolioPage(
+          updateIndex: _onItemTapped,
+          displayFilterDialog: displayFilterDialog,
+        ),
+        SelectedStocksPage(updateIndex: _onItemTapped),
+        AddFunds(
+          updateIndex: _onItemTapped,
+        ),
+        MainPage(
+          enableBackButton: false,
+          enableMenuButton: true,
+          updateIndex: _onItemTapped,
+        )
+        // FinalPage(
+        //   updateIndex: _onItemTapped,
+        // ),
+      ];
+
+  void _onItemTapped(int index,
+      {bool displayFilterDialogInPortfolioPage = true}) {
+    displayFilterDialog = displayFilterDialogInPortfolioPage;
+    setState(() {
+      selectedIndex = index;
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.switchIndex != null) {
+      _onItemTapped(widget.switchIndex!);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: const Alignment(0, -0.1),
+            colors: [
+              kBackgroundColor.withOpacity(0),
+              kBackgroundColor,
+            ],
+          ),
+        ),
+        child: BottomNavigationBar(
+          backgroundColor: kBackgroundColor,
+          type: BottomNavigationBarType.fixed,
+          selectedItemColor: Colors.white,
+          unselectedItemColor: Colors.white.withOpacity(.60),
+          items: [
+            const BottomNavigationBarItem(
+              icon: Icon(
+                Icons.home,
+                color: kSecondaryTextColor,
+              ),
+              label: 'Home',
+              backgroundColor: kSecondaryTextColor,
+            ),
+            const BottomNavigationBarItem(
+              icon: Icon(
+                Icons.class_outlined,
+                color: kSecondaryTextColor,
+              ),
+              label: 'Selected Stocks',
+              backgroundColor: kSecondaryTextColor,
+            ),
+            const BottomNavigationBarItem(
+              icon: Icon(
+                Icons.account_balance_wallet_outlined,
+                color: kSecondaryTextColor,
+              ),
+              label: 'Add Funds',
+              backgroundColor: kSecondaryTextColor,
+            ),
+            BottomNavigationBarItem(
+              icon: Image.asset(
+                "lib/assets/icons/suitcase.png",
+                width: 25,
+                color: Colors.white,
+              ),
+              // ),
+              label: 'Holdings',
+              backgroundColor: kSecondaryTextColor,
+            ),
+          ],
+          currentIndex: selectedIndex,
+          onTap: _onItemTapped,
+        ),
+      ),
+      body: pages[selectedIndex],
+    );
+  }
+}

@@ -1,0 +1,164 @@
+import 'package:dozen_diamond/widgets/bottom_nav_bar.dart';
+import 'package:flutter/material.dart';
+import '../models/withdrawal_option_model.dart';
+import '../screens/withdrawFunds.dart';
+
+class WithdrawalOptionDialogBox extends StatefulWidget {
+  const WithdrawalOptionDialogBox({Key? key}) : super(key: key);
+
+  @override
+  State<WithdrawalOptionDialogBox> createState() =>
+      _WithdrawalOptionDialogBoxState();
+}
+
+class _WithdrawalOptionDialogBoxState extends State<WithdrawalOptionDialogBox> {
+  final List<WithdrawalOptionModel> withDrawalOptionList = [
+    WithdrawalOptionModel(
+      optionDiscription: "Only the profits earned can be withdrawn",
+      optionName: "Without affecting the ladder ",
+      optionIcon: Icons.wallet,
+    ),
+    WithdrawalOptionModel(
+      optionDiscription:
+          "Any amount entered less than the Total cash available amount can be withdrawn",
+      optionName: "With affecting the ladder ",
+      optionIcon: Icons.money_sharp,
+    ),
+    WithdrawalOptionModel(
+      optionDiscription:
+          "Selling all stocks purchased for the company and making another investment in a new company, so, whatever the remaining balance left, that can be withdrawn ",
+      optionName: "Exit one stock",
+      optionIcon: Icons.account_balance_wallet_rounded,
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: const Color(0xff1c1c1c),
+      child: Container(
+        padding: const EdgeInsets.only(bottom: 5),
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: const Color(0xff1c1c1c),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            width: 2,
+            // strokeAlign: StrokeAlign.outside,
+            style: BorderStyle.solid,
+            color: Colors.white,
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              margin: const EdgeInsets.symmetric(
+                vertical: 20,
+                horizontal: 10,
+              ),
+              child: const Text(
+                "Withdraw Funds",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: withDrawalOptionList
+                  .map(
+                    (e) => Column(
+                      children: [
+                        Card(
+                          margin: EdgeInsets.zero,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              0,
+                            ),
+                          ),
+                          // elevation: 20,
+                          color: const Color(0xff1c1c1c),
+                          child: ListTile(
+                            dense: true,
+                            trailing: const Icon(
+                              Icons.arrow_forward_ios_rounded,
+                              color: Colors.white,
+                              size: 18,
+                            ),
+                            leading: Icon(
+                              e.optionIcon,
+                              color: Colors.white,
+                            ),
+                            title: Text(
+                              e.optionName,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                              ),
+                            ),
+                            subtitle: Padding(
+                              padding: const EdgeInsets.only(top: 4.0),
+                              child: Text(
+                                e.optionDiscription,
+                                style: const TextStyle(
+                                  color: Colors.white54,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ),
+                            onTap: () async {
+                              Navigator.of(context).pop();
+                              switch (e.optionName) {
+                                case "Exit one stock":
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          const BottomNavigationbar(
+                                        switchIndex: 1,
+                                      ),
+                                    ),
+                                  );
+                                  break;
+                                default:
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          const WithdrawFunds(),
+                                    ),
+                                  );
+                              }
+                            },
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 8.0),
+                          child: Divider(
+                            color: Colors.white54,
+                            height: 0.1,
+                            thickness: 0.5,
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                      ],
+                    ),
+                  )
+                  .toList(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

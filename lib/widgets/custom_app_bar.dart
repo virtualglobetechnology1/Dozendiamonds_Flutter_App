@@ -1,0 +1,189 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../Provider/api_data_provider.dart';
+import '../Provider/dataProvider.dart';
+import '../Provider/socketProvider.dart';
+import '../models/api_models/get_stock_name_list_request.dart';
+import '../models/sector_stock_selected_model.dart';
+
+class CustomAppBar extends StatefulWidget {
+  final bool showExpandButton;
+  final bool refreshProviderState;
+
+  const CustomAppBar(
+      {super.key,
+      this.showExpandButton = false,
+      this.refreshProviderState = false});
+
+  @override
+  State<CustomAppBar> createState() => _CustomAppBarState();
+}
+
+class _CustomAppBarState extends State<CustomAppBar> {
+  var _isExpanded = false;
+  bool isLoading = true;
+  int currentPage = 1;
+
+  _ontap() {
+    if (mounted) {
+      setState(() {
+        _isExpanded = !_isExpanded;
+      });
+    }
+  }
+
+  SocketProvider _socketProvider({bool listen = true}) {
+    return Provider.of<SocketProvider>(context, listen: listen);
+  }
+
+  Future<void> getStockList(int pageNunmber) async {
+    setState(() {
+      isLoading = true;
+    });
+    final res =
+        await ApiDataProvider().getStockNameList(GetStockNameListRequest(
+      sector: "",
+      pageNumber: pageNunmber,
+    ));
+    print("truck${res?.length}");
+    try {
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
+      final List<SectorStockSelectedModel> stockListTemp = [];
+      for (var i = 0; i < res!.length; i++) {
+        stockListTemp.add(
+          SectorStockSelectedModel(
+              symExchange: res[i].symExchange!,
+              symGroup: res[i].symGroup!,
+              symSecurityId: res[i].symSecurityId!,
+              symId: res[i].symId!,
+              currentValue: "",
+              changeInValue: "",
+              percentVariation: "",
+              symSymbol: res[i].symSymbol!,
+              stockName: res[i].symIssuerName!,
+              subStockDetail: res[i].symSecurityName!),
+        );
+      }
+      _socketProvider(listen: false).updateSectorList(stockListTemp);
+      _socketProvider(listen: false).initSocket();
+      Future.delayed(const Duration(milliseconds: 300)).then((value) {
+        _socketProvider(listen: false).emitStock();
+      });
+    } catch (e) {
+      print(e.toString());
+    }
+  }
+
+  Widget _mainAppBarContent() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        IconButton(
+          onPressed: () async {
+            print("jetray1: ");
+            if (widget.refreshProviderState == true) {
+              print("jetray");
+              await getStockList(currentPage);
+            }
+            Navigator.of(context).pop();
+          },
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: Colors.white,
+          ),
+        ),
+        SizedBox(
+          width: MediaQuery.of(context).size.width * 0.15,
+        ),
+        InkWell(
+          onTap: () {
+            _ontap();
+          },
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Text(
+                "₹50,249.00",
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold),
+              ),
+              Text(
+                "Primary (INR)",
+                style: TextStyle(color: Colors.white70),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(),
+        Image.asset(
+          "lib/assets/logos/appBarLogo.png",
+          fit: BoxFit.contain,
+          height: MediaQuery.of(context).size.height * 0.04,
+          width: MediaQuery.of(context).size.width * 0.3,
+        ),
+      ],
+    );
+  }
+
+  Widget _rowElement(String title, String value) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(color: Colors.white),
+          ),
+          Text(
+            value,
+            style: const TextStyle(color: Colors.white),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      height: _isExpanded ? 290 : AppBar().preferredSize.height,
+      decoration: BoxDecoration(
+        color: _isExpanded ? const Color(0xFF0066C0) : const Color(0xFF15181F),
+        borderRadius: const BorderRadius.only(
+          bottomLeft: Radius.circular(20),
+          bottomRight: Radius.circular(20),
+        ),
+      ),
+      duration: const Duration(milliseconds: 200),
+      child: ListView(
+        physics: const NeverScrollableScrollPhysics(),
+        children: [
+          SizedBox(
+            height: AppBar().preferredSize.height,
+            child: _mainAppBarContent(),
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          _rowElement("NAV", "50,249.00"),
+          _rowElement("Total Cash Available", "10,250.00"),
+          _rowElement("Unrealized P/L", "-1,282.50"),
+          _rowElement("Balance",
+              "${double.parse("50249.00") - double.parse("-1282.50")}"),
+          _rowElement("Realized P/L", "2,696.15"),
+          _rowElement("Position Value", "105,209.00"),
+          _rowElement("Trades", "46"),
+          _rowElement("Orders", "7"),
+        ],
+      ),
+    );
+  }
+}
