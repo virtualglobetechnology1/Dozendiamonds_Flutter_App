@@ -5,6 +5,7 @@ import 'package:dozen_diamond/screens/selected_stocks.dart';
 import 'package:flutter/material.dart';
 
 import '../constants/constants.dart';
+import 'nav_drawer.dart';
 
 class BottomNavigationbar extends StatefulWidget {
   final int? switchIndex;
@@ -12,12 +13,16 @@ class BottomNavigationbar extends StatefulWidget {
   final bool enableBackButton;
   final bool enableMenuButton;
   final int goToIndex;
+  final Function? updateIndex;
+  final bool initiallyExpanded;
   const BottomNavigationbar(
       {super.key,
       this.switchIndex,
       this.enableBackButton = false,
       this.enableMenuButton = true,
-      this.goToIndex = 0});
+      this.goToIndex = 0,
+      this.updateIndex,
+      this.initiallyExpanded = true});
 
   @override
   State<BottomNavigationbar> createState() => _BottomNavigationbarState();
@@ -42,6 +47,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
           enableMenuButton: true,
           updateIndex: _onItemTapped,
           goToIndex: widget.goToIndex,
+          initiallyExpanded: widget.initiallyExpanded,
         )
         // FinalPage(
         //   updateIndex: _onItemTapped,
@@ -67,6 +73,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
