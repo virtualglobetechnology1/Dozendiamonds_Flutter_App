@@ -1,15 +1,14 @@
 import 'package:dozen_diamond/screens/login_page.dart';
-import 'package:dozen_diamond/screens/new_screens/main_page.dart';
 import 'package:dozen_diamond/screens/new_screens/support_app_page.dart';
 import 'package:dozen_diamond/screens/wallet.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-
 import '../core/custom_colors_light.dart';
 import '../screens/new_screens/about_app_page.dart';
 import '../screens/settings_page.dart';
+import 'bottom_nav_bar.dart';
 
 class NavigationDrawerWidget extends StatefulWidget {
   final Function? updateIndex;
@@ -80,86 +79,6 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                 ),
               ),
-              // Container(
-              //   decoration: const BoxDecoration(
-              //     color: Color(0xFF15181F),
-              //   ),
-              //   child: ListTile(
-              //     onTap: () {
-              //       Navigator.of(context).pop();
-              //       Navigator.push(
-              //           context,
-              //           MaterialPageRoute(
-              //               builder: (context) => const FavoriteChartPage()
-              //               // const MpinPage(),
-              //               ));
-              //     },
-              //     leading: const Icon(
-              //       Icons.access_alarm_rounded,
-              //       color: Colors.white70,
-              //     ),
-              //     title: const Text(
-              //       'favouriteChart',
-              //       style: kBodyTextbig,
-              //     ),
-              //   ),
-              // ),
-              // Container(
-              //   decoration: const BoxDecoration(
-              //     color: Color(0xFF15181F),
-              //   ),
-              //   child: ListTile(
-              //     onTap: () async {
-              //       Navigator.of(context).pop();
-              //       const url =
-              //           "https://api.fyers.in/api/v2/generate-authcode?client_id=QBPMQLHU6X-100&redirect_uri=http://virtualglobetechnology.com/dozendiamonds&response_type=code&state=sample_state";
-              //       if (await canLaunchUrlString(url)) {
-              //         await launchUrlString(url);
-              //       }
-              //     },
-              //     leading: const Icon(
-              //       Icons.web,
-              //       color: Colors.white70,
-              //     ),
-              //     title: const Text(
-              //       'Web View',
-              //       style: kBodyTextbig,
-              //     ),
-              //   ),
-              // ),
-              // Container(
-              //   decoration: const BoxDecoration(
-              //     color: Color(0xFF15181F),
-              //   ),
-              //   child: ListTile(
-              //     onTap: () async {
-              //       Navigator.of(context).pop();
-              //       final temp = await Navigator.push(
-              //         context,
-              //         MaterialPageRoute(
-              //           builder: (context) => const MainPage(),
-              //         ),
-              //       );
-              //       print("adklgnadn$temp");
-              //       if (temp == null) {
-              //         print("soidnhgn");
-              //         // Navigator.of(context).pop();
-              //         if (widget.updateIndex != null) {
-              //           widget.updateIndex!(0);
-              //         }
-              //       }
-              //     },
-              //     leading: const Icon(
-              //       Icons.bar_chart_rounded,
-              //       size: 25,
-              //       color: Colors.white70,
-              //     ),
-              //     title: const Text(
-              //       'Ladder Simulation',
-              //       style: kBodyTextbig,
-              //     ),
-              //   ),
-              // ),
               Container(
                 decoration: const BoxDecoration(
                   color: Color(0xFF15181F),
@@ -167,7 +86,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 child: ListTile(
                   onTap: () {
                     Navigator.of(context).pop();
-                    Navigator.push(
+                    Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
                         builder: (context) => const Wallet(),
@@ -192,11 +111,16 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 child: ListTile(
                   onTap: () {
                     Navigator.of(context).pop();
-                    Navigator.push(
+                    Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const MainPage(
-                            enableBackButton: true, enableMenuButton: false),
+                        builder: (context) => const BottomNavigationbar(
+                          enableBackButton: false,
+                          enableMenuButton: true,
+                          switchIndex: 3,
+                        ),
+                        // MainPage(
+                        //     enableBackButton: true, enableMenuButton: false),
                       ),
                     );
                   },
@@ -214,7 +138,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
               InkWell(
                 onTap: () {
                   Navigator.of(context).pop();
-                  Navigator.of(context).push(
+                  Navigator.of(context).pushReplacement(
                     MaterialPageRoute(
                       builder: (context) => const SettingPage(),
                     ),
@@ -236,151 +160,16 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                 ),
               ),
-              // Container(
-              //   decoration: const BoxDecoration(
-              //     color: Color(0xFF15181F),
-              //   ),
-              //   child: ListTile(
-              //     onTap: () {
-              //       Navigator.of(context).pop();
-              //     },
-              //     leading: Image.asset(
-              //       "lib/assets/icons/ic_investments.png",
-              //       width: 25,
-              //       color: Colors.white,
-              //     ),
-              //     title: const Text(
-              //       'Investment',
-              //       style: kBodyTextbig,
-              //     ),
-              //   ),
-              // ),
-              // Container(
-              //   decoration: const BoxDecoration(
-              //     color: Color(0xFF15181F),
-              //   ),
-              //   child: ListTile(
-              //     leading: Image.asset(
-              //       "lib/assets/icons/ic_popular_icon.png",
-              //       width: 25,
-              //       color: Colors.white,
-              //     ),
-              //     title: const Text(
-              //       'Top 100',
-              //       style: kBodyTextbig,
-              //     ),
-              //   ),
-              // ),
-              // Container(
-              //   decoration: const BoxDecoration(
-              //     color: Color(0xFF15181F),
-              //   ),
-              //   child: ListTile(
-              //     leading: Image.asset(
-              //       "lib/assets/icons/ic_market.png",
-              //       width: 25,
-              //       color: Colors.white,
-              //     ),
-              //     title: const Text(
-              //       'Stock Market',
-              //       style: kBodyTextbig,
-              //     ),
-              //   ),
-              // ),
-              // Container(
-              //   decoration: const BoxDecoration(
-              //     color: Color(0xFF15181F),
-              //   ),
-              //   child: ListTile(
-              //     leading: Image.asset(
-              //       "lib/assets/icons/ic_news.png",
-              //       width: 25,
-              //       color: Colors.white,
-              //     ),
-              //     title: const Text(
-              //       'News',
-              //       style: kBodyTextbig,
-              //     ),
-              //   ),
-              // ),
-              // InkWell(
-              //   onTap: () {
-              //     Navigator.of(context).pop();
-              //   },
-              //   child: Container(
-              //     decoration: const BoxDecoration(
-              //       color: Color(0xFF15181F),
-              //     ),
-              //     child: ListTile(
-              //       leading: Image.asset(
-              //         "lib/assets/icons/order_book.png",
-              //         width: 25,
-              //         color: Colors.white,
-              //       ),
-              //       title: const Text(
-              //         'Order Book',
-              //         style: kBodyTextbig,
-              //       ),
-              //     ),
-              //   ),
-              // ),
-              // Container(
-              //   decoration: const BoxDecoration(
-              //     color: Color(0xFF15181F),
-              //   ),
-              //   child: ListTile(
-              //     leading: Image.asset(
-              //       "lib/assets/icons/ic_terms_of_use.png",
-              //       width: 25,
-              //       color: Colors.white,
-              //     ),
-              //     title: const Text(
-              //       'Terms of use',
-              //       style: kBodyTextbig,
-              //     ),
-              //   ),
-              // ),
-              // Container(
-              //   decoration: const BoxDecoration(
-              //     color: Color(0xFF15181F),
-              //   ),
-              //   child: ListTile(
-              //     leading: Image.asset(
-              //       "lib/assets/icons/ic_privacy_policy.png",
-              //       width: 25,
-              //       color: Colors.white,
-              //     ),
-              //     title: const Text(
-              //       'Privacy Policy',
-              //       style: kBodyTextbig,
-              //     ),
-              //   ),
-              // ),
-              // Container(
-              //   decoration: const BoxDecoration(
-              //     color: Color(0xFF15181F),
-              //   ),
-              //   child: ListTile(
-              //     leading: Image.asset(
-              //       "lib/assets/icons/ic_change_password.png",
-              //       width: 25,
-              //       color: Colors.white,
-              //     ),
-              //     title: const Text(
-              //       'Change Password',
-              //       style: kBodyTextbig,
-              //     ),
-              //   ),
-              // ),
               Container(
                 decoration: const BoxDecoration(
                   color: Color(0xFF15181F),
                 ),
                 child: ListTile(
                   onTap: () {
-                    Navigator.of(context).push(MaterialPageRoute(
+                    Navigator.of(context).pushReplacement(MaterialPageRoute(
                       builder: (context) {
-                        return const SupportAppPage(
+                        return SupportAppPage(
+                          updateIndex: widget.updateIndex,
                           title: 'Faqs',
                         );
                       },
@@ -403,10 +192,11 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 ),
                 child: ListTile(
                   onTap: () {
-                    Navigator.of(context).push(MaterialPageRoute(
+                    Navigator.of(context).pushReplacement(MaterialPageRoute(
                       builder: (context) {
-                        return const SupportAppPage(
+                        return SupportAppPage(
                           title: 'Support',
+                          updateIndex: widget.updateIndex,
                         );
                       },
                     ));
@@ -422,14 +212,13 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                 ),
               ),
-
               Container(
                 decoration: const BoxDecoration(
                   color: Color(0xFF15181F),
                 ),
                 child: ListTile(
                   onTap: () {
-                    Navigator.of(context).push(MaterialPageRoute(
+                    Navigator.of(context).pushReplacement(MaterialPageRoute(
                       builder: (context) {
                         return const AboutAppPage(
                           title: 'About',

@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 
+import '../../widgets/nav_drawer.dart';
+
 class SupportAppPage extends StatelessWidget {
   final String title;
-  const SupportAppPage({super.key, required this.title});
+  final Function? updateIndex;
+  const SupportAppPage(
+      {super.key, required this.title, required this.updateIndex});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: NavigationDrawerWidget(updateIndex: updateIndex),
       extendBodyBehindAppBar: true,
       appBar: AppBar(
           elevation: 0,

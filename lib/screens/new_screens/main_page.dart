@@ -1040,29 +1040,29 @@ class _MainPageState extends State<MainPage>
         key: _key,
         drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
         floatingActionButtonLocation: FloatingActionButtonLocation.miniEndFloat,
-        floatingActionButton: _tabController.index == 4
-            ? FloatingActionButton.extended(
-                backgroundColor: const Color(0xff2596be),
-                elevation: 20,
-                onPressed: () {
-                  if (widget.enableBackButton == false &&
-                      widget.enableMenuButton == true) {
-                    Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const BottomNavigationbar(
-                            switchIndex: 1,
-                          ),
-                        ));
-                  }
-                  if (widget.enableBackButton == true &&
-                      widget.enableMenuButton == false) {
-                    Navigator.of(context).pop("Home");
-                  }
-                },
-                label: const Text("Add New Ladder"),
-              )
-            : null,
+        // floatingActionButton: _tabController.index == 4
+        //     ? FloatingActionButton.extended(
+        //         backgroundColor: const Color(0xff2596be),
+        //         elevation: 20,
+        //         onPressed: () {
+        //           if (widget.enableBackButton == false &&
+        //               widget.enableMenuButton == true) {
+        //             Navigator.pushReplacement(
+        //                 context,
+        //                 MaterialPageRoute(
+        //                   builder: (context) => const BottomNavigationbar(
+        //                     switchIndex: 1,
+        //                   ),
+        //                 ));
+        //           }
+        //           if (widget.enableBackButton == true &&
+        //               widget.enableMenuButton == false) {
+        //             Navigator.of(context).pop("Home");
+        //           }
+        //         },
+        //         label: const Text("Add New Ladder"),
+        //       )
+        //     : null,
         body: SafeArea(
           child: Stack(
             children: [
@@ -1072,7 +1072,7 @@ class _MainPageState extends State<MainPage>
                   children: [
                     Container(
                       margin: const EdgeInsets.only(
-                          left: 20, right: 20, top: 6, bottom: 3),
+                          left: 20, right: 20, top: 0, bottom: 0),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -1264,25 +1264,19 @@ class _MainPageState extends State<MainPage>
                             onPressed: () {
                               Navigator.of(context).pop();
                               Future.delayed(Duration.zero).then((value) {
-                                Navigator.of(context).push(MaterialPageRoute(
-                                    builder: (context) =>
-                                        // MainPage(
-                                        //   enableBackButton: false,
-                                        //   enableMenuButton: true,
-                                        //   goToIndex: _tabController.index,
-                                        //   updateIndex: widget.updateIndex,
-                                        //   initiallyExpanded:
-                                        //       !widget.initiallyExpanded,
-                                        // ),
-                                        BottomNavigationbar(
-                                          enableBackButton: false,
-                                          enableMenuButton: true,
-                                          updateIndex: widget.updateIndex,
-                                          switchIndex: 3,
-                                          goToIndex: _tabController.index,
-                                          initiallyExpanded:
-                                              !widget.initiallyExpanded,
-                                        )));
+                                Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (context) => BottomNavigationbar(
+                                      enableBackButton: false,
+                                      enableMenuButton: true,
+                                      updateIndex: widget.updateIndex,
+                                      switchIndex: 3,
+                                      goToIndex: _tabController.index,
+                                      initiallyExpanded:
+                                          !widget.initiallyExpanded,
+                                    ),
+                                  ),
+                                );
                               });
                             },
                             label: Text(
@@ -1300,7 +1294,7 @@ class _MainPageState extends State<MainPage>
                     ),
                     Container(
                       margin: const EdgeInsets.only(
-                          left: 20, right: 15, top: 0, bottom: 3),
+                          left: 20, right: 10, top: 0, bottom: 0),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -1336,16 +1330,6 @@ class _MainPageState extends State<MainPage>
                                           );
                                         },
                                       ));
-                                      // Navigator.of(context)
-                                      //     .pushReplacement(MaterialPageRoute(
-                                      //   builder: (context) {
-                                      //     return MainPage(
-                                      //       enableBackButton: false,
-                                      //       enableMenuButton: true,
-                                      //       goToIndex: _tabController.index,
-                                      //     );
-                                      //   },
-                                      // ));
                                     },
                                     child: Icon(
                                       Icons.arrow_upward,
@@ -1364,27 +1348,18 @@ class _MainPageState extends State<MainPage>
                                                   .first as LadderListModel)
                                               .ladStockName,
                                           context);
-                                      Navigator.of(context)
-                                          .pushReplacement(MaterialPageRoute(
-                                        builder: (context) {
-                                          return BottomNavigationbar(
-                                            enableBackButton: false,
-                                            enableMenuButton: true,
-                                            switchIndex: 3,
-                                            goToIndex: _tabController.index,
-                                          );
-                                        },
-                                      ));
-                                      // Navigator.of(context)
-                                      //     .pushReplacement(MaterialPageRoute(
-                                      //   builder: (context) {
-                                      //     return MainPage(
-                                      //       enableBackButton: false,
-                                      //       enableMenuButton: true,
-                                      //       goToIndex: _tabController.index,
-                                      //     );
-                                      //   },
-                                      // ));
+                                      Navigator.of(context).pushReplacement(
+                                        MaterialPageRoute(
+                                          builder: (context) {
+                                            return BottomNavigationbar(
+                                              enableBackButton: false,
+                                              enableMenuButton: true,
+                                              switchIndex: 3,
+                                              goToIndex: _tabController.index,
+                                            );
+                                          },
+                                        ),
+                                      );
                                     },
                                     child: Icon(Icons.arrow_downward,
                                         color: Colors.cyan),
@@ -1406,7 +1381,8 @@ class _MainPageState extends State<MainPage>
                                               height: 15,
                                               width: 15,
                                               child:
-                                                  CircularProgressIndicator())
+                                                  CircularProgressIndicator(),
+                                            )
                                           : globalStateProvider
                                                       ?.tradingStatus ==
                                                   true
@@ -1438,7 +1414,8 @@ class _MainPageState extends State<MainPage>
                                                     });
                                                   },
                                                   child: const Text(
-                                                      "Stop Trading"),
+                                                    "Stop Trading",
+                                                  ),
                                                 )
                                               : ladderlist.isEmpty
                                                   ? const SizedBox()
@@ -1517,6 +1494,34 @@ class _MainPageState extends State<MainPage>
                         ],
                       ),
                     ),
+                    Container(
+                        margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+                        alignment: Alignment.bottomRight,
+                        child: _tabController.index == 4
+                            ? FloatingActionButton.extended(
+                                label: const Text("Add New Ladder"),
+                                backgroundColor: const Color(0xff2596be),
+                                elevation: 20,
+                                onPressed: () {
+                                  if (widget.enableBackButton == false &&
+                                      widget.enableMenuButton == true) {
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const BottomNavigationbar(
+                                          switchIndex: 1,
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                  if (widget.enableBackButton == true &&
+                                      widget.enableMenuButton == false) {
+                                    Navigator.of(context).pop("Home");
+                                  }
+                                },
+                              )
+                            : null),
                   ],
                 ),
               ),

@@ -2,7 +2,6 @@ import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/constants/ladder_data.dart';
 import 'package:dozen_diamond/models/api_models/create_ladder_request.dart';
 import 'package:dozen_diamond/models/api_models/update_ladder_request.dart';
-import 'package:dozen_diamond/screens/new_screens/main_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -10,6 +9,7 @@ import 'package:provider/provider.dart';
 
 import '../Provider/buy_sell_provider.dart';
 import '../models/ladder_list_model.dart';
+import 'bottom_nav_bar.dart';
 import 'line_chart_sample4.dart';
 import 'stockladder1.dart';
 
@@ -485,11 +485,17 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                               print("bsk;ljabgiodbsgf");
                               Navigator.of(context)
                                   .pushReplacement(MaterialPageRoute(
-                                builder: (context) => MainPage(
-                                    enableBackButton: false,
-                                    enableMenuButton: true,
-                                    goT0LadderTab: true,
-                                    stepSize: _stepSize),
+                                builder: (context) => BottomNavigationbar(
+                                  enableBackButton: false,
+                                  enableMenuButton: true,
+                                  switchIndex: 3,
+                                  goToIndex: 4,
+                                ),
+                                // MainPage(
+                                //     enableBackButton: false,
+                                //     enableMenuButton: true,
+                                //     goT0LadderTab: true,
+                                //     stepSize: _stepSize),
                               ));
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
