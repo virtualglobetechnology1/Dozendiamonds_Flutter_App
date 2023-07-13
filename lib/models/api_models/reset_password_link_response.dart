@@ -8,7 +8,7 @@ class ResetPasswordLinkResponse {
   ResetPasswordLinkResponse.fromJson(Map<String, dynamic> json) {
     data = json['data'] != null ? new Data.fromJson(json['data']) : null;
     error = json['error'];
-    msg = json['message'];
+    msg = json['msg'];
   }
 
   Map<String, dynamic> toJson() {
@@ -17,7 +17,7 @@ class ResetPasswordLinkResponse {
       data['data'] = this.data!.toJson();
     }
     data['error'] = this.error;
-    data['message'] = this.msg;
+    data['msg'] = this.msg;
     return data;
   }
 }
