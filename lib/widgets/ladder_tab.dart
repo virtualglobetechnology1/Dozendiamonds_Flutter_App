@@ -241,7 +241,7 @@ class _LadderTabState extends State<LadderTab> {
                     showDialog(
                       context: context,
                       builder: (context) {
-                        return EditRecommendedDialog1(
+                        return EditRecommendedDialog(
                             symSecurityId: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
                                 .ladStockName,
                             tE: ((widget.ladderlist[index]["Data"] as List)[i]

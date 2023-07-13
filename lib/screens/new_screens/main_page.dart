@@ -1266,6 +1266,8 @@ class _MainPageState extends State<MainPage>
                               Future.delayed(Duration.zero).then((value) {
                                 Navigator.of(context).push(MaterialPageRoute(
                                   builder: (context) => MainPage(
+                                    enableBackButton: false,
+                                    enableMenuButton: true,
                                     updateIndex: widget.updateIndex,
                                     initiallyExpanded:
                                         !widget.initiallyExpanded,
@@ -1316,13 +1318,24 @@ class _MainPageState extends State<MainPage>
                                       Navigator.of(context)
                                           .pushReplacement(MaterialPageRoute(
                                         builder: (context) {
-                                          return MainPage(
+                                          return BottomNavigationbar(
                                             enableBackButton: false,
                                             enableMenuButton: true,
+                                            switchIndex: 3,
                                             goToIndex: _tabController.index,
                                           );
                                         },
                                       ));
+                                      // Navigator.of(context)
+                                      //     .pushReplacement(MaterialPageRoute(
+                                      //   builder: (context) {
+                                      //     return MainPage(
+                                      //       enableBackButton: false,
+                                      //       enableMenuButton: true,
+                                      //       goToIndex: _tabController.index,
+                                      //     );
+                                      //   },
+                                      // ));
                                     },
                                     child: Icon(
                                       Icons.arrow_upward,
@@ -1344,13 +1357,24 @@ class _MainPageState extends State<MainPage>
                                       Navigator.of(context)
                                           .pushReplacement(MaterialPageRoute(
                                         builder: (context) {
-                                          return MainPage(
+                                          return BottomNavigationbar(
                                             enableBackButton: false,
                                             enableMenuButton: true,
+                                            switchIndex: 3,
                                             goToIndex: _tabController.index,
                                           );
                                         },
                                       ));
+                                      // Navigator.of(context)
+                                      //     .pushReplacement(MaterialPageRoute(
+                                      //   builder: (context) {
+                                      //     return MainPage(
+                                      //       enableBackButton: false,
+                                      //       enableMenuButton: true,
+                                      //       goToIndex: _tabController.index,
+                                      //     );
+                                      //   },
+                                      // ));
                                     },
                                     child: Icon(Icons.arrow_downward,
                                         color: Colors.cyan),

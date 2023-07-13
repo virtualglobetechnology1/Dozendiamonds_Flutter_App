@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 Future<void> progressbar(BuildContext context) async {
   await showDialog(
+    barrierDismissible: false,
     context: context,
     builder: (ctx) => const Center(
       child: CircularProgressIndicator(),

@@ -521,7 +521,7 @@ class _ReviewPurchasePageState extends State<ReviewPurchasePage> {
                                   builder: (context) {
                                     print(
                                         "protocall07 : ${reviewStockList[index].intialPurchasePriceEditingController}");
-                                    return EditRecommendedDialog1(
+                                    return EditRecommendedDialog(
                                       symSecurityId:
                                           reviewStockList[index].symSecurityId,
                                       stockName:
@@ -557,7 +557,7 @@ class _ReviewPurchasePageState extends State<ReviewPurchasePage> {
                                           enableProceed: true,
                                           index: index);
                                     } else {
-                                      return EditRecommendedDialog1(
+                                      return EditRecommendedDialog(
                                         symSecurityId: reviewStockList[index]
                                             .symSecurityId,
                                         stockName:
@@ -592,7 +592,7 @@ class _ReviewPurchasePageState extends State<ReviewPurchasePage> {
                                           enableProceed: true,
                                           index: index);
                                     } else {
-                                      return EditRecommendedDialog1(
+                                      return EditRecommendedDialog(
                                         symSecurityId: reviewStockList[index]
                                             .symSecurityId,
                                         stockName:

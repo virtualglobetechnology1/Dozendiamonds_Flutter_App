@@ -23,7 +23,7 @@ bool _isVisible = true;
 
 var noOfSharesBoughtAndSoldAtEveryStep = 2.0;
 
-class EditRecommendedDialog1 extends StatefulWidget {
+class EditRecommendedDialog extends StatefulWidget {
   final String tE;
   final String stockName;
   final String? initialPurchasePrice;
@@ -37,7 +37,7 @@ class EditRecommendedDialog1 extends StatefulWidget {
   final String? ladStatus;
   final String? ladderName;
 
-  const EditRecommendedDialog1({
+  const EditRecommendedDialog({
     Key? key,
     required this.tE,
     this.initialPurchasePrice,
@@ -54,10 +54,10 @@ class EditRecommendedDialog1 extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  State<EditRecommendedDialog1> createState() => _EditRecommendedDialog1State();
+  State<EditRecommendedDialog> createState() => _EditRecommendedDialogState();
 }
 
-class _EditRecommendedDialog1State extends State<EditRecommendedDialog1> {
+class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   final CurrentStepSize _currentStepSize = CurrentStepSize();
   var graphicalModeEnable = false;
   final iBQTEditingContoller = TextEditingController();
@@ -137,6 +137,13 @@ class _EditRecommendedDialog1State extends State<EditRecommendedDialog1> {
       final tempSb = _stocksHeldAboveCP[1].toString();
       _stocksHeldAboveCP.replaceRange(0, 1, [0]);
       _stoocksBoughtSoldQtyAboveCp.replaceRange(0, 1, [tempSb]);
+    } else if ((_stocksHeldAboveCP.first -
+            double.parse(_stoocksBoughtSoldQtyAboveCp.first)) <
+        0) {
+      final lastStockHeldValue = _stocksHeldAboveCP.first;
+      _stocksHeldAboveCP.first = 0;
+      _stocksHeldAboveCP[1] += lastStockHeldValue;
+      _stoocksBoughtSoldQtyAboveCp.first = _stocksHeldAboveCP[1].toString();
     }
     final lastLLV = _ladderLinesValueBelowCP.last;
     final result = lastLLV - minimumPrice;

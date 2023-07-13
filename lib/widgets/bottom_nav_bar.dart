@@ -11,12 +11,13 @@ class BottomNavigationbar extends StatefulWidget {
 
   final bool enableBackButton;
   final bool enableMenuButton;
-  const BottomNavigationbar({
-    super.key,
-    this.switchIndex,
-    this.enableBackButton = false,
-    this.enableMenuButton = true,
-  });
+  final int goToIndex;
+  const BottomNavigationbar(
+      {super.key,
+      this.switchIndex,
+      this.enableBackButton = false,
+      this.enableMenuButton = true,
+      this.goToIndex = 0});
 
   @override
   State<BottomNavigationbar> createState() => _BottomNavigationbarState();
@@ -40,6 +41,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
           enableBackButton: false,
           enableMenuButton: true,
           updateIndex: _onItemTapped,
+          goToIndex: widget.goToIndex,
         )
         // FinalPage(
         //   updateIndex: _onItemTapped,
