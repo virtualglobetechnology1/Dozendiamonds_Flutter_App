@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../models/api_models/delete_ladder_request.dart';
 import '../models/ladder_list_model.dart';
-import '../screens/new_screens/main_page.dart';
+import 'bottom_nav_bar.dart';
 
 // ignore: must_be_immutable
 class LadderTab extends StatefulWidget {
@@ -34,10 +34,11 @@ class _LadderTabState extends State<LadderTab> {
         ladId: ladderId,
       ));
       Navigator.of(context).pushReplacement(MaterialPageRoute(
-        builder: (context) => MainPage(
+        builder: (context) => BottomNavigationbar(
           enableBackButton: false,
           enableMenuButton: true,
-          goT0LadderTab: true,
+          switchIndex: 3,
+          goToIndex: 4,
         ),
       ));
       if (mounted) {
