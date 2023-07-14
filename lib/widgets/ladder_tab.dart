@@ -196,6 +196,11 @@ class _LadderTabState extends State<LadderTab> {
   @override
   void initState() {
     super.initState();
+    if (mounted) {
+      setState(() {
+        widget.ladderlist.clear();
+      });
+    }
     getLadderData();
   }
 
