@@ -162,6 +162,7 @@ class ApiDataProvider {
             "password": getLoginUserRequest.password,
           },
         );
+        print("frmafgsg$payload");
         var response = await http.post(
           url,
           body: payload,
@@ -172,25 +173,16 @@ class ApiDataProvider {
         );
         print("objectrestted: ${response.statusCode}");
         print("object${response.body}");
-        if (response.statusCode == 200) {
-          dynamic apiResponse = jsonDecode(response.body);
-          if (apiResponse["error"] == false) {
-            return LoginUserResponse.fromJson(apiResponse);
-          } else {
-            return LoginUserResponse(
-              data: [],
-              message: apiResponse["message"],
-            );
-          }
-        }
+        dynamic apiResponse = jsonDecode(response.body);
+        return LoginUserResponse.fromJson(apiResponse);
       }
     } catch (e) {
+      print("hello world${e}");
       return LoginUserResponse(
         data: [],
         message: e.toString(),
       );
     }
-    return null;
   }
 
   // Future<GetWebSocketUserLoginResponse?> getWebSocketUserLogin(

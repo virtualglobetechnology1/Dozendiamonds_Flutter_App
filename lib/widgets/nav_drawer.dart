@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/components/helper.dart';
 import 'package:dozen_diamond/screens/login_page.dart';
 import 'package:dozen_diamond/screens/new_screens/support_app_page.dart';
 import 'package:dozen_diamond/screens/wallet.dart';
@@ -8,7 +9,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/custom_colors_light.dart';
 import '../screens/new_screens/about_app_page.dart';
 import '../screens/settings_page.dart';
-import 'bottom_nav_bar.dart';
 
 class NavigationDrawerWidget extends StatefulWidget {
   final Function? updateIndex;
@@ -86,7 +86,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 child: ListTile(
                   onTap: () {
                     Navigator.of(context).pop();
-                    Navigator.pushReplacement(
+                    Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => const Wallet(),
@@ -104,41 +104,41 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                 ),
               ),
-              Container(
-                decoration: const BoxDecoration(
-                  color: Color(0xFF15181F),
-                ),
-                child: ListTile(
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const BottomNavigationbar(
-                          enableBackButton: false,
-                          enableMenuButton: true,
-                          switchIndex: 3,
-                        ),
-                        // MainPage(
-                        //     enableBackButton: true, enableMenuButton: false),
-                      ),
-                    );
-                  },
-                  leading: Image.asset(
-                    "lib/assets/icons/suitcase.png",
-                    width: 25,
-                    color: Colors.white,
-                  ),
-                  title: const Text(
-                    'Holdings',
-                    style: kBodyTextbig,
-                  ),
-                ),
-              ),
+              // Container(
+              //   decoration: const BoxDecoration(
+              //     color: Color(0xFF15181F),
+              //   ),
+              //   child: ListTile(
+              //     onTap: () {
+              //       Navigator.of(context).pop();
+              //       Navigator.pushReplacement(
+              //         context,
+              //         MaterialPageRoute(
+              //           builder: (context) => const BottomNavigationbar(
+              //             enableBackButton: false,
+              //             enableMenuButton: true,
+              //             switchIndex: 3,
+              //           ),
+              //           // MainPage(
+              //           //     enableBackButton: true, enableMenuButton: false),
+              //         ),
+              //       );
+              //     },
+              //     leading: Image.asset(
+              //       "lib/assets/icons/suitcase.png",
+              //       width: 25,
+              //       color: Colors.white,
+              //     ),
+              //     title: const Text(
+              //       'Holdings',
+              //       style: kBodyTextbig,
+              //     ),
+              //   ),
+              // ),
               InkWell(
                 onTap: () {
                   Navigator.of(context).pop();
-                  Navigator.of(context).pushReplacement(
+                  Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (context) => const SettingPage(),
                     ),
@@ -166,7 +166,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 ),
                 child: ListTile(
                   onTap: () {
-                    Navigator.of(context).pushReplacement(MaterialPageRoute(
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(MaterialPageRoute(
                       builder: (context) {
                         return SupportAppPage(
                           updateIndex: widget.updateIndex,
@@ -192,7 +193,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 ),
                 child: ListTile(
                   onTap: () {
-                    Navigator.of(context).pushReplacement(MaterialPageRoute(
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(MaterialPageRoute(
                       builder: (context) {
                         return SupportAppPage(
                           title: 'Support',
@@ -218,7 +220,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 ),
                 child: ListTile(
                   onTap: () {
-                    Navigator.of(context).pushReplacement(MaterialPageRoute(
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(MaterialPageRoute(
                       builder: (context) {
                         return const AboutAppPage(
                           title: 'About',
@@ -243,18 +246,19 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 ),
                 child: ListTile(
                   onTap: () {
-                    Navigator.of(context).pop();
-                    SharedPreferences.getInstance().then((value) async {
-                      await value.remove("reg_id");
-                      await value.remove("reg_user");
-                      if (mounted) {
+                    showCustomAlertDialogFromHelper(
+                        context, "Are you sure you want to logout", () {
+                      SharedPreferences.getInstance().then((value) async {
+                        await value.remove("reg_id");
+                        await value.remove("reg_user");
+                        Navigator.of(context).pop();
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
                             builder: (context) => const LoginPage(),
                           ),
                         );
-                      }
+                      });
                     });
                   },
                   leading: Image.asset(

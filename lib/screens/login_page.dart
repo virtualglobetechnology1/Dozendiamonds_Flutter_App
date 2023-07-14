@@ -140,7 +140,7 @@ class _LoginPageState extends State<LoginPage> {
     String? Function(String?)? validator,
     String? label,
     required bool isHidden,
-    required Widget icon,
+    Widget? icon,
     required void Function()? onPressed,
     required TextEditingController controllerName,
     required IconData iconName,
@@ -162,10 +162,12 @@ class _LoginPageState extends State<LoginPage> {
         autovalidateMode: autovalidateMode,
         decoration: InputDecoration(
           suffixIconColor: Colors.white,
-          suffixIcon: IconButton(
-            onPressed: onPressed,
-            icon: icon,
-          ),
+          suffixIcon: icon == null
+              ? null
+              : IconButton(
+                  onPressed: onPressed,
+                  icon: icon,
+                ),
           prefixIcon: Padding(
             padding: const EdgeInsets.all(17),
             child: Icon(iconName, color: Colors.white),
@@ -298,7 +300,6 @@ class _LoginPageState extends State<LoginPage> {
                                       isHidden: _isObscure1,
                                       autovalidateMode:
                                           AutovalidateMode.onUserInteraction,
-                                      icon: const SizedBox(),
                                       onPressed: () {},
                                       label: 'Email',
                                       hintText: "Enter your email address",

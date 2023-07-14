@@ -1,8 +1,7 @@
-import 'package:dozen_diamond/widgets/custom_home_app_bar.dart';
+import 'package:dozen_diamond/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 
 import '../widgets/bottom_nav_bar.dart';
-import '../widgets/nav_drawer.dart';
 import '../widgets/withdrawal_option.dart';
 
 class Wallet extends StatefulWidget {
@@ -14,20 +13,20 @@ class Wallet extends StatefulWidget {
   State<Wallet> createState() => _WalletState();
 }
 
-final GlobalKey<ScaffoldState> _key = GlobalKey();
+// final GlobalKey<ScaffoldState> _key = GlobalKey();
 
 class _WalletState extends State<Wallet> {
-  void _triggerDrawer() {
-    print("object786");
-    _key.currentState!.openDrawer();
-  }
+  // void _triggerDrawer() {
+  //   print("object786");
+  //   _key.currentState!.openDrawer();
+  // }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      key: _key,
+      // key: _key,
       resizeToAvoidBottomInset: false,
-      drawer: const NavigationDrawerWidget(),
+      // drawer: const NavigationDrawerWidget(),
       body: SafeArea(
         child: Stack(
           children: [
@@ -172,9 +171,7 @@ class _WalletState extends State<Wallet> {
                 ],
               ),
             ),
-            CustomHomePageAppBar(
-              leadingAction: _triggerDrawer,
-            )
+            CustomAppBar()
           ],
         ),
       ),
