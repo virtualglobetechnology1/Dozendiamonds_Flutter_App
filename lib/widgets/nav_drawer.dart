@@ -1,6 +1,5 @@
 import 'package:dozen_diamond/components/helper.dart';
 import 'package:dozen_diamond/screens/login_page.dart';
-import 'package:dozen_diamond/screens/new_screens/main_page.dart';
 import 'package:dozen_diamond/screens/new_screens/support_app_page.dart';
 import 'package:dozen_diamond/screens/wallet.dart';
 import 'package:flutter/material.dart';
@@ -68,7 +67,18 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 decoration: const BoxDecoration(
                   color: Color(0xFF15181F),
                 ),
-                child: const ListTile(
+                child: ListTile(
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) {
+                        return SupportAppPage(
+                          updateIndex: widget.updateIndex,
+                          title: 'Profile',
+                        );
+                      },
+                    ));
+                  },
                   leading: Icon(
                     FontAwesomeIcons.solidUser,
                     size: 25,
@@ -105,37 +115,37 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                 ),
               ),
-              Container(
-                decoration: const BoxDecoration(
-                  color: Color(0xFF15181F),
-                ),
-                child: ListTile(
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const MainPage(
-                          enableBackButton: true,
-                          enableMenuButton: false,
-                          goT0LadderTab: true,
-                        ),
-                        // MainPage(
-                        //     enableBackButton: true, enableMenuButton: false),
-                      ),
-                    );
-                  },
-                  leading: Image.asset(
-                    "lib/assets/icons/suitcase.png",
-                    width: 25,
-                    color: Colors.white,
-                  ),
-                  title: const Text(
-                    'Holdings',
-                    style: kBodyTextbig,
-                  ),
-                ),
-              ),
+              // Container(
+              //   decoration: const BoxDecoration(
+              //     color: Color(0xFF15181F),
+              //   ),
+              //   child: ListTile(
+              //     onTap: () {
+              //       Navigator.of(context).pop();
+              //       Navigator.pushReplacement(
+              //         context,
+              //         MaterialPageRoute(
+              //           builder: (context) => const MainPage(
+              //             enableBackButton: true,
+              //             enableMenuButton: false,
+              //             goT0LadderTab: true,
+              //           ),
+              //           // MainPage(
+              //           //     enableBackButton: true, enableMenuButton: false),
+              //         ),
+              //       );
+              //     },
+              //     leading: Image.asset(
+              //       "lib/assets/icons/suitcase.png",
+              //       width: 25,
+              //       color: Colors.white,
+              //     ),
+              //     title: const Text(
+              //       'Holdings',
+              //       style: kBodyTextbig,
+              //     ),
+              //   ),
+              // ),
               InkWell(
                 onTap: () {
                   Navigator.of(context).pop();
