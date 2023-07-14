@@ -1488,7 +1488,7 @@ class _MainPageState extends State<MainPage>
                           const ActivityTab(),
                           LadderTab(
                             initiallyExpanded: widget.initiallyExpanded,
-                            ladderlist: [],
+                            ladderlist: ladderlist,
                           ),
                           // const FavoriteTab()
                         ],
