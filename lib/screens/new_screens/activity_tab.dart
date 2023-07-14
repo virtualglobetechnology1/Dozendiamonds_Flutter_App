@@ -26,6 +26,16 @@ class _ActivityTabState extends State<ActivityTab> {
     //   });
     // });
     ApiDataProvider().getNewUserActivity().then((res) {
+      if (res?.status == true && res?.data != null) {
+        if (res!.data!.isEmpty) {
+          if (mounted) {
+            setState(() {
+              isError = true;
+            });
+          }
+          return;
+        }
+      }
       setState(() {
         getUserNewActivityResponse = res;
       });
@@ -436,13 +446,10 @@ class _ActivityTabState extends State<ActivityTab> {
         // getUserNewActivityResponse?.data?.length == 0 ||
         //         getUserNewActivityResponse?.data == null
 
-        getUserNewActivityResponse?.data?.isEmpty ?? false
+        getUserNewActivityResponse?.data?.isEmpty ?? true
             ? Center(
-                child: !isError
-                    ? const Text(
-                        "No Data Available",
-                        style: TextStyle(color: Colors.white),
-                      )
+                child: isError
+                    ? const Text("No Data Available")
                     : const CircularProgressIndicator(),
               )
             : ListView.separated(

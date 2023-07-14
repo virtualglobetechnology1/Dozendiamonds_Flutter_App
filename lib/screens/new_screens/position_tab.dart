@@ -22,6 +22,16 @@ class _PositionsTabState extends State<PositionsTab> {
 
   void getAll() async {
     await ApiDataProvider().getAllPosition().then((res) {
+      if (res?.status == true && res?.data != null) {
+        if (res!.data!.isEmpty) {
+          if (mounted) {
+            setState(() {
+              isError = true;
+            });
+          }
+          return;
+        }
+      }
       setState(() {
         getAllPositionResponse = res;
       });
@@ -66,9 +76,9 @@ class _PositionsTabState extends State<PositionsTab> {
 
   @override
   Widget build(BuildContext context) {
-    return getAllPositionResponse?.data?.isEmpty ?? false
+    return getAllPositionResponse?.data?.isEmpty ?? true
         ? Center(
-            child: !isError
+            child: isError
                 ? const Text("No Data Available")
                 : const CircularProgressIndicator(),
           )

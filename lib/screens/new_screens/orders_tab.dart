@@ -21,6 +21,16 @@ class _OrdersTabState extends State<OrdersTab> {
 
   void getAll() async {
     await ApiDataProvider().getAllStockOrderList().then((res) {
+      if (res?.status == true && res?.data != null) {
+        if (res!.data!.isEmpty) {
+          if (mounted) {
+            setState(() {
+              isError = true;
+            });
+          }
+          return;
+        }
+      }
       setState(() {
         getAllStockOrderListResponse = res;
       });
@@ -87,9 +97,9 @@ class _OrdersTabState extends State<OrdersTab> {
 
   @override
   Widget build(BuildContext context) {
-    return getAllStockOrderListResponse?.data?.isEmpty ?? false
+    return getAllStockOrderListResponse?.data?.isEmpty ?? true
         ? Center(
-            child: !isError
+            child: isError
                 ? const Text("No Data Available")
                 : const CircularProgressIndicator(),
           )

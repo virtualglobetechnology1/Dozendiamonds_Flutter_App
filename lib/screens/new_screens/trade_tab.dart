@@ -19,6 +19,16 @@ class _TradesTabState extends State<TradesTab> {
   void initState() {
     super.initState();
     ApiDataProvider().getAllExecutedTradeList().then((res) {
+      if (res?.status == true && res?.data != null) {
+        if (res!.data!.isEmpty) {
+          if (mounted) {
+            setState(() {
+              isError = true;
+            });
+          }
+          return;
+        }
+      }
       setState(() {
         getAllExecutedTradeListResponse = res;
       });
@@ -35,9 +45,9 @@ class _TradesTabState extends State<TradesTab> {
     return
         // getAllExecutedTradeListResponse?.data?.length == 0 ||
         //         getAllExecutedTradeListResponse?.data == null
-        getAllExecutedTradeListResponse?.data?.isEmpty ?? false
+        getAllExecutedTradeListResponse?.data?.isEmpty ?? true
             ? Center(
-                child: !isError
+                child: isError
                     ? const Text(
                         "No Data Available",
                         style: TextStyle(color: Colors.white),
