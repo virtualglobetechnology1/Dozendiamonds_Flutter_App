@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
+import 'package:dozen_diamond/components/helper.dart';
 import 'package:dozen_diamond/models/api_models/get_updated_laddder_status_request.dart';
 import 'package:dozen_diamond/models/api_models/update_ladder_request.dart';
 import 'package:dozen_diamond/widgets/edit_recommended_dialog1.dart';
@@ -1027,33 +1028,38 @@ class _LadderTabState extends State<LadderTab> {
                                                 style: ElevatedButton.styleFrom(
                                                     backgroundColor:
                                                         Colors.red),
-                                                onPressed: () async {
-                                                  await ApiDataProvider()
-                                                      .getUpdatedLadderStatus(
-                                                    GetUpdatedLadderStatusRequest(
-                                                      ladLadderName: ((widget.ladderlist[
-                                                                          index]
-                                                                      ["Data"]
-                                                                  as List)[i]
-                                                              as LadderListModel)
-                                                          .ladName,
-                                                      ladId: ((widget.ladderlist[
-                                                                          index]
-                                                                      ["Data"]
-                                                                  as List)[i]
-                                                              as LadderListModel)
-                                                          .ladderId,
-                                                      ladStatus: "INACTIVE",
-                                                      ladStockName: ((widget.ladderlist[
-                                                                          index]
-                                                                      ["Data"]
-                                                                  as List)[i]
-                                                              as LadderListModel)
-                                                          .ladStockName,
-                                                    ),
-                                                  )
-                                                      .then((res) {
-                                                    updateLadderData();
+                                                onPressed: () {
+                                                  showCustomAlertDialogFromHelper(
+                                                      context,
+                                                      "Are you sure you want to deactivate the ladder\nAll your stocks would be sold\n\n*Current Price: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).currentPrice}",
+                                                      () async {
+                                                    await ApiDataProvider()
+                                                        .getUpdatedLadderStatus(
+                                                      GetUpdatedLadderStatusRequest(
+                                                        ladLadderName: ((widget.ladderlist[
+                                                                            index]
+                                                                        ["Data"]
+                                                                    as List)[i]
+                                                                as LadderListModel)
+                                                            .ladName,
+                                                        ladId: ((widget.ladderlist[
+                                                                            index]
+                                                                        ["Data"]
+                                                                    as List)[i]
+                                                                as LadderListModel)
+                                                            .ladderId,
+                                                        ladStatus: "INACTIVE",
+                                                        ladStockName: ((widget.ladderlist[
+                                                                            index]
+                                                                        ["Data"]
+                                                                    as List)[i]
+                                                                as LadderListModel)
+                                                            .ladStockName,
+                                                      ),
+                                                    )
+                                                        .then((res) {
+                                                      updateLadderData();
+                                                    });
                                                   });
                                                 },
                                                 child: const Text(
