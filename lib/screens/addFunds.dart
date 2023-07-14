@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../core/custom_colors_light.dart';
+import '../widgets/bottom_nav_bar.dart';
 import '../widgets/custom_home_app_bar.dart';
 import '../widgets/nav_drawer.dart';
-import 'new_screens/main_page.dart';
 
 class AddFunds extends StatefulWidget {
   final Function updateIndex;
@@ -38,14 +38,15 @@ class _AddFundsState extends State<AddFunds> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
           final result = await Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const MainPage(
-                enableBackButton: true,
-                enableMenuButton: false,
-              ),
-            ),
-          );
+              context,
+              MaterialPageRoute(
+                builder: (context) => BottomNavigationbar(
+                  enableBackButton: false,
+                  enableMenuButton: true,
+                  switchIndex: 3,
+                  goToIndex: 4,
+                ),
+              ));
           if (result == "Home") {
             widget.updateIndex(0, displayFilterDialogInPortfolioPage: false);
           }
