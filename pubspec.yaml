@@ -69,10 +69,10 @@ dev_dependencies:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "lib/assets/app_icon.png"
+  image_path: "lib/assets/logos/dozendiamond_logo1.png"
   min_sdk_android: 21
   remove_alpha_ios: true
-  adaptive_icon_foreground: "lib/assets/app_icon.png"
+  adaptive_icon_foreground: "lib/assets/logos/dozendiamond_logo1.png"
   adaptive_icon_background: "#000000"
 
   # The "flutter_lints" package below contains a set of recommended lints to
@@ -94,6 +94,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - lib/assets/images/home_bg1.png
+    - lib/assets/logos/dozendiamond_logo.png
     - lib/assets/flags1/
     - lib/assets/images/11104.jpg
     - lib/assets/images/animatedtrade.gif

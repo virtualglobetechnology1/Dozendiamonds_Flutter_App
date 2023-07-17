@@ -231,9 +231,9 @@ class _SearchPageState extends State<SearchPage> {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: TextField(
-                  inputFormatters: [
-                    FilteringTextInputFormatter.deny(RegExp(r'\s')),
-                  ],
+                  // inputFormatters: [
+                  //   FilteringTextInputFormatter.deny(RegExp(r'\s')),
+                  // ],
                   onChanged: (value) {
                     currentPage = 0;
                     searchingStocKByName(currentPage,

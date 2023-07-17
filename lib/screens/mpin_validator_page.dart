@@ -102,7 +102,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
                         width: 280,
                         height: 150,
                         child: Image.asset(
-                          "lib/assets/logos/logo.png",
+                          "lib/assets/logos/dozendiamond_logo.png",
                           fit: BoxFit.contain,
                           errorBuilder: (context, error, stackTrace) {
                             return Container(

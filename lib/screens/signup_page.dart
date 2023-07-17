@@ -972,7 +972,7 @@ class _SingUpPageState extends State<SignUpPage> {
         title: ClipRRect(
           borderRadius: BorderRadius.circular(9.9),
           child: Image.asset(
-            "lib/assets/logos/appBarLogo.png",
+            "lib/assets/logos/dozendiamond_logo.png",
             fit: BoxFit.contain,
             height: MediaQuery.of(context).size.height * 0.055,
             width: MediaQuery.of(context).size.width * 0.65,
