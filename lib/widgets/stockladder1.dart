@@ -51,6 +51,8 @@ class _StockLadder1State extends State<StockLadder1> {
   void initState() {
     super.initState();
     widget.updateScrollToCpCellFunction(scrollToCurrentPriceCell);
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => scrollToCurrentPriceCell());
   }
 
   void scrollToCurrentPriceCell() {
