@@ -24,7 +24,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
       setState(() {
         getUserAccountDetails = res;
       });
-      print("kitab: ${getUserAccountDetails?.data?.usrAccuntBalance}");
+      print("kitab: ${getUserAccountDetails?.data?.usrAccuntTca}");
     });
   }
 
