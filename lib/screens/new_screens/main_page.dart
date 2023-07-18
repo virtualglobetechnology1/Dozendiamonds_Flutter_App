@@ -438,15 +438,16 @@ class _MainPageState extends State<MainPage>
                   ));
                 }
               }
-              ladderlist.add(
-                {
-                  "Title": i.stockName,
-                  "SelectedFilterOption": "both",
-                  "Data": ladderListData,
-                },
-              );
+              setState(() {
+                ladderlist.add(
+                  {
+                    "Title": i.stockName,
+                    "SelectedFilterOption": "both",
+                    "Data": ladderListData,
+                  },
+                );
+              });
             }
-
             return true;
           } else {
             return false;
