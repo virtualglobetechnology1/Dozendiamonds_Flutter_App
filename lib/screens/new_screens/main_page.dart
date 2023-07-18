@@ -362,19 +362,19 @@ class _MainPageState extends State<MainPage>
                         : "Active Ladder",
                     subTitle: j.ladLadderName.toString(),
                     trailingcolor: Colors.green,
-                    allocatedCash: 70000.00,
-                    cashForladder: 10000.00,
+                    allocatedCash: j.ladAllowcatedCash ?? 0.0,
+                    cashForladder: j.ladCash ?? 0.0,
                     currentPrice: j.ladInitialPurchasePrice ?? 0.0,
                     defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
                     iBq: j.ladInitialBuyQuantity ?? 0,
-                    initialPurchaseCost: 46800.00,
-                    maxPurchaseCost: 69800.00,
+                    initialPurchaseCost: j.ladInitialPurchaseCost ?? 0.0,
+                    maxPurchaseCost: j.ladMaxPurchaseCost ?? 0.0,
                     minimumPrice: j.ladMinimumPrice ?? 0.0,
                     targetPrice: j.ladTargetPrice ?? 0.0,
+                    stepSize: j.ladStepSize ?? 0.0,
                     reinvestProfit: j.ladReinvestProfit ?? false,
                     isVisible: false,
                     marketOrder: j.ladMarketOrder ?? false,
-                    stepSize: j.ladStepSize ?? 0.0,
                     tradePrice: j.ladInitialPurchasePrice ?? 0.0,
                   ));
                 }
@@ -402,52 +402,51 @@ class _MainPageState extends State<MainPage>
       ApiDataProvider().getLadder().then((res) {
         if (mounted) {
           if (res?.status == true && res?.data != null) {
-            setState(() {
-              for (var i in res!.data!) {
-                List<LadderListModel> ladderListData = [];
-                if (i.ladderData != null) {
-                  for (var j in i.ladderData!) {
-                    ladderListData.add(LadderListModel(
-                      initialPurchasePrice: j.ladInitialPurchasePrice ?? 0.0,
-                      ladCostForAllStock: j.ladCostForAllStock ?? 0.0,
-                      ladCostForNewStock: j.ladCostForNewStock ?? 0.0,
-                      ladName: j.ladLadderName.toString(),
-                      ladStockName: j.ladStockName.toString(),
-                      stockBoughtAfterInitialPurchase:
-                          j.ladStocksBoughtAfterInitalPurchase ?? 0.0,
-                      ladderId: j.ladId ?? 0,
-                      title: j.ladStockName.toString(),
-                      status: j.ladStatus.toString() == "INACTIVE"
-                          ? "Inactive Ladder"
-                          : "Active Ladder",
-                      subTitle: j.ladLadderName.toString(),
-                      trailingcolor: Colors.green,
-                      allocatedCash: 70000.00,
-                      cashForladder: 10000.00,
-                      currentPrice: j.ladInitialPurchasePrice ?? 0.0,
-                      defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
-                      iBq: j.ladInitialBuyQuantity ?? 0,
-                      initialPurchaseCost: 46800.00,
-                      maxPurchaseCost: 69800.00,
-                      minimumPrice: j.ladMinimumPrice ?? 0.0,
-                      targetPrice: j.ladTargetPrice ?? 0.0,
-                      reinvestProfit: j.ladReinvestProfit ?? false,
-                      isVisible: false,
-                      marketOrder: j.ladMarketOrder ?? false,
-                      stepSize: j.ladStepSize ?? 0.0,
-                      tradePrice: j.ladInitialPurchasePrice ?? 0.0,
-                    ));
-                  }
+            for (var i in res!.data!) {
+              List<LadderListModel> ladderListData = [];
+              if (i.ladderData != null) {
+                for (var j in i.ladderData!) {
+                  ladderListData.add(LadderListModel(
+                    initialPurchasePrice: j.ladInitialPurchasePrice ?? 0.0,
+                    ladCostForAllStock: j.ladCostForAllStock ?? 0.0,
+                    ladCostForNewStock: j.ladCostForNewStock ?? 0.0,
+                    ladName: j.ladLadderName.toString(),
+                    ladStockName: j.ladStockName.toString(),
+                    stockBoughtAfterInitialPurchase:
+                        j.ladStocksBoughtAfterInitalPurchase ?? 0.0,
+                    ladderId: j.ladId ?? 0,
+                    title: j.ladStockName.toString(),
+                    status: j.ladStatus.toString() == "INACTIVE"
+                        ? "Inactive Ladder"
+                        : "Active Ladder",
+                    subTitle: j.ladLadderName.toString(),
+                    trailingcolor: Colors.green,
+                    allocatedCash: j.ladAllowcatedCash ?? 0.0,
+                    cashForladder: j.ladCash ?? 0.0,
+                    currentPrice: j.ladInitialPurchasePrice ?? 0.0,
+                    defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
+                    iBq: j.ladInitialBuyQuantity ?? 0,
+                    initialPurchaseCost: j.ladInitialPurchaseCost ?? 0.0,
+                    maxPurchaseCost: j.ladMaxPurchaseCost ?? 0.0,
+                    minimumPrice: j.ladMinimumPrice ?? 0.0,
+                    targetPrice: j.ladTargetPrice ?? 0.0,
+                    stepSize: j.ladStepSize ?? 0.0,
+                    reinvestProfit: j.ladReinvestProfit ?? false,
+                    isVisible: false,
+                    marketOrder: j.ladMarketOrder ?? false,
+                    tradePrice: j.ladInitialPurchasePrice ?? 0.0,
+                  ));
                 }
-                ladderlist.add(
-                  {
-                    "Title": i.stockName,
-                    "SelectedFilterOption": "both",
-                    "Data": ladderListData,
-                  },
-                );
               }
-            });
+              ladderlist.add(
+                {
+                  "Title": i.stockName,
+                  "SelectedFilterOption": "both",
+                  "Data": ladderListData,
+                },
+              );
+            }
+
             return true;
           } else {
             return false;
@@ -582,7 +581,7 @@ class _MainPageState extends State<MainPage>
     bool ladderLoaded = await initialGetLadderData();
     if (ladderLoaded) {
       setState(() {
-        ladderDataNotLoaded = true;
+        ladderDataNotLoaded = false;
       });
     }
     _onItemTapped(widget.goToIndex);

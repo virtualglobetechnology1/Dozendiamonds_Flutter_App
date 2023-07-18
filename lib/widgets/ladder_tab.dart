@@ -78,36 +78,38 @@ class _LadderTabState extends State<LadderTab> {
           List<LadderListModel> ladderListData = [];
           if (i.ladderData != null) {
             for (var j in i.ladderData!) {
-              ladderListData.add(LadderListModel(
-                initialPurchasePrice: j.ladInitialPurchasePrice ?? 0.0,
-                ladCostForAllStock: j.ladCostForAllStock ?? 0.0,
-                ladCostForNewStock: j.ladCostForNewStock ?? 0.0,
-                ladName: j.ladLadderName.toString(),
-                ladStockName: j.ladStockName.toString(),
-                stockBoughtAfterInitialPurchase:
-                    j.ladStocksBoughtAfterInitalPurchase ?? 0.0,
-                ladderId: j.ladId ?? 0,
-                title: j.ladStockName.toString(),
-                status: j.ladStatus.toString() == "INACTIVE"
-                    ? "Inactive Ladder"
-                    : "Active Ladder",
-                subTitle: j.ladLadderName.toString(),
-                trailingcolor: Colors.green,
-                allocatedCash: j.ladAllowcatedCash ?? 0.0,
-                cashForladder: j.ladCash ?? 0.0,
-                currentPrice: j.ladInitialPurchasePrice ?? 0.0,
-                defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
-                iBq: j.ladInitialBuyQuantity ?? 0,
-                initialPurchaseCost: j.ladInitialPurchaseCost ?? 0.0,
-                maxPurchaseCost: j.ladMaxPurchaseCost ?? 0.0,
-                minimumPrice: j.ladMinimumPrice ?? 0.0,
-                targetPrice: j.ladTargetPrice ?? 0.0,
-                stepSize: j.ladStepSize ?? 0.0,
-                reinvestProfit: j.ladReinvestProfit ?? false,
-                isVisible: false,
-                marketOrder: j.ladMarketOrder ?? false,
-                tradePrice: j.ladInitialPurchasePrice ?? 0.0,
-              ));
+              setState(() {
+                ladderListData.add(LadderListModel(
+                  initialPurchasePrice: j.ladInitialPurchasePrice ?? 0.0,
+                  ladCostForAllStock: j.ladCostForAllStock ?? 0.0,
+                  ladCostForNewStock: j.ladCostForNewStock ?? 0.0,
+                  ladName: j.ladLadderName.toString(),
+                  ladStockName: j.ladStockName.toString(),
+                  stockBoughtAfterInitialPurchase:
+                      j.ladStocksBoughtAfterInitalPurchase ?? 0.0,
+                  ladderId: j.ladId ?? 0,
+                  title: j.ladStockName.toString(),
+                  status: j.ladStatus.toString() == "INACTIVE"
+                      ? "Inactive Ladder"
+                      : "Active Ladder",
+                  subTitle: j.ladLadderName.toString(),
+                  trailingcolor: Colors.green,
+                  allocatedCash: j.ladAllowcatedCash ?? 0.0,
+                  cashForladder: j.ladCash ?? 0.0,
+                  currentPrice: j.ladInitialPurchasePrice ?? 0.0,
+                  defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
+                  iBq: j.ladInitialBuyQuantity ?? 0,
+                  initialPurchaseCost: j.ladInitialPurchaseCost ?? 0.0,
+                  maxPurchaseCost: j.ladMaxPurchaseCost ?? 0.0,
+                  minimumPrice: j.ladMinimumPrice ?? 0.0,
+                  targetPrice: j.ladTargetPrice ?? 0.0,
+                  stepSize: j.ladStepSize ?? 0.0,
+                  reinvestProfit: j.ladReinvestProfit ?? false,
+                  isVisible: false,
+                  marketOrder: j.ladMarketOrder ?? false,
+                  tradePrice: j.ladInitialPurchasePrice ?? 0.0,
+                ));
+              });
             }
           }
           if (mounted) {
