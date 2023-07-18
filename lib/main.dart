@@ -80,7 +80,10 @@ class _MyAppState extends State<MyApp> {
           primarySwatch: Colors.blue,
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        home: const LoginPage(),
+        routes: {
+          "/": (context) => LoginPage(),
+        },
+        // home: const LoginPage(),
       ),
     );
   }

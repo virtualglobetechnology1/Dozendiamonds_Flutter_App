@@ -137,12 +137,10 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       final tempSb = _stocksHeldAboveCP[1].toString();
       _stocksHeldAboveCP.replaceRange(0, 1, [0]);
       _stoocksBoughtSoldQtyAboveCp.replaceRange(0, 1, [tempSb]);
-    } else if ((_stocksHeldAboveCP.first -
-            double.parse(_stoocksBoughtSoldQtyAboveCp.first)) <
-        0) {
-      final lastStockHeldValue = _stocksHeldAboveCP.first;
+    } else if ((_stocksHeldAboveCP.first != 0 &&
+        _stocksHeldAboveCP.first <
+            double.parse(_stoocksBoughtSoldQtyAboveCp.first))) {
       _stocksHeldAboveCP.first = 0;
-      _stocksHeldAboveCP[1] += lastStockHeldValue;
       _stoocksBoughtSoldQtyAboveCp.first = _stocksHeldAboveCP[1].toString();
     }
     final lastLLV = _ladderLinesValueBelowCP.last;

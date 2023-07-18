@@ -263,12 +263,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         await value.remove("reg_id");
                         await value.remove("reg_user");
                         Navigator.of(context).pop();
-                        Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const LoginPage(),
-                          ),
-                        );
+                        Navigator.of(context).pushNamedAndRemoveUntil(
+                            '/', (Route<dynamic> route) => false);
                       });
                     });
                   },
