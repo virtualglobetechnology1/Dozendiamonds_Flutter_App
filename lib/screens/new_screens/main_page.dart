@@ -1478,7 +1478,7 @@ class _MainPageState extends State<MainPage>
                     Expanded(
                       child: TabBarView(
                         controller: _tabController,
-                        physics: const BouncingScrollPhysics(),
+                        physics: NeverScrollableScrollPhysics(),
                         dragStartBehavior: DragStartBehavior.down,
                         children: [
                           const TradesTab(),

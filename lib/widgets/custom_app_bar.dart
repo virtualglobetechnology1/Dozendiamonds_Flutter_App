@@ -34,7 +34,7 @@ class _CustomAppBarState extends State<CustomAppBar> {
       setState(() {
         getUserAccountDetails = res;
       });
-      print("kitab: ${getUserAccountDetails?.data?.usrAccuntBalance}");
+      print("kitab: ${getUserAccountDetails?.data?.usrAccuntTca}");
     });
   }
 
