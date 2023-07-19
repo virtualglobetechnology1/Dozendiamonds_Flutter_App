@@ -60,7 +60,7 @@ class _MainPageState extends State<MainPage>
 
   bool isError = false;
   bool isColor = false;
-
+  VoidCallback? _getLadderDataRequest;
   String dropdownvalue = 'Sort by Date';
   List<String> list = <String>[
     'Sort by Date',
@@ -74,6 +74,9 @@ class _MainPageState extends State<MainPage>
   late final MainPageModels data;
   Timer? simulationTimmer;
   // bool? tradingStatus;
+  void getLadderDataRequest(VoidCallback fun) {
+    _getLadderDataRequest = fun;
+  }
 
   void _triggerDrawer() {
     print("object786");
@@ -1471,6 +1474,16 @@ class _MainPageState extends State<MainPage>
                         setState(() {
                           _tabController.index = value;
                         });
+                        if (value == 4) {
+                          print('Value: $value');
+                          if (_getLadderDataRequest != null) {
+                            print("get ladder data");
+                            _getLadderDataRequest!();
+                            Future.delayed(const Duration(milliseconds: 100))
+                                .then((value) =>
+                                    setState(_getLadderDataRequest!));
+                          }
+                        }
                       },
                       // isScrollable: true,
                       controller: _tabController,
@@ -1487,9 +1500,9 @@ class _MainPageState extends State<MainPage>
                           const PositionsTab(),
                           const ActivityTab(),
                           LadderTab(
-                            initiallyExpanded: widget.initiallyExpanded,
-                            ladderlist: ladderlist,
-                          ),
+                              initiallyExpanded: widget.initiallyExpanded,
+                              ladderlist: [],
+                              ladderDataRequest: getLadderDataRequest),
                           // const FavoriteTab()
                         ],
                       ),
