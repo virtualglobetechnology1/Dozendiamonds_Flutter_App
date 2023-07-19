@@ -1,0 +1,415 @@
+import 'dart:math';
+
+import 'package:dozen_diamond/Provider/buy_sell_provider.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+
+class LineChartSample4 extends StatefulWidget {
+  final double currentStepSize;
+  final double currentStockPrice;
+  final List<double> ladderLineValuesAboveCp;
+  final List<double> ladderLineValuesBelowCp;
+  final double firstPurchasePrice;
+  final double stepSize;
+  final List<Map<String, Object>> historicalData;
+
+  const LineChartSample4({
+    Key? key,
+    required this.currentStepSize,
+    required this.currentStockPrice,
+    required this.historicalData,
+    required this.ladderLineValuesAboveCp,
+    required this.ladderLineValuesBelowCp,
+    required this.stepSize,
+    required this.firstPurchasePrice,
+  }) : super(key: key);
+
+  @override
+  State<LineChartSample4> createState() => _LineChartSample4State();
+}
+
+const _barWidth = 3.0;
+
+class _LineChartSample4State extends State<LineChartSample4> {
+  final List<double> _historicalData = [];
+  List<FlSpot> flSpotsCurrentStockPrice = [];
+  final List<Color> gradientColors = [
+    Colors.greenAccent,
+    Colors.transparent,
+  ];
+
+  int currentColorIndex = 0;
+  final Map<int, String> yAxisLabels = {};
+
+  final List<double> _ladderLinesValue = [];
+  var _minYValue = 0.0;
+  var _maxYValue = 0.0;
+
+  final List<Color> _lineColors = [
+    Colors.brown,
+    Colors.blue,
+    Colors.purple,
+    Colors.amber,
+    Colors.pink,
+    Colors.orange,
+    Colors.indigo,
+    Colors.lime,
+    Colors.cyan,
+  ];
+
+  final List<Color> _dotColors = [];
+  final List<Color> _strokeColor = [];
+
+  LineChartBarData _lineChartBarData(double valueY,
+      {bool isCurrentValue = false}) {
+    if (currentColorIndex < _lineColors.length - 1) {
+      currentColorIndex++;
+    } else {
+      currentColorIndex = 0;
+    }
+    return LineChartBarData(
+      isCurved: false,
+      color: isCurrentValue ? Colors.green : _lineColors[currentColorIndex],
+      barWidth: _barWidth,
+      dashArray: isCurrentValue ? [6, 6] : null,
+      dotData: FlDotData(show: false),
+      isStrokeCapRound: true,
+      spots: [
+        for (var i = 0; i < _historicalData.length; i++)
+          FlSpot(i.toDouble() + 1, valueY)
+      ],
+    );
+  }
+
+  LineChartBarData _lineChartBarDatashowDots(List<FlSpot> dotSpots) {
+    if (currentColorIndex < _lineColors.length - 1) {
+      currentColorIndex++;
+    } else {
+      currentColorIndex = 0;
+    }
+    _dotColors.clear();
+    _strokeColor.clear();
+    var totalBuyCost = 0.0;
+    var totalSellCost = 0.0;
+    for (var i = 0; i < flSpotsCurrentStockPrice.length; i++) {
+      if (i - 1 >= 0) {
+        if (flSpotsCurrentStockPrice[i].y < flSpotsCurrentStockPrice[i - 1].y) {
+          _dotColors.add(Colors.blue);
+          _strokeColor.add(Colors.white);
+          totalBuyCost += flSpotsCurrentStockPrice[i].y;
+        } else {
+          _dotColors.add(Colors.red);
+          _strokeColor.add(Colors.white);
+          totalSellCost += flSpotsCurrentStockPrice[i].y;
+        }
+      } else {
+        _dotColors.add(Colors.blue);
+        _strokeColor.add(Colors.white);
+      }
+    }
+    final pC = totalBuyCost - totalSellCost;
+    Provider.of<BuySellProvider>(context, listen: false).updatePurchaseCost(pC);
+    Provider.of<BuySellProvider>(context, listen: false)
+        .updateFirstBuyingTrade(flSpotsCurrentStockPrice.first.y);
+
+    int buyQty =
+        _dotColors.where((element) => element == Colors.blue).length - 1;
+    int sellQty = _dotColors.where((element) => element == Colors.red).length;
+    Provider.of<BuySellProvider>(context, listen: false)
+        .updateBuySells(buyQty, sellQty);
+    return LineChartBarData(
+      color: Colors.transparent,
+      dotData: FlDotData(
+        show: true,
+        getDotPainter: (spot, percent, barData, index) => FlDotCirclePainter(
+            strokeWidth: index == 0 ? 3 : 2,
+            strokeColor: _strokeColor[index],
+            radius: index == 0 ? 5.0 : 3.5,
+            color: _dotColors[index]),
+      ),
+      spots: dotSpots,
+    );
+  }
+
+  void ladderLineValues() {
+    _historicalData.clear();
+    yAxisLabels.clear();
+    for (var i = 0; i < widget.historicalData.length; i++) {
+      final temp = (widget.historicalData[i]["close"]).toString();
+      final temp1 = double.parse(temp);
+      _historicalData.add(temp1);
+      yAxisLabels[i + 1] = widget.historicalData[i]["date"].toString();
+    }
+    print("musaibrah:$yAxisLabels");
+
+    final maximumHistoricalValue = _historicalData.reduce(max);
+    final manimumHistoricalValue = _historicalData.reduce(min);
+
+    for (var i in widget.ladderLineValuesAboveCp) {
+      if (i <= maximumHistoricalValue) {
+        _ladderLinesValue.add(i);
+      }
+    }
+    for (var i in widget.ladderLineValuesBelowCp) {
+      if (i >= manimumHistoricalValue) {
+        _ladderLinesValue.add(i);
+      }
+    }
+    final firstLadderValue = _ladderLinesValue.first;
+    final lastLadderValue = _ladderLinesValue.last;
+
+    _maxYValue = firstLadderValue + widget.stepSize;
+    _minYValue = lastLadderValue - widget.stepSize;
+    // for (var i in _ladderLinesValue) {
+    // }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    ladderLineValues();
+  }
+
+  LineChartData mainData() {
+    List<Map<String, dynamic>> tempList = [];
+    for (var i = 0; i < _historicalData.length; i++) {
+      if (i + 1 < _historicalData.length) {
+        if (_historicalData[i] < widget.currentStockPrice &&
+            _historicalData[i + 1] >= widget.currentStockPrice) {
+          tempList.add({
+            "x1": i + 1,
+            "y1": _historicalData[i],
+            "x2": i + 2,
+            "y2": _historicalData[i + 1],
+            "Y": widget.currentStockPrice
+          });
+        }
+        if (_historicalData[i] > widget.currentStockPrice &&
+            _historicalData[i + 1] <= widget.currentStockPrice) {
+          tempList.add({
+            "x1": i + 1,
+            "y1": _historicalData[i],
+            "x2": i + 2,
+            "y2": _historicalData[i + 1],
+            "Y": widget.currentStockPrice
+          });
+        }
+      }
+    }
+
+    for (var element in _ladderLinesValue) {
+      if (element != widget.currentStockPrice) {
+        for (var i = 0; i < _historicalData.length; i++) {
+          if (i + 1 < _historicalData.length) {
+            if (_historicalData[i] < element &&
+                _historicalData[i + 1] >= element) {
+              tempList.add({
+                "x1": i + 1,
+                "y1": _historicalData[i],
+                "x2": i + 2,
+                "y2": _historicalData[i + 1],
+                "Y": element
+              });
+            }
+            if (_historicalData[i] > element &&
+                _historicalData[i + 1] <= element) {
+              tempList.add({
+                "x1": i + 1,
+                "y1": _historicalData[i],
+                "x2": i + 2,
+                "y2": _historicalData[i + 1],
+                "Y": element
+              });
+            }
+          }
+        }
+      }
+    }
+    for (var i in tempList) {
+      flSpotsCurrentStockPrice.add(
+        FlSpot(
+            i["x1"] +
+                (i["x2"] - i["x1"]) * (i["Y"] - i["y1"]) / (i["y2"] - i["y1"]),
+            i["Y"]),
+      );
+    }
+    flSpotsCurrentStockPrice.sort(
+      (a, b) => a.x.compareTo(b.x),
+    );
+    final List<FlSpot> tempFlSpot = [];
+
+    var tempFlSpotsValue = flSpotsCurrentStockPrice.first.y;
+    tempFlSpot.add(flSpotsCurrentStockPrice.first);
+    for (var i = 0; i < flSpotsCurrentStockPrice.length; i++) {
+      if (tempFlSpotsValue != flSpotsCurrentStockPrice[i].y) {
+        tempFlSpotsValue = flSpotsCurrentStockPrice[i].y;
+        tempFlSpot.add(flSpotsCurrentStockPrice[i]);
+      }
+    }
+
+    flSpotsCurrentStockPrice = tempFlSpot;
+    return LineChartData(
+      minY: _minYValue,
+      maxY: _maxYValue,
+      borderData: FlBorderData(
+        show: true,
+        border: const Border(
+          left: BorderSide(width: 1, color: Color(0xff37434d)),
+          bottom: BorderSide(width: 1, color: Color(0xff37434d)),
+        ),
+      ),
+      titlesData: FlTitlesData(
+        show: true,
+        rightTitles: AxisTitles(
+          sideTitles: SideTitles(showTitles: false),
+        ),
+        topTitles: AxisTitles(
+          sideTitles: SideTitles(showTitles: false),
+        ),
+        bottomTitles: AxisTitles(sideTitles: bottomTitles),
+        leftTitles: AxisTitles(
+          sideTitles: SideTitles(
+            showTitles: true,
+            interval: widget.stepSize,
+            reservedSize: 42.0,
+            getTitlesWidget: (value, meta) {
+              if (value == _minYValue || value == _maxYValue) {
+                return const SizedBox();
+              }
+              return leftTile(value.toStringAsFixed(2));
+            },
+          ),
+        ),
+      ),
+      gridData: FlGridData(
+        show: false,
+        drawVerticalLine: false,
+        getDrawingHorizontalLine: (value) {
+          return FlLine(
+            color: Colors.grey,
+            strokeWidth: 1,
+            dashArray: [4, 4],
+          );
+        },
+      ),
+      lineBarsData: [
+        LineChartBarData(
+          isCurved: false,
+          color: Colors.lightGreenAccent,
+          barWidth: _barWidth,
+          dotData: FlDotData(show: false),
+          isStrokeCapRound: true,
+          spots: [
+            for (var i = 0; i < _historicalData.length; i++)
+              FlSpot(i.toDouble() + 1, _historicalData[i])
+          ],
+        ),
+        _lineChartBarData(widget.currentStockPrice, isCurrentValue: true),
+        for (var i = 0; i < _ladderLinesValue.length; i++)
+          if (_ladderLinesValue[i] != widget.currentStockPrice) ...[
+            _lineChartBarData(_ladderLinesValue[i]),
+          ],
+        _lineChartBarDatashowDots(
+          flSpotsCurrentStockPrice,
+        ),
+      ],
+      lineTouchData: LineTouchData(
+        getTouchedSpotIndicator:
+            (LineChartBarData barData, List<int> spotIndexes) {
+          return spotIndexes.map((index) {
+            return TouchedSpotIndicatorData(
+              FlLine(
+                color: Colors.white.withOpacity(0.1),
+                strokeWidth: 2,
+                dashArray: [3, 3],
+              ),
+              FlDotData(
+                show: false,
+                getDotPainter: (spot, percent, barData, index) =>
+                    FlDotCirclePainter(
+                  radius: 8,
+                  color: [
+                    Colors.black,
+                    Colors.green,
+                  ][index],
+                  strokeWidth: 2,
+                  strokeColor: Colors.lightGreenAccent,
+                ),
+              ),
+            );
+          }).toList();
+        },
+        touchTooltipData: LineTouchTooltipData(
+          tooltipPadding: const EdgeInsets.all(8),
+          tooltipBgColor: const Color(0xff2e3747).withOpacity(0.8),
+          getTooltipItems: (touchedSpots) {
+            return touchedSpots.map((touchedSpot) {
+              return LineTooltipItem(
+                '${touchedSpot.y * 100}',
+                const TextStyle(color: Colors.white, fontSize: 12.0),
+              );
+            }).toList();
+          },
+        ),
+        handleBuiltInTouches: true,
+      ),
+    );
+  }
+
+  Widget _titleBuilderWidget(double value, TitleMeta meta) {
+    const style = TextStyle(
+        fontWeight: FontWeight.bold, fontSize: 12, color: Colors.white54);
+
+    return SideTitleWidget(
+      axisSide: meta.axisSide,
+      child: Column(
+        children: [
+          Text(
+            DateFormat.MMM().format(
+              DateTime.parse(
+                yAxisLabels[value.toInt()].toString(),
+              ),
+            ),
+            style: style,
+          ),
+          Text(
+            DateFormat.y().format(
+              DateTime.parse(
+                yAxisLabels[value.toInt()].toString(),
+              ),
+            ),
+            style: style,
+          ),
+        ],
+      ),
+    );
+  }
+
+  SideTitles get bottomTitles => SideTitles(
+        showTitles: true,
+        getTitlesWidget: _titleBuilderWidget,
+        reservedSize: 40.0,
+      );
+
+  Widget leftTile(String titleText) => Text(
+        titleText,
+        style: const TextStyle(
+          fontWeight: FontWeight.bold,
+          fontSize: 12,
+          color: Color(0xff68737d),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 300,
+      height: 500,
+      child: LineChart(
+        mainData(),
+      ),
+    );
+  }
+}

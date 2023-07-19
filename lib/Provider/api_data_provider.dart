@@ -1,0 +1,1371 @@
+import 'dart:convert';
+
+import 'package:dozen_diamond/di/app_modules.dart';
+import 'package:dozen_diamond/models/api_models/create_trades_request.dart';
+import 'package:dozen_diamond/models/api_models/get_all_temp_executed_trad_response.dart';
+import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_request.dart';
+import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_response.dart';
+import 'package:dozen_diamond/models/api_models/login_user_request.dart';
+import 'package:dozen_diamond/models/api_models/login_user_response.dart';
+import 'package:dozen_diamond/models/api_models/start_trading_request.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../constants/api_constants.dart';
+import '../models/api_models/add_rebalance_stock_request.dart';
+import '../models/api_models/add_rebalance_stock_response.dart';
+import '../models/api_models/add_user_stocks_draft_Response.dart';
+import '../models/api_models/add_user_stocks_draft_request.dart';
+import '../models/api_models/create_ladder_request.dart';
+import '../models/api_models/create_ladder_response.dart';
+import '../models/api_models/create_stock_ladder_list_request.dart';
+import '../models/api_models/create_stock_ladder_list_response.dart';
+import '../models/api_models/create_temp_executed_trad_reponse.dart';
+import '../models/api_models/create_temp_executed_trad_request.dart';
+import '../models/api_models/create_trades_response.dart';
+import '../models/api_models/create_user_activity_request.dart';
+import '../models/api_models/create_user_activity_response.dart';
+import '../models/api_models/delete_ladder_request.dart';
+import '../models/api_models/delete_user_stocks_draft_request.dart';
+import '../models/api_models/delete_user_stocks_draft_response.dart';
+import '../models/api_models/download_as_csv_response.dart';
+import '../models/api_models/forgot_password_reqponse.dart';
+import '../models/api_models/forgot_password_request.dart';
+import '../models/api_models/get_account_details_response.dart';
+import '../models/api_models/get_all_executed_trade_list_response.dart';
+import '../models/api_models/get_all_position_response.dart';
+import '../models/api_models/get_all_stock_order_list_reponse.dart';
+import '../models/api_models/get_ladder_response.dart';
+import '../models/api_models/get_mpin_request.dart';
+import '../models/api_models/get_mpin_response.dart';
+import '../models/api_models/get_multiple_ladder_support_response.dart';
+import '../models/api_models/get_new_user_activity_response.dart';
+import '../models/api_models/get_review_purchase_request.dart';
+import '../models/api_models/get_review_purchase_response.dart';
+import '../models/api_models/get_searching_stocks_by_name_request.dart';
+import '../models/api_models/get_searching_stocks_by_name_response.dart';
+import '../models/api_models/get_start_trading_response.dart';
+import '../models/api_models/get_trade_reponse.dart';
+import '../models/api_models/get_updated_laddder_status_request.dart';
+import '../models/api_models/get_updated_ladder_status_response.dart';
+import '../models/api_models/multiple_ladder_support_request.dart';
+import '../models/api_models/multiple_ladder_support_response.dart';
+import '../models/api_models/get_rebalance_stock_draft.dart';
+import '../models/api_models/get_rebalance_stock_draft_request.dart';
+import '../models/api_models/get_registered_user_response.dart';
+import '../models/api_models/get_resgistered_user_request.dart';
+import '../models/api_models/get_sector_wise_stock_list_response.dart';
+import '../models/api_models/get_stock_name_list_request.dart';
+import '../models/api_models/get_stock_name_list_response.dart';
+import '../models/api_models/get_user_activity_response.dart';
+import '../models/api_models/get_user_remaining_amount_request.dart';
+import '../models/api_models/get_user_remaining_amount_response.dart';
+import '../models/api_models/get_user_stock_draft_request.dart';
+import '../models/api_models/get_user_stock_draft_response.dart';
+import '../models/api_models/get_validate_mpin_request.dart';
+import '../models/api_models/get_validate_mpin_response.dart';
+import '../models/api_models/reset_password_link_response.dart';
+import '../models/api_models/reset_password_link_request.dart';
+import '../models/api_models/simulate_stock_reponse.dart';
+import '../models/api_models/simulate_stock_request.dart';
+import '../models/api_models/start_trading_response.dart';
+import '../models/api_models/update_ladder_request.dart';
+import '../models/api_models/update_ladder_response.dart';
+import '../models/api_models/verify_email_otp_request.dart';
+import '../models/api_models/verify_email_otp_response.dart';
+import '../models/api_models/verify_email_request.dart';
+import '../models/api_models/verify_email_response.dart';
+
+class ApiDataProvider {
+  static const baseUrl = Constants.baseUrl;
+  static const baseUrl1 = Constants.baseUrl1;
+  static const baseUrl2 = Constants.baseUrl2;
+
+  AppModule get appModule => AppModule();
+
+  Future<String> _generateToken() async {
+    try {
+      var accessToken = "";
+      var url = Uri.parse('${baseUrl}generateToken/');
+      var payload = json.encode({
+        "clientID": Constants.clientID,
+        "secretKey": Constants.secretKey,
+      });
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+        },
+      );
+      print("hust${response.body}");
+      if (response.statusCode == 200) {
+        dynamic apiResponse = jsonDecode(response.body);
+        if (apiResponse["status"] == true) {
+          accessToken = apiResponse["token"];
+        }
+      }
+      return accessToken;
+    } catch (e) {
+      print("access token error$e");
+      return "";
+    }
+  }
+
+  Future<RegisterUserResponse?> getRegisteredUser(
+      RegisterUserRequest getRegisteredUserRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      print("accessToken$accessToken");
+      if (accessToken.isEmpty) {
+        return RegisterUserResponse(
+          message: appModule.dataStrings.genericError,
+        );
+      } else {
+        var url = Uri.parse("${baseUrl}register/");
+        var payload = getRegisteredUserRequest.toJson();
+        var response = await http.post(
+          url,
+          body: json.encode(payload),
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+
+        print("object12${json.encode(payload)}");
+        print("object${response.body}");
+        dynamic apiResponse = jsonDecode(response.body);
+        return RegisterUserResponse.fromJson(apiResponse);
+      }
+    } catch (e) {
+      return RegisterUserResponse(
+        message: e.toString(),
+      );
+    }
+  }
+
+  Future<LoginUserResponse?> getLoginUser(
+      LoginUserRequest getLoginUserRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      print("accessToken$accessToken");
+      if (accessToken.isEmpty) {
+        return LoginUserResponse(
+          message: appModule.dataStrings.genericError,
+        );
+      } else {
+        var url = Uri.parse("${baseUrl}login/");
+        var payload = json.encode(
+          {
+            "useremail": getLoginUserRequest.useremail,
+            "password": getLoginUserRequest.password,
+          },
+        );
+        print("frmafgsg$payload");
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        print("objectrestted: ${response.statusCode}");
+        print("object${response.body}");
+        dynamic apiResponse = jsonDecode(response.body);
+        return LoginUserResponse.fromJson(apiResponse);
+      }
+    } catch (e) {
+      print("hello world${e}");
+      return LoginUserResponse(
+        data: [],
+        message: e.toString(),
+      );
+    }
+  }
+
+  // Future<GetWebSocketUserLoginResponse?> getWebSocketUserLogin(
+  //     GetWebSocketUserLoginRequest getWebSocketUserLoginRequest) async {
+  //   try {
+  //     var accessToken = await _generateToken();
+  //     if (accessToken.isEmpty) {
+  //       return null;
+  //     } else {
+  //       var url = Uri.parse("${baseUrl}getAmountAllocationStock/");
+  //       var payload =
+  //           json.encode({"reg_id": getWebSocketUserLoginRequest.stockId});
+  //       var response = await http. (
+  //         url,
+  //         body: payload,
+  //         headers: {
+  //           "Content-Type": "application/json",
+  //           Constants.authorizationHeaderKeyName: accessToken,
+  //         },
+  //       );
+  //       print("getAmountAllocationStock123$payload");
+  //       if (response.statusCode == 200) {
+  //         print("objectZero123:${response.body}");
+  //         final apiResponse = json.decode(response.body);
+  //         return GetWebSocketUserLoginResponse.fromJson(apiResponse);
+  //       }
+  //     }
+  //   } catch (e) {
+  //     return null;
+  //   }
+  //   return null;
+  // }
+
+  Future<GetMpinResponse?> getMpin(GetMpinRequest getMpinRequest) async {
+    try {
+      print("object786");
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return GetMpinResponse(
+          message: appModule.dataStrings.genericError,
+        );
+      } else {
+        print("object687");
+        var url = Uri.parse("${baseUrl}generateMpin/");
+        var payload = json.encode(
+          {
+            "userId": getMpinRequest.userId,
+            "mPinNo": getMpinRequest.mPinNo,
+            "confirmMpinNo": getMpinRequest.confirmMpinNo,
+          },
+        );
+        print("payload$payload");
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        print("response.body${response.body}");
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          return GetMpinResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return GetMpinResponse(
+        message: e.toString(),
+      );
+    }
+    return null;
+  }
+
+  Future<GetValidateMpinResponse?> getValidateMpin(
+      GetValidateMpinRequest getValidateMpinRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return GetValidateMpinResponse(
+          message: appModule.dataStrings.genericError,
+        );
+      } else {
+        var url = Uri.parse("${baseUrl}validateMpin/");
+        var payload = json.encode(
+          {
+            "userId": getValidateMpinRequest.userId,
+            "mPinNo": getValidateMpinRequest.mPinNo,
+          },
+        );
+        print("karishma$payload");
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          return GetValidateMpinResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return GetValidateMpinResponse(
+        message: e.toString(),
+      );
+    }
+    return null;
+  }
+
+  Future<List<GetSectorWiseStockListResponse>?> getSectorWiseStockList() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return [];
+      } else {
+        var url = Uri.parse("${baseUrl1}getbsesectorlist/");
+        var response = await http.get(
+          url,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        if (response.statusCode == 200) {
+          final List<GetSectorWiseStockListResponse> sectorList = [];
+          List apiResponse = json.decode(response.body);
+          for (var i = 0; i < apiResponse.length; i++) {
+            sectorList
+                .add(GetSectorWiseStockListResponse.fromJson(apiResponse[i]));
+          }
+          return sectorList;
+        }
+      }
+    } catch (e) {
+      return [];
+    }
+    return null;
+  }
+
+  Future<List<GetStockNameListResponse>?> getStockNameList(
+      GetStockNameListRequest getStockNameListRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return [];
+      } else {
+        var url = Uri.parse("${baseUrl1}getbsestocksnamebysector/");
+        var payload = json.encode({
+          "sector": getStockNameListRequest.sector,
+          "page_number": getStockNameListRequest.pageNumber,
+        });
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        print("object786$payload");
+        print("object7865${response.body}");
+        if (response.statusCode == 200) {
+          print("object78676");
+          final List<GetStockNameListResponse> sectorList = [];
+          List apiResponse = json.decode(response.body);
+          print("object78hr${apiResponse.length}");
+          for (var i = 0; i < apiResponse.length; i++) {
+            sectorList.add(GetStockNameListResponse(
+              symExchange: apiResponse[i]["sym_exchange"],
+              symGroup: apiResponse[i]["sym_group"],
+              symId: apiResponse[i]["sym_id"],
+              symIssuerName: apiResponse[i]["sym_issuer_name"],
+              symSectorName: apiResponse[i]["sym_sector_name"],
+              symSecurityId: apiResponse[i]["sym_security_id"],
+              symSecurityName: apiResponse[i]["sym_security_name"],
+              symSymbol: apiResponse[i]["sym_symbol"],
+            ));
+          }
+          print("object79hr${sectorList.length}");
+          return sectorList;
+        }
+      }
+    } catch (e) {
+      return [];
+    }
+    return null;
+  }
+
+  Future<AddUserStocksDraftResponse?> addUserStocksDraftList(
+      AddUserStocksDraftRequest addUserStocksDraftRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return null;
+      } else {
+        var url = Uri.parse("${baseUrl}addUserStocksDraft/");
+        var payload = json.encode({
+          "reg_id": addUserStocksDraftRequest.regId,
+          "stockList": addUserStocksDraftRequest.stockList,
+        });
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        print("object786$payload");
+        final apiResponse = json.decode(response.body);
+        return AddUserStocksDraftResponse.fromJson(apiResponse);
+      }
+    } catch (e) {
+      return null;
+    }
+  }
+
+  Future<DeleteUserStocksDraftResponse?> deleteUserStocksDraftList(
+      DeleteUserStocksDraftRequest deleteUserStocksDraftRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return null;
+      } else {
+        var url = Uri.parse("${baseUrl}deleteUserStocksDraft/");
+        var payload = json.encode({
+          "reg_id": deleteUserStocksDraftRequest.regId,
+          "stockList": deleteUserStocksDraftRequest.stockList
+        });
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        print("object786$payload");
+        if (response.statusCode == 200) {
+          final apiResponse = json.decode(response.body);
+          return DeleteUserStocksDraftResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return null;
+    }
+    return null;
+  }
+
+  Future<List<GetUserStockDraftResponse>?> getUserStocksDraftList(
+      GetUserStockDraftRequest getUserStockDraftRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return [];
+      } else {
+        var url = Uri.parse("${baseUrl}getUserStocksDraft/");
+        var payload = json.encode({"reg_id": getUserStockDraftRequest.regId});
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        print("object786$payload");
+        if (response.statusCode == 200) {
+          final List<GetUserStockDraftResponse> userStocksDraftList = [];
+          List apiResponse = json.decode(response.body);
+          for (var i = 0; i < apiResponse.length; i++) {
+            userStocksDraftList
+                .add(GetUserStockDraftResponse.fromJson(apiResponse[i]));
+          }
+          return userStocksDraftList;
+        }
+      }
+    } catch (e) {
+      return [];
+    }
+    return null;
+  }
+
+  Future<AddRebalanceStockResponse?> addRebalanceStockList(
+      AddRebalanceStockRequest addRebalanceStockRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return null;
+      } else {
+        var url = Uri.parse("${baseUrl}addRebalanceStockDraft/");
+        var payload = json.encode({
+          "reg_id": addRebalanceStockRequest.regId,
+          "rebalanceFrequency": addRebalanceStockRequest.rebalanceFrequency,
+        });
+        print("kasjgb;lsdf: $payload");
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        print("object786$payload");
+        print("object656${response.body}");
+        if (response.statusCode == 200) {
+          final apiResponse = json.decode(response.body);
+          return AddRebalanceStockResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return null;
+    }
+    return null;
+  }
+
+  Future<GetRebalanceStockDraftResponse?> getRebalanceStocksDraftList(
+      GetRebalanceStockDraftRequest getRebalanceStockDraftRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return null;
+      } else {
+        var url = Uri.parse("${baseUrl}getRebalanceStockDraft/");
+        var payload =
+            json.encode({"reg_id": getRebalanceStockDraftRequest.regId});
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        print("object786$payload");
+        if (response.statusCode == 200) {
+          final apiResponse = json.decode(response.body);
+          return GetRebalanceStockDraftResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return null;
+    }
+    return null;
+  }
+
+  Future<GetStocksAllocatedAmountResponse?> getStocksAllocatedAmountList(
+      GetStocksAllocatedAmountRequest getStocksAllocatedAmountRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return null;
+      } else {
+        var url = Uri.parse("${baseUrl}getAmountAllocationStock/");
+        var payload =
+            json.encode({"reg_id": getStocksAllocatedAmountRequest.regId});
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        print("getAmountAllocationStock123$payload");
+        if (response.statusCode == 200) {
+          print("objectZero123:${response.body}");
+          final apiResponse = json.decode(response.body);
+          return GetStocksAllocatedAmountResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return null;
+    }
+    return null;
+  }
+
+  Future<GetUserRemainingAmountResponse?> getUserRemainingAmount(
+      GetUserRemainingAmountRequest getUserRemainingAmountRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return null;
+      } else {
+        var url = Uri.parse("${baseUrl1}getUserRemainingAmount/");
+        var payload =
+            json.encode({"reg_id": getUserRemainingAmountRequest.regId});
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        print("getAmountAllocationStock321$payload");
+        if (response.statusCode == 200) {
+          print("objectZero${response.body}");
+          final apiResponse = json.decode(response.body);
+          return GetUserRemainingAmountResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return null;
+    }
+    return null;
+  }
+
+  Future<CreateLadderResponse?> createLadder(
+      CreateLadderRequest createLadderRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      print("accessToken$accessToken");
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        print("hello");
+
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl2$userId/ladder");
+        var payload = json.encode(createLadderRequest.toJson());
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        print("objectify${response.body}");
+        print("objectify1:$userId");
+        if (response.statusCode == 201) {
+          // createUserActivity(CreateUserActivityRequest(
+          //   actMessageTitle:
+          //       "${createLadderRequest.ladStockName.toString().toUpperCase()} LADDER CREATED\nTarget Price: ${createLadderRequest.ladTargetPrice}\nInitial Purchase Price: ${createLadderRequest.ladInitialPurchasePrice}\nMinimum Price: ${createLadderRequest.ladMinimumPrice}\nStep Size: ${createLadderRequest.ladStepSize}",
+          //   actMessageSubtitle: "Created at",
+          // ));
+          return CreateLadderResponse.fromJson(jsonDecode(response.body));
+        }
+        if (response.statusCode == 409) {
+          return CreateLadderResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<int> getUserID() async {
+    final pref = await SharedPreferences.getInstance();
+    final userId = pref.getInt("reg_id") ?? 0;
+    return userId;
+  }
+
+  // Future<int> otp() async {
+  //   final pref = await SharedPreferences.getInstance();
+  //   final otp = pref.getInt("reg_id") ?? 0;
+  //   return otp;
+  // }
+
+  Future<GetLadderResponse?> getLadder() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl2$userId/ladder");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("justice${response.body}");
+        if (response.statusCode == 200) {
+          return GetLadderResponse.fromJson(jsonDecode(response.body));
+        }
+        print(";ladsnv");
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<DownloadAsCSVResponse?> downloadAsCSV() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl2$userId/ladder/csv");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("goodfame${response.body}");
+        if (response.statusCode == 200) {
+          return DownloadAsCSVResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<UpdateLadderResponse?> updateLadder(
+      UpdateLadderRequest updateLadderRequest,
+      {bool activateLadder = false,
+      bool deactivateLadder = false}) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl2$userId/ladder");
+        var payload = json.encode(updateLadderRequest.toJson());
+        print("sdgbd$payload");
+        var response = await http.put(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("gai${response.statusCode}");
+        print("gai${response.body}");
+        if (response.statusCode == 200) {
+          // if (activateLadder || deactivateLadder) {
+          //   if (activateLadder) {
+          //     createUserActivity(CreateUserActivityRequest(
+          //       actMessageTitle:
+          //           "${updateLadderRequest.ladStockName.toString().toUpperCase()} ${updateLadderRequest.ladLadderName.toString().toUpperCase()} Activated\nTarget Price: ${updateLadderRequest.ladTargetPrice}\nMinimum Price: ${updateLadderRequest.ladMinimumPrice}\nStep Size: ${updateLadderRequest.ladStepSize}",
+          //       actMessageSubtitle: "Activated at",
+          //     ));
+          //   } else {
+          //     createUserActivity(CreateUserActivityRequest(
+          //       actMessageTitle:
+          //           "${updateLadderRequest.ladStockName.toString().toUpperCase()} ${updateLadderRequest.ladLadderName.toString().toUpperCase()} Deactivated\nTarget Price: ${updateLadderRequest.ladTargetPrice}\nMinimum Price: ${updateLadderRequest.ladMinimumPrice}\nStep Size: ${updateLadderRequest.ladStepSize}",
+          //       actMessageSubtitle: "Deactivated at",
+          //     ));
+          //   }
+          // }
+          // else {
+          //   createUserActivity(CreateUserActivityRequest(
+          //     actMessageTitle:
+          //         "${updateLadderRequest.ladStockName.toString().toUpperCase()} ${updateLadderRequest.ladLadderName.toString().toUpperCase()} UPDATED\nTarget Price: ${updateLadderRequest.ladTargetPrice}\nMinimum Price: ${updateLadderRequest.ladMinimumPrice}\nStep Size: ${updateLadderRequest.ladStepSize}",
+          //     actMessageSubtitle: "Updated at",
+          //   ));
+          // }
+          return UpdateLadderResponse.fromJson(jsonDecode(response.body));
+        } else if (response.statusCode == 400) {
+          return UpdateLadderResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<String> deleteLadder(DeleteLadderRequest deleteLadderRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl2$userId/ladder");
+        var payload = json.encode(deleteLadderRequest.toJson());
+        var response = await http.delete(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("justiceleagjue${response.body}");
+        if (response.statusCode != 204) {
+          throw Exception(appModule.dataStrings.genericError);
+        }
+        return "Data has been deleted successfully";
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<CreateUserActivityResponse?> createUserActivity(
+      CreateUserActivityRequest createUserActivityRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/activity");
+        var payload = json.encode(createUserActivityRequest.toJson());
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("gaigaij: ${response.statusCode}");
+        print("gaigaij: ${response.body}");
+        if (response.statusCode == 200) {
+          return CreateUserActivityResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetUserActivityResponse?> getUserActivity() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/activity");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("dusktiol: ${response.statusCode}");
+        print("dawnm: ${response.body}");
+        if (response.statusCode == 200) {
+          return GetUserActivityResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MultipleLadderSupportResponse?> multipleLadderSupport(
+      MultipleLadderSupportRequest multipleLadderSupportRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/setting");
+        var payload = json.encode(multipleLadderSupportRequest.toJson());
+        print("gai13434:$payload");
+        var response = await http.put(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("gai1:${response.statusCode}");
+        print("gai2:${response.body}");
+        if (response.statusCode == 200) {
+          return MultipleLadderSupportResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetMultipleLadderSupportResponse?> getMultipleLadderSupport() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/setting");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("gaigai1:${response.statusCode}");
+        print("gaigai2:${response.body}");
+        if (response.statusCode == 200) {
+          return GetMultipleLadderSupportResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<CreateStockOrderListResponse?> createStockOrderList(
+      CreateStockOrderListRequest createStockOrderListRequest) async {
+    print("aldgnasn");
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var payload = json.encode(createStockOrderListRequest.toJson());
+        print("loadpay:$payload");
+        var url = Uri.parse("$baseUrl$userId/ladder/order");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frmaalsfkn:${response.body}");
+        if (response.statusCode == 200) {
+          return CreateStockOrderListResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetAllStockOrderListResponse?> getAllStockOrderList() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/ladder/openorder");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("truck:${response.statusCode}");
+        print("truck2:${response.body}");
+        if (response.statusCode == 200) {
+          return GetAllStockOrderListResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<StartTradingResponse?> startTrading(
+      StartTradingRequest startTradingRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var payload = json.encode(startTradingRequest.toJson());
+        var url = Uri.parse("$baseUrl$userId/activity/trading");
+        var response = await http.put(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("tukhomseshhar: ${response.body}");
+        return StartTradingResponse.fromJson(jsonDecode(response.body));
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetStartTradingResponse?> getStartTrading() async {
+    print("skdjngndfaxcm");
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/activity/status");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frametext${response.body}");
+        if (response.statusCode == 200) {
+          return GetStartTradingResponse.fromJson(json.decode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      print("bfadbnfklans: ${e.toString()}");
+      rethrow;
+    }
+  }
+
+  Future<CreateTradesResponse?> createTradesResponse(
+      CreateTradesRequest createTradesRequest) async {
+    print("skdjngndfaxcm");
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+
+        var url = Uri.parse("$baseUrl$userId/ladder/order/trad");
+        var payload = json.encode(createTradesRequest.toJson());
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frametext${response.body}");
+        if (response.statusCode == 200) {
+          return CreateTradesResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetTradesResponse?> getTrades() async {
+    print("skdjngndfaxcm");
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/ladder/order/trad");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frametext${response.body}");
+        if (response.statusCode == 200) {
+          return GetTradesResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<CreateTempExecutedTradResponse?> createTempExecutedTrad(
+      CreateTempExecutedTradRequest createTempExecutedTradRequest) async {
+    print("skdjngndfaxcm");
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+
+        var url = Uri.parse("$baseUrl$userId/ladder/order/temp/trad");
+        var payload = json.encode(createTempExecutedTradRequest.toJson());
+        print("drum$payload");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frametext4:${response.body}");
+
+        if (response.statusCode == 201) {
+          return CreateTempExecutedTradResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetAllTempExecutedTradResponse?> getAllTempExecutedTrad() async {
+    print("skdjngndfaxcm");
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/ladder/order/temp/trad");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frametext5:${response.body}");
+        if (response.statusCode == 200) {
+          return GetAllTempExecutedTradResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ForgotPasswordResponse?> forgotPassword(
+      ForgotPasswordRequest forgotPasswordRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        var url = Uri.parse("$baseUrl/forgetpassword");
+        var payload = json.encode(forgotPasswordRequest.toJson());
+        print("drums$payload");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frametext4:${response.body}");
+        return ForgotPasswordResponse.fromJson(jsonDecode(response.body));
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ResetPasswordLinkResponse?> resetPasswordLink(
+      ResetPasswordLinkRequest resetPasswordLinkRequest) async {
+    print("zumba${resetPasswordLinkRequest.otp}");
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        var url =
+            Uri.parse("$baseUrl/resetpassword/${resetPasswordLinkRequest.otp}");
+        var payload = json.encode(resetPasswordLinkRequest.toJson());
+        print("drums$payload");
+        var response = await http.patch(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frametext4:${response.body}");
+        return ResetPasswordLinkResponse.fromJson(jsonDecode(response.body));
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetSearchingStocksByNameResponse?> getSearchingStocksByName(
+      GetSearchingStocksByNameRequest getSearchingStocksByNameRequest) async {
+    try {
+      print("godderdam${getSearchingStocksByNameRequest.pageNumber}");
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        var url = Uri.parse(
+            "$baseUrl1/name?stockName=${getSearchingStocksByNameRequest.stockName}&pageNumber=${getSearchingStocksByNameRequest.pageNumber}");
+
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frametext4:${response.body}");
+
+        return GetSearchingStocksByNameResponse.fromJson(
+            jsonDecode(response.body));
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetReviewPurchaseResponse?> getReviewPurchase(
+      GetReviewPurchaseRequest getReviewPurchaseRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        var url = Uri.parse("$baseUrl/reviewPurchaseStock");
+        var payload = json.encode(getReviewPurchaseRequest.toJson());
+        print("drums$payload");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frametext4:${response.body}");
+
+        return GetReviewPurchaseResponse.fromJson(jsonDecode(response.body));
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetUpdatedLadderStatusResponse?> getUpdatedLadderStatus(
+      GetUpdatedLadderStatusRequest getUpdatedLadderStatusRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl2$userId/ladder");
+        var payload = json.encode(getUpdatedLadderStatusRequest.toJson());
+        print("drums$payload");
+        var response = await http.patch(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frametext4:${response.body}");
+
+        return GetUpdatedLadderStatusResponse.fromJson(
+            jsonDecode(response.body));
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetNewUserActivityResponse?> getNewUserActivity() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/activity");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("dusktiol: ${response.statusCode}");
+        print("dawnm: ${response.body}");
+        if (response.statusCode == 200) {
+          return GetNewUserActivityResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetAllExecutedTradeListResponse?> getAllExecutedTradeList() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/activity/trading");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("dusktiol: ${response.statusCode}");
+        print("dawnm: ${response.body}");
+        if (response.statusCode == 200) {
+          return GetAllExecutedTradeListResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<SimulateStockReponse?> simulateStock(
+      SimulateStockRequest simulateStockRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/simulateStockPrice");
+        var payload = json.encode(simulateStockRequest.toJson());
+        print("drumsStick: $payload");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frametext4:${response.body}");
+
+        return SimulateStockReponse.fromJson(jsonDecode(response.body));
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<VerifyEmailResponse?> verifyEmail(
+      VerifyEmailRequest verifyEmailRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        var url = Uri.parse("$baseUrl/resendotp");
+        var payload = json.encode(verifyEmailRequest.toJson());
+        print("drumsStick1: $payload");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frametext4:${response.body}");
+        if (response.statusCode == 200) {
+          return VerifyEmailResponse.fromJson(jsonDecode(response.body));
+        } else {
+          return VerifyEmailResponse.fromJson(jsonDecode(response.body));
+        }
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<VerifyEmailOtpResponse?> verifyEmailOtp(
+      VerifyEmailOtpRequest verifyEmailOtpRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        var url =
+            Uri.parse("$baseUrl/emailverify/${verifyEmailOtpRequest.otp}");
+        var response = await http.patch(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("frametext4:${response.body}");
+        return VerifyEmailOtpResponse.fromJson(jsonDecode(response.body));
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetAllPositionResponse?> getAllPosition() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/position");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("dusktiol: ${response.statusCode}");
+        print("dawnm: ${response.body}");
+        if (response.statusCode == 200) {
+          return GetAllPositionResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetUserAccountDetailsResponse?> getUserAccountDetails() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/account");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("dusktiol: ${response.statusCode}");
+        print("dawnm: ${response.body}");
+        if (response.statusCode == 200) {
+          return GetUserAccountDetailsResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+}

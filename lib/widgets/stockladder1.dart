@@ -1,0 +1,230 @@
+import 'package:flutter/material.dart';
+
+class StockLadder1 extends StatefulWidget {
+  const StockLadder1(
+      {super.key,
+      required this.currentStepSize,
+      required this.currentStockPrice,
+      required this.noOfSteps,
+      required this.initialBuyQty,
+      required this.targetPrice,
+      required this.ladderLinesValueAboveCP,
+      required this.ladderLinesValueBelowCP,
+      required this.stocksHeldAboveCP,
+      required this.stocksHeldBelowCP,
+      required this.firstPurchasePrice,
+      required this.noOfStepsAbovePurchasePrice,
+      required this.buySellQty,
+      required this.noOfStepsBelowPurchasePrice,
+      required this.defaultBuySellQty,
+      required this.initialBuySellQty,
+      required this.stoocksBoughtSoldQtyAboveCp,
+      required this.stoocksBoughtSoldQtyBelowCp,
+      required this.updateScrollToCpCellFunction});
+
+  final double currentStepSize;
+  final double currentStockPrice;
+  final double noOfSteps;
+  final double targetPrice;
+  final int initialBuyQty;
+  final Function updateScrollToCpCellFunction;
+  final List<double> ladderLinesValueAboveCP;
+  final List<double> ladderLinesValueBelowCP;
+  final List<String> stoocksBoughtSoldQtyAboveCp;
+  final List<String> stoocksBoughtSoldQtyBelowCp;
+  final List<int> stocksHeldAboveCP;
+  final List<int> stocksHeldBelowCP;
+  final double firstPurchasePrice;
+  final int noOfStepsAbovePurchasePrice;
+  final int buySellQty;
+  final int initialBuySellQty;
+  final int defaultBuySellQty;
+  final int noOfStepsBelowPurchasePrice;
+
+  @override
+  State<StockLadder1> createState() => _StockLadder1State();
+}
+
+class _StockLadder1State extends State<StockLadder1> {
+  final dataKey = GlobalKey();
+  @override
+  void initState() {
+    super.initState();
+    widget.updateScrollToCpCellFunction(scrollToCurrentPriceCell);
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => scrollToCurrentPriceCell());
+  }
+
+  void scrollToCurrentPriceCell() {
+    print("dataKey.currentContext12");
+    if (dataKey.currentContext != null) {
+      print("dataKey.currentContext");
+      Scrollable.ensureVisible(dataKey.currentContext!);
+    }
+  }
+
+  Widget currentPriceCell() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        color: Colors.lightGreen.shade800,
+        border: Border.all(color: Colors.white, width: 0.5),
+      ),
+      child: Text(
+        "Current Price: ${widget.currentStockPrice}",
+        textAlign: TextAlign.center,
+        style: const TextStyle(
+          color: Colors.white,
+        ),
+      ),
+    );
+  }
+
+  Widget emptyCell() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        color: Colors.lightGreen.shade800,
+        border: Border.all(color: Colors.white, width: 0.5),
+      ),
+      child: const Text(
+        "Empty Ladder",
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Colors.white,
+        ),
+      ),
+    );
+  }
+
+  Widget rowElements(String text1, String text2, String text3,
+      {bool currentPriceCell = false, Key? key}) {
+    return IntrinsicHeight(
+      key: key,
+      child: Row(children: [
+        Flexible(
+          child: Container(
+            height: double.infinity,
+            width: double.infinity,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: currentPriceCell
+                  ? Colors.lightGreen.shade800
+                  : Colors.transparent,
+              border: Border.all(color: Colors.white, width: 0.5),
+            ),
+            child: Text(
+              text1,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: currentPriceCell ? Colors.white : Colors.greenAccent,
+              ),
+            ),
+          ),
+        ),
+        Flexible(
+          child: Container(
+            height: double.infinity,
+            width: double.infinity,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: currentPriceCell
+                  ? Colors.lightGreen.shade800
+                  : Colors.transparent,
+              border: Border.all(color: Colors.white, width: 0.5),
+            ),
+            child: Text(
+              text2,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: currentPriceCell ? Colors.white : Colors.greenAccent,
+              ),
+            ),
+          ),
+        ),
+        Flexible(
+          child: Container(
+            height: double.infinity,
+            width: double.infinity,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: currentPriceCell
+                  ? Colors.lightGreen.shade800
+                  : Colors.transparent,
+              border: Border.all(color: Colors.white, width: 0.5),
+            ),
+            child: Text(
+              text3,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: currentPriceCell ? Colors.white : Colors.greenAccent,
+              ),
+            ),
+          ),
+        ),
+      ]),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(right: 10.0),
+          child: rowElements(
+              "Stocks\nHeld", "Stocks\nBought/Sold", "Stock\nPrice"),
+        ),
+        LimitedBox(
+          maxHeight: MediaQuery.of(context).size.height * 0.25,
+          child: RawScrollbar(
+            thumbColor: Colors.white70,
+            thickness: 5,
+            radius: const Radius.circular(20),
+            thumbVisibility: true,
+            child: Padding(
+              padding: const EdgeInsets.only(right: 10.0),
+              child: SingleChildScrollView(
+                  child: Column(
+                children: [
+                  if (widget.ladderLinesValueAboveCP.isEmpty &&
+                      widget.ladderLinesValueBelowCP.isEmpty)
+                    emptyCell()
+                  else ...[
+                    for (var i = 0;
+                        i < widget.ladderLinesValueAboveCP.length;
+                        i++) ...[
+                      rowElements(
+                        widget.stocksHeldAboveCP[i].toString(),
+                        widget.stoocksBoughtSoldQtyAboveCp[i].toString(),
+                        widget.ladderLinesValueAboveCP[i].toStringAsFixed(2),
+                        key: widget.ladderLinesValueAboveCP.length < 3
+                            ? i == widget.ladderLinesValueAboveCP.length - 1
+                                ? dataKey
+                                : null
+                            : i == widget.ladderLinesValueAboveCP.length - 4
+                                ? dataKey
+                                : null,
+                      ),
+                      if (i == widget.ladderLinesValueAboveCP.length - 2)
+                        currentPriceCell()
+                    ],
+                    for (var i = 0;
+                        i < widget.ladderLinesValueBelowCP.length;
+                        i++)
+                      rowElements(
+                          widget.stocksHeldBelowCP[i].toString(),
+                          widget.stoocksBoughtSoldQtyBelowCp[i].toString(),
+                          widget.ladderLinesValueBelowCP[i].toStringAsFixed(2))
+                  ]
+                ],
+              )),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
