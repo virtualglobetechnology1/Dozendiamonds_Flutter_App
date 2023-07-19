@@ -1471,9 +1471,6 @@ class _MainPageState extends State<MainPage>
                             if (_getLadderDataRequest != null) {
                               print("get ladder data");
                               _getLadderDataRequest!();
-                              Future.delayed(const Duration(milliseconds: 100))
-                                  .then((value) =>
-                                      setState(_getLadderDataRequest!));
                             }
                           }
                         });

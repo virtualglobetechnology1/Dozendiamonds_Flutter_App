@@ -116,7 +116,6 @@ class _LadderTabState extends State<LadderTab> {
           }
           if (mounted) {
             setState(() {
-              widget.ladderlist.clear();
               widget.ladderlist.add(
                 {
                   "Title": i.stockName,
