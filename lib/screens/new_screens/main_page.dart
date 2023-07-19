@@ -335,6 +335,7 @@ class _MainPageState extends State<MainPage>
   late TabController _tabController;
 
   List ladderlist = [];
+  List ladderlist1 = [];
 
   void getLadderData(void Function(void Function()) updateDialogUi) {
     if (mounted) {
@@ -1501,7 +1502,7 @@ class _MainPageState extends State<MainPage>
                           const ActivityTab(),
                           LadderTab(
                               initiallyExpanded: widget.initiallyExpanded,
-                              ladderlist: [],
+                              ladderlist: ladderlist1,
                               ladderDataRequest: getLadderDataRequest),
                           // const FavoriteTab()
                         ],
