@@ -61,6 +61,8 @@ class _MainPageState extends State<MainPage>
   bool isError = false;
   bool isColor = false;
 
+  VoidCallback? _getLadderDataRequest;
+
   String dropdownvalue = 'Sort by Date';
   List<String> list = <String>[
     'Sort by Date',
@@ -88,6 +90,9 @@ class _MainPageState extends State<MainPage>
     // }
   }
 
+  void getLadderDataRequest(VoidCallback fun) {
+    _getLadderDataRequest = fun;
+  }
   // IO.Socket socket =
   //     IO.io('wss://dduat.virtualglobetechnology.com', <String, dynamic>{
   //   'transports': ['websocket'],
@@ -332,7 +337,7 @@ class _MainPageState extends State<MainPage>
   late TabController _tabController;
 
   List ladderlist = [];
-
+  List ladderlist1 = [];
   void getLadderData(void Function(void Function()) updateDialogUi) {
     if (mounted) {
       updateDialogUi(() {
@@ -1461,6 +1466,16 @@ class _MainPageState extends State<MainPage>
                       onTap: (value) {
                         setState(() {
                           _tabController.index = value;
+                          if (value == 4) {
+                            print('Value: $value');
+                            if (_getLadderDataRequest != null) {
+                              print("get ladder data");
+                              _getLadderDataRequest!();
+                              Future.delayed(const Duration(milliseconds: 100))
+                                  .then((value) =>
+                                      setState(_getLadderDataRequest!));
+                            }
+                          }
                         });
                       },
                       // isScrollable: true,
@@ -1478,9 +1493,9 @@ class _MainPageState extends State<MainPage>
                           const PositionsTab(),
                           const ActivityTab(),
                           LadderTab(
-                            initiallyExpanded: widget.initiallyExpanded,
-                            ladderlist: ladderlist,
-                          ),
+                              initiallyExpanded: widget.initiallyExpanded,
+                              ladderlist: ladderlist1,
+                              ladderDataRequest: getLadderDataRequest),
                           // const FavoriteTab()
                         ],
                       ),

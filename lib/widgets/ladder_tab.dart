@@ -15,10 +15,12 @@ class LadderTab extends StatefulWidget {
     super.key,
     required this.initiallyExpanded,
     required this.ladderlist,
+    required this.ladderDataRequest,
   });
 
   final bool initiallyExpanded;
   List ladderlist;
+  Function ladderDataRequest;
 
   @override
   State<LadderTab> createState() => _LadderTabState();
@@ -199,6 +201,7 @@ class _LadderTabState extends State<LadderTab> {
   @override
   void initState() {
     super.initState();
+    widget.ladderDataRequest(getLadderData);
     if (mounted) {
       setState(() {
         widget.ladderlist.clear();
