@@ -284,7 +284,7 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
                           ),
                         ),
                       ),
-                      _selectedSocketSocketProvider(listen: false)
+                      _selectedSocketSocketProvider()
                               .bankingSectorStockSelectedList
                               .isEmpty
                           ? const SizedBox()
