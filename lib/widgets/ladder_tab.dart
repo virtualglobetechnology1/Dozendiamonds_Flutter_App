@@ -935,6 +935,7 @@ class _LadderTabState extends State<LadderTab> {
                                                                               ladLadderName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladName,
                                                                               ladId: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId,
                                                                               ladStatus: "ACTIVE",
+                                                                              ladReinvestProfit: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).reinvestProfit,
                                                                               ladStockName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladStockName,
                                                                             ),
                                                                           )
@@ -998,6 +999,8 @@ class _LadderTabState extends State<LadderTab> {
                                                                                     );
                                                                                   },
                                                                                 );
+                                                                              } else {
+                                                                                showCustomAlertDialogFromHelper(context, res?.msg ?? "");
                                                                               }
                                                                             }
                                                                           });
@@ -1040,26 +1043,23 @@ class _LadderTabState extends State<LadderTab> {
                                                     await ApiDataProvider()
                                                         .getUpdatedLadderStatus(
                                                       GetUpdatedLadderStatusRequest(
-                                                        ladLadderName: ((widget.ladderlist[
-                                                                            index]
-                                                                        ["Data"]
-                                                                    as List)[i]
-                                                                as LadderListModel)
-                                                            .ladName,
-                                                        ladId: ((widget.ladderlist[
-                                                                            index]
-                                                                        ["Data"]
-                                                                    as List)[i]
-                                                                as LadderListModel)
-                                                            .ladderId,
-                                                        ladStatus: "INACTIVE",
-                                                        ladStockName: ((widget.ladderlist[
-                                                                            index]
-                                                                        ["Data"]
-                                                                    as List)[i]
-                                                                as LadderListModel)
-                                                            .ladStockName,
-                                                      ),
+                                                          ladLadderName:
+                                                              ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
+                                                                  .ladName,
+                                                          ladId: ((widget.ladderlist[index]["Data"]
+                                                                      as List)[i]
+                                                                  as LadderListModel)
+                                                              .ladderId,
+                                                          ladStatus: "INACTIVE",
+                                                          ladStockName: ((widget.ladderlist[index]
+                                                                          ["Data"]
+                                                                      as List)[i]
+                                                                  as LadderListModel)
+                                                              .ladStockName,
+                                                          ladReinvestProfit:
+                                                              ((widget.ladderlist[index]["Data"] as List)[i]
+                                                                      as LadderListModel)
+                                                                  .reinvestProfit),
                                                     )
                                                         .then((res) {
                                                       updateLadderData();

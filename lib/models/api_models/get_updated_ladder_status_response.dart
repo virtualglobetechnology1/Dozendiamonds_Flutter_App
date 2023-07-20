@@ -6,7 +6,7 @@ class GetUpdatedLadderStatusResponse {
   GetUpdatedLadderStatusResponse({this.data, this.status, this.msg});
 
   GetUpdatedLadderStatusResponse.fromJson(Map<String, dynamic> json) {
-    data = json['data'].cast<int>();
+    data = json['data'] is List ? json['data'].cast<int>() : null;
     status = json['status'];
     msg = json['msg'];
   }
