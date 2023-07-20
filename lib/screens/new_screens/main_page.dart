@@ -441,7 +441,7 @@ class _MainPageState extends State<MainPage>
     }
     final tempIndex = _tabController.index;
     setState(() {
-      _tabController.index = 0;
+      // _tabController.index = 0;
       _tabController.index = tempIndex;
     });
     print("count");
