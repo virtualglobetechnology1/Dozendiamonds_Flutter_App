@@ -84,7 +84,7 @@ class _OrdersTabState extends State<OrdersTab> {
             children: [
               if (getAllStockOrderListResponse?.data?[index].orderType == "BUY")
                 Text(
-                    "Order return: ${getAllStockOrderListResponse?.data?[index].opoBuyOrderCost}\nRemaining Cash: ${getAllStockOrderListResponse?.data?[index].opoBuyRemainingCash}\nTicket Number: ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}")
+                    "Order cost: ${getAllStockOrderListResponse?.data?[index].opoBuyOrderCost}\nRemaining Cash: ${getAllStockOrderListResponse?.data?[index].opoBuyRemainingCash}\nTicket Number: ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}")
               else
                 Text(
                     "Order return: ${getAllStockOrderListResponse?.data?[index].opoSellOrderReturn}\nRemaining Cash: ${getAllStockOrderListResponse?.data?[index].opoSellRemainingCash}\nTicket Number: ${getAllStockOrderListResponse?.data?[index].opoSellTicketNum}")
