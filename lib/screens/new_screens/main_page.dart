@@ -457,7 +457,8 @@ class _MainPageState extends State<MainPage>
   void initState() {
     print("khauf");
     super.initState();
-    _tabController = TabController(length: 5, vsync: this);
+    _tabController =
+        TabController(length: 5, vsync: this, initialIndex: widget.goToIndex);
     customInitState();
   }
 
