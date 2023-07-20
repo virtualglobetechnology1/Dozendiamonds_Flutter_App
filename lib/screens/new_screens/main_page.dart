@@ -1320,6 +1320,22 @@ class _MainPageState extends State<MainPage>
                                                           ),
                                                         )
                                                             .then((res) {
+                                                          Navigator.of(context)
+                                                              .pushReplacement(
+                                                                  MaterialPageRoute(
+                                                            builder: (context) {
+                                                              return BottomNavigationbar(
+                                                                enableBackButton:
+                                                                    false,
+                                                                enableMenuButton:
+                                                                    true,
+                                                                switchIndex: 3,
+                                                                goToIndex:
+                                                                    _tabController
+                                                                        .index,
+                                                              );
+                                                            },
+                                                          ));
                                                           setState(() {
                                                             // _tabController.index = 3;
                                                             globalStateProvider
