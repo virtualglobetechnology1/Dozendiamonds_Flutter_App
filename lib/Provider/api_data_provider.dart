@@ -1135,8 +1135,10 @@ class ApiDataProvider {
       if (accessToken.isEmpty) {
         throw Exception(appModule.dataStrings.genericError);
       } else {
-        var url = Uri.parse(
-            "$baseUrl1/name?stockName=${getSearchingStocksByNameRequest.stockName}&pageNumber=${getSearchingStocksByNameRequest.pageNumber}");
+        final String test =
+            "${baseUrl1}name?stockName=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&pageNumber=${getSearchingStocksByNameRequest.pageNumber}";
+        var url = Uri.parse(test);
+        print('paneer: $url');
 
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
