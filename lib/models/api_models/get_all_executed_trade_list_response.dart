@@ -36,6 +36,7 @@ class Data {
   String? tradeExePrice;
   String? tradeType;
   String? tradeRupeeAway;
+  String? tradeTicketNum;
   String? createdAt;
   String? updatedAt;
 
@@ -48,6 +49,7 @@ class Data {
       this.tradeRupeeAway,
       this.tradeExePrice,
       this.tradeType,
+      this.tradeTicketNum,
       this.createdAt,
       this.updatedAt});
 
@@ -60,6 +62,7 @@ class Data {
     userId = json['user_id'];
     tradeExePrice = json['trade_exe_price'];
     tradeType = json['trade_type'];
+    tradeTicketNum = json['trade_ticket_num'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
   }
@@ -74,6 +77,7 @@ class Data {
     data['user_id'] = userId;
     data['trade_exe_price'] = tradeExePrice;
     data['trade_type'] = tradeType;
+    data['trade_ticket_num'] = tradeTicketNum;
     data['createdAt'] = createdAt;
     data['updatedAt'] = updatedAt;
     return data;
