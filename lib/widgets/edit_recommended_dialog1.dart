@@ -855,567 +855,581 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(7),
-        side: const BorderSide(
-          color: Colors.white,
-          width: 1,
+    return WillPopScope(
+      onWillPop: () async => false,
+      child: AlertDialog(
+        titlePadding: EdgeInsets.only(bottom: 3, top: 7, left: 7, right: 7),
+        contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(7),
+          side: const BorderSide(
+            color: Colors.white,
+            width: 1,
+          ),
         ),
-      ),
-      actionsAlignment: MainAxisAlignment.center,
-      backgroundColor: const Color(0xFF15181F),
-      actions: [
-        Row(
+        actionsAlignment: MainAxisAlignment.center,
+        backgroundColor: const Color(0xFF15181F),
+        actions: [
+          Row(
+            children: [
+              Expanded(
+                child: Container(
+                  margin: const EdgeInsets.all(5),
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      side: const BorderSide(
+                        color: Color(0xFF0099CC),
+                      ),
+                    ),
+                    onPressed: () {
+                      setState(
+                        () {
+                          _updateLadder(true);
+                        },
+                      );
+                    },
+                    child: const Text(
+                      'Update Ladder',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: Color(0xFF0099CC)),
+                    ),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: Container(
+                  margin: const EdgeInsets.all(5),
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      side: const BorderSide(
+                        color: Color(0xFF0099CC),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    child: const Text(
+                      'Req Review',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: Color(0xFF0099CC)),
+                    ),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: Container(
+                  margin: const EdgeInsets.all(5),
+                  child: ElevatedButton(
+                    style: OutlinedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      side: const BorderSide(
+                        color: Color(0xFF0099CC),
+                      ),
+                    ),
+                    onPressed: () {
+                      print("form");
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return saveLadderAlertDialog(
+                              "Are you Sure you want to save the ladder");
+                        },
+                      );
+                    },
+                    child: const Text(
+                      'Save Ladder',
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          )
+        ],
+        title: Row(
+          // crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Expanded(
-              child: Container(
-                margin: const EdgeInsets.all(5),
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    side: const BorderSide(
-                      color: Color(0xFF0099CC),
-                    ),
-                  ),
-                  onPressed: () {
-                    setState(
-                      () {
-                        _updateLadder(true);
-                      },
-                    );
-                  },
-                  child: const Text(
-                    'Update Ladder',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Color(0xFF0099CC)),
-                  ),
-                ),
-              ),
-            ),
-            Expanded(
-              child: Container(
-                margin: const EdgeInsets.all(5),
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    side: const BorderSide(
-                      color: Color(0xFF0099CC),
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: const Text(
-                    'Req Review',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Color(0xFF0099CC)),
-                  ),
-                ),
-              ),
-            ),
-            Expanded(
-              child: Container(
-                margin: const EdgeInsets.all(5),
-                child: ElevatedButton(
-                  style: OutlinedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    side: const BorderSide(
-                      color: Color(0xFF0099CC),
-                    ),
-                  ),
-                  onPressed: () {
-                    print("form");
-                    showDialog(
-                      context: context,
-                      builder: (context) {
-                        return saveLadderAlertDialog(
-                            "Are you Sure you want to save the ladder");
-                      },
-                    );
-                  },
-                  child: const Text(
-                    'Save Ladder',
-                    textAlign: TextAlign.center,
-                  ),
-                ),
+            IconButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                icon: Icon(
+                  Icons.arrow_back,
+                  color: Colors.white,
+                )),
+            Text(
+              "Simulation / Review Ladder",
+              style: TextStyle(
+                color: Colors.white,
               ),
             ),
           ],
-        )
-      ],
-      title: const Padding(
-        padding: EdgeInsets.only(bottom: 0.0),
-        child: Text(
-          "Simulation / Review Ladder",
-          style: TextStyle(
-            color: Colors.white,
-          ),
         ),
-      ),
-      content: StatefulBuilder(
-        builder: (BuildContext context,
-            void Function(void Function()) localsetState) {
-          return SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      widget.stockName,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                        fontSize: 18,
-                      ),
-                    ),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        "Price: ${widget.currentStockPrice}",
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Text(
-                          graphicalModeEnable
-                              ? "Tabular View"
-                              : "Graphical View",
-                          textAlign: TextAlign.end,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w400,
-                            fontSize: 14,
-                          ),
-                        ),
-                        Switch(
-                          inactiveTrackColor: Colors.grey,
-                          inactiveThumbColor: Colors.white,
-                          activeColor: const Color(0xFF0099CC),
-                          materialTapTargetSize:
-                              MaterialTapTargetSize.shrinkWrap,
-                          value: graphicalModeEnable,
-                          onChanged: (value) {
-                            if (_ladderLinesValueAboveCP.isNotEmpty ||
-                                _ladderLinesValueBelowCP.isNotEmpty) {
-                              setState(() {
-                                graphicalModeEnable = value;
-                                Future.delayed(
-                                        const Duration(milliseconds: 100))
-                                    .then((value) => setState(() {}));
-                              });
-                            } else {
-                              Fluttertoast.showToast(
-                                  msg: "Please update ladder!");
-                            }
-                          },
-                        ),
-                      ],
-                    )
-                  ],
-                ),
-                const SizedBox(height: 10),
-                if (graphicalModeEnable)
-                  Visibility(
-                    visible: _isVisible,
-                    child: Container(
-                      margin: const EdgeInsets.only(right: 13),
-                      height: MediaQuery.of(context).size.height * 0.35,
-                      child: Theme(
-                        data: ThemeData.dark(),
-                        child: LineChartSample4(
-                          ladderLineValuesAboveCp: _ladderLinesValueAboveCP,
-                          ladderLineValuesBelowCp: _ladderLinesValueBelowCP,
-                          currentStepSize: _currentStepSize.currentStepSize,
-                          firstPurchasePrice: _firstPurchasePrice,
-                          currentStockPrice:
-                              double.tryParse(widget.currentStockPrice) ?? 0.0,
-                          historicalData: historicalValues,
-                          stepSize: _stepSize,
-                        ),
-                      ),
-                    ),
-                  )
-                else
-                  Visibility(
-                    visible: _isVisible,
-                    child: StockLadder1(
-                      updateScrollToCpCellFunction: updateCpCellSrollFunction,
-                      currentStepSize: _currentStepSize.currentStepSize,
-                      currentStockPrice:
-                          double.tryParse(widget.currentStockPrice) ?? 0.0,
-                      noOfSteps: noOfSharesBoughtAndSoldAtEveryStep,
-                      targetPrice: double.tryParse(widget.tE) ?? 0.0,
-                      initialBuyQty: _initialBuyQty,
-                      buySellQty: _buySellQty,
-                      firstPurchasePrice: _firstPurchasePrice,
-                      ladderLinesValueAboveCP: _ladderLinesValueAboveCP,
-                      ladderLinesValueBelowCP: _ladderLinesValueBelowCP,
-                      noOfStepsAbovePurchasePrice: _noOfStepsAbovePurchasePrice,
-                      noOfStepsBelowPurchasePrice: _noOfStepsBelowPurchasePrice,
-                      stocksHeldAboveCP: _stocksHeldAboveCP,
-                      stocksHeldBelowCP: _stocksHeldBelowCP,
-                      stoocksBoughtSoldQtyBelowCp: _stoocksBoughtSoldQtyBelowCp,
-                      stoocksBoughtSoldQtyAboveCp: _stoocksBoughtSoldQtyAboveCp,
-                      defaultBuySellQty: defaultBuySellQty,
-                      initialBuySellQty: _initialBuyQty,
-                    ),
-                  ),
-                const SizedBox(
-                  height: 30,
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+        content: StatefulBuilder(
+          builder: (BuildContext context,
+              void Function(void Function()) localsetState) {
+            return SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      if (!graphicalModeEnable) ...[
-                        generatedRowWithTextFeild(
-                          title: "Target Price",
-                          hint: "0",
-                          onSubmit: (p0) {
-                            setState(() {
-                              widget.tE;
-                            });
-                          },
-                          tEC: targetPriceEditingController,
-                          onChange: (p0) {
-                            if (p0.isEmpty) {
-                              setState(() {});
-                            } else {
-                              calculate();
-                            }
-                          },
+                      Text(
+                        widget.stockName,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          fontSize: 18,
                         ),
-                      ],
-                      const SizedBox(
-                        height: 10,
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Text("Initial Buy Qty",
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white70,
-                                fontSize: 16,
-                              )),
-                          Text(_initialBuyQty.toStringAsFixed(0),
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white70,
-                                fontSize: 16,
-                              )),
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: generatedRowWithPlusMinusContainer(
-                                "Default Buy/Sell Qty"),
-                          ),
-                          if (!_defaultBuySellQuantityAdjustmentDone)
-                            Padding(
-                              padding: const EdgeInsets.only(left: 8.0),
-                              child: InkWell(
-                                onTap: () {
-                                  setState(() {
-                                    _defaultBuySellQuantityAdjustmentDone =
-                                        true;
-                                  });
-                                },
-                                child: const Icon(
-                                  Icons.done,
-                                  color: Colors.lightGreenAccent,
-                                ),
-                              ),
-                            )
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      if (_defaultBuySellQuantityAdjustmentDone) ...[
-                        generatedRowWithTextFeild(
-                          title: "Minimum Price",
-                          hint: "0",
-                          onSubmit: (p0) {
-                            setState(() {
-                              final minPrice = double.tryParse(
-                                      minimumPriceEditingContoller.text) ??
-                                  0.0;
-                              minimumPrice = (minPrice);
-                            });
-                          },
-                          tEC: minimumPriceEditingContoller,
-                          onChange: (p0) {
-                            if (p0.isEmpty) {
-                              setState(() {});
-                            }
-                          },
-                        ),
-                        if (graphicalModeEnable) ...[
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Row(
-                            children: [
-                              const Expanded(
-                                child: Text(
-                                  "Trades(Buys/Sells)",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white70,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                              ),
-                              Text(
-                                "${Provider.of<BuySellProvider>(context).buy} / ${Provider.of<BuySellProvider>(context).sell}",
-                                style: const TextStyle(
-                                  color: Colors.cyanAccent,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 18,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              const Expanded(
-                                child: Text(
-                                  "Total stocks bought after Initial Purchase",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white70,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                              ),
-                              Text(
-                                "$defaultBuySellQty",
-                                style: const TextStyle(
-                                  color: Colors.cyanAccent,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 18,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Row(
-                            children: [
-                              const Expanded(
-                                child: Text(
-                                  "Purchase Cost",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white70,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                              ),
-                              Text(
-                                Provider.of<BuySellProvider>(context)
-                                    .diff
-                                    .toStringAsFixed(2),
-                                style: TextStyle(
-                                  color: Provider.of<BuySellProvider>(context)
-                                              .diff <
-                                          0
-                                      ? Colors.redAccent
-                                      : Colors.cyanAccent,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 18,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Row(
-                            children: [
-                              const Expanded(
-                                child: Text(
-                                  "Cost/Stock for new stock",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white70,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                              ),
-                              Text(
-                                (Provider.of<BuySellProvider>(context).diff /
-                                        defaultBuySellQty)
-                                    .toStringAsFixed(2),
-                                style: TextStyle(
-                                  color: (Provider.of<BuySellProvider>(context)
-                                                  .diff /
-                                              defaultBuySellQty) <
-                                          0
-                                      ? Colors.redAccent
-                                      : Colors.cyanAccent,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 18,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Row(
-                            children: [
-                              const Expanded(
-                                child: Text(
-                                  "Cost/Stock for all stock",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white70,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                              ),
-                              Text(
-                                (((_initialBuyQty *
-                                                Provider.of<BuySellProvider>(
-                                                        context)
-                                                    .firstBuyingTrade) +
-                                            Provider.of<BuySellProvider>(
-                                                    context)
-                                                .diff) /
-                                        (_initialBuyQty + defaultBuySellQty))
-                                    .toStringAsFixed(2),
-                                style: TextStyle(
-                                  color: (((_initialBuyQty *
-                                                          Provider.of<BuySellProvider>(
-                                                                  context)
-                                                              .firstBuyingTrade) +
-                                                      Provider.of<BuySellProvider>(
-                                                              context)
-                                                          .diff) /
-                                                  _initialBuyQty +
-                                              defaultBuySellQty) <
-                                          0
-                                      ? Colors.redAccent
-                                      : Colors.cyanAccent,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 18,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                        if (minimumPriceEditingContoller.text.isNotEmpty &&
-                            !graphicalModeEnable) ...[
-                          const SizedBox(
-                            height: 15,
-                          ),
-                          generateRowWithText(
-                              "Init. Purr. Cost",
-                              "Cash For Ladder",
-                              (_initialPurchaseCost).toStringAsFixed(2),
-                              _cashForLadder.toStringAsFixed(2)),
-                          const SizedBox(
-                            height: 15,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              const Text("Max. Purchase Cost",
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white70,
-                                    fontSize: 16,
-                                  )),
-                              Text(
-                                  "${_maxPurchaseCost = double.tryParse(maxPurchaseCostEditingContoller.text) ?? 0.0}",
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white70,
-                                    fontSize: 16,
-                                  )),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              const Text("Alloc. Cash",
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white70,
-                                    fontSize: 16,
-                                  )),
-                              Text("${widget.allocatedCash}",
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white70,
-                                    fontSize: 16,
-                                  )),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                        ]
-                      ]
                     ],
                   ),
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  "Note: Be Careful While Updating Stock Qty. & Invested Amount, As This will impact the Strategy. Use the above graph for detailed Analysis of the ladder. ",
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.yellowAccent.withOpacity(0.7),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          "Price: ${widget.currentStockPrice}",
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15,
+                          ),
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Text(
+                            graphicalModeEnable
+                                ? "Tabular View"
+                                : "Graphical View",
+                            textAlign: TextAlign.end,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                            ),
+                          ),
+                          Switch(
+                            inactiveTrackColor: Colors.grey,
+                            inactiveThumbColor: Colors.white,
+                            activeColor: const Color(0xFF0099CC),
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            value: graphicalModeEnable,
+                            onChanged: (value) {
+                              if (_ladderLinesValueAboveCP.isNotEmpty ||
+                                  _ladderLinesValueBelowCP.isNotEmpty) {
+                                setState(() {
+                                  graphicalModeEnable = value;
+                                  Future.delayed(
+                                          const Duration(milliseconds: 100))
+                                      .then((value) => setState(() {}));
+                                });
+                              } else {
+                                Fluttertoast.showToast(
+                                    msg: "Please update ladder!");
+                              }
+                            },
+                          ),
+                        ],
+                      )
+                    ],
                   ),
-                )
-              ],
-            ),
-          );
-        },
+                  const SizedBox(height: 10),
+                  if (graphicalModeEnable)
+                    Visibility(
+                      visible: _isVisible,
+                      child: Container(
+                        margin: const EdgeInsets.only(right: 13),
+                        height: MediaQuery.of(context).size.height * 0.35,
+                        child: Theme(
+                          data: ThemeData.dark(),
+                          child: LineChartSample4(
+                            ladderLineValuesAboveCp: _ladderLinesValueAboveCP,
+                            ladderLineValuesBelowCp: _ladderLinesValueBelowCP,
+                            currentStepSize: _currentStepSize.currentStepSize,
+                            firstPurchasePrice: _firstPurchasePrice,
+                            currentStockPrice:
+                                double.tryParse(widget.currentStockPrice) ??
+                                    0.0,
+                            historicalData: historicalValues,
+                            stepSize: _stepSize,
+                          ),
+                        ),
+                      ),
+                    )
+                  else
+                    Visibility(
+                      visible: _isVisible,
+                      child: StockLadder1(
+                        updateScrollToCpCellFunction: updateCpCellSrollFunction,
+                        currentStepSize: _currentStepSize.currentStepSize,
+                        currentStockPrice:
+                            double.tryParse(widget.currentStockPrice) ?? 0.0,
+                        noOfSteps: noOfSharesBoughtAndSoldAtEveryStep,
+                        targetPrice: double.tryParse(widget.tE) ?? 0.0,
+                        initialBuyQty: _initialBuyQty,
+                        buySellQty: _buySellQty,
+                        firstPurchasePrice: _firstPurchasePrice,
+                        ladderLinesValueAboveCP: _ladderLinesValueAboveCP,
+                        ladderLinesValueBelowCP: _ladderLinesValueBelowCP,
+                        noOfStepsAbovePurchasePrice:
+                            _noOfStepsAbovePurchasePrice,
+                        noOfStepsBelowPurchasePrice:
+                            _noOfStepsBelowPurchasePrice,
+                        stocksHeldAboveCP: _stocksHeldAboveCP,
+                        stocksHeldBelowCP: _stocksHeldBelowCP,
+                        stoocksBoughtSoldQtyBelowCp:
+                            _stoocksBoughtSoldQtyBelowCp,
+                        stoocksBoughtSoldQtyAboveCp:
+                            _stoocksBoughtSoldQtyAboveCp,
+                        defaultBuySellQty: defaultBuySellQty,
+                        initialBuySellQty: _initialBuyQty,
+                      ),
+                    ),
+                  const SizedBox(
+                    height: 30,
+                  ),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        if (!graphicalModeEnable) ...[
+                          generatedRowWithTextFeild(
+                            title: "Target Price",
+                            hint: "0",
+                            onSubmit: (p0) {
+                              setState(() {
+                                widget.tE;
+                              });
+                            },
+                            tEC: targetPriceEditingController,
+                            onChange: (p0) {
+                              if (p0.isEmpty) {
+                                setState(() {});
+                              } else {
+                                calculate();
+                              }
+                            },
+                          ),
+                        ],
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Text("Initial Buy Qty",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white70,
+                                  fontSize: 16,
+                                )),
+                            Text(_initialBuyQty.toStringAsFixed(0),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white70,
+                                  fontSize: 16,
+                                )),
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: generatedRowWithPlusMinusContainer(
+                                  "Default Buy/Sell Qty"),
+                            ),
+                            if (!_defaultBuySellQuantityAdjustmentDone)
+                              Padding(
+                                padding: const EdgeInsets.only(left: 8.0),
+                                child: InkWell(
+                                  onTap: () {
+                                    setState(() {
+                                      _defaultBuySellQuantityAdjustmentDone =
+                                          true;
+                                    });
+                                  },
+                                  child: const Icon(
+                                    Icons.done,
+                                    color: Colors.lightGreenAccent,
+                                  ),
+                                ),
+                              )
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        if (_defaultBuySellQuantityAdjustmentDone) ...[
+                          generatedRowWithTextFeild(
+                            title: "Minimum Price",
+                            hint: "0",
+                            onSubmit: (p0) {
+                              setState(() {
+                                final minPrice = double.tryParse(
+                                        minimumPriceEditingContoller.text) ??
+                                    0.0;
+                                minimumPrice = (minPrice);
+                              });
+                            },
+                            tEC: minimumPriceEditingContoller,
+                            onChange: (p0) {
+                              if (p0.isEmpty) {
+                                setState(() {});
+                              }
+                            },
+                          ),
+                          if (graphicalModeEnable) ...[
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Row(
+                              children: [
+                                const Expanded(
+                                  child: Text(
+                                    "Trades(Buys/Sells)",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white70,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  "${Provider.of<BuySellProvider>(context).buy} / ${Provider.of<BuySellProvider>(context).sell}",
+                                  style: const TextStyle(
+                                    color: Colors.cyanAccent,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Expanded(
+                                  child: Text(
+                                    "Total stocks bought after Initial Purchase",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white70,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  "$defaultBuySellQty",
+                                  style: const TextStyle(
+                                    color: Colors.cyanAccent,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Row(
+                              children: [
+                                const Expanded(
+                                  child: Text(
+                                    "Purchase Cost",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white70,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  Provider.of<BuySellProvider>(context)
+                                      .diff
+                                      .toStringAsFixed(2),
+                                  style: TextStyle(
+                                    color: Provider.of<BuySellProvider>(context)
+                                                .diff <
+                                            0
+                                        ? Colors.redAccent
+                                        : Colors.cyanAccent,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Row(
+                              children: [
+                                const Expanded(
+                                  child: Text(
+                                    "Cost/Stock for new stock",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white70,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  (Provider.of<BuySellProvider>(context).diff /
+                                          defaultBuySellQty)
+                                      .toStringAsFixed(2),
+                                  style: TextStyle(
+                                    color:
+                                        (Provider.of<BuySellProvider>(context)
+                                                        .diff /
+                                                    defaultBuySellQty) <
+                                                0
+                                            ? Colors.redAccent
+                                            : Colors.cyanAccent,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Row(
+                              children: [
+                                const Expanded(
+                                  child: Text(
+                                    "Cost/Stock for all stock",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white70,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  (((_initialBuyQty *
+                                                  Provider.of<BuySellProvider>(
+                                                          context)
+                                                      .firstBuyingTrade) +
+                                              Provider.of<BuySellProvider>(
+                                                      context)
+                                                  .diff) /
+                                          (_initialBuyQty + defaultBuySellQty))
+                                      .toStringAsFixed(2),
+                                  style: TextStyle(
+                                    color: (((_initialBuyQty *
+                                                            Provider.of<BuySellProvider>(
+                                                                    context)
+                                                                .firstBuyingTrade) +
+                                                        Provider.of<BuySellProvider>(
+                                                                context)
+                                                            .diff) /
+                                                    _initialBuyQty +
+                                                defaultBuySellQty) <
+                                            0
+                                        ? Colors.redAccent
+                                        : Colors.cyanAccent,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                          if (minimumPriceEditingContoller.text.isNotEmpty &&
+                              !graphicalModeEnable) ...[
+                            const SizedBox(
+                              height: 15,
+                            ),
+                            generateRowWithText(
+                                "Init. Purr. Cost",
+                                "Cash For Ladder",
+                                (_initialPurchaseCost).toStringAsFixed(2),
+                                _cashForLadder.toStringAsFixed(2)),
+                            const SizedBox(
+                              height: 15,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Text("Max. Purchase Cost",
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white70,
+                                      fontSize: 16,
+                                    )),
+                                Text(
+                                    "${_maxPurchaseCost = double.tryParse(maxPurchaseCostEditingContoller.text) ?? 0.0}",
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white70,
+                                      fontSize: 16,
+                                    )),
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Text("Alloc. Cash",
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white70,
+                                      fontSize: 16,
+                                    )),
+                                Text("${widget.allocatedCash}",
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white70,
+                                      fontSize: 16,
+                                    )),
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                          ]
+                        ]
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
