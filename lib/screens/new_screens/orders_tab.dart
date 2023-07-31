@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/models/api_models/get_all_stock_order_list_reponse.dart';
+import 'package:dozen_diamond/screens/new_screens/modify_orders.dart';
 import 'package:flutter/material.dart';
 
 class OrdersTab extends StatefulWidget {
@@ -10,6 +11,7 @@ class OrdersTab extends StatefulWidget {
 }
 
 class _OrdersTabState extends State<OrdersTab> {
+  List<bool> orderActionVisible = [];
   bool isError = false;
   GetAllStockOrderListResponse? getAllStockOrderListResponse;
 
@@ -37,61 +39,198 @@ class _OrdersTabState extends State<OrdersTab> {
     });
   }
 
-  Widget orderUI(int index) {
-    return Container(
-      padding: const EdgeInsets.only(left: 20, right: 20, bottom: 0, top: 0),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              if (getAllStockOrderListResponse?.data?[index].orderType == "BUY")
-                Text(
-                  "${getAllStockOrderListResponse?.data?[index].opoBuyStockName?.trim()} ${getAllStockOrderListResponse?.data?[index].opoBuyLadderName?.trim()} : ${getAllStockOrderListResponse?.data?[index].opoBuyUnit}UNITS",
-                  style: const TextStyle(
-                    fontSize: 20,
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
+  Future<void> modifyOrderDialog(String? stockName, String? orderType1,
+      int? quantity, String? entryPrice) {
+    String orderType = orderType1 == 'BUY' ? 'Buy' : 'Sell';
+    return showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text('Modify order for $stockName'),
+            content: Text(
+                'Are you sure you want to modify open $orderType order ? \n Quantity: $quantity units \n $orderType entry: $entryPrice ₹'),
+            actions: [
+              Row(
+                children: [
+                  SizedBox(
+                    width: 5,
                   ),
-                ),
-              if (getAllStockOrderListResponse?.data?[index].orderType ==
-                  "SELL")
-                Text(
-                  "${getAllStockOrderListResponse?.data?[index].opoSellStockName?.trim()} ${getAllStockOrderListResponse?.data?[index].opoSellLadName?.trim()} : ${getAllStockOrderListResponse?.data?[index].opoSellUnit}UNITS",
-                  style: const TextStyle(
-                    fontSize: 20,
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
+                  Expanded(
+                    child: ElevatedButton(
+                        onPressed: () async {
+                          Navigator.pop(context);
+                          await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => ModifyOrdersPage()));
+                          setState(() {});
+                        },
+                        child: Text('Proceed')),
                   ),
-                ),
+                  SizedBox(
+                    width: 10,
+                  ),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      child: Text('Cancel'),
+                      style: OutlinedButton.styleFrom(
+                          side: BorderSide(
+                        color: Colors.blue,
+                      )),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 5,
+                  ),
+                ],
+              )
             ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                getAllStockOrderListResponse?.data?[index].orderType == "BUY"
-                    ? "Buy Entry@ : ${getAllStockOrderListResponse?.data?[index].opoBuyEntry}"
-                    : "Sell Entry@ : ${getAllStockOrderListResponse?.data?[index].opoSellEntry}",
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.normal,
-                ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(7),
+              side: const BorderSide(
+                color: Colors.white,
+                width: 1,
               ),
-            ],
-          ),
-          Row(
-            children: [
-              if (getAllStockOrderListResponse?.data?[index].orderType == "BUY")
+            ),
+            actionsAlignment: MainAxisAlignment.center,
+            backgroundColor: const Color(0xFF15181F),
+          );
+        });
+  }
+
+  Widget orderUI(int index) {
+    orderActionVisible.add(false);
+    return InkWell(
+      onTap: () {
+        setState(() {
+          orderActionVisible[index] = !orderActionVisible[index];
+          for (var i = 0; i < orderActionVisible.length; i++) {
+            if (i != index) {
+              orderActionVisible[i] = false;
+            }
+          }
+        });
+      },
+      child: Container(
+        padding: const EdgeInsets.only(left: 20, right: 20, bottom: 0, top: 0),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                if (getAllStockOrderListResponse?.data?[index].orderType ==
+                    "BUY")
+                  Text(
+                    "${getAllStockOrderListResponse?.data?[index].opoBuyStockName?.trim()} ${getAllStockOrderListResponse?.data?[index].opoBuyLadderName?.trim()} : ${getAllStockOrderListResponse?.data?[index].opoBuyUnit}UNITS",
+                    style: const TextStyle(
+                      fontSize: 20,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                if (getAllStockOrderListResponse?.data?[index].orderType ==
+                    "SELL")
+                  Text(
+                    "${getAllStockOrderListResponse?.data?[index].opoSellStockName?.trim()} ${getAllStockOrderListResponse?.data?[index].opoSellLadName?.trim()} : ${getAllStockOrderListResponse?.data?[index].opoSellUnit}UNITS",
+                    style: const TextStyle(
+                      fontSize: 20,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
                 Text(
-                    "Order cost: ${getAllStockOrderListResponse?.data?[index].opoBuyOrderCost}\nRemaining Cash: ${getAllStockOrderListResponse?.data?[index].opoBuyRemainingCash}\nTicket Number: ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}")
-              else
-                Text(
-                    "Order return: ${getAllStockOrderListResponse?.data?[index].opoSellOrderReturn}\nRemaining Cash: ${getAllStockOrderListResponse?.data?[index].opoSellRemainingCash}\nTicket Number: ${getAllStockOrderListResponse?.data?[index].opoSellTicketNum}")
-            ],
-          )
-        ],
+                  getAllStockOrderListResponse?.data?[index].orderType == "BUY"
+                      ? "Buy Entry@ : ${getAllStockOrderListResponse?.data?[index].opoBuyEntry}"
+                      : "Sell Entry@ : ${getAllStockOrderListResponse?.data?[index].opoSellEntry}",
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.normal,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              children: [
+                if (getAllStockOrderListResponse?.data?[index].orderType ==
+                    "BUY")
+                  Text(
+                      "Order cost: ${getAllStockOrderListResponse?.data?[index].opoBuyOrderCost}\nCash after order: ${getAllStockOrderListResponse?.data?[index].opoBuyRemainingCash}\nTicket Number: ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}")
+                else
+                  Text(
+                      "Order return: ${getAllStockOrderListResponse?.data?[index].opoSellOrderReturn}\nCash after order: ${getAllStockOrderListResponse?.data?[index].opoSellRemainingCash}\nTicket Number: ${getAllStockOrderListResponse?.data?[index].opoSellTicketNum}")
+              ],
+            ),
+            Visibility(
+              visible: orderActionVisible[index],
+              child: Row(
+                children: [
+                  Expanded(
+                      child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                              side: BorderSide(color: Colors.blue)),
+                          onPressed: () {
+                            setState(() {
+                              orderActionVisible[index] = false;
+                            });
+
+                            int? quantity;
+                            String? stockName;
+                            String? entryPrice;
+                            if (getAllStockOrderListResponse
+                                    ?.data?[index].orderType ==
+                                'BUY') {
+                              quantity = getAllStockOrderListResponse!
+                                  .data![index].opoDefBuyQty;
+                              stockName = getAllStockOrderListResponse!
+                                  .data![index].opoBuyStockName;
+                              entryPrice = getAllStockOrderListResponse
+                                  ?.data?[index].opoBuyEntry;
+                            } else {
+                              quantity = getAllStockOrderListResponse
+                                  ?.data?[index].opoDefSellQty;
+                              stockName = getAllStockOrderListResponse
+                                  ?.data?[index].opoSellStockName;
+                              entryPrice = getAllStockOrderListResponse
+                                  ?.data?[index].opoSellEntry;
+                            }
+                            modifyOrderDialog(
+                                stockName,
+                                getAllStockOrderListResponse
+                                    ?.data?[index].orderType,
+                                quantity,
+                                entryPrice);
+                          },
+                          child: Text('Modify'))),
+                  SizedBox(
+                    width: 10,
+                  ),
+                  Expanded(
+                    child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.red,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            orderActionVisible[index] = false;
+                          });
+                        },
+                        child: Text('Cancel order')),
+                  )
+                ],
+              ),
+            )
+          ],
+        ),
       ),
+      splashColor: Colors.transparent,
     );
   }
 
