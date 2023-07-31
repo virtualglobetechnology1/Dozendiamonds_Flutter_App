@@ -1,4 +1,6 @@
+import 'package:dozen_diamond/screens/new_screens/modify_orders.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../Provider/api_data_provider.dart';
 import '../../models/api_models/get_all_executed_trade_list_response.dart';
@@ -14,7 +16,7 @@ class _TradesTabState extends State<TradesTab> {
   // GetUserActivityResponse? getUserActivityResponse;
   GetAllExecutedTradeListResponse? getAllExecutedTradeListResponse;
   bool isError = false;
-
+  List<bool> tradeActionVisible = [];
   @override
   void initState() {
     super.initState();
@@ -40,6 +42,72 @@ class _TradesTabState extends State<TradesTab> {
     super.dispose();
   }
 
+  String? formatUtcToLocal(String? utcTime) {
+    DateTime unFormatedUtcTime =
+        new DateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").parse(utcTime!, true);
+    DateTime formatedUtcTime = DateTime.parse(unFormatedUtcTime.toString());
+    DateFormat outputFormat = DateFormat('MM/dd/yyyy hh:mm:ss a');
+    String localTime =
+        outputFormat.format(formatedUtcTime.toLocal()); // UTC to local time
+    return localTime;
+  }
+
+  Future<void> replicateTradeDialog(
+      String? stockName, String? tradeExecPrice, int? tradeUnit) {
+    return showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text('Replicate trade for $stockName'),
+            content: Text(
+                'Are you sure you want to replicate trade ? \n Trade execution price: $tradeExecPrice \n Trade unit: $tradeUnit'),
+            actions: [
+              Row(
+                children: [
+                  SizedBox(
+                    width: 5,
+                  ),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        Navigator.pop(context);
+                      },
+                      child: Text('Proceed'),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 10,
+                  ),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      child: Text('Cancel'),
+                      style: OutlinedButton.styleFrom(
+                        side: BorderSide(color: Colors.blue),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 5,
+                  ),
+                ],
+              )
+            ],
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(7),
+              side: const BorderSide(
+                color: Colors.white,
+                width: 1,
+              ),
+            ),
+            actionsAlignment: MainAxisAlignment.center,
+            backgroundColor: const Color(0xFF15181F),
+          );
+        });
+  }
+
   @override
   Widget build(BuildContext context) {
     return
@@ -56,54 +124,140 @@ class _TradesTabState extends State<TradesTab> {
               )
             : ListView.separated(
                 itemBuilder: (context, index) {
-                  return Container(
-                    margin: const EdgeInsets.only(
-                        left: 20, bottom: 0, top: 5, right: 20),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "BSE: ${getAllExecutedTradeListResponse?.data?[index].tradeStockName}: ${getAllExecutedTradeListResponse?.data?[index].tradeUnit} UNITS",
-                              style: const TextStyle(
-                                fontSize: 20,
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            if (getAllExecutedTradeListResponse
-                                    ?.data?[index].tradeExePrice ==
-                                {})
-                              const Text("data")
-                            else
-                              Container(
-                                margin: const EdgeInsets.only(
-                                  left: 0,
-                                  bottom: 5,
+                  tradeActionVisible.add(false);
+                  return InkWell(
+                    splashColor: Colors.transparent,
+                    onTap: () {
+                      setState(() {
+                        tradeActionVisible[index] = !tradeActionVisible[index];
+                        for (var i = 0; i < tradeActionVisible.length; i++) {
+                          if (i != index) {
+                            tradeActionVisible[i] = false;
+                          }
+                        }
+                      });
+                    },
+                    child: Container(
+                      margin: const EdgeInsets.only(
+                          left: 20, bottom: 0, top: 5, right: 20),
+                      child: Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                flex: 3,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "BSE: ${getAllExecutedTradeListResponse?.data?[index].tradeStockName}: ${getAllExecutedTradeListResponse?.data?[index].tradeUnit} UNITS",
+                                      style: const TextStyle(
+                                        fontSize: 20,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    if (getAllExecutedTradeListResponse
+                                            ?.data?[index].tradeExePrice ==
+                                        {})
+                                      const Text("data")
+                                    else
+                                      Container(
+                                        margin: const EdgeInsets.only(
+                                          left: 0,
+                                          bottom: 5,
+                                        ),
+                                        child: Text(
+                                          "LONG@ ₹${getAllExecutedTradeListResponse?.data?[index].tradeExePrice}",
+                                          style: const TextStyle(
+                                            fontSize: 18,
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.normal,
+                                          ),
+                                        ),
+                                      ),
+                                    Container(
+                                      margin: const EdgeInsets.only(
+                                        left: 0,
+                                        bottom: 5,
+                                      ),
+                                      child: Text(
+                                        'Ticket number:${getAllExecutedTradeListResponse?.data?[index].tradeTicketNum}',
+                                        softWrap: true,
+                                      ),
+                                    ),
+                                    Container(
+                                      margin: const EdgeInsets.only(
+                                        left: 0,
+                                        bottom: 5,
+                                      ),
+                                      child: Text(
+                                        'Trade execution time: ${formatUtcToLocal(getAllExecutedTradeListResponse?.data?[index].createdAt)}',
+                                        softWrap: true,
+                                      ),
+                                    )
+                                  ],
                                 ),
+                              ),
+                              Expanded(
                                 child: Text(
-                                  "LONG@ ₹${getAllExecutedTradeListResponse?.data?[index].tradeExePrice}",
+                                  "${getAllExecutedTradeListResponse?.data?[index].tradeRupeeAway}\nRupee Away",
                                   style: const TextStyle(
-                                    fontSize: 18,
+                                    fontSize: 16,
                                     color: Colors.white,
                                     fontWeight: FontWeight.normal,
                                   ),
                                 ),
-                              )
-                          ],
-                        ),
-                        Text(
-                          "${getAllExecutedTradeListResponse?.data?[index].tradeRupeeAway}\nRupee Away",
-                          style: const TextStyle(
-                            fontSize: 16,
-                            color: Colors.white,
-                            fontWeight: FontWeight.normal,
+                              ),
+                            ],
                           ),
-                        ),
-                      ],
+                          Visibility(
+                            visible: tradeActionVisible[index],
+                            child: Row(
+                              children: [
+                                Expanded(
+                                    child: OutlinedButton(
+                                        style: OutlinedButton.styleFrom(
+                                            side:
+                                                BorderSide(color: Colors.blue)),
+                                        onPressed: () {
+                                          setState(() {
+                                            tradeActionVisible[index] = false;
+                                          });
+                                          replicateTradeDialog(
+                                              getAllExecutedTradeListResponse
+                                                  ?.data![index].tradeStockName,
+                                              getAllExecutedTradeListResponse
+                                                  ?.data?[index].tradeExePrice,
+                                              getAllExecutedTradeListResponse
+                                                  ?.data?[index].tradeUnit);
+                                        },
+                                        child: Text('Replicate trade'))),
+                                SizedBox(
+                                  width: 10,
+                                ),
+                                Expanded(
+                                  child: ElevatedButton(
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.red,
+                                      ),
+                                      onPressed: () {
+                                        setState(() {
+                                          tradeActionVisible[index] = false;
+                                        });
+                                      },
+                                      child: Text('Cancel')),
+                                )
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                            height: 5,
+                          ),
+                        ],
+                      ),
                     ),
                   );
                   //  ListTile(
