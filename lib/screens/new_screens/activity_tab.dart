@@ -47,21 +47,19 @@ class _ActivityTabState extends State<ActivityTab> {
     super.dispose();
   }
 
-  String formatDateTime(String createdAt) {
-    // Format the string as a DateTime object
-    DateTime dateTime = DateTime.parse(createdAt);
-
-    // Format the DateTime object as per your desired format
-    String formattedDateTime =
-        DateFormat('MMM d, yyyy HH:mm a').format(dateTime);
-
-    // Return the formattedDateTime
-    return formattedDateTime;
+  String? formatUtcToLocal(String? utcTime) {
+    DateTime unFormatedUtcTime =
+        new DateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").parse(utcTime!, true);
+    DateTime formatedUtcTime = DateTime.parse(unFormatedUtcTime.toString());
+    DateFormat outputFormat = DateFormat('MM/dd/yyyy hh:mm:ss a');
+    String localTime =
+        outputFormat.format(formatedUtcTime.toLocal()); // UTC to local time
+    return localTime;
   }
 
   Widget activityUI(int index) {
     String createdAt = getUserNewActivityResponse?.data?[index].createdAt ?? "";
-    String formattedDateTime = formatDateTime(createdAt);
+    String? formattedDateTime = formatUtcToLocal(createdAt);
 
     if (getUserNewActivityResponse?.data?[index].actType == "Buy Trade") {
       print(
@@ -87,7 +85,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Target Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.targetPrice}\nInitial Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.initialPurchasePrice}\nMinimum Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.minimumPrice}\nStep Size: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.stepSize}"
+              "Target Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.targetPrice} \nInitial Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.initialPurchasePrice} \nMinimum Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.minimumPrice} \nStep Size: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.stepSize}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -121,7 +119,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Deleted At: ${formattedDateTime.trim()}".trim(),
+              "Deleted At: ${formattedDateTime?.trim()}".trim(),
               style: const TextStyle(
                 fontSize: 16,
                 color: Colors.white,
@@ -174,7 +172,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Target Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.targetPrice}\nMinimum Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.minimumPrice}\nStep Size: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.stepSize}"
+              "Target Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.targetPrice} \nMinimum Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.minimumPrice} \nStep Size: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.stepSize}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -200,7 +198,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}\nTrade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice}\nBuy Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}"
+              "${getUserNewActivityResponse?.data?[index].actMessageTitle}\nTrade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice} \nBuy Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -209,7 +207,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Trading Started At: ${getUserNewActivityResponse?.data?[index].createdAt}"
+              "Trading Started At: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -235,7 +233,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}\nCurrent Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.currentPrice}\nTotal Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalQuantity}\nTotal Return: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalReturn}"
+              "${getUserNewActivityResponse?.data?[index].actMessageTitle}\nCurrent Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.currentPrice} \nTotal Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalQuantity}\nTotal Return: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalReturn}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -244,7 +242,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Ladder Closed At: ${formattedDateTime.trim()}".trim(),
+              "Ladder Closed At: ${formattedDateTime!.trim()}".trim(),
               style: const TextStyle(
                 fontSize: 16,
                 color: Colors.white,
@@ -288,7 +286,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Current Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.currentPrice}\nSell Entry: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.sellEntry}\nBuy Entry: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyEntry}"
+              "Current Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.currentPrice} \nSell Entry: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.sellEntry}\nBuy Entry: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyEntry}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
