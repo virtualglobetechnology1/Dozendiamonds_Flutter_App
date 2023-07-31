@@ -253,18 +253,16 @@ class _ReviewPurchasePageState extends State<ReviewPurchasePage> {
   }
 
   Widget checkBox(bool values, void Function(bool?)? onChanges) {
-    return Flexible(
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: SizedBox(
-          width: 20,
-          height: 20,
-          child: Theme(
-            data: ThemeData(unselectedWidgetColor: Colors.white),
-            child: Checkbox(
-              value: values,
-              onChanged: onChanges,
-            ),
+    return Align(
+      alignment: Alignment.topCenter,
+      child: SizedBox(
+        width: 20,
+        height: 20,
+        child: Theme(
+          data: ThemeData(unselectedWidgetColor: Colors.white),
+          child: Checkbox(
+            value: values,
+            onChanged: onChanges,
           ),
         ),
       ),
@@ -375,58 +373,107 @@ class _ReviewPurchasePageState extends State<ReviewPurchasePage> {
   final cellheight = 30.0;
 
   Widget tableContent() {
-    return Scrollbar(
-      thumbVisibility: true,
-      child: ListView.separated(
-          primary: false,
-          shrinkWrap: true,
-          separatorBuilder: (context, index) => const SizedBox(
-                height: 10,
-              ),
-          itemCount: reviewStockList.length,
-          itemBuilder: (context, index) {
-            reviewStockList[index].intialPurchasePriceEditingController.text =
-                reviewStockList[index].currentPrice;
-            return SingleChildScrollView(
-              // physics: NeverScrollableScrollPhysics(),
-              primary: false,
-              scrollDirection: Axis.horizontal,
-              child: SizedBox(
-                width: cellWidth * 7,
-                child: IntrinsicHeight(
-                  child: Row(
+    return ListView.separated(
+        padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+        primary: false,
+        shrinkWrap: true,
+        separatorBuilder: (context, index) => const Divider(
+              thickness: 1,
+              color: Colors.white54,
+              indent: 15,
+              endIndent: 15,
+            ),
+        itemCount: reviewStockList.length,
+        itemBuilder: (context, index) {
+          reviewStockList[index].intialPurchasePriceEditingController.text =
+              reviewStockList[index].currentPrice;
+          return SizedBox(
+            width: cellWidth * 7,
+            child: IntrinsicHeight(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Row(
                     children: [
-                      SizedBox(
-                        height: cellheight,
-                        width: cellWidth,
+                      Expanded(
                         child: Text(
-                          reviewStockList[index].stockName,
+                          'Name',
                           maxLines: 1,
-                          textAlign: TextAlign.center,
+                          // textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
                           ),
                         ),
                       ),
-                      SizedBox(
-                        height: cellheight,
-                        width: cellWidth,
+                      Text(
+                        '${reviewStockList[index].stockName}',
+                        maxLines: 1,
+                        // textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
                         child: Text(
-                          reviewStockList[index].currentPrice.toString(),
-                          textAlign: TextAlign.center,
+                          'Current price',
+                          // textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
                           ),
                         ),
                       ),
-                      SizedBox(
-                        height: cellheight,
-                        width: cellWidth,
+                      Text(
+                        '${reviewStockList[index].currentPrice.toString()}',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
                         child: Text(
-                          reviewStockList[index].allocatedAmount.toString(),
-                          textAlign: TextAlign.center,
+                          'Allocated amount',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        '${reviewStockList[index].allocatedAmount.toString()}',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Market order',
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
@@ -439,6 +486,22 @@ class _ReviewPurchasePageState extends State<ReviewPurchasePage> {
                               !reviewStockList[index].isMarketOrder;
                         });
                       }),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Initial purchase price',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
                       SizedBox(
                         height: cellheight,
                         width: cellWidth,
@@ -447,7 +510,7 @@ class _ReviewPurchasePageState extends State<ReviewPurchasePage> {
                                 width: double.infinity,
                               )
                             : Container(
-                                margin: const EdgeInsets.only(right: 5),
+                                // margin: const EdgeInsets.only(right: 5),
                                 width: double.infinity,
                                 height: 25,
                                 child: TextFormField(
@@ -483,6 +546,22 @@ class _ReviewPurchasePageState extends State<ReviewPurchasePage> {
                                 ),
                               ),
                       ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Target price',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
                       SizedBox(
                         height: cellheight,
                         width: cellWidth,
@@ -495,142 +574,143 @@ class _ReviewPurchasePageState extends State<ReviewPurchasePage> {
                               : Colors.white,
                         ),
                       ),
-                      SizedBox(
-                        height: cellheight,
-                        width: cellWidth,
-                        child: InkWell(
-                          onTap: () {
-                            final enteredTp = reviewStockList[index]
-                                .targetPriceEditingController
-                                .text;
-                            final enteredIpp = reviewStockList[index]
-                                .intialPurchasePriceEditingController
-                                .text;
-                            final iPP = double.tryParse(enteredIpp) ?? 0.0;
-                            final cP = double.tryParse(
-                                    reviewStockList[index].currentPrice) ??
-                                0.0;
-
-                            final isMO = reviewStockList[index].isMarketOrder;
-
-                            final tP = double.tryParse(enteredTp) ?? 0.0;
-                            // if (_targetPriceHighLightCell)
-                            if (reviewStockList[index].highlightTargetPrice) {
-                              showDialog(
-                                  context: context,
-                                  builder: (context) {
-                                    print(
-                                        "protocall07 : ${reviewStockList[index].intialPurchasePriceEditingController}");
-                                    return EditRecommendedDialog(
-                                      symSecurityId:
-                                          reviewStockList[index].symSecurityId,
-                                      stockName:
-                                          reviewStockList[index].stockName,
-                                      tE: reviewStockList[index]
-                                          .targetPriceEditingController
-                                          .text,
-                                      initialPurchasePrice: reviewStockList[
-                                              index]
-                                          .intialPurchasePriceEditingController
-                                          .text,
-                                      currentStockPrice:
-                                          reviewStockList[index].currentPrice,
-                                      allocatedCash: reviewStockList[index]
-                                          .allocatedAmount,
-                                    );
-                                  });
-                              return;
-                            }
-                            showDialog(
-                                context: context,
-                                builder: (context) {
-                                  if (isMO) {
-                                    if (enteredTp.isEmpty) {
-                                      return validatorAlertDialog(
-                                          "Please enter Target Price for creating the ladder");
-                                    } else if (tP < iPP) {
-                                      return validatorAlertDialog(
-                                          "Please enter Target Price grerater than Current Price (${reviewStockList[index].currentPrice})");
-                                    } else if (tP < 2 * cP) {
-                                      return validatorAlertDialog(
-                                          "Target price should be at least twice greater than Current Price (${2 * cP})",
-                                          enableProceed: true,
-                                          index: index);
-                                    } else {
-                                      return EditRecommendedDialog(
-                                        symSecurityId: reviewStockList[index]
-                                            .symSecurityId,
-                                        stockName:
-                                            reviewStockList[index].stockName,
-                                        tE: reviewStockList[index]
-                                            .targetPriceEditingController
-                                            .text,
-                                        initialPurchasePrice: reviewStockList[
-                                                index]
-                                            .intialPurchasePriceEditingController
-                                            .text,
-                                        currentStockPrice:
-                                            reviewStockList[index].currentPrice,
-                                        allocatedCash: reviewStockList[index]
-                                            .allocatedAmount,
-                                      );
-                                    }
-                                  } else {
-                                    if (enteredTp.isEmpty ||
-                                        enteredIpp.isEmpty) {
-                                      return validatorAlertDialog(
-                                          "Please enter Initial Purchase Price & Target price for creating the ladder");
-                                    } else if (cP < iPP) {
-                                      return validatorAlertDialog(
-                                          "Please enter Initial Purchase Price between 0 and ${reviewStockList[index].currentPrice}");
-                                    } else if (tP < iPP) {
-                                      return validatorAlertDialog(
-                                          "Please enter Target Price grerater than Initial Purchase Price (${reviewStockList[index].intialPurchasePriceEditingController.text})");
-                                    } else if (tP < 2 * iPP) {
-                                      return validatorAlertDialog(
-                                          "We Recommend you to please keep Target price atleast twice greater than Initial Purchase Price (${2 * iPP})",
-                                          enableProceed: true,
-                                          index: index);
-                                    } else {
-                                      return EditRecommendedDialog(
-                                        symSecurityId: reviewStockList[index]
-                                            .symSecurityId,
-                                        stockName:
-                                            reviewStockList[index].stockName,
-                                        tE: reviewStockList[index]
-                                            .targetPriceEditingController
-                                            .text,
-                                        initialPurchasePrice: reviewStockList[
-                                                index]
-                                            .intialPurchasePriceEditingController
-                                            .text,
-                                        currentStockPrice:
-                                            reviewStockList[index].currentPrice,
-                                        allocatedCash: reviewStockList[index]
-                                            .allocatedAmount,
-                                      );
-                                    }
-                                  }
-                                });
-                          },
-                          child: Container(
-                            alignment: Alignment.topCenter,
-                            width: double.infinity,
-                            height: double.infinity,
-                            child: Image.asset(
-                              "lib/assets/icons/ladder4.png",
-                              height: 27,
-                            ),
-                          ),
-                        ),
-                      ),
                     ],
                   ),
-                ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  SizedBox(
+                    height: cellheight,
+                    width: cellWidth,
+                    child: InkWell(
+                      onTap: () {
+                        final enteredTp = reviewStockList[index]
+                            .targetPriceEditingController
+                            .text;
+                        final enteredIpp = reviewStockList[index]
+                            .intialPurchasePriceEditingController
+                            .text;
+                        final iPP = double.tryParse(enteredIpp) ?? 0.0;
+                        final cP = double.tryParse(
+                                reviewStockList[index].currentPrice) ??
+                            0.0;
+
+                        final isMO = reviewStockList[index].isMarketOrder;
+
+                        final tP = double.tryParse(enteredTp) ?? 0.0;
+                        // if (_targetPriceHighLightCell)
+                        if (reviewStockList[index].highlightTargetPrice) {
+                          showDialog(
+                              barrierDismissible: false,
+                              context: context,
+                              builder: (context) {
+                                print(
+                                    "protocall07 : ${reviewStockList[index].intialPurchasePriceEditingController}");
+                                return EditRecommendedDialog(
+                                  symSecurityId:
+                                      reviewStockList[index].symSecurityId,
+                                  stockName: reviewStockList[index].stockName,
+                                  tE: reviewStockList[index]
+                                      .targetPriceEditingController
+                                      .text,
+                                  initialPurchasePrice: reviewStockList[index]
+                                      .intialPurchasePriceEditingController
+                                      .text,
+                                  currentStockPrice:
+                                      reviewStockList[index].currentPrice,
+                                  allocatedCash:
+                                      reviewStockList[index].allocatedAmount,
+                                );
+                              });
+                          return;
+                        }
+                        showDialog(
+                            context: context,
+                            builder: (context) {
+                              if (isMO) {
+                                if (enteredTp.isEmpty) {
+                                  return validatorAlertDialog(
+                                      "Please enter Target Price for creating the ladder");
+                                } else if (tP < iPP) {
+                                  return validatorAlertDialog(
+                                      "Please enter Target Price grerater than Current Price (${reviewStockList[index].currentPrice})");
+                                } else if (tP < 2 * cP) {
+                                  return validatorAlertDialog(
+                                      "Target price should be at least twice greater than Current Price (${2 * cP})",
+                                      enableProceed: true,
+                                      index: index);
+                                } else {
+                                  return EditRecommendedDialog(
+                                    symSecurityId:
+                                        reviewStockList[index].symSecurityId,
+                                    stockName: reviewStockList[index].stockName,
+                                    tE: reviewStockList[index]
+                                        .targetPriceEditingController
+                                        .text,
+                                    initialPurchasePrice: reviewStockList[index]
+                                        .intialPurchasePriceEditingController
+                                        .text,
+                                    currentStockPrice:
+                                        reviewStockList[index].currentPrice,
+                                    allocatedCash:
+                                        reviewStockList[index].allocatedAmount,
+                                  );
+                                }
+                              } else {
+                                if (enteredTp.isEmpty || enteredIpp.isEmpty) {
+                                  return validatorAlertDialog(
+                                      "Please enter Initial Purchase Price & Target price for creating the ladder");
+                                } else if (cP < iPP) {
+                                  return validatorAlertDialog(
+                                      "Please enter Initial Purchase Price between 0 and ${reviewStockList[index].currentPrice}");
+                                } else if (tP < iPP) {
+                                  return validatorAlertDialog(
+                                      "Please enter Target Price grerater than Initial Purchase Price (${reviewStockList[index].intialPurchasePriceEditingController.text})");
+                                } else if (tP < 2 * iPP) {
+                                  return validatorAlertDialog(
+                                      "We Recommend you to please keep Target price atleast twice greater than Initial Purchase Price (${2 * iPP})",
+                                      enableProceed: true,
+                                      index: index);
+                                } else {
+                                  FocusManager.instance.primaryFocus?.unfocus();
+                                  return EditRecommendedDialog(
+                                    symSecurityId:
+                                        reviewStockList[index].symSecurityId,
+                                    stockName: reviewStockList[index].stockName,
+                                    tE: reviewStockList[index]
+                                        .targetPriceEditingController
+                                        .text,
+                                    initialPurchasePrice: reviewStockList[index]
+                                        .intialPurchasePriceEditingController
+                                        .text,
+                                    currentStockPrice:
+                                        reviewStockList[index].currentPrice,
+                                    allocatedCash:
+                                        reviewStockList[index].allocatedAmount,
+                                  );
+                                }
+                              }
+                            });
+                      },
+                      child: Container(
+                        alignment: Alignment.centerRight,
+                        width: double.infinity,
+                        height: double.infinity,
+                        child: Image.asset(
+                          "lib/assets/icons/ladder4.png",
+                          height: 27,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 5,
+                  ),
+                ],
               ),
-            );
-          }),
-    );
+            ),
+          );
+        });
   }
 
   @override
@@ -651,49 +731,38 @@ class _ReviewPurchasePageState extends State<ReviewPurchasePage> {
                   header("Review Purchase Page", "Reset"),
                   Expanded(
                     child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
+                      scrollDirection: Axis.vertical,
                       primary: false,
-                      child: ShaderMask(
-                        shaderCallback: (bounds) => LinearGradient(
-                          begin: const Alignment(0, 0.8),
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            kBackgroundColor,
-                            kBackgroundColor.withOpacity(0),
-                          ],
-                        ).createShader(bounds),
-                        blendMode: BlendMode.dstATop,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            const SizedBox(
-                              height: 20,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          // const SizedBox(
+                          //   height: 20,
+                          // ),
+                          // titleOfTables(
+                          //   "Name",
+                          //   "Current Price",
+                          //   "Allocated Cash",
+                          //   "Market Order ?",
+                          //   "Initial Purchase Price",
+                          //   "Target Price",
+                          // ),
+                          const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 4.0),
+                            child: Divider(
+                              thickness: 1,
+                              color: Colors.white24,
                             ),
-                            titleOfTables(
-                              "Name",
-                              "Current Price",
-                              "Allocated Cash",
-                              "Market Order ?",
-                              "Initial Purchase Price",
-                              "Target Price",
-                            ),
-                            const Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 4.0),
-                              child: Divider(
-                                thickness: 1,
-                                color: Colors.white24,
-                              ),
-                            ),
-                            // const SizedBox(
-                            //   height: 10,
-                            // ),
-                            SizedBox(
-                                height:
-                                    MediaQuery.of(context).size.height - 320,
-                                width: cellWidth * 7,
-                                child: tableContent()),
-                          ],
-                        ),
+                          ),
+                          // const SizedBox(
+                          //   height: 10,
+                          // ),
+                          SizedBox(
+                              // height:
+                              //     MediaQuery.of(context).size.height - 320,
+                              // width: cellWidth * 7,
+                              child: tableContent()),
+                        ],
                       ),
                     ),
                   ),
