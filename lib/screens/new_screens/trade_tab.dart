@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/screens/new_screens/modify_orders.dart';
+import 'package:dozen_diamond/screens/new_screens/replicate_trade.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -72,6 +73,10 @@ class _TradesTabState extends State<TradesTab> {
                     child: ElevatedButton(
                       onPressed: () async {
                         Navigator.pop(context);
+                        Navigator.push(context,
+                            MaterialPageRoute(builder: (context) {
+                          return ReplicateTrade();
+                        }));
                       },
                       child: Text('Proceed'),
                     ),
@@ -217,33 +222,36 @@ class _TradesTabState extends State<TradesTab> {
                                 ),
                               ),
                               Expanded(
+                                  flex: 1,
                                   child: RichText(
-                                text: TextSpan(
-                                    text:
-                                        "${getAllExecutedTradeListResponse?.data?[index].tradeRupeeAway}",
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      color: double.parse(
-                                                  getAllExecutedTradeListResponse!
-                                                      .data![index]
-                                                      .tradeRupeeAway!) ==
-                                              0
-                                          ? Colors.white
-                                          : double.parse(
+                                    textAlign: TextAlign.end,
+                                    text: TextSpan(
+                                        text:
+                                            "${getAllExecutedTradeListResponse?.data?[index].tradeRupeeAway}",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: double.parse(
                                                       getAllExecutedTradeListResponse!
                                                           .data![index]
-                                                          .tradeRupeeAway!) <
+                                                          .tradeRupeeAway!) ==
                                                   0
-                                              ? Colors.red
-                                              : Colors.green,
-                                      fontWeight: FontWeight.normal,
-                                    ),
-                                    children: [
-                                      TextSpan(
-                                          text: "\nRupee Away",
-                                          style: TextStyle(color: Colors.white))
-                                    ]),
-                              )),
+                                              ? Colors.white
+                                              : double.parse(
+                                                          getAllExecutedTradeListResponse!
+                                                              .data![index]
+                                                              .tradeRupeeAway!) <
+                                                      0
+                                                  ? Colors.red
+                                                  : Colors.green,
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                        children: [
+                                          TextSpan(
+                                              text: "\nRupee Away",
+                                              style: TextStyle(
+                                                  color: Colors.white))
+                                        ]),
+                                  )),
                             ],
                           ),
                           Visibility(
