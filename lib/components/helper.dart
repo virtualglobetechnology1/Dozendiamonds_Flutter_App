@@ -13,6 +13,7 @@ Future<void> progressbar(BuildContext context) async {
 Future<void> showCustomAlertDialogFromHelper(BuildContext context, String msg,
     [Function? action]) async {
   await showDialog(
+    barrierDismissible: false,
     context: context,
     builder: (context) {
       return AlertDialog(
@@ -46,23 +47,31 @@ Future<void> showCustomAlertDialogFromHelper(BuildContext context, String msg,
               const SizedBox(
                 height: 20,
               ),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    debugPrint("horse");
-                    if (action != null) {
-                      action();
-                    }
-                  },
-                  child: const Text(
-                    "Ok",
-                    style: TextStyle(
-                      color: Colors.white,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      debugPrint("horse");
+                      if (action != null) {
+                        action();
+                      }
+                    },
+                    child: const Text(
+                      "Ok",
+                      style: TextStyle(
+                        color: Colors.red,
+                      ),
                     ),
                   ),
-                ),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    child: Text("cancel"),
+                  )
+                ],
               )
             ],
           ),

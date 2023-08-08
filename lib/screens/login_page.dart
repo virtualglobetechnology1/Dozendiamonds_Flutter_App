@@ -57,6 +57,7 @@ class _LoginPageState extends State<LoginPage> {
       print("shoot shoot: ${result?.status}");
       if (result?.status == true) {
         return showDialog(
+          barrierDismissible: false,
           context: context,
           builder: (context) {
             return VerifyEmailDialog(
@@ -77,6 +78,10 @@ class _LoginPageState extends State<LoginPage> {
         .then((res) {
       print("shoot asd: ${res?.message}");
       if (res?.message == "Please verify your email address") {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(
+              'Email sent to registered email ID containing verification pin!'),
+        ));
         verifyEmailShootOtp();
       } else if (res != null && res.error == false) {
         SharedPreferences.getInstance().then((pref) {
@@ -162,6 +167,8 @@ class _LoginPageState extends State<LoginPage> {
         autovalidateMode: autovalidateMode,
         decoration: InputDecoration(
           suffixIconColor: Colors.white,
+          errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),
+          errorMaxLines: 3,
           suffixIcon: icon == null
               ? null
               : IconButton(

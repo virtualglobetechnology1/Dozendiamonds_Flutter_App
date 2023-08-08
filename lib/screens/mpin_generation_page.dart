@@ -58,6 +58,12 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
               onPressed: () {
                 Navigator.of(context).pop();
                 if (value!.error == false) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                          'M-pin generated successfully. Enter M-pin to Login.'),
+                    ),
+                  );
                   pref.setInt("reg_id", widget.regId);
                   Navigator.of(context).pushReplacement(MaterialPageRoute(
                     builder: (context) {
@@ -75,6 +81,61 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
         ),
       );
     });
+  }
+
+  Future<void> confirmGenerateMPinDialog() {
+    return showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            content: Text('Are you sure you want to generate \n an M-PIN ?'),
+            actions: [
+              Row(
+                children: [
+                  SizedBox(
+                    width: 5,
+                  ),
+                  Expanded(
+                      child: ElevatedButton(
+                    child: Text('Proceed'),
+                    onPressed: () async {
+                      Navigator.pop(context);
+                      await _submitUserMpin();
+                    },
+                  )),
+                  SizedBox(
+                    width: 10,
+                  ),
+                  Expanded(
+                      child: OutlinedButton(
+                    child: Text('Cancel'),
+                    onPressed: () {
+                      textEditingController.clear();
+                      Navigator.pop(context);
+                    },
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(
+                        color: Colors.blue,
+                      ),
+                    ),
+                  )),
+                  SizedBox(
+                    width: 5,
+                  ),
+                ],
+              )
+            ],
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(7),
+              side: const BorderSide(
+                color: Colors.white,
+                width: 1,
+              ),
+            ),
+            actionsAlignment: MainAxisAlignment.center,
+            backgroundColor: const Color(0xFF15181F),
+          );
+        });
   }
 
   @override
@@ -121,7 +182,7 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text(
-                          "Enter 6-digit M-pin",
+                          "Generate 6-digit M-pin",
                           style: TextStyle(
                               fontSize: 26, fontWeight: FontWeight.bold),
                         ),
@@ -167,7 +228,7 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
                       animationDuration: const Duration(milliseconds: 300),
                       controller: textEditingController,
                       onCompleted: (v) async {
-                        await _submitUserMpin();
+                        confirmGenerateMPinDialog();
                       },
                       onChanged: (value) {
                         print(value);

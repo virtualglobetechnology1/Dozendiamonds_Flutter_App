@@ -693,7 +693,9 @@ class _SingUpPageState extends State<SignUpPage> {
         controller: controllerName,
         autovalidateMode: autovalidateMode,
         decoration: InputDecoration(
+          errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),
           suffixIconColor: Colors.white,
+          errorMaxLines: 3,
           suffixIcon: IconButton(
             onPressed: onPressed,
             icon: icon,

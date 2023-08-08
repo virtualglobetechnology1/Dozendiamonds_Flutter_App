@@ -1,4 +1,6 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
+import 'package:dozen_diamond/models/api_models/close_position_request.dart';
+import 'package:dozen_diamond/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
 
 import '../../models/api_models/get_all_position_response.dart';
@@ -39,14 +41,15 @@ class _PositionsTabState extends State<PositionsTab> {
     });
   }
 
-  Future<void> closePositionDialog(String? stockName, int? quantity) {
+  Future<void> closePositionDialog(String? stockName, int? quantity,
+      int? totalReturn, ClosePositionRequest closePositionReq) {
     return showDialog(
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
             title: Text('Close position for $stockName'),
             content: Text(
-                'Are you sure you want to close postion for $stockName \n Total quantity: $quantity'),
+                'Are you sure you want to close postion for $stockName ? \nTotal return: $totalReturn \nTotal quantity: $quantity'),
             actions: [
               Row(
                 children: [
@@ -55,7 +58,33 @@ class _PositionsTabState extends State<PositionsTab> {
                   ),
                   Expanded(
                     child: ElevatedButton(
-                        onPressed: () async {}, child: Text('Proceed')),
+                        onPressed: () async {
+                          await ApiDataProvider()
+                              .closePosition(closePositionReq)
+                              .then((res) {
+                            if (res.status!) {
+                              if (mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                        "$stockName position closed successfully"),
+                                  ),
+                                );
+                              }
+                              Navigator.pop(context);
+                            }
+                          });
+                          Navigator.of(context)
+                              .pushReplacement(MaterialPageRoute(
+                            builder: (context) => BottomNavigationbar(
+                              enableBackButton: false,
+                              enableMenuButton: true,
+                              switchIndex: 3,
+                              goToIndex: 2,
+                            ),
+                          ));
+                        },
+                        child: Text('Proceed')),
                   ),
                   SizedBox(
                     width: 10,
@@ -93,6 +122,7 @@ class _PositionsTabState extends State<PositionsTab> {
 
   Widget positionUI(int index) {
     activePositionVisible.add(false);
+    int? totalPL = getAllPositionResponse?.data?[index].posTtlPL;
     return InkWell(
       onTap: () {
         setState(() {
@@ -134,22 +164,51 @@ class _PositionsTabState extends State<PositionsTab> {
                 fontWeight: FontWeight.normal,
               ),
             ),
-            Text(
-              "Total profit: 0 ₹",
-              style: const TextStyle(
-                fontSize: 20,
-                color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              "Total loss: 0 ₹",
-              style: const TextStyle(
-                fontSize: 20,
-                color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
+            totalPL! >= 0
+                ? RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: "Total P&L:",
+                        ),
+                        TextSpan(
+                          text: " ${totalPL}",
+                          style: TextStyle(
+                            fontSize: 20,
+                            color: totalPL == 0 ? Colors.white : Colors.green,
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                      ],
+                      style: TextStyle(
+                        fontSize: 20,
+                        color: Colors.white,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    ),
+                  )
+                : RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: "Total P&L:",
+                        ),
+                        TextSpan(
+                          text: " { ${totalPL} }",
+                          style: const TextStyle(
+                            fontSize: 20,
+                            color: Colors.red,
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                      ],
+                      style: TextStyle(
+                        fontSize: 20,
+                        color: Colors.white,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    ),
+                  ),
             Visibility(
                 visible: activePositionVisible[index],
                 child: Row(
@@ -160,10 +219,24 @@ class _PositionsTabState extends State<PositionsTab> {
                           setState(() {
                             activePositionVisible[index] = false;
                           });
+                          String? positionId = getAllPositionResponse
+                              ?.data?[index].posId
+                              .toString();
+                          String? ladderName =
+                              getAllPositionResponse?.data?[index].posLadName;
+                          String? stockName =
+                              getAllPositionResponse?.data?[index].posStockName;
+                          ClosePositionRequest closePositionReq =
+                              ClosePositionRequest(
+                                  posId: positionId,
+                                  posLadName: ladderName,
+                                  posStockName: stockName);
                           closePositionDialog(
                               getAllPositionResponse?.data?[index].posStockName,
                               getAllPositionResponse
-                                  ?.data?[index].posTotalBuyQty);
+                                  ?.data?[index].posTotalBuyQty,
+                              getAllPositionResponse?.data?[index].totalReturn,
+                              closePositionReq);
                         },
                         child: Text(
                           'Close position',

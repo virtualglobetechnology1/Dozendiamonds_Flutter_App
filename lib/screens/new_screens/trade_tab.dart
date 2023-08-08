@@ -46,7 +46,7 @@ class _TradesTabState extends State<TradesTab> {
     DateTime unFormatedUtcTime =
         new DateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").parse(utcTime!, true);
     DateTime formatedUtcTime = DateTime.parse(unFormatedUtcTime.toString());
-    DateFormat outputFormat = DateFormat('MM/dd/yyyy hh:mm:ss a');
+    DateFormat outputFormat = DateFormat('dd/MM/yyyy hh:mm:ss a');
     String localTime =
         outputFormat.format(formatedUtcTime.toLocal()); // UTC to local time
     return localTime;
@@ -56,6 +56,7 @@ class _TradesTabState extends State<TradesTab> {
       String? stockName, String? tradeExecPrice, int? tradeUnit) {
     return showDialog(
         context: context,
+        barrierDismissible: false,
         builder: (BuildContext context) {
           return AlertDialog(
             title: Text('Replicate trade for $stockName'),
@@ -170,7 +171,7 @@ class _TradesTabState extends State<TradesTab> {
                                           bottom: 5,
                                         ),
                                         child: Text(
-                                          "LONG@ ₹${getAllExecutedTradeListResponse?.data?[index].tradeExePrice}",
+                                          "LONG@ ${getAllExecutedTradeListResponse?.data?[index].tradeExePrice}",
                                           style: const TextStyle(
                                             fontSize: 18,
                                             color: Colors.white,
@@ -178,6 +179,20 @@ class _TradesTabState extends State<TradesTab> {
                                           ),
                                         ),
                                       ),
+                                    Container(
+                                      margin: const EdgeInsets.only(
+                                        left: 0,
+                                        bottom: 5,
+                                      ),
+                                      child: Text(
+                                        "Current price: ${getAllExecutedTradeListResponse?.data?[index].stockCurrentPrice}",
+                                        style: const TextStyle(
+                                          fontSize: 18,
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                    ),
                                     Container(
                                       margin: const EdgeInsets.only(
                                         left: 0,
@@ -202,15 +217,33 @@ class _TradesTabState extends State<TradesTab> {
                                 ),
                               ),
                               Expanded(
-                                child: Text(
-                                  "${getAllExecutedTradeListResponse?.data?[index].tradeRupeeAway}\nRupee Away",
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                              ),
+                                  child: RichText(
+                                text: TextSpan(
+                                    text:
+                                        "${getAllExecutedTradeListResponse?.data?[index].tradeRupeeAway}",
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      color: double.parse(
+                                                  getAllExecutedTradeListResponse!
+                                                      .data![index]
+                                                      .tradeRupeeAway!) ==
+                                              0
+                                          ? Colors.white
+                                          : double.parse(
+                                                      getAllExecutedTradeListResponse!
+                                                          .data![index]
+                                                          .tradeRupeeAway!) <
+                                                  0
+                                              ? Colors.red
+                                              : Colors.green,
+                                      fontWeight: FontWeight.normal,
+                                    ),
+                                    children: [
+                                      TextSpan(
+                                          text: "\nRupee Away",
+                                          style: TextStyle(color: Colors.white))
+                                    ]),
+                              )),
                             ],
                           ),
                           Visibility(
@@ -218,10 +251,9 @@ class _TradesTabState extends State<TradesTab> {
                             child: Row(
                               children: [
                                 Expanded(
-                                    child: OutlinedButton(
-                                        style: OutlinedButton.styleFrom(
-                                            side:
-                                                BorderSide(color: Colors.blue)),
+                                    child: ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                            backgroundColor: Colors.blue),
                                         onPressed: () {
                                           setState(() {
                                             tradeActionVisible[index] = false;
@@ -239,10 +271,9 @@ class _TradesTabState extends State<TradesTab> {
                                   width: 10,
                                 ),
                                 Expanded(
-                                  child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.red,
-                                      ),
+                                  child: OutlinedButton(
+                                      style: OutlinedButton.styleFrom(
+                                          side: BorderSide(color: Colors.blue)),
                                       onPressed: () {
                                         setState(() {
                                           tradeActionVisible[index] = false;

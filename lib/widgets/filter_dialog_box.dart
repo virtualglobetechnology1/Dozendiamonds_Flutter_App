@@ -25,6 +25,7 @@ class _FilterDialogBoxState extends State<FilterDialogBox> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       backgroundColor: const Color(0xff1c1c1c),
       child: Container(
         padding: const EdgeInsets.only(bottom: 5),
@@ -71,15 +72,15 @@ class _FilterDialogBoxState extends State<FilterDialogBox> {
                   .map(
                     (e) => Column(
                       children: [
-                        Card(
+                        Container(
                           margin: EdgeInsets.zero,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              0,
-                            ),
-                          ),
-                          elevation: 20,
-                          color: const Color(0xff1c1c1c),
+                          // shape: RoundedRectangleBorder(
+                          //   borderRadius: BorderRadius.circular(
+                          //     0,
+                          //   ),
+                          // ),
+                          // elevation: 20,
+                          color: Colors.transparent,
                           child: ListTile(
                             dense: true,
                             trailing: const Icon(

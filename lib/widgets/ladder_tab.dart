@@ -211,8 +211,10 @@ class _LadderTabState extends State<LadderTab> {
 
   Widget modifyLadderDialog(int i, int index) {
     return AlertDialog(
+      contentPadding: EdgeInsets.zero,
       backgroundColor: Colors.transparent,
       content: Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
@@ -235,13 +237,24 @@ class _LadderTabState extends State<LadderTab> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
-                  "Modify ladder",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
+                Row(
+                  children: [
+                    IconButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      icon: Icon(Icons.arrow_back),
+                      color: Colors.white,
+                    ),
+                    const Text(
+                      "Modify ladder",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(
                   height: 20,
@@ -250,56 +263,7 @@ class _LadderTabState extends State<LadderTab> {
                   onTap: () {
                     Navigator.of(context).pop();
                     showDialog(
-                      context: context,
-                      builder: (context) {
-                        return EditRecommendedDialog(
-                            symSecurityId: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
-                                .ladStockName,
-                            tE: ((widget.ladderlist[index]["Data"] as List)[i]
-                                    as LadderListModel)
-                                .targetPrice
-                                .toString(),
-                            currentStockPrice:
-                                "${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).currentPrice}",
-                            allocatedCash: ((widget.ladderlist[index]["Data"]
-                                    as List)[i] as LadderListModel)
-                                .allocatedCash,
-                            stockName: ((widget.ladderlist[index]["Data"] as List)[i]
-                                    as LadderListModel)
-                                .ladStockName,
-                            initialPurchasePrice: ((widget.ladderlist[index]
-                                    ["Data"] as List)[i] as LadderListModel)
-                                .initialPurchasePrice
-                                .toString(),
-                            minimumPriceForUpdateLadder:
-                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).minimumPrice,
-                            updateLadder: true,
-                            updateLadderList: updateLadderData,
-                            ladStatus: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).status,
-                            ladderId: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId,
-                            ladderName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladName);
-                      },
-                    );
-                  },
-                  leading: const Icon(
-                    Icons.edit,
-                    color: Colors.blue,
-                  ),
-                  title: const Text(
-                    "Edit ladder",
-                    style: TextStyle(
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                const Divider(
-                  thickness: 0.7,
-                  color: Colors.white54,
-                ),
-                ListTile(
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    showDialog(
+                      barrierDismissible: false,
                       context: context,
                       builder: (context) {
                         return AlertDialog(
@@ -327,8 +291,8 @@ class _LadderTabState extends State<LadderTab> {
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Text(
-                                      "Are you sure you want to delete the ladder?",
+                                    Text(
+                                      "Are you sure you want to edit the ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladStockName} ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladName} ladder ?",
                                       style: TextStyle(
                                         color: Colors.white,
                                       ),
@@ -336,21 +300,158 @@ class _LadderTabState extends State<LadderTab> {
                                     const SizedBox(
                                       height: 10,
                                     ),
-                                    TextButton(
-                                      onPressed: () {
-                                        Navigator.of(context).pop();
-                                        deleteLadder(
-                                          ((widget.ladderlist[index]["Data"]
-                                                      as List)[i]
-                                                  as LadderListModel)
-                                              .ladderId,
-                                        );
-                                      },
-                                      child: const Text(
-                                        "Ok",
-                                        style:
-                                            TextStyle(color: Colors.cyanAccent),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceEvenly,
+                                      children: [
+                                        TextButton(
+                                          onPressed: () {
+                                            Navigator.pop(context);
+                                            showDialog(
+                                              context: context,
+                                              builder: (context) {
+                                                return EditRecommendedDialog(
+                                                    symSecurityId: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
+                                                        .ladStockName,
+                                                    tE: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
+                                                        .targetPrice
+                                                        .toString(),
+                                                    currentStockPrice:
+                                                        "${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).currentPrice}",
+                                                    allocatedCash:
+                                                        ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
+                                                            .allocatedCash,
+                                                    stockName: ((widget.ladderlist[index]["Data"] as List)[i]
+                                                            as LadderListModel)
+                                                        .ladStockName,
+                                                    initialPurchasePrice:
+                                                        ((widget.ladderlist[index]["Data"] as List)[i]
+                                                                as LadderListModel)
+                                                            .initialPurchasePrice
+                                                            .toString(),
+                                                    minimumPriceForUpdateLadder:
+                                                        ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).minimumPrice,
+                                                    updateLadder: true,
+                                                    updateLadderList: updateLadderData,
+                                                    ladStatus: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).status,
+                                                    ladderId: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId,
+                                                    ladderName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladName);
+                                              },
+                                            );
+                                          },
+                                          child: const Text(
+                                            "Proceed",
+                                            style:
+                                                TextStyle(color: Colors.cyan),
+                                          ),
+                                        ),
+                                        TextButton(
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: const Text(
+                                            "Cancel",
+                                            style:
+                                                TextStyle(color: Colors.white),
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    );
+                  },
+                  leading: const Icon(
+                    Icons.edit,
+                    color: Colors.blue,
+                  ),
+                  title: const Text(
+                    "Edit ladder",
+                    style: TextStyle(
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                const Divider(
+                  thickness: 0.7,
+                  color: Colors.white54,
+                ),
+                ListTile(
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    showDialog(
+                      barrierDismissible: false,
+                      context: context,
+                      builder: (context) {
+                        return AlertDialog(
+                          backgroundColor: Colors.transparent,
+                          content: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.only(
+                                  top: 20,
+                                  bottom: 10,
+                                  left: 20,
+                                  right: 20,
+                                ),
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                  color: Colors.black,
+                                  borderRadius: BorderRadius.circular(
+                                    20,
+                                  ),
+                                  border: Border.all(
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      "Are you sure you want to delete the ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladStockName} ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladName} ladder ?",
+                                      style: TextStyle(
+                                        color: Colors.white,
                                       ),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceEvenly,
+                                      children: [
+                                        TextButton(
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                            deleteLadder(
+                                              ((widget.ladderlist[index]["Data"]
+                                                          as List)[i]
+                                                      as LadderListModel)
+                                                  .ladderId,
+                                            );
+                                          },
+                                          child: const Text(
+                                            "Delete ladder",
+                                            style: TextStyle(color: Colors.red),
+                                          ),
+                                        ),
+                                        TextButton(
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: const Text(
+                                            "Cancel",
+                                            style:
+                                                TextStyle(color: Colors.cyan),
+                                          ),
+                                        ),
+                                      ],
                                     )
                                   ],
                                 ),
@@ -390,6 +491,7 @@ class _LadderTabState extends State<LadderTab> {
           )
         : ListView.separated(
             itemBuilder: (context, index) {
+              bool modifyLadderDialogOpen = false;
               return Theme(
                 data: ThemeData(unselectedWidgetColor: Colors.white),
                 child: ExpansionTile(
@@ -477,7 +579,8 @@ class _LadderTabState extends State<LadderTab> {
                                   .status)
                         Column(
                           children: [
-                            GestureDetector(
+                            InkWell(
+                              splashColor: Colors.transparent,
                               onTap: () {
                                 if (mounted) {
                                   setState(() {
@@ -785,12 +888,20 @@ class _LadderTabState extends State<LadderTab> {
                                                         ),
                                                       );
                                                     } else {
-                                                      showDialog(
-                                                        context: context,
-                                                        builder: (context) =>
-                                                            modifyLadderDialog(
-                                                                i, index),
-                                                      );
+                                                      if (!modifyLadderDialogOpen) {
+                                                        setState(() {
+                                                          modifyLadderDialogOpen =
+                                                              !modifyLadderDialogOpen;
+                                                        });
+                                                        showDialog(
+                                                          barrierDismissible:
+                                                              false,
+                                                          context: context,
+                                                          builder: (context) =>
+                                                              modifyLadderDialog(
+                                                                  i, index),
+                                                        );
+                                                      }
                                                     }
                                                   } else {
                                                     ScaffoldMessenger.of(

@@ -51,7 +51,7 @@ class _ActivityTabState extends State<ActivityTab> {
     DateTime unFormatedUtcTime =
         new DateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").parse(utcTime!, true);
     DateTime formatedUtcTime = DateTime.parse(unFormatedUtcTime.toString());
-    DateFormat outputFormat = DateFormat('MM/dd/yyyy hh:mm:ss a');
+    DateFormat outputFormat = DateFormat('dd/MM/yyyy hh:mm:ss a');
     String localTime =
         outputFormat.format(formatedUtcTime.toLocal()); // UTC to local time
     return localTime;
@@ -384,15 +384,23 @@ class _ActivityTabState extends State<ActivityTab> {
                 fontWeight: FontWeight.normal,
               ),
             ),
-            Text(
-              "Profit: +${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.profit}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                color: Colors.green,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
+            RichText(
+                text: TextSpan(
+                    text: "Profit:".trim(),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      color: Colors.white,
+                      fontWeight: FontWeight.normal,
+                    ),
+                    children: [
+                  TextSpan(
+                    text:
+                        " +${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.profit}",
+                    style: TextStyle(
+                      color: Colors.green,
+                    ),
+                  )
+                ])),
             Text(
               "Ticket Number: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
                   .trim(),

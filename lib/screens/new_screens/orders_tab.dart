@@ -1,6 +1,8 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
+import 'package:dozen_diamond/models/api_models/close_order_request.dart';
 import 'package:dozen_diamond/models/api_models/get_all_stock_order_list_reponse.dart';
 import 'package:dozen_diamond/screens/new_screens/modify_orders.dart';
+import 'package:dozen_diamond/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
 
 class OrdersTab extends StatefulWidget {
@@ -44,11 +46,12 @@ class _OrdersTabState extends State<OrdersTab> {
     String orderType = orderType1 == 'BUY' ? 'Buy' : 'Sell';
     return showDialog(
         context: context,
+        barrierDismissible: false,
         builder: (BuildContext context) {
           return AlertDialog(
             title: Text('Modify order for $stockName'),
             content: Text(
-                'Are you sure you want to modify open $orderType order ? \n Quantity: $quantity units \n $orderType entry: $entryPrice ₹'),
+                'Are you sure you want to modify open $orderType order ? \n Quantity: $quantity units \n $orderType entry: $entryPrice '),
             actions: [
               Row(
                 children: [
@@ -63,9 +66,89 @@ class _OrdersTabState extends State<OrdersTab> {
                               context,
                               MaterialPageRoute(
                                   builder: (context) => ModifyOrdersPage()));
-                          setState(() {});
                         },
                         child: Text('Proceed')),
+                  ),
+                  SizedBox(
+                    width: 10,
+                  ),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      child: Text('Cancel'),
+                      style: OutlinedButton.styleFrom(
+                          side: BorderSide(
+                        color: Colors.blue,
+                      )),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 5,
+                  ),
+                ],
+              )
+            ],
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(7),
+              side: const BorderSide(
+                color: Colors.white,
+                width: 1,
+              ),
+            ),
+            actionsAlignment: MainAxisAlignment.center,
+            backgroundColor: const Color(0xFF15181F),
+          );
+        });
+  }
+
+  Future<void> closeOrderDialog(String? stockName, String? orderType1,
+      int? quantity, String? entryPrice, CloseOrderRequest? closeOrderReq) {
+    String orderType = orderType1 == 'BUY' ? 'Buy' : 'Sell';
+    return showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text('Close order for $stockName'),
+            content: Text(
+                'Are you sure you want to close $orderType open order ? \nQuantity: $quantity units \n$orderType entry: $entryPrice'),
+            actions: [
+              Row(
+                children: [
+                  SizedBox(
+                    width: 5,
+                  ),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        await ApiDataProvider()
+                            .closeOrder(closeOrderReq!)
+                            .then((res) {
+                          if (res.status!) {
+                            if (mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                                  content: Text(
+                                      "$stockName $orderType order closed successfully!")));
+                            }
+                          }
+                          Navigator.pop(context);
+                        });
+                        Navigator.of(context).pushReplacement(MaterialPageRoute(
+                          builder: (context) => BottomNavigationbar(
+                            enableBackButton: false,
+                            enableMenuButton: true,
+                            switchIndex: 3,
+                            goToIndex: 1,
+                          ),
+                        ));
+                      },
+                      child: Text('Close order'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red,
+                      ),
+                    ),
                   ),
                   SizedBox(
                     width: 10,
@@ -184,6 +267,7 @@ class _OrdersTabState extends State<OrdersTab> {
                             int? quantity;
                             String? stockName;
                             String? entryPrice;
+
                             if (getAllStockOrderListResponse
                                     ?.data?[index].orderType ==
                                 'BUY') {
@@ -221,6 +305,45 @@ class _OrdersTabState extends State<OrdersTab> {
                           setState(() {
                             orderActionVisible[index] = false;
                           });
+
+                          int? quantity;
+                          String? stockName;
+                          String? entryPrice;
+                          CloseOrderRequest? closeOrderReq;
+                          if (getAllStockOrderListResponse
+                                  ?.data?[index].orderType ==
+                              'BUY') {
+                            quantity = getAllStockOrderListResponse!
+                                .data![index].opoDefBuyQty;
+                            stockName = getAllStockOrderListResponse!
+                                .data![index].opoBuyStockName;
+                            entryPrice = getAllStockOrderListResponse
+                                ?.data?[index].opoBuyEntry;
+                            closeOrderReq = CloseOrderRequest(
+                                orderId: getAllStockOrderListResponse
+                                    ?.data?[index].opoBuyId
+                                    .toString(),
+                                orderType: 'BUY');
+                          } else {
+                            quantity = getAllStockOrderListResponse
+                                ?.data?[index].opoDefSellQty;
+                            stockName = getAllStockOrderListResponse
+                                ?.data?[index].opoSellStockName;
+                            entryPrice = getAllStockOrderListResponse
+                                ?.data?[index].opoSellEntry;
+                            closeOrderReq = CloseOrderRequest(
+                                orderId: getAllStockOrderListResponse
+                                    ?.data?[index].opoSellId
+                                    .toString(),
+                                orderType: 'SELL');
+                          }
+                          closeOrderDialog(
+                              stockName,
+                              getAllStockOrderListResponse
+                                  ?.data?[index].orderType,
+                              quantity,
+                              entryPrice,
+                              closeOrderReq);
                         },
                         child: Text('Cancel order')),
                   )

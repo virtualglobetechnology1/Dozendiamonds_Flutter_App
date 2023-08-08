@@ -118,6 +118,7 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       backgroundColor: const Color(0xff1c1c1c),
       child: Container(
         width: double.infinity,
@@ -168,63 +169,68 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
                         color: Colors.white,
                       ),
                     )
-                  : SingleChildScrollView(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: sectorWiseStockList
-                            .map(
-                              (e) => Column(
-                                children: [
-                                  Card(
-                                    margin: EdgeInsets.zero,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(
-                                        0,
+                  : ClipRRect(
+                      borderRadius:
+                          BorderRadius.vertical(bottom: Radius.circular(20)),
+                      child: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: sectorWiseStockList
+                              .map(
+                                (e) => Column(
+                                  children: [
+                                    Container(
+                                      margin: EdgeInsets.zero,
+                                      // shape: RoundedRectangleBorder(
+                                      //   borderRadius: BorderRadius.circular(
+                                      //     0,
+                                      //   ),
+                                      // ),
+                                      // elevation: 20,
+                                      color: Colors.transparent,
+                                      child: ListTile(
+                                        // contentPadding: EdgeInsets.zero,
+                                        dense: true,
+                                        trailing: const Icon(
+                                          Icons.arrow_forward_ios_rounded,
+                                          color: Colors.white,
+                                          size: 18,
+                                        ),
+                                        title: Text(
+                                          e.stockName,
+                                          style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 16),
+                                        ),
+                                        onTap: () async {
+                                          var test = await Navigator.push(
+                                            widget.activityContext,
+                                            MaterialPageRoute(
+                                              builder: (_) => e.route,
+                                            ),
+                                          );
+                                          Navigator.of(context).pop(test);
+                                          print("test$test");
+                                        },
                                       ),
                                     ),
-                                    elevation: 20,
-                                    color: const Color(0xff1c1c1c),
-                                    child: ListTile(
-                                      // contentPadding: EdgeInsets.zero,
-                                      dense: true,
-                                      trailing: const Icon(
-                                        Icons.arrow_forward_ios_rounded,
-                                        color: Colors.white,
-                                        size: 18,
-                                      ),
-                                      title: Text(
-                                        e.stockName,
-                                        style: const TextStyle(
-                                            color: Colors.white, fontSize: 16),
-                                      ),
-                                      onTap: () async {
-                                        var test = await Navigator.push(
-                                          widget.activityContext,
-                                          MaterialPageRoute(
-                                            builder: (_) => e.route,
-                                          ),
-                                        );
-                                        Navigator.of(context).pop(test);
-                                        print("test$test");
-                                      },
-                                    ),
-                                  ),
-                                  // ElevatedButton(onPressed: _sectorWiseStock, child: Text("hi")),
-                                  // const SizedBox(
-                                  //   height: 0,
-                                  // ),
-                                  // const Padding(
-                                  //   padding: EdgeInsets.symmetric(horizontal: 8.0),
-                                  //   child: Divider(
-                                  //     color: Colors.transparent,
-                                  //     height: 0,
-                                  //     thickness: 0.5,
-                                  //   ),
-                                  // )
-                                ],
-                              ),
-                            )
-                            .toList(),
+                                    // ElevatedButton(onPressed: _sectorWiseStock, child: Text("hi")),
+                                    // const SizedBox(
+                                    //   height: 0,
+                                    // ),
+                                    // const Padding(
+                                    //   padding: EdgeInsets.symmetric(horizontal: 8.0),
+                                    //   child: Divider(
+                                    //     color: Colors.transparent,
+                                    //     height: 0,
+                                    //     thickness: 0.5,
+                                    //   ),
+                                    // )
+                                  ],
+                                ),
+                              )
+                              .toList(),
+                        ),
                       ),
                     ),
             ),

@@ -1,6 +1,10 @@
 import 'dart:convert';
 
 import 'package:dozen_diamond/di/app_modules.dart';
+import 'package:dozen_diamond/models/api_models/close_order_request.dart';
+import 'package:dozen_diamond/models/api_models/close_order_response.dart';
+import 'package:dozen_diamond/models/api_models/close_position_request.dart';
+import 'package:dozen_diamond/models/api_models/close_position_response.dart';
 import 'package:dozen_diamond/models/api_models/create_trades_request.dart';
 import 'package:dozen_diamond/models/api_models/get_all_temp_executed_trad_response.dart';
 import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_request.dart';
@@ -1338,6 +1342,57 @@ class ApiDataProvider {
         print("dawnm: ${response.body}");
         if (response.statusCode == 200) {
           return GetAllPositionResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ClosePositionResponse> closePosition(
+      ClosePositionRequest closePositon) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var payload = json.encode(closePositon.toJson());
+        var url = Uri.parse("$baseUrl$userId/position/close");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print(
+            "close position status: ${response.statusCode} \n body: ${response.body}");
+        if (response.statusCode == 200) {
+          return ClosePositionResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<CloseOrderResponse> closeOrder(CloseOrderRequest closeOrder) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var payload = json.encode(closeOrder.toJson());
+        var url = Uri.parse("$baseUrl$userId/ladder/openorder/close");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print(
+            "close order status: ${response.statusCode} \n body: ${response.body}");
+        if (response.statusCode == 200) {
+          return CloseOrderResponse.fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }

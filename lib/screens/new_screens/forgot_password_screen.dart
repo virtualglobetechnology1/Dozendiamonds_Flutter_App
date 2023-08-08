@@ -30,6 +30,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       ));
       if (mounted) {
         if (result?.status == true) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                  'Email sent successfully to registered email ID containing OTP to reset password.'),
+            ),
+          );
           showDialog(
             context: context,
             builder: (context) {
@@ -71,6 +77,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         controller: controllerName,
         autovalidateMode: autovalidateMode,
         decoration: InputDecoration(
+          errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),
+          errorMaxLines: 3,
           prefixIcon: Padding(
             padding: const EdgeInsets.all(17),
             child: Icon(iconName, color: Colors.white),
