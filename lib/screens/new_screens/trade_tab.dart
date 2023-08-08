@@ -251,9 +251,56 @@ class _TradesTabState extends State<TradesTab> {
                             child: Row(
                               children: [
                                 Expanded(
+                                  child: OutlinedButton(
+                                      style: OutlinedButton.styleFrom(
+                                          padding: EdgeInsets.zero,
+                                          side: BorderSide(color: Colors.blue)),
+                                      onPressed: () {
+                                        setState(() {
+                                          tradeActionVisible[index] = false;
+                                        });
+                                      },
+                                      child: Text('Modify')),
+                                ),
+                                SizedBox(
+                                  width: 10,
+                                ),
+                                Expanded(
+                                  child: ElevatedButton(
+                                      style: ElevatedButton.styleFrom(
+                                          padding: EdgeInsets.zero,
+                                          backgroundColor: Colors.blue),
+                                      onPressed: () {
+                                        setState(() {
+                                          tradeActionVisible[index] = false;
+                                        });
+                                      },
+                                      child: Text('Reduce')),
+                                ),
+                                SizedBox(
+                                  width: 10,
+                                ),
+                                Expanded(
+                                  child: ElevatedButton(
+                                      style: ElevatedButton.styleFrom(
+                                        padding: EdgeInsets.zero,
+                                        backgroundColor: Colors.red,
+                                      ),
+                                      onPressed: () {
+                                        setState(() {
+                                          tradeActionVisible[index] = false;
+                                        });
+                                      },
+                                      child: Text('Close')),
+                                ),
+                                SizedBox(
+                                  width: 10,
+                                ),
+                                Expanded(
                                     child: ElevatedButton(
                                         style: ElevatedButton.styleFrom(
-                                            backgroundColor: Colors.blue),
+                                            padding: EdgeInsets.zero,
+                                            backgroundColor: Colors.deepPurple),
                                         onPressed: () {
                                           setState(() {
                                             tradeActionVisible[index] = false;
@@ -266,21 +313,7 @@ class _TradesTabState extends State<TradesTab> {
                                               getAllExecutedTradeListResponse
                                                   ?.data?[index].tradeUnit);
                                         },
-                                        child: Text('Replicate trade'))),
-                                SizedBox(
-                                  width: 10,
-                                ),
-                                Expanded(
-                                  child: OutlinedButton(
-                                      style: OutlinedButton.styleFrom(
-                                          side: BorderSide(color: Colors.blue)),
-                                      onPressed: () {
-                                        setState(() {
-                                          tradeActionVisible[index] = false;
-                                        });
-                                      },
-                                      child: Text('Cancel')),
-                                )
+                                        child: Text('Replicate'))),
                               ],
                             ),
                           ),
