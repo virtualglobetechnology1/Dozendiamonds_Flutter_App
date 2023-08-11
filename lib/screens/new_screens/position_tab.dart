@@ -287,7 +287,7 @@ class _PositionsTabState extends State<PositionsTab> {
     return getAllPositionResponse?.data?.isEmpty ?? true
         ? Center(
             child: isError
-                ? const Text("No Data Available")
+                ? const Text("No open position")
                 : const CircularProgressIndicator(),
           )
         : ListView.separated(

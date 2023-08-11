@@ -118,7 +118,7 @@ class _OrdersTabState extends State<OrdersTab> {
         builder: (BuildContext context) {
           return AlertDialog(
             title: Text(
-              'Close order for $stockName',
+              'Cancel order for $stockName',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.blue,
@@ -156,7 +156,7 @@ class _OrdersTabState extends State<OrdersTab> {
                           ),
                         ));
                       },
-                      child: Text('Close order'),
+                      child: Text('Cancel order'),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.red,
                       ),
@@ -374,7 +374,7 @@ class _OrdersTabState extends State<OrdersTab> {
     return getAllStockOrderListResponse?.data?.isEmpty ?? true
         ? Center(
             child: isError
-                ? const Text("No Data Available")
+                ? const Text("No open order")
                 : const CircularProgressIndicator(),
           )
         : ListView.separated(

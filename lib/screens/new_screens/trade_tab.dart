@@ -256,7 +256,7 @@ class _TradesTabState extends State<TradesTab> {
             ? Center(
                 child: isError
                     ? const Text(
-                        "No Data Available",
+                        "No open trade",
                         style: TextStyle(color: Colors.white),
                       )
                     : const CircularProgressIndicator(),

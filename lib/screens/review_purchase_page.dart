@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 
 import 'package:dozen_diamond/models/review_stock_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../constants/constants.dart';
 import '../core/custom_colors_light.dart';
 import '../models/api_models/get_review_purchase_request.dart';
 import '../widgets/bottom_nav_bar.dart';
