@@ -60,11 +60,6 @@ class _ActivityTabState extends State<ActivityTab> {
   Widget activityUI(int index) {
     String createdAt = getUserNewActivityResponse?.data?[index].createdAt ?? "";
     String? formattedDateTime = formatUtcToLocal(createdAt);
-
-    if (getUserNewActivityResponse?.data?[index].actType == "Buy Trade") {
-      print(
-          "qty : ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}");
-    }
     return Container(
       padding: const EdgeInsets.only(left: 20, right: 20, bottom: 0, top: 0),
       child: Column(
@@ -153,6 +148,15 @@ class _ActivityTabState extends State<ActivityTab> {
                 fontWeight: FontWeight.normal,
               ),
             ),
+            Text(
+              "Ladder activated at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
             const SizedBox(
               height: 5,
             )
@@ -180,9 +184,18 @@ class _ActivityTabState extends State<ActivityTab> {
                 fontWeight: FontWeight.normal,
               ),
             ),
+            Text(
+              "Ladder inactivated at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
             const SizedBox(
               height: 5,
-            )
+            ),
           ],
           if (getUserNewActivityResponse?.data?[index].actType ==
               "Execute") ...[
@@ -267,6 +280,15 @@ class _ActivityTabState extends State<ActivityTab> {
                 fontWeight: FontWeight.bold,
               ),
             ),
+            Text(
+              "Orders closed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
             const SizedBox(
               height: 5,
             ),
@@ -287,6 +309,15 @@ class _ActivityTabState extends State<ActivityTab> {
             ),
             Text(
               "Current Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.currentPrice} \nSell Entry: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.sellEntry}\nBuy Entry: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyEntry}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Open order placed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -321,6 +352,15 @@ class _ActivityTabState extends State<ActivityTab> {
                 fontWeight: FontWeight.normal,
               ),
             ),
+            Text(
+              "Buy order executed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
             const SizedBox(
               height: 5,
             ),
@@ -339,6 +379,15 @@ class _ActivityTabState extends State<ActivityTab> {
                 fontWeight: FontWeight.bold,
               ),
             ),
+            Text(
+              "Buy order closed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
             const SizedBox(
               height: 5,
             ),
@@ -355,6 +404,15 @@ class _ActivityTabState extends State<ActivityTab> {
                 fontSize: 16,
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              "Sell order closed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
               ),
             ),
             const SizedBox(
@@ -410,6 +468,15 @@ class _ActivityTabState extends State<ActivityTab> {
                 fontWeight: FontWeight.normal,
               ),
             ),
+            Text(
+              "Sell order executed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
             const SizedBox(
               height: 5,
             ),
@@ -430,6 +497,15 @@ class _ActivityTabState extends State<ActivityTab> {
             ),
             Text(
               "Trade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice}\nSell Qty: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}\nTicket Number:${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Buy trade closed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
