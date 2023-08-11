@@ -49,7 +49,13 @@ class _OrdersTabState extends State<OrdersTab> {
         barrierDismissible: false,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text('Modify order for $stockName'),
+            title: Text(
+              'Modify order for $stockName',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.blue,
+              ),
+            ),
             content: Text(
                 'Are you sure you want to modify open $orderType order ? \n Quantity: $quantity units \n $orderType entry: $entryPrice '),
             actions: [
@@ -111,7 +117,13 @@ class _OrdersTabState extends State<OrdersTab> {
         barrierDismissible: false,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text('Close order for $stockName'),
+            title: Text(
+              'Close order for $stockName',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.blue,
+              ),
+            ),
             content: Text(
                 'Are you sure you want to close $orderType open order ? \nQuantity: $quantity units \n$orderType entry: $entryPrice'),
             actions: [
@@ -130,7 +142,7 @@ class _OrdersTabState extends State<OrdersTab> {
                             if (mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                                   content: Text(
-                                      "$stockName $orderType order closed successfully!")));
+                                      "$stockName ${orderType.toLowerCase()} order closed successfully!")));
                             }
                           }
                           Navigator.pop(context);

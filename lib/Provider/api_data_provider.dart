@@ -7,6 +7,7 @@ import 'package:dozen_diamond/models/api_models/close_position_request.dart';
 import 'package:dozen_diamond/models/api_models/close_position_response.dart';
 import 'package:dozen_diamond/models/api_models/create_trades_request.dart';
 import 'package:dozen_diamond/models/api_models/get_all_temp_executed_trad_response.dart';
+import 'package:dozen_diamond/models/api_models/get_position_by_id_response.dart';
 import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_request.dart';
 import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_response.dart';
 import 'package:dozen_diamond/models/api_models/login_user_request.dart';
@@ -1368,6 +1369,38 @@ class ApiDataProvider {
             "close position status: ${response.statusCode} \n body: ${response.body}");
         if (response.statusCode == 200) {
           return ClosePositionResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<GetPositionByIdResponse> getPositionById(int ladderId) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/position/exist?lad_id=$ladderId");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print(response.statusCode);
+        print("get position by id: ${response.statusCode}");
+        print("get position by id: ${response.body}");
+        if (response.statusCode == 200) {
+          return GetPositionByIdResponse.fromJson(jsonDecode(response.body));
+        } else if (response.statusCode == 400) {
+          var apiResponse = jsonDecode(response.body);
+          if (!apiResponse['status']) {
+            return GetPositionByIdResponse.fromJson(jsonDecode(response.body));
+          } else {
+            throw Exception(appModule.dataStrings.genericError);
+          }
         }
         throw Exception(appModule.dataStrings.genericError);
       }

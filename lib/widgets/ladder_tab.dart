@@ -1146,34 +1146,47 @@ class _LadderTabState extends State<LadderTab> {
                                                 style: ElevatedButton.styleFrom(
                                                     backgroundColor:
                                                         Colors.red),
-                                                onPressed: () {
-                                                  showCustomAlertDialogFromHelper(
-                                                      context,
-                                                      "Are you sure you want to deactivate the ladder\nAll your stocks would be sold\n\n*Current Price: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).currentPrice}",
-                                                      () async {
-                                                    await ApiDataProvider()
-                                                        .getUpdatedLadderStatus(
-                                                      GetUpdatedLadderStatusRequest(
-                                                          ladLadderName:
-                                                              ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
-                                                                  .ladName,
-                                                          ladId: ((widget.ladderlist[index]["Data"]
-                                                                      as List)[i]
-                                                                  as LadderListModel)
-                                                              .ladderId,
-                                                          ladStatus: "INACTIVE",
-                                                          ladStockName: ((widget.ladderlist[index]
-                                                                          ["Data"]
-                                                                      as List)[i]
-                                                                  as LadderListModel)
-                                                              .ladStockName,
-                                                          ladReinvestProfit:
-                                                              ((widget.ladderlist[index]["Data"] as List)[i]
-                                                                      as LadderListModel)
-                                                                  .reinvestProfit),
-                                                    )
-                                                        .then((res) {
-                                                      updateLadderData();
+                                                onPressed: () async {
+                                                  await ApiDataProvider()
+                                                      .getPositionById(((widget
+                                                                          .ladderlist[
+                                                                      index]["Data"]
+                                                                  as List)[i]
+                                                              as LadderListModel)
+                                                          .ladderId)
+                                                      .then((response) {
+                                                    String dialogMessage = response
+                                                            .status!
+                                                        ? "Are you sure you want to deactivate the ladder\nAll your stocks would be sold\n\n*Current Price: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).currentPrice}"
+                                                        : "Are you sure you want to deactivate the ladder ?";
+                                                    showCustomAlertDialogFromHelper(
+                                                        context, dialogMessage,
+                                                        () async {
+                                                      await ApiDataProvider()
+                                                          .getUpdatedLadderStatus(
+                                                        GetUpdatedLadderStatusRequest(
+                                                            ladLadderName:
+                                                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
+                                                                    .ladName,
+                                                            ladId: ((widget.ladderlist[index]["Data"]
+                                                                        as List)[i]
+                                                                    as LadderListModel)
+                                                                .ladderId,
+                                                            ladStatus:
+                                                                "INACTIVE",
+                                                            ladStockName: ((widget.ladderlist[index]
+                                                                            ["Data"]
+                                                                        as List)[i]
+                                                                    as LadderListModel)
+                                                                .ladStockName,
+                                                            ladReinvestProfit:
+                                                                ((widget.ladderlist[index]["Data"] as List)[i]
+                                                                        as LadderListModel)
+                                                                    .reinvestProfit),
+                                                      )
+                                                          .then((res) {
+                                                        updateLadderData();
+                                                      });
                                                     });
                                                   });
                                                 },

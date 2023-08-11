@@ -53,6 +53,132 @@ class _TradesTabState extends State<TradesTab> {
     return localTime;
   }
 
+  Future<void> reduceTradeDialog() {
+    return showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: Text(
+              "Reduce Trade",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.blue,
+              ),
+            ),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text("Enter the number of units to reduce"),
+                SizedBox(
+                  height: 10,
+                ),
+                TextFormField(
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    contentPadding:
+                        EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                        color: Colors.white,
+                      ),
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                        color: Colors.white,
+                      ),
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            actions: [
+              Row(
+                children: [
+                  SizedBox(
+                    width: 5,
+                  ),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        Navigator.pop(context);
+                      },
+                      child: Text('Submit'),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 10,
+                  ),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      child: Text('Cancel'),
+                      style: OutlinedButton.styleFrom(
+                        side: BorderSide(color: Colors.blue),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 5,
+                  ),
+                ],
+              )
+            ],
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(7),
+              side: const BorderSide(
+                color: Colors.white,
+                width: 1,
+              ),
+            ),
+            actionsAlignment: MainAxisAlignment.center,
+            backgroundColor: const Color(0xFF15181F),
+          );
+        });
+  }
+
+  Future<void> modifyTradeDialog() {
+    return showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(7),
+              side: const BorderSide(
+                color: Colors.white,
+                width: 1,
+              ),
+            ),
+            actionsAlignment: MainAxisAlignment.center,
+            backgroundColor: const Color(0xFF15181F),
+          );
+        });
+  }
+
+  Future<void> closeTradeDialog() {
+    return showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(7),
+              side: const BorderSide(
+                color: Colors.white,
+                width: 1,
+              ),
+            ),
+            actionsAlignment: MainAxisAlignment.center,
+            backgroundColor: const Color(0xFF15181F),
+          );
+        });
+  }
+
   Future<void> replicateTradeDialog(
       String? stockName, String? tradeExecPrice, int? tradeUnit) {
     return showDialog(
@@ -60,7 +186,14 @@ class _TradesTabState extends State<TradesTab> {
         barrierDismissible: false,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text('Replicate trade for $stockName'),
+            title: Text(
+              'Replicate trade for $stockName',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.deepPurpleAccent,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
             content: Text(
                 'Are you sure you want to replicate trade ? \n Trade execution price: $tradeExecPrice \n Trade unit: $tradeUnit'),
             actions: [
@@ -281,6 +414,7 @@ class _TradesTabState extends State<TradesTab> {
                                       onPressed: () {
                                         setState(() {
                                           tradeActionVisible[index] = false;
+                                          reduceTradeDialog();
                                         });
                                       },
                                       child: Text('Reduce')),

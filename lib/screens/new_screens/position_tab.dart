@@ -47,7 +47,13 @@ class _PositionsTabState extends State<PositionsTab> {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text('Close position for $stockName'),
+            title: Text(
+              'Close position for $stockName',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.blue,
+              ),
+            ),
             content: Text(
                 'Are you sure you want to close postion for $stockName ? \nTotal return: $totalReturn \nTotal quantity: $quantity'),
             actions: [
