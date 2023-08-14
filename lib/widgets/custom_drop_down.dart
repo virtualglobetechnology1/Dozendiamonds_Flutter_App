@@ -65,21 +65,27 @@ class MobileNumberCodeDropDown extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          Text(
-                            item.countryCode,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                          FittedBox(
+                            child: Text(
+                              item.countryCode,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                              softWrap: true,
                             ),
                           ),
                           const SizedBox(
                             width: 17,
                           ),
-                          Text(
-                            item.countryName,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.normal,
-                              color: Colors.white,
+                          FittedBox(
+                            child: Text(
+                              item.countryName,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.normal,
+                                color: Colors.white,
+                              ),
+                              softWrap: true,
                             ),
                           ),
                         ],

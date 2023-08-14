@@ -61,16 +61,10 @@ Future<void> showCustomAlertDialogFromHelper(BuildContext context, String msg,
                     child: const Text(
                       "Ok",
                       style: TextStyle(
-                        color: Colors.red,
+                        color: Colors.cyan,
                       ),
                     ),
                   ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    child: Text("cancel"),
-                  )
                 ],
               )
             ],

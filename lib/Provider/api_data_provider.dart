@@ -401,6 +401,7 @@ class ApiDataProvider {
         );
         print("object786$payload");
         final apiResponse = json.decode(response.body);
+        print("Add stock response: $apiResponse");
         return AddUserStocksDraftResponse.fromJson(apiResponse);
       }
     } catch (e) {

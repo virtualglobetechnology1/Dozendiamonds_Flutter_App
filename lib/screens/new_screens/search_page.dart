@@ -68,12 +68,36 @@ class _SearchPageState extends State<SearchPage> {
         isLoading = true;
       });
       final pref = await SharedPreferences.getInstance();
-      await ApiDataProvider().addUserStocksDraftList(AddUserStocksDraftRequest(
+      await ApiDataProvider()
+          .addUserStocksDraftList(AddUserStocksDraftRequest(
         regId: pref.getInt("reg_id").toString(),
         stockList: [
           _socketProvider!.bankingSectorStockSelectedList[index].symId
         ],
-      ));
+      ))
+          .then((response) {
+        if (response!.message == "only 12 stocks must be added") {
+          showDialog(
+              context: context,
+              builder: (context) {
+                return AlertDialog(
+                  content: Text(
+                      "Only 12 stocks can be added, To add new stock remove stock from selected stock"),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(7),
+                    side: const BorderSide(
+                      color: Colors.white,
+                      width: 1,
+                    ),
+                  ),
+                  actionsAlignment: MainAxisAlignment.center,
+                  backgroundColor: const Color(0xFF15181F),
+                );
+              });
+        } else {
+          _socketProviderWithoutListener!.updateSelectedStock(index, true);
+        }
+      });
       setState(() {
         isLoading = false;
       });
@@ -380,9 +404,6 @@ class _SearchPageState extends State<SearchPage> {
                                               )
                                             : IconButton(
                                                 onPressed: () async {
-                                                  _socketProviderWithoutListener!
-                                                      .updateSelectedStock(
-                                                          index, true);
                                                   await updateSelectedStockList(
                                                       index);
                                                 },

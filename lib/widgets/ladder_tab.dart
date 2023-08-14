@@ -486,7 +486,7 @@ class _LadderTabState extends State<LadderTab> {
     return widget.ladderlist.isEmpty
         ? Center(
             child: isError
-                ? const Text("No Data Available")
+                ? const Text("No ladder available")
                 : const CircularProgressIndicator(),
           )
         : ListView.separated(

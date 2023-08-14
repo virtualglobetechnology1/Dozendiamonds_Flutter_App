@@ -283,7 +283,15 @@ class _SingUpPageState extends State<SignUpPage> {
         countryName: "Dominica",
         countryFlagAssetPath: "lib/assets/flags1/dma.png"),
     MobileNumberCodeModel(
-        countryCode: "+1-809, 1-829, 1-849",
+        countryCode: "+1-809",
+        countryName: "Dominican Republic",
+        countryFlagAssetPath: "lib/assets/flags1/dom.png"),
+    MobileNumberCodeModel(
+        countryCode: "+1-829",
+        countryName: "Dominican Republic",
+        countryFlagAssetPath: "lib/assets/flags1/dom.png"),
+    MobileNumberCodeModel(
+        countryCode: "+1-849",
         countryName: "Dominican Republic",
         countryFlagAssetPath: "lib/assets/flags1/dom.png"),
     MobileNumberCodeModel(

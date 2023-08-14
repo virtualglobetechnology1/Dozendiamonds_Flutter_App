@@ -531,7 +531,7 @@ class _ActivityTabState extends State<ActivityTab> {
         getUserNewActivityResponse?.data?.isEmpty ?? true
             ? Center(
                 child: isError
-                    ? const Text("No Data Available")
+                    ? const Text("No activities")
                     : const CircularProgressIndicator(),
               )
             : ListView.separated(
