@@ -173,7 +173,30 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
       stockList: [_socketProvider!.bankingSectorStockSelectedList[index].symId],
     ));
     Navigator.of(context).pop("saquib");
-    if (res?.error == true) {
+
+    if (res!.message == "only 12 stocks must be added") {
+      showDialog(
+          context: context,
+          builder: (context) {
+            return AlertDialog(
+              content: Text(
+                  "Only 12 stocks can be added, To add new stock remove stock from selected stock"),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(7),
+                side: const BorderSide(
+                  color: Colors.white,
+                  width: 1,
+                ),
+              ),
+              actionsAlignment: MainAxisAlignment.center,
+              backgroundColor: const Color(0xFF15181F),
+            );
+          });
+    } else {
+      _socketProviderWithoutListener!.updateSelectedStock(index, true);
+    }
+
+    if (res.error == true) {
       // print("alksjdfbgakdsj;bf : ${}")
       showCustomAlertDialogFromHelper(context, res?.message ?? "");
     }
@@ -480,9 +503,6 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
                                                     )
                                                   : IconButton(
                                                       onPressed: () async {
-                                                        _socketProviderWithoutListener!
-                                                            .updateSelectedStock(
-                                                                index, true);
                                                         await updateSelectedStockList(
                                                             index);
                                                       },
