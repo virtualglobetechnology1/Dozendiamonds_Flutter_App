@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/screens/new_screens/modify_orders.dart';
 import 'package:dozen_diamond/screens/new_screens/replicate_trade.dart';
+import 'package:toggle_switch/toggle_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -142,6 +143,7 @@ class _TradesTabState extends State<TradesTab> {
   }
 
   Future<void> modifyTradeDialog() {
+    print("git test");
     return showDialog(
         barrierDismissible: false,
         context: context,
@@ -280,6 +282,7 @@ class _TradesTabState extends State<TradesTab> {
                       margin: const EdgeInsets.only(
                           left: 20, bottom: 0, top: 5, right: 20),
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -298,25 +301,20 @@ class _TradesTabState extends State<TradesTab> {
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
-                                    if (getAllExecutedTradeListResponse
-                                            ?.data?[index].tradeExePrice ==
-                                        {})
-                                      const Text("data")
-                                    else
-                                      Container(
-                                        margin: const EdgeInsets.only(
-                                          left: 0,
-                                          bottom: 5,
-                                        ),
-                                        child: Text(
-                                          "LONG@ ${getAllExecutedTradeListResponse?.data?[index].tradeExePrice}",
-                                          style: const TextStyle(
-                                            fontSize: 18,
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.normal,
-                                          ),
+                                    Container(
+                                      margin: const EdgeInsets.only(
+                                        left: 0,
+                                        bottom: 5,
+                                      ),
+                                      child: Text(
+                                        "LONG@ ${getAllExecutedTradeListResponse?.data?[index].tradeExePrice}",
+                                        style: const TextStyle(
+                                          fontSize: 18,
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.normal,
                                         ),
                                       ),
+                                    ),
                                     Container(
                                       margin: const EdgeInsets.only(
                                         left: 0,
@@ -386,6 +384,23 @@ class _TradesTabState extends State<TradesTab> {
                                         ]),
                                   )),
                             ],
+                          ),
+                          // SizedBox(
+                          //   height: 5,
+                          // ),
+                          ToggleSwitch(
+                            borderColor: [Colors.black],
+                            activeBgColor: [Colors.blue],
+                            // inactiveBgColor: Colors.white,
+                            // inactiveFgColor: Colors.black,
+                            minWidth: 100,
+                            multiLineText: true,
+                            initialLabelIndex: 0,
+                            totalSwitches: 2,
+                            labels: ['Rupee away', 'Trade return'],
+                          ),
+                          SizedBox(
+                            height: 10,
                           ),
                           Visibility(
                             visible: tradeActionVisible[index],
