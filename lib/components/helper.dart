@@ -50,18 +50,33 @@ Future<void> showCustomAlertDialogFromHelper(BuildContext context, String msg,
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                      debugPrint("horse");
-                      if (action != null) {
-                        action();
-                      }
-                    },
-                    child: const Text(
-                      "Ok",
-                      style: TextStyle(
-                        color: Colors.cyan,
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        debugPrint("horse");
+                        if (action != null) {
+                          action();
+                        }
+                      },
+                      child: const Text(
+                        "Ok",
+                        style: TextStyle(
+                          color: Colors.cyan,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: const Text(
+                        "Cancel",
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
