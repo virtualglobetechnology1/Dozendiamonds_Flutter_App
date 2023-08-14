@@ -275,7 +275,7 @@ class _testPageState extends State<testPage> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Center(
-                                        child: Text("No Data Available"),
+                                        child: Text("No Stocks Available"),
                                       ),
                                     ],
                                   ),

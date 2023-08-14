@@ -381,7 +381,7 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Center(
-                                child: Text("No Data Available"),
+                                child: Text("No Stocks Available"),
                               ),
                             ],
                           ),
