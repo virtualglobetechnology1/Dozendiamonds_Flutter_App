@@ -420,6 +420,114 @@ class _ActivityTabState extends State<ActivityTab> {
             ),
           ],
           if (getUserNewActivityResponse?.data?[index].actType ==
+              "replicateOrder") ...[
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              "Open order place at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+          ],
+          if (getUserNewActivityResponse?.data?[index].actType ==
+              "reduceLimitOrder") ...[
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              "Sell order place at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+          ],
+          if (getUserNewActivityResponse?.data?[index].actType ==
+              "reduceMarketOrderSold") ...[
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              "Quantity sold: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle!.totalQuantity} units"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Sell execution price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle!.currentPrice}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Ticket number: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle!.ticketNumber}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Sell order executed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+          ],
+          if (getUserNewActivityResponse?.data?[index].actType ==
               "SELL Trade Execute") ...[
             const SizedBox(
               height: 5,

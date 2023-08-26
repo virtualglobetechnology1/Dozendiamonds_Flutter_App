@@ -1,14 +1,21 @@
+import 'package:dozen_diamond/models/api_models/total_position_trade_action_request.dart';
 import 'package:dozen_diamond/screens/new_screens/modify_orders.dart';
 import 'package:dozen_diamond/screens/new_screens/replicate_trade.dart';
-import 'package:toggle_switch/toggle_switch.dart';
+import 'package:dozen_diamond/widgets/close_trade_dialog.dart';
+import 'package:dozen_diamond/widgets/modify_trade_dialog.dart';
+import 'package:dozen_diamond/widgets/reduceTrade_dialog.dart';
+import 'package:dozen_diamond/widgets/replicate_trade_review_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
 import 'package:intl/intl.dart';
 
 import '../../Provider/api_data_provider.dart';
 import '../../models/api_models/get_all_executed_trade_list_response.dart';
 
 class TradesTab extends StatefulWidget {
-  const TradesTab({super.key});
+  bool toggleReturnPrice;
+  TradesTab({super.key, required this.toggleReturnPrice});
 
   @override
   State<TradesTab> createState() => _TradesTabState();
@@ -19,6 +26,13 @@ class _TradesTabState extends State<TradesTab> {
   GetAllExecutedTradeListResponse? getAllExecutedTradeListResponse;
   bool isError = false;
   List<bool> tradeActionVisible = [];
+  final _replicateTradeFormKey = GlobalKey<FormState>();
+  final _reduceTradeFormKey = GlobalKey<FormState>();
+  final _tradeExecutPriceController = TextEditingController();
+  final _tradeUnitController = TextEditingController();
+  final _reduceTradeUnitController = TextEditingController();
+  ScrollController _scrollController = ScrollController();
+
   @override
   void initState() {
     super.initState();
@@ -54,110 +68,24 @@ class _TradesTabState extends State<TradesTab> {
     return localTime;
   }
 
-  Future<void> reduceTradeDialog() {
+  Future<void> reduceTradeDialog(Data? tradeData) {
     return showDialog(
         barrierDismissible: false,
         context: context,
         builder: (context) {
-          return AlertDialog(
-            title: Text(
-              "Reduce Trade",
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.blue,
-              ),
-            ),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text("Enter the number of units to reduce"),
-                SizedBox(
-                  height: 10,
-                ),
-                TextFormField(
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        color: Colors.white,
-                      ),
-                      borderRadius: BorderRadius.circular(7),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        color: Colors.white,
-                      ),
-                      borderRadius: BorderRadius.circular(7),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            actions: [
-              Row(
-                children: [
-                  SizedBox(
-                    width: 5,
-                  ),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () async {
-                        Navigator.pop(context);
-                      },
-                      child: Text('Submit'),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      child: Text('Cancel'),
-                      style: OutlinedButton.styleFrom(
-                        side: BorderSide(color: Colors.blue),
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 5,
-                  ),
-                ],
-              )
-            ],
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(7),
-              side: const BorderSide(
-                color: Colors.white,
-                width: 1,
-              ),
-            ),
-            actionsAlignment: MainAxisAlignment.center,
-            backgroundColor: const Color(0xFF15181F),
+          return ReduceTradeDialog(
+            tradeData: tradeData!,
           );
         });
   }
 
-  Future<void> modifyTradeDialog() {
-    print("git test");
+  Future<void> modifyTradeDialog(Data tradeData) {
     return showDialog(
         barrierDismissible: false,
         context: context,
         builder: (context) {
-          return AlertDialog(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(7),
-              side: const BorderSide(
-                color: Colors.white,
-                width: 1,
-              ),
-            ),
-            actionsAlignment: MainAxisAlignment.center,
-            backgroundColor: const Color(0xFF15181F),
+          return ModifyTradeDialog(
+            tradeData: tradeData,
           );
         });
   }
@@ -167,22 +95,14 @@ class _TradesTabState extends State<TradesTab> {
         barrierDismissible: false,
         context: context,
         builder: (context) {
-          return AlertDialog(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(7),
-              side: const BorderSide(
-                color: Colors.white,
-                width: 1,
-              ),
-            ),
-            actionsAlignment: MainAxisAlignment.center,
-            backgroundColor: const Color(0xFF15181F),
-          );
+          return CloseTradeDialog();
         });
   }
 
-  Future<void> replicateTradeDialog(
-      String? stockName, String? tradeExecPrice, int? tradeUnit) {
+  Future<void> replicateTradeDialog(String? stockName, String? tradeExecPrice,
+      int? tradeUnit, int? tradeId, String? stockCurrentPrice) {
+    _tradeExecutPriceController.text = stockCurrentPrice!;
+    _tradeUnitController.text = tradeUnit.toString();
     return showDialog(
         context: context,
         barrierDismissible: false,
@@ -192,12 +112,106 @@ class _TradesTabState extends State<TradesTab> {
               'Replicate trade for $stockName',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Colors.deepPurpleAccent,
+                color: Colors.orangeAccent,
                 fontWeight: FontWeight.w500,
               ),
             ),
-            content: Text(
-                'Are you sure you want to replicate trade ? \n Trade execution price: $tradeExecPrice \n Trade unit: $tradeUnit'),
+            content: Form(
+              key: _replicateTradeFormKey,
+              child: SingleChildScrollView(
+                controller: _scrollController,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('Are you sure you want to replicate trade ?'),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text("Trade execution price"),
+                        ),
+                        Expanded(
+                          child: TextFormField(
+                            controller: _tradeExecutPriceController,
+                            keyboardType: TextInputType.numberWithOptions(
+                              decimal: true,
+                              signed: false,
+                            ),
+                            autovalidateMode:
+                                AutovalidateMode.onUserInteraction,
+                            validator: (String? value) {
+                              RegExp regex = RegExp(r'(\..*){2,}');
+                              if (value == null || value.isEmpty) {
+                                return 'Please enter valid value';
+                              } else if (regex.hasMatch(value)) {
+                                return 'More than one "." not allowed';
+                              } else if (RegExp(r'\.').hasMatch(value) &&
+                                  !RegExp(r'\.\d+').hasMatch(value)) {
+                                return "Please enter valid value";
+                              } else if (RegExp(r'^0+$').hasMatch(value)) {
+                                return "Please enter value greater than zero";
+                              } else if (double.parse(value) >
+                                  double.parse(stockCurrentPrice!)) {
+                                return "Trade replicate price should be less than or equal to current price";
+                              } else {
+                                return null;
+                              }
+                            },
+                            decoration: textFormFieldDecoration(),
+                            inputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.allow(
+                                  RegExp(r'^[0-9\.]+$')),
+                              // FilteringTextInputFormatter.digitsOnly
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text("Trade unit"),
+                        ),
+                        Expanded(
+                          child: TextFormField(
+                            controller: _tradeUnitController,
+                            decoration: textFormFieldDecoration(),
+                            keyboardType: TextInputType.number,
+                            autovalidateMode:
+                                AutovalidateMode.onUserInteraction,
+                            onChanged: (value) {
+                              Future.delayed(Duration(milliseconds: 500), () {
+                                _scrollController.animateTo(
+                                    _scrollController.position.maxScrollExtent,
+                                    duration: Duration(milliseconds: 200),
+                                    curve: Curves.ease);
+                              });
+                            },
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Please enter valid value';
+                              } else if (RegExp(r'^0+$').hasMatch(value!)) {
+                                return "Please enter value greater than zero";
+                              } else {
+                                return null;
+                              }
+                            },
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
             actions: [
               Row(
                 children: [
@@ -207,11 +221,44 @@ class _TradesTabState extends State<TradesTab> {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () async {
-                        Navigator.pop(context);
-                        Navigator.push(context,
-                            MaterialPageRoute(builder: (context) {
-                          return ReplicateTrade();
-                        }));
+                        if (_replicateTradeFormKey.currentState!.validate()) {
+                          ApiDataProvider()
+                              .totalPositionTradeAction(
+                            TotalPositionTradeActionRequest(
+                                tradeId: tradeId,
+                                tradeType: "replicate",
+                                tradeOrderPrice:
+                                    _tradeExecutPriceController.text,
+                                tradeUnit:
+                                    int.parse(_tradeUnitController.text)),
+                          )
+                              .then((value) {
+                            if (value.status!) {
+                              Navigator.pop(context);
+                              showDialog(
+                                context: context,
+                                builder: ((context) {
+                                  return ReplicateTradeReviewDialog(
+                                    stockName: stockName,
+                                    tradeUnit:
+                                        int.parse(_tradeUnitController.text),
+                                    tradeExecutionPrice: double.parse(
+                                        _tradeExecutPriceController.text),
+                                    tradeId: tradeId,
+                                    totalPositionAfterAction:
+                                        value.data!.totalUnit,
+                                  );
+                                }),
+                              );
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text("${value.msg}"),
+                                ),
+                              );
+                            }
+                          });
+                        }
                       },
                       child: Text('Proceed'),
                     ),
@@ -247,6 +294,37 @@ class _TradesTabState extends State<TradesTab> {
             backgroundColor: const Color(0xFF15181F),
           );
         });
+  }
+
+  InputDecoration textFormFieldDecoration() {
+    return InputDecoration(
+      errorMaxLines: 8,
+      errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 5,
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Colors.red,
+        ),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Colors.red,
+        ),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Colors.white,
+        ),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Colors.white,
+        ),
+      ),
+    );
   }
 
   @override
@@ -352,56 +430,76 @@ class _TradesTabState extends State<TradesTab> {
                                   ],
                                 ),
                               ),
-                              Expanded(
-                                  flex: 1,
-                                  child: RichText(
-                                    textAlign: TextAlign.end,
-                                    text: TextSpan(
-                                        text:
-                                            "${getAllExecutedTradeListResponse?.data?[index].tradeRupeeAway}",
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          color: double.parse(
-                                                      getAllExecutedTradeListResponse!
-                                                          .data![index]
-                                                          .tradeRupeeAway!) ==
-                                                  0
-                                              ? Colors.white
-                                              : double.parse(
-                                                          getAllExecutedTradeListResponse!
-                                                              .data![index]
-                                                              .tradeRupeeAway!) <
-                                                      0
-                                                  ? Colors.red
-                                                  : Colors.green,
-                                          fontWeight: FontWeight.normal,
-                                        ),
-                                        children: [
-                                          TextSpan(
-                                              text: "\nRupee Away",
+                              widget.toggleReturnPrice
+                                  ? Expanded(
+                                      flex: 1,
+                                      child: FittedBox(
+                                        child: RichText(
+                                          textAlign: TextAlign.end,
+                                          text: TextSpan(
+                                              text:
+                                                  "${getAllExecutedTradeListResponse?.data?[index].tradeRupeeAway}",
                                               style: TextStyle(
-                                                  color: Colors.white))
-                                        ]),
-                                  )),
+                                                color: double.parse(
+                                                            getAllExecutedTradeListResponse!
+                                                                .data![index]
+                                                                .tradeRupeeAway!) ==
+                                                        0
+                                                    ? Colors.white
+                                                    : double.parse(getAllExecutedTradeListResponse!
+                                                                .data![index]
+                                                                .tradeRupeeAway!) <
+                                                            0
+                                                        ? Colors.red
+                                                        : Colors.green,
+                                                fontWeight: FontWeight.normal,
+                                              ),
+                                              children: [
+                                                TextSpan(
+                                                    text: "\nPrice above",
+                                                    style: TextStyle(
+                                                        color: Colors.white))
+                                              ]),
+                                        ),
+                                      ),
+                                    )
+                                  : Expanded(
+                                      flex: 1,
+                                      child: FittedBox(
+                                        child: RichText(
+                                          textAlign: TextAlign.end,
+                                          text: TextSpan(
+                                              text:
+                                                  "${double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway!) * (getAllExecutedTradeListResponse!.data![index].tradeUnit!).toDouble()}",
+                                              style: TextStyle(
+                                                color: double.parse(
+                                                            getAllExecutedTradeListResponse!
+                                                                .data![index]
+                                                                .tradeRupeeAway!) ==
+                                                        0
+                                                    ? Colors.white
+                                                    : double.parse(getAllExecutedTradeListResponse!
+                                                                .data![index]
+                                                                .tradeRupeeAway!) <
+                                                            0
+                                                        ? Colors.red
+                                                        : Colors.green,
+                                                fontWeight: FontWeight.normal,
+                                              ),
+                                              children: [
+                                                TextSpan(
+                                                    text: "\nTrade return",
+                                                    style: TextStyle(
+                                                        color: Colors.white))
+                                              ]),
+                                        ),
+                                      ),
+                                    ),
                             ],
                           ),
                           // SizedBox(
                           //   height: 5,
                           // ),
-                          ToggleSwitch(
-                            borderColor: [Colors.black],
-                            activeBgColor: [Colors.blue],
-                            // inactiveBgColor: Colors.white,
-                            // inactiveFgColor: Colors.black,
-                            minWidth: 100,
-                            multiLineText: true,
-                            initialLabelIndex: 0,
-                            totalSwitches: 2,
-                            labels: ['Rupee away', 'Trade return'],
-                          ),
-                          SizedBox(
-                            height: 10,
-                          ),
                           Visibility(
                             visible: tradeActionVisible[index],
                             child: Row(
@@ -415,6 +513,9 @@ class _TradesTabState extends State<TradesTab> {
                                         setState(() {
                                           tradeActionVisible[index] = false;
                                         });
+                                        modifyTradeDialog(
+                                            getAllExecutedTradeListResponse!
+                                                .data![index]);
                                       },
                                       child: Text('Modify')),
                                 ),
@@ -429,10 +530,14 @@ class _TradesTabState extends State<TradesTab> {
                                       onPressed: () {
                                         setState(() {
                                           tradeActionVisible[index] = false;
-                                          reduceTradeDialog();
+                                          reduceTradeDialog(
+                                              getAllExecutedTradeListResponse!
+                                                  .data![index]);
                                         });
                                       },
-                                      child: Text('Reduce')),
+                                      child: Text(
+                                        'Reduce',
+                                      )),
                                 ),
                                 SizedBox(
                                   width: 10,
@@ -447,30 +552,44 @@ class _TradesTabState extends State<TradesTab> {
                                         setState(() {
                                           tradeActionVisible[index] = false;
                                         });
+                                        // Navigator.pop(context);
+                                        closeTradeDialog();
                                       },
-                                      child: Text('Close')),
+                                      child: Text(
+                                        'Close',
+                                      )),
                                 ),
                                 SizedBox(
                                   width: 10,
                                 ),
                                 Expanded(
-                                    child: ElevatedButton(
-                                        style: ElevatedButton.styleFrom(
-                                            padding: EdgeInsets.zero,
-                                            backgroundColor: Colors.deepPurple),
-                                        onPressed: () {
-                                          setState(() {
-                                            tradeActionVisible[index] = false;
-                                          });
-                                          replicateTradeDialog(
-                                              getAllExecutedTradeListResponse
-                                                  ?.data![index].tradeStockName,
-                                              getAllExecutedTradeListResponse
-                                                  ?.data?[index].tradeExePrice,
-                                              getAllExecutedTradeListResponse
-                                                  ?.data?[index].tradeUnit);
-                                        },
-                                        child: Text('Replicate'))),
+                                  child: ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      padding: EdgeInsets.zero,
+                                      backgroundColor: Colors.orangeAccent,
+                                    ),
+                                    onPressed: () {
+                                      setState(() {
+                                        tradeActionVisible[index] = false;
+                                      });
+
+                                      replicateTradeDialog(
+                                          getAllExecutedTradeListResponse
+                                              ?.data![index].tradeStockName,
+                                          getAllExecutedTradeListResponse
+                                              ?.data?[index].tradeExePrice,
+                                          getAllExecutedTradeListResponse
+                                              ?.data?[index].tradeUnit,
+                                          getAllExecutedTradeListResponse
+                                              ?.data?[index].tradeId,
+                                          getAllExecutedTradeListResponse
+                                              ?.data?[index].stockCurrentPrice);
+                                    },
+                                    child: Text(
+                                      'Replicate',
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                           ),

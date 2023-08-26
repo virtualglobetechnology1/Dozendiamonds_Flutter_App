@@ -210,7 +210,13 @@ class _OrdersTabState extends State<OrdersTab> {
         });
       },
       child: Container(
-        padding: const EdgeInsets.only(left: 20, right: 20, bottom: 0, top: 0),
+        padding: index == 0
+            ? const EdgeInsets.only(left: 20, right: 20, bottom: 5, top: 5)
+            : const EdgeInsets.only(left: 20, right: 20, bottom: 0, top: 0),
+        color: index == 0 ? Colors.blue : null,
+        margin: index == 0
+            ? EdgeInsets.only(left: 5, right: 5, bottom: 0, top: 0)
+            : null,
         child: Column(
           children: [
             Row(

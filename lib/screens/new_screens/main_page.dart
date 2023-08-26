@@ -20,6 +20,7 @@ import '../../widgets/custom_home_app_bar.dart';
 import '../../widgets/ladder_tab.dart';
 import '../../widgets/nav_drawer.dart';
 import '../../widgets/replicate_trade_custom_dialog.dart';
+import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
 
 import 'activity_tab.dart';
 import 'orders_tab.dart';
@@ -60,6 +61,8 @@ class _MainPageState extends State<MainPage>
 
   bool isError = false;
   bool isColor = false;
+  final _toggleController = ValueNotifier<bool>(false);
+  bool _toggledOption = false;
 
   VoidCallback? _getLadderDataRequest;
 
@@ -459,6 +462,23 @@ class _MainPageState extends State<MainPage>
     super.initState();
     _tabController =
         TabController(length: 5, vsync: this, initialIndex: widget.goToIndex);
+    _toggleController.addListener(
+      () {
+        if (_toggledOption) {
+          if (mounted) {
+            setState(() {
+              _toggledOption = false;
+            });
+          }
+        } else {
+          if (mounted) {
+            setState(() {
+              _toggledOption = true;
+            });
+          }
+        }
+      },
+    );
     customInitState();
   }
 
@@ -914,6 +934,244 @@ class _MainPageState extends State<MainPage>
     });
   }
 
+  Widget downloadCsvDialog() {
+    return TextButton.icon(
+      icon: const Icon(Icons.edit_document, color: Colors.cyan),
+      onPressed: () {
+        ladderDataNotLoaded = true;
+        showDialog(
+            context: context,
+            builder: (context) {
+              return StatefulBuilder(
+                builder: (context, localSetState) {
+                  if (ladderDataNotLoaded) {
+                    ladderDataNotLoaded = false;
+                    getLadderData(localSetState);
+                  }
+                  return AlertDialog(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(7),
+                      side: const BorderSide(
+                        color: Colors.white,
+                        width: 1,
+                      ),
+                    ),
+                    actionsAlignment: MainAxisAlignment.center,
+                    backgroundColor: const Color(0xFF15181F),
+                    title: const Text(
+                      "Download As CSV",
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    content: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text(
+                          "Dear user you will recieve a CSV file in your email with detailed information of the following data:\n",
+                          style: TextStyle(color: Colors.white),
+                        ),
+                        const SizedBox(height: 5),
+                        if (ladderlist.isEmpty)
+                          const Center(
+                            child: CircularProgressIndicator(),
+                          )
+                        else
+                          for (var i = 0; i < ladderlist.length; i++) ...[
+                            Text(
+                              ladderlist[i]["Title"].toString(),
+                              style: const TextStyle(
+                                  color: Colors.cyanAccent,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18),
+                            ),
+                            const SizedBox(height: 10),
+                            for (var j in ladderlist[i]["Data"]
+                                as List<LadderListModel>) ...[
+                              Text(
+                                "${ladderlist[i]["Title"]} ${j.subTitle}",
+                                style: const TextStyle(color: Colors.white),
+                              ),
+                              const SizedBox(height: 5),
+                            ],
+                            const SizedBox(
+                              height: 10,
+                            ),
+                          ],
+                      ],
+                    ),
+                    actions: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Container(
+                              margin: const EdgeInsets.all(5),
+                              child: ElevatedButton(
+                                style: OutlinedButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                  side: const BorderSide(
+                                    color: Color(0xFF0099CC),
+                                  ),
+                                ),
+                                onPressed: () async {
+                                  await ApiDataProvider()
+                                      .downloadAsCSV()
+                                      .then((res) {
+                                    if (res?.status == true) {
+                                      Navigator.of(context).pop();
+                                      Fluttertoast.showToast(
+                                          msg: "${res?.msg}",
+                                          toastLength: Toast.LENGTH_SHORT,
+                                          backgroundColor: Colors.green,
+                                          textColor: Colors.white,
+                                          fontSize: 16.0);
+                                    }
+                                  });
+                                },
+                                child: const Text('Ok'),
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Container(
+                              margin: const EdgeInsets.all(5),
+                              child: OutlinedButton(
+                                style: OutlinedButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                  side: const BorderSide(
+                                    color: Color(0xFF0099CC),
+                                  ),
+                                ),
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
+                                child: const Text(
+                                  'Cancel',
+                                  style: TextStyle(color: Color(0xFF0099CC)),
+                                ),
+                              ),
+                            ),
+                          )
+                        ],
+                      )
+                    ],
+                  );
+                },
+              );
+            }
+
+            // }
+            );
+      },
+      label: const Text(
+        "Download CSV",
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Colors.cyanAccent,
+        ),
+      ),
+    );
+  }
+
+  Widget expandCollapseLadderButton() {
+    return TextButton.icon(
+      icon: const Icon(
+        Icons.expand,
+        color: Colors.cyan,
+        size: 21,
+      ),
+      onPressed: () {
+        Navigator.of(context).pop();
+        Future.delayed(Duration.zero).then((value) {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => BottomNavigationbar(
+                enableBackButton: false,
+                enableMenuButton: true,
+                updateIndex: widget.updateIndex,
+                switchIndex: 3,
+                goToIndex: _tabController.index,
+                initiallyExpanded: !widget.initiallyExpanded,
+              ),
+            ),
+          );
+        });
+      },
+      label: Text(
+        widget.initiallyExpanded ? "Collapse All" : "Expand All",
+        textAlign: TextAlign.center,
+        style: const TextStyle(
+          color: Colors.cyanAccent,
+        ),
+      ),
+    );
+  }
+
+  Widget increDecreStockPriceBtn() {
+    return Row(
+      children: [
+        const Text(
+          "Tick By Tick Simulation",
+          style: TextStyle(
+            color: Colors.white70,
+          ),
+        ),
+        InkWell(
+          splashColor: Colors.amber,
+          onTap: () async {
+            await getSimulationLadderData();
+            await simulation(
+                true,
+                ((ladderlist.first["Data"] as List).first as LadderListModel)
+                    .ladStockName,
+                context);
+            Navigator.of(context).pushReplacement(MaterialPageRoute(
+              builder: (context) {
+                return BottomNavigationbar(
+                  enableBackButton: false,
+                  enableMenuButton: true,
+                  switchIndex: 3,
+                  goToIndex: _tabController.index,
+                );
+              },
+            ));
+          },
+          child: Icon(
+            Icons.arrow_upward,
+            color: isColor == true ? Colors.cyan : Colors.cyan,
+          ),
+        ),
+        InkWell(
+          splashColor: Colors.amber,
+          onTap: () async {
+            await getSimulationLadderData();
+            await simulation(
+                false,
+                ((ladderlist.first["Data"] as List).first as LadderListModel)
+                    .ladStockName,
+                context);
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(
+                builder: (context) {
+                  return BottomNavigationbar(
+                    enableBackButton: false,
+                    enableMenuButton: true,
+                    switchIndex: 3,
+                    goToIndex: _tabController.index,
+                  );
+                },
+              ),
+            );
+          },
+          child: Icon(Icons.arrow_downward, color: Colors.cyan),
+        )
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     globalStateProvider ??= Provider.of<GLobalStateProvider>(context);
@@ -961,219 +1219,8 @@ class _MainPageState extends State<MainPage>
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          TextButton.icon(
-                            icon: const Icon(Icons.edit_document,
-                                color: Colors.cyan),
-                            onPressed: () {
-                              ladderDataNotLoaded = true;
-                              showDialog(
-                                  context: context,
-                                  builder: (context) {
-                                    return StatefulBuilder(
-                                      builder: (context, localSetState) {
-                                        if (ladderDataNotLoaded) {
-                                          ladderDataNotLoaded = false;
-                                          getLadderData(localSetState);
-                                        }
-                                        return AlertDialog(
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(7),
-                                            side: const BorderSide(
-                                              color: Colors.white,
-                                              width: 1,
-                                            ),
-                                          ),
-                                          actionsAlignment:
-                                              MainAxisAlignment.center,
-                                          backgroundColor:
-                                              const Color(0xFF15181F),
-                                          title: const Text(
-                                            "Download As CSV",
-                                            style:
-                                                TextStyle(color: Colors.white),
-                                          ),
-                                          content: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              const Text(
-                                                "Dear user you will recieve a CSV file in your email with detailed information of the following data:\n",
-                                                style: TextStyle(
-                                                    color: Colors.white),
-                                              ),
-                                              const SizedBox(height: 5),
-                                              if (ladderlist.isEmpty)
-                                                const Center(
-                                                  child:
-                                                      CircularProgressIndicator(),
-                                                )
-                                              else
-                                                for (var i = 0;
-                                                    i < ladderlist.length;
-                                                    i++) ...[
-                                                  Text(
-                                                    ladderlist[i]["Title"]
-                                                        .toString(),
-                                                    style: const TextStyle(
-                                                        color:
-                                                            Colors.cyanAccent,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        fontSize: 18),
-                                                  ),
-                                                  const SizedBox(height: 10),
-                                                  for (var j in ladderlist[i]
-                                                          ["Data"]
-                                                      as List<
-                                                          LadderListModel>) ...[
-                                                    Text(
-                                                      "${ladderlist[i]["Title"]} ${j.subTitle}",
-                                                      style: const TextStyle(
-                                                          color: Colors.white),
-                                                    ),
-                                                    const SizedBox(height: 5),
-                                                  ],
-                                                  const SizedBox(
-                                                    height: 10,
-                                                  ),
-                                                ],
-                                            ],
-                                          ),
-                                          actions: [
-                                            Row(
-                                              children: [
-                                                Expanded(
-                                                  child: Container(
-                                                    margin:
-                                                        const EdgeInsets.all(5),
-                                                    child: ElevatedButton(
-                                                      style: OutlinedButton
-                                                          .styleFrom(
-                                                        shape:
-                                                            RoundedRectangleBorder(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(5),
-                                                        ),
-                                                        side: const BorderSide(
-                                                          color:
-                                                              Color(0xFF0099CC),
-                                                        ),
-                                                      ),
-                                                      onPressed: () async {
-                                                        await ApiDataProvider()
-                                                            .downloadAsCSV()
-                                                            .then((res) {
-                                                          if (res?.status ==
-                                                              true) {
-                                                            Navigator.of(
-                                                                    context)
-                                                                .pop();
-                                                            Fluttertoast.showToast(
-                                                                msg:
-                                                                    "${res?.msg}",
-                                                                toastLength: Toast
-                                                                    .LENGTH_SHORT,
-                                                                backgroundColor:
-                                                                    Colors
-                                                                        .green,
-                                                                textColor:
-                                                                    Colors
-                                                                        .white,
-                                                                fontSize: 16.0);
-                                                          }
-                                                        });
-                                                      },
-                                                      child: const Text('Ok'),
-                                                    ),
-                                                  ),
-                                                ),
-                                                Expanded(
-                                                  child: Container(
-                                                    margin:
-                                                        const EdgeInsets.all(5),
-                                                    child: OutlinedButton(
-                                                      style: OutlinedButton
-                                                          .styleFrom(
-                                                        shape:
-                                                            RoundedRectangleBorder(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(5),
-                                                        ),
-                                                        side: const BorderSide(
-                                                          color:
-                                                              Color(0xFF0099CC),
-                                                        ),
-                                                      ),
-                                                      onPressed: () {
-                                                        Navigator.of(context)
-                                                            .pop();
-                                                      },
-                                                      child: const Text(
-                                                        'Cancel',
-                                                        style: TextStyle(
-                                                            color: Color(
-                                                                0xFF0099CC)),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            )
-                                          ],
-                                        );
-                                      },
-                                    );
-                                  }
-
-                                  // }
-                                  );
-                            },
-                            label: const Text(
-                              "Download CSV",
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.cyanAccent,
-                              ),
-                            ),
-                          ),
-                          TextButton.icon(
-                            icon: const Icon(
-                              Icons.expand,
-                              color: Colors.cyan,
-                              size: 21,
-                            ),
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                              Future.delayed(Duration.zero).then((value) {
-                                Navigator.of(context).push(
-                                  MaterialPageRoute(
-                                    builder: (context) => BottomNavigationbar(
-                                      enableBackButton: false,
-                                      enableMenuButton: true,
-                                      updateIndex: widget.updateIndex,
-                                      switchIndex: 3,
-                                      goToIndex: _tabController.index,
-                                      initiallyExpanded:
-                                          !widget.initiallyExpanded,
-                                    ),
-                                  ),
-                                );
-                              });
-                            },
-                            label: Text(
-                              widget.initiallyExpanded
-                                  ? "Collapse All"
-                                  : "Expand All",
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: Colors.cyanAccent,
-                              ),
-                            ),
-                          ),
+                          downloadCsvDialog(),
+                          expandCollapseLadderButton(),
                         ],
                       ),
                     ),
@@ -1186,127 +1233,77 @@ class _MainPageState extends State<MainPage>
                           if (globalStateProvider?.simulationVisibility ==
                               true) ...[
                             Expanded(
-                              child: Row(
-                                children: [
-                                  Flexible(
-                                    child: const Text(
-                                      "Tick By Tick Simulation",
-                                      style: TextStyle(
-                                        color: Colors.white70,
-                                      ),
-                                    ),
-                                  ),
-                                  InkWell(
-                                    splashColor: Colors.amber,
-                                    onTap: () async {
-                                      await getSimulationLadderData();
-                                      await simulation(
-                                          true,
-                                          ((ladderlist.first["Data"] as List)
-                                                  .first as LadderListModel)
-                                              .ladStockName,
-                                          context);
-                                      Navigator.of(context)
-                                          .pushReplacement(MaterialPageRoute(
-                                        builder: (context) {
-                                          return BottomNavigationbar(
-                                            enableBackButton: false,
-                                            enableMenuButton: true,
-                                            switchIndex: 3,
-                                            goToIndex: _tabController.index,
-                                          );
-                                        },
-                                      ));
-                                    },
-                                    child: Icon(
-                                      Icons.arrow_upward,
-                                      color: isColor == true
-                                          ? Colors.cyan
-                                          : Colors.cyan,
-                                    ),
-                                  ),
-                                  InkWell(
-                                    splashColor: Colors.amber,
-                                    onTap: () async {
-                                      await getSimulationLadderData();
-                                      await simulation(
-                                          false,
-                                          ((ladderlist.first["Data"] as List)
-                                                  .first as LadderListModel)
-                                              .ladStockName,
-                                          context);
-                                      Navigator.of(context).pushReplacement(
-                                        MaterialPageRoute(
-                                          builder: (context) {
-                                            return BottomNavigationbar(
-                                              enableBackButton: false,
-                                              enableMenuButton: true,
-                                              switchIndex: 3,
-                                              goToIndex: _tabController.index,
-                                            );
-                                          },
-                                        ),
-                                      );
-                                    },
-                                    child: Icon(Icons.arrow_downward,
-                                        color: Colors.cyan),
-                                  )
-                                ],
-                              ),
+                              child: increDecreStockPriceBtn(),
                             ),
                           ],
-                          _tabController.index == 4
+                          _tabController.index == 0
                               ? Expanded(
                                   child: Container(
                                     margin: const EdgeInsets.only(right: 20),
                                     child: Align(
-                                      alignment: Alignment.topRight,
-                                      child: globalStateProvider
-                                                  ?.tradingStatus ==
-                                              null
-                                          ? const SizedBox(
-                                              height: 15,
-                                              width: 15,
-                                              child:
-                                                  CircularProgressIndicator(),
-                                            )
-                                          : globalStateProvider
+                                      alignment: Alignment.centerRight,
+                                      child: AdvancedSwitch(
+                                        controller: _toggleController,
+                                        activeColor: const Color(0xFF15181F),
+                                        inactiveColor: const Color(0xFF15181F),
+                                        activeChild: FittedBox(
+                                          child: Text(
+                                            "Price above",
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                            ),
+                                            softWrap: true,
+                                          ),
+                                        ),
+                                        inactiveChild: FittedBox(
+                                          child: Text(
+                                            "Trade return",
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                            ),
+                                            softWrap: true,
+                                          ),
+                                        ),
+                                        thumb: Icon(
+                                          Icons.sync,
+                                          color: Colors.cyan,
+                                        ),
+                                        borderRadius: BorderRadius.circular(5),
+                                        height: 35,
+                                        width: 110,
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              : _tabController.index == 4
+                                  ? Expanded(
+                                      child: Container(
+                                        margin:
+                                            const EdgeInsets.only(right: 20),
+                                        child: Align(
+                                          alignment: Alignment.topRight,
+                                          child: globalStateProvider
                                                       ?.tradingStatus ==
-                                                  true
-                                              ? ElevatedButton(
-                                                  style:
-                                                      ElevatedButton.styleFrom(
-                                                    backgroundColor: Colors.red,
-                                                    textStyle: const TextStyle(
-                                                      color: Colors.white,
-                                                    ),
-                                                  ),
-                                                  onPressed: () {
-                                                    setState(() {
-                                                      globalStateProvider
-                                                          ?.updateTradingStatus(
-                                                              null);
-                                                    });
-                                                    ApiDataProvider()
-                                                        .startTrading(
-                                                      StartTradingRequest(
-                                                        actTradingStatus: false,
-                                                      ),
-                                                    )
-                                                        .then((res) {
-                                                      globalStateProvider
-                                                          ?.updateSimulationVisibility(
-                                                              false);
-                                                      getTradingStatus();
-                                                    });
-                                                  },
-                                                  child: const Text(
-                                                    "Stop Trading",
-                                                  ),
+                                                  null
+                                              ? const SizedBox(
+                                                  height: 15,
+                                                  width: 15,
+                                                  child:
+                                                      CircularProgressIndicator(),
                                                 )
-                                              : ladderlist.isEmpty
-                                                  ? const SizedBox()
-                                                  : ElevatedButton(
+                                              : globalStateProvider
+                                                          ?.tradingStatus ==
+                                                      true
+                                                  ? ElevatedButton(
+                                                      style: ElevatedButton
+                                                          .styleFrom(
+                                                        backgroundColor:
+                                                            Colors.red,
+                                                        textStyle:
+                                                            const TextStyle(
+                                                          color: Colors.white,
+                                                        ),
+                                                      ),
                                                       onPressed: () {
                                                         setState(() {
                                                           globalStateProvider
@@ -1317,51 +1314,82 @@ class _MainPageState extends State<MainPage>
                                                             .startTrading(
                                                           StartTradingRequest(
                                                             actTradingStatus:
-                                                                true,
+                                                                false,
                                                           ),
                                                         )
                                                             .then((res) {
-                                                          Navigator.of(context)
-                                                              .pushReplacement(
-                                                                  MaterialPageRoute(
-                                                            builder: (context) {
-                                                              return BottomNavigationbar(
-                                                                enableBackButton:
-                                                                    false,
-                                                                enableMenuButton:
-                                                                    true,
-                                                                switchIndex: 3,
-                                                                goToIndex:
-                                                                    _tabController
-                                                                        .index,
-                                                              );
-                                                            },
-                                                          ));
-                                                          setState(() {
-                                                            // _tabController.index = 3;
-                                                            globalStateProvider
-                                                                ?.updateSimulationVisibility(
-                                                                    true);
-                                                          });
-                                                          if (res?.status ==
-                                                              false) {
-                                                            showCustomAlertDialogFromHelper(
-                                                                context,
-                                                                res?.msg ?? "");
-                                                            getTradingStatus();
-                                                          } else {
-                                                            getTradingStatus();
-                                                          }
+                                                          globalStateProvider
+                                                              ?.updateSimulationVisibility(
+                                                                  false);
+                                                          getTradingStatus();
                                                         });
                                                       },
                                                       child: const Text(
-                                                        "Start Trading",
+                                                        "Stop Trading",
                                                       ),
-                                                    ),
-                                    ),
-                                  ),
-                                )
-                              : Container(),
+                                                    )
+                                                  : ladderlist.isEmpty
+                                                      ? const SizedBox()
+                                                      : ElevatedButton(
+                                                          onPressed: () {
+                                                            setState(() {
+                                                              globalStateProvider
+                                                                  ?.updateTradingStatus(
+                                                                      null);
+                                                            });
+                                                            ApiDataProvider()
+                                                                .startTrading(
+                                                              StartTradingRequest(
+                                                                actTradingStatus:
+                                                                    true,
+                                                              ),
+                                                            )
+                                                                .then((res) {
+                                                              Navigator.of(
+                                                                      context)
+                                                                  .pushReplacement(
+                                                                      MaterialPageRoute(
+                                                                builder:
+                                                                    (context) {
+                                                                  return BottomNavigationbar(
+                                                                    enableBackButton:
+                                                                        false,
+                                                                    enableMenuButton:
+                                                                        true,
+                                                                    switchIndex:
+                                                                        3,
+                                                                    goToIndex:
+                                                                        _tabController
+                                                                            .index,
+                                                                  );
+                                                                },
+                                                              ));
+                                                              setState(() {
+                                                                // _tabController.index = 3;
+                                                                globalStateProvider
+                                                                    ?.updateSimulationVisibility(
+                                                                        true);
+                                                              });
+                                                              if (res?.status ==
+                                                                  false) {
+                                                                showCustomAlertDialogFromHelper(
+                                                                    context,
+                                                                    res?.msg ??
+                                                                        "");
+                                                                getTradingStatus();
+                                                              } else {
+                                                                getTradingStatus();
+                                                              }
+                                                            });
+                                                          },
+                                                          child: const Text(
+                                                            "Start Trading",
+                                                          ),
+                                                        ),
+                                        ),
+                                      ),
+                                    )
+                                  : Container(),
                         ],
                       ),
                     ),
@@ -1386,13 +1414,18 @@ class _MainPageState extends State<MainPage>
                       controller: _tabController,
                       tabs: _tabs,
                     ),
+                    _tabController.index == 1
+                        ? SizedBox(
+                            height: 5,
+                          )
+                        : Container(),
                     Expanded(
                       child: TabBarView(
                         controller: _tabController,
                         physics: NeverScrollableScrollPhysics(),
                         dragStartBehavior: DragStartBehavior.down,
                         children: [
-                          const TradesTab(),
+                          TradesTab(toggleReturnPrice: _toggledOption),
                           const OrdersTab(),
                           const PositionsTab(),
                           const ActivityTab(),
