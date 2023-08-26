@@ -12,6 +12,8 @@ import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_requ
 import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_response.dart';
 import 'package:dozen_diamond/models/api_models/login_user_request.dart';
 import 'package:dozen_diamond/models/api_models/login_user_response.dart';
+import 'package:dozen_diamond/models/api_models/replicate_trade_request.dart';
+import 'package:dozen_diamond/models/api_models/replicate_trade_response.dart';
 import 'package:dozen_diamond/models/api_models/start_trading_request.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -69,11 +71,15 @@ import '../models/api_models/get_user_stock_draft_request.dart';
 import '../models/api_models/get_user_stock_draft_response.dart';
 import '../models/api_models/get_validate_mpin_request.dart';
 import '../models/api_models/get_validate_mpin_response.dart';
+import '../models/api_models/reduce_trade_request.dart';
+import '../models/api_models/reduce_trade_response.dart';
 import '../models/api_models/reset_password_link_response.dart';
 import '../models/api_models/reset_password_link_request.dart';
 import '../models/api_models/simulate_stock_reponse.dart';
 import '../models/api_models/simulate_stock_request.dart';
 import '../models/api_models/start_trading_response.dart';
+import '../models/api_models/total_position_trade_action_request.dart';
+import '../models/api_models/total_position_trade_action_response.dart';
 import '../models/api_models/update_ladder_request.dart';
 import '../models/api_models/update_ladder_response.dart';
 import '../models/api_models/verify_email_otp_request.dart';
@@ -1427,6 +1433,96 @@ class ApiDataProvider {
             "close order status: ${response.statusCode} \n body: ${response.body}");
         if (response.statusCode == 200) {
           return CloseOrderResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ReplicateTradeResponse> replicateTrade(
+      ReplicateTradeRequest replicateTradeRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var payload = json.encode(replicateTradeRequest.toJson());
+        var url = Uri.parse("$baseUrl$userId/trade/replicate");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print(
+            "Replicate trade: ${response.statusCode} \n body: ${response.body}");
+        if (response.statusCode == 200) {
+          return ReplicateTradeResponse.fromJson(jsonDecode(response.body));
+        } else if (response.statusCode == 400) {
+          return ReplicateTradeResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ReduceTradeResponse> reduceTrade(
+      ReduceTradeRequest reduceTradeRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var payload = json.encode(reduceTradeRequest.toJson());
+        print("Reduce trade payload: $payload");
+        var url = Uri.parse("$baseUrl$userId/trade/reduce");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("Reduce trade: ${response.statusCode} \n body: ${response.body}");
+        if (response.statusCode == 200) {
+          return ReduceTradeResponse.fromJson(jsonDecode(response.body));
+        } else if (response.statusCode == 400) {
+          return ReduceTradeResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<TotalPositionTradeActionResponse> totalPositionTradeAction(
+      TotalPositionTradeActionRequest totalPositionTradeAction) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var payload = json.encode(totalPositionTradeAction.toJson());
+        var url = Uri.parse("$baseUrl$userId/trade/totalunit");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print(
+            "Total position after trade action: ${response.statusCode} \n body: ${response.body}");
+        if (response.statusCode == 200) {
+          return TotalPositionTradeActionResponse.fromJson(
+              jsonDecode(response.body));
+        } else if (response.statusCode == 400) {
+          dynamic apiResponse = jsonDecode(response.body);
+          return TotalPositionTradeActionResponse(
+            data: null,
+            msg: apiResponse['msg'],
+            status: apiResponse['status'],
+          );
         }
         throw Exception(appModule.dataStrings.genericError);
       }
