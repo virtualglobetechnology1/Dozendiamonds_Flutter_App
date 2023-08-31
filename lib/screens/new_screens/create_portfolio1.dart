@@ -8,7 +8,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Provider/socketProvider.dart';
 import '../../components/helper.dart';
-import '../../constants/constants.dart';
 import '../../models/api_models/add_user_stocks_draft_request.dart';
 import '../../models/api_models/delete_user_stocks_draft_request.dart';
 import '../../models/api_models/get_stock_name_list_request.dart';

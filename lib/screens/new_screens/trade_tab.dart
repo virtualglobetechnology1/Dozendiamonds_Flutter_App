@@ -1,20 +1,17 @@
 import 'package:dozen_diamond/models/api_models/total_position_trade_action_request.dart';
-import 'package:dozen_diamond/screens/new_screens/modify_orders.dart';
-import 'package:dozen_diamond/screens/new_screens/replicate_trade.dart';
 import 'package:dozen_diamond/widgets/close_trade_dialog.dart';
 import 'package:dozen_diamond/widgets/modify_trade_dialog.dart';
 import 'package:dozen_diamond/widgets/reduceTrade_dialog.dart';
 import 'package:dozen_diamond/widgets/replicate_trade_review_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
 import 'package:intl/intl.dart';
 
 import '../../Provider/api_data_provider.dart';
 import '../../models/api_models/get_all_executed_trade_list_response.dart';
 
 class TradesTab extends StatefulWidget {
-  bool toggleReturnPrice;
+  final bool toggleReturnPrice;
   TradesTab({super.key, required this.toggleReturnPrice});
 
   @override
@@ -79,15 +76,19 @@ class _TradesTabState extends State<TradesTab> {
         });
   }
 
-  Future<void> modifyTradeDialog(Data tradeData) {
-    return showDialog(
-        barrierDismissible: false,
-        context: context,
-        builder: (context) {
-          return ModifyTradeDialog(
-            tradeData: tradeData,
-          );
-        });
+  Future<void> modifyTradeDialog(Data tradeData) async {
+    Navigator.popUntil(context, (route) {
+      print(route.settings.name);
+      return true;
+    });
+    // return showDialog(
+    //     barrierDismissible: false,
+    //     context: context,
+    //     builder: (context) {
+    //       return ModifyTradeDialog(
+    //         tradeData: tradeData,
+    //       );
+    //     });
   }
 
   Future<void> closeTradeDialog() {
@@ -195,7 +196,7 @@ class _TradesTabState extends State<TradesTab> {
                             validator: (value) {
                               if (value == null || value.isEmpty) {
                                 return 'Please enter valid value';
-                              } else if (RegExp(r'^0+$').hasMatch(value!)) {
+                              } else if (RegExp(r'^0+$').hasMatch(value)) {
                                 return "Please enter value greater than zero";
                               } else {
                                 return null;
@@ -247,6 +248,13 @@ class _TradesTabState extends State<TradesTab> {
                                     tradeId: tradeId,
                                     totalPositionAfterAction:
                                         value.data!.totalUnit,
+                                    stockCurrentPosition:
+                                        value.data!.curntPositionUnit,
+                                    stockCurrentPrice: stockCurrentPrice,
+                                    balanceAfterReplicate: double.tryParse(
+                                        value.data!.futureBalance!),
+                                    currentBalance: double.tryParse(
+                                        value.data!.curntBalance!),
                                   );
                                 }),
                               );
@@ -260,7 +268,7 @@ class _TradesTabState extends State<TradesTab> {
                           });
                         }
                       },
-                      child: Text('Proceed'),
+                      child: Text('Proceed', style: TextStyle(fontSize: 18)),
                     ),
                   ),
                   SizedBox(
@@ -271,7 +279,7 @@ class _TradesTabState extends State<TradesTab> {
                       onPressed: () {
                         Navigator.pop(context);
                       },
-                      child: Text('Cancel'),
+                      child: Text('Cancel', style: TextStyle(fontSize: 18)),
                       style: OutlinedButton.styleFrom(
                         side: BorderSide(color: Colors.blue),
                       ),
