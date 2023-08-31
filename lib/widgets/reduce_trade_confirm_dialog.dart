@@ -9,14 +9,21 @@ class ReduceTradeConfirmDialog extends StatefulWidget {
   final int? totalPositonAfterAction;
   final String? reduceOrderPrice;
   final int? reduceTradeUnit;
+  final int? stockCurrentPosition;
   final bool? limitOrder;
-  ReduceTradeConfirmDialog(
-      {super.key,
-      required this.tradeData,
-      required this.totalPositonAfterAction,
-      required this.reduceOrderPrice,
-      required this.reduceTradeUnit,
-      required this.limitOrder});
+  final String? currentBalance;
+  final double? balanceAfterReduce;
+  ReduceTradeConfirmDialog({
+    super.key,
+    required this.tradeData,
+    required this.totalPositonAfterAction,
+    required this.reduceOrderPrice,
+    required this.reduceTradeUnit,
+    required this.stockCurrentPosition,
+    required this.limitOrder,
+    required this.currentBalance,
+    this.balanceAfterReduce,
+  });
 
   @override
   State<ReduceTradeConfirmDialog> createState() =>
@@ -26,6 +33,19 @@ class ReduceTradeConfirmDialog extends StatefulWidget {
 class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
   @override
   Widget build(BuildContext context) {
+    String? stockName = widget.tradeData.tradeStockName;
+    int? totalPositionAfterAction = widget.totalPositonAfterAction!;
+    double reduceOrderPrice = double.parse(widget.reduceOrderPrice!);
+    int? reduceTradeUnit = widget.reduceTradeUnit;
+    int? stockCurrentPosition = widget.stockCurrentPosition!;
+    double? stockCurrentPrice =
+        double.parse(widget.tradeData.stockCurrentPrice!);
+    double? gainLossOnReplicate =
+        (totalPositionAfterAction - stockCurrentPosition) * reduceOrderPrice;
+    double currentBalance = double.parse(widget.currentBalance!);
+    double balanceAfterReduce = widget.balanceAfterReduce!;
+    double? differenceBalanceAfterReplicate =
+        balanceAfterReduce - currentBalance;
     return AlertDialog(
       contentPadding: EdgeInsets.only(top: 16, left: 20, right: 20, bottom: 10),
       title: Text(
@@ -40,12 +60,106 @@ class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
         children: [
           Row(
             children: [
+              Expanded(child: Text("$stockName current position")),
               Expanded(
                   child: Text(
-                      "${widget.tradeData.tradeStockName} after reducing trade")),
+                "$stockCurrentPosition",
+                textAlign: TextAlign.end,
+              ))
+            ],
+          ),
+          SizedBox(
+            height: 10,
+          ),
+          Row(
+            children: [
+              Expanded(child: Text("$stockName position after reducing trade")),
+              Expanded(
+                  child: RichText(
+                text: TextSpan(
+                    text: "${widget.totalPositonAfterAction}",
+                    children: [
+                      TextSpan(
+                        text: "\n(-$reduceTradeUnit)",
+                        style: TextStyle(
+                          color: Colors.red,
+                        ),
+                      )
+                    ]),
+                textAlign: TextAlign.end,
+              ))
+            ],
+          ),
+          SizedBox(
+            height: 10,
+          ),
+          Row(
+            children: [
+              Expanded(child: Text("$stockName current total value")),
               Expanded(
                   child: Text(
-                "${widget.totalPositonAfterAction}",
+                "${stockCurrentPosition * stockCurrentPrice}",
+                textAlign: TextAlign.end,
+              ))
+            ],
+          ),
+          SizedBox(
+            height: 10,
+          ),
+          Row(
+            children: [
+              Expanded(
+                  child: Text("$stockName total value after reducing trade")),
+              Expanded(
+                  child: RichText(
+                text: TextSpan(
+                    text: "${totalPositionAfterAction * reduceOrderPrice}",
+                    children: [
+                      TextSpan(
+                        text: " \n($gainLossOnReplicate)",
+                        style: TextStyle(
+                          color: gainLossOnReplicate < 0
+                              ? Colors.red
+                              : Colors.green,
+                        ),
+                      )
+                    ]),
+                textAlign: TextAlign.end,
+              ))
+            ],
+          ),
+          SizedBox(
+            height: 10,
+          ),
+          Row(
+            children: [
+              Expanded(child: Text("Current account balance")),
+              Expanded(
+                  child: Text(
+                "$currentBalance",
+                textAlign: TextAlign.end,
+              ))
+            ],
+          ),
+          SizedBox(
+            height: 10,
+          ),
+          Row(
+            children: [
+              Expanded(child: Text("Account balance after reducing trade")),
+              Expanded(
+                  child: RichText(
+                text: TextSpan(text: "$balanceAfterReduce", children: [
+                  TextSpan(
+                    text:
+                        "\n(${differenceBalanceAfterReplicate > 0 && differenceBalanceAfterReplicate != 0 ? '+' : ''}$differenceBalanceAfterReplicate)",
+                    style: TextStyle(
+                      color: differenceBalanceAfterReplicate < 0
+                          ? Colors.red
+                          : Colors.green,
+                    ),
+                  )
+                ]),
                 textAlign: TextAlign.end,
               ))
             ],
@@ -74,7 +188,7 @@ class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(
-                                "${widget.tradeData.tradeStockName}  ${widget.reduceTradeUnit} units sold successfully at ${widget.reduceOrderPrice}"),
+                                "$stockName  $reduceTradeUnit units sold successfully at $reduceOrderPrice"),
                           ),
                         );
                         Navigator.of(context).pushReplacement(MaterialPageRoute(
@@ -90,7 +204,7 @@ class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(
-                                "Sell open order placed successfully for ${widget.tradeData.tradeStockName} at ${widget.reduceOrderPrice} for ${widget.reduceTradeUnit} units"),
+                                "Sell open order placed successfully for $stockName at $reduceOrderPrice for $reduceTradeUnit units"),
                           ),
                         );
                         Navigator.of(context).pushReplacement(MaterialPageRoute(
@@ -112,8 +226,13 @@ class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
                     }
                   });
                 },
-                child: Text('Proceed'),
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+                child: Text(
+                  'Reduce',
+                  style: TextStyle(fontSize: 18),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red,
+                ),
               ),
             ),
             SizedBox(
@@ -124,7 +243,7 @@ class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: Text('Cancel'),
+                child: Text('Cancel', style: TextStyle(fontSize: 18)),
                 style: OutlinedButton.styleFrom(
                   side: BorderSide(color: Colors.blue),
                 ),

@@ -5,7 +5,9 @@ import '../Provider/api_data_provider.dart';
 
 class CustomHomePageAppBar extends StatefulWidget {
   final Function leadingAction;
-  const CustomHomePageAppBar({super.key, required this.leadingAction});
+  final bool backButton;
+  CustomHomePageAppBar(
+      {super.key, required this.leadingAction, this.backButton = false});
 
   @override
   State<CustomHomePageAppBar> createState() => _CustomHomePageAppBarState();
@@ -40,15 +42,25 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        IconButton(
-          onPressed: () {
-            widget.leadingAction();
-          },
-          icon: const Icon(
-            Icons.menu,
-            color: Colors.white,
-          ),
-        ),
+        widget.backButton
+            ? IconButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                icon: const Icon(
+                  Icons.arrow_back_ios,
+                  color: Colors.white,
+                ),
+              )
+            : IconButton(
+                onPressed: () {
+                  widget.leadingAction();
+                },
+                icon: const Icon(
+                  Icons.menu,
+                  color: Colors.white,
+                ),
+              ),
         SizedBox(
           width: MediaQuery.of(context).size.width * 0.15,
         ),

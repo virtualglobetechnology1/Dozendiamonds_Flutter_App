@@ -132,7 +132,7 @@ class _ReduceTradeDialogState extends State<ReduceTradeDialog> {
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Please enter number of units to reduce';
-                    } else if (RegExp(r'^0+$').hasMatch(value!)) {
+                    } else if (RegExp(r'^0+$').hasMatch(value)) {
                       return "Please enter value greater than zero";
                     } else {
                       return null;
@@ -244,6 +244,11 @@ class _ReduceTradeDialogState extends State<ReduceTradeDialog> {
                                   limitOrder: _limitOrder &&
                                       _limitOrderPriceController.text !=
                                           widget.tradeData.stockCurrentPrice,
+                                  stockCurrentPosition:
+                                      value.data!.curntPositionUnit,
+                                  currentBalance: value.data!.curntBalance,
+                                  balanceAfterReduce: double.tryParse(
+                                      value.data!.futureBalance!),
                                 );
                               });
                         }
@@ -252,7 +257,8 @@ class _ReduceTradeDialogState extends State<ReduceTradeDialog> {
                   }
                 },
                 child: Text(
-                    '${_limitOrder && _limitPriceGreaterthanCurrent ? "Place order" : "Execute order"}'),
+                    '${_limitOrder && _limitPriceGreaterthanCurrent ? "Place order" : "Execute order"}',
+                    style: TextStyle(fontSize: 18)),
               ),
             ),
             SizedBox(
@@ -263,7 +269,7 @@ class _ReduceTradeDialogState extends State<ReduceTradeDialog> {
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: Text('Cancel'),
+                child: Text('Cancel', style: TextStyle(fontSize: 18)),
                 style: OutlinedButton.styleFrom(
                   side: BorderSide(color: Colors.blue),
                 ),

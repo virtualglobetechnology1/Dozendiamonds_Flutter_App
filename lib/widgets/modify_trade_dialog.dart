@@ -58,7 +58,7 @@ class _ModifyTradeDialogState extends State<ModifyTradeDialog> {
                     return const ModifyTrade();
                   }));
                 },
-                child: Text('Proceed'),
+                child: Text('Proceed', style: TextStyle(fontSize: 18)),
               ),
             ),
             SizedBox(
@@ -69,7 +69,7 @@ class _ModifyTradeDialogState extends State<ModifyTradeDialog> {
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: Text('Cancel'),
+                child: Text('Cancel', style: TextStyle(fontSize: 18)),
                 style: OutlinedButton.styleFrom(
                   side: BorderSide(color: Colors.blue),
                 ),

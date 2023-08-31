@@ -92,7 +92,7 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
                 onPressed: () async {
                   Navigator.pop(context);
                 },
-                child: Text('Close trade'),
+                child: Text('Close trade', style: TextStyle(fontSize: 18)),
                 style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
               ),
             ),
@@ -104,7 +104,7 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: Text('Cancel'),
+                child: Text('Cancel', style: TextStyle(fontSize: 18)),
                 style: OutlinedButton.styleFrom(
                   side: BorderSide(color: Colors.blue),
                 ),

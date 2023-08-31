@@ -122,7 +122,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                 color: Colors.white,
               ),
               // ),
-              label: 'Holdings',
+              label: 'Trade',
               backgroundColor: kSecondaryTextColor,
             ),
           ],
