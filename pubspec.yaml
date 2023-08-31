@@ -144,6 +144,7 @@ flutter:
     - lib/assets/icons/ic_about.png
     - lib/assets/icons/ic_loss.png
     - lib/assets/icons/ic_profit.png
+    - lib/assets/icons/data-analytics-icon.png
     - lib/assets/images/
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
