@@ -1,11 +1,13 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
-import 'package:dozen_diamond/models/api_models/get_user_stock_draft_request.dart';
+
+import 'package:dozen_diamond/models/api_models/trade_analytics_price_value_graph_request.dart';
+import 'package:dozen_diamond/models/api_models/trade_analytics_price_value_graph_response.dart';
 import 'package:dozen_diamond/models/trade_analytics_time_dropdown._model.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../models/api_models/get_user_stock_draft_response.dart';
 import '../widgets/custom_home_app_bar.dart';
 
 class AnalyticsStockValuePrice extends StatefulWidget {
@@ -22,94 +24,25 @@ class _AnalyticsStockValuePriceState extends State<AnalyticsStockValuePrice> {
     _key.currentState!.openDrawer();
   }
 
-  Map<int, List<FlSpot>> mapOfGraphData = {
-    3: [
-      FlSpot(50, 10000),
-      FlSpot(48, 10000),
-      FlSpot(47, 9990),
-      FlSpot(46, 9970),
-      FlSpot(45, 9940),
-      FlSpot(46.5, 10000),
-      FlSpot(47.5, 10030),
-      FlSpot(46.25, 10005),
-      FlSpot(45.25, 9975),
-      FlSpot(44, 9925),
-      FlSpot(45.2, 9985),
-      FlSpot(46.4, 10033),
-      FlSpot(47.6, 10069),
-      FlSpot(48.8, 10093),
-      FlSpot(50, 10105),
-    ],
-    6: [
-      FlSpot(50, 200000),
-      FlSpot(60, 230000),
-      FlSpot(70, 240000),
-      FlSpot(80, 250000),
-      FlSpot(90, 220000),
-      FlSpot(100, 235000),
-      FlSpot(110, 250000),
-      FlSpot(120, 260000),
-      FlSpot(150, 280000),
-      FlSpot(160, 230000),
-      FlSpot(170, 235000),
-      FlSpot(180, 250000),
-      FlSpot(190, 240000),
-      FlSpot(200, 250000),
-      FlSpot(230, 280000),
-    ],
-    9: [
-      FlSpot(50, 200000),
-      FlSpot(50, 200000),
-      FlSpot(60, 230000),
-      FlSpot(70, 240000),
-      FlSpot(80, 250000),
-      FlSpot(80, 0000),
-      FlSpot(100, 235000),
-      FlSpot(80, 250000),
-      FlSpot(120, 260000),
-      FlSpot(150, 280000),
-      FlSpot(160, 230000),
-      FlSpot(170, 240000),
-      FlSpot(180, 250000),
-      FlSpot(190, 240000),
-      FlSpot(200, 250000),
-      FlSpot(210, 220000),
-      FlSpot(220, 250000),
-      FlSpot(230, 220000),
-      FlSpot(250, 235000),
-      FlSpot(260, 250000),
-      FlSpot(270, 260000),
-      FlSpot(280, 280000),
-      FlSpot(290, 230000),
-    ],
-    12: [
-      FlSpot(50, 200000),
-      FlSpot(60, 300000),
-      FlSpot(70, 100000),
-      FlSpot(80, 400000),
-      FlSpot(90, 500000),
-      FlSpot(100, 800000),
-      FlSpot(110, 100000),
-      FlSpot(120, 300000),
-      FlSpot(150, 200000),
-    ]
-  };
+  List<Data> graphData = [];
   List<FlSpot> selectedGraphData = [];
   List<TradeAnalyticsTimeDropdown> timePeriodOptions = [
+    TradeAnalyticsTimeDropdown("Duration", 0),
     TradeAnalyticsTimeDropdown("3 months", 3),
     TradeAnalyticsTimeDropdown("6 months", 6),
     TradeAnalyticsTimeDropdown("9 months", 9),
     TradeAnalyticsTimeDropdown("12 months", 12),
   ];
-  List<GetUserStockDraftResponse> selectedStockList = [];
+  List<String?> selectedStockList = [];
   TradeAnalyticsTimeDropdown? _selectedTimePeriod;
-  GetUserStockDraftResponse? _selectedStock;
+  String? _selectedStock;
   String? _selectedStockDropdownPlaceholder = "";
-  bool _selectedApiCall = false;
+  bool _stockListApiCall = false;
+  bool _graphDataAvailable = false;
   @override
   void initState() {
     super.initState();
-    selectedGraphData = mapOfGraphData[3]!;
+    // selectedGraphData = mapOfGraphData[3]!;
     _selectedTimePeriod = timePeriodOptions[0];
     getSelectedStockList();
   }
@@ -120,16 +53,51 @@ class _AnalyticsStockValuePriceState extends State<AnalyticsStockValuePrice> {
     }
   }
 
+  String? formatUtcToLocal(String? utcTime) {
+    DateTime unFormatedUtcTime =
+        new DateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").parse(utcTime!, true);
+    DateTime formatedUtcTime = DateTime.parse(unFormatedUtcTime.toString());
+    DateFormat outputFormat = DateFormat('dd/MM/yyyy hh:mm:ss a');
+    String localTime =
+        outputFormat.format(formatedUtcTime.toLocal()); // UTC to local time
+    return localTime;
+  }
+
+  Future<void> getPriceStockValueGraphData() async {
+    selectedGraphData.clear();
+    graphData.clear();
+    ApiDataProvider()
+        .tradeAnalyticsPriceValueGraph(TradeAnalyticsPriceValueGraphRequest(
+            month: _selectedTimePeriod!.timePeriodNumber,
+            stockName: _selectedStock))
+        .then((value) {
+      if (value!.status!) {
+        graphData = value.data!;
+        for (var graphData in value.data!) {
+          selectedGraphData.add(
+            FlSpot(
+              double.parse(graphData.price!),
+              double.parse(graphData.stockValue!),
+            ),
+          );
+        }
+        _graphDataAvailable = selectedGraphData.length > 0;
+        _updateState();
+        print(
+            " test ${_selectedTimePeriod!.timePeriodNumber} ${_selectedStock} $_graphDataAvailable");
+      }
+    });
+  }
+
   Future<void> getSelectedStockList() async {
     SharedPreferences.getInstance().then((pref) {
-      ApiDataProvider()
-          .getUserStocksDraftList(
-              GetUserStockDraftRequest(regId: pref.getInt('reg_id').toString()))
-          .then((value) {
-        _selectedApiCall = true;
-        selectedStockList = value!;
-        if (value.isNotEmpty) {
-          _selectedStock = value[0];
+      ApiDataProvider().tradeAnalyticStockList().then((value) {
+        _stockListApiCall = true;
+        selectedStockList = value!.data!;
+        selectedStockList.insert(0, 'Tickers');
+        if (value.data!.isNotEmpty) {
+          _selectedStock = value.data![0];
+          getPriceStockValueGraphData();
         } else {
           _selectedStockDropdownPlaceholder = "No stocks available";
         }
@@ -143,12 +111,16 @@ class _AnalyticsStockValuePriceState extends State<AnalyticsStockValuePrice> {
       child: DropdownButtonHideUnderline(
         child: DropdownButton<TradeAnalyticsTimeDropdown>(
           value: _selectedTimePeriod,
-          onChanged: (value) {
-            _selectedTimePeriod = value;
-            selectedGraphData =
-                mapOfGraphData[_selectedTimePeriod!.timePeriodNumber]!;
-            _updateState();
-          },
+          onChanged: _selectedStock == 'Tickers'
+              ? null
+              : (value) {
+                  _selectedTimePeriod = value;
+                  if (value!.timePeriodNumber != 0) {
+                    getPriceStockValueGraphData();
+                  } else {
+                    _updateState();
+                  }
+                },
           dropdownColor: Colors.black,
           items: timePeriodOptions
               .map(
@@ -167,12 +139,13 @@ class _AnalyticsStockValuePriceState extends State<AnalyticsStockValuePrice> {
       decoration: BoxDecoration(
           border: Border.all(color: Colors.white),
           borderRadius: BorderRadius.circular(5)),
-      padding: EdgeInsets.symmetric(horizontal: 10),
+      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+      height: 35,
     );
   }
 
   Widget selectedStockListDropdown() {
-    return _selectedApiCall
+    return _stockListApiCall
         ? selectedStockListDropdownButton()
         : CircularProgressIndicator();
   }
@@ -180,7 +153,8 @@ class _AnalyticsStockValuePriceState extends State<AnalyticsStockValuePrice> {
   Widget selectedStockListDropdownButton() {
     return Container(
       child: DropdownButtonHideUnderline(
-        child: DropdownButton<GetUserStockDraftResponse>(
+        child: DropdownButton<String>(
+          iconSize: _stockListApiCall && selectedStockList.isEmpty ? 0.0 : 24.0,
           hint: Text(
             _selectedStockDropdownPlaceholder!,
             style: TextStyle(color: Colors.white),
@@ -188,15 +162,22 @@ class _AnalyticsStockValuePriceState extends State<AnalyticsStockValuePrice> {
           value: _selectedStock,
           onChanged: (value) {
             _selectedStock = value;
-            _updateState();
+            if (value != 'Tickers') {
+              getPriceStockValueGraphData();
+            } else {
+              _selectedTimePeriod = timePeriodOptions[0];
+              graphData.clear();
+              selectedGraphData.clear();
+              _graphDataAvailable = false;
+              _updateState();
+            }
           },
           dropdownColor: Colors.black,
           items: selectedStockList
               .map(
-                (GetUserStockDraftResponse stock) =>
-                    DropdownMenuItem<GetUserStockDraftResponse>(
+                (String? stock) => DropdownMenuItem<String>(
                   child: Text(
-                    stock.symSecurityId!,
+                    stock!,
                     style: TextStyle(color: Colors.white),
                   ),
                   value: stock,
@@ -209,9 +190,11 @@ class _AnalyticsStockValuePriceState extends State<AnalyticsStockValuePrice> {
           border: Border.all(color: Colors.white),
           borderRadius: BorderRadius.circular(5)),
       padding: EdgeInsets.symmetric(horizontal: 10),
+      height: 35,
     );
   }
 
+  final formatter = NumberFormat.compact(locale: "en_US", explicitSign: false);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -221,6 +204,10 @@ class _AnalyticsStockValuePriceState extends State<AnalyticsStockValuePrice> {
       body: SafeArea(
         child: Stack(
           children: [
+            CustomHomePageAppBar(
+              leadingAction: _triggerDrawer,
+              backButton: true,
+            ),
             SingleChildScrollView(
               child: Column(
                 children: [
@@ -237,59 +224,177 @@ class _AnalyticsStockValuePriceState extends State<AnalyticsStockValuePrice> {
                   SizedBox(
                     height: 45,
                   ),
-                  Container(
-                    height: MediaQuery.of(context).size.height * 0.5,
-                    width: MediaQuery.of(context).size.width,
-                    margin: EdgeInsets.only(right: 50),
-                    child: LineChart(
-                      LineChartData(
-                        lineBarsData: [
-                          LineChartBarData(spots: selectedGraphData)
-                        ],
-                        // minX: 0,
-                        // minY: 0,
-                        // maxX: 280,
-                        // maxY: 1000000,
-                        titlesData: FlTitlesData(
-                          bottomTitles: AxisTitles(
-                            axisNameWidget: Text("Price"),
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              // interval: 30,
-                              reservedSize: 25,
+                  !_graphDataAvailable
+                      ? Container(
+                          child: Text(_selectedStock != 'Tickers'
+                              ? _selectedTimePeriod!.timePeriodNumber != 0
+                                  ? "No trade data available"
+                                  : "Please Select Duration"
+                              : "Please Select Ticker"),
+                        )
+                      : Container(
+                          // aspectRatio: 4 / 3,
+                          height: MediaQuery.of(context).size.height * 0.5,
+                          width: MediaQuery.of(context).size.width,
+                          margin: EdgeInsets.only(right: 50),
+                          child: LineChart(
+                            LineChartData(
+                              lineBarsData: [
+                                LineChartBarData(
+                                  spots: selectedGraphData,
+                                  color: Colors.blueAccent,
+                                  dotData: FlDotData(
+                                    getDotPainter: (p0, p1, p2, p3) {
+                                      for (var i = 0;
+                                          i < graphData.length;
+                                          i++) {
+                                        if (p0.x ==
+                                                double.parse(
+                                                    graphData[i].price!) &&
+                                            p0.y ==
+                                                double.parse(
+                                                    graphData[i].stockValue!)) {
+                                          if (graphData[i].type == 'BUY') {
+                                            return FlDotCirclePainter(
+                                                color: Colors.greenAccent);
+                                          } else if (graphData[i].type ==
+                                              'SELL') {
+                                            return FlDotCirclePainter(
+                                                color: Colors.redAccent);
+                                          }
+                                        }
+                                      }
+                                      return FlDotCirclePainter(
+                                          color: Colors.cyan);
+                                    },
+                                  ),
+                                ),
+                                LineChartBarData(
+                                    spots: [selectedGraphData[5]],
+                                    color: Colors.blueAccent,
+                                    dotData: FlDotData(
+                                      getDotPainter: (p0, p1, p2, p3) {
+                                        for (var i = 0;
+                                            i < graphData.length;
+                                            i++) {
+                                          if (p0.x ==
+                                                  double.parse(
+                                                      graphData[i].price!) &&
+                                              p0.y ==
+                                                  double.parse(graphData[i]
+                                                      .stockValue!)) {
+                                            if (graphData[i].type == 'BUY') {
+                                              return FlDotCirclePainter(
+                                                  color: Colors.greenAccent);
+                                            } else if (graphData[i].type ==
+                                                'SELL') {
+                                              return FlDotCirclePainter(
+                                                  color: Colors.redAccent);
+                                            }
+                                          }
+                                        }
+                                        return FlDotCirclePainter(
+                                            color: Colors.cyan);
+                                      },
+                                    ))
+                              ],
+                              // clipData: FlClipData.all(),
+                              // minX: 0,
+                              // minY: 0,
+                              // maxX: 500,
+                              maxY: null,
+                              lineTouchData: LineTouchData(
+                                // handleBuiltInTouches: false,
+                                touchTooltipData: LineTouchTooltipData(
+                                  getTooltipItems: (value) {
+                                    List<LineTooltipItem> tooltipData = [];
+                                    for (var spotData in value) {
+                                      tooltipData.add(LineTooltipItem(
+                                          "Execution price: ${spotData.x}\nStock value: ${spotData.y}\nTrade Execution time: ${formatUtcToLocal(graphData[spotData.spotIndex].createdAt)}",
+                                          TextStyle(color: Colors.white)));
+                                    }
+                                    return tooltipData;
+                                  },
+                                  fitInsideHorizontally: true,
+                                  fitInsideVertically: true,
+                                ),
+                                touchSpotThreshold: 10,
+                              ),
+                              titlesData: FlTitlesData(
+                                bottomTitles: AxisTitles(
+                                  axisNameWidget: Text("Price"),
+                                  sideTitles: SideTitles(
+                                    showTitles: true,
+                                    // interval: 30,
+                                    getTitlesWidget: (value, meta) {
+                                      Widget axisTitle =
+                                          Text(formatter.format(value));
+                                      // A workaround to hide the max value title as FLChart is overlapping it on top of previous
+                                      if (value == meta.max) {
+                                        final remainder =
+                                            value % meta.appliedInterval;
+                                        if (remainder != 0.0 &&
+                                            remainder / meta.appliedInterval <
+                                                0.5) {
+                                          axisTitle = const SizedBox.shrink();
+                                        }
+                                      }
+
+                                      return SideTitleWidget(
+                                          axisSide: meta.axisSide,
+                                          child: axisTitle);
+                                    },
+                                    reservedSize: 25,
+                                  ),
+                                  axisNameSize: 16,
+                                ),
+                                leftTitles: AxisTitles(
+                                  axisNameWidget: Text("Account value"),
+                                  axisNameSize: 16,
+                                  sideTitles: SideTitles(
+                                    showTitles: true,
+                                    reservedSize: 50,
+                                    getTitlesWidget: (value, meta) {
+                                      Widget axisTitle =
+                                          Text(formatter.format(value));
+                                      // A workaround to hide the max value title as FLChart is overlapping it on top of previous
+                                      if (value == meta.max) {
+                                        final remainder =
+                                            value % meta.appliedInterval;
+                                        if (remainder != 0.0 &&
+                                            remainder / meta.appliedInterval <
+                                                0.5) {
+                                          axisTitle = const SizedBox.shrink();
+                                        }
+                                      }
+                                      return SideTitleWidget(
+                                          axisSide: meta.axisSide,
+                                          child: axisTitle);
+                                    },
+                                  ),
+                                ),
+                                topTitles: AxisTitles(
+                                    sideTitles: SideTitles(showTitles: false)),
+                                rightTitles: AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: false,
+                                  ),
+                                ),
+                              ),
+                              borderData: FlBorderData(
+                                show: true,
+                                border: Border(
+                                  left: BorderSide(color: Colors.white),
+                                  bottom: BorderSide(color: Colors.white),
+                                ),
+                              ),
+                              // backgroundColor: Colors.white,
                             ),
-                            axisNameSize: 16,
-                          ),
-                          leftTitles: AxisTitles(
-                            axisNameWidget: Text("Stock value"),
-                            axisNameSize: 16,
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              reservedSize: 45,
-                            ),
-                          ),
-                          topTitles: AxisTitles(
-                              sideTitles: SideTitles(showTitles: false)),
-                          rightTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: false,
-                            ),
+                            swapAnimationDuration:
+                                Duration(milliseconds: 150), // Optional
+                            swapAnimationCurve: Curves.linear, // Optional
                           ),
                         ),
-                        borderData: FlBorderData(
-                          show: true,
-                          border: Border(
-                            left: BorderSide(color: Colors.white),
-                            bottom: BorderSide(color: Colors.white),
-                          ),
-                        ),
-                        // backgroundColor: Colors.white,
-                      ),
-                      swapAnimationDuration:
-                          Duration(milliseconds: 150), // Optional
-                      swapAnimationCurve: Curves.linear, // Optional
-                    ),
-                  ),
                 ],
               ),
             ),
