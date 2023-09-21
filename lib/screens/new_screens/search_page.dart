@@ -11,6 +11,8 @@ import '../../models/api_models/add_user_stocks_draft_request.dart';
 import '../../models/api_models/delete_user_stocks_draft_request.dart';
 import '../../models/api_models/get_searching_stocks_by_name_request.dart';
 import '../../models/api_models/get_stock_name_list_request.dart';
+import '../../models/api_models/get_user_stock_draft_request.dart';
+import '../../models/api_models/get_user_stock_draft_response.dart';
 import '../../models/sector_stock_selected_model.dart';
 
 class SearchPage extends StatefulWidget {
@@ -31,7 +33,7 @@ class _SearchPageState extends State<SearchPage> {
   SocketProvider? _socketProvider;
   SocketProvider? _socketProviderWithoutListener;
   final textEditingController = TextEditingController();
-
+  List<GetUserStockDraftResponse> _selectedStockList = [];
   DataProvider? _dataProvider;
 
   @override
@@ -59,7 +61,14 @@ class _SearchPageState extends State<SearchPage> {
   @override
   void initState() {
     super.initState();
+    getSelectedStockList();
     searchingStocKByName(currentPage);
+  }
+
+  void _updateState() {
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   Future<void> updateSelectedStockList(int index) async {
@@ -109,6 +118,19 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
+  Future<void> getSelectedStockList() async {
+    SharedPreferences.getInstance().then((pref) {
+      ApiDataProvider()
+          .getUserStocksDraftList(GetUserStockDraftRequest(
+        regId: pref.getInt("reg_id").toString(),
+      ))
+          .then((value) {
+        _selectedStockList = value!;
+        _updateState();
+      });
+    });
+  }
+
   Future<void> _deleteStockDraftList(int index) async {
     // List<int> stockIdList = [];
     setState(() {
@@ -137,6 +159,14 @@ class _SearchPageState extends State<SearchPage> {
       if (res?.status == true) {
         final List<SectorStockSelectedModel> searchByName = [];
         for (var i = 0; i < res!.data!.length; i++) {
+          bool _isSelected = false;
+          if (_selectedStockList.isNotEmpty) {
+            for (int j = 0; j < _selectedStockList.length; j++) {
+              if (_selectedStockList[j].symId == res.data![i].symId) {
+                _isSelected = true;
+              }
+            }
+          }
           print("resttest${res.data?[i].symExchange}");
           searchByName.add(SectorStockSelectedModel(
             changeInValue: "",
@@ -146,7 +176,7 @@ class _SearchPageState extends State<SearchPage> {
             subStockDetail: "",
             symSymbol: "",
             isInProfit: false,
-            isSelected: false,
+            isSelected: _isSelected,
             symId: int.tryParse(res.data![i].symId.toString()) ?? 0,
             symExchange: res.data![i].symExchange ?? "",
             symGroup: res.data![i].symGroup ?? "",
@@ -331,6 +361,7 @@ class _SearchPageState extends State<SearchPage> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Expanded(
+                                      flex: 3,
                                       child: Row(
                                         children: [
                                           Container(

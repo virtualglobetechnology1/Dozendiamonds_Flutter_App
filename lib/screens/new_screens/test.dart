@@ -4,12 +4,15 @@ import 'package:dozen_diamond/models/api_models/add_user_stocks_draft_request.da
 import 'package:dozen_diamond/models/api_models/delete_user_stocks_draft_request.dart';
 import 'package:dozen_diamond/models/api_models/get_stock_name_list_request.dart';
 import 'package:dozen_diamond/models/sector_stock_selected_model.dart';
+import 'package:dozen_diamond/screens/selected_stocks.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../constants/constants.dart';
+import '../../models/api_models/get_user_stock_draft_request.dart';
+import '../../models/api_models/get_user_stock_draft_response.dart';
 import '../../widgets/nav_drawer.dart';
 
 class testPage extends StatefulWidget {
@@ -38,10 +41,12 @@ class _testPageState extends State<testPage> {
   int currentPage = 1;
   int currentPage1 = 0;
   List<int> stockIdList = [];
+  List<GetUserStockDraftResponse> _selectedStockList = [];
+
   @override
   void initState() {
     super.initState();
-    _bseStockNameList(currentPage);
+    getSelectedStockList();
   }
 
   @override
@@ -54,12 +59,27 @@ class _testPageState extends State<testPage> {
   //   bankingSectorStockSelectedList.removeAt(index);
   //   notifyListeners();
   // }
+  void _updateState() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  Future<void> _removeSelectedStock(int symId) async {
+    final pref = await SharedPreferences.getInstance();
+    await ApiDataProvider()
+        .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
+          regId: pref.getInt("reg_id").toString(),
+          stockList: [symId],
+        ))
+        .then((value) => {getSelectedStockList()});
+  }
 
   Future<void> _deleteStockDraftList(int index) async {
     // List<int> stockIdList = [];
-    setState(() {
-      isLoading = true;
-    });
+    // setState(() {
+    //   isLoading = true;
+    // });
 
     final pref = await SharedPreferences.getInstance();
     await ApiDataProvider()
@@ -70,16 +90,37 @@ class _testPageState extends State<testPage> {
             .bankingSectorStockSelectedList[index]
             .symId
       ],
-    ));
-    setState(() {
-      isLoading = false;
+    ))
+        .then((value) {
+      getSelectedStockList();
+      _socketProvider(listen: false).updateSelectedStock(index, false);
     });
+    // setState(() {
+    //   isLoading = false;
+    // });
+  }
+
+  Future<void> getSelectedStockList() async {
+    isLoading = true;
+    SharedPreferences.getInstance().then((pref) {
+      ApiDataProvider()
+          .getUserStocksDraftList(GetUserStockDraftRequest(
+        regId: pref.getInt("reg_id").toString(),
+      ))
+          .then((value) {
+        _selectedStockList = value!;
+        _bseStockNameList(currentPage);
+      });
+    });
+    // _updateState();
   }
 
   void _bseStockNameList(int pageNumber) async {
-    setState(() {
-      isLoading = true;
-    });
+    if (mounted) {
+      setState(() {
+        isLoading = true;
+      });
+    }
     ApiDataProvider()
         .getStockNameList(GetStockNameListRequest(
       sector: widget.selectedSector,
@@ -88,13 +129,16 @@ class _testPageState extends State<testPage> {
         .then((res) {
       print("truck${res?.length}");
       try {
-        if (mounted) {
-          setState(() {
-            isLoading = false;
-          });
-        }
         final List<SectorStockSelectedModel> stockListTemp = [];
         for (var i = 0; i < res!.length; i++) {
+          bool _isSelected = false;
+          if (_selectedStockList.isNotEmpty) {
+            for (int j = 0; j < _selectedStockList.length; j++) {
+              if (_selectedStockList[j].symId == res[i].symId) {
+                _isSelected = true;
+              }
+            }
+          }
           stockListTemp.add(
             SectorStockSelectedModel(
                 symExchange: res[i].symExchange!,
@@ -106,13 +150,20 @@ class _testPageState extends State<testPage> {
                 percentVariation: "",
                 symSymbol: res[i].symSymbol!,
                 stockName: res[i].symIssuerName!,
-                subStockDetail: res[i].symSecurityName!),
+                subStockDetail: res[i].symSecurityName!,
+                isSelected: _isSelected),
           );
         }
         _socketProvider(listen: false).updateSectorList(stockListTemp);
         _socketProvider(listen: false).initSocket();
         Future.delayed(const Duration(milliseconds: 300)).then((value) {
           _socketProvider(listen: false).emitStock();
+          // _updateState();
+          if (mounted) {
+            setState(() {
+              isLoading = false;
+            });
+          }
         });
       } catch (e) {
         print(e.toString());
@@ -175,6 +226,7 @@ class _testPageState extends State<testPage> {
     setState(() {
       isLoading = true;
     });
+    getSelectedStockList();
     final res =
         await ApiDataProvider().getStockNameList(GetStockNameListRequest(
       sector: "",
@@ -189,18 +241,28 @@ class _testPageState extends State<testPage> {
       }
       final List<SectorStockSelectedModel> stockListTemp = [];
       for (var i = 0; i < res!.length; i++) {
+        bool _isSelected = false;
+        if (_selectedStockList.isNotEmpty) {
+          for (int j = 0; j < _selectedStockList.length; j++) {
+            if (_selectedStockList[j].symId == res[i].symId) {
+              _isSelected = true;
+            }
+          }
+        }
         stockListTemp.add(
           SectorStockSelectedModel(
-              symExchange: res[i].symExchange!,
-              symGroup: res[i].symGroup!,
-              symSecurityId: res[i].symSecurityId!,
-              symId: res[i].symId!,
-              currentValue: "",
-              changeInValue: "",
-              percentVariation: "",
-              symSymbol: res[i].symSymbol!,
-              stockName: res[i].symIssuerName!,
-              subStockDetail: res[i].symSecurityName!),
+            symExchange: res[i].symExchange!,
+            symGroup: res[i].symGroup!,
+            symSecurityId: res[i].symSecurityId!,
+            symId: res[i].symId!,
+            currentValue: "",
+            changeInValue: "",
+            percentVariation: "",
+            symSymbol: res[i].symSymbol!,
+            stockName: res[i].symIssuerName!,
+            subStockDetail: res[i].symSecurityName!,
+            isSelected: _isSelected,
+          ),
         );
       }
       _socketProvider(listen: false).updateSectorList(stockListTemp);
@@ -211,6 +273,64 @@ class _testPageState extends State<testPage> {
     } catch (e) {
       print(e.toString());
     }
+  }
+
+  List<Widget> _selectedStockTag() {
+    return _selectedStockList.map((selectedStock) {
+      return Container(
+        margin: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+        padding: EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(7),
+          color: Colors.black,
+          border: Border.all(
+            color: Colors.white,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(selectedStock.symSecurityId!),
+            SizedBox(
+              width: 10,
+            ),
+            IconButton(
+                constraints: BoxConstraints(
+                    maxHeight: 35, minHeight: 35, minWidth: 30, maxWidth: 30),
+                padding: EdgeInsets.zero,
+                onPressed: () async {
+                  bool _stockInListExist = false;
+                  int? indexIfExist;
+
+                  List<SectorStockSelectedModel> stockList =
+                      _socketProvider(listen: false)
+                          .bankingSectorStockSelectedList;
+
+                  for (int i = 0; i < stockList.length; i++) {
+                    if (stockList[i].symId == selectedStock.symId) {
+                      _stockInListExist = true;
+                      indexIfExist = i;
+                    }
+                  }
+                  if (_stockInListExist) {
+                    await _deleteStockDraftList(indexIfExist!);
+
+                    // getSelectedStockList();
+                    // _updateState();
+                  } else {
+                    _removeSelectedStock(selectedStock.symId!);
+
+                    // _updateState();
+                  }
+                },
+                icon: Icon(
+                  Icons.remove_circle_outline,
+                  color: Colors.red,
+                ))
+          ],
+        ),
+      );
+    }).toList();
   }
 
   @override
@@ -237,210 +357,247 @@ class _testPageState extends State<testPage> {
                 child: Column(
                   children: [
                     Expanded(
-                      child: ShaderMask(
-                        shaderCallback: (bounds) => LinearGradient(
-                          begin: const Alignment(0, 0.8),
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            kBackgroundColor,
-                            kBackgroundColor.withOpacity(0),
-                          ],
-                        ).createShader(bounds),
-                        blendMode: BlendMode.dstATop,
-                        child: Column(children: [
-                          Align(
-                            alignment: Alignment.topLeft,
-                            child: Container(
-                              margin: const EdgeInsets.fromLTRB(20, 20, 0, 10),
-                              child: Text(
-                                'Select Stocks (${widget.selectedSector})',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 24,
-                                ),
+                      child: Column(children: [
+                        Align(
+                          alignment: Alignment.topLeft,
+                          child: Container(
+                            margin: const EdgeInsets.fromLTRB(20, 20, 0, 10),
+                            child: Text(
+                              'Select Stocks (${widget.selectedSector})',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 24,
                               ),
                             ),
                           ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          _socketProvider(listen: false)
-                                  .bankingSectorStockSelectedList
-                                  .isEmpty
-                              ? Container(
-                                  margin: EdgeInsets.only(
-                                      top: MediaQuery.of(context).size.height *
-                                          0.25),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Center(
-                                        child: Text("No Stocks Available"),
-                                      ),
-                                    ],
-                                  ),
-                                )
-                              : Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(20),
-                                    child: isLoading
-                                        ? const Center(
-                                            child: CircularProgressIndicator(
-                                              color: Colors.white,
-                                            ),
-                                          )
-                                        : ListView.separated(
-                                            itemBuilder: (context, index) {
-                                              final pV = double.tryParse(
-                                                  _socketProvider()
-                                                      .bankingSectorStockSelectedList[
-                                                          index]
-                                                      .percentVariation);
-                                              return Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Expanded(
-                                                    child: Row(
-                                                      children: [
-                                                        Container(
-                                                          padding:
-                                                              const EdgeInsets
-                                                                      .symmetric(
-                                                                  horizontal:
-                                                                      10,
-                                                                  vertical: 5),
-                                                          decoration: BoxDecoration(
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          20),
-                                                              color: index %
-                                                                          2 ==
-                                                                      0
-                                                                  ? Colors.green
-                                                                  : Colors
-                                                                      .green),
-                                                          child: Text(
-                                                            _socketProvider()
-                                                                .bankingSectorStockSelectedList[
-                                                                    index]
-                                                                .symExchange,
-                                                            style:
-                                                                const TextStyle(),
-                                                          ),
-                                                        ),
-                                                        const SizedBox(
-                                                          width: 20,
-                                                        ),
-                                                        Expanded(
-                                                          child: Column(
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Text(
-                                                                _socketProvider()
-                                                                    .bankingSectorStockSelectedList[
-                                                                        index]
-                                                                    .symSecurityId,
-                                                                style:
-                                                                    const TextStyle(
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .bold,
-                                                                  fontSize: 18,
-                                                                ),
-                                                              ),
-                                                              const SizedBox(
-                                                                height: 5,
-                                                              ),
-                                                              Text(_socketProvider()
-                                                                  .bankingSectorStockSelectedList[
-                                                                      index]
-                                                                  .stockName),
-                                                              Text(
-                                                                " (${_socketProvider().bankingSectorStockSelectedList[index].percentVariation}%)",
-                                                                style:
-                                                                    TextStyle(
-                                                                  fontSize: 14,
-                                                                  color: pV !=
-                                                                          null
-                                                                      ? pV < 0
-                                                                          ? Colors
-                                                                              .red
-                                                                          : pV == 0
-                                                                              ? Colors.white
-                                                                              : Colors.green
-                                                                      : Colors.transparent,
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                  Flexible(
-                                                    child: Theme(
-                                                      data: ThemeData(
-                                                          unselectedWidgetColor:
-                                                              Colors.white),
-                                                      child: _socketProvider()
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        _socketProvider(listen: false)
+                                .bankingSectorStockSelectedList
+                                .isEmpty
+                            ? Container(
+                                margin: EdgeInsets.only(
+                                    top: MediaQuery.of(context).size.height *
+                                        0.25),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Center(
+                                      child: Text("No Stocks Available"),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            : Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 20),
+                                  child: isLoading
+                                      ? const Center(
+                                          child: CircularProgressIndicator(
+                                            color: Colors.white,
+                                          ),
+                                        )
+                                      : ListView.separated(
+                                          itemBuilder: (context, index) {
+                                            final pV = double.tryParse(
+                                                _socketProvider()
+                                                    .bankingSectorStockSelectedList[
+                                                        index]
+                                                    .percentVariation);
+                                            return Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Expanded(
+                                                  flex: 3,
+                                                  child: Row(
+                                                    children: [
+                                                      Container(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                    .symmetric(
+                                                                horizontal: 10,
+                                                                vertical: 5),
+                                                        decoration: BoxDecoration(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        20),
+                                                            color: index % 2 ==
+                                                                    0
+                                                                ? Colors.green
+                                                                : Colors.green),
+                                                        child: Text(
+                                                          _socketProvider()
                                                               .bankingSectorStockSelectedList[
                                                                   index]
-                                                              .isSelected
-                                                          ? IconButton(
-                                                              onPressed:
-                                                                  () async {
-                                                                _socketProvider(
-                                                                        listen:
-                                                                            false)
-                                                                    .updateSelectedStock(
-                                                                        index,
-                                                                        false);
-                                                                await _deleteStockDraftList(
-                                                                    index);
-                                                              },
-                                                              icon: Icon(
-                                                                Icons
-                                                                    .remove_circle_outline,
-                                                                color:
-                                                                    Colors.red,
-                                                              ),
-                                                            )
-                                                          : IconButton(
-                                                              onPressed:
-                                                                  () async {
-                                                                await updateSelectedStockList(
-                                                                    index);
-                                                              },
-                                                              icon: Icon(
-                                                                Icons.add,
-                                                                color: Colors
-                                                                    .green,
+                                                              .symExchange,
+                                                          style:
+                                                              const TextStyle(),
+                                                        ),
+                                                      ),
+                                                      const SizedBox(
+                                                        width: 20,
+                                                      ),
+                                                      Expanded(
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Text(
+                                                              _socketProvider()
+                                                                  .bankingSectorStockSelectedList[
+                                                                      index]
+                                                                  .symSecurityId,
+                                                              style:
+                                                                  const TextStyle(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                                fontSize: 18,
                                                               ),
                                                             ),
-                                                    ),
+                                                            const SizedBox(
+                                                              height: 5,
+                                                            ),
+                                                            Text(_socketProvider()
+                                                                .bankingSectorStockSelectedList[
+                                                                    index]
+                                                                .stockName),
+                                                            // Text(
+                                                            //   " (${_socketProvider().bankingSectorStockSelectedList[index].percentVariation}%)",
+                                                            //   style:
+                                                            //       TextStyle(
+                                                            //     fontSize: 14,
+                                                            //     color: pV !=
+                                                            //             null
+                                                            //         ? pV < 0
+                                                            //             ? Colors
+                                                            //                 .red
+                                                            //             : pV == 0
+                                                            //                 ? Colors.white
+                                                            //                 : Colors.green
+                                                            //         : Colors.transparent,
+                                                            //   ),
+                                                            // ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ],
                                                   ),
-                                                ],
-                                              );
-                                            },
-                                            itemCount: _socketProvider()
-                                                .bankingSectorStockSelectedList
-                                                .length,
-                                            separatorBuilder:
-                                                (context, index) =>
-                                                    const Divider(
-                                              color: Colors.white24,
-                                            ),
+                                                ),
+                                                Flexible(
+                                                  child: Theme(
+                                                    data: ThemeData(
+                                                        unselectedWidgetColor:
+                                                            Colors.white),
+                                                    child: _socketProvider()
+                                                            .bankingSectorStockSelectedList[
+                                                                index]
+                                                            .isSelected
+                                                        ? IconButton(
+                                                            onPressed:
+                                                                () async {
+                                                              _socketProvider(
+                                                                      listen:
+                                                                          false)
+                                                                  .updateSelectedStock(
+                                                                      index,
+                                                                      false);
+                                                              await _deleteStockDraftList(
+                                                                  index);
+                                                              getSelectedStockList();
+                                                            },
+                                                            icon: Icon(
+                                                              Icons
+                                                                  .remove_circle_outline,
+                                                              color: Colors.red,
+                                                            ),
+                                                          )
+                                                        : IconButton(
+                                                            onPressed:
+                                                                () async {
+                                                              await updateSelectedStockList(
+                                                                  index);
+                                                              getSelectedStockList();
+                                                            },
+                                                            icon: Icon(
+                                                              Icons.add,
+                                                              color:
+                                                                  Colors.green,
+                                                            ),
+                                                          ),
+                                                  ),
+                                                ),
+                                              ],
+                                            );
+                                          },
+                                          itemCount: _socketProvider()
+                                              .bankingSectorStockSelectedList
+                                              .length,
+                                          separatorBuilder: (context, index) =>
+                                              const Divider(
+                                            color: Colors.white24,
                                           ),
-                                  ),
-                                )
-                        ]),
-                      ),
+                                        ),
+                                ),
+                              )
+                      ]),
                     ),
+                    if (_selectedStockList.isNotEmpty) ...[
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Container(
+                            margin: EdgeInsets.only(left: 20, top: 10),
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              'Selected stocks',
+                              style:
+                                  TextStyle(color: Colors.cyan, fontSize: 17),
+                            ),
+                          ),
+                          Container(
+                            margin: EdgeInsets.only(right: 20, top: 10),
+                            alignment: Alignment.centerLeft,
+                            child: ElevatedButton(
+                                onPressed: () async {
+                                  var paneer = await Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: ((context) =>
+                                              SelectedStocksPage(
+                                                  updateIndex: () {}))));
+                                  // Navigator.of(context).pop(paneer);
+                                  Navigator.pop(context);
+                                },
+                                style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.cyan,
+                                    padding: EdgeInsets.zero),
+                                child: Text('Next',
+                                    style: TextStyle(
+                                        color: Colors.white, fontSize: 17))),
+                          ),
+                        ],
+                      ),
+                      SizedBox(
+                        height: 5,
+                      ),
+                      Container(
+                        constraints: BoxConstraints(maxHeight: 90),
+                        width: MediaQuery.of(context).size.width * 0.9,
+                        child: SingleChildScrollView(
+                          padding: EdgeInsets.zero,
+                          scrollDirection: Axis.vertical,
+                          child: Wrap(children: _selectedStockTag()),
+                        ),
+                      )
+                    ],
                     if (!isLoading)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -459,7 +616,9 @@ class _testPageState extends State<testPage> {
                                 onTap: () async {
                                   if (currentPage > 1) {
                                     currentPage -= 1;
-                                    _bseStockNameList(currentPage);
+
+                                    getSelectedStockList();
+                                    // _bseStockNameList(currentPage);
                                   }
                                 },
                               ),
@@ -481,7 +640,9 @@ class _testPageState extends State<testPage> {
                                 ),
                                 onTap: () async {
                                   currentPage += 1;
-                                  _bseStockNameList(currentPage);
+
+                                  getSelectedStockList();
+                                  // _bseStockNameList(currentPage);
                                 },
                               ),
                             )

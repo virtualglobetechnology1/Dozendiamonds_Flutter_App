@@ -203,14 +203,15 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
                                               fontSize: 16),
                                         ),
                                         onTap: () async {
-                                          var test = await Navigator.push(
-                                            widget.activityContext,
+                                          await Navigator.of(context).push(
+                                            // widget.activityContext,
                                             MaterialPageRoute(
                                               builder: (_) => e.route,
                                             ),
                                           );
-                                          Navigator.of(context).pop(test);
-                                          print("test$test");
+                                          Navigator.pop(context);
+                                          // Navigator.of(context).pop(test);
+                                          // print("test$test");
                                         },
                                       ),
                                     ),

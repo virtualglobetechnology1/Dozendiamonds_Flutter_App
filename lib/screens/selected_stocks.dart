@@ -154,7 +154,7 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
                   Align(
                     alignment: Alignment.topLeft,
                     child: Container(
-                      margin: const EdgeInsets.fromLTRB(20, 20, 0, 10),
+                      margin: const EdgeInsets.fromLTRB(20, 5, 0, 5),
                       child: Text(
                         _selectedSocketSocketProvider(listen: false)
                                 .bankingSectorStockSelectedList
@@ -169,7 +169,7 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
                     ),
                   ),
                   const SizedBox(
-                    height: 10,
+                    height: 5,
                   ),
                   Expanded(
                     child: ListView.separated(
@@ -184,6 +184,7 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Expanded(
+                                flex: 3,
                                 child: Row(
                                   children: [
                                     Container(
@@ -228,19 +229,19 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
                                               .bankingSectorStockSelectedList[
                                                   index]
                                               .stockName),
-                                          Text(
-                                            " (${_selectedSocketSocketProvider().bankingSectorStockSelectedList[index].percentVariation}%)",
-                                            style: TextStyle(
-                                              fontSize: 14,
-                                              color: pV != null
-                                                  ? pV < 0
-                                                      ? Colors.red
-                                                      : pV == 0
-                                                          ? Colors.white
-                                                          : Colors.green
-                                                  : Colors.transparent,
-                                            ),
-                                          ),
+                                          // Text(
+                                          //   " (${_selectedSocketSocketProvider().bankingSectorStockSelectedList[index].percentVariation}%)",
+                                          //   style: TextStyle(
+                                          //     fontSize: 14,
+                                          //     color: pV != null
+                                          //         ? pV < 0
+                                          //             ? Colors.red
+                                          //             : pV == 0
+                                          //                 ? Colors.white
+                                          //                 : Colors.green
+                                          //         : Colors.transparent,
+                                          //   ),
+                                          // ),
                                           const SizedBox(
                                             width: 20,
                                           ),
@@ -268,6 +269,7 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
                       itemCount: stockListTemp.length,
                       separatorBuilder: (context, index) => const Divider(
                         color: Colors.white24,
+                        height: 10,
                       ),
                     ),
                   ),
