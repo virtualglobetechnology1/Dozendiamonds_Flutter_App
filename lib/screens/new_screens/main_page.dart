@@ -79,6 +79,11 @@ class _MainPageState extends State<MainPage>
   late final MainPageModels data;
   Timer? simulationTimmer;
   // bool? tradingStatus;
+  void _updateState() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
 
   void _triggerDrawer() {
     print("object786");
@@ -99,7 +104,9 @@ class _MainPageState extends State<MainPage>
       ))
           .then((res) {
         if (res?.status == false) {
-          return showCustomAlertDialogFromHelper(context, res?.msg ?? "");
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content:
+                  Text("Target price reached all stocks sold successfully")));
         }
       });
     } catch (e) {
@@ -1015,8 +1022,120 @@ class _MainPageState extends State<MainPage>
                                   ),
                                 ),
                                 onPressed: () async {
+                                  // await ApiDataProvider()
+                                  //     .downloadAsCSV()
+                                  //     .then((res) {
+                                  //   if (res?.status == true) {
+                                  //     Navigator.of(context).pop();
+                                  //     Fluttertoast.showToast(
+                                  //         msg: "${res?.msg}",
+                                  //         toastLength: Toast.LENGTH_SHORT,
+                                  //         backgroundColor: Colors.green,
+                                  //         textColor: Colors.white,
+                                  //         fontSize: 16.0);
+                                  //   }
+                                  // });
+                                  Navigator.pop(context);
+                                },
+                                child: const Text('Ok'),
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Container(
+                              margin: const EdgeInsets.all(5),
+                              child: OutlinedButton(
+                                style: OutlinedButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                  side: const BorderSide(
+                                    color: Color(0xFF0099CC),
+                                  ),
+                                ),
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
+                                child: const Text(
+                                  'Cancel',
+                                  style: TextStyle(color: Color(0xFF0099CC)),
+                                ),
+                              ),
+                            ),
+                          )
+                        ],
+                      )
+                    ],
+                  );
+                },
+              );
+            }
+
+            // }
+            );
+      },
+      label: const Text(
+        "Download CSV",
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Colors.cyanAccent,
+        ),
+      ),
+    );
+  }
+
+  Widget activityDownloadCsvDialog() {
+    return TextButton.icon(
+      icon: const Icon(Icons.edit_document, color: Colors.cyan),
+      onPressed: () {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return StatefulBuilder(
+                builder: (context, localSetState) {
+                  return AlertDialog(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(7),
+                      side: const BorderSide(
+                        color: Colors.white,
+                        width: 1,
+                      ),
+                    ),
+                    actionsAlignment: MainAxisAlignment.center,
+                    backgroundColor: const Color(0xFF15181F),
+                    title: const Text(
+                      "Download As CSV",
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    content: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text(
+                          "Dear user you will recieve a CSV file in your email with detailed information of the Activity",
+                          style: TextStyle(color: Colors.white),
+                        ),
+                        const SizedBox(height: 5),
+                      ],
+                    ),
+                    actions: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Container(
+                              margin: const EdgeInsets.all(5),
+                              child: ElevatedButton(
+                                style: OutlinedButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                  side: const BorderSide(
+                                    color: Color(0xFF0099CC),
+                                  ),
+                                ),
+                                onPressed: () async {
                                   await ApiDataProvider()
-                                      .downloadAsCSV()
+                                      .activityDownloadCsv()
                                       .then((res) {
                                     if (res?.status == true) {
                                       Navigator.of(context).pop();
@@ -1174,6 +1293,35 @@ class _MainPageState extends State<MainPage>
 
   @override
   Widget build(BuildContext context) {
+    Widget downloadCsv = downloadCsvDialog();
+
+    switch (_tabController.index) {
+      case 0:
+        {
+          downloadCsv = downloadCsvDialog();
+        }
+        break;
+      case 1:
+        {
+          downloadCsv = downloadCsvDialog();
+        }
+        break;
+      case 2:
+        {
+          downloadCsv = downloadCsvDialog();
+        }
+        break;
+      case 3:
+        {
+          downloadCsv = activityDownloadCsvDialog();
+        }
+        break;
+      case 4:
+        {
+          downloadCsv = downloadCsvDialog();
+        }
+        break;
+    }
     globalStateProvider ??= Provider.of<GLobalStateProvider>(context);
     print("context12: ");
     // customInitState();
@@ -1219,7 +1367,7 @@ class _MainPageState extends State<MainPage>
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          downloadCsvDialog(),
+                          downloadCsv,
                           expandCollapseLadderButton(),
                         ],
                       ),

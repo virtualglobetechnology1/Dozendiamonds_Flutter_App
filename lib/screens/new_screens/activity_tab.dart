@@ -344,7 +344,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Trade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice}\nBuy Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}\nTicket Number: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
+              "Trade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice}\nBuy Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}\nTicket# : ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -506,7 +506,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Ticket number: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle!.ticketNumber}"
+              "Ticket# : ${getUserNewActivityResponse?.data?[index].actMessageSubtitle!.ticketNumber}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -568,7 +568,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   )
                 ])),
             Text(
-              "Ticket Number: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
+              "Ticket# : ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -604,7 +604,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Trade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice}\nSell Qty: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}\nTicket Number:${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
+              "Trade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice}\nSell Qty: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}\nTicket#:${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
