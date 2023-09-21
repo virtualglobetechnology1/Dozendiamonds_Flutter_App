@@ -269,34 +269,34 @@ class _AnalyticsStockValuePriceState extends State<AnalyticsStockValuePrice> {
                                     },
                                   ),
                                 ),
-                                LineChartBarData(
-                                    spots: [selectedGraphData[5]],
-                                    color: Colors.blueAccent,
-                                    dotData: FlDotData(
-                                      getDotPainter: (p0, p1, p2, p3) {
-                                        for (var i = 0;
-                                            i < graphData.length;
-                                            i++) {
-                                          if (p0.x ==
-                                                  double.parse(
-                                                      graphData[i].price!) &&
-                                              p0.y ==
-                                                  double.parse(graphData[i]
-                                                      .stockValue!)) {
-                                            if (graphData[i].type == 'BUY') {
-                                              return FlDotCirclePainter(
-                                                  color: Colors.greenAccent);
-                                            } else if (graphData[i].type ==
-                                                'SELL') {
-                                              return FlDotCirclePainter(
-                                                  color: Colors.redAccent);
-                                            }
-                                          }
-                                        }
-                                        return FlDotCirclePainter(
-                                            color: Colors.cyan);
-                                      },
-                                    ))
+                                // LineChartBarData(
+                                //     spots: [selectedGraphData[5]],
+                                //     color: Colors.blueAccent,
+                                //     dotData: FlDotData(
+                                //       getDotPainter: (p0, p1, p2, p3) {
+                                //         for (var i = 0;
+                                //             i < graphData.length;
+                                //             i++) {
+                                //           if (p0.x ==
+                                //                   double.parse(
+                                //                       graphData[i].price!) &&
+                                //               p0.y ==
+                                //                   double.parse(graphData[i]
+                                //                       .stockValue!)) {
+                                //             if (graphData[i].type == 'BUY') {
+                                //               return FlDotCirclePainter(
+                                //                   color: Colors.greenAccent);
+                                //             } else if (graphData[i].type ==
+                                //                 'SELL') {
+                                //               return FlDotCirclePainter(
+                                //                   color: Colors.redAccent);
+                                //             }
+                                //           }
+                                //         }
+                                //         return FlDotCirclePainter(
+                                //             color: Colors.cyan);
+                                //       },
+                                //     ))
                               ],
                               // clipData: FlClipData.all(),
                               // minX: 0,
