@@ -103,7 +103,8 @@ class _FilterDialogBoxState extends State<FilterDialogBox> {
                                       updateIndex: widget.updateIndex,
                                       activityContext: widget.activityContext),
                                 );
-                                Navigator.of(context).pop(testpanda);
+                                // Navigator.of(context).pop(testpanda);
+                                Navigator.pop(context);
                                 print("testpanda$testpanda");
                               }
                             },
