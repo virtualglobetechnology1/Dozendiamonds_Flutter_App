@@ -715,7 +715,7 @@ class _ReviewPurchasePageState extends State<ReviewPurchasePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       body: SafeArea(
         child: Stack(
           children: [

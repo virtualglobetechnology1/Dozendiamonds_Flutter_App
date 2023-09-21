@@ -143,8 +143,8 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
     return Column(
       children: [
         Container(
-          margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-          padding: const EdgeInsets.only(bottom: 20),
+          margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          padding: const EdgeInsets.only(bottom: 10),
           decoration: const BoxDecoration(
             border: Border(
               bottom: BorderSide(
@@ -322,12 +322,12 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                           ),
                           remainingCash(),
                           const SizedBox(
-                            height: 10,
+                            height: 5,
                           ),
                           // Center(child: rebalanceFrequency()),
-                          const SizedBox(
-                            height: 30,
-                          ),
+                          // const SizedBox(
+                          //   height: 30,
+                          // ),
                           Container(
                             width: 200,
                             margin: const EdgeInsets.symmetric(

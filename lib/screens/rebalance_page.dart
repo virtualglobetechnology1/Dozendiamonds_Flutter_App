@@ -191,11 +191,12 @@ class _RebalancePageState extends State<RebalancePage> {
     return Column(
       children: [
         Container(
-          margin: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+          margin: const EdgeInsets.fromLTRB(20, 5, 20, 0),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
+                flex: 3,
                 child: Row(
                   children: [
                     Container(
@@ -215,6 +216,7 @@ class _RebalancePageState extends State<RebalancePage> {
                       width: 10,
                     ),
                     Expanded(
+                      // flex: 3,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -229,19 +231,19 @@ class _RebalancePageState extends State<RebalancePage> {
                             height: 5,
                           ),
                           Text(bankingSectorStockSelectedList[index].stockName),
-                          Text(
-                            " (${bankingSectorStockSelectedList[index].percentVariation}%)",
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: pV != null
-                                  ? pV < 0
-                                      ? Colors.red
-                                      : pV == 0
-                                          ? Colors.white
-                                          : Colors.green
-                                  : Colors.transparent,
-                            ),
-                          ),
+                          // Text(
+                          //   " (${bankingSectorStockSelectedList[index].percentVariation}%)",
+                          //   style: TextStyle(
+                          //     fontSize: 14,
+                          //     color: pV != null
+                          //         ? pV < 0
+                          //             ? Colors.red
+                          //             : pV == 0
+                          //                 ? Colors.white
+                          //                 : Colors.green
+                          //         : Colors.transparent,
+                          //   ),
+                          // ),
                           const SizedBox(
                             width: 20,
                           ),
@@ -251,12 +253,14 @@ class _RebalancePageState extends State<RebalancePage> {
                   ],
                 ),
               ),
-              Text(
-                bankingSectorStockSelectedList[index].currentValue,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.normal,
-                  color: Colors.white,
+              Expanded(
+                child: Text(
+                  bankingSectorStockSelectedList[index].currentValue,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.normal,
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ],
@@ -266,6 +270,7 @@ class _RebalancePageState extends State<RebalancePage> {
           color: Colors.white54,
           indent: 20,
           endIndent: 20,
+          // height: 10,
         ),
       ],
     );
@@ -277,7 +282,7 @@ class _RebalancePageState extends State<RebalancePage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          margin: const EdgeInsets.fromLTRB(20, 20, 0, 20),
+          margin: const EdgeInsets.fromLTRB(20, 0, 0, 5),
           child: const Text(
             "Details",
             style: TextStyle(
@@ -387,7 +392,7 @@ class _RebalancePageState extends State<RebalancePage> {
             Expanded(
               flex: 1,
               child: Container(
-                margin: const EdgeInsets.fromLTRB(20, 20, 0, 0),
+                margin: const EdgeInsets.fromLTRB(20, 0, 0, 0),
                 child: const Text(
                   "Rebalancing Frequency",
                   style: TextStyle(
@@ -400,7 +405,7 @@ class _RebalancePageState extends State<RebalancePage> {
             Expanded(
               flex: 1,
               child: Container(
-                  margin: const EdgeInsets.fromLTRB(5, 20, 20, 0),
+                  margin: const EdgeInsets.fromLTRB(5, 10, 20, 0),
                   child: rebalanceFrequency()),
             ),
           ],
@@ -509,7 +514,7 @@ class _RebalancePageState extends State<RebalancePage> {
                       mainAxisSize: MainAxisSize.max,
                       children: [
                         const SizedBox(
-                          height: 20,
+                          height: 5,
                         ),
                         Expanded(child: detailes()),
                         Column(
