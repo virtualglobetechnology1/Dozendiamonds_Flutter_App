@@ -263,10 +263,10 @@ class _OrdersTabState extends State<OrdersTab> {
                 if (getAllStockOrderListResponse?.data?[index].orderType ==
                     "BUY")
                   Text(
-                      "Order cost: ${getAllStockOrderListResponse?.data?[index].opoBuyOrderCost}\nCash after order: ${getAllStockOrderListResponse?.data?[index].opoBuyRemainingCash}\nTicket Number: ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}")
+                      "Order cost: ${getAllStockOrderListResponse?.data?[index].opoBuyOrderCost}\nCash after order: ${getAllStockOrderListResponse?.data?[index].opoBuyRemainingCash}\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}")
                 else
                   Text(
-                      "Order return: ${getAllStockOrderListResponse?.data?[index].opoSellOrderReturn}\nCash after order: ${getAllStockOrderListResponse?.data?[index].opoSellRemainingCash}\nTicket Number: ${getAllStockOrderListResponse?.data?[index].opoSellTicketNum}")
+                      "Order return: ${getAllStockOrderListResponse?.data?[index].opoSellOrderReturn}\nCash after order: ${getAllStockOrderListResponse?.data?[index].opoSellRemainingCash}\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoSellTicketNum}")
               ],
             ),
             Visibility(

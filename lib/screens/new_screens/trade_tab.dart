@@ -1,6 +1,6 @@
 import 'package:dozen_diamond/models/api_models/total_position_trade_action_request.dart';
 import 'package:dozen_diamond/widgets/close_trade_dialog.dart';
-import 'package:dozen_diamond/widgets/modify_trade_dialog.dart';
+
 import 'package:dozen_diamond/widgets/reduceTrade_dialog.dart';
 import 'package:dozen_diamond/widgets/replicate_trade_review_dialog.dart';
 import 'package:flutter/material.dart';
@@ -24,10 +24,10 @@ class _TradesTabState extends State<TradesTab> {
   bool isError = false;
   List<bool> tradeActionVisible = [];
   final _replicateTradeFormKey = GlobalKey<FormState>();
-  final _reduceTradeFormKey = GlobalKey<FormState>();
+
   final _tradeExecutPriceController = TextEditingController();
   final _tradeUnitController = TextEditingController();
-  final _reduceTradeUnitController = TextEditingController();
+
   ScrollController _scrollController = ScrollController();
 
   @override
@@ -154,7 +154,7 @@ class _TradesTabState extends State<TradesTab> {
                               } else if (RegExp(r'^0+$').hasMatch(value)) {
                                 return "Please enter value greater than zero";
                               } else if (double.parse(value) >
-                                  double.parse(stockCurrentPrice!)) {
+                                  double.parse(stockCurrentPrice)) {
                                 return "Trade replicate price should be less than or equal to current price";
                               } else {
                                 return null;
@@ -421,7 +421,7 @@ class _TradesTabState extends State<TradesTab> {
                                         bottom: 5,
                                       ),
                                       child: Text(
-                                        'Ticket number:${getAllExecutedTradeListResponse?.data?[index].tradeTicketNum}',
+                                        'Ticket# : ${getAllExecutedTradeListResponse?.data?[index].tradeTicketNum}',
                                         softWrap: true,
                                       ),
                                     ),

@@ -148,7 +148,7 @@ class _ModifyOrdersPageState extends State<ModifyOrdersPage> {
           description(
               "TP:- SL:- TS:-                                                              Pips away"),
           description("Expires: 17-Jan-2023 10:18:52 AM"),
-          description("Ticket Number 5905"),
+          description("Ticket# 5905"),
           const Divider(
             color: Colors.white,
           ),

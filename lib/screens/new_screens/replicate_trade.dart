@@ -71,7 +71,7 @@ class _ReplicateTradeState extends State<ReplicateTrade> {
                   height: 3,
                 ),
                 Text(
-                  "Ticket number: 5996814d-b292-4124-907e-e84ee2209f96",
+                  "Ticket# : 5996814d-b292-4124-907e-e84ee2209f96",
                   style: TextStyle(color: Colors.white60),
                 ),
                 SizedBox(
