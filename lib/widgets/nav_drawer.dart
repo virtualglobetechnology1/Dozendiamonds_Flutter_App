@@ -47,7 +47,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 children: [
                   Image.asset(
                     "lib/assets/images/ic_profile.png",
-                    color: Colors.white,
+                    color: Colors.white70,
                     height: 80,
                     width: 80,
                   ),
@@ -60,7 +60,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
               const SizedBox(height: 20),
               const Divider(
                 thickness: 0.8,
-                color: Colors.white,
+                color: Colors.white70,
                 height: 0.3,
               ),
               Container(
@@ -107,7 +107,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   leading: Image.asset(
                     "lib/assets/icons/ic_wallet.png",
                     width: 25,
-                    color: Colors.white,
+                    color: Colors.white70,
                   ),
                   title: const Text(
                     'Account',
@@ -136,7 +136,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   leading: Image.asset(
                     "lib/assets/icons/suitcase.png",
                     width: 25,
-                    color: Colors.white,
+                    color: Colors.white70,
                   ),
                   title: const Text(
                     'Trade',
@@ -160,7 +160,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   leading: Image.asset(
                     "lib/assets/icons/data-analytics-icon.png",
                     width: 25,
-                    color: Colors.white,
+                    color: Colors.white70,
                   ),
                   title: const Text(
                     'Analytics',
@@ -212,7 +212,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   leading: Image.asset(
                     "lib/assets/icons/ic_faqs.png",
                     width: 25,
-                    color: Colors.white,
+                    color: Colors.white70,
                   ),
                   title: const Text(
                     'Faqs',
@@ -239,7 +239,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   leading: Image.asset(
                     "lib/assets/icons/ic_support.png",
                     width: 25,
-                    color: Colors.white,
+                    color: Colors.white70,
                   ),
                   title: const Text(
                     'Support',
@@ -266,7 +266,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   leading: Image.asset(
                     "lib/assets/icons/ic_about.png",
                     width: 25,
-                    color: Colors.white,
+                    color: Colors.white70,
                   ),
                   title: const Text(
                     'About',
@@ -294,7 +294,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   leading: Image.asset(
                     "lib/assets/icons/ic_logout.png",
                     width: 25,
-                    color: Colors.white,
+                    color: Colors.white70,
                   ),
                   title: const Text(
                     'Log Out',
