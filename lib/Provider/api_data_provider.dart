@@ -15,10 +15,14 @@ import 'package:dozen_diamond/models/api_models/login_user_response.dart';
 import 'package:dozen_diamond/models/api_models/replicate_trade_request.dart';
 import 'package:dozen_diamond/models/api_models/replicate_trade_response.dart';
 import 'package:dozen_diamond/models/api_models/start_trading_request.dart';
+import 'package:dozen_diamond/models/api_models/trade_analytics_price_value_graph_request.dart';
+import 'package:dozen_diamond/models/api_models/trade_analytics_price_value_graph_response.dart';
+import 'package:dozen_diamond/models/api_models/trade_analytics_stocks_response.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../constants/api_constants.dart';
+import '../models/api_models/activity_csv_response.dart';
 import '../models/api_models/add_rebalance_stock_request.dart';
 import '../models/api_models/add_rebalance_stock_response.dart';
 import '../models/api_models/add_user_stocks_draft_Response.dart';
@@ -515,6 +519,30 @@ class ApiDataProvider {
     return null;
   }
 
+  Future<TradeAnalyticsStocksResponse?> tradeAnalyticStockList() async {
+    try {
+      var _accessToken = await _generateToken();
+      if (_accessToken.isEmpty) {
+        return null;
+      } else {
+        var userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/analytics");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: _accessToken
+        });
+        print("Analytics: ${response.body}");
+        if (response.statusCode == 200) {
+          final apiResponse = json.decode(response.body);
+          return TradeAnalyticsStocksResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return null;
+    }
+    return null;
+  }
+
   Future<GetRebalanceStockDraftResponse?> getRebalanceStocksDraftList(
       GetRebalanceStockDraftRequest getRebalanceStockDraftRequest) async {
     try {
@@ -758,6 +786,37 @@ class ApiDataProvider {
     } catch (e) {
       rethrow;
     }
+  }
+
+  Future<TradeAnalyticsPriceValueGraphResponse?> tradeAnalyticsPriceValueGraph(
+      TradeAnalyticsPriceValueGraphRequest stockData) async {
+    try {
+      var _accessToken = await _generateToken();
+      if (_accessToken.isNotEmpty) {
+        var userId = await getUserID();
+        var payload = json.encode(stockData.toJson());
+        Uri url = Uri.parse("$baseUrl$userId/stock/analytics");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: _accessToken
+        });
+        print("Analytics price vs stock value graph: ${response.body}");
+        if (response.statusCode == 200) {
+          var apiResponse = json.decode(response.body);
+          if (apiResponse['status']) {
+            return TradeAnalyticsPriceValueGraphResponse.fromJson(apiResponse);
+          } else {
+            return TradeAnalyticsPriceValueGraphResponse(
+                data: [],
+                msg: apiResponse['msg'],
+                status: apiResponse['status']);
+          }
+        }
+      }
+    } catch (e) {
+      return null;
+    }
+    return null;
   }
 
   Future<String> deleteLadder(DeleteLadderRequest deleteLadderRequest) async {
@@ -1350,6 +1409,30 @@ class ApiDataProvider {
         print("dawnm: ${response.body}");
         if (response.statusCode == 200) {
           return GetAllPositionResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ActivityCsvResponse?> activityDownloadCsv() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/activity/csv");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("Activity Csv: ${response.statusCode}");
+        print("Activity Csv body: ${response.body}");
+        if (response.statusCode == 200) {
+          return ActivityCsvResponse.fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
