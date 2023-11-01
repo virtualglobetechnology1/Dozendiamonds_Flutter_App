@@ -110,6 +110,8 @@ class _LadderTabState extends State<LadderTab> {
                   isVisible: false,
                   marketOrder: j.ladMarketOrder ?? false,
                   tradePrice: j.ladInitialPurchasePrice ?? 0.0,
+                  ladCashSpent: j.ladCashSpent ?? "",
+                  ladCashSpentFrom: j.ladCashSpentFrom ?? "",
                 ));
               });
             }
@@ -176,6 +178,8 @@ class _LadderTabState extends State<LadderTab> {
               isVisible: false,
               marketOrder: j.ladMarketOrder ?? false,
               tradePrice: j.ladInitialPurchasePrice ?? 0.0,
+              ladCashSpent: j.ladCashSpent ?? "",
+              ladCashSpentFrom: j.ladCashSpentFrom ?? "",
             ));
           }
         }
@@ -332,6 +336,7 @@ class _LadderTabState extends State<LadderTab> {
                                                     minimumPriceForUpdateLadder:
                                                         ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).minimumPrice,
                                                     updateLadder: true,
+                                                    editLadder: true,
                                                     updateLadderList: updateLadderData,
                                                     ladStatus: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).status,
                                                     ladderId: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId,
@@ -717,17 +722,17 @@ class _LadderTabState extends State<LadderTab> {
                                         ),
                                       ),
                                     ),
-                                    Container(
-                                      alignment: Alignment.topLeft,
-                                      child: Text(
-                                        "Allocated Cash: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).allocatedCash}",
-                                        style: const TextStyle(
-                                          fontSize: 16,
-                                          color: Colors.white70,
-                                          fontWeight: FontWeight.normal,
-                                        ),
-                                      ),
-                                    ),
+                                    // Container(
+                                    //   alignment: Alignment.topLeft,
+                                    //   child: Text(
+                                    //     "Allocated Cash: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).allocatedCash}",
+                                    //     style: const TextStyle(
+                                    //       fontSize: 16,
+                                    //       color: Colors.white70,
+                                    //       fontWeight: FontWeight.normal,
+                                    //     ),
+                                    //   ),
+                                    // ),
                                     Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
@@ -767,21 +772,21 @@ class _LadderTabState extends State<LadderTab> {
                                         ),
                                       ),
                                     ),
+                                    // Container(
+                                    //   alignment: Alignment.topLeft,
+                                    //   child: Text(
+                                    //     "Cash For Ladder: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).cashForladder}",
+                                    //     style: const TextStyle(
+                                    //       fontSize: 16,
+                                    //       color: Colors.white70,
+                                    //       fontWeight: FontWeight.normal,
+                                    //     ),
+                                    //   ),
+                                    // ),
                                     Container(
                                       alignment: Alignment.topLeft,
                                       child: Text(
-                                        "Cash For Ladder: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).cashForladder}",
-                                        style: const TextStyle(
-                                          fontSize: 16,
-                                          color: Colors.white70,
-                                          fontWeight: FontWeight.normal,
-                                        ),
-                                      ),
-                                    ),
-                                    Container(
-                                      alignment: Alignment.topLeft,
-                                      child: Text(
-                                        "Initial Purchase Cost: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).initialPurchaseCost}",
+                                        "Cash Status: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashSpent} amount spent from ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashSpentFrom}",
                                         style: const TextStyle(
                                           fontSize: 16,
                                           color: Colors.white70,
@@ -1033,8 +1038,8 @@ class _LadderTabState extends State<LadderTab> {
                                                                       TextButton(
                                                                         onPressed:
                                                                             () async {
-                                                                          Navigator.of(context)
-                                                                              .pop();
+                                                                          // Navigator.of(context)
+                                                                          //     .pop();
                                                                           await ApiDataProvider().updateLadder(UpdateLadderRequest(
                                                                               ladId: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId,
                                                                               ladStockName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladStockName,
@@ -1051,6 +1056,16 @@ class _LadderTabState extends State<LadderTab> {
                                                                             ),
                                                                           )
                                                                               .then((res) {
+                                                                            Navigator.of(context).pushReplacement(MaterialPageRoute(
+                                                                              builder: (context) {
+                                                                                return BottomNavigationbar(
+                                                                                  enableBackButton: false,
+                                                                                  enableMenuButton: true,
+                                                                                  switchIndex: 3,
+                                                                                  goToIndex: 4,
+                                                                                );
+                                                                              },
+                                                                            ));
                                                                             if (res?.status ==
                                                                                 true) {
                                                                               updateLadderData();
@@ -1185,6 +1200,20 @@ class _LadderTabState extends State<LadderTab> {
                                                                     .reinvestProfit),
                                                       )
                                                           .then((res) {
+                                                        Navigator.of(context)
+                                                            .pushReplacement(
+                                                                MaterialPageRoute(
+                                                          builder: (context) {
+                                                            return BottomNavigationbar(
+                                                              enableBackButton:
+                                                                  false,
+                                                              enableMenuButton:
+                                                                  true,
+                                                              switchIndex: 3,
+                                                              goToIndex: 4,
+                                                            );
+                                                          },
+                                                        ));
                                                         updateLadderData();
                                                       });
                                                     });
