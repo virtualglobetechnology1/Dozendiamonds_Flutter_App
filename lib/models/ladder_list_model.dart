@@ -26,6 +26,8 @@ class LadderListModel {
   bool isVisible;
   double allocatedCash;
   bool? marketOrder;
+  String? ladCashSpent;
+  String? ladCashSpentFrom;
 
   LadderListModel(
       {required this.currentPrice,
@@ -52,5 +54,7 @@ class LadderListModel {
       required this.ladCostForAllStock,
       required this.ladName,
       required this.ladStockName,
+      required this.ladCashSpent,
+      required this.ladCashSpentFrom,
       required this.allocatedCash});
 }
