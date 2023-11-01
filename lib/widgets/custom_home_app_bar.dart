@@ -72,7 +72,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
-                "₹${getUserAccountDetails?.data?.usrAccuntTca ?? ""}",
+                "₹${getUserAccountDetails?.data?.usrAccuntNva ?? ""}",
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 18,
