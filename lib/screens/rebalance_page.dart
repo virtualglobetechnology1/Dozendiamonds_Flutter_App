@@ -21,12 +21,12 @@ class RebalancePage extends StatefulWidget {
 }
 
 class _RebalancePageState extends State<RebalancePage> {
-  String dropdownvalue = 'weekly';
+  String dropdownvalue = 'Weekly';
   List<String> list = <String>[
-    'weekly',
-    'monthly',
-    'quarterly',
-    'yearly',
+    'Weekly',
+    'Monthly',
+    'Quarterly',
+    'Yearly',
   ];
   List<SectorStockSelectedModel> bankingSectorStockSelectedList = [];
 
@@ -117,7 +117,10 @@ class _RebalancePageState extends State<RebalancePage> {
           .then((res) {
         try {
           setState(() {
-            dropdownvalue = res?.rebalanceFrequency ?? "weekly";
+            dropdownvalue =
+                (res?.rebalanceFrequency!.substring(0, 1))!.toUpperCase() +
+                    (res?.rebalanceFrequency!.substring(1))!;
+            isLoading = false;
           });
           // print("jambo${res!.data!.length}");
           for (var i = 0; i < res!.data!.length; i++) {
@@ -158,16 +161,11 @@ class _RebalancePageState extends State<RebalancePage> {
       ))
           .then((res) {
         try {
+          print(res);
           if (mounted) {
             setState(() {
               isLoading = false;
             });
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const ReviewInvestmentPage(),
-              ),
-            );
           }
         } catch (e) {
           print(e.toString());
@@ -255,6 +253,16 @@ class _RebalancePageState extends State<RebalancePage> {
               ),
               Expanded(
                 child: Text(
+                  dropdownvalue,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.normal,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: Text(
                   bankingSectorStockSelectedList[index].currentValue,
                   style: const TextStyle(
                     fontSize: 16,
@@ -311,7 +319,7 @@ class _RebalancePageState extends State<RebalancePage> {
         horizontal: 0,
         vertical: 5,
       ),
-      padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+      padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 0),
       decoration: BoxDecoration(
         border: Border.all(
           color: Colors.white,
@@ -319,49 +327,56 @@ class _RebalancePageState extends State<RebalancePage> {
         borderRadius: BorderRadius.circular(7),
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
           const SizedBox(
             width: 5,
           ),
-          Center(
-            child: Theme(
-              data: Theme.of(context).copyWith(
-                canvasColor: Colors.black,
-              ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton(
-                  alignment: Alignment.center,
-                  value: dropdownvalue,
-                  icon: const Icon(
-                    Icons.keyboard_arrow_down,
-                    color: Colors.white,
-                  ),
-                  menuMaxHeight: 150,
-                  autofocus: true,
-                  isDense: false,
-                  borderRadius: BorderRadius.circular(12),
-                  elevation: 5,
-                  items: list.map((String items) {
-                    return DropdownMenuItem(
-                      value: items,
-                      child: Text(
-                        items,
-                        style: const TextStyle(
+          isLoading
+              ? Container(
+                  child: CircularProgressIndicator(),
+                  height: 25,
+                  width: 25,
+                  margin: EdgeInsets.all(10),
+                )
+              : Center(
+                  child: Theme(
+                    data: Theme.of(context).copyWith(
+                      canvasColor: Colors.black,
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton(
+                        alignment: Alignment.center,
+                        value: dropdownvalue,
+                        icon: const Icon(
+                          Icons.keyboard_arrow_down,
                           color: Colors.white,
                         ),
+                        menuMaxHeight: 150,
+                        autofocus: true,
+                        isDense: false,
+                        borderRadius: BorderRadius.circular(12),
+                        elevation: 5,
+                        items: list.map((String items) {
+                          return DropdownMenuItem(
+                            value: items,
+                            child: Text(
+                              items,
+                              style: const TextStyle(
+                                color: Colors.white,
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (String? newValue) {
+                          dropdownvalue = newValue!;
+                          _addrebalanceStockDraft();
+                        },
                       ),
-                    );
-                  }).toList(),
-                  onChanged: (String? newValue) {
-                    setState(() {
-                      dropdownvalue = newValue!;
-                    });
-                  },
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          ),
         ],
       ),
     );
@@ -405,7 +420,7 @@ class _RebalancePageState extends State<RebalancePage> {
             Expanded(
               flex: 1,
               child: Container(
-                  margin: const EdgeInsets.fromLTRB(5, 10, 20, 0),
+                  margin: const EdgeInsets.fromLTRB(35, 10, 30, 0),
                   child: rebalanceFrequency()),
             ),
           ],
@@ -447,7 +462,12 @@ class _RebalancePageState extends State<RebalancePage> {
             margin: const EdgeInsets.only(right: 10),
             child: ElevatedButton(
               onPressed: () {
-                _addrebalanceStockDraft();
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ReviewInvestmentPage(),
+                  ),
+                );
               },
               style: ButtonStyle(
                 backgroundColor:
