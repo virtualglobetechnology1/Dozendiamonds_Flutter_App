@@ -197,7 +197,10 @@ class _OrdersTabState extends State<OrdersTab> {
   }
 
   Widget orderUI(int index) {
-    orderActionVisible.add(false);
+    if (orderActionVisible.length <
+        getAllStockOrderListResponse!.data!.length) {
+      orderActionVisible.add(false);
+    }
     return InkWell(
       onTap: () {
         setState(() {
@@ -276,7 +279,9 @@ class _OrdersTabState extends State<OrdersTab> {
                   Expanded(
                       child: OutlinedButton(
                           style: OutlinedButton.styleFrom(
-                              side: BorderSide(color: Colors.blue)),
+                              side: BorderSide(
+                            color: index == 0 ? Colors.white : Colors.blue,
+                          )),
                           onPressed: () {
                             setState(() {
                               orderActionVisible[index] = false;
@@ -310,7 +315,11 @@ class _OrdersTabState extends State<OrdersTab> {
                                 quantity,
                                 entryPrice);
                           },
-                          child: Text('Modify'))),
+                          child: Text(
+                            'Modify',
+                            style: TextStyle(
+                                color: index == 0 ? Colors.white : Colors.blue),
+                          ))),
                   SizedBox(
                     width: 10,
                   ),
