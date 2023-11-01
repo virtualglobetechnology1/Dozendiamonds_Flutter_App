@@ -28,26 +28,30 @@ class TradeAnalyticsPriceValueGraphResponse {
 }
 
 class Data {
-  String? stockValue;
   String? price;
   String? type;
   String? createdAt;
+  String? remainingCash;
+  String? profit;
 
-  Data({this.stockValue, this.price, this.type, this.createdAt});
+  Data(
+      {this.price, this.type, this.createdAt, this.remainingCash, this.profit});
 
   Data.fromJson(Map<String, dynamic> json) {
-    stockValue = json['stockValue'];
     price = json['price'];
     type = json['type'];
     createdAt = json['createdAt'];
+    remainingCash = json['remainingCash'];
+    profit = json['profit'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['stockValue'] = this.stockValue;
     data['price'] = this.price;
     data['type'] = this.type;
     data['createdAt'] = this.createdAt;
+    data['remainingCash'] = this.remainingCash;
+    data['profit'] = this.profit;
     return data;
   }
 }
