@@ -75,32 +75,35 @@ class LadderData {
   double? ladCostForAllStock;
   double? ladInitialPurchaseCost;
   String? ladCreatedAt;
+  String? ladCashSpent;
+  String? ladCashSpentFrom;
   bool? ladReinvestProfit;
 
-  LadderData({
-    this.ladId,
-    this.userId,
-    this.ladLadderName,
-    this.ladStockName,
-    this.initialPurchasePrice,
-    this.ladInitialBuyQuantity,
-    this.ladInitialPurchasePrice,
-    this.ladTargetPrice,
-    this.ladMarketOrder,
-    this.ladDefaultBuySellQuantity,
-    this.ladMinimumPrice,
-    this.ladStatus,
-    this.ladCash,
-    this.ladStepSize,
-    this.ladMaxPurchaseCost,
-    this.ladAllowcatedCash,
-    this.ladStocksBoughtAfterInitalPurchase,
-    this.ladCostForNewStock,
-    this.ladCostForAllStock,
-    this.ladInitialPurchaseCost,
-    this.ladCreatedAt,
-    this.ladReinvestProfit,
-  });
+  LadderData(
+      {this.ladId,
+      this.userId,
+      this.ladLadderName,
+      this.ladStockName,
+      this.initialPurchasePrice,
+      this.ladInitialBuyQuantity,
+      this.ladInitialPurchasePrice,
+      this.ladTargetPrice,
+      this.ladMarketOrder,
+      this.ladDefaultBuySellQuantity,
+      this.ladMinimumPrice,
+      this.ladStatus,
+      this.ladCash,
+      this.ladStepSize,
+      this.ladMaxPurchaseCost,
+      this.ladAllowcatedCash,
+      this.ladStocksBoughtAfterInitalPurchase,
+      this.ladCostForNewStock,
+      this.ladCostForAllStock,
+      this.ladInitialPurchaseCost,
+      this.ladCreatedAt,
+      this.ladReinvestProfit,
+      this.ladCashSpent,
+      this.ladCashSpentFrom});
 
   LadderData.fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
@@ -136,6 +139,8 @@ class LadderData {
     ladInitialPurchaseCost =
         double.tryParse(json['lad_initial_purchase_cost'].toString()) ?? 0.0;
     ladCreatedAt = json['lad_created_at'];
+    ladCashSpentFrom = json['lad_cash_spent_from'];
+    ladCashSpent = json['lad_cash_spent'];
   }
 
   Map<String, dynamic> toJson() {
@@ -163,6 +168,8 @@ class LadderData {
     data['lad_initial_purchase_cost'] = ladInitialPurchaseCost;
     data['lad_created_at'] = ladCreatedAt;
     data['lad_reinvest_profit'] = ladReinvestProfit;
+    data['lad_cash_spent_from'] = ladCashSpentFrom;
+    data['ladCashSpent'] = ladCashSpent;
     return data;
   }
 }
