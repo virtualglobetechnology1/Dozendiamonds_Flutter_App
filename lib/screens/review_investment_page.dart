@@ -1,8 +1,12 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_request.dart';
 import 'package:dozen_diamond/models/api_models/get_user_remaining_amount_request.dart';
+import 'package:dozen_diamond/models/api_models/update_stock_allocated_amount_request.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
+import 'package:dozen_diamond/widgets/review_allocate_amount_warning_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -19,14 +23,28 @@ class ReviewInvestmentPage extends StatefulWidget {
 
 class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
   final List<StockLister> _stockLister = [];
-
+  List<TextEditingController> stockAmountController = [];
+  String warningMessage = "";
   bool isLoading = true;
+  double totalAllocatedAmount = 0;
+  bool fetchingTotalCashAvailable = true;
+  String remainingAmount = '0';
+  bool amountExceedingTotalCash = false;
+
+  List<FocusNode> focusNodes = [];
 
   @override
   void initState() {
     super.initState();
+    getTotalCashAvailable();
     _getStocksAllocatedAmountList();
     _getUserRemainingAmount();
+  }
+
+  void _updateState() {
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   void _getUserRemainingAmount() async {
@@ -52,6 +70,15 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
     });
   }
 
+  void getTotalCashAvailable() {
+    ApiDataProvider().totalCashAvailable().then((value) {
+      totalAllocatedAmount = double.parse(value.data!.usrAccuntTca ?? "0");
+
+      fetchingTotalCashAvailable = false;
+      _updateState();
+    });
+  }
+
   void _getStocksAllocatedAmountList() async {
     SharedPreferences.getInstance().then((pref) {
       ApiDataProvider()
@@ -69,6 +96,12 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
               print("bcag456");
 
               for (var i = 0; i < res!.data!.length; i++) {
+                TextEditingController allocatedAmountController =
+                    new TextEditingController();
+                allocatedAmountController.text =
+                    res.data![i].allocatedAmount!.toString();
+                stockAmountController.add(allocatedAmountController);
+                focusNodes.add(FocusNode());
                 _stockLister.add(
                   StockLister(
                     stockSecurityId: res.data![i].symSecurityId!,
@@ -76,9 +109,11 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                     stockCompanyName: res.data![i].symExchange!,
                     allocatedPrice: res.data![i].allocatedAmount!.toString(),
                     remainingAmount: res.remainingAmount.toString(),
+                    symId: res.data![i].symId!,
                   ),
                 );
               }
+              this.remainingAmount = _stockLister[0].remainingAmount;
             });
           }
         } catch (e) {
@@ -95,10 +130,10 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
         vertical: 5,
       ),
       padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 12),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.white),
-        borderRadius: BorderRadius.circular(7),
-      ),
+      // decoration: BoxDecoration(
+      //   border: Border.all(color: Colors.white),
+      //   borderRadius: BorderRadius.circular(7),
+      // ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -119,12 +154,38 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
               )
             ],
           ),
-          Container(
-            margin: const EdgeInsets.all(5),
-            child: Text(
-              _stockLister[0].remainingAmount,
-              style: const TextStyle(
-                fontSize: 16,
+          Flexible(
+            child: Container(
+              margin: const EdgeInsets.all(5),
+              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              constraints: BoxConstraints(minWidth: 100, minHeight: 30),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 2.0),
+                    child: Icon(
+                      Icons.currency_rupee_rounded,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                  ),
+                  SizedBox(
+                    width: 5,
+                  ),
+                  Flexible(
+                    child: Text(
+                      remainingAmount,
+                      style: const TextStyle(
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.white),
+                borderRadius: BorderRadius.circular(4),
               ),
             ),
           )
@@ -134,12 +195,12 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
   }
 
   Widget stockLister(
-    String listedName,
-    String companyName,
-    String allocatedAmount,
-    String remainingAmount,
-    String stockSecurityId,
-  ) {
+      String listedName,
+      String companyName,
+      String allocatedAmount,
+      String remainingAmount,
+      String stockSecurityId,
+      int index) {
     return Column(
       children: [
         Container(
@@ -201,34 +262,64 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                 children: [
                   SizedBox(
                     width: MediaQuery.of(context).size.width * 0.30,
-                    child: TextField(
+                    child: TextFormField(
+                      controller: stockAmountController[index],
                       keyboardType: TextInputType.number,
-                      decoration: InputDecoration(
-                        enabledBorder: const OutlineInputBorder(
-                          borderSide: BorderSide(
-                            width: 0.7,
-                            color: Colors.white,
-                          ),
-                        ),
-                        focusedBorder: const OutlineInputBorder(
-                          borderSide: BorderSide(
-                            width: 1,
-                            color: Colors.white,
-                          ),
-                        ),
-                        hintText: allocatedAmount,
-                        hintStyle: const TextStyle(color: Colors.white),
-                        contentPadding: EdgeInsets.zero,
-                        border: InputBorder.none,
-                        prefixIcon: const Padding(
-                          padding: EdgeInsets.only(bottom: 2.0),
-                          child: Icon(
-                            Icons.currency_rupee_rounded,
-                            color: Colors.white,
-                            size: 18,
-                          ),
-                        ),
-                      ),
+                      validator: (value) {
+                        RegExp regex = RegExp(r'(\..*){2,}');
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter valid value';
+                        } else if (regex.hasMatch(value)) {
+                          return 'More than one "." not allowed';
+                        } else if (RegExp(r'\.').hasMatch(value) &&
+                            !RegExp(r'\.\d+').hasMatch(value)) {
+                          return "Please enter valid value";
+                        } else if (RegExp(r'^0+$').hasMatch(value)) {
+                          return "Please enter value greater than zero";
+                        } else {
+                          return null;
+                        }
+                      },
+                      onEditingComplete: () {
+                        if (amountExceedingTotalCash) {
+                          showDialog(
+                              context: context,
+                              builder: (context) {
+                                return ReviewAllocateAmountWarningDialog();
+                              });
+                        } else {
+                          focusNodes[index].unfocus();
+                        }
+                      },
+                      focusNode: focusNodes[index],
+                      enabled: !fetchingTotalCashAvailable,
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
+                      inputFormatters: <TextInputFormatter>[
+                        FilteringTextInputFormatter.allow(
+                            RegExp(r'^[0-9\.]+$')),
+                      ],
+                      readOnly: fetchingTotalCashAvailable,
+                      onChanged: (String value) {
+                        double sum = 0;
+                        for (int i = 0; i < stockAmountController.length; i++) {
+                          sum += stockAmountController[i].text.length > 0
+                              ? double.parse(stockAmountController[i].text)
+                              : 0;
+                        }
+                        this.remainingAmount = totalAllocatedAmount - sum >= 0
+                            ? (totalAllocatedAmount - sum).toString()
+                            : 0.0.toString();
+                        if (sum > totalAllocatedAmount) {
+                          warningMessage =
+                              "*Sum total of entered amount is greater than total cash available.";
+                          amountExceedingTotalCash = true;
+                        } else {
+                          warningMessage = "";
+                          amountExceedingTotalCash = false;
+                        }
+                        _updateState();
+                      },
+                      decoration: allocatedAmountFieldDecoration(),
                       style: kBodyText,
                     ),
                   ),
@@ -239,6 +330,50 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
         ),
       ],
     );
+  }
+
+  InputDecoration allocatedAmountFieldDecoration() {
+    return InputDecoration(
+        errorMaxLines: 8,
+        errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),
+        disabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(
+            color: Colors.grey,
+          ),
+        ),
+        hintStyle: TextStyle(color: Colors.grey),
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: 10,
+          vertical: 5,
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderSide: BorderSide(
+            color: Colors.red,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: BorderSide(
+            color: Colors.red,
+          ),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(
+            color: Colors.white,
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: BorderSide(
+            color: Colors.white,
+          ),
+        ),
+        prefixIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 2.0),
+          child: Icon(
+            Icons.currency_rupee_rounded,
+            color: Colors.white,
+            size: 18,
+          ),
+        ));
   }
 
   @override
@@ -300,26 +435,38 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                               ],
                             ),
                           ),
-                          // for (var j = 0; j < _stockLister.length; j++)
-                          //   stockLister(
-                          //       _stockLister[j].stockName,
-                          //       _stockLister[j].stockCompanyName,
-                          //       _stockLister[j].allocatedPrice),
-                          ..._stockLister
-                              .map((e) => stockLister(
-                                    e.stockName,
-                                    e.stockCompanyName,
-                                    e.allocatedPrice,
-                                    e.remainingAmount,
-                                    e.stockSecurityId,
-                                  ))
-                              .toList(),
+                          for (var j = 0; j < _stockLister.length; j++)
+                            stockLister(
+                                _stockLister[j].stockName,
+                                _stockLister[j].stockCompanyName,
+                                _stockLister[j].allocatedPrice,
+                                _stockLister[j].remainingAmount,
+                                _stockLister[j].stockSecurityId,
+                                j),
+                          // ..._stockLister
+                          //     .map((e) => stockLister(
+                          //           e.stockName,
+                          //           e.stockCompanyName,
+                          //           e.allocatedPrice,
+                          //           e.remainingAmount,
+                          //           e.stockSecurityId,
+                          //         ))
+                          //     .toList(),
                           // stockLister('HDFCBANK', 'HDFC Bank Ltd', '123'),
                           // stockLister('AXISBANK', 'Axis Bank Ltd', '123'),
                           // stockLister('INDUSINDBANK', 'Indusland Bank Ltd', '123'),
-                          const SizedBox(
-                            height: 30,
-                          ),
+                          // const SizedBox(
+                          //   height: 30,
+                          // ),
+                          if (warningMessage.length != 0)
+                            Container(
+                              margin: EdgeInsets.symmetric(
+                                  vertical: 5, horizontal: 5),
+                              child: Text(
+                                warningMessage,
+                                style: TextStyle(color: Colors.yellowAccent),
+                              ),
+                            ),
                           remainingCash(),
                           const SizedBox(
                             height: 5,
@@ -334,13 +481,37 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                                 horizontal: 10, vertical: 5),
                             child: OutlinedButton(
                               onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        const ReviewPurchasePage(),
-                                  ),
-                                );
+                                if (warningMessage.length == 0) {
+                                  List<Data> listOfAllocatedAmount = [];
+                                  for (var j = 0;
+                                      j < _stockLister.length;
+                                      j++) {
+                                    listOfAllocatedAmount.add(Data(
+                                        symId: _stockLister[j].symId,
+                                        allocatedAmount:
+                                            stockAmountController[j].text));
+                                  }
+                                  ApiDataProvider()
+                                      .updateStockAllocatedAmount(
+                                          UpdateStockAllocatedAmountRequest(
+                                              data: listOfAllocatedAmount))
+                                      .then((value) {
+                                    if (value.message ==
+                                        "allocate amount updated") {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              const ReviewPurchasePage(),
+                                        ),
+                                      );
+                                    } else {
+                                      Fluttertoast.showToast(
+                                          msg:
+                                              "Something went wrong try again");
+                                    }
+                                  });
+                                }
                               },
                               style: OutlinedButton.styleFrom(
                                 padding:
