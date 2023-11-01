@@ -36,17 +36,20 @@ class MainPage extends StatefulWidget {
   final bool enableMenuButton;
   final Function? updateIndex;
   final int goToIndex;
+  final String selectedTicker;
 
-  const MainPage(
-      {super.key,
-      this.data,
-      this.initiallyExpanded = true,
-      this.goT0LadderTab = false,
-      this.updateIndex,
-      this.enableBackButton = true,
-      this.enableMenuButton = true,
-      this.stepSize = 0,
-      this.goToIndex = 0});
+  MainPage({
+    super.key,
+    this.data,
+    this.initiallyExpanded = true,
+    this.goT0LadderTab = false,
+    this.updateIndex,
+    this.enableBackButton = true,
+    this.enableMenuButton = true,
+    this.stepSize = 0,
+    this.goToIndex = 0,
+    this.selectedTicker = "Select ticker",
+  });
 
   final dynamic data;
   @override
@@ -76,6 +79,11 @@ class _MainPageState extends State<MainPage>
     Colors.black38,
   ];
 
+  List<String> activeLadderTickers = ["Select ticker"];
+  String? selectedTickerSimulation;
+
+  bool activeLadderListLoading = true;
+
   late final MainPageModels data;
   Timer? simulationTimmer;
   // bool? tradingStatus;
@@ -92,6 +100,203 @@ class _MainPageState extends State<MainPage>
 
   void getLadderDataRequest(VoidCallback fun) {
     _getLadderDataRequest = fun;
+  }
+
+  void initState() {
+    print("khauf");
+    super.initState();
+    _tabController =
+        TabController(length: 5, vsync: this, initialIndex: widget.goToIndex);
+    selectedTickerSimulation = activeLadderTickers[0];
+    getActiveLadderTickers();
+    _toggleController.addListener(
+      () {
+        if (_toggledOption) {
+          if (mounted) {
+            setState(() {
+              _toggledOption = false;
+            });
+          }
+        } else {
+          if (mounted) {
+            setState(() {
+              _toggledOption = true;
+            });
+          }
+        }
+      },
+    );
+    customInitState();
+  }
+
+  Future<void> tradingStatusDialog(
+    String? msg,
+  ) async {
+    return showDialog(
+      barrierDismissible: false,
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: Colors.transparent,
+          content: Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                20,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  msg!,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                          activateAllLadderDialog(context);
+                        },
+                        child: const Text(
+                          "Activate all ladder",
+                          style: TextStyle(color: Colors.cyan, fontSize: 16),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text(
+                          "Ok",
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> activateAllLadderDialog(BuildContext context) async {
+    return showDialog(
+      barrierDismissible: false,
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: Colors.transparent,
+          content: Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                20,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  "Are you sure you want to activate all ladder ?",
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: TextButton(
+                        onPressed: () {
+                          ApiDataProvider().activateAllLadder().then((value) {
+                            Navigator.pop(context);
+                            Fluttertoast.showToast(msg: value!.msg!);
+                            Navigator.of(context).pushReplacement(
+                                MaterialPageRoute(builder: (context) {
+                              return BottomNavigationbar(
+                                enableBackButton: false,
+                                enableMenuButton: true,
+                                switchIndex: 3,
+                                goToIndex: _tabController.index,
+                              );
+                            }));
+                          });
+                        },
+                        child: const Text(
+                          "Proceed",
+                          style: TextStyle(color: Colors.cyan, fontSize: 16),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text(
+                          "Cancel",
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> getActiveLadderTickers() async {
+    ApiDataProvider().activeLadderList().then((value) {
+      activeLadderTickers += value!.data!;
+      selectedTickerSimulation = activeLadderTickers[
+          activeLadderTickers.indexOf(widget.selectedTicker)];
+      activeLadderListLoading = false;
+      print("test index ${widget.selectedTicker}");
+      _updateState();
+    });
   }
 
   Future<void> simulation(
@@ -281,6 +486,8 @@ class _MainPageState extends State<MainPage>
                     isVisible: false,
                     marketOrder: j.ladMarketOrder ?? false,
                     tradePrice: j.ladInitialPurchasePrice ?? 0.0,
+                    ladCashSpent: j.ladCashSpent ?? "",
+                    ladCashSpentFrom: j.ladCashSpentFrom ?? "",
                   ));
                 }
               }
@@ -340,6 +547,8 @@ class _MainPageState extends State<MainPage>
                     isVisible: false,
                     marketOrder: j.ladMarketOrder ?? false,
                     tradePrice: j.ladInitialPurchasePrice ?? 0.0,
+                    ladCashSpent: j.ladCashSpent ?? "",
+                    ladCashSpentFrom: j.ladCashSpentFrom ?? "",
                   ));
                 }
               }
@@ -412,6 +621,8 @@ class _MainPageState extends State<MainPage>
                 isVisible: false,
                 marketOrder: j.ladMarketOrder ?? false,
                 tradePrice: j.ladInitialPurchasePrice ?? 0.0,
+                ladCashSpent: j.ladCashSpent ?? "",
+                ladCashSpentFrom: j.ladCashSpentFrom ?? "",
               ));
             }
           }
@@ -464,31 +675,6 @@ class _MainPageState extends State<MainPage>
   }
 
   @override
-  void initState() {
-    print("khauf");
-    super.initState();
-    _tabController =
-        TabController(length: 5, vsync: this, initialIndex: widget.goToIndex);
-    _toggleController.addListener(
-      () {
-        if (_toggledOption) {
-          if (mounted) {
-            setState(() {
-              _toggledOption = false;
-            });
-          }
-        } else {
-          if (mounted) {
-            setState(() {
-              _toggledOption = true;
-            });
-          }
-        }
-      },
-    );
-    customInitState();
-  }
-
   Future<void> customInitState() async {
     await getTradingStatus();
     bool ladderLoaded = await initialGetLadderData();
@@ -1230,7 +1416,8 @@ class _MainPageState extends State<MainPage>
   }
 
   Widget increDecreStockPriceBtn() {
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
           "Tick By Tick Simulation",
@@ -1238,55 +1425,89 @@ class _MainPageState extends State<MainPage>
             color: Colors.white70,
           ),
         ),
-        InkWell(
-          splashColor: Colors.amber,
-          onTap: () async {
-            await getSimulationLadderData();
-            await simulation(
-                true,
-                ((ladderlist.first["Data"] as List).first as LadderListModel)
-                    .ladStockName,
-                context);
-            Navigator.of(context).pushReplacement(MaterialPageRoute(
-              builder: (context) {
-                return BottomNavigationbar(
-                  enableBackButton: false,
-                  enableMenuButton: true,
-                  switchIndex: 3,
-                  goToIndex: _tabController.index,
+        SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            Container(
+              child: activeLadderListLoading
+                  ? Container(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      margin: EdgeInsets.symmetric(
+                        horizontal: 10,
+                      ),
+                      child: CircularProgressIndicator())
+                  : DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                      onChanged: (String? value) {
+                        selectedTickerSimulation = value;
+                        _updateState();
+                      },
+                      dropdownColor: Colors.black,
+                      value: selectedTickerSimulation,
+                      items: activeLadderTickers
+                          .map((tickerName) => DropdownMenuItem<String>(
+                                child: Text(tickerName),
+                                value: tickerName,
+                              ))
+                          .toList(),
+                    )),
+              decoration: BoxDecoration(
+                  border: Border.all(color: Colors.white),
+                  borderRadius: BorderRadius.circular(5)),
+              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+              height: 45,
+            ),
+            SizedBox(
+              width: 5,
+            ),
+            InkWell(
+              splashColor: Colors.amber,
+              onTap: () async {
+                await getSimulationLadderData();
+                await simulation(true, selectedTickerSimulation!, context);
+                Navigator.of(context).pushReplacement(MaterialPageRoute(
+                  builder: (context) {
+                    return BottomNavigationbar(
+                      enableBackButton: false,
+                      enableMenuButton: true,
+                      switchIndex: 3,
+                      goToIndex: _tabController.index,
+                      selectedTicker: selectedTickerSimulation!,
+                    );
+                  },
+                ));
+              },
+              child: Icon(
+                Icons.arrow_upward,
+                color: isColor == true ? Colors.cyan : Colors.cyan,
+              ),
+            ),
+            InkWell(
+              splashColor: Colors.amber,
+              onTap: () async {
+                await getSimulationLadderData();
+                await simulation(false, selectedTickerSimulation!, context);
+                Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return BottomNavigationbar(
+                        enableBackButton: false,
+                        enableMenuButton: true,
+                        switchIndex: 3,
+                        goToIndex: _tabController.index,
+                        selectedTicker: selectedTickerSimulation!,
+                      );
+                    },
+                  ),
                 );
               },
-            ));
-          },
-          child: Icon(
-            Icons.arrow_upward,
-            color: isColor == true ? Colors.cyan : Colors.cyan,
-          ),
+              child: Icon(Icons.arrow_downward, color: Colors.cyan),
+            )
+          ],
         ),
-        InkWell(
-          splashColor: Colors.amber,
-          onTap: () async {
-            await getSimulationLadderData();
-            await simulation(
-                false,
-                ((ladderlist.first["Data"] as List).first as LadderListModel)
-                    .ladStockName,
-                context);
-            Navigator.of(context).pushReplacement(
-              MaterialPageRoute(
-                builder: (context) {
-                  return BottomNavigationbar(
-                    enableBackButton: false,
-                    enableMenuButton: true,
-                    switchIndex: 3,
-                    goToIndex: _tabController.index,
-                  );
-                },
-              ),
-            );
-          },
-          child: Icon(Icons.arrow_downward, color: Colors.cyan),
-        )
       ],
     );
   }
@@ -1520,8 +1741,7 @@ class _MainPageState extends State<MainPage>
                                                               });
                                                               if (res?.status ==
                                                                   false) {
-                                                                showCustomAlertDialogFromHelper(
-                                                                    context,
+                                                                tradingStatusDialog(
                                                                     res?.msg ??
                                                                         "");
                                                                 getTradingStatus();
