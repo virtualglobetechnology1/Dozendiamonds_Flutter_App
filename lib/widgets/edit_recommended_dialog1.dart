@@ -9,7 +9,6 @@ import 'package:provider/provider.dart';
 
 import '../Provider/buy_sell_provider.dart';
 import '../models/ladder_list_model.dart';
-import 'bottom_nav_bar.dart';
 import 'line_chart_sample4.dart';
 import 'stockladder1.dart';
 
@@ -36,22 +35,26 @@ class EditRecommendedDialog extends StatefulWidget {
   final int? ladderId;
   final String? ladStatus;
   final String? ladderName;
+  final bool? editLadder;
+  final bool? isMarketOrder;
 
-  const EditRecommendedDialog({
-    Key? key,
-    required this.tE,
-    this.initialPurchasePrice,
-    required this.currentStockPrice,
-    required this.allocatedCash,
-    required this.stockName,
-    this.updateLadder = false,
-    this.minimumPriceForUpdateLadder = 0.0,
-    this.updateLadderList,
-    this.ladderId,
-    this.ladStatus,
-    this.ladderName,
-    required this.symSecurityId,
-  }) : super(key: key);
+  const EditRecommendedDialog(
+      {Key? key,
+      required this.tE,
+      this.initialPurchasePrice,
+      required this.currentStockPrice,
+      required this.allocatedCash,
+      required this.stockName,
+      this.updateLadder = false,
+      this.minimumPriceForUpdateLadder = 0.0,
+      this.updateLadderList,
+      this.ladderId,
+      this.ladStatus,
+      this.ladderName,
+      required this.symSecurityId,
+      required this.editLadder,
+      this.isMarketOrder = false})
+      : super(key: key);
 
   @override
   State<EditRecommendedDialog> createState() => _EditRecommendedDialogState();
@@ -168,6 +171,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     }
     final cP = double.tryParse(widget.currentStockPrice) ?? 0.0;
     if (widget.updateLadder) {
+      print("dfkjkkdjf");
       _defaultBuySellQuantityAdjustmentDone = true;
       minimumPriceEditingContoller.text =
           widget.minimumPriceForUpdateLadder.toStringAsFixed(2);
@@ -322,7 +326,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                         print(":flvadb ifvbasdm");
                         // Navigator.of(context).pop();
                         Navigator.of(context).pop();
-                        if (widget.updateLadder) {
+                        if (widget.updateLadder && widget.editLadder!) {
                           await ApiDataProvider()
                               .updateLadder(
                             UpdateLadderRequest(
@@ -359,6 +363,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                               ladId: widget.ladderId,
                               ladLadderName: widget.ladderName,
                               ladStatus: "",
+                              ladMarketOrder: widget.isMarketOrder,
                             ),
                           )
                               .then((res) {
@@ -469,32 +474,14 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                                   0.0,
                               ladInitialPurchaseCost: _initialPurchaseCost,
                               ladStepSize: _stepSize,
-                              ladMarketOrder: false,
+                              ladMarketOrder: widget.isMarketOrder,
                             ),
                           )
                               .then((res) {
                             print("objectasljdkbgfakd;snf");
                             if (res?.status == true) {
-                              // print("objectasljdkbgfakd;snfs34:");
-                              Navigator.of(context).pop();
-                              Navigator.of(context).pop();
                               Navigator.of(context).pop();
 
-                              print("bsk;ljabgiodbsgf");
-                              Navigator.of(context)
-                                  .pushReplacement(MaterialPageRoute(
-                                builder: (context) => BottomNavigationbar(
-                                  enableBackButton: false,
-                                  enableMenuButton: true,
-                                  switchIndex: 3,
-                                  goToIndex: 4,
-                                ),
-                                // MainPage(
-                                //     enableBackButton: false,
-                                //     enableMenuButton: true,
-                                //     goT0LadderTab: true,
-                                //     stepSize: _stepSize),
-                              ));
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
@@ -877,6 +864,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                   margin: const EdgeInsets.all(5),
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
+                      padding: EdgeInsets.symmetric(horizontal: 7, vertical: 5),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(5),
                       ),
@@ -904,6 +892,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                   margin: const EdgeInsets.all(5),
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
+                      padding: EdgeInsets.symmetric(horizontal: 7, vertical: 5),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(5),
                       ),
@@ -912,12 +901,21 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                       ),
                     ),
                     onPressed: () {
-                      Navigator.pop(context);
+                      Fluttertoast.showToast(
+                          msg: "This feature will unlock soon!");
                     },
-                    child: const Text(
-                      'Req Review',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Color(0xFF0099CC)),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Expanded(
+                          child: const Text(
+                            'Req Review',
+                            // textAlign: TextAlign.center,
+                            style: TextStyle(color: Color(0xFF0099CC)),
+                          ),
+                        ),
+                        Icon(Icons.lock, color: Color(0xFF0099CC), size: 15),
+                      ],
                     ),
                   ),
                 ),
@@ -927,6 +925,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                   margin: const EdgeInsets.all(5),
                   child: ElevatedButton(
                     style: OutlinedButton.styleFrom(
+                      padding: EdgeInsets.symmetric(horizontal: 7, vertical: 5),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(5),
                       ),
