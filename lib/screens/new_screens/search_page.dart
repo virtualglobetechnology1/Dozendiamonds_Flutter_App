@@ -140,9 +140,12 @@ class _SearchPageState extends State<SearchPage> {
     final pref = await SharedPreferences.getInstance();
     await ApiDataProvider()
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
-      regId: pref.getInt("reg_id").toString(),
-      stockList: [_socketProvider!.bankingSectorStockSelectedList[index].symId],
-    ));
+          regId: pref.getInt("reg_id").toString(),
+          stockList: [
+            _socketProvider!.bankingSectorStockSelectedList[index].symId
+          ],
+        ))
+        .then((value) => {getSelectedStockList()});
     setState(() {
       isLoading = false;
     });
@@ -242,6 +245,68 @@ class _SearchPageState extends State<SearchPage> {
     } catch (e) {
       print(e.toString());
     }
+  }
+
+  Future<void> _removeSelectedStock(int symId) async {
+    final pref = await SharedPreferences.getInstance();
+    await ApiDataProvider()
+        .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
+          regId: pref.getInt("reg_id").toString(),
+          stockList: [symId],
+        ))
+        .then((value) => {getSelectedStockList()});
+  }
+
+  List<Widget> _selectedStockTag() {
+    return _selectedStockList.map((selectedStock) {
+      return Container(
+        margin: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+        padding: EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(7),
+          color: Colors.black,
+          border: Border.all(
+            color: Colors.white,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(selectedStock.symSecurityId!),
+            SizedBox(
+              width: 10,
+            ),
+            IconButton(
+                constraints: BoxConstraints(
+                    maxHeight: 35, minHeight: 35, minWidth: 30, maxWidth: 30),
+                padding: EdgeInsets.zero,
+                onPressed: () async {
+                  bool _stockInListExist = false;
+                  int? indexIfExist;
+
+                  List<SectorStockSelectedModel> stockList =
+                      _socketProvider!.bankingSectorStockSelectedList;
+
+                  for (int i = 0; i < stockList.length; i++) {
+                    if (stockList[i].symId == selectedStock.symId) {
+                      _stockInListExist = true;
+                      indexIfExist = i;
+                    }
+                  }
+                  if (_stockInListExist) {
+                    await _deleteStockDraftList(indexIfExist!);
+                  } else {
+                    _removeSelectedStock(selectedStock.symId!);
+                  }
+                },
+                icon: Icon(
+                  Icons.remove_circle_outline,
+                  color: Colors.red,
+                ))
+          ],
+        ),
+      );
+    }).toList();
   }
 
   @override
@@ -457,6 +522,53 @@ class _SearchPageState extends State<SearchPage> {
                             ),
                     ),
             ),
+            // if (_selectedStockList.isNotEmpty) ...[
+            //   Row(
+            //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //     children: [
+            //       Container(
+            //         margin: EdgeInsets.only(left: 20, top: 10),
+            //         alignment: Alignment.centerLeft,
+            //         child: Text(
+            //           'Selected stocks',
+            //           style: TextStyle(color: Colors.cyan, fontSize: 17),
+            //         ),
+            //       ),
+            //       Container(
+            //         margin: EdgeInsets.only(right: 20, top: 10),
+            //         alignment: Alignment.centerLeft,
+            //         child: ElevatedButton(
+            //             onPressed: () async {
+            //               var paneer = await Navigator.push(
+            //                   context,
+            //                   MaterialPageRoute(
+            //                       builder: ((context) =>
+            //                           SelectedStocksPage(updateIndex: () {}))));
+            //               // Navigator.of(context).pop(paneer);
+            //               Navigator.of(context).pop(true);
+            //             },
+            //             style: ElevatedButton.styleFrom(
+            //                 backgroundColor: Colors.cyan,
+            //                 padding: EdgeInsets.zero),
+            //             child: Text('Next',
+            //                 style:
+            //                     TextStyle(color: Colors.white, fontSize: 17))),
+            //       ),
+            //     ],
+            //   ),
+            //   SizedBox(
+            //     height: 5,
+            //   ),
+            //   Container(
+            //     constraints: BoxConstraints(maxHeight: 90),
+            //     width: MediaQuery.of(context).size.width * 0.9,
+            //     child: SingleChildScrollView(
+            //       padding: EdgeInsets.zero,
+            //       scrollDirection: Axis.vertical,
+            //       child: Wrap(children: _selectedStockTag()),
+            //     ),
+            //   )
+            // ],
             if (!isLoading)
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
