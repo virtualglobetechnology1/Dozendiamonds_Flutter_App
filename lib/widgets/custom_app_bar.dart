@@ -121,7 +121,7 @@ class _CustomAppBarState extends State<CustomAppBar> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
-                "₹${getUserAccountDetails?.data?.usrAccuntTca ?? ""}",
+                "₹${getUserAccountDetails?.data?.usrAccuntNva ?? ""}",
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 18,
