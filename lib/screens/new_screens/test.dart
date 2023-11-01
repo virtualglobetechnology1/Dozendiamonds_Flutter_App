@@ -10,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../constants/constants.dart';
 import '../../models/api_models/get_user_stock_draft_request.dart';
 import '../../models/api_models/get_user_stock_draft_response.dart';
 import '../../widgets/nav_drawer.dart';
@@ -314,13 +313,8 @@ class _testPageState extends State<testPage> {
                   }
                   if (_stockInListExist) {
                     await _deleteStockDraftList(indexIfExist!);
-
-                    // getSelectedStockList();
-                    // _updateState();
                   } else {
                     _removeSelectedStock(selectedStock.symId!);
-
-                    // _updateState();
                   }
                 },
                 icon: Icon(
@@ -549,136 +543,151 @@ class _testPageState extends State<testPage> {
                               )
                       ]),
                     ),
-                    if (_selectedStockList.isNotEmpty) ...[
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Container(
-                            margin: EdgeInsets.only(left: 20, top: 10),
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              'Selected stocks',
-                              style:
-                                  TextStyle(color: Colors.cyan, fontSize: 17),
-                            ),
-                          ),
-                          Container(
-                            margin: EdgeInsets.only(right: 20, top: 10),
-                            alignment: Alignment.centerLeft,
-                            child: ElevatedButton(
-                                onPressed: () async {
-                                  var paneer = await Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: ((context) =>
-                                              SelectedStocksPage(
-                                                  updateIndex: () {}))));
-                                  // Navigator.of(context).pop(paneer);
-                                  Navigator.pop(context);
-                                },
-                                style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.cyan,
-                                    padding: EdgeInsets.zero),
-                                child: Text('Next',
-                                    style: TextStyle(
-                                        color: Colors.white, fontSize: 17))),
-                          ),
-                        ],
-                      ),
-                      SizedBox(
-                        height: 5,
-                      ),
-                      Container(
-                        constraints: BoxConstraints(maxHeight: 90),
-                        width: MediaQuery.of(context).size.width * 0.9,
-                        child: SingleChildScrollView(
-                          padding: EdgeInsets.zero,
-                          scrollDirection: Axis.vertical,
-                          child: Wrap(children: _selectedStockTag()),
-                        ),
-                      )
-                    ],
                     if (!isLoading)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          if (currentPage > 1)
-                            Container(
-                              margin:
-                                  const EdgeInsets.only(left: 40, bottom: 0),
-                              child: InkWell(
-                                child: const Icon(
-                                  Icons.keyboard_double_arrow_left_outlined,
-                                  textDirection: TextDirection.rtl,
-                                  color: Colors.blue,
-                                  size: 40,
-                                ),
-                                onTap: () async {
-                                  if (currentPage > 1) {
-                                    currentPage -= 1;
+                      Container(
+                        decoration: BoxDecoration(
+                            border:
+                                Border(top: BorderSide(color: Colors.white))),
+                        child: Column(
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                if (currentPage > 1)
+                                  Container(
+                                    margin: const EdgeInsets.only(
+                                        left: 40, bottom: 0),
+                                    child: InkWell(
+                                      child: const Icon(
+                                        Icons
+                                            .keyboard_double_arrow_left_outlined,
+                                        textDirection: TextDirection.rtl,
+                                        color: Colors.blue,
+                                        size: 40,
+                                      ),
+                                      onTap: () async {
+                                        if (currentPage > 1) {
+                                          currentPage -= 1;
 
-                                    getSelectedStockList();
-                                    // _bseStockNameList(currentPage);
-                                  }
-                                },
-                              ),
-                            )
-                          else
-                            const SizedBox(),
-                          if (_socketProvider(listen: false)
-                                  .bankingSectorStockSelectedList
-                                  .length >=
-                              10)
-                            Container(
-                              margin:
-                                  const EdgeInsets.only(right: 40, bottom: 0),
-                              child: InkWell(
-                                child: const Icon(
-                                  Icons.keyboard_double_arrow_right_outlined,
-                                  color: Colors.blue,
-                                  size: 40,
-                                ),
-                                onTap: () async {
-                                  currentPage += 1;
+                                          getSelectedStockList();
+                                          // _bseStockNameList(currentPage);
+                                        }
+                                      },
+                                    ),
+                                  )
+                                else
+                                  const SizedBox(),
+                                if (_socketProvider(listen: false)
+                                        .bankingSectorStockSelectedList
+                                        .length >=
+                                    10)
+                                  Container(
+                                    margin: const EdgeInsets.only(
+                                        right: 40, bottom: 0),
+                                    child: InkWell(
+                                      child: const Icon(
+                                        Icons
+                                            .keyboard_double_arrow_right_outlined,
+                                        color: Colors.blue,
+                                        size: 40,
+                                      ),
+                                      onTap: () async {
+                                        currentPage += 1;
 
-                                  getSelectedStockList();
-                                  // _bseStockNameList(currentPage);
-                                },
+                                        getSelectedStockList();
+                                        // _bseStockNameList(currentPage);
+                                      },
+                                    ),
+                                  )
+                                else
+                                  const SizedBox()
+                              ],
+                            ),
+                            if (_selectedStockList.isNotEmpty) ...[
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Container(
+                                    margin: EdgeInsets.only(left: 20, top: 1),
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      'Selected stocks',
+                                      style: TextStyle(
+                                          color: Colors.cyan, fontSize: 17),
+                                    ),
+                                  ),
+                                ],
                               ),
-                            )
-                          else
-                            const SizedBox()
-                        ],
+                              SizedBox(
+                                height: 5,
+                              ),
+                              Container(
+                                constraints: BoxConstraints(maxHeight: 90),
+                                width: MediaQuery.of(context).size.width * 0.9,
+                                child: SingleChildScrollView(
+                                  padding: EdgeInsets.zero,
+                                  scrollDirection: Axis.vertical,
+                                  child: Wrap(children: _selectedStockTag()),
+                                ),
+                              ),
+                              Container(
+                                margin: EdgeInsets.only(
+                                    right: 10, top: 5, bottom: 10),
+                                alignment: Alignment.centerRight,
+                                child: ElevatedButton(
+                                    onPressed: () async {
+                                      var paneer = await Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: ((context) =>
+                                                  SelectedStocksPage(
+                                                      updateIndex: () {}))));
+                                      // Navigator.of(context).pop(paneer);
+                                      Navigator.pop(context);
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.cyan,
+                                        padding: EdgeInsets.zero),
+                                    child: Text('Next',
+                                        style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 17))),
+                              ),
+                            ],
+
+                            // Row(
+                            //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            //   children: [
+                            //     Expanded(
+                            //       child: Container(
+                            //         margin: const EdgeInsets.symmetric(
+                            //             horizontal: 130, vertical: 5),
+                            //         child: ElevatedButton(
+                            //           onPressed: () async {
+                            //             await updateSelectedStockList();
+                            //           },
+                            //           style: ElevatedButton.styleFrom(
+                            //               padding: EdgeInsets.symmetric(
+                            //                   horizontal: 40.0, vertical: 20.0),
+                            //               backgroundColor: Colors.blue,
+                            //               shape: RoundedRectangleBorder(
+                            //                   borderRadius: BorderRadius.circular(30.0))),
+                            //           child: const Text(
+                            //             'Continue',
+                            //             style: TextStyle(
+                            //               color: Colors.white,
+                            //               fontSize: 17,
+                            //             ),
+                            //           ),
+                            //         ),
+                            //       ),
+                            //     )
+                            //   ],
+                            // ),
+                          ],
+                        ),
                       ),
-                    // Row(
-                    //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    //   children: [
-                    //     Expanded(
-                    //       child: Container(
-                    //         margin: const EdgeInsets.symmetric(
-                    //             horizontal: 130, vertical: 5),
-                    //         child: ElevatedButton(
-                    //           onPressed: () async {
-                    //             await updateSelectedStockList();
-                    //           },
-                    //           style: ElevatedButton.styleFrom(
-                    //               padding: EdgeInsets.symmetric(
-                    //                   horizontal: 40.0, vertical: 20.0),
-                    //               backgroundColor: Colors.blue,
-                    //               shape: RoundedRectangleBorder(
-                    //                   borderRadius: BorderRadius.circular(30.0))),
-                    //           child: const Text(
-                    //             'Continue',
-                    //             style: TextStyle(
-                    //               color: Colors.white,
-                    //               fontSize: 17,
-                    //             ),
-                    //           ),
-                    //         ),
-                    //       ),
-                    //     )
-                    //   ],
-                    // ),
                   ],
                 ),
               ),
