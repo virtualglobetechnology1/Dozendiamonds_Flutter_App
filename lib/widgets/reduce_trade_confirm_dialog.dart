@@ -184,6 +184,7 @@ class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
                       .then((value) {
                     if (value.status!) {
                       if (!widget.limitOrder!) {
+                        print("paneer");
                         Navigator.pop(context);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
