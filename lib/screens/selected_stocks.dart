@@ -92,7 +92,6 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
               ),
             );
           }
-          print("frametext: ${res[0].stockCurrentPrice ?? ""}");
 
           _selectedSocketSocketProvider(listen: false)
               .updateSectorList(stockListTemp);
