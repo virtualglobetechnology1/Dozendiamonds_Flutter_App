@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:flutter/material.dart';
 
 import '../core/custom_colors_light.dart';
@@ -15,6 +16,7 @@ class AddFunds extends StatefulWidget {
 
 class _AddFundsState extends State<AddFunds> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
+  String totalCashAvailable = "";
 
   void _triggerDrawer() {
     print("object786");
@@ -27,6 +29,26 @@ class _AddFundsState extends State<AddFunds> {
     //   print("object123");
     //   Scaffold.of(context).openDrawer();
     // }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    getTotalCashAvailable();
+  }
+
+  void _updateState() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  Future<void> getTotalCashAvailable() async {
+    ApiDataProvider().totalCashAvailable().then((value) {
+      totalCashAvailable = value.data!.usrAccuntTca!;
+
+      _updateState();
+    });
   }
 
   @override
@@ -75,13 +97,13 @@ class _AddFundsState extends State<AddFunds> {
                         children: [
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: const [
+                            children: [
                               Text(
                                 "Total Cash Available ",
                                 style: TextStyle(fontSize: 18),
                               ),
                               Text(
-                                "₹10,250.00",
+                                totalCashAvailable,
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
