@@ -26,7 +26,7 @@ class SupportAppPage extends StatelessWidget {
       backgroundColor: const Color(0xFF15181F),
       body: Center(
         child: Text(
-          "${title} Page",
+          "$title Page",
           style: TextStyle(
             fontWeight: FontWeight.normal,
             fontSize: 22,
