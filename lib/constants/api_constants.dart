@@ -1,9 +1,9 @@
 class Constants {
   // https://dduat.virtualglobetechnology.com
-  static const baseUrl = "https://dduat.virtualglobetechnology.com/user/";
-  static const baseUrl1 = "https://dduat.virtualglobetechnology.com/stocks/";
+  static const baseUrl = "https://uatdd.virtualglobetechnology.com/user/";
+  static const baseUrl1 = "https://uatdd.virtualglobetechnology.com/stocks/";
   static const baseUrl2 =
-      "https://dduat.virtualglobetechnology.com/ladderRouter/user/";
+      "https://uatdd.virtualglobetechnology.com/ladderRouter/user/";
 
   static const clientID = "DOZEN_DIAMONDS_CLIENT_ID";
   static const secretKey =
