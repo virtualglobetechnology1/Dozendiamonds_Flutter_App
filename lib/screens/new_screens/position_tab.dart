@@ -127,7 +127,9 @@ class _PositionsTabState extends State<PositionsTab> {
   }
 
   Widget positionUI(int index) {
-    activePositionVisible.add(false);
+    if (activePositionVisible.length < getAllPositionResponse!.data!.length) {
+      activePositionVisible.add(false);
+    }
     int? totalPL = getAllPositionResponse?.data?[index].posTtlPL;
     return InkWell(
       onTap: () {
@@ -178,7 +180,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           text: "Total P&L:",
                         ),
                         TextSpan(
-                          text: " ${totalPL}",
+                          text: " $totalPL",
                           style: TextStyle(
                             fontSize: 20,
                             color: totalPL == 0 ? Colors.white : Colors.green,
@@ -200,7 +202,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           text: "Total P&L:",
                         ),
                         TextSpan(
-                          text: " { ${totalPL} }",
+                          text: " { $totalPL }",
                           style: const TextStyle(
                             fontSize: 20,
                             color: Colors.red,
