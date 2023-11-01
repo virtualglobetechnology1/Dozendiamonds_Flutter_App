@@ -15,14 +15,17 @@ class BottomNavigationbar extends StatefulWidget {
   final int goToIndex;
   final Function? updateIndex;
   final bool initiallyExpanded;
-  const BottomNavigationbar(
-      {super.key,
-      this.switchIndex,
-      this.enableBackButton = false,
-      this.enableMenuButton = true,
-      this.goToIndex = 0,
-      this.updateIndex,
-      this.initiallyExpanded = true});
+  final String selectedTicker;
+  const BottomNavigationbar({
+    super.key,
+    this.switchIndex,
+    this.enableBackButton = false,
+    this.enableMenuButton = true,
+    this.goToIndex = 0,
+    this.updateIndex,
+    this.initiallyExpanded = true,
+    this.selectedTicker = "Select ticker",
+  });
 
   @override
   State<BottomNavigationbar> createState() => _BottomNavigationbarState();
@@ -48,6 +51,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
           updateIndex: _onItemTapped,
           goToIndex: widget.goToIndex,
           initiallyExpanded: widget.initiallyExpanded,
+          selectedTicker: widget.selectedTicker,
         )
         // FinalPage(
         //   updateIndex: _onItemTapped,
