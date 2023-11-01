@@ -1,6 +1,12 @@
 import 'dart:convert';
 
 import 'package:dozen_diamond/di/app_modules.dart';
+import 'package:dozen_diamond/models/api_models/activate_all_ladder_response.dart';
+import 'package:dozen_diamond/models/api_models/active_ladder_list_response.dart';
+import 'package:dozen_diamond/models/api_models/actual_vs_computed_alpha_request.dart';
+import 'package:dozen_diamond/models/api_models/all_selected_stock_ladder_exist_response.dart';
+import 'package:dozen_diamond/models/api_models/all_trade_analytics_csv_response.dart';
+import 'package:dozen_diamond/models/api_models/alpha_gain_analysis_response.dart';
 import 'package:dozen_diamond/models/api_models/close_order_request.dart';
 import 'package:dozen_diamond/models/api_models/close_order_response.dart';
 import 'package:dozen_diamond/models/api_models/close_position_request.dart';
@@ -12,21 +18,38 @@ import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_requ
 import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_response.dart';
 import 'package:dozen_diamond/models/api_models/login_user_request.dart';
 import 'package:dozen_diamond/models/api_models/login_user_response.dart';
+import 'package:dozen_diamond/models/api_models/profit_vs_price_analytics_csv_request.dart';
+import 'package:dozen_diamond/models/api_models/profit_vs_price_analytics_csv_response.dart';
 import 'package:dozen_diamond/models/api_models/replicate_trade_request.dart';
 import 'package:dozen_diamond/models/api_models/replicate_trade_response.dart';
+import 'package:dozen_diamond/models/api_models/settled_closest_trade_csv_request.dart';
+import 'package:dozen_diamond/models/api_models/settled_closest_trade_csv_response.dart';
+import 'package:dozen_diamond/models/api_models/settled_trade_table_request.dart';
+import 'package:dozen_diamond/models/api_models/settled_trade_table_response.dart';
 import 'package:dozen_diamond/models/api_models/start_trading_request.dart';
 import 'package:dozen_diamond/models/api_models/trade_analytics_price_value_graph_request.dart';
 import 'package:dozen_diamond/models/api_models/trade_analytics_price_value_graph_response.dart';
 import 'package:dozen_diamond/models/api_models/trade_analytics_stocks_response.dart';
+import 'package:dozen_diamond/models/api_models/unsettled_closest_buy_csv_request.dart';
+import 'package:dozen_diamond/models/api_models/unsettled_closest_buy_csv_response.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../constants/api_constants.dart';
 import '../models/api_models/activity_csv_response.dart';
+import '../models/api_models/actual_vs_computed_alpha_csv_request.dart';
+import '../models/api_models/actual_vs_computed_alpha_csv_response.dart';
+import '../models/api_models/actual_vs_computed_alpha_response.dart';
 import '../models/api_models/add_rebalance_stock_request.dart';
 import '../models/api_models/add_rebalance_stock_response.dart';
 import '../models/api_models/add_user_stocks_draft_Response.dart';
 import '../models/api_models/add_user_stocks_draft_request.dart';
+import '../models/api_models/all_trade_analytics_csv_request.dart';
+import '../models/api_models/all_trade_analytics_request.dart';
+import '../models/api_models/all_trade_analytics_response.dart';
+import '../models/api_models/alpha_gain_analysis_request.dart';
+import '../models/api_models/alpha_gain_csv_request.dart';
+import '../models/api_models/alpha_gain_csv_response.dart';
 import '../models/api_models/create_ladder_request.dart';
 import '../models/api_models/create_ladder_response.dart';
 import '../models/api_models/create_stock_ladder_list_request.dart';
@@ -82,10 +105,15 @@ import '../models/api_models/reset_password_link_request.dart';
 import '../models/api_models/simulate_stock_reponse.dart';
 import '../models/api_models/simulate_stock_request.dart';
 import '../models/api_models/start_trading_response.dart';
+import '../models/api_models/total_cash_available_response.dart';
 import '../models/api_models/total_position_trade_action_request.dart';
 import '../models/api_models/total_position_trade_action_response.dart';
+import '../models/api_models/trade_analytics_unsettled_buy_table_request.dart';
+import '../models/api_models/trade_analytics_unsettled_buy_table_response.dart';
 import '../models/api_models/update_ladder_request.dart';
 import '../models/api_models/update_ladder_response.dart';
+import '../models/api_models/update_stock_allocated_amount_request.dart';
+import '../models/api_models/update_stock_allocated_amount_response.dart';
 import '../models/api_models/verify_email_otp_request.dart';
 import '../models/api_models/verify_email_otp_response.dart';
 import '../models/api_models/verify_email_request.dart';
@@ -192,7 +220,7 @@ class ApiDataProvider {
         return LoginUserResponse.fromJson(apiResponse);
       }
     } catch (e) {
-      print("hello world${e}");
+      print("hello world$e");
       return LoginUserResponse(
         data: [],
         message: e.toString(),
@@ -1273,6 +1301,33 @@ class ApiDataProvider {
     }
   }
 
+  Future<ActivateAllLadderResponse?> activateAllLadder() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl2$userId/ladders/activate-all");
+
+        var response = await http.put(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("Activate all ladder: ${response.body}");
+        if (response.statusCode == 200) {
+          return ActivateAllLadderResponse.fromJson(jsonDecode(response.body));
+        } else {
+          return ActivateAllLadderResponse(
+              msg: "Something went wrong", status: false);
+        }
+      }
+    } catch (e) {
+      return ActivateAllLadderResponse(
+          msg: "Something went wrong", status: false);
+    }
+  }
+
   Future<GetNewUserActivityResponse?> getNewUserActivity() async {
     try {
       var accessToken = await _generateToken();
@@ -1580,6 +1635,127 @@ class ApiDataProvider {
     }
   }
 
+  Future<SettledClosestTradeCsvResponse> settledClosestTradeCsvRequest(
+      SettledClosestTradeCsvRequest stockName) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var payload = json.encode(stockName.toJson());
+        var url = Uri.parse(
+            "$baseUrl$userId/stock/analytic-table/settled/downloadCSV");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print(
+            "Closest settled trade : ${response.statusCode} \n body: ${response.body}");
+        if (response.statusCode == 200) {
+          return SettledClosestTradeCsvResponse.fromJson(
+              jsonDecode(response.body));
+        } else if (response.statusCode == 400) {
+          return SettledClosestTradeCsvResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<UnsettledClosestBuyCsvResponse> unsettledClosestBuysCsvRequest(
+      UnsettledClosestBuyCsvRequest stockName) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var payload = json.encode(stockName.toJson());
+        var url = Uri.parse(
+            "$baseUrl$userId/stock/analytic-table/unsettled/downloadCSV");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print(
+            "Unsettled closest buy : ${response.statusCode} \n body: ${response.body}");
+        if (response.statusCode == 200) {
+          return UnsettledClosestBuyCsvResponse.fromJson(
+              jsonDecode(response.body));
+        } else if (response.statusCode == 400) {
+          return UnsettledClosestBuyCsvResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<UpdateStockAllocatedAmountResponse> updateStockAllocatedAmount(
+      UpdateStockAllocatedAmountRequest stockData) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var payload = json.encode(stockData.toJson());
+        var url = Uri.parse("$baseUrl$userId/updateStockAllowcatedAmount");
+        var response = await http.put(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print(
+            "Update stock allocated amount : $payload \n body: ${response.body}");
+        if (response.statusCode == 200) {
+          return UpdateStockAllocatedAmountResponse.fromJson(
+              jsonDecode(response.body));
+        } else if (response.statusCode == 400) {
+          return UpdateStockAllocatedAmountResponse(
+              message: "Something went wrong", status: false);
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<AllTradeAnalyticsResponse> allTradeAnalyticsTable(
+      AllTradeAnalyticsRequest stockData) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var payload = json.encode(stockData.toJson());
+        var url =
+            Uri.parse("$baseUrl$userId/stock/analytic-table/allTradeList");
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print(
+            "All trade analytics : ${response.statusCode} \n body: ${response.body}");
+        if (response.statusCode == 200) {
+          return AllTradeAnalyticsResponse.fromJson(jsonDecode(response.body));
+        } else {
+          return AllTradeAnalyticsResponse(
+              data: [], msg: "Something went wrong", status: false);
+        }
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   Future<TotalPositionTradeActionResponse> totalPositionTradeAction(
       TotalPositionTradeActionRequest totalPositionTradeAction) async {
     try {
@@ -1611,6 +1787,399 @@ class ApiDataProvider {
       }
     } catch (e) {
       rethrow;
+    }
+  }
+
+  Future<TotalCashAvailableResponse> totalCashAvailable() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/useraccounttcavalues");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print(
+            "Total cash available: ${response.statusCode} \n body: ${response.body}");
+        if (response.statusCode == 200) {
+          return TotalCashAvailableResponse.fromJson(jsonDecode(response.body));
+        } else if (response.statusCode == 400) {
+          dynamic apiResponse = jsonDecode(response.body);
+          return TotalCashAvailableResponse(
+            data: null,
+            status: apiResponse['status'],
+          );
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<TradeAnalyticsUnsettledBuyTableResponse?>
+      tradeAnalyticsUnsettledBuyTable(
+          TradeAnalyticsUnsettledBuyTableRequest stockData,
+          bool recentSorting) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return TradeAnalyticsUnsettledBuyTableResponse(
+            msg: appModule.dataStrings.genericError, status: false);
+      } else {
+        final userId = await getUserID();
+        var url;
+        if (recentSorting) {
+          url = Uri.parse("$baseUrl$userId/stock/analytic-table?sort=recent");
+        } else {
+          url = Uri.parse("$baseUrl$userId/stock/analytic-table");
+        }
+        var payload = jsonEncode(stockData.toJson());
+        print("Trade analytics table: $url");
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          print("Trade analytics table: $apiResponse");
+          return TradeAnalyticsUnsettledBuyTableResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return TradeAnalyticsUnsettledBuyTableResponse(
+          msg: e.toString(), status: false);
+    }
+    return null;
+  }
+
+  Future<AllTradeAnalyticsCsvResponse?> allTradeAnalyticsCsv(
+      AllTradeAnalyticsCsvRequest stockData) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return AllTradeAnalyticsCsvResponse(
+            msg: appModule.dataStrings.genericError, status: false);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse(
+            "$baseUrl$userId/stock/analytic-table/allTradeList/downloadcsv");
+
+        var payload = jsonEncode(stockData.toJson());
+        print("All trade table csv: $payload");
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          print("All trade table csv: $apiResponse");
+          return AllTradeAnalyticsCsvResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return AllTradeAnalyticsCsvResponse(msg: e.toString(), status: false);
+    }
+    return null;
+  }
+
+  Future<ProfitVsPriceAnalyticsCsvResponse?> profitVsPriceAnalyticsCsv(
+      ProfitVsPriceAnalyticsCsvRequest stockData) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return ProfitVsPriceAnalyticsCsvResponse(
+            msg: appModule.dataStrings.genericError, status: false);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/stock/analytics/downloadCsv");
+
+        var payload = jsonEncode(stockData.toJson());
+        print("Profit vs price csv body: $payload");
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          print("Profit vs price csv response: $apiResponse");
+          return ProfitVsPriceAnalyticsCsvResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return ProfitVsPriceAnalyticsCsvResponse(
+          msg: e.toString(), status: false);
+    }
+    return null;
+  }
+
+  Future<ActualVsComputedAlphaCsvResponse?> actualVsComputedAlphaCsv(
+      ActualVsComputedAlphaCsvRequest stockData) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return ActualVsComputedAlphaCsvResponse(
+            msg: appModule.dataStrings.genericError, status: false);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse(
+            "$baseUrl$userId/stock/analytics/actual-vs-compute/downloadcsv");
+
+        var payload = jsonEncode(stockData.toJson());
+        print("Actual vs computed csv body: $payload");
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          print("Actual vs computed csv response: $apiResponse");
+          return ActualVsComputedAlphaCsvResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return ActualVsComputedAlphaCsvResponse(msg: e.toString(), status: false);
+    }
+    return null;
+  }
+
+  Future<AlphaGainCsvResponse?> alphaGainCsv(
+      AlphaGainCsvRequest stockData) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return AlphaGainCsvResponse(
+            msg: appModule.dataStrings.genericError, status: false);
+      } else {
+        final userId = await getUserID();
+        var url =
+            Uri.parse("$baseUrl$userId/stock/analytics/alpha-gain/downloadcsv");
+
+        var payload = jsonEncode(stockData.toJson());
+        print("Alpha gain csv body: $payload");
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          print("Alpha gain csv response: $apiResponse");
+          return AlphaGainCsvResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return AlphaGainCsvResponse(msg: e.toString(), status: false);
+    }
+    return null;
+  }
+
+  Future<ActualVscomputedAlphaResponse?> actualVsCalculatedAlpha(
+      ActualVscomputedAlphaRequest stockData) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return ActualVscomputedAlphaResponse(
+            msg: appModule.dataStrings.genericError, status: false, data: []);
+      } else {
+        final userId = await getUserID();
+        var url =
+            Uri.parse("$baseUrl$userId/stock/analytics/actual-vs-compute");
+
+        var payload = jsonEncode(stockData.toJson());
+        print(" body: $payload");
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          print("Actual vs computed alpha response: $apiResponse");
+          return ActualVscomputedAlphaResponse.fromJson(apiResponse);
+        } else {
+          return ActualVscomputedAlphaResponse(
+              data: [], status: false, msg: "Something went wrong");
+        }
+      }
+    } catch (e) {
+      return ActualVscomputedAlphaResponse(
+          msg: e.toString(), status: false, data: []);
+    }
+  }
+
+  Future<AlphaGainAnalysisResponse?> alphaGainAnalysis(
+      AlphaGainAnalysisRequest stockData) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return AlphaGainAnalysisResponse(
+            msg: appModule.dataStrings.genericError, status: false, data: []);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/stock/analytics/alpha-gain");
+
+        var payload = jsonEncode(stockData.toJson());
+        print("alpha gain body: $payload");
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          print("alpha gain response: $apiResponse");
+          return AlphaGainAnalysisResponse.fromJson(apiResponse);
+        } else {
+          return AlphaGainAnalysisResponse(
+              msg: appModule.dataStrings.genericError, status: false, data: []);
+        }
+      }
+    } catch (e) {
+      return AlphaGainAnalysisResponse(
+          msg: e.toString(), status: false, data: []);
+    }
+  }
+
+  Future<ActiveLadderListResponse?> activeLadderList() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return ActiveLadderListResponse(
+            msg: appModule.dataStrings.genericError, status: false);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl2$userId/ladder/active-list");
+
+        var response = await http.get(
+          url,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          print("Trade analytics table: $apiResponse");
+          return ActiveLadderListResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return ActiveLadderListResponse(msg: e.toString(), status: false);
+    }
+    return null;
+  }
+
+  Future<AllSelectedStockLadderExistResponse?> allStockLadderExist() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return AllSelectedStockLadderExistResponse(
+            msg: appModule.dataStrings.genericError, status: false);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl2$userId/ladder/isAllStockLadExist");
+
+        var response = await http.get(
+          url,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          print("All selected stock ladder exist: $apiResponse");
+          return AllSelectedStockLadderExistResponse.fromJson(apiResponse);
+        } else {
+          return AllSelectedStockLadderExistResponse(
+              isAllSelectedStockLadExist: false,
+              msg: "something went wrong",
+              status: false);
+        }
+      }
+    } catch (e) {
+      return AllSelectedStockLadderExistResponse(
+          msg: e.toString(), status: false);
+    }
+  }
+
+  Future<SettledTradeTableResponse?> settledTradeTable(
+      SettledTradeTableRequest stockData, bool recentSorting) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return SettledTradeTableResponse(
+            msg: appModule.dataStrings.genericError, status: false);
+      } else {
+        final userId = await getUserID();
+        var url;
+        if (recentSorting) {
+          url = Uri.parse(
+              "$baseUrl$userId/stock/analytic-table/settled?sort=recent");
+        } else {
+          url = Uri.parse("$baseUrl$userId/stock/analytic-table/settled");
+        }
+        var payload = jsonEncode(stockData.toJson());
+        print("Trade analytics settled table: $payload");
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          print("Trade analytics settled table: $apiResponse");
+          return SettledTradeTableResponse.fromJson(apiResponse);
+        } else {
+          return SettledTradeTableResponse(
+              msg: "Something went wrong", status: false, data: []);
+        }
+      }
+    } catch (e) {
+      return SettledTradeTableResponse(
+          msg: e.toString(), status: false, data: []);
     }
   }
 
