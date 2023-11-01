@@ -1,6 +1,6 @@
 import 'package:dozen_diamond/components/helper.dart';
-import 'package:dozen_diamond/screens/analytics_stockvalue_price.dart';
 import 'package:dozen_diamond/screens/new_screens/support_app_page.dart';
+import 'package:dozen_diamond/screens/select_analysis_type.dart';
 import 'package:dozen_diamond/screens/wallet.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -153,7 +153,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     Navigator.of(context).pop();
                     Navigator.of(context).push(MaterialPageRoute(
                       builder: (context) {
-                        return AnalyticsStockValuePrice();
+                        return SelectAnalysisType();
                       },
                     ));
                   },
