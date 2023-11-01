@@ -2,9 +2,8 @@ import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/Provider/dataProvider.dart';
 import 'package:dozen_diamond/screens/new_screens/search_page.dart';
 import 'package:dozen_diamond/screens/new_screens/test.dart';
-import 'package:dozen_diamond/screens/selected_stocks.dart';
-import 'package:dozen_diamond/widgets/filter_dialog_box.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,7 +16,6 @@ import '../../models/api_models/get_stock_name_list_request.dart';
 import '../../models/api_models/get_user_stock_draft_request.dart';
 import '../../models/api_models/get_user_stock_draft_response.dart';
 import '../../models/sector_stock_selected_model.dart';
-import '../../widgets/autowithdrawdialog2.dart';
 import '../../widgets/custom_home_app_bar.dart';
 import '../../widgets/nav_drawer.dart';
 
@@ -123,13 +121,13 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
     setState(() {
       isLoading = true;
     });
-
     final pref = await SharedPreferences.getInstance();
     await ApiDataProvider()
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
       regId: pref.getInt("reg_id").toString(),
       stockList: [_socketProvider!.bankingSectorStockSelectedList[index].symId],
     ));
+
     setState(() {
       isLoading = false;
     });
@@ -174,11 +172,6 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
         .then((res) {
       print("truck${res?.length}");
       try {
-        if (mounted) {
-          setState(() {
-            isLoading = false;
-          });
-        }
         final List<SectorStockSelectedModel> stockListTemp = [];
         for (var i = 0; i < res!.length; i++) {
           bool _isSelected = false;
@@ -212,6 +205,11 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
           // _socketProvider(listen: false).emitStock();
           _socketProvider?.emitStock();
           // _updateState();
+          if (mounted) {
+            setState(() {
+              isLoading = false;
+            });
+          }
         });
       } catch (e) {
         print(e.toString());
@@ -338,24 +336,40 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
                           color: Colors.transparent,
                           child: ListTile(
                             dense: true,
-                            trailing: const Icon(
-                              Icons.arrow_forward_ios_rounded,
-                              color: Colors.white,
+                            trailing: Icon(
+                              e == 'Select stocks by sector'
+                                  ? Icons.arrow_forward_ios_rounded
+                                  : Icons.lock,
+                              color: e != 'Select stocks by sector'
+                                  ? Colors.grey
+                                  : Colors.white,
                               size: 18,
                             ),
                             title: Text(
                               e,
-                              style: const TextStyle(
-                                  color: Colors.white, fontSize: 16),
+                              style: TextStyle(
+                                  color: e != 'Select stocks by sector'
+                                      ? Colors.grey
+                                      : Colors.white,
+                                  fontSize: 16),
                             ),
                             onTap: () async {
-                              if (e == "Select Individual Stocks") {
-                                Navigator.of(context).pop();
+                              if (e != 'Select stocks by sector') {
+                                Fluttertoast.showToast(
+                                    msg: 'This feature will unlock soon!');
+                                // Navigator.of(context).pop();
                               } else {
                                 Navigator.pop(context);
-                                showDialog(
-                                    context: context,
-                                    builder: (ctx) => sectorListDialogBox());
+                                if (sectorWiseStockList.isEmpty) {
+                                  _sectorWiseStock();
+                                  showDialog(
+                                      context: context,
+                                      builder: (ctx) => sectorListDialogBox());
+                                } else {
+                                  showDialog(
+                                      context: context,
+                                      builder: (ctx) => sectorListDialogBox());
+                                }
 
                                 // var testpanda = await showDialog(
                                 //   context: context,
@@ -438,7 +452,7 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
               ],
             ),
             Flexible(
-              child: isLoading
+              child: sectorWiseStockList.isEmpty
                   ? const Center(
                       child: CircularProgressIndicator(
                         color: Colors.white,
@@ -614,6 +628,7 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
                           ));
                           if (res == true) {
                             // getStockList(currentPage);
+                            print('valor');
                             getSelectedStockList();
                           }
                         },
