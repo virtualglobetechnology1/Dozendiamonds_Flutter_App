@@ -351,7 +351,10 @@ class _TradesTabState extends State<TradesTab> {
               )
             : ListView.separated(
                 itemBuilder: (context, index) {
-                  tradeActionVisible.add(false);
+                  if (tradeActionVisible.length <
+                      getAllExecutedTradeListResponse!.data!.length) {
+                    tradeActionVisible.add(false);
+                  }
                   return InkWell(
                     splashColor: Colors.transparent,
                     onTap: () {
