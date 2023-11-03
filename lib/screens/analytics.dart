@@ -87,45 +87,45 @@ class _AnalyticsState extends State<Analytics> {
   ];
   TradeAnalyticsTimeDropdown? selectedTimeForAllTrade;
 
-  List<String> sortOption = ['Trade number', 'Price', '#Bought', 'Cost'];
+  List<String> sortOption = ['#', 'Price', '#Buy', 'Gain'];
   List<String> orderByOption = [
     'Highest to lowest',
     'Lowest to highest',
   ];
 
   List<SortToggleButton> unsettledBuyTableTitle = [
-    SortToggleButton(0, 'Trade number', true, true),
+    SortToggleButton(0, '#', true, true),
     SortToggleButton(1, 'Price', false, false),
-    SortToggleButton(2, '#Bought', false, false),
-    SortToggleButton(3, 'Cost', false, false),
+    SortToggleButton(2, '#Buy', false, false),
+    SortToggleButton(3, 'Gain', false, false),
   ];
   List<SortToggleButton> unsettledBuyRecentTableTitle = [
-    SortToggleButton(0, 'Trade number', true, true),
+    SortToggleButton(0, '#', true, true),
     SortToggleButton(1, 'Price', false, false),
-    SortToggleButton(2, '#Bought', false, false),
-    SortToggleButton(3, 'Cost', false, false),
+    SortToggleButton(2, '#Buy', false, false),
+    SortToggleButton(3, 'Gain', false, false),
   ];
   List<SortToggleButton> settledTradeTableTitle = [
-    SortToggleButton(0, 'Purchase price', true, true),
-    SortToggleButton(1, 'Sell price', false, false),
+    SortToggleButton(0, 'Purchase pr', true, true),
+    SortToggleButton(1, 'Sell pr', false, false),
     SortToggleButton(2, '#Shares', false, false),
     SortToggleButton(3, 'Profit', false, false),
-    SortToggleButton(4, 'Puchase date', false, false),
+    SortToggleButton(4, 'Date', false, false),
   ];
   List<SortToggleButton> settledTradeRecentTableTitle = [
-    SortToggleButton(0, 'Purchase price', true, true),
-    SortToggleButton(1, 'Sell price', false, false),
+    SortToggleButton(0, 'Purchase pr', true, true),
+    SortToggleButton(1, 'Sell pr', false, false),
     SortToggleButton(2, '#Shares', false, false),
     SortToggleButton(3, 'Profit', false, false),
-    SortToggleButton(4, 'Puchase date', false, false),
+    SortToggleButton(4, 'Date', false, false),
   ];
   List<SortToggleButton> allTradeTableTitle = [
-    SortToggleButton(0, 'Trade number', false, true),
-    SortToggleButton(1, '#Bought', false, false),
+    SortToggleButton(0, '#', true, true),
+    SortToggleButton(1, '#Buy', false, false),
     SortToggleButton(2, 'Price', false, false),
-    SortToggleButton(3, 'Cost/Gain', false, false),
+    SortToggleButton(3, 'Gain', false, false),
     SortToggleButton(4, 'Profit', false, false),
-    SortToggleButton(5, 'Puchase date', true, false),
+    SortToggleButton(5, 'Date', true, false),
   ];
 
   settledTradeModel.SettledTradeTableResponse? settledTrade;
@@ -160,7 +160,10 @@ class _AnalyticsState extends State<Analytics> {
     _selectedTimePeriod = timePeriodOptions[0];
     selectedTimeForAllTrade = timePeriodOptionsForAllTrade[0];
     _selectedAnalysisType = widget.userSelectedAnalysis;
-    warningMessage = "Please select duration";
+    if (_selectedAnalysisType!.itemId == 1 ||
+        _selectedAnalysisType!.itemId == 6) {
+      warningMessage = "Please select duration";
+    }
     getSelectedAnalysisData();
     // getSelectedStockList();
   }
@@ -505,6 +508,7 @@ class _AnalyticsState extends State<Analytics> {
   }
 
   Widget unsettledBuyTableWidget() {
+    print("mat ${unsettledBuy!.data!.isNotEmpty}");
     return Container(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -624,7 +628,8 @@ class _AnalyticsState extends State<Analytics> {
                                             padding: EdgeInsets.symmetric(
                                                 vertical: 5, horizontal: 5),
                                             child: Text(
-                                              tableData.price!,
+                                              amountToInrFormat(double.parse(
+                                                  tableData.price!)),
                                               textAlign: TextAlign.center,
                                             )),
                                         Container(
@@ -637,10 +642,21 @@ class _AnalyticsState extends State<Analytics> {
                                         Container(
                                             padding: EdgeInsets.symmetric(
                                                 vertical: 5, horizontal: 5),
-                                            child: Text(
-                                              tableData.cost!,
-                                              textAlign: TextAlign.center,
-                                            )),
+                                            child: double.parse(
+                                                        tableData.gain!) >
+                                                    0
+                                                ? Text(
+                                                    amountToInrFormat(
+                                                        double.parse(
+                                                            tableData.gain!)),
+                                                    textAlign: TextAlign.center,
+                                                  )
+                                                : Text(
+                                                    "{ ${amountToInrFormat(double.parse(tableData.gain!))} }",
+                                                    textAlign: TextAlign.center,
+                                                    style: TextStyle(
+                                                        color: Colors.orange),
+                                                  )),
                                       ],
                                       decoration: BoxDecoration(
                                           border: Border(
@@ -661,7 +677,7 @@ class _AnalyticsState extends State<Analytics> {
             children: [
               Text('Settled buy profit'),
               Text(
-                '${double.parse(unsettledBuy!.settledBuyProfit!) > 0 ? "+" : ""} ${unsettledBuy!.settledBuyProfit!}',
+                '${double.parse(unsettledBuy!.settledBuyProfit!) > 0 ? "+" : ""} ${amountToInrFormat(double.parse(unsettledBuy!.settledBuyProfit!))}',
                 style: TextStyle(
                   color: double.parse(unsettledBuy!.settledBuyProfit!) > 0
                       ? Colors.green
@@ -677,7 +693,8 @@ class _AnalyticsState extends State<Analytics> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Unsettled cash'),
-              Text(unsettledBuy!.unsettledCash!),
+              Text(amountToInrFormat(
+                  double.parse(unsettledBuy!.unsettledCash!))),
             ],
           ),
           SizedBox(
@@ -697,7 +714,8 @@ class _AnalyticsState extends State<Analytics> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Average unsettled cost'),
-              Text(unsettledBuy!.averageUnsettledCost!),
+              Text(amountToInrFormat(
+                  double.parse(unsettledBuy!.averageUnsettledCost!))),
             ],
           ),
         ],
@@ -833,7 +851,8 @@ class _AnalyticsState extends State<Analytics> {
                                             padding: EdgeInsets.symmetric(
                                                 vertical: 5, horizontal: 5),
                                             child: Text(
-                                              tableData.price!,
+                                              amountToInrFormat(double.parse(
+                                                  tableData.price!)),
                                               textAlign: TextAlign.center,
                                             )),
                                         Container(
@@ -846,10 +865,21 @@ class _AnalyticsState extends State<Analytics> {
                                         Container(
                                             padding: EdgeInsets.symmetric(
                                                 vertical: 5, horizontal: 5),
-                                            child: Text(
-                                              tableData.cost!,
-                                              textAlign: TextAlign.center,
-                                            )),
+                                            child: double.parse(
+                                                        tableData.gain!) >
+                                                    0
+                                                ? Text(
+                                                    amountToInrFormat(
+                                                        double.parse(
+                                                            tableData.gain!)),
+                                                    textAlign: TextAlign.center,
+                                                  )
+                                                : Text(
+                                                    "{ ${amountToInrFormat(double.parse(tableData.gain!))} }",
+                                                    textAlign: TextAlign.center,
+                                                    style: TextStyle(
+                                                        color: Colors.orange),
+                                                  )),
                                       ],
                                       decoration: BoxDecoration(
                                           border: Border(
@@ -870,7 +900,7 @@ class _AnalyticsState extends State<Analytics> {
             children: [
               Text('Settled buy profit'),
               Text(
-                '${double.parse(unsettledBuyRecent!.settledBuyProfit!) > 0 ? "+" : ""} ${unsettledBuyRecent!.settledBuyProfit!}',
+                '${double.parse(unsettledBuyRecent!.settledBuyProfit!) > 0 ? "+" : ""} ${amountToInrFormat(double.parse(unsettledBuyRecent!.settledBuyProfit!))}',
                 style: TextStyle(
                   color: double.parse(unsettledBuyRecent!.settledBuyProfit!) > 0
                       ? Colors.green
@@ -886,7 +916,8 @@ class _AnalyticsState extends State<Analytics> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Unsettled cash'),
-              Text(unsettledBuyRecent!.unsettledCash!),
+              Text(amountToInrFormat(
+                  double.parse(unsettledBuyRecent!.unsettledCash!))),
             ],
           ),
           SizedBox(
@@ -906,7 +937,8 @@ class _AnalyticsState extends State<Analytics> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Average unsettled cost'),
-              Text(unsettledBuyRecent!.averageUnsettledCost!),
+              Text(amountToInrFormat(
+                  double.parse(unsettledBuyRecent!.averageUnsettledCost!))),
             ],
           ),
         ],
@@ -1019,14 +1051,16 @@ class _AnalyticsState extends State<Analytics> {
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
                                       child: Text(
-                                        tableData.purchasePrice.toString(),
+                                        amountToInrFormat(double.parse(
+                                            tableData.purchasePrice!)),
                                         textAlign: TextAlign.center,
                                       )),
                                   Container(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
                                       child: Text(
-                                        tableData.salePrice!,
+                                        amountToInrFormat(
+                                            double.parse(tableData.salePrice!)),
                                         textAlign: TextAlign.center,
                                       )),
                                   Container(
@@ -1039,19 +1073,26 @@ class _AnalyticsState extends State<Analytics> {
                                   Container(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
-                                      child: Text(
-                                        tableData.profit!,
-                                        textAlign: TextAlign.center,
-                                      )),
+                                      child: double.parse(tableData.profit!) >=
+                                              0
+                                          ? Text(
+                                              amountToInrFormat(double.parse(
+                                                  tableData.profit!)),
+                                              textAlign: TextAlign.center,
+                                            )
+                                          : Text(
+                                              "{ ${amountToInrFormat(double.parse(tableData.profit!))} }",
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                  color: Colors.orange),
+                                            )),
                                   Container(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
-                                      child: FittedBox(
-                                        child: Text(
-                                          formatUtcToLocalDate(
-                                              tableData.purchaseDate!)!,
-                                          textAlign: TextAlign.center,
-                                        ),
+                                      child: Text(
+                                        formatUtcToLocalDate(
+                                            tableData.purchaseDate!)!,
+                                        textAlign: TextAlign.center,
                                       )),
                                 ],
                                 decoration: BoxDecoration(
@@ -1074,7 +1115,7 @@ class _AnalyticsState extends State<Analytics> {
                 // style: TextStyle(color: Colors.white),
               ),
               Text(
-                '+ ${double.parse(settledTrade!.data![0].profit!) * settledTrade!.data!.length}',
+                '+ ${amountToInrFormat(double.parse(settledTrade!.totalProfit!))}',
                 style: TextStyle(color: Colors.green),
               ),
             ],
@@ -1195,31 +1236,61 @@ class _AnalyticsState extends State<Analytics> {
                                         Container(
                                             padding: EdgeInsets.symmetric(
                                                 vertical: 5, horizontal: 5),
+                                            child: tableData.bought! >= 0
+                                                ? Text(
+                                                    tableData.bought.toString(),
+                                                    textAlign: TextAlign.center,
+                                                  )
+                                                : Text(
+                                                    "{ ${tableData.bought!} }",
+                                                    textAlign: TextAlign.center,
+                                                    style: TextStyle(
+                                                        color: Colors.orange),
+                                                  )),
+                                        Container(
+                                            padding: EdgeInsets.symmetric(
+                                                vertical: 5, horizontal: 5),
                                             child: Text(
-                                              tableData.bought.toString(),
+                                              amountToInrFormat(double.parse(
+                                                  tableData.price!)),
                                               textAlign: TextAlign.center,
                                             )),
                                         Container(
                                             padding: EdgeInsets.symmetric(
                                                 vertical: 5, horizontal: 5),
-                                            child: Text(
-                                              tableData.price!,
-                                              textAlign: TextAlign.center,
-                                            )),
+                                            child: double.parse(
+                                                        tableData.cost!) >=
+                                                    0
+                                                ? Text(
+                                                    amountToInrFormat(
+                                                        double.parse(
+                                                            tableData.cost!)),
+                                                    textAlign: TextAlign.center,
+                                                  )
+                                                : Text(
+                                                    "{ ${amountToInrFormat(double.parse(tableData.cost!))} }",
+                                                    textAlign: TextAlign.center,
+                                                    style: TextStyle(
+                                                        color: Colors.orange),
+                                                  )),
                                         Container(
                                             padding: EdgeInsets.symmetric(
                                                 vertical: 5, horizontal: 5),
-                                            child: Text(
-                                              tableData.cost.toString(),
-                                              textAlign: TextAlign.center,
-                                            )),
-                                        Container(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 5, horizontal: 5),
-                                            child: Text(
-                                              tableData.profit!,
-                                              textAlign: TextAlign.center,
-                                            )),
+                                            child: double.parse(
+                                                        tableData.profit!) >=
+                                                    0
+                                                ? Text(
+                                                    amountToInrFormat(
+                                                        double.parse(
+                                                            tableData.profit!)),
+                                                    textAlign: TextAlign.center,
+                                                  )
+                                                : Text(
+                                                    "{ ${amountToInrFormat(double.parse(tableData.profit!))} }",
+                                                    textAlign: TextAlign.center,
+                                                    style: TextStyle(
+                                                        color: Colors.orange),
+                                                  )),
                                         Container(
                                             padding: EdgeInsets.symmetric(
                                                 vertical: 5, horizontal: 5),
@@ -1706,14 +1777,16 @@ class _AnalyticsState extends State<Analytics> {
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
                                       child: Text(
-                                        tableData.purchasePrice.toString(),
+                                        amountToInrFormat(double.parse(
+                                            tableData.purchasePrice!)),
                                         textAlign: TextAlign.center,
                                       )),
                                   Container(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
                                       child: Text(
-                                        tableData.salePrice!,
+                                        amountToInrFormat(
+                                            double.parse(tableData.salePrice!)),
                                         textAlign: TextAlign.center,
                                       )),
                                   Container(
@@ -1726,19 +1799,25 @@ class _AnalyticsState extends State<Analytics> {
                                   Container(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
-                                      child: Text(
-                                        tableData.profit!,
-                                        textAlign: TextAlign.center,
-                                      )),
+                                      child: double.parse(tableData.profit!) > 0
+                                          ? Text(
+                                              amountToInrFormat(double.parse(
+                                                  tableData.profit!)),
+                                              textAlign: TextAlign.center,
+                                            )
+                                          : Text(
+                                              "{ ${amountToInrFormat(double.parse(tableData.profit!))} }",
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                  color: Colors.orange),
+                                            )),
                                   Container(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
-                                      child: FittedBox(
-                                        child: Text(
-                                          formatUtcToLocalDate(
-                                              tableData.purchaseDate!)!,
-                                          textAlign: TextAlign.center,
-                                        ),
+                                      child: Text(
+                                        formatUtcToLocalDate(
+                                            tableData.purchaseDate!)!,
+                                        textAlign: TextAlign.center,
                                       )),
                                 ],
                                 decoration: BoxDecoration(
@@ -1761,7 +1840,7 @@ class _AnalyticsState extends State<Analytics> {
                 // style: TextStyle(color: Colors.white),
               ),
               Text(
-                '+ ${double.parse(settledTradeRecent!.data![0].profit!) * settledTradeRecent!.data!.length}',
+                '+ ${amountToInrFormat(double.parse(settledTradeRecent!.totalProfit!))}',
                 style: TextStyle(color: Colors.green),
               ),
             ],
@@ -1891,7 +1970,6 @@ class _AnalyticsState extends State<Analytics> {
                 List<LineTooltipItem> tooltipData = [];
 
                 for (int i = 0; i < value.length; i++) {
-                  print("jjj: ${value[i].bar.color}");
                   if (i == value.length - 1) {
                     tooltipData
                         .add(LineTooltipItem("", TextStyle(fontSize: 0)));
@@ -2193,10 +2271,12 @@ class _AnalyticsState extends State<Analytics> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        Text(
-                          "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                          style: TextStyle(
-                            fontSize: 20,
+                        Expanded(
+                          child: Text(
+                            "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                            style: TextStyle(
+                              fontSize: 20,
+                            ),
                           ),
                         ),
                       ],
@@ -2414,23 +2494,41 @@ class _AnalyticsState extends State<Analytics> {
         .then((value) {
       if (value!.status!) {
         graphData = value.data!;
-        for (var graphData in value.data!) {
-          hiddenGraphData.add(FlSpot(
-              double.parse(graphData.price!), double.parse(graphData.profit!)));
+
+        for (var i = 0; i < value.data!.length; i++) {
+          hiddenGraphData.add(FlSpot(double.parse(value.data![i].price!),
+              double.parse(value.data![i].profit!)));
           selectedGraphData.add(LineChartBarData(
             spots: [
-              FlSpot(double.parse(graphData.price!),
-                  double.parse(graphData.profit!))
+              FlSpot(double.parse(value.data![i].price!),
+                  double.parse(value.data![i].profit!))
             ],
             color: Color.fromARGB(255, 0, 145, 255),
             dotData: FlDotData(
               getDotPainter: (p0, p1, p2, p3) {
-                if (graphData.type == 'BUY') {
-                  return FlDotCirclePainter(
-                      color: Color.fromARGB(255, 0, 255, 34));
-                } else if (graphData.type == 'SELL') {
-                  return FlDotCirclePainter(
-                      color: const Color.fromARGB(255, 255, 0, 0));
+                print('j $i');
+                if (value.data![i].type == 'BUY') {
+                  if (i == 0) {
+                    return FlDotCrossPainter(
+                        color: Color.fromARGB(255, 0, 255, 34), size: 12);
+                  } else if (i == value.data!.length - 1) {
+                    return FlDotSquarePainter(
+                        color: Color.fromARGB(255, 0, 255, 34), size: 8);
+                  } else {
+                    return FlDotCirclePainter(
+                        color: Color.fromARGB(255, 0, 255, 34));
+                  }
+                } else if (value.data![i].type == 'SELL') {
+                  if (i == 0) {
+                    return FlDotCrossPainter(
+                        color: const Color.fromARGB(255, 255, 0, 0), size: 12);
+                  } else if (i == value.data!.length - 1) {
+                    return FlDotSquarePainter(
+                        color: const Color.fromARGB(255, 255, 0, 0), size: 8);
+                  } else {
+                    return FlDotCirclePainter(
+                        color: const Color.fromARGB(255, 255, 0, 0));
+                  }
                 }
                 return FlDotCirclePainter(color: Colors.yellow);
               },
@@ -2446,11 +2544,28 @@ class _AnalyticsState extends State<Analytics> {
                 if (p0.x == double.parse(graphData[i].price!) &&
                     p0.y == double.parse(graphData[i].profit!)) {
                   if (graphData[i].type == 'BUY') {
-                    return FlDotCirclePainter(
-                        color: Color.fromARGB(255, 0, 255, 34));
+                    if (i == 0) {
+                      return FlDotCrossPainter(
+                          color: Color.fromARGB(255, 0, 255, 34), size: 12);
+                    } else if (i == graphData.length - 1) {
+                      return FlDotSquarePainter(
+                          color: Color.fromARGB(255, 0, 255, 34), size: 8);
+                    } else {
+                      return FlDotCirclePainter(
+                          color: Color.fromARGB(255, 0, 255, 34));
+                    }
                   } else if (graphData[i].type == 'SELL') {
-                    return FlDotCirclePainter(
-                        color: const Color.fromARGB(255, 255, 0, 0));
+                    if (i == 0) {
+                      return FlDotCrossPainter(
+                          color: const Color.fromARGB(255, 255, 0, 0),
+                          size: 12);
+                    } else if (i == graphData.length - 1) {
+                      return FlDotSquarePainter(
+                          color: const Color.fromARGB(255, 255, 0, 0), size: 8);
+                    } else {
+                      return FlDotCirclePainter(
+                          color: const Color.fromARGB(255, 255, 0, 0));
+                    }
                   }
                 }
               }
@@ -2513,7 +2628,8 @@ class _AnalyticsState extends State<Analytics> {
     DateTime unFormatedUtcTime =
         new DateFormat("dd/MM/yyyy").parse(utcTime!, true);
     DateTime formatedUtcTime = DateTime.parse(unFormatedUtcTime.toString());
-    DateFormat outputFormat = DateFormat('dd-MM-yyyy');
+    DateFormat outputFormat = DateFormat('dd-MM-yy');
+
     String localTime =
         outputFormat.format(formatedUtcTime.toLocal()); // UTC to local time
     return localTime;
@@ -2659,6 +2775,10 @@ class _AnalyticsState extends State<Analytics> {
     return localTime;
   }
 
+  String amountToInrFormat(double amount) {
+    return NumberFormat.currency(locale: 'en_IN', symbol: "").format(amount);
+  }
+
   void sortUnsettledBuys(int titleIndex, bool increasingOrder) {
     if (unsettledBuy != null && unsettledBuy!.data!.isNotEmpty) {
       switch (titleIndex) {
@@ -2702,10 +2822,10 @@ class _AnalyticsState extends State<Analytics> {
           {
             if (increasingOrder) {
               unsettledBuy!.data!.sort((a, b) =>
-                  double.parse(a.cost!).compareTo(double.parse(b.cost!)));
+                  double.parse(a.gain!).compareTo(double.parse(b.gain!)));
             } else {
               unsettledBuy!.data!.sort((a, b) =>
-                  double.parse(b.cost!).compareTo(double.parse(a.cost!)));
+                  double.parse(b.gain!).compareTo(double.parse(a.gain!)));
             }
             _updateState();
             break;
@@ -2757,10 +2877,10 @@ class _AnalyticsState extends State<Analytics> {
           {
             if (increasingOrder) {
               unsettledBuyRecent!.data!.sort((a, b) =>
-                  double.parse(a.cost!).compareTo(double.parse(b.cost!)));
+                  double.parse(a.gain!).compareTo(double.parse(b.gain!)));
             } else {
               unsettledBuyRecent!.data!.sort((a, b) =>
-                  double.parse(b.cost!).compareTo(double.parse(a.cost!)));
+                  double.parse(b.gain!).compareTo(double.parse(a.gain!)));
             }
             _updateState();
             break;
