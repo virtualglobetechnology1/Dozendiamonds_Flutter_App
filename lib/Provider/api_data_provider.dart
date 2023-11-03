@@ -1852,6 +1852,9 @@ class ApiDataProvider {
           dynamic apiResponse = jsonDecode(response.body);
           print("Trade analytics table: $apiResponse");
           return TradeAnalyticsUnsettledBuyTableResponse.fromJson(apiResponse);
+        } else {
+          return TradeAnalyticsUnsettledBuyTableResponse(
+              data: [], msg: "No data found", status: false);
         }
       }
     } catch (e) {
