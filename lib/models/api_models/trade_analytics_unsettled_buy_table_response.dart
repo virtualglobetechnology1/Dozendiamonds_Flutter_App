@@ -51,16 +51,16 @@ class Data {
   String? price;
   int? bought;
   String? type;
-  String? cost;
+  String? gain;
 
-  Data({this.tradeNumber, this.price, this.bought, this.type, this.cost});
+  Data({this.tradeNumber, this.price, this.bought, this.type, this.gain});
 
   Data.fromJson(Map<String, dynamic> json) {
     tradeNumber = json['trade_number'];
     price = json['price'];
     bought = json['bought'];
     type = json['type'];
-    cost = json['cost'];
+    gain = json['gain'];
   }
 
   Map<String, dynamic> toJson() {
@@ -69,7 +69,7 @@ class Data {
     data['price'] = this.price;
     data['bought'] = this.bought;
     data['type'] = this.type;
-    data['cost'] = this.cost;
+    data['gain'] = this.gain;
     return data;
   }
 }
