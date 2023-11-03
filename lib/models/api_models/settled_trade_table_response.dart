@@ -1,9 +1,11 @@
 class SettledTradeTableResponse {
   List<Data>? data;
+  String? totalProfit;
   String? msg;
   bool? status;
 
-  SettledTradeTableResponse({this.data, this.msg, this.status});
+  SettledTradeTableResponse(
+      {this.data, this.totalProfit, this.msg, this.status});
 
   SettledTradeTableResponse.fromJson(Map<String, dynamic> json) {
     if (json['data'] != null) {
@@ -12,6 +14,7 @@ class SettledTradeTableResponse {
         data!.add(new Data.fromJson(v));
       });
     }
+    totalProfit = json['total_profit'];
     msg = json['msg'];
     status = json['status'];
   }
@@ -21,6 +24,7 @@ class SettledTradeTableResponse {
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
+    data['total_profit'] = this.totalProfit;
     data['msg'] = this.msg;
     data['status'] = this.status;
     return data;
@@ -28,6 +32,7 @@ class SettledTradeTableResponse {
 }
 
 class Data {
+  int? tradeNumber;
   String? purchasePrice;
   String? salePrice;
   int? shares;
@@ -36,7 +41,8 @@ class Data {
   String? purchaseDate;
 
   Data(
-      {this.purchasePrice,
+      {this.tradeNumber,
+      this.purchasePrice,
       this.salePrice,
       this.shares,
       this.type,
@@ -44,6 +50,7 @@ class Data {
       this.purchaseDate});
 
   Data.fromJson(Map<String, dynamic> json) {
+    tradeNumber = json['trade_number'];
     purchasePrice = json['purchase_price'];
     salePrice = json['sale_price'];
     shares = json['shares'];
@@ -54,6 +61,7 @@ class Data {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['trade_number'] = this.tradeNumber;
     data['purchase_price'] = this.purchasePrice;
     data['sale_price'] = this.salePrice;
     data['shares'] = this.shares;
