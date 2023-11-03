@@ -154,7 +154,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               ),
               Icon(
                 Icons.arrow_forward_ios,
-                color: Colors.white,
+                color: Colors.blue,
                 size: 15,
               )
             ],
