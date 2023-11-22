@@ -152,7 +152,7 @@ class _OrdersTabState extends State<OrdersTab> {
                             enableBackButton: false,
                             enableMenuButton: true,
                             switchIndex: 3,
-                            goToIndex: 1,
+                            goToIndex: 2,
                           ),
                         ));
                       },

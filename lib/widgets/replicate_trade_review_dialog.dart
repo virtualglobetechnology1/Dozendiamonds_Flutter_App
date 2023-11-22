@@ -210,7 +210,7 @@ class _ReplicateTradeReviewDialogState
                           enableBackButton: false,
                           enableMenuButton: true,
                           switchIndex: 3,
-                          goToIndex: 1,
+                          goToIndex: 2,
                         ),
                       ));
                     } else {

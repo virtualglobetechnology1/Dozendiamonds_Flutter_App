@@ -1170,10 +1170,8 @@ class _LadderTabState extends State<LadderTab> {
                                                               as LadderListModel)
                                                           .ladderId)
                                                       .then((response) {
-                                                    String dialogMessage = response
-                                                            .status!
-                                                        ? "Are you sure you want to deactivate the ladder\nAll your stocks would be sold\n\n*Current Price: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).currentPrice}"
-                                                        : "Are you sure you want to deactivate the ladder ?";
+                                                    String dialogMessage =
+                                                        "Are you sure you want to deactivate the ladder ?";
                                                     showCustomAlertDialogFromHelper(
                                                         context, dialogMessage,
                                                         () async {

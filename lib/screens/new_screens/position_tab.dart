@@ -86,7 +86,7 @@ class _PositionsTabState extends State<PositionsTab> {
                               enableBackButton: false,
                               enableMenuButton: true,
                               switchIndex: 3,
-                              goToIndex: 2,
+                              goToIndex: 3,
                             ),
                           ));
                         },
@@ -217,6 +217,22 @@ class _PositionsTabState extends State<PositionsTab> {
                       ),
                     ),
                   ),
+            Text(
+              "Average purchase cost: ${getAllPositionResponse?.data?[index].averagePurchaseCost}",
+              style: TextStyle(
+                fontSize: 20,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Current price: ${getAllPositionResponse?.data?[index].currentPrice}",
+              style: TextStyle(
+                fontSize: 20,
+                color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
             Visibility(
                 visible: activePositionVisible[index],
                 child: Row(

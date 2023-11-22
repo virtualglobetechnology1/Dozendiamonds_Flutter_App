@@ -197,7 +197,7 @@ class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
                             enableBackButton: false,
                             enableMenuButton: true,
                             switchIndex: 3,
-                            goToIndex: 0,
+                            goToIndex: 1,
                           ),
                         ));
                       } else {
@@ -213,7 +213,7 @@ class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
                             enableBackButton: false,
                             enableMenuButton: true,
                             switchIndex: 3,
-                            goToIndex: 1,
+                            goToIndex: 2,
                           ),
                         ));
                       }
