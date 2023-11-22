@@ -424,6 +424,9 @@ class _MainPageState extends State<MainPage>
   final List<Tab> _tabs = [
     Tab(
         child: Container(
+            margin: const EdgeInsets.all(10), child: const Text("Ladders"))),
+    Tab(
+        child: Container(
             margin: const EdgeInsets.all(10), child: const Text("Trades"))),
     Tab(
         child: Container(
@@ -434,9 +437,6 @@ class _MainPageState extends State<MainPage>
     Tab(
         child: Container(
             margin: const EdgeInsets.all(10), child: const Text("Activities"))),
-    Tab(
-        child: Container(
-            margin: const EdgeInsets.all(10), child: const Text("Ladders"))),
   ];
 
   late TabController _tabController;
@@ -674,7 +674,6 @@ class _MainPageState extends State<MainPage>
     print("nitship is");
   }
 
-  @override
   Future<void> customInitState() async {
     await getTradingStatus();
     bool ladderLoaded = await initialGetLadderData();
@@ -1544,8 +1543,6 @@ class _MainPageState extends State<MainPage>
         break;
     }
     globalStateProvider ??= Provider.of<GLobalStateProvider>(context);
-    print("context12: ");
-    // customInitState();
     return DefaultTabController(
       length: 5,
       child: Scaffold(
@@ -1605,7 +1602,7 @@ class _MainPageState extends State<MainPage>
                               child: increDecreStockPriceBtn(),
                             ),
                           ],
-                          _tabController.index == 0
+                          _tabController.index == 1
                               ? Expanded(
                                   child: Container(
                                     margin: const EdgeInsets.only(right: 20),
@@ -1644,7 +1641,7 @@ class _MainPageState extends State<MainPage>
                                     ),
                                   ),
                                 )
-                              : _tabController.index == 4
+                              : _tabController.index == 0
                                   ? Expanded(
                                       child: Container(
                                         margin:
@@ -1793,14 +1790,16 @@ class _MainPageState extends State<MainPage>
                         physics: NeverScrollableScrollPhysics(),
                         dragStartBehavior: DragStartBehavior.down,
                         children: [
-                          TradesTab(toggleReturnPrice: _toggledOption),
-                          const OrdersTab(),
-                          const PositionsTab(),
-                          const ActivityTab(),
                           LadderTab(
                               initiallyExpanded: widget.initiallyExpanded,
                               ladderlist: ladderlist1,
                               ladderDataRequest: getLadderDataRequest),
+                          TradesTab(toggleReturnPrice: _toggledOption),
+                          const OrdersTab(),
+
+                          const PositionsTab(),
+                          const ActivityTab(),
+
                           // const FavoriteTab()
                         ],
                       ),
