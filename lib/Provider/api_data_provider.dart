@@ -467,10 +467,15 @@ class ApiDataProvider {
             Constants.authorizationHeaderKeyName: accessToken,
           },
         );
-        print("object786$payload");
+        print("Delete stock draft ${response.body}");
+
         if (response.statusCode == 200) {
           final apiResponse = json.decode(response.body);
           return DeleteUserStocksDraftResponse.fromJson(apiResponse);
+        } else if (response.statusCode == 400) {
+          final apiResponse = json.decode(response.body);
+          return DeleteUserStocksDraftResponse(
+              error: true, message: apiResponse["message"]);
         }
       }
     } catch (e) {
@@ -1861,7 +1866,6 @@ class ApiDataProvider {
       return TradeAnalyticsUnsettledBuyTableResponse(
           msg: e.toString(), status: false);
     }
-    return null;
   }
 
   Future<AllTradeAnalyticsCsvResponse?> allTradeAnalyticsCsv(
@@ -1887,9 +1891,9 @@ class ApiDataProvider {
           },
         );
 
+        print("All trade table csv: ${response.body}");
         if (response.statusCode == 200) {
           dynamic apiResponse = jsonDecode(response.body);
-          print("All trade table csv: $apiResponse");
           return AllTradeAnalyticsCsvResponse.fromJson(apiResponse);
         }
       }
