@@ -4,6 +4,7 @@ import 'package:dozen_diamond/models/api_models/delete_user_stocks_draft_request
 import 'package:flutter/material.dart';
 
 import 'package:dozen_diamond/widgets/nav_drawer.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -123,13 +124,17 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
       ))
           .then((res) {
         try {
-          if (mounted) {
-            setState(() {
-              isLoading = false;
-            });
+          if (!res!.error!) {
+            if (mounted) {
+              setState(() {
+                isLoading = false;
+              });
+            }
+            _selectedSocketSocketProvider(listen: false).clearList();
+            _getStockDraftList();
+          } else {
+            Fluttertoast.showToast(msg: res.message!);
           }
-          _selectedSocketSocketProvider(listen: false).clearList();
-          _getStockDraftList();
         } catch (e) {
           print(e.toString());
         }

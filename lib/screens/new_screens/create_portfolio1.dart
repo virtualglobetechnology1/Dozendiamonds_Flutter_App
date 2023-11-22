@@ -116,8 +116,9 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
     super.dispose();
   }
 
-  Future<void> _deleteStockDraftList(int index) async {
+  Future<bool> _deleteStockDraftList(int index) async {
     // List<int> stockIdList = [];
+    bool stockDelete = false;
     setState(() {
       isLoading = true;
     });
@@ -126,11 +127,20 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
       regId: pref.getInt("reg_id").toString(),
       stockList: [_socketProvider!.bankingSectorStockSelectedList[index].symId],
-    ));
+    ))
+        .then((res) {
+      setState(() {
+        isLoading = false;
+      });
 
-    setState(() {
-      isLoading = false;
+      if (!res!.error!) {
+        stockDelete = true;
+      } else {
+        Fluttertoast.showToast(msg: res.message!);
+      }
     });
+
+    return stockDelete;
   }
 
   void _sectorWiseStock() async {
@@ -829,11 +839,12 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
                                                       .isSelected
                                                   ? IconButton(
                                                       onPressed: () async {
-                                                        _socketProviderWithoutListener!
-                                                            .updateSelectedStock(
-                                                                index, false);
-                                                        await _deleteStockDraftList(
-                                                            index);
+                                                        if (await _deleteStockDraftList(
+                                                            index)) {
+                                                          _socketProviderWithoutListener!
+                                                              .updateSelectedStock(
+                                                                  index, false);
+                                                        }
                                                       },
                                                       icon: Icon(
                                                         Icons

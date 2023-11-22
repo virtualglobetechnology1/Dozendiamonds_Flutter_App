@@ -7,6 +7,7 @@ import 'package:dozen_diamond/models/sector_stock_selected_model.dart';
 import 'package:dozen_diamond/screens/selected_stocks.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -68,17 +69,20 @@ class _testPageState extends State<testPage> {
     final pref = await SharedPreferences.getInstance();
     await ApiDataProvider()
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
-          regId: pref.getInt("reg_id").toString(),
-          stockList: [symId],
-        ))
-        .then((value) => {getSelectedStockList()});
+      regId: pref.getInt("reg_id").toString(),
+      stockList: [symId],
+    ))
+        .then((value) {
+      if (!value!.error!) {
+        getSelectedStockList();
+      } else {
+        Fluttertoast.showToast(msg: value.message!);
+      }
+    });
   }
 
-  Future<void> _deleteStockDraftList(int index) async {
-    // List<int> stockIdList = [];
-    // setState(() {
-    //   isLoading = true;
-    // });
+  Future<bool> _deleteStockDraftList(int index) async {
+    bool deleteStock = false;
 
     final pref = await SharedPreferences.getInstance();
     await ApiDataProvider()
@@ -91,12 +95,15 @@ class _testPageState extends State<testPage> {
       ],
     ))
         .then((value) {
-      getSelectedStockList();
-      _socketProvider(listen: false).updateSelectedStock(index, false);
+      if (!value!.error!) {
+        getSelectedStockList();
+        _socketProvider(listen: false).updateSelectedStock(index, false);
+        deleteStock = true;
+      } else {
+        Fluttertoast.showToast(msg: value.message!);
+      }
     });
-    // setState(() {
-    //   isLoading = false;
-    // });
+    return deleteStock;
   }
 
   Future<void> getSelectedStockList() async {
@@ -497,15 +504,16 @@ class _testPageState extends State<testPage> {
                                                         ? IconButton(
                                                             onPressed:
                                                                 () async {
-                                                              _socketProvider(
-                                                                      listen:
-                                                                          false)
-                                                                  .updateSelectedStock(
-                                                                      index,
-                                                                      false);
-                                                              await _deleteStockDraftList(
-                                                                  index);
-                                                              getSelectedStockList();
+                                                              if (await _deleteStockDraftList(
+                                                                  index)) {
+                                                                _socketProvider(
+                                                                        listen:
+                                                                            false)
+                                                                    .updateSelectedStock(
+                                                                        index,
+                                                                        false);
+                                                                getSelectedStockList();
+                                                              }
                                                             },
                                                             icon: Icon(
                                                               Icons
@@ -637,7 +645,7 @@ class _testPageState extends State<testPage> {
                                 alignment: Alignment.centerRight,
                                 child: ElevatedButton(
                                     onPressed: () async {
-                                      var paneer = await Navigator.push(
+                                      await Navigator.push(
                                           context,
                                           MaterialPageRoute(
                                               builder: ((context) =>
