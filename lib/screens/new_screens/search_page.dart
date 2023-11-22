@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/components/helper.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -131,8 +132,9 @@ class _SearchPageState extends State<SearchPage> {
     });
   }
 
-  Future<void> _deleteStockDraftList(int index) async {
+  Future<bool> _deleteStockDraftList(int index) async {
     // List<int> stockIdList = [];
+    bool deleteStock = false;
     setState(() {
       isLoading = true;
     });
@@ -140,15 +142,21 @@ class _SearchPageState extends State<SearchPage> {
     final pref = await SharedPreferences.getInstance();
     await ApiDataProvider()
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
-          regId: pref.getInt("reg_id").toString(),
-          stockList: [
-            _socketProvider!.bankingSectorStockSelectedList[index].symId
-          ],
-        ))
-        .then((value) => {getSelectedStockList()});
+      regId: pref.getInt("reg_id").toString(),
+      stockList: [_socketProvider!.bankingSectorStockSelectedList[index].symId],
+    ))
+        .then((value) {
+      if (!value!.error!) {
+        getSelectedStockList();
+        deleteStock = true;
+      } else {
+        Fluttertoast.showToast(msg: value.message!);
+      }
+    });
     setState(() {
       isLoading = false;
     });
+    return deleteStock;
   }
 
   Future<void> searchingStocKByName(int pageNumber, {String query = ""}) async {
@@ -487,11 +495,12 @@ class _SearchPageState extends State<SearchPage> {
                                                 .isSelected
                                             ? IconButton(
                                                 onPressed: () async {
-                                                  _socketProviderWithoutListener!
-                                                      .updateSelectedStock(
-                                                          index, false);
-                                                  await _deleteStockDraftList(
-                                                      index);
+                                                  if (await _deleteStockDraftList(
+                                                      index)) {
+                                                    _socketProviderWithoutListener!
+                                                        .updateSelectedStock(
+                                                            index, false);
+                                                  }
                                                 },
                                                 icon: Icon(
                                                   Icons.remove_circle_outline,
