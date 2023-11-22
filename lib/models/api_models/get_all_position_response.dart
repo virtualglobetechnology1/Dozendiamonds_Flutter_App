@@ -1,72 +1,3 @@
-// class GetAllPositionResponse {
-//   bool? status;
-//   String? msg;
-//   List<Data>? data;
-
-//   GetAllPositionResponse({this.status, this.msg, this.data});
-
-//   GetAllPositionResponse.fromJson(Map<String, dynamic> json) {
-//     status = json['status'];
-//     msg = json['msg'];
-//     if (json['data'] != null) {
-//       data = <Data>[];
-//       json['data'].forEach((v) {
-//         data!.add(new Data.fromJson(v));
-//       });
-//     }
-//   }
-
-//   Map<String, dynamic> toJson() {
-//     final Map<String, dynamic> data = new Map<String, dynamic>();
-//     data['status'] = this.status;
-//     data['msg'] = this.msg;
-//     if (this.data != null) {
-//       data['data'] = this.data!.map((v) => v.toJson()).toList();
-//     }
-//     return data;
-//   }
-// }
-
-// class Data {
-//   int? posId;
-//   int? posTotalBuyQty;
-//   String? posStockName;
-//   int? userId;
-//   int? posTtlPL;posTtlPL
-//   String? createdAt;
-//   String? updatedAt;
-
-//   Data(
-//       {this.posId,
-//       this.posTotalBuyQty,
-//       this.posStockName,
-//       this.userId,
-//       this.posTtlPL,
-//       this.createdAt,
-//       this.updatedAt});
-
-//   Data.fromJson(Map<String, dynamic> json) {
-//     posId = json['pos_id'];
-//     posTotalBuyQty = json['pos_total_buy_qty'];
-//     posStockName = json['pos_stock_name'];
-//     userId = json['user_id'];
-//     posTtlPL = json['pos_ttl_p_l'];
-//     createdAt = json['createdAt'];
-//     updatedAt = json['updatedAt'];
-//   }
-
-//   Map<String, dynamic> toJson() {
-//     final Map<String, dynamic> data = new Map<String, dynamic>();
-//     data['pos_id'] = this.posId;
-//     data['pos_total_buy_qty'] = this.posTotalBuyQty;
-//     data['pos_stock_name'] = this.posStockName;
-//     data['user_id'] = this.userId;
-//     data['pos_ttl_p_l'] = this.posTtlPL;
-//     data['createdAt'] = this.createdAt;
-//     data['updatedAt'] = this.updatedAt;
-//     return data;
-//   }
-// }
 class GetAllPositionResponse {
   bool? status;
   String? msg;
@@ -107,6 +38,8 @@ class Data {
   String? updatedAt;
   int? posTtlPL;
   int? totalReturn;
+  String? averagePurchaseCost;
+  String? currentPrice;
 
   Data(
       {this.posId,
@@ -118,7 +51,9 @@ class Data {
       this.createdAt,
       this.updatedAt,
       this.posTtlPL,
-      this.totalReturn});
+      this.totalReturn,
+      this.averagePurchaseCost,
+      this.currentPrice});
 
   Data.fromJson(Map<String, dynamic> json) {
     posId = json['pos_id'];
@@ -131,6 +66,8 @@ class Data {
     updatedAt = json['updatedAt'];
     posTtlPL = json['pos_ttl_p_l'];
     totalReturn = json['total_return'];
+    averagePurchaseCost = json['average_purchase_cost'];
+    currentPrice = json['current_price'];
   }
 
   Map<String, dynamic> toJson() {
@@ -145,6 +82,8 @@ class Data {
     data['updatedAt'] = this.updatedAt;
     data['pos_ttl_p_l'] = this.posTtlPL;
     data['total_return'] = this.totalReturn;
+    data['average_purchase_cost'] = this.averagePurchaseCost;
+    data['current_price'] = this.currentPrice;
     return data;
   }
 }
