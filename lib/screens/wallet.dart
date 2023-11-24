@@ -56,7 +56,7 @@ class _WalletState extends State<Wallet> {
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
                           const Text(
-                            "Availabe Balance",
+                            "Availabe Cash",
                             style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.w200,
