@@ -2512,8 +2512,8 @@ class _AnalyticsState extends State<Analytics> {
                     return FlDotCrossPainter(
                         color: Color.fromARGB(255, 0, 255, 34), size: 12);
                   } else if (i == value.data!.length - 1) {
-                    return FlDotSquarePainter(
-                        color: Color.fromARGB(255, 0, 255, 34), size: 8);
+                    return FlDotCrossPainter(
+                        color: Color.fromARGB(255, 0, 255, 34), size: 12);
                   } else {
                     return FlDotCirclePainter(
                         color: Color.fromARGB(255, 0, 255, 34));
@@ -2523,8 +2523,8 @@ class _AnalyticsState extends State<Analytics> {
                     return FlDotCrossPainter(
                         color: const Color.fromARGB(255, 255, 0, 0), size: 12);
                   } else if (i == value.data!.length - 1) {
-                    return FlDotSquarePainter(
-                        color: const Color.fromARGB(255, 255, 0, 0), size: 8);
+                    return FlDotCrossPainter(
+                        color: const Color.fromARGB(255, 255, 0, 0), size: 12);
                   } else {
                     return FlDotCirclePainter(
                         color: const Color.fromARGB(255, 255, 0, 0));
@@ -2548,8 +2548,8 @@ class _AnalyticsState extends State<Analytics> {
                       return FlDotCrossPainter(
                           color: Color.fromARGB(255, 0, 255, 34), size: 12);
                     } else if (i == graphData.length - 1) {
-                      return FlDotSquarePainter(
-                          color: Color.fromARGB(255, 0, 255, 34), size: 8);
+                      return FlDotCrossPainter(
+                          color: Color.fromARGB(255, 0, 255, 34), size: 12);
                     } else {
                       return FlDotCirclePainter(
                           color: Color.fromARGB(255, 0, 255, 34));
@@ -2560,8 +2560,9 @@ class _AnalyticsState extends State<Analytics> {
                           color: const Color.fromARGB(255, 255, 0, 0),
                           size: 12);
                     } else if (i == graphData.length - 1) {
-                      return FlDotSquarePainter(
-                          color: const Color.fromARGB(255, 255, 0, 0), size: 8);
+                      return FlDotCrossPainter(
+                          color: const Color.fromARGB(255, 255, 0, 0),
+                          size: 12);
                     } else {
                       return FlDotCirclePainter(
                           color: const Color.fromARGB(255, 255, 0, 0));
