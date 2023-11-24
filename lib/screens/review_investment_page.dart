@@ -73,7 +73,10 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
   void getTotalCashAvailable() {
     ApiDataProvider().totalCashAvailable().then((value) {
       totalAllocatedAmount = double.parse(value.data!.usrAccuntTca ?? "0");
-
+      if (totalAllocatedAmount <= 0) {
+        warningMessage =
+            "Your current cash balance is not enough for allocation. Please add funds to your account to proceed.";
+      }
       fetchingTotalCashAvailable = false;
       _updateState();
     });
@@ -87,13 +90,9 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
       ))
           .then((res) {
         try {
-          print("bcag456commet:$res");
           if (mounted) {
-            print("bcag");
             setState(() {
-              print("bcag123");
               isLoading = false;
-              print("bcag456");
 
               for (var i = 0; i < res!.data!.length; i++) {
                 TextEditingController allocatedAmountController =
@@ -511,6 +510,8 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                                               "Something went wrong try again");
                                     }
                                   });
+                                } else {
+                                  Fluttertoast.showToast(msg: warningMessage);
                                 }
                               },
                               style: OutlinedButton.styleFrom(
