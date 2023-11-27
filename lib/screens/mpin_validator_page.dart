@@ -2,6 +2,7 @@ import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/components/helper.dart';
 import 'package:dozen_diamond/helpers/responsive_widget.dart';
 import 'package:dozen_diamond/models/api_models/get_validate_mpin_request.dart';
+import 'package:dozen_diamond/screens/select_analysis_type.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
@@ -41,9 +42,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => const BottomNavigationbar(
-              switchIndex: 2,
-            ),
+            builder: (context) => const SelectAnalysisType(),
           ),
         );
       } else {
