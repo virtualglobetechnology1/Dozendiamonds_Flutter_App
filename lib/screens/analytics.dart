@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
+import 'package:dozen_diamond/helpers/responsive_widget.dart';
 import 'package:dozen_diamond/models/api_models/actual_vs_computed_alpha_request.dart';
 import 'package:dozen_diamond/models/api_models/actual_vs_computed_alpha_response.dart'
     as ActualVsComputed;
@@ -53,11 +54,11 @@ class _AnalyticsState extends State<Analytics> {
   AnalysisType? _selectedAnalysisType;
   List<AnalysisType> _analysisTypes = [
     AnalysisType(itemId: 0, itemString: 'Analysis'),
-    AnalysisType(itemId: 1, itemString: 'Profit vs Price\n(Chart)'),
-    AnalysisType(itemId: 2, itemString: 'Unsettled (Table)\nClosest buys'),
-    AnalysisType(itemId: 3, itemString: 'Settled (Table)\n Closest buys'),
-    AnalysisType(itemId: 4, itemString: 'Unsettled (Table)\n Recent buys'),
-    AnalysisType(itemId: 5, itemString: 'Settled (Table)\n Recent buys'),
+    AnalysisType(itemId: 1, itemString: 'Profit vs Price (Chart)'),
+    AnalysisType(itemId: 2, itemString: 'Unsettled (Table) Closest buys'),
+    AnalysisType(itemId: 3, itemString: 'Settled (Table) Closest buys'),
+    AnalysisType(itemId: 4, itemString: 'Unsettled (Table) Recent buys'),
+    AnalysisType(itemId: 5, itemString: 'Settled (Table) Recent buys'),
     AnalysisType(itemId: 6, itemString: 'All trade (Table)'),
     AnalysisType(itemId: 7, itemString: 'Alpha (Chart)'),
   ];
@@ -87,6 +88,11 @@ class _AnalyticsState extends State<Analytics> {
   ];
   TradeAnalyticsTimeDropdown? selectedTimeForAllTrade;
 
+  List<AnalysisType> _mainTypesOfAnalytics = [
+    AnalysisType(itemId: 0, itemString: "Trade analysis"),
+    AnalysisType(itemId: 1, itemString: "Alpha analysis"),
+  ];
+  late AnalysisType _mainSelectedTypeOfAnalytic;
   List<String> sortOption = ['#', 'Price', '#Buy', 'Gain'];
   List<String> orderByOption = [
     'Highest to lowest',
@@ -159,7 +165,8 @@ class _AnalyticsState extends State<Analytics> {
     _selectedStock = widget.userSelectedStock;
     _selectedTimePeriod = timePeriodOptions[0];
     selectedTimeForAllTrade = timePeriodOptionsForAllTrade[0];
-    _selectedAnalysisType = widget.userSelectedAnalysis;
+    _selectedAnalysisType = _analysisTypes[2];
+    _mainSelectedTypeOfAnalytic = _mainTypesOfAnalytics[0];
     if (_selectedAnalysisType!.itemId == 1 ||
         _selectedAnalysisType!.itemId == 6) {
       warningMessage = "Please select duration";
@@ -395,8 +402,7 @@ class _AnalyticsState extends State<Analytics> {
           value: _selectedAnalysisType,
           onChanged: (value) {
             _selectedAnalysisType = value;
-            print(value!.itemId);
-            switch (value.itemId) {
+            switch (value!.itemId) {
               case 0:
                 {
                   _selectedTimePeriod = timePeriodOptions[0];
@@ -508,7 +514,6 @@ class _AnalyticsState extends State<Analytics> {
   }
 
   Widget unsettledBuyTableWidget() {
-    print("mat ${unsettledBuy!.data!.isNotEmpty}");
     return Container(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -952,6 +957,8 @@ class _AnalyticsState extends State<Analytics> {
 
   Widget settledTradeWidget() {
     return Container(
+      // height: MediaQuery.of(context).size.height * 0.45,
+      // width: MediaQuery.of(context).size.width * 0.45,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
@@ -966,14 +973,26 @@ class _AnalyticsState extends State<Analytics> {
                       );
                     });
               },
-              child: Text(
-                "Download CSV",
-                style: TextStyle(
-                  color: Colors.cyan,
-                ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Icon(
+                    Icons.download,
+                    color: Colors.blue,
+                  ),
+                  Text(
+                    "CSV",
+                    style: TextStyle(
+                      color: Colors.blue,
+                    ),
+                  ),
+                ],
               ),
               style: TextButton.styleFrom(padding: EdgeInsets.zero),
             ),
+          ),
+          SizedBox(
+            height: 15,
           ),
           Container(
             decoration: BoxDecoration(
@@ -1030,7 +1049,7 @@ class _AnalyticsState extends State<Analytics> {
                 ]),
           ),
           Container(
-            height: MediaQuery.of(context).size.height * 0.425,
+            height: MediaQuery.of(context).size.height * 0.57,
             child: RawScrollbar(
               thumbColor: Colors.blue,
               thickness: 4,
@@ -2185,11 +2204,19 @@ class _AnalyticsState extends State<Analytics> {
                     duration: _selectedTimePeriod!.timePeriodNumber);
               });
         },
-        child: Text(
-          "Download CSV",
-          style: TextStyle(
-            color: Colors.cyan,
-          ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.download,
+              color: Colors.blue,
+            ),
+            Text(
+              "CSV",
+              style: TextStyle(
+                color: Colors.blue,
+              ),
+            ),
+          ],
         ),
         style: TextButton.styleFrom(padding: EdgeInsets.zero),
       ),
@@ -2245,6 +2272,333 @@ class _AnalyticsState extends State<Analytics> {
     );
   }
 
+  Widget mainAnalysisTypeWidget(AnalysisType analysisType) {
+    return TextButton(
+        onPressed: () {
+          _mainSelectedTypeOfAnalytic = analysisType;
+          _updateState();
+        },
+        child: Text(
+          analysisType.itemString!,
+          style: TextStyle(
+              color: _mainSelectedTypeOfAnalytic.itemId == analysisType.itemId
+                  ? Colors.blue
+                  : Colors.white),
+        ));
+  }
+
+  Widget _mainProfitVsPriceTime(TradeAnalyticsTimeDropdown timeOption) {
+    return TextButton(
+        onPressed: () {
+          _selectedTimePeriod = timeOption;
+          if (_selectedTimePeriod!.timePeriodNumber != 0) {
+            getPriceStockValueGraphData();
+            getSettledTradeData();
+          } else {
+            graphData.clear();
+            selectedGraphData.clear();
+            _graphDataAvailable = false;
+            _updateState();
+          }
+        },
+        child: Text(
+          timeOption.timePeriod,
+          style: TextStyle(
+              color: _selectedTimePeriod!.timePeriodNumber ==
+                      timeOption.timePeriodNumber
+                  ? Colors.blue
+                  : Colors.white),
+        ));
+  }
+
+  Widget _mainProfitVsPriceLg() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                ...timePeriodOptions
+                    .map((timeOption) => _mainProfitVsPriceTime(timeOption))
+              ],
+            ),
+            profitVsPriceCsvDialog(),
+          ],
+        ),
+        !_graphDataAvailable
+            ? Container(
+                margin: EdgeInsets.only(top: 10, left: 40),
+                child: Text(warningMessage!),
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                      height: MediaQuery.of(context).size.height * 0.65,
+                      // width: MediaQuery.of(context).size.width * 0.5,
+                      margin: EdgeInsets.only(right: 50, top: 15, bottom: 10),
+                      child: AspectRatio(
+                          aspectRatio: 1.2, child: accountVsPriceLineChart())),
+                ],
+              ),
+      ],
+    );
+  }
+
+  Widget _mainTradeTabularAnalysis() {
+    return Column(
+      children: [
+        settledTrade != null
+            ? settledTradeWidget()
+            : Container(
+                margin: EdgeInsets.only(top: 10, left: 40),
+                child: Text(warningMessage!),
+              )
+      ],
+    );
+  }
+
+  Widget _mainTradeAnalysisLg() {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          Container(
+              height: MediaQuery.of(context).size.height * 0.07,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(),
+                  Row(
+                    children: [
+                      analysisDropdown(),
+                    ],
+                  )
+                ],
+              )),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: _mainProfitVsPriceLg()),
+              Expanded(child: _mainTradeTabularAnalysis())
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _mainAlphaAnalysisLg() {
+    return Row();
+  }
+
+  Widget mainAnalysisLg() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            SizedBox(
+              height: AppBar().preferredSize.height,
+            ),
+            Container(
+                height: MediaQuery.of(context).size.height * 0.82,
+                child: Column(
+                  children: [
+                    if (_mainSelectedTypeOfAnalytic.itemId == 0)
+                      _mainTradeAnalysisLg(),
+                    if (_mainSelectedTypeOfAnalytic.itemId == 1)
+                      _mainAlphaAnalysisLg(),
+                  ],
+                )),
+            Container(
+              height: MediaQuery.of(context).size.height * 0.07,
+              child: Row(
+                children: [
+                  ..._mainTypesOfAnalytics.map(
+                      (analysisType) => mainAnalysisTypeWidget(analysisType))
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // SingleChildScrollView(
+  //             child: Column(
+  //               crossAxisAlignment: CrossAxisAlignment.start,
+  //               children: [
+  //                 SizedBox(
+  //                   height: AppBar().preferredSize.height * 1.2,
+  //                 ),
+  //                 Container(
+  //                   margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+  //                   child: Row(
+  //                     mainAxisAlignment: MainAxisAlignment.start,
+  //                     children: [
+  //                       Expanded(
+  //                         child: Text(
+  //                           "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+  //                           style: TextStyle(
+  //                             fontSize: 20,
+  //                           ),
+  //                         ),
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //                 SizedBox(
+  //                   height: 10,
+  //                 ),
+  //                 Container(
+  //                   margin: EdgeInsets.symmetric(horizontal: 18),
+  //                   child: Wrap(
+  //                     children: [
+  //                       // stockListDropdown(),
+  //                       SizedBox(
+  //                         width: 10,
+  //                         // height: 50,
+  //                       ),
+  //                       // analysisDropdown(),
+  //                       SizedBox(
+  //                         width: 10,
+  //                         // height: 50,
+  //                       ),
+  //                       if (_selectedAnalysisType!.itemId == 1)
+  //                         filterDataByTime(),
+  //                       if (_selectedAnalysisType!.itemId == 6)
+  //                         filterDataByTimeAllTrade(),
+  //                     ],
+  //                   ),
+  //                 ),
+  //                 _selectedAnalysisType!.itemId == 0
+  //                     ? _selectedStock == 'Tickers'
+  //                         ? Container(
+  //                             margin: EdgeInsets.only(top: 10, left: 18),
+  //                             child: Text("Please select ticker"),
+  //                           )
+  //                         : Container(
+  //                             margin: EdgeInsets.only(top: 10, left: 18),
+  //                             child: Text("Please select analysis type"),
+  //                           )
+  //                     : Container(),
+  //                 _selectedAnalysisType!.itemId == 1
+  //                     ? !_graphDataAvailable
+  //                         ? Container(
+  //                             margin: EdgeInsets.only(top: 10, left: 40),
+  //                             child: Text(warningMessage!),
+  //                           )
+  //                         : Column(
+  //                             crossAxisAlignment: CrossAxisAlignment.end,
+  //                             mainAxisSize: MainAxisSize.min,
+  //                             children: [
+  //                               profitVsPriceCsvDialog(),
+  //                               Container(
+  //                                   height: MediaQuery.of(context).size.height *
+  //                                       0.5,
+  //                                   width: MediaQuery.of(context).size.width,
+  //                                   margin: EdgeInsets.only(
+  //                                       right: 50, top: 5, bottom: 10),
+  //                                   child: accountVsPriceLineChart()),
+  //                               Container(
+  //                                 alignment: Alignment.centerRight,
+  //                                 child: Row(
+  //                                   children: [
+  //                                     Icon(
+  //                                       Icons.fiber_manual_record,
+  //                                       color: const Color.fromARGB(
+  //                                           255, 255, 0, 0),
+  //                                       size: 15,
+  //                                     ),
+  //                                     SizedBox(
+  //                                       width: 5,
+  //                                     ),
+  //                                     Text("Sell"),
+  //                                     SizedBox(
+  //                                       width: 10,
+  //                                     ),
+  //                                     Icon(
+  //                                       Icons.fiber_manual_record,
+  //                                       color: Color.fromARGB(255, 0, 255, 34),
+  //                                       size: 15,
+  //                                     ),
+  //                                     SizedBox(
+  //                                       width: 5,
+  //                                     ),
+  //                                     Text("Buy"),
+  //                                     SizedBox(
+  //                                       width: 35,
+  //                                     ),
+  //                                   ],
+  //                                   mainAxisSize: MainAxisSize.min,
+  //                                 ),
+  //                               )
+  //                             ],
+  //                           )
+  //                     : Container(),
+  //                 _selectedAnalysisType!.itemId == 2
+  //                     ? unsettledBuy != null
+  //                         ? unsettledBuyTableWidget()
+  //                         : Container(
+  //                             margin: EdgeInsets.only(top: 10, left: 40),
+  //                             child: Text(warningMessage!),
+  //                           )
+  //                     : Container(),
+  //                 _selectedAnalysisType!.itemId == 3
+  //                     ? settledTrade != null
+  //                         ? settledTradeWidget()
+  //                         : Container(
+  //                             margin: EdgeInsets.only(top: 10, left: 40),
+  //                             child: Text(warningMessage!),
+  //                           )
+  //                     : Container(),
+  //                 _selectedAnalysisType!.itemId == 4
+  //                     ? unsettledBuyRecent != null
+  //                         ? unsettledBuyRecentTableWidget()
+  //                         : Container(
+  //                             margin: EdgeInsets.only(top: 10, left: 40),
+  //                             child: Text(warningMessage!),
+  //                           )
+  //                     : Container(),
+  //                 _selectedAnalysisType!.itemId == 5
+  //                     ? settledTradeRecent != null
+  //                         ? settledTradeRecentWidget()
+  //                         : Container(
+  //                             margin: EdgeInsets.only(top: 10, left: 40),
+  //                             child: Text(warningMessage!),
+  //                           )
+  //                     : Container(),
+  //                 _selectedAnalysisType!.itemId == 6
+  //                     ? allTrade != null
+  //                         ? allTradeWidget()
+  //                         : Container(
+  //                             margin: EdgeInsets.only(top: 10, left: 40),
+  //                             child: Text(warningMessage!),
+  //                           )
+  //                     : Container(),
+  //                 _selectedAnalysisType!.itemId == 7
+  //                     ? actualVsComputedAlpha != null
+  //                         ? actualVsComputedAlphaWidget()
+  //                         : Container(
+  //                             margin: EdgeInsets.only(top: 10, left: 40),
+  //                             child: Text(warningMessage!),
+  //                           )
+  //                     : Container(),
+  //                 _selectedAnalysisType!.itemId == 8
+  //                     ? alphaGain != null
+  //                         ? alphaGainAnalysisWidget()
+  //                         : Container(
+  //                             margin: EdgeInsets.only(top: 10, left: 40),
+  //                             child: Text(warningMessage!),
+  //                           )
+  //                     : Container(),
+  //               ],
+  //             ),
+  //           ),
+
   final formatter = NumberFormat.compact(locale: "en_US", explicitSign: false);
   @override
   Widget build(BuildContext context) {
@@ -2255,181 +2609,7 @@ class _AnalyticsState extends State<Analytics> {
       body: SafeArea(
         child: Stack(
           children: [
-            CustomHomePageAppBar(
-              leadingAction: _triggerDrawer,
-              backButton: true,
-            ),
-            SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    height: AppBar().preferredSize.height * 1.2,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                            style: TextStyle(
-                              fontSize: 20,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 18),
-                    child: Wrap(
-                      children: [
-                        // stockListDropdown(),
-                        SizedBox(
-                          width: 10,
-                          // height: 50,
-                        ),
-                        // analysisDropdown(),
-                        SizedBox(
-                          width: 10,
-                          // height: 50,
-                        ),
-                        if (_selectedAnalysisType!.itemId == 1)
-                          filterDataByTime(),
-                        if (_selectedAnalysisType!.itemId == 6)
-                          filterDataByTimeAllTrade(),
-                      ],
-                    ),
-                  ),
-                  _selectedAnalysisType!.itemId == 0
-                      ? _selectedStock == 'Tickers'
-                          ? Container(
-                              margin: EdgeInsets.only(top: 10, left: 18),
-                              child: Text("Please select ticker"),
-                            )
-                          : Container(
-                              margin: EdgeInsets.only(top: 10, left: 18),
-                              child: Text("Please select analysis type"),
-                            )
-                      : Container(),
-                  _selectedAnalysisType!.itemId == 1
-                      ? !_graphDataAvailable
-                          ? Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                          : Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                profitVsPriceCsvDialog(),
-                                Container(
-                                    height: MediaQuery.of(context).size.height *
-                                        0.5,
-                                    width: MediaQuery.of(context).size.width,
-                                    margin: EdgeInsets.only(
-                                        right: 50, top: 5, bottom: 10),
-                                    child: accountVsPriceLineChart()),
-                                Container(
-                                  alignment: Alignment.centerRight,
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        Icons.fiber_manual_record,
-                                        color: const Color.fromARGB(
-                                            255, 255, 0, 0),
-                                        size: 15,
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Text("Sell"),
-                                      SizedBox(
-                                        width: 10,
-                                      ),
-                                      Icon(
-                                        Icons.fiber_manual_record,
-                                        color: Color.fromARGB(255, 0, 255, 34),
-                                        size: 15,
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Text("Buy"),
-                                      SizedBox(
-                                        width: 35,
-                                      ),
-                                    ],
-                                    mainAxisSize: MainAxisSize.min,
-                                  ),
-                                )
-                              ],
-                            )
-                      : Container(),
-                  _selectedAnalysisType!.itemId == 2
-                      ? unsettledBuy != null
-                          ? unsettledBuyTableWidget()
-                          : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                  _selectedAnalysisType!.itemId == 3
-                      ? settledTrade != null
-                          ? settledTradeWidget()
-                          : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                  _selectedAnalysisType!.itemId == 4
-                      ? unsettledBuyRecent != null
-                          ? unsettledBuyRecentTableWidget()
-                          : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                  _selectedAnalysisType!.itemId == 5
-                      ? settledTradeRecent != null
-                          ? settledTradeRecentWidget()
-                          : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                  _selectedAnalysisType!.itemId == 6
-                      ? allTrade != null
-                          ? allTradeWidget()
-                          : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                  _selectedAnalysisType!.itemId == 7
-                      ? actualVsComputedAlpha != null
-                          ? actualVsComputedAlphaWidget()
-                          : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                  _selectedAnalysisType!.itemId == 8
-                      ? alphaGain != null
-                          ? alphaGainAnalysisWidget()
-                          : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                ],
-              ),
-            ),
+            ResponsiveWidget(largeScreen: mainAnalysisLg()),
             CustomHomePageAppBar(
               leadingAction: _triggerDrawer,
               backButton: true,
@@ -2506,7 +2686,6 @@ class _AnalyticsState extends State<Analytics> {
             color: Color.fromARGB(255, 0, 145, 255),
             dotData: FlDotData(
               getDotPainter: (p0, p1, p2, p3) {
-                print('j $i');
                 if (value.data![i].type == 'BUY') {
                   if (i == 0) {
                     return FlDotCrossPainter(
