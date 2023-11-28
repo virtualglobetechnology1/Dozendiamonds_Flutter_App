@@ -460,7 +460,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                           if (warningMessage.length != 0)
                             Container(
                               margin: EdgeInsets.symmetric(
-                                  vertical: 5, horizontal: 5),
+                                  vertical: 5, horizontal: 25),
                               child: Text(
                                 warningMessage,
                                 style: TextStyle(color: Colors.yellowAccent),
