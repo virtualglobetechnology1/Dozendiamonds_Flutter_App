@@ -129,7 +129,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                           enableBackButton: false,
                           enableMenuButton: true,
                           switchIndex: 3,
-                          // goToIndex: 1,
+                          goToIndex: 1,
                         );
                       },
                     ));
