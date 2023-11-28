@@ -1058,7 +1058,7 @@ class _ReviewPurchasePageState extends State<ReviewPurchasePage> {
                                     enableBackButton: false,
                                     enableMenuButton: true,
                                     switchIndex: 3,
-                                    goToIndex: 4,
+                                    goToIndex: 0,
                                   ),
                                 ));
                               } else {
