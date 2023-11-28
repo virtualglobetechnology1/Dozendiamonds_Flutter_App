@@ -1779,7 +1779,7 @@ class _MainPageState extends State<MainPage>
                       controller: _tabController,
                       tabs: _tabs,
                     ),
-                    _tabController.index == 1
+                    _tabController.index == 2
                         ? SizedBox(
                             height: 5,
                           )
