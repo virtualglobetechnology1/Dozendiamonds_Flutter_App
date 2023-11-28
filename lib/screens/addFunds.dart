@@ -1,5 +1,9 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
+import 'package:dozen_diamond/models/api_models/add_funds_to_user_account_request.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:intl/intl.dart';
 
 import '../core/custom_colors_light.dart';
 import '../widgets/bottom_nav_bar.dart';
@@ -16,7 +20,12 @@ class AddFunds extends StatefulWidget {
 
 class _AddFundsState extends State<AddFunds> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
+  final GlobalKey<FormState> _paperAmount = GlobalKey<FormState>();
+  FocusNode _paperAmountFocus = FocusNode();
+  bool _paperAmountError = false;
   String totalCashAvailable = "";
+  TextEditingController paperFundsAmount = TextEditingController();
+  bool showFloatingActionBtn = false;
 
   void _triggerDrawer() {
     print("object786");
@@ -35,6 +44,12 @@ class _AddFundsState extends State<AddFunds> {
   void initState() {
     super.initState();
     getTotalCashAvailable();
+    _paperAmountFocus.addListener(_handlePaperAmountFocus);
+  }
+
+  void _handlePaperAmountFocus() {
+    showFloatingActionBtn = _paperAmountFocus.hasFocus;
+    _updateState();
   }
 
   void _updateState() {
@@ -51,29 +66,110 @@ class _AddFundsState extends State<AddFunds> {
     });
   }
 
+  Future<void> addPaperFunds() async {
+    ApiDataProvider()
+        .addFundsToUserPaperAccount(
+            AddFundsToUserAccountRequest(amount: paperFundsAmount.text))
+        .then((value) {
+      Fluttertoast.showToast(msg: value!.msg!);
+      _paperAmountError = true;
+      _paperAmountFocus.unfocus();
+      paperFundsAmount.clear();
+      getTotalCashAvailable();
+    });
+  }
+
+  InputDecoration textFormFieldDecoration(String hintText) {
+    return InputDecoration(
+      errorMaxLines: 8,
+      errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),
+      hintText: hintText,
+      disabledBorder: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Colors.grey,
+        ),
+      ),
+      hintStyle: TextStyle(color: Colors.grey),
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 5,
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Colors.red,
+        ),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Colors.red,
+        ),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Colors.white,
+        ),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Colors.white,
+        ),
+      ),
+      prefixIcon: Padding(
+        padding: EdgeInsets.all(5.0),
+        child: Icon(
+          Icons.currency_rupee_rounded,
+          size: 20,
+          color: Colors.white,
+        ),
+      ),
+    );
+  }
+
+  String? enterAmountValid(String? value) {
+    RegExp regex = RegExp(r'(\..*){2,}');
+    if (_paperAmountError) {
+      return null;
+    }
+    if (value == null || value.isEmpty) {
+      return 'Please enter valid value';
+    } else if (regex.hasMatch(value)) {
+      return 'More than one "." not allowed';
+    } else if (RegExp(r'\.').hasMatch(value) &&
+        !RegExp(r'\.\d+').hasMatch(value)) {
+      return "Please enter valid value";
+    } else if (RegExp(r'^0+$').hasMatch(value)) {
+      return "Please enter value greater than zero";
+    } else {
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       key: _key,
       resizeToAvoidBottomInset: false,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () async {
-          final result = await Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => BottomNavigationbar(
-                  enableBackButton: false,
-                  enableMenuButton: true,
-                  switchIndex: 3,
-                  goToIndex: 4,
-                ),
-              ));
-          if (result == "Home") {
-            widget.updateIndex(0, displayFilterDialogInPortfolioPage: false);
-          }
-        },
-        label: const Text("Skip adding funds"),
+      floatingActionButton: Visibility(
+        visible: !showFloatingActionBtn,
+        child: FloatingActionButton.extended(
+          onPressed: () async {
+            final result = await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => BottomNavigationbar(
+                    enableBackButton: false,
+                    enableMenuButton: true,
+                    switchIndex: 3,
+                    goToIndex: 4,
+                  ),
+                ));
+            if (result == "Home") {
+              widget.updateIndex(0, displayFilterDialogInPortfolioPage: false);
+            }
+          },
+          label: const Text("Skip adding funds"),
+        ),
       ),
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
       body: SafeArea(
@@ -143,18 +239,10 @@ class _AddFundsState extends State<AddFunds> {
                     //   width: 10,
                     // ),
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const SizedBox(
                           width: 15,
-                        ),
-                        const Text(
-                          "Add Funds",
-                          style: TextStyle(
-                            fontSize: 20,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 40,
                         ),
                         Expanded(
                           child: Container(
@@ -163,37 +251,48 @@ class _AddFundsState extends State<AddFunds> {
                               color: Colors.transparent.withOpacity(0.2),
                               borderRadius: BorderRadius.circular(16),
                             ),
-                            child: const TextField(
-                              decoration: InputDecoration(
-                                enabledBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    width: 0.7,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    width: 1,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                hintText: 'Enter Amount',
-                                hintStyle: TextStyle(color: Colors.white),
-                                contentPadding:
-                                    EdgeInsets.symmetric(vertical: 10),
-                                border: InputBorder.none,
-                                prefixIcon: Padding(
-                                  padding: EdgeInsets.all(5.0),
-                                  child: Icon(
-                                    Icons.currency_rupee_rounded,
-                                    color: Colors.white,
-                                  ),
-                                ),
+                            child: Form(
+                              key: _paperAmount,
+                              child: TextFormField(
+                                focusNode: _paperAmountFocus,
+                                maxLength: 8,
+                                inputFormatters: <TextInputFormatter>[
+                                  FilteringTextInputFormatter.allow(
+                                      RegExp(r'^[0-9\.]+$')),
+                                ],
+                                keyboardType: TextInputType.number,
+                                autovalidateMode:
+                                    AutovalidateMode.onUserInteraction,
+                                controller: paperFundsAmount,
+                                validator: enterAmountValid,
+                                decoration:
+                                    textFormFieldDecoration("Enter amount"),
+                                style: kBodyText,
                               ),
-                              style: kBodyText,
                             ),
                           ),
                         ),
+                        SizedBox(
+                          width: 20,
+                        ),
+                        Expanded(
+                            child: Container(
+                          margin: EdgeInsets.symmetric(vertical: 20),
+                          child: ElevatedButton(
+                            child: Text(
+                              "Add paper cash",
+                              style: TextStyle(
+                                  fontSize: 17, fontWeight: FontWeight.w500),
+                            ),
+                            onPressed: () {
+                              if (_paperAmount.currentState!.validate()) {
+                                addPaperFunds();
+                              }
+                            },
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.green),
+                          ),
+                        )),
                         const SizedBox(
                           width: 10,
                         ),
