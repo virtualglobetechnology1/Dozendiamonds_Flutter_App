@@ -91,12 +91,14 @@ class _TradesTabState extends State<TradesTab> {
     //     });
   }
 
-  Future<void> closeTradeDialog() {
+  Future<void> closeTradeDialog(Data? tradeData) {
     return showDialog(
         barrierDismissible: false,
         context: context,
         builder: (context) {
-          return CloseTradeDialog();
+          return CloseTradeDialog(
+            tradeData: tradeData!,
+          );
         });
   }
 
@@ -564,7 +566,9 @@ class _TradesTabState extends State<TradesTab> {
                                           tradeActionVisible[index] = false;
                                         });
                                         // Navigator.pop(context);
-                                        closeTradeDialog();
+                                        closeTradeDialog(
+                                            getAllExecutedTradeListResponse!
+                                                .data![index]);
                                       },
                                       child: Text(
                                         'Close',

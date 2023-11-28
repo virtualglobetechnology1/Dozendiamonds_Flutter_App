@@ -1,7 +1,13 @@
+import 'package:dozen_diamond/Provider/api_data_provider.dart';
+import 'package:dozen_diamond/models/api_models/total_position_trade_action_request.dart';
+import 'package:dozen_diamond/models/api_models/get_all_executed_trade_list_response.dart';
 import 'package:flutter/material.dart';
 
+import 'close_trade_confirm_dialog.dart';
+
 class CloseTradeDialog extends StatefulWidget {
-  const CloseTradeDialog({super.key});
+  final Data tradeData;
+  CloseTradeDialog({super.key, required this.tradeData});
 
   @override
   State<CloseTradeDialog> createState() => _CloseTradeDialogState();
@@ -25,7 +31,7 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(
-        "Close trade",
+        "${widget.tradeData.tradeStockName} Close trade",
         textAlign: TextAlign.center,
         style: TextStyle(
           color: Colors.redAccent,
@@ -39,7 +45,7 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
                 Expanded(child: Text("Close trade units")),
                 Expanded(
                     child: Text(
-                  "2550 units",
+                  "${widget.tradeData.tradeUnit}",
                   textAlign: TextAlign.end,
                 ))
               ],
@@ -52,7 +58,20 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
                 Expanded(child: Text("Opened at")),
                 Expanded(
                     child: Text(
-                  "0.00",
+                  "${widget.tradeData.tradeExePrice}",
+                  textAlign: TextAlign.end,
+                ))
+              ],
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Row(
+              children: [
+                Expanded(child: Text("Closing at at")),
+                Expanded(
+                    child: Text(
+                  "${widget.tradeData.stockCurrentPrice}",
                   textAlign: TextAlign.end,
                 ))
               ],
@@ -90,7 +109,37 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
             Expanded(
               child: ElevatedButton(
                 onPressed: () async {
-                  Navigator.pop(context);
+                  ApiDataProvider()
+                      .totalPositionTradeAction(TotalPositionTradeActionRequest(
+                          tradeId: widget.tradeData.tradeId,
+                          tradeOrderPrice: widget.tradeData.stockCurrentPrice,
+                          tradeType: "reduce",
+                          tradeUnit: widget.tradeData.tradeUnit))
+                      .then(
+                    (value) {
+                      if (value.status!) {
+                        Navigator.pop(context);
+                        showDialog(
+                            context: context,
+                            barrierDismissible: false,
+                            builder: (context) {
+                              return CloseTradeConfirmDialog(
+                                tradeData: widget.tradeData,
+                                totalPositonAfterAction: value.data!.totalUnit,
+                                reduceOrderPrice:
+                                    widget.tradeData.stockCurrentPrice,
+                                reduceTradeUnit: widget.tradeData.tradeUnit,
+                                stockCurrentPosition:
+                                    value.data!.curntPositionUnit,
+                                currentBalance: value.data!.curntBalance,
+                                balanceAfterReduce:
+                                    double.tryParse(value.data!.futureBalance!),
+                                repurchaseAfterSale: repurchaseAfterSale,
+                              );
+                            });
+                      }
+                    },
+                  );
                 },
                 child: Text('Close trade', style: TextStyle(fontSize: 18)),
                 style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
