@@ -762,10 +762,13 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
                     NumericalRangeFormatter(
-                        max: defaultBuySellQty.toDouble(), min: 10),
+                        max: _initialBuyQty.toDouble(), min: minimumPrice),
                   ],
                   onChanged: (value) {
-                    defaultBuySellQty = int.parse(value);
+                    if (int.tryParse(value)! <= _initialBuyQty &&
+                        int.tryParse(value)! >= minimumPrice) {
+                      defaultBuySellQty = int.parse(value);
+                    }
                   },
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
@@ -1209,6 +1212,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                             title: "Minimum Price",
                             hint: "0",
                             onSubmit: (p0) {
+                              print("kaa");
                               setState(() {
                                 final minPrice = double.tryParse(
                                         minimumPriceEditingContoller.text) ??
