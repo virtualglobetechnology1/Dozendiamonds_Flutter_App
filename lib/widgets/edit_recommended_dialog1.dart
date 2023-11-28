@@ -67,6 +67,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   final minimumPriceEditingContoller = TextEditingController();
   final targetPriceEditingController = TextEditingController();
   final maxPurchaseCostEditingContoller = TextEditingController();
+  final defaultBuySellQtyController = TextEditingController();
   var defaultBuySellQty = 0;
   var _initialBuyQty = 0;
   var minimumPrice = 0.0;
@@ -184,6 +185,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
               ((2 * k - 2) / (2 * k - 1)))
           .floor();
       defaultBuySellQty = (_initialBuyQty / 10).floor();
+      defaultBuySellQtyController.text = defaultBuySellQty.toString();
       if (defaultBuySellQty < 5) {
         defaultBuySellQty = 5;
       }
@@ -720,25 +722,30 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             ),
           ),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              InkWell(
-                onTap: () {
-                  setState(() {
-                    defaultBuySellQty--;
-                  });
-                },
-                child: const Padding(
-                  padding: EdgeInsets.fromLTRB(5, 5, 5, 4),
-                  child: Icon(
-                    Icons.remove,
-                    color: Colors.white,
-                    size: 22,
-                  ),
-                ),
-              ),
+              // InkWell(
+              //   onTap: () {
+              //     setState(() {
+              //       defaultBuySellQty--;
+              //       defaultBuySellQtyController.text =
+              //           defaultBuySellQty.toString();
+              //     });
+              //   },
+              //   child: const Padding(
+              //     padding: EdgeInsets.fromLTRB(5, 5, 5, 4),
+              //     child: Icon(
+              //       Icons.remove,
+              //       color: Colors.white,
+              //       size: 22,
+              //     ),
+              //   ),
+              // ),
               Container(
-                padding: const EdgeInsets.fromLTRB(5, 5, 5, 4),
+                // height: 30,
+                // width: 100,
+                constraints: BoxConstraints(maxWidth: 100),
+                // padding: const EdgeInsets.fromLTRB(5, 5, 5, 4),
                 decoration: const BoxDecoration(
                   border: Border.symmetric(
                     vertical: BorderSide(
@@ -748,31 +755,47 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                     ),
                   ),
                 ),
-                child: Text(
-                  defaultBuySellQty.toString(),
+                child: TextFormField(
+                  controller: defaultBuySellQtyController,
+                  keyboardType: TextInputType.number,
                   textAlign: TextAlign.center,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    NumericalRangeFormatter(
+                        max: defaultBuySellQty.toDouble(), min: 10),
+                  ],
+                  onChanged: (value) {
+                    defaultBuySellQty = int.parse(value);
+                  },
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
                     color: Colors.cyanAccent,
                     fontSize: 16,
                   ),
+                  decoration: InputDecoration(
+                      contentPadding:
+                          EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+                      focusedBorder: InputBorder.none,
+                      isDense: true),
                 ),
               ),
-              InkWell(
-                onTap: () {
-                  setState(() {
-                    defaultBuySellQty++;
-                  });
-                },
-                child: const Padding(
-                  padding: EdgeInsets.fromLTRB(5, 5, 5, 4),
-                  child: Icon(
-                    Icons.add,
-                    color: Colors.white,
-                    size: 22,
-                  ),
-                ),
-              ),
+              // InkWell(
+              //   onTap: () {
+              //     setState(() {
+              //       defaultBuySellQty++;
+              //       defaultBuySellQtyController.text =
+              //           defaultBuySellQty.toString();
+              //     });
+              //   },
+              //   child: const Padding(
+              //     padding: EdgeInsets.fromLTRB(5, 5, 5, 4),
+              //     child: Icon(
+              //       Icons.add,
+              //       color: Colors.white,
+              //       size: 22,
+              //     ),
+              //   ),
+              // ),
             ],
           ),
         ),
@@ -1431,5 +1454,27 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         ),
       ),
     );
+  }
+}
+
+class NumericalRangeFormatter extends TextInputFormatter {
+  final double min;
+  final double max;
+
+  NumericalRangeFormatter({required this.min, required this.max});
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    if (newValue.text == '') {
+      return newValue;
+    }
+    if (int.parse(newValue.text) < min) {
+      return TextEditingValue().copyWith(text: min.toStringAsFixed(0));
+    } else {
+      return int.parse(newValue.text) > max ? oldValue : newValue;
+    }
   }
 }
