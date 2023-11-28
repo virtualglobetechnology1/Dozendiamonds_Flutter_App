@@ -4,6 +4,8 @@ import 'package:dozen_diamond/di/app_modules.dart';
 import 'package:dozen_diamond/models/api_models/activate_all_ladder_response.dart';
 import 'package:dozen_diamond/models/api_models/active_ladder_list_response.dart';
 import 'package:dozen_diamond/models/api_models/actual_vs_computed_alpha_request.dart';
+import 'package:dozen_diamond/models/api_models/add_funds_to_user_account_request.dart';
+import 'package:dozen_diamond/models/api_models/add_funds_to_user_account_response.dart';
 import 'package:dozen_diamond/models/api_models/all_selected_stock_ladder_exist_response.dart';
 import 'package:dozen_diamond/models/api_models/all_trade_analytics_csv_response.dart';
 import 'package:dozen_diamond/models/api_models/alpha_gain_analysis_response.dart';
@@ -50,6 +52,8 @@ import '../models/api_models/all_trade_analytics_response.dart';
 import '../models/api_models/alpha_gain_analysis_request.dart';
 import '../models/api_models/alpha_gain_csv_request.dart';
 import '../models/api_models/alpha_gain_csv_response.dart';
+import '../models/api_models/close_trade_request.dart';
+import '../models/api_models/close_trade_response.dart';
 import '../models/api_models/create_ladder_request.dart';
 import '../models/api_models/create_ladder_response.dart';
 import '../models/api_models/create_stock_ladder_list_request.dart';
@@ -176,8 +180,8 @@ class ApiDataProvider {
           },
         );
 
-        print("object12${json.encode(payload)}");
-        print("object${response.body}");
+        print("Register user request: ${json.encode(payload)}");
+        print("Register user response: ${response.body}");
         dynamic apiResponse = jsonDecode(response.body);
         return RegisterUserResponse.fromJson(apiResponse);
       }
@@ -476,6 +480,75 @@ class ApiDataProvider {
           final apiResponse = json.decode(response.body);
           return DeleteUserStocksDraftResponse(
               error: true, message: apiResponse["message"]);
+        }
+      }
+    } catch (e) {
+      return null;
+    }
+    return null;
+  }
+
+  Future<AddFundsToUserAccountResponse?> addFundsToUserPaperAccount(
+      AddFundsToUserAccountRequest requestBody) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return null;
+      } else {
+        var userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/addfund/");
+        var payload = json.encode(requestBody);
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        print("Add paper funds ${response.body}");
+
+        if (response.statusCode == 200) {
+          final apiResponse = json.decode(response.body);
+          return AddFundsToUserAccountResponse.fromJson(apiResponse);
+        } else if (response.statusCode == 400) {
+          final apiResponse = json.decode(response.body);
+          return AddFundsToUserAccountResponse(
+              status: false, msg: apiResponse["msg"]);
+        }
+      }
+    } catch (e) {
+      return null;
+    }
+    return null;
+  }
+
+  Future<CloseTradeResponse?> closeTradeById(
+      CloseTradeRequest requestBody) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return null;
+      } else {
+        var userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/trade/close-trade");
+        var payload = json.encode(requestBody);
+        var response = await http.post(
+          url,
+          body: payload,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+        print("closeTradeById ${response.body}");
+
+        if (response.statusCode == 200) {
+          final apiResponse = json.decode(response.body);
+          return CloseTradeResponse.fromJson(apiResponse);
+        } else if (response.statusCode == 400) {
+          final apiResponse = json.decode(response.body);
+          return CloseTradeResponse(status: false, msg: apiResponse["msg"]);
         }
       }
     } catch (e) {
