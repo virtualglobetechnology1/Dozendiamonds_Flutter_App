@@ -53,14 +53,14 @@ class _AnalyticsState extends State<Analytics> {
 
   AnalysisType? _selectedAnalysisType;
   List<AnalysisType> _analysisTypes = [
-    AnalysisType(itemId: 0, itemString: 'Analysis'),
-    AnalysisType(itemId: 1, itemString: 'Profit vs Price (Chart)'),
+    // AnalysisType(itemId: 0, itemString: 'Analysis'),
+    // AnalysisType(itemId: 1, itemString: 'Profit vs Price (Chart)'),
     AnalysisType(itemId: 2, itemString: 'Unsettled (Table) Closest buys'),
     AnalysisType(itemId: 3, itemString: 'Settled (Table) Closest buys'),
     AnalysisType(itemId: 4, itemString: 'Unsettled (Table) Recent buys'),
     AnalysisType(itemId: 5, itemString: 'Settled (Table) Recent buys'),
     AnalysisType(itemId: 6, itemString: 'All trade (Table)'),
-    AnalysisType(itemId: 7, itemString: 'Alpha (Chart)'),
+    // AnalysisType(itemId: 7, itemString: 'Alpha (Chart)'),
   ];
 
   List<Data> graphData = [];
@@ -69,7 +69,7 @@ class _AnalyticsState extends State<Analytics> {
   List<FlSpot> hiddenGraphData = [];
 
   List<TradeAnalyticsTimeDropdown> timePeriodOptions = [
-    TradeAnalyticsTimeDropdown("Time", 0),
+    // TradeAnalyticsTimeDropdown("Time", 0),
     TradeAnalyticsTimeDropdown("3 mos", 3),
     TradeAnalyticsTimeDropdown("6 mos", 6),
     TradeAnalyticsTimeDropdown("9 mos", 9),
@@ -247,6 +247,7 @@ class _AnalyticsState extends State<Analytics> {
 
   Widget filterDataByTimeAllTrade() {
     return Container(
+      margin: EdgeInsets.symmetric(horizontal: 10),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<TradeAnalyticsTimeDropdown>(
           padding: EdgeInsets.zero,
@@ -1149,196 +1150,221 @@ class _AnalyticsState extends State<Analytics> {
   }
 
   Widget allTradeWidget() {
-    return allTrade!.data!.isNotEmpty
-        ? Container(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Container(
-                  child: TextButton(
-                    onPressed: () {
-                      showDialog(
-                          context: context,
-                          builder: (context) {
-                            return AllTradeCsvDialog(
-                                stockName: _selectedStock, duration: 3);
-                          });
-                    },
-                    child: Text(
-                      "Download CSV",
-                      style: TextStyle(
-                        color: Colors.cyan,
-                      ),
-                    ),
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                  ),
-                ),
-                Container(
-                  decoration: BoxDecoration(
-                      border: Border(
-                          top: BorderSide(color: Colors.white),
-                          left: BorderSide(color: Colors.white),
-                          right: BorderSide(color: Colors.white))),
-                  child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        for (int i = 0; i < allTradeTableTitle.length; i++)
-                          Expanded(
-                            child: InkWell(
-                              onTap: () {
-                                for (int j = 0;
-                                    j < allTradeTableTitle.length;
-                                    j++) {
-                                  if (i == j) {
-                                    allTradeTableTitle[j].selected = true;
-                                    allTradeTableTitle[j].orderIncreasing =
-                                        !allTradeTableTitle[j].orderIncreasing!;
-                                    sortAllTrade(j,
-                                        allTradeTableTitle[j].orderIncreasing!);
-                                  } else {
-                                    allTradeTableTitle[j].selected = false;
-                                    allTradeTableTitle[j].orderIncreasing =
-                                        !allTradeTableTitle[j].orderIncreasing!;
-                                  }
-                                }
-                              },
-                              child: Container(
-                                  padding: EdgeInsets.symmetric(
-                                      vertical: 5, horizontal: 5),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Expanded(
-                                          child: Text(
-                                        allTradeTableTitle[i].buttonTitle!,
-                                        textAlign: TextAlign.center,
-                                      )),
-                                      if (allTradeTableTitle[i].selected!)
-                                        Icon(
-                                          allTradeTableTitle[i].orderIncreasing!
-                                              ? Icons.arrow_upward
-                                              : Icons.arrow_downward,
-                                          color: Colors.blue,
-                                          size: 18,
-                                        )
-                                    ],
-                                  )),
-                            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        filterDataByTimeAllTrade(),
+        allTrade!.data!.isNotEmpty
+            ? Container(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Container(
+                      child: TextButton(
+                        onPressed: () {
+                          showDialog(
+                              context: context,
+                              builder: (context) {
+                                return AllTradeCsvDialog(
+                                    stockName: _selectedStock, duration: 3);
+                              });
+                        },
+                        child: Text(
+                          "Download CSV",
+                          style: TextStyle(
+                            color: Colors.cyan,
                           ),
-                      ]),
-                ),
-                Container(
-                  height: MediaQuery.of(context).size.height * 0.425,
-                  child: RawScrollbar(
-                    thumbColor: Colors.blue,
-                    thickness: 4,
-                    radius: Radius.circular(18),
-                    thumbVisibility: true,
-                    child: SingleChildScrollView(
-                      child: Table(
-                        border: TableBorder(
-                            top: BorderSide(color: Colors.white),
-                            bottom: BorderSide(color: Colors.white),
-                            left: BorderSide(color: Colors.white),
-                            right: BorderSide(color: Colors.white)),
-                        children: [
-                          ...allTrade!.data!
-                              .map((tableData) => TableRow(
-                                      children: [
-                                        Container(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 5, horizontal: 5),
-                                            child: Text(
-                                              tableData.tradeNumber.toString(),
-                                              textAlign: TextAlign.center,
-                                            )),
-                                        Container(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 5, horizontal: 5),
-                                            child: tableData.bought! >= 0
-                                                ? Text(
-                                                    tableData.bought.toString(),
-                                                    textAlign: TextAlign.center,
-                                                  )
-                                                : Text(
-                                                    "{ ${tableData.bought!} }",
-                                                    textAlign: TextAlign.center,
-                                                    style: TextStyle(
-                                                        color: Colors.orange),
-                                                  )),
-                                        Container(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 5, horizontal: 5),
-                                            child: Text(
-                                              amountToInrFormat(double.parse(
-                                                  tableData.price!)),
-                                              textAlign: TextAlign.center,
-                                            )),
-                                        Container(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 5, horizontal: 5),
-                                            child: double.parse(
-                                                        tableData.cost!) >=
-                                                    0
-                                                ? Text(
-                                                    amountToInrFormat(
-                                                        double.parse(
-                                                            tableData.cost!)),
-                                                    textAlign: TextAlign.center,
-                                                  )
-                                                : Text(
-                                                    "{ ${amountToInrFormat(double.parse(tableData.cost!))} }",
-                                                    textAlign: TextAlign.center,
-                                                    style: TextStyle(
-                                                        color: Colors.orange),
-                                                  )),
-                                        Container(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 5, horizontal: 5),
-                                            child: double.parse(
-                                                        tableData.profit!) >=
-                                                    0
-                                                ? Text(
-                                                    amountToInrFormat(
-                                                        double.parse(
-                                                            tableData.profit!)),
-                                                    textAlign: TextAlign.center,
-                                                  )
-                                                : Text(
-                                                    "{ ${amountToInrFormat(double.parse(tableData.profit!))} }",
-                                                    textAlign: TextAlign.center,
-                                                    style: TextStyle(
-                                                        color: Colors.orange),
-                                                  )),
-                                        Container(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 5, horizontal: 5),
-                                            child: Text(
-                                              tableData.purchaseDate!,
-                                              textAlign: TextAlign.center,
-                                            )),
-                                      ],
-                                      decoration: BoxDecoration(
-                                          border: Border(
-                                              top: BorderSide(
-                                                  color: Colors.white)))))
-                              .toList(),
-                        ],
+                        ),
+                        style: TextButton.styleFrom(padding: EdgeInsets.zero),
                       ),
                     ),
-                  ),
+                    Container(
+                      decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(color: Colors.white),
+                              left: BorderSide(color: Colors.white),
+                              right: BorderSide(color: Colors.white))),
+                      child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            for (int i = 0; i < allTradeTableTitle.length; i++)
+                              Expanded(
+                                child: InkWell(
+                                  onTap: () {
+                                    for (int j = 0;
+                                        j < allTradeTableTitle.length;
+                                        j++) {
+                                      if (i == j) {
+                                        allTradeTableTitle[j].selected = true;
+                                        allTradeTableTitle[j].orderIncreasing =
+                                            !allTradeTableTitle[j]
+                                                .orderIncreasing!;
+                                        sortAllTrade(
+                                            j,
+                                            allTradeTableTitle[j]
+                                                .orderIncreasing!);
+                                      } else {
+                                        allTradeTableTitle[j].selected = false;
+                                        allTradeTableTitle[j].orderIncreasing =
+                                            !allTradeTableTitle[j]
+                                                .orderIncreasing!;
+                                      }
+                                    }
+                                  },
+                                  child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: 5, horizontal: 5),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Expanded(
+                                              child: Text(
+                                            allTradeTableTitle[i].buttonTitle!,
+                                            textAlign: TextAlign.center,
+                                          )),
+                                          if (allTradeTableTitle[i].selected!)
+                                            Icon(
+                                              allTradeTableTitle[i]
+                                                      .orderIncreasing!
+                                                  ? Icons.arrow_upward
+                                                  : Icons.arrow_downward,
+                                              color: Colors.blue,
+                                              size: 18,
+                                            )
+                                        ],
+                                      )),
+                                ),
+                              ),
+                          ]),
+                    ),
+                    Container(
+                      height: MediaQuery.of(context).size.height * 0.535,
+                      child: RawScrollbar(
+                        thumbColor: Colors.blue,
+                        thickness: 4,
+                        radius: Radius.circular(18),
+                        thumbVisibility: true,
+                        child: SingleChildScrollView(
+                          child: Table(
+                            border: TableBorder(
+                                top: BorderSide(color: Colors.white),
+                                bottom: BorderSide(color: Colors.white),
+                                left: BorderSide(color: Colors.white),
+                                right: BorderSide(color: Colors.white)),
+                            children: [
+                              ...allTrade!.data!
+                                  .map((tableData) => TableRow(
+                                          children: [
+                                            Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: 5, horizontal: 5),
+                                                child: Text(
+                                                  tableData.tradeNumber
+                                                      .toString(),
+                                                  textAlign: TextAlign.center,
+                                                )),
+                                            Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: 5, horizontal: 5),
+                                                child: tableData.bought! >= 0
+                                                    ? Text(
+                                                        tableData.bought
+                                                            .toString(),
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                      )
+                                                    : Text(
+                                                        "{ ${tableData.bought!} }",
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                        style: TextStyle(
+                                                            color:
+                                                                Colors.orange),
+                                                      )),
+                                            Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: 5, horizontal: 5),
+                                                child: Text(
+                                                  amountToInrFormat(
+                                                      double.parse(
+                                                          tableData.price!)),
+                                                  textAlign: TextAlign.center,
+                                                )),
+                                            Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: 5, horizontal: 5),
+                                                child: double.parse(
+                                                            tableData.cost!) >=
+                                                        0
+                                                    ? Text(
+                                                        amountToInrFormat(
+                                                            double.parse(
+                                                                tableData
+                                                                    .cost!)),
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                      )
+                                                    : Text(
+                                                        "{ ${amountToInrFormat(double.parse(tableData.cost!))} }",
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                        style: TextStyle(
+                                                            color:
+                                                                Colors.orange),
+                                                      )),
+                                            Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: 5, horizontal: 5),
+                                                child: double.parse(tableData
+                                                            .profit!) >=
+                                                        0
+                                                    ? Text(
+                                                        amountToInrFormat(
+                                                            double.parse(
+                                                                tableData
+                                                                    .profit!)),
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                      )
+                                                    : Text(
+                                                        "{ ${amountToInrFormat(double.parse(tableData.profit!))} }",
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                        style: TextStyle(
+                                                            color:
+                                                                Colors.orange),
+                                                      )),
+                                            Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: 5, horizontal: 5),
+                                                child: Text(
+                                                  tableData.purchaseDate!,
+                                                  textAlign: TextAlign.center,
+                                                )),
+                                          ],
+                                          decoration: BoxDecoration(
+                                              border: Border(
+                                                  top: BorderSide(
+                                                      color: Colors.white)))))
+                                  .toList(),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            margin: EdgeInsets.only(
-              left: 15,
-              right: 15,
-            ),
-          )
-        : Container(
-            margin: EdgeInsets.only(top: 10, left: 18),
-            child: Text("No records available"),
-          );
+                margin: EdgeInsets.only(
+                  left: 15,
+                  right: 15,
+                ),
+              )
+            : Container(
+                margin: EdgeInsets.only(top: 10, left: 18),
+                child: Text("No records available"),
+              ),
+      ],
+    );
   }
 
   Widget alphaGainAnalysisWidget() {
@@ -1775,7 +1801,7 @@ class _AnalyticsState extends State<Analytics> {
                 ]),
           ),
           Container(
-            height: MediaQuery.of(context).size.height * 0.425,
+            height: MediaQuery.of(context).size.height * 0.574,
             child: RawScrollbar(
               thumbColor: Colors.blue,
               thickness: 4,
@@ -2293,7 +2319,6 @@ class _AnalyticsState extends State<Analytics> {
           _selectedTimePeriod = timeOption;
           if (_selectedTimePeriod!.timePeriodNumber != 0) {
             getPriceStockValueGraphData();
-            getSettledTradeData();
           } else {
             graphData.clear();
             selectedGraphData.clear();
@@ -2304,10 +2329,11 @@ class _AnalyticsState extends State<Analytics> {
         child: Text(
           timeOption.timePeriod,
           style: TextStyle(
-              color: _selectedTimePeriod!.timePeriodNumber ==
-                      timeOption.timePeriodNumber
-                  ? Colors.blue
-                  : Colors.white),
+            color: _selectedTimePeriod!.timePeriodNumber ==
+                    timeOption.timePeriodNumber
+                ? Colors.blue
+                : Colors.white,
+          ),
         ));
   }
 
@@ -2350,12 +2376,46 @@ class _AnalyticsState extends State<Analytics> {
   Widget _mainTradeTabularAnalysis() {
     return Column(
       children: [
-        settledTrade != null
-            ? settledTradeWidget()
-            : Container(
-                margin: EdgeInsets.only(top: 10, left: 40),
-                child: Text(warningMessage!),
-              )
+        _selectedAnalysisType!.itemId == 2
+            ? unsettledBuy != null
+                ? unsettledBuyTableWidget()
+                : Container(
+                    margin: EdgeInsets.only(top: 10, left: 40),
+                    child: Text(warningMessage!),
+                  )
+            : Container(),
+        _selectedAnalysisType!.itemId == 3
+            ? settledTrade != null
+                ? settledTradeWidget()
+                : Container(
+                    margin: EdgeInsets.only(top: 10, left: 40),
+                    child: Text(warningMessage!),
+                  )
+            : Container(),
+        _selectedAnalysisType!.itemId == 4
+            ? unsettledBuyRecent != null
+                ? unsettledBuyRecentTableWidget()
+                : Container(
+                    margin: EdgeInsets.only(top: 10, left: 40),
+                    child: Text(warningMessage!),
+                  )
+            : Container(),
+        _selectedAnalysisType!.itemId == 5
+            ? settledTradeRecent != null
+                ? settledTradeRecentWidget()
+                : Container(
+                    margin: EdgeInsets.only(top: 10, left: 40),
+                    child: Text(warningMessage!),
+                  )
+            : Container(),
+        _selectedAnalysisType!.itemId == 6
+            ? allTrade != null
+                ? allTradeWidget()
+                : Container(
+                    margin: EdgeInsets.only(top: 10, left: 40),
+                    child: Text(warningMessage!),
+                  )
+            : Container(),
       ],
     );
   }
@@ -2621,10 +2681,10 @@ class _AnalyticsState extends State<Analytics> {
   }
 
   void clearAll() {
-    graphData.clear();
-    hiddenGraphData.clear();
-    selectedGraphData.clear();
-    _graphDataAvailable = false;
+    // graphData.clear();
+    // hiddenGraphData.clear();
+    // selectedGraphData.clear();
+    // _graphDataAvailable = false;
     unsettledBuy = null;
     settledTrade = null;
     settledTradeRecent = null;
@@ -2666,7 +2726,11 @@ class _AnalyticsState extends State<Analytics> {
   }
 
   Future<void> getPriceStockValueGraphData() async {
-    clearAll();
+    // clearAll();
+    graphData.clear();
+    hiddenGraphData.clear();
+    selectedGraphData.clear();
+    _graphDataAvailable = false;
     ApiDataProvider()
         .tradeAnalyticsPriceValueGraph(TradeAnalyticsPriceValueGraphRequest(
             month: _selectedTimePeriod!.timePeriodNumber,
