@@ -112,6 +112,7 @@ flutter:
     - lib/assets/icons/docs.png
     - lib/assets/icons/ladder_icon.gif
     - lib/assets/icons/sort.png
+    - lib/assets/icons/alpha-icon.png
     - lib/assets/logos/appBarLogo.png
     - lib/assets/logos/new_dds_logo.jpeg
     - lib/assets/icons/money.png
