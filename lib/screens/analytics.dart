@@ -23,6 +23,7 @@ import 'package:dozen_diamond/widgets/settled_closest_trade_csv_dialog.dart';
 import 'package:dozen_diamond/widgets/unsettled_closest_buys_csv_dialog.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -91,6 +92,8 @@ class _AnalyticsState extends State<Analytics> {
   List<AnalysisType> _mainTypesOfAnalytics = [
     AnalysisType(itemId: 0, itemString: "Trade analysis"),
     AnalysisType(itemId: 1, itemString: "Alpha analysis"),
+    AnalysisType(itemId: 2, itemString: "Ladder"),
+    AnalysisType(itemId: 3, itemString: "Account details"),
   ];
   late AnalysisType _mainSelectedTypeOfAnalytic;
   List<String> sortOption = ['#', 'Price', '#Buy', 'Gain'];
@@ -176,6 +179,7 @@ class _AnalyticsState extends State<Analytics> {
   }
 
   void getSelectedAnalysisData() {
+    getPriceStockValueGraphData();
     if (_selectedStock != 'Tickers' && _selectedAnalysisType!.itemId == 2) {
       getUnsettledBuysData();
     } else if (_selectedStock != 'Tickers' &&
@@ -529,11 +533,21 @@ class _AnalyticsState extends State<Analytics> {
                           stockName: _selectedStock);
                     });
               },
-              child: Text(
-                "Download CSV",
-                style: TextStyle(
-                  color: Colors.cyan,
-                ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.download,
+                    color: Colors.blue,
+                  ),
+                  Text(
+                    "CSV",
+                    style: TextStyle(
+                      color: Colors.blue,
+                    ),
+                  ),
+                ],
               ),
               style: TextButton.styleFrom(padding: EdgeInsets.zero),
             ),
@@ -606,7 +620,7 @@ class _AnalyticsState extends State<Analytics> {
               : Container(),
           unsettledBuy!.data!.isNotEmpty
               ? Container(
-                  height: MediaQuery.of(context).size.height * 0.36,
+                  height: MediaQuery.of(context).size.height * 0.5,
                   child: RawScrollbar(
                     thumbColor: Colors.blue,
                     thickness: 4,
@@ -748,11 +762,21 @@ class _AnalyticsState extends State<Analytics> {
                           stockName: _selectedStock);
                     });
               },
-              child: Text(
-                "Download CSV",
-                style: TextStyle(
-                  color: Colors.cyan,
-                ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.download,
+                    color: Colors.blue,
+                  ),
+                  Text(
+                    "CSV",
+                    style: TextStyle(
+                      color: Colors.blue,
+                    ),
+                  ),
+                ],
               ),
               style: TextButton.styleFrom(padding: EdgeInsets.zero),
             ),
@@ -829,7 +853,7 @@ class _AnalyticsState extends State<Analytics> {
               : Container(),
           unsettledBuyRecent!.data!.isNotEmpty
               ? Container(
-                  height: MediaQuery.of(context).size.height * 0.36,
+                  height: MediaQuery.of(context).size.height * 0.5,
                   child: RawScrollbar(
                     thumbColor: Colors.blue,
                     thickness: 4,
@@ -976,6 +1000,7 @@ class _AnalyticsState extends State<Analytics> {
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
                     Icons.download,
@@ -1169,11 +1194,21 @@ class _AnalyticsState extends State<Analytics> {
                                     stockName: _selectedStock, duration: 3);
                               });
                         },
-                        child: Text(
-                          "Download CSV",
-                          style: TextStyle(
-                            color: Colors.cyan,
-                          ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.download,
+                              color: Colors.blue,
+                            ),
+                            Text(
+                              "CSV",
+                              style: TextStyle(
+                                color: Colors.blue,
+                              ),
+                            ),
+                          ],
                         ),
                         style: TextButton.styleFrom(padding: EdgeInsets.zero),
                       ),
@@ -1732,11 +1767,21 @@ class _AnalyticsState extends State<Analytics> {
                       );
                     });
               },
-              child: Text(
-                "Download CSV",
-                style: TextStyle(
-                  color: Colors.cyan,
-                ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.download,
+                    color: Colors.blue,
+                  ),
+                  Text(
+                    "CSV",
+                    style: TextStyle(
+                      color: Colors.blue,
+                    ),
+                  ),
+                ],
               ),
               style: TextButton.styleFrom(padding: EdgeInsets.zero),
             ),
@@ -2299,18 +2344,72 @@ class _AnalyticsState extends State<Analytics> {
   }
 
   Widget mainAnalysisTypeWidget(AnalysisType analysisType) {
-    return TextButton(
-        onPressed: () {
-          _mainSelectedTypeOfAnalytic = analysisType;
-          _updateState();
-        },
-        child: Text(
-          analysisType.itemString!,
-          style: TextStyle(
-              color: _mainSelectedTypeOfAnalytic.itemId == analysisType.itemId
-                  ? Colors.blue
-                  : Colors.white),
-        ));
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+      decoration: BoxDecoration(
+          border: Border.all(width: 1, color: Colors.blue),
+          borderRadius: BorderRadius.circular(10),
+          color: _mainSelectedTypeOfAnalytic.itemId == analysisType.itemId
+              ? Colors.blue
+              : null),
+      padding: EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 7,
+      ),
+      child: TextButton(
+          onPressed: () {
+            _mainSelectedTypeOfAnalytic = analysisType;
+            _updateState();
+          },
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (analysisType.itemId == 0)
+                Container(
+                  child: FaIcon(
+                    FontAwesomeIcons.chartLine,
+                    color: Colors.white,
+                  ),
+                ),
+              if (analysisType.itemId == 1)
+                Container(
+                  alignment: Alignment.centerRight,
+                  width: 25,
+                  height: 25,
+                  child: Image.asset(
+                    "lib/assets/icons/alpha-icon.png",
+                    color: Colors.white,
+                    // height: 27,
+                  ),
+                ),
+              if (analysisType.itemId == 2)
+                Container(
+                  alignment: Alignment.centerRight,
+                  width: 25,
+                  height: 25,
+                  child: Image.asset(
+                    "lib/assets/icons/ladder4.png",
+                    color: Colors.white,
+                    height: 27,
+                  ),
+                ),
+              if (analysisType.itemId == 3)
+                Container(
+                  child: Icon(
+                    Icons.account_balance_outlined,
+                    color: Colors.white,
+                  ),
+                ),
+              SizedBox(
+                width: 10,
+              ),
+              Text(
+                analysisType.itemString!,
+                style: TextStyle(color: Colors.white, fontSize: 18),
+              ),
+            ],
+          )),
+    );
   }
 
   Widget _mainProfitVsPriceTime(TradeAnalyticsTimeDropdown timeOption) {
@@ -2345,6 +2444,9 @@ class _AnalyticsState extends State<Analytics> {
           children: [
             Row(
               children: [
+                SizedBox(
+                  width: 50,
+                ),
                 ...timePeriodOptions
                     .map((timeOption) => _mainProfitVsPriceTime(timeOption))
               ],
@@ -2365,8 +2467,7 @@ class _AnalyticsState extends State<Analytics> {
                       height: MediaQuery.of(context).size.height * 0.65,
                       // width: MediaQuery.of(context).size.width * 0.5,
                       margin: EdgeInsets.only(right: 50, top: 15, bottom: 10),
-                      child: AspectRatio(
-                          aspectRatio: 1.2, child: accountVsPriceLineChart())),
+                      child: accountVsPriceLineChart()),
                 ],
               ),
       ],
@@ -2429,7 +2530,17 @@ class _AnalyticsState extends State<Analytics> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(),
+                  Row(
+                    children: [
+                      SizedBox(
+                        width: 50,
+                      ),
+                      Text(
+                        widget.userSelectedStock,
+                        style: TextStyle(fontSize: 20),
+                      )
+                    ],
+                  ),
                   Row(
                     children: [
                       analysisDropdown(),
@@ -2459,8 +2570,59 @@ class _AnalyticsState extends State<Analytics> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(
+            Container(
+              margin: EdgeInsets.only(bottom: 20),
               height: AppBar().preferredSize.height,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      IconButton(
+                        icon: Icon(Icons.arrow_back),
+                        color: Colors.white,
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                      ),
+                    ],
+                  ),
+                  Container(
+                    height: MediaQuery.of(context).size.height * 0.07,
+                    child: Row(
+                      children: [
+                        ..._mainTypesOfAnalytics.map((analysisType) =>
+                            mainAnalysisTypeWidget(analysisType))
+                      ],
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      Container(
+                        child: Image.asset(
+                          "lib/assets/logos/dozendiamond_logo.png",
+                          fit: BoxFit.contain,
+                          height: MediaQuery.of(context).size.height * 0.06,
+                          width: MediaQuery.of(context).size.width * 0.35,
+                        ),
+                      ),
+                      IconButton(
+                        icon: FaIcon(
+                          FontAwesomeIcons.circleUser,
+                          color: Colors.white,
+                          size: 35,
+                        ),
+                        padding: EdgeInsets.zero,
+                        onPressed: () {},
+                        hoverColor: Colors.blue.withOpacity(0.5),
+                      ),
+                      SizedBox(
+                        width: 20,
+                      )
+                    ],
+                  ),
+                ],
+              ),
             ),
             Container(
                 height: MediaQuery.of(context).size.height * 0.82,
@@ -2472,15 +2634,6 @@ class _AnalyticsState extends State<Analytics> {
                       _mainAlphaAnalysisLg(),
                   ],
                 )),
-            Container(
-              height: MediaQuery.of(context).size.height * 0.07,
-              child: Row(
-                children: [
-                  ..._mainTypesOfAnalytics.map(
-                      (analysisType) => mainAnalysisTypeWidget(analysisType))
-                ],
-              ),
-            ),
           ],
         ),
       ),
@@ -2670,10 +2823,10 @@ class _AnalyticsState extends State<Analytics> {
         child: Stack(
           children: [
             ResponsiveWidget(largeScreen: mainAnalysisLg()),
-            CustomHomePageAppBar(
-              leadingAction: _triggerDrawer,
-              backButton: true,
-            ),
+            // CustomHomePageAppBar(
+            //   leadingAction: _triggerDrawer,
+            //   backButton: true,
+            // ),
           ],
         ),
       ),
@@ -2727,15 +2880,16 @@ class _AnalyticsState extends State<Analytics> {
 
   Future<void> getPriceStockValueGraphData() async {
     // clearAll();
-    graphData.clear();
-    hiddenGraphData.clear();
-    selectedGraphData.clear();
-    _graphDataAvailable = false;
+
     ApiDataProvider()
         .tradeAnalyticsPriceValueGraph(TradeAnalyticsPriceValueGraphRequest(
             month: _selectedTimePeriod!.timePeriodNumber,
             stockName: _selectedStock))
         .then((value) {
+      graphData.clear();
+      hiddenGraphData.clear();
+      selectedGraphData.clear();
+      _graphDataAvailable = false;
       if (value!.status!) {
         graphData = value.data!;
 
