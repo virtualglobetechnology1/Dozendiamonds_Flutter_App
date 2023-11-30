@@ -75,7 +75,14 @@ class _AddFundsState extends State<AddFunds> {
       _paperAmountError = true;
       _paperAmountFocus.unfocus();
       paperFundsAmount.clear();
-      getTotalCashAvailable();
+      // getTotalCashAvailable();
+      Navigator.of(context).pushReplacement(MaterialPageRoute(
+        builder: (context) => BottomNavigationbar(
+          enableBackButton: false,
+          enableMenuButton: true,
+          switchIndex: 2,
+        ),
+      ));
     });
   }
 
