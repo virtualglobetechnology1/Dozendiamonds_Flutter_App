@@ -6,6 +6,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Provider/api_data_provider.dart';
+import '../widgets/background_image.dart';
 
 class SelectAnalysisType extends StatefulWidget {
   const SelectAnalysisType({super.key});
@@ -87,7 +88,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
             if (value == "Tickers") {
               warningMessage = "Please select ticker for analysis";
             } else {
-              warningMessage = "Please select analysis type";
+              warningMessage = "";
             }
             _updateState();
           },
@@ -169,38 +170,78 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
       body: SafeArea(
         child: Stack(
           children: [
-            CustomHomePageAppBar(
-              leadingAction: _triggerDrawer,
-              backButton: true,
-            ),
-            SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    height: AppBar().preferredSize.height * 1.5,
+            const BackgroundImage(),
+            Center(
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 25),
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(7),
+                    color: Colors.black,
+                    border: Border.all(
+                      width: 1,
+                      color: Colors.white,
+                    )),
+                child: SingleChildScrollView(
+                  child: Column(
+                    // crossAxisAlignment: CrossAxisAlignment.start,
+                    // mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // SizedBox(
+                      //   height: AppBar().preferredSize.height * 1.5,
+                      // ),
+                      Container(
+                        margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
+                        child: Text(
+                          warningMessage!,
+                          style: TextStyle(fontSize: 18, color: Colors.blue),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      stockListDropdown(),
+                      // ..._analysisTypes
+                      //     .map((analysisType) => analysisButton(analysisType))
+                      //     .toList(),
+                      SizedBox(
+                        height: 25,
+                      ),
+                      OutlinedButton(
+                          onPressed: () {
+                            Navigator.push(context,
+                                MaterialPageRoute(builder: (context) {
+                              return Analytics(
+                                userSelectedAnalysis: _analysisTypes[0],
+                                userSelectedStock: _selectedStock!,
+                              );
+                            }));
+                          },
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                "Analytics",
+                                style: TextStyle(fontSize: 18),
+                              ),
+                              SizedBox(
+                                width: 10,
+                              ),
+                              Icon(Icons.navigate_next)
+                            ],
+                          ),
+                          style: OutlinedButton.styleFrom(
+                              side: BorderSide(width: 1, color: Colors.blue),
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 15, horizontal: 10)))
+                    ],
                   ),
-                  Container(
-                    margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
-                    child: Text(
-                      warningMessage!,
-                      style: TextStyle(fontSize: 18, color: Colors.cyan),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  stockListDropdown(),
-                  ..._analysisTypes
-                      .map((analysisType) => analysisButton(analysisType))
-                      .toList(),
-                ],
+                ),
               ),
             ),
-            CustomHomePageAppBar(
-              leadingAction: _triggerDrawer,
-              backButton: true,
-            ),
+            // CustomHomePageAppBar(
+            //   leadingAction: _triggerDrawer,
+            //   backButton: true,
+            // ),
           ],
         ),
       ),

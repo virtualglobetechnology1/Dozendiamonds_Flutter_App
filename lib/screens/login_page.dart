@@ -232,181 +232,184 @@ class _LoginPageState extends State<LoginPage> {
           child: Center(
             child: SingleChildScrollView(
               child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Center(
-                    child: SizedBox(
-                      width: 280,
-                      height: 150,
-                      child: Image.asset(
-                        "lib/assets/logos/dozendiamond_logo.png",
-                        fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Container(
-                            color: Colors.amber,
-                            alignment: Alignment.center,
-                            child: const Text(
-                              'Whoops!',
-                              style: TextStyle(fontSize: 30),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  if (widget.forgotMpin) ...[
-                    const FittedBox(
-                      child: Text(
-                        "Please enter your Credential\nfor resetting your Mpin.",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            color: Colors.lightBlueAccent, height: 1.3),
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                  ],
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 40),
+                    padding: EdgeInsets.symmetric(vertical: 45),
+                    margin: EdgeInsets.symmetric(
+                        horizontal: MediaQuery.of(context).size.width * 0.25),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.white),
+                      color: Colors.black,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                     child: Column(
                       children: [
-                        Form(
-                          key: _formkey,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Container(
-                                width: MediaQuery.of(context).size.width * 0.4,
-                                child: formFieldMaker(
-                                  isHidden: _isObscure1,
-                                  autovalidateMode:
-                                      AutovalidateMode.onUserInteraction,
-                                  onPressed: () {},
-                                  label: 'Email',
-                                  hintText: "Enter your email address",
-                                  keyboardType: TextInputType.emailAddress,
-                                  validator: (value2) {
-                                    if (value2!.isEmpty) {
-                                      return "* Required";
-                                    } else if (!RegExp(
-                                            r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
-                                        .hasMatch(value2)) {
-                                      return "Enter Correct Email Address";
-                                    } else {
-                                      return null;
-                                    }
-                                  },
-                                  controllerName: textEditingController,
-                                  iconName: FontAwesomeIcons.envelope,
-                                  validatorName: 'email',
-                                ),
-                              ),
-                              Container(
-                                width: MediaQuery.of(context).size.width * 0.4,
-                                child: formFieldMaker(
-                                  autovalidateMode:
-                                      AutovalidateMode.onUserInteraction,
-                                  onPressed: () {
-                                    setState(
-                                      () {
-                                        _isObscure = !_isObscure;
-                                      },
-                                    );
-                                  },
-                                  icon: Icon(
-                                    _isObscure
-                                        ? Icons.visibility
-                                        : Icons.visibility_off,
-                                  ),
-                                  label: 'Password',
-                                  hintText: "Enter your password",
-                                  keyboardType: TextInputType.streetAddress,
-                                  validator: loginFormValidator,
-                                  isHidden: _isObscure,
-                                  controllerName: textEditingController1,
-                                  iconName: Icons.lock_outline,
-                                  validatorName: 'password',
-                                ),
-                              ),
-                              Container(
-                                margin:
-                                    const EdgeInsets.only(top: 20, right: 8),
-                                child: InkWell(
-                                  onTap: () {
-                                    Navigator.of(context)
-                                        .push(MaterialPageRoute(
-                                      builder: (context) =>
-                                          const ForgotPasswordScreen(),
-                                    ));
-                                  },
+                        Center(
+                          child: SizedBox(
+                            width: 280,
+                            height: 150,
+                            child: Image.asset(
+                              "lib/assets/logos/dozendiamond_logo.png",
+                              fit: BoxFit.contain,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Container(
+                                  color: Colors.amber,
+                                  alignment: Alignment.center,
                                   child: const Text(
-                                    "Forgot Password",
-                                    textAlign: TextAlign.left,
-                                    style: TextStyle(
-                                        color: Colors.lightBlue, fontSize: 18),
+                                    'Whoops!',
+                                    style: TextStyle(fontSize: 30),
                                   ),
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                        Container(
-                          margin: const EdgeInsets.fromLTRB(10, 30, 10, 0),
-                          width: MediaQuery.of(context).size.width * 0.3,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Flexible(
-                                    child: LoginButton(
-                                      fun: () {
-                                        if (_formkey.currentState?.validate() ==
-                                            true) {
-                                          _loginUser();
-                                        }
-                                      },
-                                      buttonText: widget.forgotMpin
-                                          ? 'Continue'
-                                          : 'LOGIN',
-                                      switchIndex: 2,
-                                    ),
-                                  ),
-                                  if (!widget.forgotMpin) ...[
-                                    const SizedBox(
-                                      width: 15,
-                                    ),
-                                    const Flexible(
-                                        child: SignUpButton(
-                                      buttonText: 'SIGNUP',
-                                    )),
-                                  ],
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          height: MediaQuery.of(context).size.height * 0.225,
-                        ),
-                        const Text(
-                          "All right reserved\nCopyright @2023",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            height: 1.5,
+                                );
+                              },
+                            ),
                           ),
                         ),
                         const SizedBox(
                           height: 10,
-                        )
+                        ),
+                        if (widget.forgotMpin) ...[
+                          const FittedBox(
+                            child: Text(
+                              "Please enter your Credential\nfor resetting your Mpin.",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                  color: Colors.lightBlueAccent, height: 1.3),
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                        ],
+                        Column(
+                          children: [
+                            Form(
+                              key: _formkey,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Container(
+                                    width:
+                                        MediaQuery.of(context).size.width * 0.4,
+                                    child: formFieldMaker(
+                                      isHidden: _isObscure1,
+                                      autovalidateMode:
+                                          AutovalidateMode.onUserInteraction,
+                                      onPressed: () {},
+                                      label: 'Email',
+                                      hintText: "Enter your email address",
+                                      keyboardType: TextInputType.emailAddress,
+                                      validator: (value2) {
+                                        if (value2!.isEmpty) {
+                                          return "* Required";
+                                        } else if (!RegExp(
+                                                r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                                            .hasMatch(value2)) {
+                                          return "Enter Correct Email Address";
+                                        } else {
+                                          return null;
+                                        }
+                                      },
+                                      controllerName: textEditingController,
+                                      iconName: FontAwesomeIcons.envelope,
+                                      validatorName: 'email',
+                                    ),
+                                  ),
+                                  Container(
+                                    width:
+                                        MediaQuery.of(context).size.width * 0.4,
+                                    child: formFieldMaker(
+                                      autovalidateMode:
+                                          AutovalidateMode.onUserInteraction,
+                                      onPressed: () {
+                                        setState(
+                                          () {
+                                            _isObscure = !_isObscure;
+                                          },
+                                        );
+                                      },
+                                      icon: Icon(
+                                        _isObscure
+                                            ? Icons.visibility
+                                            : Icons.visibility_off,
+                                      ),
+                                      label: 'Password',
+                                      hintText: "Enter your password",
+                                      keyboardType: TextInputType.streetAddress,
+                                      validator: loginFormValidator,
+                                      isHidden: _isObscure,
+                                      controllerName: textEditingController1,
+                                      iconName: Icons.lock_outline,
+                                      validatorName: 'password',
+                                    ),
+                                  ),
+                                  Container(
+                                    margin: const EdgeInsets.only(
+                                        top: 20, right: 8),
+                                    child: InkWell(
+                                      onTap: () {
+                                        Navigator.of(context)
+                                            .push(MaterialPageRoute(
+                                          builder: (context) =>
+                                              const ForgotPasswordScreen(),
+                                        ));
+                                      },
+                                      child: const Text(
+                                        "Forgot Password",
+                                        textAlign: TextAlign.left,
+                                        style: TextStyle(
+                                            color: Colors.lightBlue,
+                                            fontSize: 18),
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(10, 30, 10, 0),
+                              width: MediaQuery.of(context).size.width * 0.3,
+                              child: Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Flexible(
+                                        child: LoginButton(
+                                          fun: () {
+                                            if (_formkey.currentState
+                                                    ?.validate() ==
+                                                true) {
+                                              _loginUser();
+                                            }
+                                          },
+                                          buttonText: widget.forgotMpin
+                                              ? 'Continue'
+                                              : 'LOGIN',
+                                          switchIndex: 2,
+                                        ),
+                                      ),
+                                      if (!widget.forgotMpin) ...[
+                                        const SizedBox(
+                                          width: 15,
+                                        ),
+                                        // const Flexible(
+                                        //     child: SignUpButton(
+                                        //   buttonText: 'SIGNUP',
+                                        // )),
+                                      ],
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
                   ),
@@ -415,6 +418,17 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ),
         ),
+        const Text(
+          "All right reserved\nCopyright @2023",
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 16,
+            height: 1.5,
+          ),
+        ),
+        const SizedBox(
+          height: 10,
+        )
       ],
     );
   }
