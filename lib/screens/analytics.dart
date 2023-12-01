@@ -33,14 +33,14 @@ import '../models/api_models/settled_trade_table_response.dart'
     as settledTradeModel;
 import '../models/sort_toggle_button.dart';
 import '../widgets/custom_home_app_bar.dart';
+import 'dart:html' as html;
 
 class Analytics extends StatefulWidget {
-  final AnalysisType userSelectedAnalysis;
   final String userSelectedStock;
-  Analytics(
-      {super.key,
-      required this.userSelectedAnalysis,
-      required this.userSelectedStock});
+  Analytics({
+    super.key,
+    required this.userSelectedStock,
+  });
 
   @override
   State<Analytics> createState() => _AnalyticsState();
@@ -53,15 +53,16 @@ class _AnalyticsState extends State<Analytics> {
   }
 
   AnalysisType? _selectedAnalysisType;
-  List<AnalysisType> _analysisTypes = [
-    // AnalysisType(itemId: 0, itemString: 'Analysis'),
-    // AnalysisType(itemId: 1, itemString: 'Profit vs Price (Chart)'),
+  List<AnalysisType> _analysisTypesTrade = [
     AnalysisType(itemId: 2, itemString: 'Unsettled (Table) Closest buys'),
     AnalysisType(itemId: 3, itemString: 'Settled (Table) Closest buys'),
     AnalysisType(itemId: 4, itemString: 'Unsettled (Table) Recent buys'),
     AnalysisType(itemId: 5, itemString: 'Settled (Table) Recent buys'),
     AnalysisType(itemId: 6, itemString: 'All trade (Table)'),
-    // AnalysisType(itemId: 7, itemString: 'Alpha (Chart)'),
+  ];
+  List<AnalysisType> _analysisTypesAlpha = [
+    AnalysisType(itemId: 7, itemString: 'Actual vs Computed Alpha (Chart)'),
+    AnalysisType(itemId: 8, itemString: 'Alpha gain (Chart)'),
   ];
 
   List<Data> graphData = [];
@@ -168,8 +169,8 @@ class _AnalyticsState extends State<Analytics> {
     _selectedStock = widget.userSelectedStock;
     _selectedTimePeriod = timePeriodOptions[0];
     selectedTimeForAllTrade = timePeriodOptionsForAllTrade[0];
-    _selectedAnalysisType = _analysisTypes[2];
     _mainSelectedTypeOfAnalytic = _mainTypesOfAnalytics[0];
+    _selectedAnalysisType = _analysisTypesTrade[0];
     if (_selectedAnalysisType!.itemId == 1 ||
         _selectedAnalysisType!.itemId == 6) {
       warningMessage = "Please select duration";
@@ -398,7 +399,106 @@ class _AnalyticsState extends State<Analytics> {
     );
   }
 
-  Widget analysisDropdown() {
+  void getDataForSelectedAnalysis(AnalysisType? value) {
+    switch (value!.itemId) {
+      case 0:
+        {
+          _selectedTimePeriod = timePeriodOptions[0];
+          _graphDataAvailable = false;
+          unsettledBuy = null;
+          settledTrade = null;
+          unsettledBuyRecent = null;
+          settledTradeRecent = null;
+          selectedGraphData.clear();
+          graphData.clear();
+          _updateState();
+          break;
+        }
+      case 1:
+        {
+          if (_selectedStock != 'Tickers' &&
+              _selectedTimePeriod!.timePeriodNumber != 0) {
+            getPriceStockValueGraphData();
+          } else if (_selectedStock != 'Tickers' &&
+              _selectedTimePeriod!.timePeriodNumber == 0) {
+            selectDurationAccVsPricePopUp();
+            warningMessage = "Please select duration";
+            _updateState();
+          } else {
+            warningMessage = "Please select ticker";
+            _updateState();
+          }
+          break;
+        }
+      case 2:
+        {
+          if (_selectedStock != 'Tickers') {
+            _selectedTimePeriod = timePeriodOptions[0];
+            getUnsettledBuysData();
+          } else {
+            warningMessage = "Please select ticker";
+            _updateState();
+          }
+          break;
+        }
+      case 3:
+        {
+          if (_selectedStock != 'Tickers') {
+            _selectedTimePeriod = timePeriodOptions[0];
+            getSettledTradeData();
+          } else {
+            warningMessage = "Please select ticker";
+            _updateState();
+          }
+          break;
+        }
+      case 4:
+        {
+          if (_selectedStock != 'Tickers') {
+            _selectedTimePeriod = timePeriodOptions[0];
+            getUnsettledBuysRecentData();
+          } else {
+            warningMessage = "Please select ticker";
+            _updateState();
+          }
+          break;
+        }
+      case 5:
+        {
+          if (_selectedStock != 'Tickers') {
+            _selectedTimePeriod = timePeriodOptions[0];
+            getSettledTradeRecentData();
+          } else {
+            warningMessage = "Please select ticker";
+            _updateState();
+          }
+          break;
+        }
+      case 6:
+        {
+          if (_selectedStock != 'Tickers') {
+            _selectedTimePeriod = timePeriodOptions[0];
+            getAllTradeData();
+          } else {
+            warningMessage = "Please select ticker";
+            _updateState();
+          }
+          break;
+        }
+      case 7:
+        {
+          getActualVsComputedAlpha();
+          break;
+        }
+      case 8:
+        {
+          getAlphaGain();
+          break;
+        }
+    }
+  }
+
+  Widget analysisDropdownTrade() {
     return Container(
       child: DropdownButtonHideUnderline(
         child: DropdownButton<AnalysisType>(
@@ -407,95 +507,45 @@ class _AnalyticsState extends State<Analytics> {
           value: _selectedAnalysisType,
           onChanged: (value) {
             _selectedAnalysisType = value;
-            switch (value!.itemId) {
-              case 0:
-                {
-                  _selectedTimePeriod = timePeriodOptions[0];
-                  _graphDataAvailable = false;
-                  unsettledBuy = null;
-                  settledTrade = null;
-                  unsettledBuyRecent = null;
-                  settledTradeRecent = null;
-                  selectedGraphData.clear();
-                  graphData.clear();
-                  _updateState();
-                  break;
-                }
-              case 1:
-                {
-                  if (_selectedStock != 'Tickers' &&
-                      _selectedTimePeriod!.timePeriodNumber != 0) {
-                    getPriceStockValueGraphData();
-                  } else if (_selectedStock != 'Tickers' &&
-                      _selectedTimePeriod!.timePeriodNumber == 0) {
-                    selectDurationAccVsPricePopUp();
-                    warningMessage = "Please select duration";
-                    _updateState();
-                  } else {
-                    warningMessage = "Please select ticker";
-                    _updateState();
-                  }
-                  break;
-                }
-              case 2:
-                {
-                  if (_selectedStock != 'Tickers') {
-                    _selectedTimePeriod = timePeriodOptions[0];
-                    getUnsettledBuysData();
-                  } else {
-                    warningMessage = "Please select ticker";
-                    _updateState();
-                  }
-                  break;
-                }
-              case 3:
-                {
-                  if (_selectedStock != 'Tickers') {
-                    _selectedTimePeriod = timePeriodOptions[0];
-                    getSettledTradeData();
-                  } else {
-                    warningMessage = "Please select ticker";
-                    _updateState();
-                  }
-                  break;
-                }
-              case 4:
-                {
-                  if (_selectedStock != 'Tickers') {
-                    _selectedTimePeriod = timePeriodOptions[0];
-                    getUnsettledBuysRecentData();
-                  } else {
-                    warningMessage = "Please select ticker";
-                    _updateState();
-                  }
-                  break;
-                }
-              case 5:
-                {
-                  if (_selectedStock != 'Tickers') {
-                    _selectedTimePeriod = timePeriodOptions[0];
-                    getSettledTradeRecentData();
-                  } else {
-                    warningMessage = "Please select ticker";
-                    _updateState();
-                  }
-                  break;
-                }
-              case 6:
-                {
-                  if (_selectedStock != 'Tickers') {
-                    _selectedTimePeriod = timePeriodOptions[0];
-                    getAllTradeData();
-                  } else {
-                    warningMessage = "Please select ticker";
-                    _updateState();
-                  }
-                  break;
-                }
-            }
+            getDataForSelectedAnalysis(value);
           },
           dropdownColor: Colors.black,
-          items: _analysisTypes
+          items: _analysisTypesTrade
+              .map(
+                (AnalysisType? analysisType) => DropdownMenuItem<AnalysisType>(
+                  child: Container(
+                    child: Text(
+                      analysisType!.itemString!,
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  value: analysisType,
+                ),
+              )
+              .toList(),
+        ),
+      ),
+      decoration: BoxDecoration(
+          border: Border.all(color: Colors.white),
+          borderRadius: BorderRadius.circular(5)),
+      padding: EdgeInsets.symmetric(horizontal: 10),
+      height: 45,
+    );
+  }
+
+  Widget analysisDropdownAlpha() {
+    return Container(
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<AnalysisType>(
+          padding: EdgeInsets.zero,
+          iconSize: _stockListApiCall && selectedStockList.isEmpty ? 0.0 : 24.0,
+          value: _selectedAnalysisType,
+          onChanged: (value) {
+            _selectedAnalysisType = value;
+            getDataForSelectedAnalysis(value);
+          },
+          dropdownColor: Colors.black,
+          items: _analysisTypesAlpha
               .map(
                 (AnalysisType? analysisType) => DropdownMenuItem<AnalysisType>(
                   child: Container(
@@ -1409,8 +1459,7 @@ class _AnalyticsState extends State<Analytics> {
       children: [
         alphaGainCsvDialog(),
         Container(
-          height: MediaQuery.of(context).size.height * 0.5,
-          width: MediaQuery.of(context).size.width,
+          height: MediaQuery.of(context).size.height * 0.65,
           margin: EdgeInsets.only(right: 50, top: 5, bottom: 10),
           child: LineChart(
             LineChartData(
@@ -1427,7 +1476,6 @@ class _AnalyticsState extends State<Analytics> {
                       strokeWidth: 0.6);
                 },
                 getDrawingVerticalLine: (value) {
-                  print(value);
                   return FlLine(
                       color: Colors.white,
                       dashArray: [10, 5],
@@ -1569,8 +1617,7 @@ class _AnalyticsState extends State<Analytics> {
       children: [
         actualVsComputedAlphaCsvDialog(),
         Container(
-            height: MediaQuery.of(context).size.height * 0.48,
-            width: MediaQuery.of(context).size.width * 0.9,
+            height: MediaQuery.of(context).size.height * 0.65,
             margin: EdgeInsets.only(
               right: 50,
               top: 0,
@@ -1623,8 +1670,6 @@ class _AnalyticsState extends State<Analytics> {
                         //       TextStyle(color: Colors.white)));
                         // }
                         for (int i = 0; i < value.length; i++) {
-                          print(
-                              "fulka ${value[i].bar.color!.value == Color(0xffff9800).value}");
                           if (i % 2 == 0) {
                             tooltipData.add(
                                 LineTooltipItem("", TextStyle(fontSize: 0)));
@@ -1637,8 +1682,9 @@ class _AnalyticsState extends State<Analytics> {
                                   TextSpan(
                                       text:
                                           "${value[i].bar.color!.value == Color(0xffff9800).value ? 'Computed α' : 'Actual α'}: ${value[i].y}",
-                                      style:
-                                          TextStyle(color: value[i].bar.color))
+                                      style: TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w500))
                                 ]));
                           }
                         }
@@ -2359,6 +2405,18 @@ class _AnalyticsState extends State<Analytics> {
       child: TextButton(
           onPressed: () {
             _mainSelectedTypeOfAnalytic = analysisType;
+            switch (analysisType.itemId) {
+              case 0:
+                {
+                  _selectedAnalysisType = _analysisTypesTrade[0];
+                  break;
+                }
+              case 1:
+                {
+                  _selectedAnalysisType = _analysisTypesAlpha[0];
+                  break;
+                }
+            }
             _updateState();
           },
           child: Row(
@@ -2543,7 +2601,7 @@ class _AnalyticsState extends State<Analytics> {
                   ),
                   Row(
                     children: [
-                      analysisDropdown(),
+                      analysisDropdownTrade(),
                     ],
                   )
                 ],
@@ -2560,8 +2618,129 @@ class _AnalyticsState extends State<Analytics> {
     );
   }
 
+  Widget _mainAlphaChartLg() {
+    return Container(
+      child: Column(
+        children: [
+          _selectedAnalysisType!.itemId == 7
+              ? actualVsComputedAlpha != null
+                  ? actualVsComputedAlphaWidget()
+                  : Container(
+                      margin: EdgeInsets.only(top: 10, left: 40),
+                      child: Text(warningMessage!),
+                    )
+              : Container(),
+          _selectedAnalysisType!.itemId == 8
+              ? alphaGain != null
+                  ? alphaGainAnalysisWidget()
+                  : Container(
+                      margin: EdgeInsets.only(top: 10, left: 40),
+                      child: Text(warningMessage!),
+                    )
+              : Container(),
+        ],
+      ),
+    );
+  }
+
+  Widget _mainAlphaTableLg() {
+    return Container();
+  }
+
   Widget _mainAlphaAnalysisLg() {
-    return Row();
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          Container(
+              height: MediaQuery.of(context).size.height * 0.07,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      SizedBox(
+                        width: 50,
+                      ),
+                      Text(
+                        widget.userSelectedStock,
+                        style: TextStyle(fontSize: 20),
+                      )
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      analysisDropdownAlpha(),
+                    ],
+                  )
+                ],
+              )),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: _mainAlphaChartLg()),
+              Expanded(child: _mainAlphaTableLg())
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _mainHeaderLg() {
+    return Container(
+      margin: EdgeInsets.only(bottom: 20),
+      height: AppBar().preferredSize.height,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              IconButton(
+                icon: Icon(Icons.arrow_back),
+                color: Colors.white,
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+              ),
+            ],
+          ),
+          Container(
+            height: MediaQuery.of(context).size.height * 0.07,
+            child: Row(
+              children: [
+                ..._mainTypesOfAnalytics
+                    .map((analysisType) => mainAnalysisTypeWidget(analysisType))
+              ],
+            ),
+          ),
+          Row(
+            children: [
+              Container(
+                child: Image.asset(
+                  "lib/assets/logos/dozendiamond_logo.png",
+                  fit: BoxFit.contain,
+                  height: MediaQuery.of(context).size.height * 0.06,
+                  width: MediaQuery.of(context).size.width * 0.35,
+                ),
+              ),
+              IconButton(
+                icon: FaIcon(
+                  FontAwesomeIcons.circleUser,
+                  color: Colors.white,
+                  size: 35,
+                ),
+                padding: EdgeInsets.zero,
+                onPressed: () {},
+                hoverColor: Colors.blue.withOpacity(0.5),
+              ),
+              SizedBox(
+                width: 20,
+              )
+            ],
+          ),
+        ],
+      ),
+    );
   }
 
   Widget mainAnalysisLg() {
@@ -2570,60 +2749,7 @@ class _AnalyticsState extends State<Analytics> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            Container(
-              margin: EdgeInsets.only(bottom: 20),
-              height: AppBar().preferredSize.height,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        icon: Icon(Icons.arrow_back),
-                        color: Colors.white,
-                        onPressed: () {
-                          Navigator.pop(context);
-                        },
-                      ),
-                    ],
-                  ),
-                  Container(
-                    height: MediaQuery.of(context).size.height * 0.07,
-                    child: Row(
-                      children: [
-                        ..._mainTypesOfAnalytics.map((analysisType) =>
-                            mainAnalysisTypeWidget(analysisType))
-                      ],
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      Container(
-                        child: Image.asset(
-                          "lib/assets/logos/dozendiamond_logo.png",
-                          fit: BoxFit.contain,
-                          height: MediaQuery.of(context).size.height * 0.06,
-                          width: MediaQuery.of(context).size.width * 0.35,
-                        ),
-                      ),
-                      IconButton(
-                        icon: FaIcon(
-                          FontAwesomeIcons.circleUser,
-                          color: Colors.white,
-                          size: 35,
-                        ),
-                        padding: EdgeInsets.zero,
-                        onPressed: () {},
-                        hoverColor: Colors.blue.withOpacity(0.5),
-                      ),
-                      SizedBox(
-                        width: 20,
-                      )
-                    ],
-                  ),
-                ],
-              ),
-            ),
+            _mainHeaderLg(),
             Container(
                 height: MediaQuery.of(context).size.height * 0.82,
                 child: Column(
@@ -2815,6 +2941,9 @@ class _AnalyticsState extends State<Analytics> {
   final formatter = NumberFormat.compact(locale: "en_US", explicitSign: false);
   @override
   Widget build(BuildContext context) {
+    html.window.localStorage['initialRoute'] = "/web-analytics";
+    html.window.localStorage['selectedStock'] = widget.userSelectedStock;
+
     return Scaffold(
       key: _key,
       resizeToAvoidBottomInset: false,
