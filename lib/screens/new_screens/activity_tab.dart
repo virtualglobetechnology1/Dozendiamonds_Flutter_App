@@ -238,7 +238,7 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             ),
             Text(
-              "Following Ladder Closed".trim(),
+              "Target price reached".trim(),
               style: const TextStyle(
                 fontSize: 16,
                 color: Colors.white,
