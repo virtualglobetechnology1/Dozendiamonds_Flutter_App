@@ -1,6 +1,8 @@
 import 'package:dozen_diamond/Provider/buy_sell_provider.dart';
 import 'package:dozen_diamond/Provider/global_state_provider.dart';
 import 'package:dozen_diamond/Provider/selected_stock_socket_provider.dart';
+import 'package:dozen_diamond/screens/analytics.dart';
+import 'package:dozen_diamond/screens/select_analysis_type.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +11,7 @@ import 'Provider/simulationProvider.dart';
 import 'Provider/socketProvider.dart';
 import 'screens/login_page.dart';
 import 'dart:io';
+import 'dart:html' as html;
 
 const appTextStyle =
     TextStyle(color: Colors.white, fontFamily: "Roboto_Condensed");
@@ -80,11 +83,22 @@ class _MyAppState extends State<MyApp> {
           primarySwatch: Colors.blue,
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
+        initialRoute: getInitialRoute(),
         routes: {
           "/": (context) => LoginPage(),
+          "/select-analytics": (context) => SelectAnalysisType(),
+          "/web-analytics": (context) => Analytics(
+              userSelectedStock:
+                  html.window.localStorage['selectedStock'] ?? "Tickers"),
         },
         // home: const LoginPage(),
       ),
     );
+  }
+
+  // Function to get the initial route from local storage
+  String getInitialRoute() {
+    final storedRoute = html.window.localStorage['initialRoute'];
+    return storedRoute ?? '/';
   }
 }

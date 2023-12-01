@@ -13,6 +13,7 @@ import '../models/api_models/verify_email_request.dart';
 import '../widgets/login_button.dart';
 import '../widgets/verify_email_dialog.dart';
 import 'new_screens/forgot_password_screen.dart';
+import 'dart:html' as html;
 
 class LoginPage extends StatefulWidget {
   final bool forgotMpin;
@@ -829,6 +830,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    html.window.localStorage['initialRoute'] = '/';
     return Stack(
       children: [
         const BackgroundImage(),

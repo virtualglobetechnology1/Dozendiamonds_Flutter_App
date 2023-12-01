@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Provider/api_data_provider.dart';
 import '../widgets/background_image.dart';
+import 'dart:html' as html;
 
 class SelectAnalysisType extends StatefulWidget {
   const SelectAnalysisType({super.key});
@@ -117,6 +118,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
 
   @override
   Widget build(BuildContext context) {
+    html.window.localStorage['initialRoute'] = "/select-analytics";
     final GlobalKey<ScaffoldState> _key = GlobalKey();
     void _triggerDrawer() {
       _key.currentState!.openDrawer();
@@ -133,7 +135,6 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
           } else {
             Navigator.push(context, MaterialPageRoute(builder: (context) {
               return Analytics(
-                userSelectedAnalysis: analysisType,
                 userSelectedStock: _selectedStock!,
               );
             }));
@@ -211,7 +212,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                             Navigator.push(context,
                                 MaterialPageRoute(builder: (context) {
                               return Analytics(
-                                userSelectedAnalysis: _analysisTypes[0],
+                                // userSelectedAnalysis: _analysisTypes[0],
                                 userSelectedStock: _selectedStock!,
                               );
                             }));
