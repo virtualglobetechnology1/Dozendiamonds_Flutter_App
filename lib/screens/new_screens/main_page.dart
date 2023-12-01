@@ -6,8 +6,13 @@ import 'package:dozen_diamond/models/main_page_models.dart';
 import 'package:dozen_diamond/screens/new_screens/modify_trades.dart';
 import 'package:dozen_diamond/widgets/custom_alert_dialog.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
+import 'package:dozen_diamond/widgets/ladder_csv_confirm_dialog.dart';
+import 'package:dozen_diamond/widgets/order_csv_confirm_dialog.dart';
+import 'package:dozen_diamond/widgets/position_csv_confirm_dialog.dart';
+import 'package:dozen_diamond/widgets/trade_csv_confirm_dialog.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 import '../../Provider/api_data_provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -1271,7 +1276,11 @@ class _MainPageState extends State<MainPage>
 
   Widget activityDownloadCsvDialog() {
     return TextButton.icon(
-      icon: const Icon(Icons.edit_document, color: Colors.cyan),
+      icon: FaIcon(
+        FontAwesomeIcons.fileArrowDown,
+        size: 22,
+        color: Colors.cyan,
+      ),
       onPressed: () {
         showDialog(
             context: context,
@@ -1371,7 +1380,103 @@ class _MainPageState extends State<MainPage>
             );
       },
       label: const Text(
-        "Download CSV",
+        "Activity CSV",
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Colors.cyanAccent,
+        ),
+      ),
+    );
+  }
+
+  Widget tradeCsvDialog() {
+    return TextButton.icon(
+      icon: FaIcon(
+        FontAwesomeIcons.fileArrowDown,
+        size: 22,
+        color: Colors.cyan,
+      ),
+      onPressed: () {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return TradeCsvConfirmDialog();
+            });
+      },
+      label: const Text(
+        "Trade CSV",
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Colors.cyanAccent,
+        ),
+      ),
+    );
+  }
+
+  Widget orderCsvDialog() {
+    return TextButton.icon(
+      icon: FaIcon(
+        FontAwesomeIcons.fileArrowDown,
+        size: 22,
+        color: Colors.cyan,
+      ),
+      onPressed: () {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return OrderCsvConfirmDialog();
+            });
+      },
+      label: const Text(
+        "Order CSV",
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Colors.cyanAccent,
+        ),
+      ),
+    );
+  }
+
+  Widget positionCsvDialog() {
+    return TextButton.icon(
+      icon: FaIcon(
+        FontAwesomeIcons.fileArrowDown,
+        size: 22,
+        color: Colors.cyan,
+      ),
+      onPressed: () {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return PositionCsvConfirmDialog();
+            });
+      },
+      label: const Text(
+        "Position CSV",
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Colors.cyanAccent,
+        ),
+      ),
+    );
+  }
+
+  Widget ladderCsvDialog() {
+    return TextButton.icon(
+      icon: FaIcon(
+        FontAwesomeIcons.fileArrowDown,
+        size: 22,
+        color: Colors.cyan,
+      ),
+      onPressed: () {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return LadderCsvConfirmDialog();
+            });
+      },
+      label: const Text(
+        "Ladder CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
           color: Colors.cyanAccent,
@@ -1518,29 +1623,29 @@ class _MainPageState extends State<MainPage>
     switch (_tabController.index) {
       case 0:
         {
-          downloadCsv = downloadCsvDialog();
+          downloadCsv = ladderCsvDialog();
+          break;
         }
-        break;
       case 1:
         {
-          downloadCsv = downloadCsvDialog();
+          downloadCsv = tradeCsvDialog();
+          break;
         }
-        break;
       case 2:
         {
-          downloadCsv = downloadCsvDialog();
+          downloadCsv = orderCsvDialog();
+          break;
         }
-        break;
       case 3:
         {
-          downloadCsv = activityDownloadCsvDialog();
+          downloadCsv = positionCsvDialog();
+          break;
         }
-        break;
       case 4:
         {
-          downloadCsv = downloadCsvDialog();
+          downloadCsv = activityDownloadCsvDialog();
+          break;
         }
-        break;
     }
     globalStateProvider ??= Provider.of<GLobalStateProvider>(context);
     return DefaultTabController(
