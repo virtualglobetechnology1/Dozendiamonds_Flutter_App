@@ -91,6 +91,7 @@ class _AddFundsState extends State<AddFunds> {
       errorMaxLines: 8,
       errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),
       hintText: hintText,
+      counterText: "",
       disabledBorder: OutlineInputBorder(
         borderSide: BorderSide(
           color: Colors.grey,
