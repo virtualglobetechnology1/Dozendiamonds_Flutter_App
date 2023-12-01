@@ -34,6 +34,7 @@ import 'package:dozen_diamond/models/api_models/trade_analytics_price_value_grap
 import 'package:dozen_diamond/models/api_models/trade_analytics_stocks_response.dart';
 import 'package:dozen_diamond/models/api_models/unsettled_closest_buy_csv_request.dart';
 import 'package:dozen_diamond/models/api_models/unsettled_closest_buy_csv_response.dart';
+import 'package:dozen_diamond/models/api_models/user_trade_download_csv_response.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -118,6 +119,9 @@ import '../models/api_models/update_ladder_request.dart';
 import '../models/api_models/update_ladder_response.dart';
 import '../models/api_models/update_stock_allocated_amount_request.dart';
 import '../models/api_models/update_stock_allocated_amount_response.dart';
+import '../models/api_models/user_ladder_download_csv_response.dart';
+import '../models/api_models/user_order_download_csv_response.dart';
+import '../models/api_models/user_position_download_csv_response.dart';
 import '../models/api_models/verify_email_otp_request.dart';
 import '../models/api_models/verify_email_otp_response.dart';
 import '../models/api_models/verify_email_request.dart';
@@ -991,6 +995,106 @@ class ApiDataProvider {
         print("dawnm: ${response.body}");
         if (response.statusCode == 200) {
           return GetUserActivityResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<UserTradeDownloadCsvResponse?> userTradeDownloadCsv() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/activity/trading/downloadCsv");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("user trade download csv: ${response.statusCode}");
+        print("user trade download csv: ${response.body}");
+        if (response.statusCode == 200) {
+          return UserTradeDownloadCsvResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<UserPositionDownloadCsvResponse?> userPositonDownloadCsv() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/position/downloadCsv");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("user position download csv: ${response.statusCode}");
+        print("user position download csv: ${response.body}");
+        if (response.statusCode == 200) {
+          return UserPositionDownloadCsvResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<UserLadderDownloadCsvResponse?> userLadderDownloadCsv() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl2$userId/ladder/csv");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("user ladder download csv: ${response.statusCode}");
+        print("user ladder download csv: ${response.body}");
+        if (response.statusCode == 200) {
+          return UserLadderDownloadCsvResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<UserOrderDownloadCsvResponse?> userOrderDownloadCsv() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/ladder/openorder/downloadCsv");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          Constants.authorizationHeaderKeyName: accessToken,
+        });
+        print("user order download csv: ${response.statusCode}");
+        print("user order download csv: ${response.body}");
+        if (response.statusCode == 200) {
+          return UserOrderDownloadCsvResponse.fromJson(
+              jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
