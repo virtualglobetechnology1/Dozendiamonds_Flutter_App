@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/components/helper.dart';
 import 'package:dozen_diamond/models/api_models/delete_user_stocks_draft_request.dart';
+import 'package:dozen_diamond/screens/new_screens/search_page.dart';
 import 'package:flutter/material.dart';
 
 import 'package:dozen_diamond/widgets/nav_drawer.dart';
@@ -51,14 +52,13 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const BottomNavigationbar(),
+        builder: (context) =>
+            SearchPage(refreshProviderState: true, updateIndex: () {}),
       ),
     );
   }
 
   void _triggerDrawer() {
-    print("object786");
-
     _key.currentState!.openDrawer();
   }
 
