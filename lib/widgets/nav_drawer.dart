@@ -4,6 +4,7 @@ import 'package:dozen_diamond/screens/select_account.dart';
 import 'package:dozen_diamond/screens/select_analysis_type.dart';
 import 'package:dozen_diamond/screens/wallet.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -70,15 +71,17 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 ),
                 child: ListTile(
                   onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) {
-                        return SupportAppPage(
-                          updateIndex: widget.updateIndex,
-                          title: 'Profile',
-                        );
-                      },
-                    ));
+                    Fluttertoast.showToast(
+                        msg: "This feature will unlock soon");
+                    // Navigator.of(context).pop();
+                    // Navigator.of(context).push(MaterialPageRoute(
+                    //   builder: (context) {
+                    //     return SupportAppPage(
+                    //       updateIndex: widget.updateIndex,
+                    //       title: 'Profile',
+                    //     );
+                    //   },
+                    // ));
                   },
                   leading: Icon(
                     FontAwesomeIcons.solidUser,
@@ -200,16 +203,18 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 ),
                 child: ListTile(
                   onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) {
-                        // return SupportAppPage(
-                        //   updateIndex: widget.updateIndex,
-                        //   title: 'Faqs',
-                        // );
-                        return SelectAccount();
-                      },
-                    ));
+                    Fluttertoast.showToast(
+                        msg: "This feature will unlock soon");
+                    // Navigator.of(context).pop();
+                    // Navigator.of(context).push(MaterialPageRoute(
+                    //   builder: (context) {
+                    //     // return SupportAppPage(
+                    //     //   updateIndex: widget.updateIndex,
+                    //     //   title: 'Faqs',
+                    //     // );
+                    //     // return SelectAccount();
+                    //   },
+                    // ));
                   },
                   leading: Image.asset(
                     "lib/assets/icons/ic_faqs.png",
@@ -228,15 +233,17 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 ),
                 child: ListTile(
                   onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) {
-                        return SupportAppPage(
-                          title: 'Support',
-                          updateIndex: widget.updateIndex,
-                        );
-                      },
-                    ));
+                    // Navigator.of(context).pop();
+                    // Navigator.of(context).push(MaterialPageRoute(
+                    //   builder: (context) {
+                    //     return SupportAppPage(
+                    //       title: 'Support',
+                    //       updateIndex: widget.updateIndex,
+                    //     );
+                    //   },
+                    // ));
+                    Fluttertoast.showToast(
+                        msg: "This feature will unlock soon");
                   },
                   leading: Image.asset(
                     "lib/assets/icons/ic_support.png",
@@ -255,15 +262,17 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 ),
                 child: ListTile(
                   onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) {
-                        return SupportAppPage(
-                          updateIndex: widget.updateIndex,
-                          title: 'About',
-                        );
-                      },
-                    ));
+                    // Navigator.of(context).pop();
+                    // Navigator.of(context).push(MaterialPageRoute(
+                    //   builder: (context) {
+                    //     return SupportAppPage(
+                    //       updateIndex: widget.updateIndex,
+                    //       title: 'About',
+                    //     );
+                    //   },
+                    // ));
+                    Fluttertoast.showToast(
+                        msg: "This feature will unlock soon");
                   },
                   leading: Image.asset(
                     "lib/assets/icons/ic_about.png",
