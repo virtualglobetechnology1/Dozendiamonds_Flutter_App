@@ -134,6 +134,8 @@ class _ReduceTradeDialogState extends State<ReduceTradeDialog> {
                       return 'Please enter number of units to reduce';
                     } else if (RegExp(r'^0+$').hasMatch(value)) {
                       return "Please enter value greater than zero";
+                    } else if (int.parse(value) > widget.tradeData.tradeUnit!) {
+                      return "Please enter quantity less than or equal trade quantity (${widget.tradeData.tradeUnit!} units)";
                     } else {
                       return null;
                     }
@@ -141,31 +143,35 @@ class _ReduceTradeDialogState extends State<ReduceTradeDialog> {
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   decoration: textFormFieldDecoration('Units')),
               SizedBox(
-                height: 15,
-              ),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  "Market/Limit order",
-                  textAlign: TextAlign.start,
-                ),
-              ),
-              SizedBox(
-                height: 15,
+                height: 25,
               ),
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Expanded(
+                    child: Text(
+                      "Market/Limit order",
+                      textAlign: TextAlign.start,
+                    ),
+                  ),
                   AdvancedSwitch(
                     height: 25,
                     activeColor: Colors.blue,
                     inactiveColor: Colors.blueGrey,
                     controller: _limitOrderReduceTrade,
                   ),
-                  SizedBox(
-                    width: 10,
-                    height: 50,
-                  ),
+                ],
+              ),
+              SizedBox(
+                height: 25,
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(child: Text("Selling price")),
+                  // SizedBox(
+                  //   width: 10,
+                  //   height: 50,
+                  // ),
                   Expanded(
                     child: TextFormField(
                       controller: _limitOrderPriceController,
