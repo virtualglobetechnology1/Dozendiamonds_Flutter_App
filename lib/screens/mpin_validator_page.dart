@@ -19,6 +19,7 @@ class MpinValidatorPage extends StatefulWidget {
 }
 
 class _MpinValidatorPageState extends State<MpinValidatorPage> {
+  FocusNode pinFocusNode = FocusNode();
   final textEditingController = TextEditingController();
 
   bool _isObscure = true;
@@ -46,6 +47,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
           ),
         );
       } else {
+        textEditingController.clear();
         showDialog(
           context: context,
           builder: (context) => AlertDialog(
@@ -77,6 +79,21 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
         );
       }
     });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
+      FocusScope.of(context).requestFocus(pinFocusNode);
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    pinFocusNode.dispose();
   }
 
   @override
@@ -147,6 +164,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
                       height: 20,
                     ),
                     PinCodeTextField(
+                      focusNode: pinFocusNode,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       length: 6,
                       obscureText: _isObscure,
