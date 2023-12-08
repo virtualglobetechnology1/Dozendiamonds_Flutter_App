@@ -2,6 +2,7 @@ import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/models/api_models/total_position_trade_action_request.dart';
 import 'package:dozen_diamond/models/api_models/get_all_executed_trade_list_response.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'close_trade_confirm_dialog.dart';
 
@@ -68,7 +69,7 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
             ),
             Row(
               children: [
-                Expanded(child: Text("Closing at at")),
+                Expanded(child: Text("Closing at")),
                 Expanded(
                     child: Text(
                   "${widget.tradeData.stockCurrentPrice}",
@@ -82,7 +83,9 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(child: Text("Repurchase after sale ?")),
+                Expanded(
+                    child: Text(
+                        "Repurchase at ${widget.tradeData.tradeExePrice} after sale?")),
                 Flexible(
                   child: Checkbox(
                     value: repurchaseAfterSale,
@@ -96,6 +99,9 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
                   ),
                 )
               ],
+            ),
+            SizedBox(
+              height: 10,
             ),
           ],
         ),
