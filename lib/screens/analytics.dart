@@ -675,7 +675,7 @@ class _AnalyticsState extends State<Analytics> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Settled buy profit'),
+              Text('Settled trades profit'),
               Text(
                 '${double.parse(unsettledBuy!.settledBuyProfit!) > 0 ? "+" : ""} ${amountToInrFormat(double.parse(unsettledBuy!.settledBuyProfit!))}',
                 style: TextStyle(
@@ -692,7 +692,7 @@ class _AnalyticsState extends State<Analytics> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Unsettled cash'),
+              Text('Unsettled stocks cost'),
               Text(amountToInrFormat(
                   double.parse(unsettledBuy!.unsettledCash!))),
             ],
@@ -716,6 +716,16 @@ class _AnalyticsState extends State<Analytics> {
               Text('Average unsettled cost'),
               Text(amountToInrFormat(
                   double.parse(unsettledBuy!.averageUnsettledCost!))),
+            ],
+          ),
+          SizedBox(
+            height: 7,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('Current price '),
+              Text(amountToInrFormat(double.parse("00.00"))),
             ],
           ),
         ],
@@ -898,7 +908,7 @@ class _AnalyticsState extends State<Analytics> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Settled buy profit'),
+              Text('Settled trades profit'),
               Text(
                 '${double.parse(unsettledBuyRecent!.settledBuyProfit!) > 0 ? "+" : ""} ${amountToInrFormat(double.parse(unsettledBuyRecent!.settledBuyProfit!))}',
                 style: TextStyle(
@@ -915,7 +925,7 @@ class _AnalyticsState extends State<Analytics> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Unsettled cash'),
+              Text('Unsettled stocks cost'),
               Text(amountToInrFormat(
                   double.parse(unsettledBuyRecent!.unsettledCash!))),
             ],
@@ -939,6 +949,16 @@ class _AnalyticsState extends State<Analytics> {
               Text('Average unsettled cost'),
               Text(amountToInrFormat(
                   double.parse(unsettledBuyRecent!.averageUnsettledCost!))),
+            ],
+          ),
+          SizedBox(
+            height: 7,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('Current price'),
+              Text(amountToInrFormat(double.parse("00.00"))),
             ],
           ),
         ],
