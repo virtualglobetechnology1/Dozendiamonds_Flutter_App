@@ -238,7 +238,7 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             ),
             Text(
-              "Target price reached".trim(),
+              "Position closed".trim(),
               style: const TextStyle(
                 fontSize: 16,
                 color: Colors.white,
@@ -246,7 +246,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}\nCurrent Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.currentPrice} \nTotal Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalQuantity}\nTotal Return: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalReturn}"
+              "${getUserNewActivityResponse?.data?[index].actMessageTitle}\nClosing Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.currentPrice} \nTotal Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalQuantity}\nTotal Return: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalReturn}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
