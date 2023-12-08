@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/models/settings_content_model.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import 'new_screens/multiple_ladder_creation_setting.dart';
 import 'notification_page1.dart';
@@ -143,13 +144,15 @@ class _SettingPageState extends State<SettingPage> {
                           const TextStyle(color: Colors.white54, fontSize: 16),
                     ),
                     onTap: () async {
-                      var test = await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => e.routes,
-                        ),
-                      );
-                      print("test$test");
+                      Fluttertoast.showToast(
+                          msg: "This feature will unlock soon");
+                      // var test = await Navigator.push(
+                      //   context,
+                      //   MaterialPageRoute(
+                      //     builder: (context) => e.routes,
+                      //   ),
+                      // );
+                      // print("test$test");
                     },
                   ),
                   const Padding(
