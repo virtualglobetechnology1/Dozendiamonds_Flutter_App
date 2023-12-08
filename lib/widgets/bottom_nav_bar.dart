@@ -5,6 +5,7 @@ import 'package:dozen_diamond/screens/selected_stocks.dart';
 import 'package:flutter/material.dart';
 
 import '../constants/constants.dart';
+import '../screens/wallet.dart';
 import 'nav_drawer.dart';
 
 class BottomNavigationbar extends StatefulWidget {
@@ -37,10 +38,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
   bool displayFilterDialog = true;
 
   List get pages => [
-        CreatePortfolioPage(
-          updateIndex: _onItemTapped,
-          displayFilterDialog: displayFilterDialog,
-        ),
+        Wallet(),
         SelectedStocksPage(updateIndex: _onItemTapped),
         AddFunds(
           updateIndex: _onItemTapped,
