@@ -55,19 +55,63 @@ class _WalletState extends State<Wallet> {
                     child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          const Text(
-                            "Availabe Cash",
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w200,
-                            ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              SizedBox(
+                                width: 15,
+                              ),
+                              Expanded(
+                                child: const Text(
+                                  "Total cash allocated to active ladder",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: const Text(
+                                  "00.00",
+                                  textAlign: TextAlign.end,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 15,
+                              ),
+                            ],
                           ),
-                          const Text(
-                            "₹10,250.00",
-                            style: TextStyle(
-                              fontSize: 30,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              SizedBox(
+                                width: 15,
+                              ),
+                              Expanded(
+                                child: const Text(
+                                  "Total cash available",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: const Text(
+                                  "00.00",
+                                  textAlign: TextAlign.end,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 15,
+                              ),
+                            ],
                           ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -144,30 +188,30 @@ class _WalletState extends State<Wallet> {
                           ),
                         ]),
                   ),
-                  Transaction("2022-12-01", "1000 Dr", "1500",
-                      "as3adfgjh13as3o", 'debit'),
-                  Transaction("2022-11-05", "500 cr", "2500", "as3adfgjh13as3o",
-                      'credit'),
-                  Transaction("2022-11-10", "500 Dr", "1500", "as234as21s3as3o",
-                      'debit'),
-                  Transaction("2022-11-10", "1000 cr", "2000", "as4a2s3sqwes3o",
-                      'credit'),
-                  Transaction("2022-11-10", "200 cr", "1000",
-                      "as3ae2t1si3unas3o", 'credit'),
-                  Padding(
-                    padding: const EdgeInsets.all(10.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        ElevatedButton(
-                            onPressed: () {},
-                            child: const Text(
-                              "Veiw Statement",
-                              style: TextStyle(fontSize: 15),
-                            )),
-                      ],
-                    ),
-                  )
+                  // Transaction("2022-12-01", "1000 Dr", "1500",
+                  //     "as3adfgjh13as3o", 'debit'),
+                  // Transaction("2022-11-05", "500 cr", "2500", "as3adfgjh13as3o",
+                  //     'credit'),
+                  // Transaction("2022-11-10", "500 Dr", "1500", "as234as21s3as3o",
+                  //     'debit'),
+                  // Transaction("2022-11-10", "1000 cr", "2000", "as4a2s3sqwes3o",
+                  //     'credit'),
+                  // Transaction("2022-11-10", "200 cr", "1000",
+                  //     "as3ae2t1si3unas3o", 'credit'),
+                  // Padding(
+                  //   padding: const EdgeInsets.all(10.0),
+                  //   child: Row(
+                  //     mainAxisAlignment: MainAxisAlignment.center,
+                  //     children: [
+                  //       ElevatedButton(
+                  //           onPressed: () {},
+                  //           child: const Text(
+                  //             "Veiw Statement",
+                  //             style: TextStyle(fontSize: 15),
+                  //           )),
+                  //     ],
+                  //   ),
+                  // )
                 ],
               ),
             ),
