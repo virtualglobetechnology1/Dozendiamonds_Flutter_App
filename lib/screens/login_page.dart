@@ -327,8 +327,8 @@ class _LoginPageState extends State<LoginPage> {
                                       validatorName: 'email',
                                     ),
                                     formFieldMaker(
-                                      autovalidateMode:
-                                          AutovalidateMode.onUserInteraction,
+                                      // autovalidateMode:
+                                      //     AutovalidateMode.onUserInteraction,
                                       onPressed: () {
                                         setState(
                                           () {
@@ -344,28 +344,28 @@ class _LoginPageState extends State<LoginPage> {
                                       label: 'Password',
                                       hintText: "Enter your password",
                                       keyboardType: TextInputType.streetAddress,
-                                      validator: (value3) {
-                                        if (value3!.isEmpty) {
-                                          return "* Required";
-                                        } else if (value3.length < 8) {
-                                          return "Password should be atleast 8 characters";
-                                        } else if (!RegExp(r'[A-Z]')
-                                            .hasMatch(value3)) {
-                                          return "Password should contain at least one upper case letter.";
-                                        } else if (!RegExp(r'[a-z]')
-                                            .hasMatch(value3)) {
-                                          return "Password should contain at least one lower case letter.";
-                                        } else if (!RegExp(r'\d')
-                                            .hasMatch(value3)) {
-                                          return "Password should contain at least one digit character.";
-                                        } else if (!RegExp(
-                                                r'[!@#$%^&*(),.?":{}|<>]')
-                                            .hasMatch(value3)) {
-                                          return "Password should contain at least one special character.";
-                                        } else {
-                                          return null;
-                                        }
-                                      },
+                                      // validator: (value3) {
+                                      //   if (value3!.isEmpty) {
+                                      //     return "* Required";
+                                      //   } else if (value3.length < 8) {
+                                      //     return "Password should be atleast 8 characters";
+                                      //   } else if (!RegExp(r'[A-Z]')
+                                      //       .hasMatch(value3)) {
+                                      //     return "Password should contain at least one upper case letter.";
+                                      //   } else if (!RegExp(r'[a-z]')
+                                      //       .hasMatch(value3)) {
+                                      //     return "Password should contain at least one lower case letter.";
+                                      //   } else if (!RegExp(r'\d')
+                                      //       .hasMatch(value3)) {
+                                      //     return "Password should contain at least one digit character.";
+                                      //   } else if (!RegExp(
+                                      //           r'[!@#$%^&*(),.?":{}|<>]')
+                                      //       .hasMatch(value3)) {
+                                      //     return "Password should contain at least one special character.";
+                                      //   } else {
+                                      //     return null;
+                                      //   }
+                                      // },
                                       isHidden: _isObscure,
                                       controllerName: textEditingController1,
                                       iconName: Icons.lock_outline,
