@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import '../models/withdrawal_option_model.dart';
 import '../screens/withdrawFunds.dart';
 
@@ -52,18 +53,38 @@ class _WithdrawalOptionDialogBoxState extends State<WithdrawalOptionDialogBox> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              margin: const EdgeInsets.symmetric(
-                vertical: 20,
-                horizontal: 10,
-              ),
-              child: const Text(
-                "Withdraw Funds",
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                IconButton(
+                  icon: Icon(
+                    Icons.arrow_back,
+                    color: Colors.white,
+                  ),
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
                 ),
-              ),
+                Expanded(child: Container()),
+                Expanded(
+                  flex: 3,
+                  child: Container(
+                    margin: const EdgeInsets.only(
+                      bottom: 20,
+                      top: 20,
+                      // horizontal: 10,
+                    ),
+                    child: const Text(
+                      "Withdraw Funds",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+                Expanded(child: Container()),
+              ],
             ),
             const SizedBox(
               height: 10,
@@ -112,28 +133,30 @@ class _WithdrawalOptionDialogBoxState extends State<WithdrawalOptionDialogBox> {
                               ),
                             ),
                             onTap: () async {
-                              Navigator.of(context).pop();
-                              switch (e.optionName) {
-                                case "Exit one stock":
-                                  Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) =>
-                                          const BottomNavigationbar(
-                                        switchIndex: 1,
-                                      ),
-                                    ),
-                                  );
-                                  break;
-                                default:
-                                  Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) =>
-                                          const WithdrawFunds(),
-                                    ),
-                                  );
-                              }
+                              // Navigator.of(context).pop();
+                              // switch (e.optionName) {
+                              //   case "Exit one stock":
+                              //     Navigator.pushReplacement(
+                              //       context,
+                              //       MaterialPageRoute(
+                              //         builder: (context) =>
+                              //             const BottomNavigationbar(
+                              //           switchIndex: 1,
+                              //         ),
+                              //       ),
+                              //     );
+                              //     break;
+                              //   default:
+                              //     Navigator.pushReplacement(
+                              //       context,
+                              //       MaterialPageRoute(
+                              //         builder: (context) =>
+                              //             const WithdrawFunds(),
+                              //       ),
+                              //     );
+                              // }
+                              Fluttertoast.showToast(
+                                  msg: "This feature will unlock soon");
                             },
                           ),
                         ),
