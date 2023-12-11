@@ -273,8 +273,6 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                         } else if (RegExp(r'\.').hasMatch(value) &&
                             !RegExp(r'\.\d+').hasMatch(value)) {
                           return "Please enter valid value";
-                        } else if (RegExp(r'^0+$').hasMatch(value)) {
-                          return "Please enter value greater than zero";
                         } else {
                           return null;
                         }
