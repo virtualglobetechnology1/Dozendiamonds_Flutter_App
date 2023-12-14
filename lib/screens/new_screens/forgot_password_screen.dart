@@ -143,21 +143,24 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           children: [
             Center(
               child: SizedBox(
-                width: 280,
+                width: 150,
                 height: 150,
-                child: Image.asset(
-                  "lib/assets/logos/dozendiamond_logo.png",
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: Colors.amber,
-                      alignment: Alignment.center,
-                      child: const Text(
-                        'Whoops!',
-                        style: TextStyle(fontSize: 30),
-                      ),
-                    );
-                  },
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(7),
+                  child: Image.asset(
+                    "lib/assets/logos/dozendiamond_logo.png",
+                    fit: BoxFit.fill,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(
+                        color: Colors.amber,
+                        alignment: Alignment.center,
+                        child: const Text(
+                          'Whoops!',
+                          style: TextStyle(fontSize: 30),
+                        ),
+                      );
+                    },
+                  ),
                 ),
               ),
             ),

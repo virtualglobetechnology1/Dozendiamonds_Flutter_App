@@ -101,12 +101,15 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 child: ListTile(
                   onTap: () {
                     Navigator.of(context).pop();
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const Wallet(),
-                      ),
-                    );
+                    Navigator.of(context).pushReplacement(MaterialPageRoute(
+                      builder: (context) {
+                        return BottomNavigationbar(
+                          enableBackButton: false,
+                          enableMenuButton: true,
+                          switchIndex: 0,
+                        );
+                      },
+                    ));
                   },
                   leading: Image.asset(
                     "lib/assets/icons/ic_wallet.png",

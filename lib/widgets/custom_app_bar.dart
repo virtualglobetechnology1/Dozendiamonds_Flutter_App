@@ -137,7 +137,7 @@ class _CustomAppBarState extends State<CustomAppBar> {
         const SizedBox(),
         Image.asset(
           "lib/assets/logos/dozendiamond_logo.png",
-          fit: BoxFit.contain,
+          fit: BoxFit.fill,
           height: MediaQuery.of(context).size.height * 0.04,
           width: MediaQuery.of(context).size.width * 0.3,
         ),

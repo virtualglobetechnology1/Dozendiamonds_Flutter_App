@@ -979,13 +979,15 @@ class _SingUpPageState extends State<SignUpPage> {
         elevation: 0,
         backgroundColor: const Color(0xFF15181F),
         centerTitle: true,
-        title: ClipRRect(
-          borderRadius: BorderRadius.circular(9.9),
-          child: Image.asset(
-            "lib/assets/logos/dozendiamond_logo.png",
-            fit: BoxFit.contain,
-            height: MediaQuery.of(context).size.height * 0.055,
-            width: MediaQuery.of(context).size.width * 0.65,
+        title: SizedBox(
+          height: 40,
+          width: 40,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: Image.asset(
+              "lib/assets/logos/dozendiamond_logo.png",
+              fit: BoxFit.fill,
+            ),
           ),
         ),
       ),
