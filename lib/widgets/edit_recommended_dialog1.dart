@@ -8,6 +8,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../Provider/buy_sell_provider.dart';
+import '../models/api_models/delete_ladder_request.dart';
 import '../models/ladder_list_model.dart';
 import 'line_chart_sample4.dart';
 import 'stockladder1.dart';
@@ -37,24 +38,28 @@ class EditRecommendedDialog extends StatefulWidget {
   final String? ladderName;
   final bool? editLadder;
   final bool? isMarketOrder;
+  final int? setDefaultBuySellQty;
+  bool? newLadder;
 
-  const EditRecommendedDialog(
-      {Key? key,
-      required this.tE,
-      this.initialPurchasePrice,
-      required this.currentStockPrice,
-      required this.allocatedCash,
-      required this.stockName,
-      this.updateLadder = false,
-      this.minimumPriceForUpdateLadder = 0.0,
-      this.updateLadderList,
-      this.ladderId,
-      this.ladStatus,
-      this.ladderName,
-      required this.symSecurityId,
-      required this.editLadder,
-      this.isMarketOrder = false})
-      : super(key: key);
+  EditRecommendedDialog({
+    Key? key,
+    required this.tE,
+    this.initialPurchasePrice,
+    required this.currentStockPrice,
+    required this.allocatedCash,
+    required this.stockName,
+    this.updateLadder = false,
+    this.minimumPriceForUpdateLadder = 0.0,
+    this.updateLadderList,
+    this.ladderId,
+    this.ladStatus,
+    this.ladderName,
+    required this.symSecurityId,
+    required this.editLadder,
+    this.isMarketOrder = false,
+    this.setDefaultBuySellQty,
+    this.newLadder = true,
+  }) : super(key: key);
 
   @override
   State<EditRecommendedDialog> createState() => _EditRecommendedDialogState();
@@ -67,7 +72,9 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   final minimumPriceEditingContoller = TextEditingController();
   final targetPriceEditingController = TextEditingController();
   final maxPurchaseCostEditingContoller = TextEditingController();
+  final initialPurchasePriceController = TextEditingController();
   final defaultBuySellQtyController = TextEditingController();
+  bool? marketOrder;
   var defaultBuySellQty = 0;
   var _initialBuyQty = 0;
   var minimumPrice = 0.0;
@@ -97,15 +104,25 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     _updateSrollToCpCellFunction = fun;
   }
 
+  void _updateState() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
   void ladderLinesValue() {
     _ladderLinesValueAboveCP.add(_firstPurchasePrice.toDouble());
     var tempSum = _firstPurchasePrice + _stepSize;
-    print("celest$_stepSize");
     _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
     for (var i = 1; i < _noOfStepsAbovePurchasePrice; i++) {
       tempSum += _stepSize;
       _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
     }
+    // if (tempSum1 > 0) {
+    //     if (tempSum1 >= minimumPrice) {
+    //       _ladderLinesValueBelowCP.add(tempSum1.toDouble());
+    //     }
+    //   }
     var tempSum1 = _firstPurchasePrice - _stepSize;
     _ladderLinesValueBelowCP.add(tempSum1.toDouble());
     for (var i = 1; i < _noOfStepsBelowPurchasePrice; i++) {
@@ -163,7 +180,10 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     super.initState();
 
     targetPriceEditingController.text = widget.tE;
+    initialPurchasePriceController.text =
+        widget.initialPurchasePrice ?? widget.currentStockPrice;
     minimumPriceEditingContoller.text = 0.toString();
+    marketOrder = widget.isMarketOrder ?? true;
     double iPP;
     if (widget.initialPurchasePrice != null) {
       iPP = double.tryParse(widget.initialPurchasePrice!) ?? 0.0;
@@ -184,7 +204,8 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       _initialBuyQty = ((widget.allocatedCash / _firstPurchasePrice) *
               ((2 * k - 2) / (2 * k - 1)))
           .floor();
-      defaultBuySellQty = (_initialBuyQty / 10).floor();
+      defaultBuySellQty =
+          widget.setDefaultBuySellQty ?? (_initialBuyQty / 10).floor();
       defaultBuySellQtyController.text = defaultBuySellQty.toString();
       if (defaultBuySellQty < 5) {
         defaultBuySellQty = 5;
@@ -201,41 +222,26 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     // final targetPrice = double.tryParse(widget.tE.trim()) ?? 0.0;
     final targetPrice =
         double.tryParse(targetPriceEditingController.text) ?? 0.0;
-    print("targetPrice: $targetPrice");
-    print("_firstPurchasePrice: $_firstPurchasePrice");
     k = targetPrice / _firstPurchasePrice;
-    print("k: $k");
     _initialBuyQty = ((widget.allocatedCash / _firstPurchasePrice) *
             ((2 * k - 2) / (2 * k - 1)))
         .floor();
-    print("_initialBuyQty: $_initialBuyQty");
     if (!updateLadder) {
       defaultBuySellQty = (_initialBuyQty / 10).floor();
-      print("defaultBuySellQty: $defaultBuySellQty");
     }
     _noOfStepsAbovePurchasePrice = (_initialBuyQty / defaultBuySellQty).floor();
-    print("_noOfStepsAbovePurchasePrice: $_noOfStepsAbovePurchasePrice");
     _buySellQty = (_initialBuyQty / _noOfStepsAbovePurchasePrice).floor();
-    print("_buySellQty: $_buySellQty");
     _stepSize =
         (targetPrice - _firstPurchasePrice) / _noOfStepsAbovePurchasePrice;
-    print("_stepSize: $_stepSize");
     _noOfStepsBelowPurchasePrice =
         ((_firstPurchasePrice - minimumPrice) / _stepSize).floor();
-    print("_noOfStepsBelowPurchasePrice: $_noOfStepsBelowPurchasePrice");
     _avgPrice = (_firstPurchasePrice + minimumPrice) / 2;
-    print("_avgPrice: $_avgPrice");
     _noOfStocksAfterFirstPurchase =
         _noOfStepsBelowPurchasePrice * defaultBuySellQty;
-    print("_noOfStocksAfterFirstPurchase: $_noOfStocksAfterFirstPurchase");
     _cashForLadder = _noOfStocksAfterFirstPurchase * _avgPrice;
-    print("area0: $_cashForLadder");
     _initialPurchaseCost = _firstPurchasePrice * _initialBuyQty;
-    print("_initialPurchaseCost: $_initialPurchaseCost");
     _maxPurchaseCost = _initialPurchaseCost + _cashForLadder;
-    print("_maxPurchaseCost: $_maxPurchaseCost");
     maxPurchaseCostEditingContoller.text = _maxPurchaseCost.toStringAsFixed(2);
-    print("maxPurchaseCostEditingContoller: $maxPurchaseCostEditingContoller");
   }
 
   // void adjustQuantity() {
@@ -272,6 +278,25 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   }
 
   List<LadderListModel> ladderList = [];
+
+  void deleteLadder() async {
+    try {
+      ApiDataProvider()
+          .deleteLadder(DeleteLadderRequest(
+        ladId: widget.ladderId,
+      ))
+          .then((res) {
+        Fluttertoast.showToast(msg: res);
+        widget.updateLadderList!();
+        Navigator.pop(context);
+      });
+
+      // await updateLadderData();
+      // setState(() {});
+    } catch (e) {
+      print(e);
+    }
+  }
 
   Widget saveLadderAlertDialog(String msg) {
     return AlertDialog(
@@ -328,7 +353,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                         print(":flvadb ifvbasdm");
                         // Navigator.of(context).pop();
                         Navigator.of(context).pop();
-                        if (widget.updateLadder && widget.editLadder!) {
+                        if (!widget.newLadder!) {
                           await ApiDataProvider()
                               .updateLadder(
                             UpdateLadderRequest(
@@ -371,13 +396,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                               .then((res) {
                             if (res?.status == true) {
                               Navigator.of(context).pop();
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    "${res?.msg}",
-                                  ),
-                                ),
-                              );
+                              Fluttertoast.showToast(msg: res!.msg!);
                               widget.updateLadderList!();
                             } else {
                               showDialog(
@@ -480,17 +499,11 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                             ),
                           )
                               .then((res) {
-                            print("objectasljdkbgfakd;snf");
                             if (res?.status == true) {
-                              Navigator.of(context).pop();
+                              Navigator.of(context)
+                                  .pop(res?.data?.ladId ?? null);
 
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    "${res?.msg}",
-                                  ),
-                                ),
-                              );
+                              Fluttertoast.showToast(msg: res!.msg!);
                             } else {
                               showDialog(
                                 context: context,
@@ -572,6 +585,8 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   Widget generatedRowWithTextFeild(
       {required String title,
       String? hint,
+      double? minVal,
+      double? maxVal,
       TextEditingController? tEC,
       void Function(String)? onSubmit,
       void Function(String)? onChange}) {
@@ -600,6 +615,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             keyboardType: TextInputType.datetime,
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+              NumericalRangeFormatter(max: maxVal, min: minVal),
             ],
             decoration: InputDecoration(
               hintText: hint,
@@ -762,11 +778,11 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
                     NumericalRangeFormatter(
-                        max: _initialBuyQty.toDouble(), min: minimumPrice),
+                        max: _initialBuyQty.toDouble(), min: 1),
                   ],
                   onChanged: (value) {
                     if (int.tryParse(value)! <= _initialBuyQty &&
-                        int.tryParse(value)! >= minimumPrice) {
+                        int.tryParse(value)! >= 1) {
                       defaultBuySellQty = int.parse(value);
                     }
                   },
@@ -866,6 +882,23 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     );
   }
 
+  Widget checkBox(bool values, void Function(bool?)? onChanges) {
+    return Align(
+      // alignment: Alignment.topCenter,
+      child: SizedBox(
+        width: 20,
+        height: 20,
+        child: Theme(
+          data: ThemeData(unselectedWidgetColor: Colors.white),
+          child: Checkbox(
+            value: values,
+            onChanged: onChanges,
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
@@ -883,99 +916,125 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         actionsAlignment: MainAxisAlignment.center,
         backgroundColor: const Color(0xFF15181F),
         actions: [
-          Row(
+          Column(
             children: [
-              Expanded(
-                child: Container(
-                  margin: const EdgeInsets.all(5),
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      padding: EdgeInsets.symmetric(horizontal: 7, vertical: 5),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      side: const BorderSide(
-                        color: Color(0xFF0099CC),
-                      ),
-                    ),
-                    onPressed: () {
-                      setState(
-                        () {
-                          _updateLadder(true);
-                        },
-                      );
-                    },
-                    child: const Text(
-                      'Update Ladder',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Color(0xFF0099CC)),
-                    ),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Container(
-                  margin: const EdgeInsets.all(5),
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      padding: EdgeInsets.symmetric(horizontal: 7, vertical: 5),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      side: const BorderSide(
-                        color: Color(0xFF0099CC),
-                      ),
-                    ),
-                    onPressed: () {
-                      Fluttertoast.showToast(
-                          msg: "This feature will unlock soon!");
-                    },
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Expanded(
-                          child: const Text(
-                            'Req Review',
-                            // textAlign: TextAlign.center,
-                            style: TextStyle(color: Color(0xFF0099CC)),
+              Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      margin: const EdgeInsets.all(5),
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          side: const BorderSide(
+                            color: Color(0xFF0099CC),
                           ),
                         ),
-                        Icon(Icons.lock, color: Color(0xFF0099CC), size: 15),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Container(
-                  margin: const EdgeInsets.all(5),
-                  child: ElevatedButton(
-                    style: OutlinedButton.styleFrom(
-                      padding: EdgeInsets.symmetric(horizontal: 7, vertical: 5),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      side: const BorderSide(
-                        color: Color(0xFF0099CC),
-                      ),
-                    ),
-                    onPressed: () {
-                      print("form");
-                      showDialog(
-                        context: context,
-                        builder: (context) {
-                          return saveLadderAlertDialog(
-                              "Are you Sure you want to save the ladder");
+                        onPressed: () {
+                          setState(
+                            () {
+                              _updateLadder(true);
+                            },
+                          );
                         },
-                      );
-                    },
-                    child: const Text(
-                      'Save Ladder',
-                      textAlign: TextAlign.center,
+                        child: const Text(
+                          'Update Ladder',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: Color(0xFF0099CC)),
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                  Expanded(
+                    child: Container(
+                      margin: const EdgeInsets.all(5),
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          side: const BorderSide(
+                            color: Color(0xFF0099CC),
+                          ),
+                        ),
+                        onPressed: () {
+                          Fluttertoast.showToast(
+                              msg: "This feature will unlock soon!");
+                        },
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Expanded(
+                              child: const Text(
+                                'Req Review',
+                                // textAlign: TextAlign.center,
+                                style: TextStyle(color: Color(0xFF0099CC)),
+                              ),
+                            ),
+                            Icon(Icons.lock,
+                                color: Color(0xFF0099CC), size: 15),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Container(
+                      margin: const EdgeInsets.all(5),
+                      child: ElevatedButton(
+                        style: OutlinedButton.styleFrom(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          side: const BorderSide(
+                            color: Color(0xFF0099CC),
+                          ),
+                        ),
+                        onPressed: () {
+                          print("form");
+                          showDialog(
+                            context: context,
+                            builder: (context) {
+                              return saveLadderAlertDialog(
+                                  "Are you Sure you want to save the ladder");
+                            },
+                          );
+                        },
+                        child: const Text(
+                          'Save Ladder',
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
+              if (!widget.newLadder!)
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: 5),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: ElevatedButton.icon(
+                            onPressed: () {
+                              deleteLadder();
+                            },
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.red),
+                            icon: Icon(Icons.delete),
+                            label: Text("Delete ladder")),
+                      )
+                    ],
+                  ),
+                )
             ],
           )
         ],
@@ -1138,22 +1197,70 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                         ),
                         if (!graphicalModeEnable) ...[
                           generatedRowWithTextFeild(
-                            title: "Target Price",
-                            hint: "0",
-                            onSubmit: (p0) {
-                              setState(() {
-                                widget.tE;
-                              });
-                            },
-                            tEC: targetPriceEditingController,
-                            onChange: (p0) {
-                              if (p0.isEmpty) {
-                                setState(() {});
-                              } else {
-                                calculate();
-                              }
-                            },
-                          ),
+                              title: "Target Price",
+                              hint: "0",
+                              onSubmit: (p0) {
+                                setState(() {
+                                  widget.tE;
+                                });
+                              },
+                              tEC: targetPriceEditingController,
+                              onChange: (p0) {
+                                if (p0.isEmpty) {
+                                  setState(() {});
+                                } else {
+                                  calculate(true);
+                                }
+                              },
+                              minVal: double.parse(widget.currentStockPrice)),
+                        ],
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        if (!graphicalModeEnable) ...[
+                          generatedRowWithTextFeild(
+                              title: "Initial purchase price",
+                              hint: "0",
+                              onSubmit: (p0) {
+                                setState(() {
+                                  widget.tE;
+                                });
+                              },
+                              tEC: initialPurchasePriceController,
+                              onChange: (p0) {
+                                if (p0.isEmpty) {
+                                  setState(() {});
+                                } else {
+                                  calculate(true);
+                                }
+                              },
+                              maxVal: double.parse(widget.currentStockPrice)),
+                        ],
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        if (!graphicalModeEnable) ...[
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "Market order",
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white70,
+                                  fontSize: 16,
+                                ),
+                              ),
+                              SizedBox(
+                                  height: 30,
+                                  width: 80,
+                                  child: checkBox(marketOrder!, (p0) {
+                                    marketOrder = !marketOrder!;
+                                    _updateState();
+                                  })),
+                            ],
+                          )
                         ],
                         const SizedBox(
                           height: 10,
@@ -1209,24 +1316,25 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                         ),
                         if (_defaultBuySellQuantityAdjustmentDone) ...[
                           generatedRowWithTextFeild(
-                            title: "Minimum Price",
-                            hint: "0",
-                            onSubmit: (p0) {
-                              print("kaa");
-                              setState(() {
-                                final minPrice = double.tryParse(
-                                        minimumPriceEditingContoller.text) ??
-                                    0.0;
-                                minimumPrice = (minPrice);
-                              });
-                            },
-                            tEC: minimumPriceEditingContoller,
-                            onChange: (p0) {
-                              if (p0.isEmpty) {
-                                setState(() {});
-                              }
-                            },
-                          ),
+                              title: "Minimum Price",
+                              hint: "0",
+                              onSubmit: (p0) {
+                                print("kaa");
+                                setState(() {
+                                  final minPrice = double.tryParse(
+                                          minimumPriceEditingContoller.text) ??
+                                      0.0;
+                                  minimumPrice = (minPrice);
+                                });
+                              },
+                              tEC: minimumPriceEditingContoller,
+                              onChange: (p0) {
+                                if (p0.isEmpty) {
+                                  setState(() {});
+                                }
+                              },
+                              maxVal:
+                                  double.parse(widget.initialPurchasePrice!)),
                           if (graphicalModeEnable) ...[
                             const SizedBox(
                               height: 10,
@@ -1462,8 +1570,8 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
 }
 
 class NumericalRangeFormatter extends TextInputFormatter {
-  final double min;
-  final double max;
+  final double? min;
+  final double? max;
 
   NumericalRangeFormatter({required this.min, required this.max});
 
@@ -1473,12 +1581,31 @@ class NumericalRangeFormatter extends TextInputFormatter {
     TextEditingValue newValue,
   ) {
     if (newValue.text == '') {
-      return newValue;
+      if (min != null) {
+        return TextEditingValue().copyWith(
+          text: min!.toStringAsFixed(0),
+          selection:
+              TextSelection.collapsed(offset: min!.toStringAsFixed(0).length),
+        );
+      } else {
+        return TextEditingValue()
+            .copyWith(text: "0", selection: TextSelection.collapsed(offset: 1));
+      }
     }
-    if (int.parse(newValue.text) < min) {
-      return TextEditingValue().copyWith(text: min.toStringAsFixed(0));
+    if (min != null && int.parse(newValue.text) < min!) {
+      return TextEditingValue().copyWith(
+        text: min!.toStringAsFixed(0),
+        selection:
+            TextSelection.collapsed(offset: min!.toStringAsFixed(0).length),
+      );
+    } else if (max != null && int.parse(newValue.text) > max!) {
+      return TextEditingValue().copyWith(
+        text: max!.toStringAsFixed(0),
+        selection:
+            TextSelection.collapsed(offset: max!.toStringAsFixed(0).length),
+      );
     } else {
-      return int.parse(newValue.text) > max ? oldValue : newValue;
+      return newValue;
     }
   }
 }
