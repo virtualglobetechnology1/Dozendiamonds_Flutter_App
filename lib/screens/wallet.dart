@@ -1,7 +1,13 @@
+import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:intl/intl.dart';
 
+import '../models/api_models/account_detail_response.dart';
 import '../widgets/bottom_nav_bar.dart';
+import '../widgets/custom_home_app_bar.dart';
+import '../widgets/nav_drawer.dart';
 import '../widgets/withdrawal_option.dart';
 
 class Wallet extends StatefulWidget {
@@ -16,17 +22,229 @@ class Wallet extends StatefulWidget {
 // final GlobalKey<ScaffoldState> _key = GlobalKey();
 
 class _WalletState extends State<Wallet> {
-  // void _triggerDrawer() {
-  //   print("object786");
-  //   _key.currentState!.openDrawer();
-  // }
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
+  AccountDetailResponse? accountDetail;
+  ApiDataProvider _apiDataProvider = ApiDataProvider();
+  bool _accountDetailLoading = false;
+  void _triggerDrawer() {
+    _key.currentState!.openDrawer();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    getAccountDetail();
+  }
+
+  void _updateState() {
+    setState(() {});
+  }
+
+  void getAccountDetail() {
+    _accountDetailLoading = true;
+    _updateState();
+    _apiDataProvider.accountDetails().then((value) {
+      _accountDetailLoading = false;
+      if (value!.status!) {
+        accountDetail = value;
+      } else {
+        Fluttertoast.showToast(msg: value.msg!);
+      }
+      _updateState();
+    });
+  }
+
+  Widget accountDetailsWidget() {
+    return _accountDetailLoading
+        ? Container(
+            child: Center(
+              child: CircularProgressIndicator(),
+            ),
+          )
+        : Container(
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                      width: 15,
+                    ),
+                    Expanded(
+                      child: const Text(
+                        "Total cash",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        "0.0",
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 15,
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                      width: 15,
+                    ),
+                    Expanded(
+                      flex: 3,
+                      child: const Text(
+                        "Allocated cash to active ladder",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        amountToInrFormat(double.parse(
+                            accountDetail!.data!.totalCashForActiveLadders!)),
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 15,
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                      width: 15,
+                    ),
+                    Expanded(
+                      child: const Text(
+                        "Cash for new ladder",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        amountToInrFormat(double.parse(
+                            accountDetail!.data!.totalAvailableCashInAccount!)),
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 15,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          );
+  }
+
+  Widget addWithdrawFundsBtn() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(10.0),
+            child: ElevatedButton(
+                style: ButtonStyle(
+                    backgroundColor: MaterialStateProperty.all(Colors.green)),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const BottomNavigationbar(
+                        switchIndex: 2,
+                      ),
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: EdgeInsets.all(8.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.add),
+                      Text(
+                        "Add Funds",
+                        style: TextStyle(fontSize: 15),
+                      )
+                    ],
+                  ),
+                )),
+          ),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(10.0),
+            child: OutlinedButton(
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => const WithdrawalOptionDialogBox(),
+                );
+              },
+              style: OutlinedButton.styleFrom(
+                side: const BorderSide(width: 1.5, color: Colors.blue),
+                backgroundColor: Colors.white,
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.repeat),
+                    Text(
+                      "Withdraw",
+                      style: TextStyle(fontSize: 15),
+                    )
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  String amountToInrFormat(double amount) {
+    return NumberFormat.currency(locale: 'en_IN', symbol: "").format(amount);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // key: _key,
+      key: _key,
       resizeToAvoidBottomInset: false,
-      // drawer: const NavigationDrawerWidget(),
+      drawer: const NavigationDrawerWidget(),
       body: SafeArea(
         child: Stack(
           children: [
@@ -42,7 +260,7 @@ class _WalletState extends State<Wallet> {
                       ),
                     ),
                     // Color.fromARGB(118, 96, 125, 139)
-                    height: 200,
+                    // height: 200,
                     padding: const EdgeInsets.only(
                       top: 20,
                       bottom: 10,
@@ -50,172 +268,23 @@ class _WalletState extends State<Wallet> {
                     margin: const EdgeInsets.only(
                       top: 20,
                       bottom: 0,
+                      left: 10,
+                      right: 10,
                     ),
 
                     child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              SizedBox(
-                                width: 15,
-                              ),
-                              Expanded(
-                                child: const Text(
-                                  "Total cash allocated to active ladder",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                child: const Text(
-                                  "00.00",
-                                  textAlign: TextAlign.end,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(
-                                width: 15,
-                              ),
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              SizedBox(
-                                width: 15,
-                              ),
-                              Expanded(
-                                child: const Text(
-                                  "Total cash available",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                child: const Text(
-                                  "00.00",
-                                  textAlign: TextAlign.end,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(
-                                width: 15,
-                              ),
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(10.0),
-                                  child: ElevatedButton(
-                                      style: ButtonStyle(
-                                          backgroundColor:
-                                              MaterialStateProperty.all(
-                                                  Colors.green)),
-                                      onPressed: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                const BottomNavigationbar(
-                                              switchIndex: 2,
-                                            ),
-                                          ),
-                                        );
-                                      },
-                                      child: Padding(
-                                        padding: EdgeInsets.all(8.0),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Icon(Icons.add),
-                                            Text(
-                                              "Add Funds",
-                                              style: TextStyle(fontSize: 15),
-                                            )
-                                          ],
-                                        ),
-                                      )),
-                                ),
-                              ),
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(10.0),
-                                  child: OutlinedButton(
-                                    onPressed: () {
-                                      showDialog(
-                                        context: context,
-                                        builder: (context) =>
-                                            const WithdrawalOptionDialogBox(),
-                                      );
-                                    },
-                                    style: OutlinedButton.styleFrom(
-                                      side: const BorderSide(
-                                          width: 1.5, color: Colors.blue),
-                                      backgroundColor: Colors.white,
-                                    ),
-                                    child: Padding(
-                                      padding: EdgeInsets.all(8.0),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Icon(Icons.repeat),
-                                          Text(
-                                            "Withdraw",
-                                            style: TextStyle(fontSize: 15),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
+                          accountDetailsWidget(),
+                          addWithdrawFundsBtn()
                         ]),
                   ),
-                  // Transaction("2022-12-01", "1000 Dr", "1500",
-                  //     "as3adfgjh13as3o", 'debit'),
-                  // Transaction("2022-11-05", "500 cr", "2500", "as3adfgjh13as3o",
-                  //     'credit'),
-                  // Transaction("2022-11-10", "500 Dr", "1500", "as234as21s3as3o",
-                  //     'debit'),
-                  // Transaction("2022-11-10", "1000 cr", "2000", "as4a2s3sqwes3o",
-                  //     'credit'),
-                  // Transaction("2022-11-10", "200 cr", "1000",
-                  //     "as3ae2t1si3unas3o", 'credit'),
-                  // Padding(
-                  //   padding: const EdgeInsets.all(10.0),
-                  //   child: Row(
-                  //     mainAxisAlignment: MainAxisAlignment.center,
-                  //     children: [
-                  //       ElevatedButton(
-                  //           onPressed: () {},
-                  //           child: const Text(
-                  //             "Veiw Statement",
-                  //             style: TextStyle(fontSize: 15),
-                  //           )),
-                  //     ],
-                  //   ),
-                  // )
                 ],
               ),
             ),
-            CustomAppBar()
+            CustomHomePageAppBar(
+              leadingAction: _triggerDrawer,
+            ),
           ],
         ),
       ),
@@ -224,50 +293,3 @@ class _WalletState extends State<Wallet> {
 }
 
 // ignore: must_be_immutable
-class Transaction extends StatelessWidget {
-  Transaction(this.date, this.amount, this.balance, this.id, this.type,
-      {super.key});
-  String date, amount, balance, id, type;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 15),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      height: 100,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(date, style: const TextStyle(fontSize: 20)),
-              Text(
-                amount,
-                style: TextStyle(
-                  fontSize: 20,
-                  color:
-                      type == 'credit' ? Colors.greenAccent : Colors.redAccent,
-                ),
-              ),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "UPI Id : $id",
-                style: const TextStyle(color: Colors.grey, fontSize: 15),
-              ),
-              Text("Balance : $balance Rs",
-                  style: const TextStyle(color: Colors.grey, fontSize: 15)),
-            ],
-          ),
-          const Divider(
-            color: Color.fromARGB(255, 212, 212, 212),
-          )
-        ],
-      ),
-    );
-  }
-}
