@@ -195,7 +195,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       print("dfkjkkdjf");
       _defaultBuySellQuantityAdjustmentDone = true;
       minimumPriceEditingContoller.text =
-          widget.minimumPriceForUpdateLadder.toStringAsFixed(2);
+          widget.minimumPriceForUpdateLadder.toStringAsFixed(0);
     }
     setState(() {
       _firstPurchasePrice = widget.initialPurchasePrice != null ? iPP : cP;
@@ -1025,7 +1025,84 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                       Expanded(
                         child: ElevatedButton.icon(
                             onPressed: () {
-                              deleteLadder();
+                              showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                      backgroundColor: Colors.transparent,
+                                      content: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Container(
+                                            padding: const EdgeInsets.only(
+                                              top: 20,
+                                              bottom: 10,
+                                              left: 20,
+                                              right: 20,
+                                            ),
+                                            width: double.infinity,
+                                            decoration: BoxDecoration(
+                                              color: Colors.black,
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                20,
+                                              ),
+                                              border: Border.all(
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Text(
+                                                  "Are you sure you want to delete ladder?",
+                                                  style: const TextStyle(
+                                                    color: Colors.white,
+                                                  ),
+                                                ),
+                                                const SizedBox(
+                                                  height: 10,
+                                                ),
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    TextButton(
+                                                      onPressed: () async {
+                                                        Navigator.pop(context);
+                                                        deleteLadder();
+                                                      },
+                                                      child: const Text(
+                                                        "Delete ladder",
+                                                        style: TextStyle(
+                                                          color: Colors.red,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    TextButton(
+                                                      onPressed: () {
+                                                        Navigator.of(context)
+                                                            .pop();
+                                                        debugPrint("horse");
+                                                      },
+                                                      child: const Text(
+                                                        "Cancel",
+                                                        style: TextStyle(
+                                                          color: Colors.white,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  });
                             },
                             style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.red),
@@ -1212,56 +1289,58 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                                   calculate(true);
                                 }
                               },
-                              minVal: double.parse(widget.currentStockPrice)),
+                              minVal: double.parse(widget.currentStockPrice),
+                              maxVal:
+                                  double.parse(widget.currentStockPrice) * 10),
                         ],
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        if (!graphicalModeEnable) ...[
-                          generatedRowWithTextFeild(
-                              title: "Initial purchase price",
-                              hint: "0",
-                              onSubmit: (p0) {
-                                setState(() {
-                                  widget.tE;
-                                });
-                              },
-                              tEC: initialPurchasePriceController,
-                              onChange: (p0) {
-                                if (p0.isEmpty) {
-                                  setState(() {});
-                                } else {
-                                  calculate(true);
-                                }
-                              },
-                              maxVal: double.parse(widget.currentStockPrice)),
-                        ],
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        if (!graphicalModeEnable) ...[
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "Market order",
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white70,
-                                  fontSize: 16,
-                                ),
-                              ),
-                              SizedBox(
-                                  height: 30,
-                                  width: 80,
-                                  child: checkBox(marketOrder!, (p0) {
-                                    marketOrder = !marketOrder!;
-                                    _updateState();
-                                  })),
-                            ],
-                          )
-                        ],
+                        // const SizedBox(
+                        //   height: 10,
+                        // ),
+                        // if (!graphicalModeEnable) ...[
+                        //   generatedRowWithTextFeild(
+                        //       title: "Initial purchase price",
+                        //       hint: "0",
+                        //       onSubmit: (p0) {
+                        //         setState(() {
+                        //           widget.tE;
+                        //         });
+                        //       },
+                        //       tEC: initialPurchasePriceController,
+                        //       onChange: (p0) {
+                        //         if (p0.isEmpty) {
+                        //           setState(() {});
+                        //         } else {
+                        //           calculate(true);
+                        //         }
+                        //       },
+                        //       maxVal: double.parse(widget.currentStockPrice)),
+                        // ],
+                        // const SizedBox(
+                        //   height: 10,
+                        // ),
+                        // if (!graphicalModeEnable) ...[
+                        //   Row(
+                        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        //     children: [
+                        //       Text(
+                        //         "Market order",
+                        //         textAlign: TextAlign.center,
+                        //         style: const TextStyle(
+                        //           fontWeight: FontWeight.bold,
+                        //           color: Colors.white70,
+                        //           fontSize: 16,
+                        //         ),
+                        //       ),
+                        //       SizedBox(
+                        //           height: 30,
+                        //           width: 80,
+                        //           child: checkBox(marketOrder!, (p0) {
+                        //             marketOrder = !marketOrder!;
+                        //             _updateState();
+                        //           })),
+                        //     ],
+                        //   )
+                        // ],
                         const SizedBox(
                           height: 10,
                         ),

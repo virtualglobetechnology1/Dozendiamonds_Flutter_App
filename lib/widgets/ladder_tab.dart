@@ -276,12 +276,12 @@ class _LadderTabState extends State<LadderTab> {
                                 .ladStockName,
                             tE: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
                                 .targetPrice
-                                .toString(),
+                                .toStringAsFixed(0),
                             currentStockPrice:
                                 "${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).currentPrice}",
-                            setDefaultBuySellQty: ((widget.ladderlist[index]
-                                    ["Data"] as List)[i] as LadderListModel)
-                                .defaultBuySellQty,
+                            setDefaultBuySellQty:
+                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
+                                    .defaultBuySellQty,
                             allocatedCash:
                                 ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
                                     .allocatedCash,

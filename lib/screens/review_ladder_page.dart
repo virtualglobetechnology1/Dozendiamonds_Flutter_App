@@ -107,9 +107,13 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                       calculatedLadderData['ladInitialBuyQuantity'],
                   ladDefaultBuySellQuantity:
                       calculatedLadderData['ladDefaultBuySellQuantity'],
-                  ladMinimumPrice: response.data![i].ladMinimumPrice ?? "0.0",
+                  ladMinimumPrice:
+                      double.parse(response.data![i].ladMinimumPrice ?? "0")
+                          .toStringAsFixed(0),
                   ladStepSize: calculatedLadderData['ladStepSize'],
-                  ladTargetPrice: response.data![i].ladTargetPrice,
+                  ladTargetPrice:
+                      double.parse(response.data![i].ladTargetPrice!)
+                          .toStringAsFixed(0),
                   ladInitialPurchasePrice:
                       calculatedLadderData['ladInitialPurchasePrice'],
                   ladStockName: response.data![i].ladStockName,
