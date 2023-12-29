@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../Provider/api_data_provider.dart';
@@ -121,11 +122,11 @@ class _CustomAppBarState extends State<CustomAppBar> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
-                "₹${getUserAccountDetails?.data?.usrAccuntNva ?? ""}",
+                "NAV  ₹ ${amountToInrFormat(double.tryParse(getUserAccountDetails?.data?.usrAccuntNva ?? "0.0") ?? 0.0)}",
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 18,
-                    fontWeight: FontWeight.bold),
+                    fontWeight: FontWeight.normal),
               ),
               Text(
                 "Primary (INR)",
@@ -136,8 +137,8 @@ class _CustomAppBarState extends State<CustomAppBar> {
         ),
         const SizedBox(),
         Image.asset(
-          "lib/assets/logos/dozendiamond_logo.png",
-          fit: BoxFit.fill,
+          "lib/assets/logos/dozendiamond_logo.jpeg",
+          fit: BoxFit.contain,
           height: MediaQuery.of(context).size.height * 0.04,
           width: MediaQuery.of(context).size.width * 0.3,
         ),
@@ -145,7 +146,7 @@ class _CustomAppBarState extends State<CustomAppBar> {
     );
   }
 
-  Widget _rowElement(String title, String value) {
+  Widget _rowElement(String title, String value, bool formatToCurrency) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
       child: Row(
@@ -155,13 +156,22 @@ class _CustomAppBarState extends State<CustomAppBar> {
             title,
             style: const TextStyle(color: Colors.white),
           ),
-          Text(
-            value,
-            style: const TextStyle(color: Colors.white),
-          ),
+          formatToCurrency
+              ? Text(
+                  amountToInrFormat(double.tryParse(value) ?? 0.0),
+                  style: const TextStyle(color: Colors.white),
+                )
+              : Text(
+                  value,
+                  style: const TextStyle(color: Colors.white),
+                ),
         ],
       ),
     );
+  }
+
+  String amountToInrFormat(double amount) {
+    return NumberFormat.currency(locale: 'en_IN', symbol: "").format(amount);
   }
 
   @override
@@ -186,23 +196,24 @@ class _CustomAppBarState extends State<CustomAppBar> {
           const SizedBox(
             height: 10,
           ),
-          _rowElement("NAV", getUserAccountDetails?.data?.usrAccuntNva ?? ""),
-          _rowElement("Total Cash Available",
-              getUserAccountDetails?.data?.usrAccuntTca ?? ""),
-          _rowElement("Unrealized P/L",
-              getUserAccountDetails?.data?.usrAccuntUnrealizedPOrL ?? ""),
           _rowElement(
-              "Balance", getUserAccountDetails?.data?.usrAccuntBalance ?? ""
+              "NAV", getUserAccountDetails?.data?.usrAccuntNva ?? "", true),
+          _rowElement("Total Cash Available",
+              getUserAccountDetails?.data?.usrAccuntTca ?? "", true),
+          _rowElement("Unrealized P/L",
+              getUserAccountDetails?.data?.usrAccuntUnrealizedPOrL ?? "", true),
+          _rowElement("Balance",
+              getUserAccountDetails?.data?.usrAccuntBalance ?? "", true
               // "${double.parse("50249.00") - double.parse("-1282.50")}"
               ),
           _rowElement("Realized P/L",
-              getUserAccountDetails?.data?.usrAccuntRealizedPOrL ?? ""),
+              getUserAccountDetails?.data?.usrAccuntRealizedPOrL ?? "", true),
           _rowElement("Position Value",
-              getUserAccountDetails?.data?.usrAccuntPositionValue ?? ""),
-          _rowElement(
-              "Trades", getUserAccountDetails?.data?.usrAccuntTrade ?? ""),
-          _rowElement(
-              "Orders", getUserAccountDetails?.data?.usrAccuntOrders ?? ""),
+              getUserAccountDetails?.data?.usrAccuntPositionValue ?? "", true),
+          _rowElement("Trades",
+              getUserAccountDetails?.data?.usrAccuntTrade ?? "", false),
+          _rowElement("Orders",
+              getUserAccountDetails?.data?.usrAccuntOrders ?? "", false),
         ],
       ),
     );
