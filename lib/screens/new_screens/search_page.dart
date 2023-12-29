@@ -1,5 +1,5 @@
 import 'package:dozen_diamond/components/helper.dart';
-import 'package:dozen_diamond/screens/new_screens/test.dart';
+import 'package:dozen_diamond/screens/new_screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
@@ -17,6 +17,7 @@ import '../../models/api_models/get_stock_name_list_request.dart';
 import '../../models/api_models/get_user_stock_draft_request.dart';
 import '../../models/api_models/get_user_stock_draft_response.dart';
 import '../../models/sector_stock_selected_model.dart';
+import '../../widgets/bottom_nav_bar.dart';
 import '../../widgets/custom_home_app_bar.dart';
 import '../selected_stocks.dart';
 
@@ -105,7 +106,7 @@ class _SearchPageState extends State<SearchPage> {
             sectorWiseStockList.add(
               SectorWiseStockListModel(
                 stockName: res[i].secName!,
-                route: testPage(
+                route: StockBySectorPage(
                     refreshProviderState: true,
                     selectedSector: res[i].secName!,
                     updateIndex: widget.updateIndex),
@@ -130,7 +131,7 @@ class _SearchPageState extends State<SearchPage> {
           sectorWiseStockList.add(
             SectorWiseStockListModel(
               stockName: res[i].secName!,
-              route: testPage(
+              route: StockBySectorPage(
                   refreshProviderState: true,
                   selectedSector: res[i].secName!,
                   updateIndex: widget.updateIndex),
@@ -1003,11 +1004,14 @@ class _SearchPageState extends State<SearchPage> {
                         alignment: Alignment.centerLeft,
                         child: ElevatedButton(
                             onPressed: () async {
-                              await Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: ((context) => SelectedStocksPage(
-                                          updateIndex: () {}))));
+                              Navigator.of(context)
+                                  .pushReplacement(MaterialPageRoute(
+                                builder: (context) => BottomNavigationbar(
+                                  enableBackButton: false,
+                                  enableMenuButton: true,
+                                  switchIndex: 1,
+                                ),
+                              ));
                               // Navigator.of(context).pop();
                             },
                             style: ElevatedButton.styleFrom(
@@ -1025,6 +1029,7 @@ class _SearchPageState extends State<SearchPage> {
             CustomHomePageAppBar(
               leadingAction: () {},
               backButton: true,
+              inSearchScreen: true,
             ),
           ],
         ),
