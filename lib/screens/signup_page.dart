@@ -985,7 +985,7 @@ class _SingUpPageState extends State<SignUpPage> {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(4),
             child: Image.asset(
-              "lib/assets/logos/dozendiamond_logo.png",
+              "lib/assets/logos/dozendiamond_logo.jpeg",
               fit: BoxFit.fill,
             ),
           ),
