@@ -19,7 +19,11 @@ import 'rebalance_page.dart';
 
 class SelectedStocksPage extends StatefulWidget {
   final Function updateIndex;
-  const SelectedStocksPage({super.key, required this.updateIndex});
+  final bool pushReplacementSearch;
+  SelectedStocksPage(
+      {super.key,
+      required this.updateIndex,
+      this.pushReplacementSearch = false});
 
   @override
   State<SelectedStocksPage> createState() => _SelectedStocksPageState();
@@ -49,13 +53,16 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
   }
 
   void onAllStockPressedfun() {
-    Navigator.push(
+    Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) =>
             SearchPage(refreshProviderState: true, updateIndex: () {}),
       ),
-    );
+    ).then((value) {
+      _selectedSocketSocketProvider(listen: false).clearList();
+      _getStockDraftList();
+    });
   }
 
   void _triggerDrawer() {
