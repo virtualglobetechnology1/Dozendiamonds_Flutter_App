@@ -1,13 +1,19 @@
 import 'package:dozen_diamond/models/api_models/get_account_details_response.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../Provider/api_data_provider.dart';
+import 'bottom_nav_bar.dart';
 
 class CustomHomePageAppBar extends StatefulWidget {
   final Function leadingAction;
   final bool backButton;
+  final bool inSearchScreen;
   CustomHomePageAppBar(
-      {super.key, required this.leadingAction, this.backButton = false});
+      {super.key,
+      required this.leadingAction,
+      this.backButton = false,
+      this.inSearchScreen = false});
 
   @override
   State<CustomHomePageAppBar> createState() => _CustomHomePageAppBarState();
@@ -45,7 +51,17 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
         widget.backButton
             ? IconButton(
                 onPressed: () {
-                  Navigator.pop(context);
+                  if (widget.inSearchScreen) {
+                    Navigator.of(context).pushReplacement(MaterialPageRoute(
+                      builder: (context) => BottomNavigationbar(
+                        enableBackButton: false,
+                        enableMenuButton: true,
+                        switchIndex: 1,
+                      ),
+                    ));
+                  } else {
+                    Navigator.pop(context);
+                  }
                 },
                 icon: const Icon(
                   Icons.arrow_back_ios,
@@ -72,11 +88,11 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
-                "₹${getUserAccountDetails?.data?.usrAccuntNva ?? ""}",
+                "NAV  ₹ ${amountToInrFormat(double.tryParse(getUserAccountDetails?.data?.usrAccuntNva ?? "0.0") ?? 0.0)}",
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 18,
-                    fontWeight: FontWeight.bold),
+                    fontWeight: FontWeight.normal),
               ),
               Text(
                 "Primary (INR)",
@@ -87,7 +103,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
         ),
         const SizedBox(),
         Image.asset(
-          "lib/assets/logos/dozendiamond_logo.png",
+          "lib/assets/logos/dozendiamond_logo.jpeg",
           fit: BoxFit.contain,
           height: MediaQuery.of(context).size.height * 0.04,
           width: MediaQuery.of(context).size.width * 0.3,
@@ -96,7 +112,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
     );
   }
 
-  Widget _rowElement(String title, String value) {
+  Widget _rowElement(String title, String value, bool formatToCurrency) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
       child: Row(
@@ -106,13 +122,22 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
             title,
             style: const TextStyle(color: Colors.white),
           ),
-          Text(
-            value,
-            style: const TextStyle(color: Colors.white),
-          ),
+          formatToCurrency
+              ? Text(
+                  amountToInrFormat(double.tryParse(value) ?? 0.0),
+                  style: const TextStyle(color: Colors.white),
+                )
+              : Text(
+                  value,
+                  style: const TextStyle(color: Colors.white),
+                ),
         ],
       ),
     );
+  }
+
+  String amountToInrFormat(double amount) {
+    return NumberFormat.currency(locale: 'en_IN', symbol: "").format(amount);
   }
 
   @override
@@ -137,23 +162,28 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
           const SizedBox(
             height: 10,
           ),
-          _rowElement("NAV", getUserAccountDetails?.data?.usrAccuntNva ?? ""),
-          _rowElement("Total Cash Available",
-              getUserAccountDetails?.data?.usrAccuntTca ?? ""),
-          _rowElement("Unrealized P/L",
-              getUserAccountDetails?.data?.usrAccuntUnrealizedPOrL ?? ""),
           _rowElement(
-              "Balance", getUserAccountDetails?.data?.usrAccuntBalance ?? ""
+              "NAV", getUserAccountDetails?.data?.usrAccuntNva ?? "0.0", true),
+          _rowElement("Total Cash Available",
+              getUserAccountDetails?.data?.usrAccuntTca ?? "0.0", true),
+          _rowElement("Unrealized P/L",
+              getUserAccountDetails?.data?.usrAccuntUnrealizedPOrL ?? "", true),
+          _rowElement("Balance",
+              getUserAccountDetails?.data?.usrAccuntBalance ?? "0.0", true
               // "${double.parse("50249.00") - double.parse("-1282.50")}"
               ),
-          _rowElement("Realized P/L",
-              getUserAccountDetails?.data?.usrAccuntRealizedPOrL ?? ""),
-          _rowElement("Position Value",
-              getUserAccountDetails?.data?.usrAccuntPositionValue ?? ""),
           _rowElement(
-              "Trades", getUserAccountDetails?.data?.usrAccuntTrade ?? ""),
+              "Realized P/L",
+              getUserAccountDetails?.data?.usrAccuntRealizedPOrL ?? "0.0",
+              true),
           _rowElement(
-              "Orders", getUserAccountDetails?.data?.usrAccuntOrders ?? ""),
+              "Position Value",
+              getUserAccountDetails?.data?.usrAccuntPositionValue ?? "0.0",
+              true),
+          _rowElement("Trades",
+              getUserAccountDetails?.data?.usrAccuntTrade ?? "", false),
+          _rowElement("Orders",
+              getUserAccountDetails?.data?.usrAccuntOrders ?? "", false),
         ],
       ),
     );
