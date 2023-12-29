@@ -5,6 +5,7 @@ import 'package:dozen_diamond/widgets/reduceTrade_dialog.dart';
 import 'package:dozen_diamond/widgets/replicate_trade_review_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 
 import '../../Provider/api_data_provider.dart';
@@ -12,7 +13,8 @@ import '../../models/api_models/get_all_executed_trade_list_response.dart';
 
 class TradesTab extends StatefulWidget {
   final bool toggleReturnPrice;
-  TradesTab({super.key, required this.toggleReturnPrice});
+  final String? selectedTicker;
+  TradesTab({super.key, required this.toggleReturnPrice, this.selectedTicker});
 
   @override
   State<TradesTab> createState() => _TradesTabState();
@@ -59,7 +61,7 @@ class _TradesTabState extends State<TradesTab> {
     DateTime unFormatedUtcTime =
         new DateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").parse(utcTime!, true);
     DateTime formatedUtcTime = DateTime.parse(unFormatedUtcTime.toString());
-    DateFormat outputFormat = DateFormat('dd/MM/yyyy hh:mm:ss a');
+    DateFormat outputFormat = DateFormat('dd/MM/yyyy hh:mm a');
     String localTime =
         outputFormat.format(formatedUtcTime.toLocal()); // UTC to local time
     return localTime;
@@ -351,270 +353,347 @@ class _TradesTabState extends State<TradesTab> {
                       )
                     : const CircularProgressIndicator(),
               )
-            : ListView.separated(
+            : ListView.builder(
                 itemBuilder: (context, index) {
                   if (tradeActionVisible.length <
                       getAllExecutedTradeListResponse!.data!.length) {
                     tradeActionVisible.add(false);
                   }
-                  return InkWell(
-                    splashColor: Colors.transparent,
-                    onTap: () {
-                      setState(() {
-                        tradeActionVisible[index] = !tradeActionVisible[index];
-                        for (var i = 0; i < tradeActionVisible.length; i++) {
-                          if (i != index) {
-                            tradeActionVisible[i] = false;
-                          }
-                        }
-                      });
-                    },
-                    child: Container(
-                      margin: const EdgeInsets.only(
-                          left: 20, bottom: 0, top: 5, right: 20),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                flex: 3,
-                                child: Column(
+
+                  return widget.selectedTicker == null ||
+                          getAllExecutedTradeListResponse
+                                  ?.data?[index].tradeStockName ==
+                              widget.selectedTicker
+                      ? InkWell(
+                          splashColor: Colors.transparent,
+                          onTap: () {
+                            setState(() {
+                              tradeActionVisible[index] =
+                                  !tradeActionVisible[index];
+                              for (var i = 0;
+                                  i < tradeActionVisible.length;
+                                  i++) {
+                                if (i != index) {
+                                  tradeActionVisible[i] = false;
+                                }
+                              }
+                            });
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.only(
+                                left: 20, bottom: 0, top: 5, right: 20),
+                            padding: const EdgeInsets.only(
+                                left: 0, bottom: 10, top: 0, right: 0),
+                            decoration: BoxDecoration(
+                              border: Border(
+                                bottom: BorderSide(
+                                  width: 1,
+                                  color: Colors.white54,
+                                ),
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      "BSE: ${getAllExecutedTradeListResponse?.data?[index].tradeStockName}: ${getAllExecutedTradeListResponse?.data?[index].tradeUnit} UNITS",
-                                      style: const TextStyle(
-                                        fontSize: 20,
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
+                                    Expanded(
+                                      flex: 3,
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            "${getAllExecutedTradeListResponse?.data?[index].tradeStockName} ${getAllExecutedTradeListResponse?.data?[index].tradeLadderName}: ${getAllExecutedTradeListResponse?.data?[index].tradeUnit} UNITS",
+                                            style: const TextStyle(
+                                              fontSize: 20,
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                              left: 0,
+                                              // bottom: 5,
+                                              top: 10,
+                                            ),
+                                            child: Text(
+                                              "LONG@ ${getAllExecutedTradeListResponse?.data?[index].tradeExePrice}",
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.normal,
+                                                fontSize: 16,
+                                              ),
+                                            ),
+                                          ),
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                              left: 0,
+                                              // bottom: 5,
+                                            ),
+                                            child: Text(
+                                              "Buy cost: ${double.parse(getAllExecutedTradeListResponse!.data![index].tradeExePrice!) * (getAllExecutedTradeListResponse?.data?[index].tradeUnit)!}",
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.normal,
+                                                fontSize: 16,
+                                              ),
+                                            ),
+                                          ),
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                              left: 0,
+                                              // bottom: 5,
+                                            ),
+                                            child: Text(
+                                              "Profit from trade: N/A",
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.normal,
+                                                fontSize: 16,
+                                              ),
+                                            ),
+                                          ),
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                              left: 0,
+                                              // bottom: 5,
+                                            ),
+                                            child: Text(
+                                              'Ticket# : ${getAllExecutedTradeListResponse?.data?[index].tradeTicketNum}',
+                                              style: TextStyle(
+                                                fontSize: 16,
+                                              ),
+                                              softWrap: true,
+                                            ),
+                                          ),
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                              left: 0,
+                                              // bottom: 5,
+                                            ),
+                                            child: Text(
+                                              'Trade exe. time: ${formatUtcToLocal(getAllExecutedTradeListResponse?.data?[index].createdAt)}',
+                                              style: TextStyle(
+                                                fontSize: 16,
+                                              ),
+                                              softWrap: true,
+                                            ),
+                                          )
+                                        ],
                                       ),
                                     ),
-                                    Container(
-                                      margin: const EdgeInsets.only(
-                                        left: 0,
-                                        bottom: 5,
-                                      ),
-                                      child: Text(
-                                        "LONG@ ${getAllExecutedTradeListResponse?.data?[index].tradeExePrice}",
-                                        style: const TextStyle(
-                                          fontSize: 18,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.normal,
-                                        ),
-                                      ),
-                                    ),
-                                    Container(
-                                      margin: const EdgeInsets.only(
-                                        left: 0,
-                                        bottom: 5,
-                                      ),
-                                      child: Text(
-                                        "Current price: ${getAllExecutedTradeListResponse?.data?[index].stockCurrentPrice}",
-                                        style: const TextStyle(
-                                          fontSize: 18,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.normal,
-                                        ),
-                                      ),
-                                    ),
-                                    Container(
-                                      margin: const EdgeInsets.only(
-                                        left: 0,
-                                        bottom: 5,
-                                      ),
-                                      child: Text(
-                                        'Ticket# : ${getAllExecutedTradeListResponse?.data?[index].tradeTicketNum}',
-                                        softWrap: true,
-                                      ),
-                                    ),
-                                    Container(
-                                      margin: const EdgeInsets.only(
-                                        left: 0,
-                                        bottom: 5,
-                                      ),
-                                      child: Text(
-                                        'Trade execution time: ${formatUtcToLocal(getAllExecutedTradeListResponse?.data?[index].createdAt)}',
-                                        softWrap: true,
+                                    Expanded(
+                                      flex: 1,
+                                      child: Column(
+                                        children: [
+                                          widget.toggleReturnPrice
+                                              ? FittedBox(
+                                                  child: RichText(
+                                                    textAlign: TextAlign.end,
+                                                    text: TextSpan(
+                                                        text:
+                                                            "${getAllExecutedTradeListResponse?.data?[index].tradeRupeeAway}",
+                                                        style: TextStyle(
+                                                          color: double.parse(getAllExecutedTradeListResponse!
+                                                                      .data![
+                                                                          index]
+                                                                      .tradeRupeeAway!) ==
+                                                                  0
+                                                              ? Colors.white
+                                                              : double.parse(getAllExecutedTradeListResponse!
+                                                                          .data![
+                                                                              index]
+                                                                          .tradeRupeeAway!) <
+                                                                      0
+                                                                  ? Colors.red
+                                                                  : Colors
+                                                                      .green,
+                                                          fontWeight:
+                                                              FontWeight.normal,
+                                                        ),
+                                                        children: [
+                                                          TextSpan(
+                                                              text:
+                                                                  "\nPrice above",
+                                                              style: TextStyle(
+                                                                  color: Colors
+                                                                      .white))
+                                                        ]),
+                                                  ),
+                                                )
+                                              : FittedBox(
+                                                  child: RichText(
+                                                    textAlign: TextAlign.end,
+                                                    text: TextSpan(
+                                                        text:
+                                                            "${double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway!) * (getAllExecutedTradeListResponse!.data![index].tradeUnit!).toDouble()}",
+                                                        style: TextStyle(
+                                                          color: double.parse(getAllExecutedTradeListResponse!
+                                                                      .data![
+                                                                          index]
+                                                                      .tradeRupeeAway!) ==
+                                                                  0
+                                                              ? Colors.white
+                                                              : double.parse(getAllExecutedTradeListResponse!
+                                                                          .data![
+                                                                              index]
+                                                                          .tradeRupeeAway!) <
+                                                                      0
+                                                                  ? Colors.red
+                                                                  : Colors
+                                                                      .green,
+                                                          fontWeight:
+                                                              FontWeight.normal,
+                                                        ),
+                                                        children: [
+                                                          TextSpan(
+                                                            text:
+                                                                "\nTrade return",
+                                                            style: TextStyle(
+                                                                color: Colors
+                                                                    .white),
+                                                          )
+                                                        ]),
+                                                  ),
+                                                ),
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                              left: 0,
+                                              bottom: 5,
+                                              top: 10,
+                                            ),
+                                            child: FittedBox(
+                                              child: Text(
+                                                "${getAllExecutedTradeListResponse?.data?[index].stockCurrentPrice}\nCurrent price",
+                                                style: const TextStyle(
+                                                  fontSize: 18,
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.normal,
+                                                ),
+                                                textAlign: TextAlign.end,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     )
                                   ],
                                 ),
-                              ),
-                              widget.toggleReturnPrice
-                                  ? Expanded(
-                                      flex: 1,
-                                      child: FittedBox(
-                                        child: RichText(
-                                          textAlign: TextAlign.end,
-                                          text: TextSpan(
-                                              text:
-                                                  "${getAllExecutedTradeListResponse?.data?[index].tradeRupeeAway}",
-                                              style: TextStyle(
-                                                color: double.parse(
-                                                            getAllExecutedTradeListResponse!
-                                                                .data![index]
-                                                                .tradeRupeeAway!) ==
-                                                        0
-                                                    ? Colors.white
-                                                    : double.parse(getAllExecutedTradeListResponse!
-                                                                .data![index]
-                                                                .tradeRupeeAway!) <
-                                                            0
-                                                        ? Colors.red
-                                                        : Colors.green,
-                                                fontWeight: FontWeight.normal,
-                                              ),
-                                              children: [
-                                                TextSpan(
-                                                    text: "\nPrice above",
-                                                    style: TextStyle(
-                                                        color: Colors.white))
-                                              ]),
-                                        ),
-                                      ),
-                                    )
-                                  : Expanded(
-                                      flex: 1,
-                                      child: FittedBox(
-                                        child: RichText(
-                                          textAlign: TextAlign.end,
-                                          text: TextSpan(
-                                              text:
-                                                  "${double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway!) * (getAllExecutedTradeListResponse!.data![index].tradeUnit!).toDouble()}",
-                                              style: TextStyle(
-                                                color: double.parse(
-                                                            getAllExecutedTradeListResponse!
-                                                                .data![index]
-                                                                .tradeRupeeAway!) ==
-                                                        0
-                                                    ? Colors.white
-                                                    : double.parse(getAllExecutedTradeListResponse!
-                                                                .data![index]
-                                                                .tradeRupeeAway!) <
-                                                            0
-                                                        ? Colors.red
-                                                        : Colors.green,
-                                                fontWeight: FontWeight.normal,
-                                              ),
-                                              children: [
-                                                TextSpan(
-                                                    text: "\nTrade return",
-                                                    style: TextStyle(
-                                                        color: Colors.white))
-                                              ]),
-                                        ),
-                                      ),
-                                    ),
-                            ],
-                          ),
-                          // SizedBox(
-                          //   height: 5,
-                          // ),
-                          Visibility(
-                            visible: tradeActionVisible[index],
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: OutlinedButton(
-                                      style: OutlinedButton.styleFrom(
-                                          padding: EdgeInsets.zero,
-                                          side: BorderSide(color: Colors.blue)),
-                                      onPressed: () {
-                                        setState(() {
-                                          tradeActionVisible[index] = false;
-                                        });
-                                        modifyTradeDialog(
-                                            getAllExecutedTradeListResponse!
-                                                .data![index]);
-                                      },
-                                      child: Text('Modify')),
-                                ),
-                                SizedBox(
-                                  width: 10,
-                                ),
-                                Expanded(
-                                  child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                          padding: EdgeInsets.zero,
-                                          backgroundColor: Colors.blue),
-                                      onPressed: () {
-                                        setState(() {
-                                          tradeActionVisible[index] = false;
-                                          reduceTradeDialog(
-                                              getAllExecutedTradeListResponse!
-                                                  .data![index]);
-                                        });
-                                      },
-                                      child: Text(
-                                        'Reduce',
-                                      )),
-                                ),
-                                SizedBox(
-                                  width: 10,
-                                ),
-                                Expanded(
-                                  child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        padding: EdgeInsets.zero,
-                                        backgroundColor: Colors.red,
-                                      ),
-                                      onPressed: () {
-                                        setState(() {
-                                          tradeActionVisible[index] = false;
-                                        });
-                                        // Navigator.pop(context);
-                                        closeTradeDialog(
-                                            getAllExecutedTradeListResponse!
-                                                .data![index]);
-                                      },
-                                      child: Text(
-                                        'Close',
-                                      )),
-                                ),
-                                SizedBox(
-                                  width: 10,
-                                ),
-                                Expanded(
-                                  child: ElevatedButton(
-                                    style: ElevatedButton.styleFrom(
-                                      padding: EdgeInsets.zero,
-                                      backgroundColor: Colors.orangeAccent,
-                                    ),
-                                    onPressed: () {
-                                      setState(() {
-                                        tradeActionVisible[index] = false;
-                                      });
+                                // SizedBox(
+                                //   height: 5,
+                                // ),
+                                Visibility(
+                                  visible: tradeActionVisible[index],
+                                  child: Row(
+                                    children: [
+                                      // Expanded(
+                                      //   child: OutlinedButton(
+                                      //       style: OutlinedButton.styleFrom(
+                                      //           padding: EdgeInsets.zero,
+                                      //           side: BorderSide(color: Colors.blue)),
+                                      //       onPressed: () {
+                                      //         setState(() {
+                                      //           tradeActionVisible[index] = false;
+                                      //         });
+                                      //         modifyTradeDialog(
+                                      //             getAllExecutedTradeListResponse!
+                                      //                 .data![index]);
+                                      //       },
+                                      //       child: Text('Modify')),
+                                      // ),
+                                      // SizedBox(
+                                      //   width: 10,
+                                      // ),
+                                      // Expanded(
+                                      //   child: ElevatedButton(
+                                      //       style: ElevatedButton.styleFrom(
+                                      //           padding: EdgeInsets.zero,
+                                      //           backgroundColor: Colors.blue),
+                                      //       onPressed: () {
+                                      //         setState(() {
+                                      //           tradeActionVisible[index] = false;
+                                      //           reduceTradeDialog(
+                                      //               getAllExecutedTradeListResponse!
+                                      //                   .data![index]);
+                                      //         });
+                                      //       },
+                                      //       child: Text(
+                                      //         'Reduce',
+                                      //       )),
+                                      // ),
+                                      // SizedBox(
+                                      //   width: 10,
+                                      // ),
+                                      // Expanded(
+                                      //   child: ElevatedButton(
+                                      //       style: ElevatedButton.styleFrom(
+                                      //         padding: EdgeInsets.zero,
+                                      //         backgroundColor: Colors.red,
+                                      //       ),
+                                      //       onPressed: () {
+                                      //         setState(() {
+                                      //           tradeActionVisible[index] = false;
+                                      //         });
+                                      //         // Navigator.pop(context);
+                                      //         closeTradeDialog(
+                                      //             getAllExecutedTradeListResponse!
+                                      //                 .data![index]);
+                                      //       },
+                                      //       child: Text(
+                                      //         'Close',
+                                      //       )),
+                                      // ),
+                                      // SizedBox(
+                                      //   width: 10,
+                                      // ),
+                                      Expanded(
+                                        child: ElevatedButton(
+                                          style: ElevatedButton.styleFrom(
+                                            padding: EdgeInsets.zero,
+                                            backgroundColor:
+                                                Colors.orangeAccent,
+                                          ),
+                                          onPressed: () {
+                                            // setState(() {
+                                            //   tradeActionVisible[index] = false;
+                                            // });
 
-                                      replicateTradeDialog(
-                                          getAllExecutedTradeListResponse
-                                              ?.data![index].tradeStockName,
-                                          getAllExecutedTradeListResponse
-                                              ?.data?[index].tradeExePrice,
-                                          getAllExecutedTradeListResponse
-                                              ?.data?[index].tradeUnit,
-                                          getAllExecutedTradeListResponse
-                                              ?.data?[index].tradeId,
-                                          getAllExecutedTradeListResponse
-                                              ?.data?[index].stockCurrentPrice);
-                                    },
-                                    child: Text(
-                                      'Replicate',
-                                    ),
+                                            // replicateTradeDialog(
+                                            //     getAllExecutedTradeListResponse
+                                            //         ?.data![index]
+                                            //         .tradeStockName,
+                                            //     getAllExecutedTradeListResponse
+                                            //         ?.data?[index]
+                                            //         .tradeExePrice,
+                                            //     getAllExecutedTradeListResponse
+                                            //         ?.data?[index].tradeUnit,
+                                            //     getAllExecutedTradeListResponse
+                                            //         ?.data?[index].tradeId,
+                                            //     getAllExecutedTradeListResponse
+                                            //         ?.data?[index]
+                                            //         .stockCurrentPrice);
+                                            Fluttertoast.showToast(
+                                                msg:
+                                                    "This feature will unlock soon");
+                                          },
+                                          child: Text(
+                                            'Replicate',
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                          SizedBox(
-                            height: 5,
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
+                        )
+                      : Container();
+
                   //  ListTile(
                   //   title: Text(
                   //     "${getUserNewActivityResponse?.data?[index].actMessageTitle}",
@@ -633,15 +712,15 @@ class _TradesTabState extends State<TradesTab> {
                   //   ),
                   // );
                 },
-                separatorBuilder: (context, index) {
-                  return const Divider(
-                    height: 0,
-                    thickness: 1,
-                    color: Colors.white54,
-                    indent: 15,
-                    endIndent: 15,
-                  );
-                },
+                // separatorBuilder: (context, index) {
+                //   return const Divider(
+                //     height: 0,
+                //     thickness: 1,
+                //     color: Colors.white54,
+                //     indent: 15,
+                //     endIndent: 15,
+                //   );
+                // },
                 itemCount: getAllExecutedTradeListResponse?.data?.length ?? 0,
               );
   }
