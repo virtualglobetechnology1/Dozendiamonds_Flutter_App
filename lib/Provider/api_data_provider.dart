@@ -39,6 +39,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../constants/api_constants.dart';
+import '../models/api_models/account_detail_response.dart';
 import '../models/api_models/activity_csv_response.dart';
 import '../models/api_models/actual_vs_computed_alpha_csv_request.dart';
 import '../models/api_models/actual_vs_computed_alpha_csv_response.dart';
@@ -2213,8 +2214,11 @@ class ApiDataProvider {
           print("Actual vs computed alpha response: $apiResponse");
           return ActualVscomputedAlphaResponse.fromJson(apiResponse);
         } else {
+          dynamic apiResponse = jsonDecode(response.body);
           return ActualVscomputedAlphaResponse(
-              data: [], status: false, msg: "Something went wrong");
+              data: [],
+              status: false,
+              msg: apiResponse['msg'] ?? "Something went wrong");
         }
       }
     } catch (e) {
@@ -2250,8 +2254,11 @@ class ApiDataProvider {
           print("alpha gain response: $apiResponse");
           return AlphaGainAnalysisResponse.fromJson(apiResponse);
         } else {
+          dynamic apiResponse = jsonDecode(response.body);
           return AlphaGainAnalysisResponse(
-              msg: appModule.dataStrings.genericError, status: false, data: []);
+              msg: apiResponse['msg'] ?? appModule.dataStrings.genericError,
+              status: false,
+              data: []);
         }
       }
     } catch (e) {
@@ -2286,6 +2293,36 @@ class ApiDataProvider {
       }
     } catch (e) {
       return ActiveLadderListResponse(msg: e.toString(), status: false);
+    }
+    return null;
+  }
+
+  Future<AccountDetailResponse?> accountDetails() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        return AccountDetailResponse(
+            msg: appModule.dataStrings.genericError, status: false);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/total-cash-active-ladders");
+
+        var response = await http.get(
+          url,
+          headers: {
+            "Content-Type": "application/json",
+            Constants.authorizationHeaderKeyName: accessToken,
+          },
+        );
+
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          print("Account details: $apiResponse");
+          return AccountDetailResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return AccountDetailResponse(msg: e.toString(), status: false);
     }
     return null;
   }
