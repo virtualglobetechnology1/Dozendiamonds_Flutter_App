@@ -71,6 +71,8 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
   }
 
   void getTotalCashAvailable() {
+    stockAmountController.clear();
+    _stockLister.clear();
     ApiDataProvider().totalCashAvailable().then((value) {
       totalAllocatedAmount = double.parse(value.data!.usrAccuntTca ?? "0");
       if (totalAllocatedAmount <= 0) {
@@ -501,6 +503,12 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                                           builder: (context) =>
                                               const ReviewLadderPage(),
                                         ),
+                                      ).then(
+                                        (value) {
+                                          getTotalCashAvailable();
+                                          _getStocksAllocatedAmountList();
+                                          _getUserRemainingAmount();
+                                        },
                                       );
                                     } else {
                                       Fluttertoast.showToast(
