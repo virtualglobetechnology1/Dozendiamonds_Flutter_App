@@ -4,6 +4,7 @@ import 'package:dozen_diamond/models/api_models/get_all_stock_order_list_reponse
 import 'package:dozen_diamond/screens/new_screens/modify_orders.dart';
 import 'package:dozen_diamond/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 class OrdersTab extends StatefulWidget {
   final String? selectedTicker;
@@ -326,37 +327,38 @@ class _OrdersTabState extends State<OrdersTab> {
                             backgroundColor: Colors.blue,
                           ),
                           onPressed: () {
-                            setState(() {
-                              orderActionVisible[index] = false;
-                            });
+                            // setState(() {
+                            //   orderActionVisible[index] = false;
+                            // });
+                            Fluttertoast.showToast(
+                                msg: "This feature will unlock soon!");
+                            // int? quantity;
+                            // String? stockName;
+                            // String? entryPrice;
 
-                            int? quantity;
-                            String? stockName;
-                            String? entryPrice;
-
-                            if (getAllStockOrderListResponse
-                                    ?.data?[index].orderType ==
-                                'BUY') {
-                              quantity = getAllStockOrderListResponse!
-                                  .data![index].opoDefBuyQty;
-                              stockName = getAllStockOrderListResponse!
-                                  .data![index].opoBuyStockName;
-                              entryPrice = getAllStockOrderListResponse
-                                  ?.data?[index].opoBuyEntry;
-                            } else {
-                              quantity = getAllStockOrderListResponse
-                                  ?.data?[index].opoDefSellQty;
-                              stockName = getAllStockOrderListResponse
-                                  ?.data?[index].opoSellStockName;
-                              entryPrice = getAllStockOrderListResponse
-                                  ?.data?[index].opoSellEntry;
-                            }
-                            modifyOrderDialog(
-                                stockName,
-                                getAllStockOrderListResponse
-                                    ?.data?[index].orderType,
-                                quantity,
-                                entryPrice);
+                            // if (getAllStockOrderListResponse
+                            //         ?.data?[index].orderType ==
+                            //     'BUY') {
+                            //   quantity = getAllStockOrderListResponse!
+                            //       .data![index].opoDefBuyQty;
+                            //   stockName = getAllStockOrderListResponse!
+                            //       .data![index].opoBuyStockName;
+                            //   entryPrice = getAllStockOrderListResponse
+                            //       ?.data?[index].opoBuyEntry;
+                            // } else {
+                            //   quantity = getAllStockOrderListResponse
+                            //       ?.data?[index].opoDefSellQty;
+                            //   stockName = getAllStockOrderListResponse
+                            //       ?.data?[index].opoSellStockName;
+                            //   entryPrice = getAllStockOrderListResponse
+                            //       ?.data?[index].opoSellEntry;
+                            // }
+                            // modifyOrderDialog(
+                            //     stockName,
+                            //     getAllStockOrderListResponse
+                            //         ?.data?[index].orderType,
+                            //     quantity,
+                            //     entryPrice);
                           },
                           child: Text(
                             'Modify',
@@ -370,7 +372,10 @@ class _OrdersTabState extends State<OrdersTab> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.orangeAccent,
                           ),
-                          onPressed: () {},
+                          onPressed: () {
+                            Fluttertoast.showToast(
+                                msg: "This feature will unlock soon!");
+                          },
                           child: Text(
                             getAllStockOrderListResponse
                                         ?.data?[index].orderType ==

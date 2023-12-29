@@ -151,180 +151,182 @@ class _PositionsTabState extends State<PositionsTab> {
             ),
           ),
         ),
-        child: Row(
+        child: Column(
           children: [
-            Expanded(
-              flex: 2,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Row(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (getAllPositionResponse?.status == true &&
-                          getAllPositionResponse?.data != []) ...[
-                        Text(
-                          "${getAllPositionResponse?.data?[index].posStockName}",
-                          style: const TextStyle(
-                            fontSize: 20,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ]
-                    ],
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Text(
-                    "Quantity: ${getAllPositionResponse?.data?[index].posTotalBuyQty} UNITS",
-                    style: const TextStyle(
-                      fontSize: 16,
-                      color: Colors.white,
-                      fontWeight: FontWeight.normal,
-                    ),
-                  ),
-                  totalPL! >= 0
-                      ? RichText(
-                          text: TextSpan(
-                            children: [
-                              TextSpan(
-                                text: "Total P&L:",
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          if (getAllPositionResponse?.status == true &&
+                              getAllPositionResponse?.data != []) ...[
+                            Text(
+                              "${getAllPositionResponse?.data?[index].posStockName}",
+                              style: const TextStyle(
+                                fontSize: 20,
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
                               ),
-                              TextSpan(
-                                text: " $totalPL",
+                            ),
+                          ]
+                        ],
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Text(
+                        "Quantity: ${getAllPositionResponse?.data?[index].posTotalBuyQty} UNITS",
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: Colors.white,
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                      totalPL! >= 0
+                          ? RichText(
+                              text: TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: "Total P&L:",
+                                  ),
+                                  TextSpan(
+                                    text: " $totalPL",
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      color: totalPL == 0
+                                          ? Colors.white
+                                          : Colors.green,
+                                      fontWeight: FontWeight.normal,
+                                    ),
+                                  ),
+                                ],
                                 style: TextStyle(
                                   fontSize: 16,
-                                  color: totalPL == 0
-                                      ? Colors.white
-                                      : Colors.green,
+                                  color: Colors.white,
                                   fontWeight: FontWeight.normal,
                                 ),
                               ),
-                            ],
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.white,
-                              fontWeight: FontWeight.normal,
-                            ),
-                          ),
-                        )
-                      : RichText(
-                          text: TextSpan(
-                            children: [
-                              TextSpan(
-                                text: "Total P&L:",
-                              ),
-                              TextSpan(
-                                text: " { $totalPL }",
-                                style: const TextStyle(
+                            )
+                          : RichText(
+                              text: TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: "Total P&L:",
+                                  ),
+                                  TextSpan(
+                                    text: " { $totalPL }",
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      color: Colors.red,
+                                      fontWeight: FontWeight.normal,
+                                    ),
+                                  ),
+                                ],
+                                style: TextStyle(
                                   fontSize: 16,
-                                  color: Colors.red,
+                                  color: Colors.white,
                                   fontWeight: FontWeight.normal,
                                 ),
                               ),
-                            ],
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.white,
-                              fontWeight: FontWeight.normal,
                             ),
-                          ),
+                      Text(
+                        "Average purchase cost: ${getAllPositionResponse?.data?[index].averagePurchaseCost}",
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.white,
+                          fontWeight: FontWeight.normal,
                         ),
-                  Text(
-                    "Average purchase cost: ${getAllPositionResponse?.data?[index].averagePurchaseCost}",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.white,
-                      fontWeight: FontWeight.normal,
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    margin: const EdgeInsets.only(
+                      left: 0,
+                      bottom: 5,
+                      top: 10,
+                    ),
+                    child: Text(
+                      "${getAllPositionResponse?.data?[index].currentPrice}\nCurrent price",
+                      style: const TextStyle(
+                        fontSize: 18,
+                        color: Colors.white,
+                        fontWeight: FontWeight.normal,
+                      ),
+                      textAlign: TextAlign.end,
                     ),
                   ),
-                  Visibility(
-                      visible: activePositionVisible[index],
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: ElevatedButton(
-                              onPressed: () {
-                                setState(() {
-                                  activePositionVisible[index] = false;
-                                });
-                                String? positionId = getAllPositionResponse
-                                    ?.data?[index].posId
-                                    .toString();
-                                String? ladderName = getAllPositionResponse
-                                    ?.data?[index].posLadName;
-                                String? stockName = getAllPositionResponse
-                                    ?.data?[index].posStockName;
-                                ClosePositionRequest closePositionReq =
-                                    ClosePositionRequest(
-                                        posId: positionId,
-                                        posLadName: ladderName,
-                                        posStockName: stockName);
-                                closePositionDialog(
-                                    getAllPositionResponse
-                                        ?.data?[index].posStockName,
-                                    getAllPositionResponse
-                                        ?.data?[index].posTotalBuyQty,
-                                    getAllPositionResponse
-                                        ?.data?[index].totalReturn,
-                                    closePositionReq);
-                              },
-                              child: Text(
-                                'Close position',
-                                // style: TextStyle(color: Colors.red),
-                              ),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.red,
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            width: 10,
-                          ),
-                          Expanded(
-                            child: OutlinedButton(
-                              onPressed: () {
-                                setState(() {
-                                  activePositionVisible[index] = false;
-                                });
-                              },
-                              child: Text(
-                                'Cancel',
-                                style: TextStyle(color: Colors.blue),
-                              ),
-                              style: OutlinedButton.styleFrom(
-                                  side: BorderSide(
-                                color: Colors.blue,
-                              )),
-                            ),
-                          ),
-                        ],
-                      )),
-                ],
-              ),
-            ),
-            Expanded(
-              flex: 1,
-              child: Container(
-                margin: const EdgeInsets.only(
-                  left: 0,
-                  bottom: 5,
-                  top: 10,
                 ),
-                child: Text(
-                  "${getAllPositionResponse?.data?[index].currentPrice}\nCurrent price",
-                  style: const TextStyle(
-                    fontSize: 18,
-                    color: Colors.white,
-                    fontWeight: FontWeight.normal,
-                  ),
-                  textAlign: TextAlign.end,
-                ),
-              ),
+              ],
             ),
+            Visibility(
+                visible: activePositionVisible[index],
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: () {
+                          setState(() {
+                            activePositionVisible[index] = false;
+                          });
+                          String? positionId = getAllPositionResponse
+                              ?.data?[index].posId
+                              .toString();
+                          String? ladderName =
+                              getAllPositionResponse?.data?[index].posLadName;
+                          String? stockName =
+                              getAllPositionResponse?.data?[index].posStockName;
+                          ClosePositionRequest closePositionReq =
+                              ClosePositionRequest(
+                                  posId: positionId,
+                                  posLadName: ladderName,
+                                  posStockName: stockName);
+                          closePositionDialog(
+                              getAllPositionResponse?.data?[index].posStockName,
+                              getAllPositionResponse
+                                  ?.data?[index].posTotalBuyQty,
+                              getAllPositionResponse?.data?[index].totalReturn,
+                              closePositionReq);
+                        },
+                        child: Text(
+                          'Close position',
+                          // style: TextStyle(color: Colors.red),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.red,
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 10,
+                    ),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () {
+                          setState(() {
+                            activePositionVisible[index] = false;
+                          });
+                        },
+                        child: Text(
+                          'Cancel',
+                          style: TextStyle(color: Colors.blue),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                            side: BorderSide(
+                          color: Colors.blue,
+                        )),
+                      ),
+                    ),
+                  ],
+                )),
           ],
         ),
       ),
