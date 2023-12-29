@@ -265,7 +265,7 @@ class _LoginPageState extends State<LoginPage> {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(7),
                               child: Image.asset(
-                                "lib/assets/logos/dozendiamond_logo.png",
+                                "lib/assets/logos/dozendiamond_logo.jpeg",
                                 fit: BoxFit.fill,
                                 errorBuilder: (context, error, stackTrace) {
                                   return Container(
