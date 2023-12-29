@@ -615,53 +615,56 @@ class _AnalyticsState extends State<Analytics> {
                             right: BorderSide(color: Colors.white)),
                         children: [
                           ...unsettledBuy!.data!
-                              .map((tableData) => TableRow(
-                                      children: [
-                                        Container(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 5, horizontal: 5),
-                                            child: Text(
-                                              tableData.tradeNumber.toString(),
-                                              textAlign: TextAlign.center,
-                                            )),
-                                        Container(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 5, horizontal: 5),
-                                            child: Text(
-                                              amountToInrFormat(double.parse(
-                                                  tableData.price!)),
-                                              textAlign: TextAlign.center,
-                                            )),
-                                        Container(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 5, horizontal: 5),
-                                            child: Text(
-                                              tableData.bought.toString(),
-                                              textAlign: TextAlign.center,
-                                            )),
-                                        Container(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 5, horizontal: 5),
-                                            child: double.parse(
-                                                        tableData.gain!) >
-                                                    0
-                                                ? Text(
-                                                    amountToInrFormat(
-                                                        double.parse(
-                                                            tableData.gain!)),
-                                                    textAlign: TextAlign.center,
-                                                  )
-                                                : Text(
-                                                    "{ ${amountToInrFormat(double.parse(tableData.gain!))} }",
-                                                    textAlign: TextAlign.center,
-                                                    style: TextStyle(
-                                                        color: Colors.orange),
-                                                  )),
-                                      ],
-                                      decoration: BoxDecoration(
-                                          border: Border(
-                                              top: BorderSide(
-                                                  color: Colors.white)))))
+                              .map(
+                                (tableData) => TableRow(
+                                  children: [
+                                    Container(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: 5, horizontal: 5),
+                                        child: Text(
+                                          tableData.tradeNumber.toString(),
+                                          textAlign: TextAlign.center,
+                                        )),
+                                    Container(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: 5, horizontal: 5),
+                                        child: Text(
+                                          amountToInrFormat(
+                                              double.parse(tableData.price!)),
+                                          textAlign: TextAlign.center,
+                                        )),
+                                    Container(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: 5, horizontal: 5),
+                                        child: Text(
+                                          tableData.bought.toString(),
+                                          textAlign: TextAlign.center,
+                                        )),
+                                    Container(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: 5, horizontal: 5),
+                                        child: double.parse(tableData.gain!) > 0
+                                            ? Text(
+                                                amountToInrFormat(double.parse(
+                                                    tableData.gain!)),
+                                                textAlign: TextAlign.center,
+                                              )
+                                            : Text(
+                                                "{ ${amountToInrFormat(double.parse(tableData.gain!))} }",
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                    color: Colors.orange),
+                                              )),
+                                  ],
+                                  decoration: BoxDecoration(
+                                    border: Border(
+                                      top: BorderSide(
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              )
                               .toList()
                         ],
                       ),
@@ -725,7 +728,8 @@ class _AnalyticsState extends State<Analytics> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Current price '),
-              Text(amountToInrFormat(double.parse("00.00"))),
+              Text(amountToInrFormat(
+                  double.parse(unsettledBuy!.currentPrice ?? "0.0"))),
             ],
           ),
         ],
@@ -958,7 +962,8 @@ class _AnalyticsState extends State<Analytics> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Current price'),
-              Text(amountToInrFormat(double.parse("00.00"))),
+              Text(amountToInrFormat(
+                  double.parse(unsettledBuy!.currentPrice ?? "0.0"))),
             ],
           ),
         ],
@@ -2735,7 +2740,7 @@ class _AnalyticsState extends State<Analytics> {
           ));
         }
       } else {
-        warningMessage = "Insufficient trade record for analysis";
+        warningMessage = value.msg ?? "Insufficient trade record for analysis";
       }
       _updateState();
     });
@@ -2778,7 +2783,7 @@ class _AnalyticsState extends State<Analytics> {
           ),
         ));
       } else {
-        warningMessage = "Insufficient trade records for analysis";
+        warningMessage = value.msg ?? "Insufficient trade records for analysis";
       }
       _updateState();
     });
