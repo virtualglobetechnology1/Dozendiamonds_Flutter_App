@@ -1,5 +1,5 @@
 import 'package:dozen_diamond/models/add_sector_wise_stock_list.dart';
-import 'package:dozen_diamond/screens/new_screens/test.dart';
+import 'package:dozen_diamond/screens/new_screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 
 import '../Provider/api_data_provider.dart';
@@ -101,7 +101,7 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
           sectorWiseStockList.add(
             SectorWiseStockListModel(
               stockName: res[i].secName!,
-              route: testPage(
+              route: StockBySectorPage(
                   refreshProviderState: true,
                   selectedSector: res[i].secName!,
                   updateIndex: widget.updateIndex),
