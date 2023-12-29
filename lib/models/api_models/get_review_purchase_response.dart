@@ -1,6 +1,6 @@
 class GetReviewPurchaseResponse {
   bool? error;
-  int? remainingAmount;
+  String? remainingAmount;
   List<Data>? data;
 
   GetReviewPurchaseResponse({this.error, this.remainingAmount, this.data});
@@ -28,84 +28,16 @@ class GetReviewPurchaseResponse {
 }
 
 class Data {
-  String? symIssuerName;
-  String? symSecurityId;
-  String? symGroup;
-  String? symExchange;
-  String? symSecurityName;
-  String? symSymbol;
-  String? symSectorName;
-  int? symId;
-  int? allocatedAmount;
-  String? stockCurrentPrice;
-  bool? ladderExist;
-  List<LadderData>? ladderData;
-
-  Data(
-      {this.symIssuerName,
-      this.symSecurityId,
-      this.symGroup,
-      this.symExchange,
-      this.symSecurityName,
-      this.symSymbol,
-      this.symSectorName,
-      this.symId,
-      this.allocatedAmount,
-      this.stockCurrentPrice,
-      this.ladderExist,
-      this.ladderData});
-
-  Data.fromJson(Map<String, dynamic> json) {
-    symIssuerName = json['sym_issuer_name'];
-    symSecurityId = json['sym_security_id'];
-    symGroup = json['sym_group'];
-    symExchange = json['sym_exchange'];
-    symSecurityName = json['sym_security_name'];
-    symSymbol = json['sym_symbol'];
-    symSectorName = json['sym_sector_name'];
-    symId = json['sym_id'];
-    allocatedAmount = json['allocated_amount'];
-    stockCurrentPrice = json['stockCurrentPrice'];
-    ladderExist = json['ladderExist'];
-    if (json['ladderData'] != null) {
-      ladderData = <LadderData>[];
-      json['ladderData'].forEach((v) {
-        ladderData!.add(new LadderData.fromJson(v));
-      });
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['sym_issuer_name'] = this.symIssuerName;
-    data['sym_security_id'] = this.symSecurityId;
-    data['sym_group'] = this.symGroup;
-    data['sym_exchange'] = this.symExchange;
-    data['sym_security_name'] = this.symSecurityName;
-    data['sym_symbol'] = this.symSymbol;
-    data['sym_sector_name'] = this.symSectorName;
-    data['sym_id'] = this.symId;
-    data['allocated_amount'] = this.allocatedAmount;
-    data['stockCurrentPrice'] = this.stockCurrentPrice;
-    data['ladderExist'] = this.ladderExist;
-    if (this.ladderData != null) {
-      data['ladderData'] = this.ladderData!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
-}
-
-class LadderData {
   int? ladId;
   int? userId;
   String? ladLadderName;
   String? ladStockName;
   int? ladInitialBuyQuantity;
+  String? ladMinimumPrice;
+  String? ladStatus;
   String? ladInitialPurchasePrice;
   String? ladTargetPrice;
   int? ladDefaultBuySellQuantity;
-  String? ladMinimumPrice;
-  String? ladStatus;
   bool? ladMarketOrder;
   String? ladCash;
   String? ladMaxPurchaseCost;
@@ -119,18 +51,23 @@ class LadderData {
   bool? ladReinvestProfit;
   bool? ladTradingStatus;
   String? ladCreatedAt;
+  bool? ladderExist;
+  bool? isNewLadder;
+  String? currentPrice;
+  String? createdAt;
+  String? updatedAt;
 
-  LadderData(
+  Data(
       {this.ladId,
       this.userId,
       this.ladLadderName,
       this.ladStockName,
       this.ladInitialBuyQuantity,
+      this.ladMinimumPrice,
+      this.ladStatus,
       this.ladInitialPurchasePrice,
       this.ladTargetPrice,
       this.ladDefaultBuySellQuantity,
-      this.ladMinimumPrice,
-      this.ladStatus,
       this.ladMarketOrder,
       this.ladCash,
       this.ladMaxPurchaseCost,
@@ -143,19 +80,24 @@ class LadderData {
       this.ladStepSize,
       this.ladReinvestProfit,
       this.ladTradingStatus,
-      this.ladCreatedAt});
+      this.ladCreatedAt,
+      this.ladderExist,
+      this.isNewLadder,
+      this.currentPrice,
+      this.createdAt,
+      this.updatedAt});
 
-  LadderData.fromJson(Map<String, dynamic> json) {
+  Data.fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
     userId = json['user_id'];
     ladLadderName = json['lad_ladder_name'];
     ladStockName = json['lad_stock_name'];
     ladInitialBuyQuantity = json['lad_initial_buy_quantity'];
+    ladMinimumPrice = json['lad_minimum_price'];
+    ladStatus = json['lad_status'];
     ladInitialPurchasePrice = json['lad_initial_purchase_price'];
     ladTargetPrice = json['lad_target_price'];
     ladDefaultBuySellQuantity = json['lad_default_buy_sell_quantity'];
-    ladMinimumPrice = json['lad_minimum_price'];
-    ladStatus = json['lad_status'];
     ladMarketOrder = json['lad_market_order'];
     ladCash = json['lad_cash'];
     ladMaxPurchaseCost = json['lad_max_purchase_cost'];
@@ -170,6 +112,11 @@ class LadderData {
     ladReinvestProfit = json['lad_reinvest_profit'];
     ladTradingStatus = json['lad_trading_status'];
     ladCreatedAt = json['lad_created_at'];
+    ladderExist = json['ladderExist'];
+    isNewLadder = json['is_new_ladder'];
+    currentPrice = json['current_price'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
   }
 
   Map<String, dynamic> toJson() {
@@ -179,11 +126,11 @@ class LadderData {
     data['lad_ladder_name'] = this.ladLadderName;
     data['lad_stock_name'] = this.ladStockName;
     data['lad_initial_buy_quantity'] = this.ladInitialBuyQuantity;
+    data['lad_minimum_price'] = this.ladMinimumPrice;
+    data['lad_status'] = this.ladStatus;
     data['lad_initial_purchase_price'] = this.ladInitialPurchasePrice;
     data['lad_target_price'] = this.ladTargetPrice;
     data['lad_default_buy_sell_quantity'] = this.ladDefaultBuySellQuantity;
-    data['lad_minimum_price'] = this.ladMinimumPrice;
-    data['lad_status'] = this.ladStatus;
     data['lad_market_order'] = this.ladMarketOrder;
     data['lad_cash'] = this.ladCash;
     data['lad_max_purchase_cost'] = this.ladMaxPurchaseCost;
@@ -198,6 +145,11 @@ class LadderData {
     data['lad_reinvest_profit'] = this.ladReinvestProfit;
     data['lad_trading_status'] = this.ladTradingStatus;
     data['lad_created_at'] = this.ladCreatedAt;
+    data['ladderExist'] = this.ladderExist;
+    data['is_new_ladder'] = this.isNewLadder;
+    data['current_price'] = this.currentPrice;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
     return data;
   }
 }

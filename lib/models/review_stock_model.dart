@@ -1,38 +1,65 @@
 import 'package:flutter/material.dart';
 
-import 'api_models/get_review_purchase_response.dart';
-
 class ReviewStocksModel {
-  final String stockName;
-  final String currentPrice;
-  String noOfStocks;
-  final String investmentAmount;
-  final String symSecurityId;
-  final double allocatedAmount;
-  final String remainingAmount;
-  final TextEditingController targetPriceEditingController;
-  bool highlightTargetPrice;
-  final TextEditingController intialPurchasePriceEditingController;
-  final double stockUpperLimit;
-  bool isMarketOrder;
-  bool isEditable;
-  bool ladderExist;
-  List<LadderData> laddersData;
+  int? ladId;
+  int? userId;
+  String? ladLadderName;
+  String? ladStockName;
+  int? ladInitialBuyQuantity;
+  String? ladInitialPurchasePrice;
+  String? ladTargetPrice;
+  int? ladDefaultBuySellQuantity;
+  String? ladMinimumPrice;
+  String? ladStatus;
+  bool? ladMarketOrder;
+  String? ladCash;
+  String? ladMaxPurchaseCost;
+  String? ladAllowcatedCash;
+  String? ladAlwCash;
+  String? ladStocksBoughtAfterInitalPurchase;
+  String? ladCostForNewStock;
+  String? ladCostForAllStock;
+  String? ladInitialPurchaseCost;
+  int? ladStepSize;
+  bool? ladReinvestProfit;
+  bool? ladTradingStatus;
+  String? ladCreatedAt;
+  String? createdAt;
+  String? updatedAt;
+  bool? ladderExist;
+  bool? isNewLadder;
+  String? currentPrice;
+  TextEditingController? allocatedAmountController;
 
-  ReviewStocksModel(
-      {required this.stockName,
-      this.symSecurityId = "",
-      this.highlightTargetPrice = false,
-      required this.currentPrice,
-      required this.noOfStocks,
-      this.isMarketOrder = false,
-      required this.targetPriceEditingController,
-      required this.intialPurchasePriceEditingController,
-      this.allocatedAmount = 0.0,
-      required this.investmentAmount,
-      required this.remainingAmount,
-      required this.stockUpperLimit,
-      required this.ladderExist,
-      required this.isEditable,
-      required this.laddersData});
+  ReviewStocksModel({
+    this.ladId,
+    this.userId,
+    this.ladLadderName,
+    this.ladStockName,
+    this.ladInitialBuyQuantity,
+    this.ladInitialPurchasePrice,
+    this.ladTargetPrice,
+    this.ladDefaultBuySellQuantity,
+    this.ladMinimumPrice,
+    this.ladStatus,
+    this.ladMarketOrder,
+    this.ladCash,
+    this.ladMaxPurchaseCost,
+    this.ladAllowcatedCash,
+    this.ladAlwCash,
+    this.ladStocksBoughtAfterInitalPurchase,
+    this.ladCostForNewStock,
+    this.ladCostForAllStock,
+    this.ladInitialPurchaseCost,
+    this.ladStepSize,
+    this.ladReinvestProfit,
+    this.ladTradingStatus,
+    this.ladCreatedAt,
+    this.createdAt,
+    this.updatedAt,
+    this.ladderExist,
+    this.isNewLadder,
+    this.currentPrice,
+    this.allocatedAmountController,
+  });
 }
