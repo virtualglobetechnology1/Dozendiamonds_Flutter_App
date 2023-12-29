@@ -85,7 +85,7 @@ class ActMessageSubtitle {
   double? buyEntry;
   double? targetPrice;
   double? minimumPrice;
-  int? stepSize;
+  String? stepSize;
   double? initialPurchasePrice;
   double? ladAmount;
 
@@ -119,7 +119,7 @@ class ActMessageSubtitle {
     buyEntry = double.tryParse(json['buy_entry'].toString()) ?? 0.0;
     targetPrice = double.tryParse(json['target_price'].toString()) ?? 0.0;
     minimumPrice = double.tryParse(json['minimum_price'].toString()) ?? 0.0;
-    stepSize = int.tryParse(json['step_size'].toString()) ?? 0;
+    stepSize = json['step_size'].toString().toString();
     initialPurchasePrice =
         double.tryParse(json['initial_purchase_price'].toString()) ?? 0.0;
     ladAmount = double.tryParse(json['lad_amount'].toString()) ?? 0.0;
