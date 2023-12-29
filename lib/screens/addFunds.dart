@@ -23,7 +23,7 @@ class _AddFundsState extends State<AddFunds> {
   final GlobalKey<FormState> _paperAmount = GlobalKey<FormState>();
   FocusNode _paperAmountFocus = FocusNode();
   bool _paperAmountError = false;
-  String totalCashAvailable = "";
+  String totalCashAvailable = "0.0";
   TextEditingController paperFundsAmount = TextEditingController();
   bool showFloatingActionBtn = false;
 
@@ -68,8 +68,8 @@ class _AddFundsState extends State<AddFunds> {
 
   Future<void> addPaperFunds() async {
     ApiDataProvider()
-        .addFundsToUserPaperAccount(
-            AddFundsToUserAccountRequest(amount: paperFundsAmount.text))
+        .addFundsToUserPaperAccount(AddFundsToUserAccountRequest(
+            amount: paperFundsAmount.text.replaceAll(',', '')))
         .then((value) {
       Fluttertoast.showToast(msg: value!.msg!);
       _paperAmountError = true;
@@ -133,20 +133,26 @@ class _AddFundsState extends State<AddFunds> {
     );
   }
 
+  String amountToInrFormat(double amount) {
+    return NumberFormat.currency(locale: 'en_IN', symbol: "").format(amount);
+  }
+
   String? enterAmountValid(String? value) {
     RegExp regex = RegExp(r'(\..*){2,}');
     if (_paperAmountError) {
       return null;
     }
-    if (value == null || value.isEmpty) {
-      return 'Please enter valid value';
-    } else if (regex.hasMatch(value)) {
-      return 'More than one "." not allowed';
-    } else if (RegExp(r'\.').hasMatch(value) &&
-        !RegExp(r'\.\d+').hasMatch(value)) {
-      return "Please enter valid value";
-    } else if (RegExp(r'^0+$').hasMatch(value)) {
-      return "Please enter value greater than zero";
+    if (value != null || value!.isNotEmpty) {
+      if (regex.hasMatch(value)) {
+        return 'More than one "." not allowed';
+      } else if (RegExp(r'\.').hasMatch(value) &&
+          !RegExp(r'\.\d+').hasMatch(value)) {
+        return "Please enter valid value";
+      } else if (RegExp(r'^0+$').hasMatch(value)) {
+        return "Please enter value greater than zero";
+      } else {
+        return null;
+      }
     } else {
       return null;
     }
@@ -208,7 +214,8 @@ class _AddFundsState extends State<AddFunds> {
                                   style: TextStyle(fontSize: 18),
                                 ),
                                 Text(
-                                  totalCashAvailable,
+                                  amountToInrFormat(
+                                      double.parse(totalCashAvailable)),
                                   style: TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
@@ -266,7 +273,9 @@ class _AddFundsState extends State<AddFunds> {
                                 maxLength: 8,
                                 inputFormatters: <TextInputFormatter>[
                                   FilteringTextInputFormatter.allow(
-                                      RegExp(r'^[0-9\.]+$')),
+                                    RegExp(r'^[0-9,\.]+$'),
+                                  ),
+                                  NumberToCurrencyFormatter()
                                 ],
                                 keyboardType: TextInputType.number,
                                 autovalidateMode:
@@ -293,7 +302,9 @@ class _AddFundsState extends State<AddFunds> {
                                   fontSize: 17, fontWeight: FontWeight.w500),
                             ),
                             onPressed: () {
-                              if (_paperAmount.currentState!.validate()) {
+                              if (paperFundsAmount.text != "" &&
+                                  paperFundsAmount.text.isNotEmpty &&
+                                  _paperAmount.currentState!.validate()) {
                                 addPaperFunds();
                               }
                             },
@@ -478,5 +489,36 @@ class _AddFundsState extends State<AddFunds> {
         ),
       ),
     );
+  }
+}
+
+class NumberToCurrencyFormatter extends TextInputFormatter {
+  String? amountToInrFormat(double? amount) {
+    return amount == null
+        ? null
+        : NumberFormat.currency(locale: 'en_IN', symbol: "", decimalDigits: 0)
+            .format(amount);
+  }
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    if (newValue.text == '') {
+      return TextEditingValue()
+          .copyWith(text: "", selection: TextSelection.collapsed(offset: 0));
+    }
+    String? formattedAmount = "";
+    formattedAmount =
+        amountToInrFormat(double.tryParse(newValue.text.replaceAll(',', '')));
+    if (formattedAmount == null) {
+      return oldValue;
+    } else {
+      return TextEditingValue().copyWith(
+        text: formattedAmount,
+        selection: TextSelection.collapsed(offset: formattedAmount.length),
+      );
+    }
   }
 }
