@@ -1,7 +1,7 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/Provider/dataProvider.dart';
 import 'package:dozen_diamond/screens/new_screens/search_page.dart';
-import 'package:dozen_diamond/screens/new_screens/test.dart';
+import 'package:dozen_diamond/screens/new_screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
@@ -155,7 +155,7 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
           sectorWiseStockList.add(
             SectorWiseStockListModel(
               stockName: res[i].secName!,
-              route: testPage(
+              route: StockBySectorPage(
                   refreshProviderState: true,
                   selectedSector: res[i].secName!,
                   updateIndex: widget.updateIndex),
