@@ -12,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/custom_colors_light.dart';
 import '../models/stocklister_model.dart';
-import 'review_purchase_page.dart';
+import 'review_ladder_page.dart';
 
 class ReviewInvestmentPage extends StatefulWidget {
   const ReviewInvestmentPage({super.key});
@@ -499,7 +499,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                                         context,
                                         MaterialPageRoute(
                                           builder: (context) =>
-                                              const ReviewPurchasePage(),
+                                              const ReviewLadderPage(),
                                         ),
                                       );
                                     } else {
@@ -520,7 +520,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                                 ),
                               ),
                               child: const Text(
-                                'Review Purchases',
+                                'Review ladder',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   color: Color(0xFF0099CC),
