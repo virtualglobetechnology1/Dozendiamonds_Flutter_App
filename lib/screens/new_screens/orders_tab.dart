@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
+import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:dozen_diamond/models/api_models/close_order_request.dart';
 import 'package:dozen_diamond/models/api_models/get_all_stock_order_list_reponse.dart';
 import 'package:dozen_diamond/screens/new_screens/modify_orders.dart';
@@ -58,7 +59,7 @@ class _OrdersTabState extends State<OrdersTab> {
               ),
             ),
             content: Text(
-                'Are you sure you want to modify open $orderType order ? \n Quantity: $quantity units \n $orderType entry: $entryPrice '),
+                'Are you sure you want to modify open $orderType order ? \n Quantity: $quantity units \n $orderType entry: ${numToCurrency(double.parse(entryPrice!))} '),
             actions: [
               Row(
                 children: [
@@ -126,7 +127,7 @@ class _OrdersTabState extends State<OrdersTab> {
               ),
             ),
             content: Text(
-                'Are you sure you want to close $orderType open order ? \nQuantity: $quantity units \n$orderType entry: $entryPrice'),
+                'Are you sure you want to close $orderType open order ? \nQuantity: $quantity units \n$orderType entry: ${numToComma(double.parse(entryPrice!))}'),
             actions: [
               Row(
                 children: [
@@ -264,8 +265,8 @@ class _OrdersTabState extends State<OrdersTab> {
                             getAllStockOrderListResponse
                                         ?.data?[index].orderType ==
                                     "BUY"
-                                ? "Buy Entry@ : ${getAllStockOrderListResponse?.data?[index].opoBuyEntry}"
-                                : "Sell Entry@ : ${getAllStockOrderListResponse?.data?[index].opoSellEntry}",
+                                ? "Buy Entry@ : ${numToCurrency(double.parse((getAllStockOrderListResponse?.data?[index].opoBuyEntry)!))}"
+                                : "Sell Entry@ : ${numToCurrency(double.parse((getAllStockOrderListResponse?.data?[index].opoSellEntry)!))}",
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.normal,
@@ -280,14 +281,14 @@ class _OrdersTabState extends State<OrdersTab> {
                                   ?.data?[index].orderType ==
                               "BUY")
                             Text(
-                              "Order cost: ${getAllStockOrderListResponse?.data?[index].opoBuyOrderCost}\nProfit after order: N/A\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}",
+                              "Order cost: ${numToCurrency(double.parse(((getAllStockOrderListResponse?.data?[index].opoBuyOrderCost))!))}\nProfit after order: N/A\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}",
                               style: TextStyle(
                                 fontSize: 16,
                               ),
                             )
                           else
                             Text(
-                              "Order return: ${getAllStockOrderListResponse?.data?[index].opoSellOrderReturn}\nProfit after order: ${getAllStockOrderListResponse?.data?[index].opoSellRemainingCash}\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoSellTicketNum}",
+                              "Order return: ${numToCurrency(double.parse((getAllStockOrderListResponse?.data?[index].opoSellOrderReturn)!))}\nProfit after order: ${numToCurrency(double.parse((getAllStockOrderListResponse?.data?[index].opoSellRemainingCash)!))}\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoSellTicketNum}",
                               style: TextStyle(
                                 fontSize: 16,
                               ),

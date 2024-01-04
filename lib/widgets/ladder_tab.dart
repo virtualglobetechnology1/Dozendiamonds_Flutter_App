@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/components/helper.dart';
+import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:dozen_diamond/models/api_models/get_updated_laddder_status_request.dart';
 import 'package:dozen_diamond/models/api_models/update_ladder_request.dart';
 import 'package:dozen_diamond/widgets/edit_recommended_dialog1.dart';
@@ -31,7 +32,6 @@ class _LadderTabState extends State<LadderTab> {
   late bool value1 = true;
   bool? tradingStatus;
   bool isError = false;
-
   void deleteLadder(int ladderId) async {
     try {
       final res = await ApiDataProvider().deleteLadder(DeleteLadderRequest(
@@ -344,9 +344,20 @@ class _LadderTabState extends State<LadderTab> {
                         title: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              widget.ladderlist[index]["Title"].toString(),
-                              style: const TextStyle(color: Colors.white),
+                            Row(
+                              children: [
+                                Text(
+                                  widget.ladderlist[index]["Title"].toString(),
+                                  style: const TextStyle(color: Colors.white),
+                                ),
+                                SizedBox(
+                                  width: 10,
+                                ),
+                                Text(
+                                    "${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[index] as LadderListModel).currentPrice.toStringAsFixed(2)))}",
+                                    style:
+                                        const TextStyle(color: Colors.green)),
+                              ],
                             ),
                             InkWell(
                               onTap: () {
@@ -463,7 +474,7 @@ class _LadderTabState extends State<LadderTab> {
                                                 child: Row(
                                                   children: [
                                                     Text(
-                                                      "${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).title} ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).subTitle}",
+                                                      "${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).title} ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).subTitle} }",
                                                       style: const TextStyle(
                                                         fontSize: 20,
                                                         color: Colors.white,
@@ -505,22 +516,22 @@ class _LadderTabState extends State<LadderTab> {
                                                   ],
                                                 ),
                                               ),
-                                              Container(
-                                                alignment: Alignment.topLeft,
-                                                child: Text(
-                                                  "IBQ: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).iBq}",
-                                                  style: TextStyle(
-                                                    fontSize: 20,
-                                                    color: ((widget.ladderlist[
-                                                                        index]
-                                                                    ["Data"]
-                                                                as List)[i]
-                                                            as LadderListModel)
-                                                        .trailingcolor,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ),
+                                              // Container(
+                                              //   alignment: Alignment.topLeft,
+                                              //   child: Text(
+                                              //     "${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).currentPrice.toStringAsFixed(2)))}",
+                                              //     style: TextStyle(
+                                              //       fontSize: 20,
+                                              //       color: ((widget.ladderlist[
+                                              //                           index]
+                                              //                       ["Data"]
+                                              //                   as List)[i]
+                                              //               as LadderListModel)
+                                              //           .trailingcolor,
+                                              //       fontWeight: FontWeight.bold,
+                                              //     ),
+                                              //   ),
+                                              // ),
                                             ],
                                           ),
                                           SizedBox(
@@ -530,75 +541,142 @@ class _LadderTabState extends State<LadderTab> {
                                             alignment: Alignment.topLeft,
                                             child: Text(
                                               "Min./Target price: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).minimumPrice}/${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).targetPrice}",
-                                              style: const TextStyle(
+                                              style: TextStyle(
                                                 fontSize: 16,
-                                                color: Colors.white,
+                                                color: Colors.yellow[100],
                                                 fontWeight: FontWeight.normal,
                                               ),
                                             ),
                                           ),
                                           Container(
-                                            alignment: Alignment.topLeft,
-                                            child: Text(
-                                              "Cash spent/allocated: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashSpent}/${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).allocatedCash}",
-                                              style: const TextStyle(
-                                                fontSize: 16,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.normal,
-                                              ),
+                                            // alignment: Alignment.topLeft,
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "Cash spent/allocated: ",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.green[600],
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  "${numToCurrency(double.parse((((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashSpent)!))}/${numToCurrency(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).allocatedCash)}",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.green[600],
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                )
+                                              ],
                                             ),
                                           ),
                                           Container(
                                             alignment: Alignment.topLeft,
-                                            child: Text(
-                                              "Profit from closed trades: N/A",
-                                              style: const TextStyle(
-                                                fontSize: 16,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.normal,
-                                              ),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "Profit from closed trades:",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.green[600],
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  "N/A",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.green[600],
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ),
 
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Container(
-                                                alignment: Alignment.topLeft,
-                                                child: Text(
-                                                  "Ladder number: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId}",
-                                                  style: const TextStyle(
-                                                    fontSize: 16,
-                                                    color: Colors.white,
-                                                    fontWeight:
-                                                        FontWeight.normal,
-                                                  ),
-                                                ),
-                                              ),
-                                              Container(
-                                                alignment: Alignment.topLeft,
-                                                child: Text(
-                                                  "Current Price: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).currentPrice.toStringAsFixed(2)}",
-                                                  style: const TextStyle(
-                                                    fontSize: 16,
-                                                    color: Colors.white,
-                                                    fontWeight:
-                                                        FontWeight.normal,
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
+                                          // Row(
+                                          //   mainAxisAlignment:
+                                          //       MainAxisAlignment.spaceBetween,
+                                          //   children: [
                                           Container(
-                                            alignment: Alignment.topLeft,
-                                            child: Text(
-                                              "Step Size: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).stepSize}",
-                                              style: const TextStyle(
-                                                fontSize: 16,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.normal,
-                                              ),
+                                            // alignment: Alignment.topLeft,
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "Ladder number: ",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.blue[200],
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  "${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId}",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.blue[200],
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          // Container(
+                                          //   alignment: Alignment.topLeft,
+                                          //   child: Text(
+                                          //     "Current Price: ",
+                                          //     style: TextStyle(
+                                          //       fontSize: 16,
+                                          //       color: Colors.indigo[300],
+                                          //       fontWeight:
+                                          //           FontWeight.normal,
+                                          //     ),
+                                          //   ),
+                                          // ),
+                                          //   ],
+                                          // ),
+                                          Container(
+                                            // alignment: Alignment.topLeft,
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "Step Size: ",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.purple[300],
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  "${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).stepSize}",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.purple[300],
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ),
                                           // Container(
@@ -612,6 +690,35 @@ class _LadderTabState extends State<LadderTab> {
                                           //     ),
                                           //   ),
                                           // ),
+
+                                          Container(
+                                            // alignment: Alignment.topLeft,
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "BuySellQty: ",
+                                                  style: const TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.white,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  "${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).defaultBuySellQty}",
+                                                  style: const TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.white,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
                                           Row(
                                             mainAxisAlignment:
                                                 MainAxisAlignment.spaceBetween,
@@ -619,7 +726,7 @@ class _LadderTabState extends State<LadderTab> {
                                               Container(
                                                 alignment: Alignment.topLeft,
                                                 child: Text(
-                                                  "BuySellQty: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).defaultBuySellQty}",
+                                                  "IBQ: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).iBq}",
                                                   style: const TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.white,

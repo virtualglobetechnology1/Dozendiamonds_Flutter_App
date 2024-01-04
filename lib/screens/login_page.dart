@@ -49,6 +49,7 @@ class _LoginPageState extends State<LoginPage> {
     });
   }
 
+//https://uatdd.virtualglobetechnology.com/ladderRouter/user/ladder/deleteall
   Future<void> verifyEmailShootOtp() async {
     final result = await ApiDataProvider().verifyEmail(VerifyEmailRequest(
       email: textEditingController.text,

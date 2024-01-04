@@ -22,16 +22,16 @@ import '../../models/api_models/start_trading_request.dart';
 import '../../widgets/bottom_nav_bar.dart';
 import '../../widgets/custom_alert_dialog1.dart';
 import '../../widgets/custom_home_app_bar.dart';
-import '../../widgets/ladder_tab.dart';
+import '../../widgets/ladder_tab.dart'; //done
 import '../../widgets/nav_drawer.dart';
 import '../../widgets/replicate_trade_custom_dialog.dart';
 import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
 
-import 'activity_tab.dart';
-import 'orders_tab.dart';
+import 'activity_tab.dart'; //done
+import 'orders_tab.dart'; //done
 
-import 'position_tab.dart';
-import 'trade_tab.dart';
+import 'position_tab.dart'; //done
+import 'trade_tab.dart'; //done
 
 class MainPage extends StatefulWidget {
   final bool initiallyExpanded;
@@ -1773,6 +1773,7 @@ class _MainPageState extends State<MainPage>
                                                             ?.updateTradingStatus(
                                                                 null);
                                                       });
+
                                                       ApiDataProvider()
                                                           .startTrading(
                                                         StartTradingRequest(
@@ -1783,26 +1784,28 @@ class _MainPageState extends State<MainPage>
                                                           .then((res) {
                                                         Navigator.of(context)
                                                             .pushReplacement(
-                                                                MaterialPageRoute(
-                                                          builder: (context) {
-                                                            return BottomNavigationbar(
-                                                              enableBackButton:
-                                                                  false,
-                                                              enableMenuButton:
-                                                                  true,
-                                                              switchIndex: 3,
-                                                              goToIndex:
-                                                                  _tabController
-                                                                      .index,
-                                                            );
-                                                          },
-                                                        ));
+                                                          MaterialPageRoute(
+                                                            builder: (context) {
+                                                              return BottomNavigationbar(
+                                                                enableBackButton:
+                                                                    false,
+                                                                enableMenuButton:
+                                                                    true,
+                                                                switchIndex: 3,
+                                                                goToIndex:
+                                                                    _tabController
+                                                                        .index,
+                                                              );
+                                                            },
+                                                          ),
+                                                        );
+
                                                         setState(() {
-                                                          // _tabController.index = 3;
                                                           globalStateProvider
                                                               ?.updateSimulationVisibility(
                                                                   true);
                                                         });
+
                                                         if (res?.status ==
                                                             false) {
                                                           tradingStatusDialog(
@@ -1813,9 +1816,16 @@ class _MainPageState extends State<MainPage>
                                                         }
                                                       });
                                                     },
-                                                    child: const Text(
-                                                      "Start Trading",
+                                                    child: Row(
+                                                      children: [
+                                                        Text("Start Trading"),
+                                                        Icon(Icons.lock,
+                                                            size: 15),
+                                                      ],
                                                     ),
+                                                    style: ElevatedButton.styleFrom(
+                                                        // Add any additional styles here
+                                                        ),
                                                   ),
                                   ),
                                 ),
