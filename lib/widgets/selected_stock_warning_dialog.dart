@@ -33,9 +33,7 @@ class _SelectedStockWarningDialogState
             child: Text(
               widget.warningMessage ?? "Something went wrong",
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.white,
-              ),
+              style: TextStyle(color: Colors.white, fontSize: 17),
             ),
           ),
         ],
