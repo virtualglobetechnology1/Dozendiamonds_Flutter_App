@@ -338,7 +338,7 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                         color: Colors.white,
-                                        fontSize: 17,
+                                        fontSize: 15,
                                       ),
                                     ),
                                   ),
