@@ -15,6 +15,7 @@ import '../models/sector_stock_selected_model.dart';
 import '../widgets/bottom_nav_bar.dart';
 import '../widgets/custom_home_app_bar.dart';
 import '../widgets/login_button.dart';
+import '../widgets/selected_stock_warning_dialog.dart';
 import 'rebalance_page.dart';
 
 class SelectedStocksPage extends StatefulWidget {
@@ -140,7 +141,13 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
             _selectedSocketSocketProvider(listen: false).clearList();
             _getStockDraftList();
           } else {
-            Fluttertoast.showToast(msg: res.message!);
+            showDialog(
+                context: context,
+                builder: (context) {
+                  return SelectedStockWarningDialog(
+                    warningMessage: res.message!,
+                  );
+                });
           }
         } catch (e) {
           print(e.toString());
@@ -284,61 +291,61 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
                       ),
                     ),
                   ),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          margin: const EdgeInsets.symmetric(
-                              horizontal: 5, vertical: 5),
-                          child: LoginButton(
-                            switchIndex: 0,
-                            buttonText: "Search More Stocks",
-                            fun: onAllStockPressedfun,
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 5, vertical: 5),
+                            child: LoginButton(
+                              switchIndex: 0,
+                              buttonText: "Search More Stocks",
+                              fun: onAllStockPressedfun,
+                            ),
                           ),
                         ),
-                      ),
-                      _selectedSocketSocketProvider()
-                              .bankingSectorStockSelectedList
-                              .isEmpty
-                          ? const SizedBox()
-                          : Expanded(
-                              child: Container(
-                                margin: const EdgeInsets.symmetric(
-                                    horizontal: 5, vertical: 5),
-                                child: OutlinedButton(
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        // PlanBuy()
-                                        builder: (context) =>
-                                            const RebalancePage(),
+                        _selectedSocketSocketProvider()
+                                .bankingSectorStockSelectedList
+                                .isEmpty
+                            ? const SizedBox()
+                            : Expanded(
+                                child: Container(
+                                  margin: const EdgeInsets.symmetric(
+                                      horizontal: 5, vertical: 5),
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          // PlanBuy()
+                                          builder: (context) =>
+                                              const RebalancePage(),
+                                        ),
+                                      );
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Color(0xFF0099CC),
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 15),
+                                      side: const BorderSide(
+                                        color: Color(0xFF0099CC),
                                       ),
-                                    );
-                                  },
-                                  style: OutlinedButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 15),
-                                    side: const BorderSide(
-                                      color: Color(0xFF0099CC),
                                     ),
-                                  ),
-                                  child: const Padding(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 10),
                                     child: Text(
                                       'Rebalance Frequency',
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
-                                        color: Color(0xFF0099CC),
-                                        fontSize: 17,
+                                        color: Colors.white,
+                                        fontSize: 15,
                                       ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               ),

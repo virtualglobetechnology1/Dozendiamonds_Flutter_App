@@ -88,7 +88,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
-                "NAV  ₹ ${amountToInrFormat(double.tryParse(getUserAccountDetails?.data?.usrAccuntNva ?? "0.0") ?? 0.0)}",
+                "NAV ${amountToInrFormat(double.tryParse(getUserAccountDetails?.data?.usrAccuntNva ?? "0.0") ?? 0.0)}",
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 18,
@@ -137,13 +137,13 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
   }
 
   String amountToInrFormat(double amount) {
-    return NumberFormat.currency(locale: 'en_IN', symbol: "").format(amount);
+    return NumberFormat.currency(locale: 'en_IN', symbol: "₹ ").format(amount);
   }
 
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      height: _isExpanded ? 290 : AppBar().preferredSize.height,
+      height: _isExpanded ? 390 : AppBar().preferredSize.height,
       decoration: BoxDecoration(
         color: _isExpanded ? const Color(0xFF0066C0) : const Color(0xFF15181F),
         borderRadius: const BorderRadius.only(
@@ -164,14 +164,14 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
           ),
           _rowElement(
               "NAV", getUserAccountDetails?.data?.usrAccuntNva ?? "0.0", true),
-          _rowElement("Total Cash Available",
-              getUserAccountDetails?.data?.usrAccuntTca ?? "0.0", true),
           _rowElement("Unrealized P/L",
               getUserAccountDetails?.data?.usrAccuntUnrealizedPOrL ?? "", true),
           _rowElement("Balance",
               getUserAccountDetails?.data?.usrAccuntBalance ?? "0.0", true
               // "${double.parse("50249.00") - double.parse("-1282.50")}"
               ),
+          _rowElement("Cash Available",
+              getUserAccountDetails?.data?.usrAccuntTca ?? "0.0", true),
           _rowElement(
               "Realized P/L",
               getUserAccountDetails?.data?.usrAccuntRealizedPOrL ?? "0.0",
@@ -180,10 +180,18 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
               "Position Value",
               getUserAccountDetails?.data?.usrAccuntPositionValue ?? "0.0",
               true),
-          _rowElement("Trades",
-              getUserAccountDetails?.data?.usrAccuntTrade ?? "", false),
-          _rowElement("Orders",
-              getUserAccountDetails?.data?.usrAccuntOrders ?? "", false),
+          _rowElement("Open trades cost", null ?? "0.0", true),
+          Divider(
+            color: Colors.white,
+            height: 2,
+            endIndent: 5,
+            indent: 5,
+          ),
+          _rowElement("Number of tickers", null ?? "0", false),
+          _rowElement("Active ladders", null ?? "0", false),
+          _rowElement("Inactive ladders", null ?? "0", false),
+          _rowElement("Trades", null ?? "0", false),
+          _rowElement("Orders", null ?? "0", false),
         ],
       ),
     );

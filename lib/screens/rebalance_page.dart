@@ -13,6 +13,8 @@ import '../widgets/helprebalancedialogbox.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'dart:convert';
 
+import '../widgets/selected_stock_warning_dialog.dart';
+
 class RebalancePage extends StatefulWidget {
   const RebalancePage({Key? key}) : super(key: key);
 
@@ -167,6 +169,14 @@ class _RebalancePageState extends State<RebalancePage> {
               isLoading = false;
             });
           }
+          showDialog(
+              context: context,
+              builder: (context) {
+                return SelectedStockWarningDialog(
+                  warningMessage:
+                      "Rebalance frequency for selected stocks is $dropdownvalue",
+                );
+              });
         } catch (e) {
           print(e.toString());
         }
@@ -371,6 +381,7 @@ class _RebalancePageState extends State<RebalancePage> {
                         }).toList(),
                         onChanged: (String? newValue) {
                           dropdownvalue = newValue!;
+
                           _addrebalanceStockDraft();
                         },
                       ),
@@ -431,35 +442,13 @@ class _RebalancePageState extends State<RebalancePage> {
 
   Widget bottomSection() {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Expanded(
-          // flex: 3,
-          child: Row(
-            children: [
-              Container(
-                // color: Colors.yellow,
-                margin: const EdgeInsets.only(left: 10, right: 0, top: 5),
-                child: Column(
-                  children: [
-                    Text(
-                      "Selected\nRebalance Freq: $dropdownvalue",
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    )
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
         // const Spacer(),
         Flexible(
           // flex: 2,
           child: Container(
-            margin: const EdgeInsets.only(right: 10),
+            // margin: const EdgeInsets.only(right: 20),
             child: ElevatedButton(
               onPressed: () {
                 Navigator.push(
@@ -469,18 +458,16 @@ class _RebalancePageState extends State<RebalancePage> {
                   ),
                 );
               },
-              style: ButtonStyle(
-                backgroundColor:
-                    MaterialStateProperty.all(const Color(0xFF0099CC)),
-                shape: MaterialStateProperty.all(
-                  RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30.0),
-                    side: const BorderSide(
-                      width: 3,
-                      color: Colors.transparent,
-                    ),
-                  ),
-                ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF0099CC),
+                // shape:
+                //   RoundedRectangleBorder(
+                //     borderRadius: BorderRadius.circular(7.0),
+                //     side: const BorderSide(
+                //       width: 3,
+                //       color: Colors.transparent,
+                //     ),
+                //   ),
               ),
               child: const Padding(
                 padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),

@@ -19,6 +19,7 @@ import '../../models/api_models/get_user_stock_draft_response.dart';
 import '../../models/sector_stock_selected_model.dart';
 import '../../widgets/bottom_nav_bar.dart';
 import '../../widgets/custom_home_app_bar.dart';
+import '../../widgets/selected_stock_warning_dialog.dart';
 import '../selected_stocks.dart';
 
 class SearchPage extends StatefulWidget {
@@ -498,7 +499,13 @@ class _SearchPageState extends State<SearchPage> {
 
         _socketProviderWithoutListener!.updateSelectedStock(index, false);
       } else {
-        Fluttertoast.showToast(msg: value.message!);
+        showDialog(
+            context: context,
+            builder: (context) {
+              return SelectedStockWarningDialog(
+                warningMessage: value.message!,
+              );
+            });
       }
     });
     // setState(() {
@@ -612,7 +619,13 @@ class _SearchPageState extends State<SearchPage> {
       if (!value!.error!) {
         getSelectedStockList();
       } else {
-        Fluttertoast.showToast(msg: value.message!);
+        showDialog(
+            context: context,
+            builder: (context) {
+              return SelectedStockWarningDialog(
+                warningMessage: value.message!,
+              );
+            });
       }
     });
   }
