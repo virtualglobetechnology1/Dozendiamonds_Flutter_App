@@ -11,7 +11,7 @@ class LadderListModel {
   double initialPurchaseCost;
   double cashForladder;
   final String title;
-  double ladCostForNewStock;
+  double ladCashGainForNewStock;
   double ladCostForAllStock;
   final String ladName;
   final String ladStockName;
@@ -26,8 +26,8 @@ class LadderListModel {
   bool isVisible;
   double allocatedCash;
   bool? marketOrder;
-  String? ladCashSpent;
-  String? ladCashSpentFrom;
+  String? ladCashNeededSpent;
+  String? ladCashNeededSpentFrom;
 
   LadderListModel(
       {required this.currentPrice,
@@ -50,11 +50,11 @@ class LadderListModel {
       required this.stepSize,
       required this.initialPurchasePrice,
       required this.stockBoughtAfterInitialPurchase,
-      required this.ladCostForNewStock,
+      required this.ladCashGainForNewStock,
       required this.ladCostForAllStock,
       required this.ladName,
       required this.ladStockName,
-      required this.ladCashSpent,
-      required this.ladCashSpentFrom,
+      required this.ladCashNeededSpent,
+      required this.ladCashNeededSpentFrom,
       required this.allocatedCash});
 }

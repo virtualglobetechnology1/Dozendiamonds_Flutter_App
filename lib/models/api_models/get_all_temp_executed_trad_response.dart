@@ -66,7 +66,7 @@ class Trads {
   double? tradInitialPurchaseCost;
   double? tradCashForLadder;
   String? tradStringTitle;
-  double? tradLadCostForNewStock;
+  double? tradladCashNeededGainForNewStock;
   double? tradLadCostForAllStock;
   String? tradLadName;
   String? tradLadStockName;
@@ -96,7 +96,7 @@ class Trads {
       this.tradInitialPurchaseCost,
       this.tradCashForLadder,
       this.tradStringTitle,
-      this.tradLadCostForNewStock,
+      this.tradladCashNeededGainForNewStock,
       this.tradLadCostForAllStock,
       this.tradLadName,
       this.tradLadStockName,
@@ -165,7 +165,7 @@ class Trads {
     data['trad_initial_purchase_cost'] = tradInitialPurchaseCost;
     data['trad_cash_for_ladder'] = tradCashForLadder;
     data['trad_string_title'] = tradStringTitle;
-    data['trad_lad_cost_for_new_stock'] = tradLadCostForNewStock;
+    data['trad_lad_cost_for_new_stock'] = tradladCashNeededGainForNewStock;
     data['trad_lad_cost_for_all_stock'] = tradLadCostForAllStock;
     data['trad_lad_name'] = tradLadName;
     data['trad_lad_stock_name'] = tradLadStockName;

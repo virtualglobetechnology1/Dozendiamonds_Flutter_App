@@ -83,25 +83,27 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
           ladderCount++;
           TextEditingController allocatedAmountController =
               TextEditingController(
-                  text: response.data?[i].ladAlwCash.toString() ?? "0.0");
-          print("sambhar ${response.data![i].isNewLadder!}");
+                  text: response.data?[i].ladCashInitialAllocated ?? "0.0");
           if (response.data![i].isNewLadder!) {
             inactiveLadderExist = true;
             Map<String, dynamic> calculatedLadderData = calculate(
-                double.parse(response.data![i].ladAlwCash!),
+                double.parse(response.data![i].ladCashInitialAllocated!),
                 double.parse(response.data![i].ladTargetPrice!),
                 double.parse(response.data![i].currentPrice!),
                 0,
                 double.parse(response.data![i].ladMinimumPrice ?? "0.0"),
                 response.data![i].ladMarketOrder ?? true);
+            // print("Mixer: ${calculatedLadderData['ladStepSize'].runtimeType}");
+
             reviewStockList.add(
               ReviewStocksModel(
                   allocatedAmountController: allocatedAmountController,
                   currentPrice: response.data![i].currentPrice!,
                   isNewLadder: response.data![i].isNewLadder,
-                  ladAlwCash: response.data![i].ladAlwCash,
-                  ladInitialPurchaseCost:
-                      calculatedLadderData['ladInitialPurchaseCost'],
+                  ladCashInitialAllocated:
+                      response.data![i].ladCashInitialAllocated,
+                  ladCashGainForInitialPurchase:
+                      calculatedLadderData['ladCashGainForInitialPurchase'],
                   ladMarketOrder: response.data![i].ladMarketOrder,
                   ladInitialBuyQuantity:
                       calculatedLadderData['ladInitialBuyQuantity'],
@@ -117,9 +119,9 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                   ladInitialPurchasePrice:
                       calculatedLadderData['ladInitialPurchasePrice'],
                   ladStockName: response.data![i].ladStockName,
-                  ladMaxPurchaseCost:
-                      calculatedLadderData['ladMaxPurchaseCost'],
-                  ladCash: calculatedLadderData['ladCash'],
+                  ladMaxPurchaseCashGain:
+                      calculatedLadderData['ladMaxPurchaseCashGain'],
+                  ladCashNeeded: calculatedLadderData['ladCashNeeded'],
                   userId: response.data![i].userId),
             );
           } else {
@@ -130,23 +132,27 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                 createdAt: response.data![i].createdAt,
                 currentPrice: response.data![i].currentPrice,
                 isNewLadder: response.data![i].isNewLadder,
-                ladAlwCash: response.data![i].ladAlwCash,
-                ladCash: response.data![i].ladCash,
-                ladCostForAllStock: response.data![i].ladCostForAllStock,
-                ladCostForNewStock: response.data![i].ladCostForNewStock,
+                ladCashInitialAllocated:
+                    response.data![i].ladCashInitialAllocated,
+                ladCashNeeded: response.data![i].ladCashNeeded,
+                ladCashGainForAllStock:
+                    response.data![i].ladCashGainForAllStock,
+                ladCashGainForNewStock:
+                    response.data![i].ladCashGainForNewStock,
                 ladCreatedAt: response.data![i].ladCreatedAt,
                 ladDefaultBuySellQuantity:
                     response.data![i].ladDefaultBuySellQuantity,
                 ladId: response.data![i].ladId,
                 ladInitialBuyQuantity: response.data![i].ladInitialBuyQuantity,
-                ladInitialPurchaseCost:
-                    response.data![i].ladInitialPurchaseCost,
+                ladCashGainForInitialPurchase:
+                    response.data![i].ladCashGainForInitialPurchase,
                 ladInitialPurchasePrice:
                     response.data![i].ladInitialPurchasePrice,
                 ladLadderName: response.data![i].ladLadderName,
                 ladMarketOrder: response.data![i].ladMarketOrder,
-                ladAllowcatedCash: response.data![i].ladAllowcatedCash,
-                ladMaxPurchaseCost: response.data![i].ladMaxPurchaseCost,
+                ladAvailableCash: response.data![i].ladAvailableCash,
+                ladMaxPurchaseCashGain:
+                    response.data![i].ladMaxPurchaseCashGain,
                 ladMinimumPrice: response.data![i].ladMinimumPrice,
                 ladReinvestProfit: response.data![i].ladReinvestProfit,
                 ladStatus: response.data![i].ladStatus,
@@ -188,50 +194,54 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
     // final targetPrice = double.tryParse(widget.tE.trim()) ?? 0.0;
     // final targetPrice =
     // double.tryParse(targetPriceEditingController.text) ?? 0.0;
-    double k = targetPrice / _firstPurchasePrice;
+    try {
+      double k = targetPrice / _firstPurchasePrice;
 
-    int _initialBuyQty =
-        ((allocatedCash / _firstPurchasePrice) * ((2 * k - 2) / (2 * k - 1)))
-            .floor();
+      int _initialBuyQty =
+          ((allocatedCash / _firstPurchasePrice) * ((2 * k - 2) / (2 * k - 1)))
+              .floor();
 
-    int _defaultBuySellQty = defaultBuySellQty != 0
-        ? defaultBuySellQty
-        : (_initialBuyQty / 10).floor();
+      int _defaultBuySellQty = defaultBuySellQty != 0
+          ? defaultBuySellQty
+          : (_initialBuyQty / 10).floor();
 
-    int _noOfStepsAbovePurchasePrice =
-        (_initialBuyQty / _defaultBuySellQty).floor();
+      int _noOfStepsAbovePurchasePrice =
+          (_initialBuyQty / _defaultBuySellQty).floor();
 
 //  int  _buySellQty = (_initialBuyQty / _noOfStepsAbovePurchasePrice).floor();
 
-    double _stepSize =
-        (targetPrice - _firstPurchasePrice) / _noOfStepsAbovePurchasePrice;
+      double _stepSize =
+          (targetPrice - _firstPurchasePrice) / _noOfStepsAbovePurchasePrice;
 
-    int _noOfStepsBelowPurchasePrice =
-        ((_firstPurchasePrice - minimumPrice) / _stepSize).floor();
+      int _noOfStepsBelowPurchasePrice =
+          ((_firstPurchasePrice - minimumPrice) / _stepSize).floor();
 
-    double _avgPrice = (_firstPurchasePrice + minimumPrice) / 2;
+      double _avgPrice = (_firstPurchasePrice + minimumPrice) / 2;
 
-    int _noOfStocksAfterFirstPurchase =
-        _noOfStepsBelowPurchasePrice * _defaultBuySellQty;
+      int _noOfStocksAfterFirstPurchase =
+          _noOfStepsBelowPurchasePrice * _defaultBuySellQty;
 
-    double _cashForLadder = _noOfStocksAfterFirstPurchase * _avgPrice;
+      double _cashForLadder = _noOfStocksAfterFirstPurchase * _avgPrice;
 
-    double _initialPurchaseCost = _firstPurchasePrice * _initialBuyQty;
+      double _initialPurchaseCost = _firstPurchasePrice * _initialBuyQty;
 
-    double _maxPurchaseCost = _initialPurchaseCost + _cashForLadder;
-    return {
-      "ladAllowcatedCash": allocatedCash.toString(),
-      "ladInitialBuyQuantity": _initialBuyQty,
-      "ladInitialPurchaseCost": _initialPurchaseCost.toString(),
-      "ladInitialPurchasePrice": _firstPurchasePrice.toString(),
-      "ladMaxPurchaseCost": _maxPurchaseCost.toString(),
-      "ladStepSize": _stepSize.toInt(),
-      "ladTargetPrice": targetPrice.toString(),
-      "ladDefaultBuySellQuantity": _defaultBuySellQty,
-      "ladMinimumPrice": minimumPrice.toString(),
-      "ladMarketOrder": marketOrder,
-      "ladCash": _cashForLadder.toString()
-    };
+      double _maxPurchaseCost = _initialPurchaseCost + _cashForLadder;
+      return {
+        "ladAvailableCash": allocatedCash.toString(),
+        "ladInitialBuyQuantity": _initialBuyQty,
+        "ladCashGainForInitialPurchase": _initialPurchaseCost.toString(),
+        "ladInitialPurchasePrice": _firstPurchasePrice.toString(),
+        "ladMaxPurchaseCashGain": _maxPurchaseCost.toString(),
+        "ladStepSize": _stepSize.toString(),
+        "ladTargetPrice": targetPrice.toString(),
+        "ladDefaultBuySellQuantity": _defaultBuySellQty,
+        "ladMinimumPrice": minimumPrice.toString(),
+        "ladMarketOrder": marketOrder,
+        "ladCashNeeded": _cashForLadder.toString()
+      };
+    } catch (e) {
+      rethrow;
+    }
   }
 
   final List<ReviewStocksModel> reviewStockList = [];
@@ -503,21 +513,24 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                                     0,
                                     true);
                               }
-                              reviewStockList[index].ladAlwCash = newValue;
-                              reviewStockList[index].ladInitialPurchaseCost =
-                                  updatedValues['ladInitialPurchaseCost'];
+                              reviewStockList[index].ladCashInitialAllocated =
+                                  newValue;
+                              reviewStockList[index]
+                                      .ladCashGainForInitialPurchase =
+                                  updatedValues[
+                                      'ladCashGainForInitialPurchase'];
                               reviewStockList[index].ladInitialBuyQuantity =
                                   updatedValues['ladInitialBuyQuantity'];
                               reviewStockList[index].ladDefaultBuySellQuantity =
                                   updatedValues['ladDefaultBuySellQuantity'];
-                              reviewStockList[index].ladCash =
-                                  updatedValues['ladCash'];
+                              reviewStockList[index].ladCashNeeded =
+                                  updatedValues['ladCashNeeded'];
                               reviewStockList[index].ladStepSize =
                                   updatedValues['ladStepSize'];
                               reviewStockList[index].ladInitialPurchasePrice =
                                   updatedValues['ladInitialPurchasePrice'];
-                              reviewStockList[index].ladMaxPurchaseCost =
-                                  updatedValues['ladMaxPurchaseCost'];
+                              reviewStockList[index].ladMaxPurchaseCashGain =
+                                  updatedValues['ladMaxPurchaseCashGain'];
                               _updateState();
                             },
                             style: const TextStyle(
@@ -740,7 +753,8 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                         ),
                         Text(
                           amountToInrFormat(double.tryParse(
-                                  reviewStockList[index].ladMaxPurchaseCost ??
+                                  reviewStockList[index]
+                                          .ladMaxPurchaseCashGain ??
                                       "0.0") ??
                               0.0),
                           textAlign: TextAlign.center,
@@ -768,7 +782,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                         Text(
                           amountToInrFormat(double.tryParse(
                                   reviewStockList[index]
-                                          .ladInitialPurchaseCost ??
+                                          .ladCashGainForInitialPurchase ??
                                       "0.0") ??
                               0.0),
                           textAlign: TextAlign.center,
@@ -795,7 +809,8 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                         ),
                         Text(
                           amountToInrFormat(double.tryParse(
-                                  reviewStockList[index].ladCash ?? "0.0") ??
+                                  reviewStockList[index].ladCashNeeded ??
+                                      "0.0") ??
                               0.0),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
@@ -861,7 +876,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                                                       .currentPrice!,
                                               allocatedCash: double.parse(
                                                   reviewStockList[index]
-                                                      .ladAlwCash!),
+                                                      .ladCashInitialAllocated!),
                                               isMarketOrder:
                                                   reviewStockList[index]
                                                       .ladMarketOrder,
@@ -883,7 +898,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                                                         .currentPrice!,
                                                 allocatedCash: double.parse(
                                                     reviewStockList[index]
-                                                        .ladAlwCash!),
+                                                        .ladCashInitialAllocated!),
                                                 setDefaultBuySellQty:
                                                     reviewStockList[index]
                                                         .ladDefaultBuySellQuantity,
@@ -979,7 +994,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                                                       .currentPrice!,
                                               allocatedCash: double.parse(
                                                   reviewStockList[index]
-                                                      .ladAlwCash!),
+                                                      .ladCashInitialAllocated!),
                                               isMarketOrder:
                                                   reviewStockList[index]
                                                       .ladMarketOrder,
@@ -1001,7 +1016,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                                                         .currentPrice!,
                                                 allocatedCash: double.parse(
                                                     reviewStockList[index]
-                                                        .ladAlwCash!),
+                                                        .ladCashInitialAllocated!),
                                                 setDefaultBuySellQty:
                                                     reviewStockList[index]
                                                         .ladDefaultBuySellQuantity,

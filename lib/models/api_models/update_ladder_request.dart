@@ -8,13 +8,13 @@ class UpdateLadderRequest {
   int? ladDefaultBuySellQuantity;
   String? ladStockName;
   String? ladLadderName;
-  double? ladCash;
-  double? ladMaxPurchaseCost;
-  double? ladAllowcatedCash;
+  double? ladCashNeeded;
+  double? ladMaxPurchaseCashGain;
+  double? ladAvailableCash;
   double? ladStocksBoughtAfterInitalPurchase;
-  double? ladCostForNewStock;
+  double? ladCashGainForNewStock;
   double? ladCostForAllStock;
-  double? ladInitialPurchaseCost;
+  double? ladCashGainForInitialPurchase;
   double? ladStepSize;
   bool? ladReinvestProfit;
   bool? ladMarketOrder;
@@ -29,14 +29,14 @@ class UpdateLadderRequest {
     this.ladDefaultBuySellQuantity,
     this.ladStockName,
     this.ladLadderName,
-    this.ladCash,
-    this.ladMaxPurchaseCost,
-    this.ladAllowcatedCash,
+    this.ladCashNeeded,
+    this.ladMaxPurchaseCashGain,
+    this.ladAvailableCash,
     this.ladStocksBoughtAfterInitalPurchase,
-    this.ladCostForNewStock,
+    this.ladCashGainForNewStock,
     this.ladCostForAllStock,
     this.ladStepSize,
-    this.ladInitialPurchaseCost,
+    this.ladCashGainForInitialPurchase,
     this.ladReinvestProfit,
     this.ladMarketOrder,
   });
@@ -51,17 +51,17 @@ class UpdateLadderRequest {
     ladDefaultBuySellQuantity = json['lad_default_buy_sell_quantity'];
     ladStockName = json['lad_stock_name'];
     ladLadderName = json['lad_ladder_name'];
-    ladCash = json['lad_cash'];
+    ladCashNeeded = json['lad_cash'];
     ladReinvestProfit = json['lad_reinvest_profit'];
     ladMarketOrder = json['lad_market_order'];
-    ladMaxPurchaseCost = json['lad_max_purchase_cost'];
-    ladAllowcatedCash = json['lad_allowcated_cash'];
+    ladMaxPurchaseCashGain = json['lad_max_purchase_cost'];
+    ladAvailableCash = json['lad_allowcated_cash'];
     ladStocksBoughtAfterInitalPurchase =
         json['lad_stocks_bought_after_inital_purchase'];
-    ladCostForNewStock = json['lad_cost_for_new_stock'];
+    ladCashGainForNewStock = json['lad_cost_for_new_stock'];
     ladCostForAllStock = json['lad_cost_for_all_stock'];
     ladStepSize = json['lad_step_size'];
-    ladInitialPurchaseCost = json['lad_initial_purchase_cost'];
+    ladCashGainForInitialPurchase = json['lad_initial_purchase_cost'];
   }
 
   Map<String, dynamic> toJson() {
@@ -70,7 +70,7 @@ class UpdateLadderRequest {
     data['lad_step_size'] = ladStepSize;
     data['lad_reinvest_profit'] = ladReinvestProfit;
     data['lad_market_order'] = ladMarketOrder;
-    data['lad_initial_purchase_cost'] = ladInitialPurchaseCost;
+    data['lad_initial_purchase_cost'] = ladCashGainForInitialPurchase;
     data['lad_minimum_price'] = ladMinimumPrice;
     data['lad_status'] = ladStatus;
     data['lad_initial_buy_quantity'] = ladInitialBuyQuantity;
@@ -79,12 +79,12 @@ class UpdateLadderRequest {
     data['lad_default_buy_sell_quantity'] = ladDefaultBuySellQuantity;
     data['lad_stock_name'] = ladStockName;
     data['lad_ladder_name'] = ladLadderName;
-    data['lad_cash'] = ladCash;
-    data['lad_max_purchase_cost'] = ladMaxPurchaseCost;
-    data['lad_allowcated_cash'] = ladAllowcatedCash;
+    data['lad_cash'] = ladCashNeeded;
+    data['lad_max_purchase_cost'] = ladMaxPurchaseCashGain;
+    data['lad_allowcated_cash'] = ladAvailableCash;
     data['lad_stocks_bought_after_inital_purchase'] =
         ladStocksBoughtAfterInitalPurchase;
-    data['lad_cost_for_new_stock'] = ladCostForNewStock;
+    data['lad_cost_for_new_stock'] = ladCashGainForNewStock;
     data['lad_cost_for_all_stock'] = ladCostForAllStock;
     return data;
   }
