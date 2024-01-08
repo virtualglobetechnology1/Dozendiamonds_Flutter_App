@@ -370,21 +370,11 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                               ladStocksBoughtAfterInitalPurchase:
                                   defaultBuySellQty.toDouble(),
                               ladCashNeeded: _cashForLadder,
-                              ladCashGainForNewStock:
-                                  (Provider.of<BuySellProvider>(context,
-                                              listen: false)
-                                          .diff /
-                                      defaultBuySellQty),
-                              ladCostForAllStock: (((_initialBuyQty *
-                                              Provider.of<BuySellProvider>(
-                                                      context,
-                                                      listen: false)
-                                                  .firstBuyingTrade) +
-                                          Provider.of<BuySellProvider>(context,
-                                                  listen: false)
-                                              .diff) /
-                                      _initialBuyQty +
-                                  defaultBuySellQty),
+                              ladCashGainForNewStock: double.tryParse(
+                                      _cashForLadder.toStringAsFixed(2)) ??
+                                  0.0,
+                              ladCashGainForAllStock:
+                                  _maxPurchaseCost + _maxPurchaseCost,
                               ladCashGainForInitialPurchase:
                                   _initialPurchaseCost,
                               ladStepSize: _stepSize,
@@ -472,28 +462,13 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                               ladAvailableCash: widget.allocatedCash,
                               ladMaxPurchaseCashGain: _maxPurchaseCost,
                               ladStocksBoughtAfterInitalPurchase:
-                                  defaultBuySellQty,
+                                  _noOfStocksAfterFirstPurchase,
                               ladCashNeeded: _cashForLadder,
                               ladCashGainForNewStock: double.tryParse(
-                                      (Provider.of<BuySellProvider>(context,
-                                                      listen: false)
-                                                  .diff /
-                                              defaultBuySellQty)
-                                          .toStringAsFixed(2)) ??
+                                      _cashForLadder.toStringAsFixed(2)) ??
                                   0.0,
-                              ladCashGainForAllStock: double.tryParse((((_initialBuyQty *
-                                                      Provider.of<BuySellProvider>(
-                                                              context,
-                                                              listen: false)
-                                                          .firstBuyingTrade) +
-                                                  Provider.of<BuySellProvider>(
-                                                          context,
-                                                          listen: false)
-                                                      .diff) /
-                                              _initialBuyQty +
-                                          defaultBuySellQty)
-                                      .toStringAsFixed(2)) ??
-                                  0.0,
+                              ladCashGainForAllStock:
+                                  _maxPurchaseCost + _maxPurchaseCost,
                               ladCashGainForInitialPurchase:
                                   _initialPurchaseCost,
                               ladStepSize: _stepSize,
