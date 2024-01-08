@@ -567,40 +567,40 @@ class _LadderTabState extends State<LadderTab> {
                                           ),
                                           Container(
 // <<<<<<< main
-                                            alignment: Alignment.topLeft,
-                                            child: Text(
-                                              "Cash spent/allocated: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeededSpent}/${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).allocatedCash}",
-                                              style: const TextStyle(
-                                                fontSize: 16,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.normal,
-                                              ),
-=======
                                             // alignment: Alignment.topLeft,
-//                                             child: Row(
-//                                               mainAxisAlignment:
-//                                                   MainAxisAlignment
-//                                                       .spaceBetween,
-//                                               children: [
-//                                                 Text(
-//                                                   "Cash spent/Needed: ",
-//                                                   style: TextStyle(
-//                                                     fontSize: 16,
-//                                                     color: Colors.green,
-//                                                     fontWeight:
-//                                                         FontWeight.normal,
-//                                                   ),
-//                                                 ),
-//                                                 Text(
-//                                                   "${numToCurrency(double.parse((((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashSpent)!))}/${numToCurrency(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).allocatedCash)}",
-//                                                   style: TextStyle(
-//                                                     fontSize: 16,
-//                                                     color: Colors.green,
-//                                                     fontWeight:
-//                                                         FontWeight.normal,
-//                                                   ),
-//                                                 )
-//                                               ],
+                                            // child: Text(
+                                            //   "Cash spent/allocated: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeededSpent}/${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).allocatedCash}",
+                                            //   style: const TextStyle(
+                                            //     fontSize: 16,
+                                            //     color: Colors.white,
+                                            //     fontWeight: FontWeight.normal,
+                                            //   ),
+
+                                            alignment: Alignment.topLeft,
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "Cash gain/Needed: ",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.green,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  "${numToCurrency(double.parse((((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeededSpent!)))}/${numToCurrency(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).allocatedCash)}",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.green,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                )
+                                              ],
 // >>>>>>> Saif
                                             ),
                                           ),
