@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
+import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:dozen_diamond/models/api_models/close_position_request.dart';
 import 'package:dozen_diamond/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
@@ -182,7 +183,7 @@ class _PositionsTabState extends State<PositionsTab> {
                         height: 10,
                       ),
                       Text(
-                        "Quantity: ${getAllPositionResponse?.data?[index].posTotalBuyQty} UNITS",
+                        "Quantity: ${numToComma(getAllPositionResponse?.data?[index].posTotalBuyQty)} UNITS",
                         style: const TextStyle(
                           fontSize: 16,
                           color: Colors.white,
@@ -197,7 +198,7 @@ class _PositionsTabState extends State<PositionsTab> {
                                     text: "Total P&L:",
                                   ),
                                   TextSpan(
-                                    text: " $totalPL",
+                                    text: " ${numToCurrency(totalPL)}",
                                     style: TextStyle(
                                       fontSize: 16,
                                       color: totalPL == 0
@@ -221,7 +222,7 @@ class _PositionsTabState extends State<PositionsTab> {
                                     text: "Total P&L:",
                                   ),
                                   TextSpan(
-                                    text: " { $totalPL }",
+                                    text: " { ${numToCurrency(totalPL)} }",
                                     style: const TextStyle(
                                       fontSize: 16,
                                       color: Colors.red,
@@ -237,7 +238,7 @@ class _PositionsTabState extends State<PositionsTab> {
                               ),
                             ),
                       Text(
-                        "Average purchase cost: ${getAllPositionResponse?.data?[index].averagePurchaseCost}",
+                        "Average purchase cost: ${numToComma(double.parse((getAllPositionResponse?.data?[index].averagePurchaseCost)!))}",
                         style: TextStyle(
                           fontSize: 16,
                           color: Colors.white,
@@ -256,7 +257,7 @@ class _PositionsTabState extends State<PositionsTab> {
                       top: 10,
                     ),
                     child: Text(
-                      "${getAllPositionResponse?.data?[index].currentPrice}\nCurrent price",
+                      "${numToComma(double.parse((getAllPositionResponse?.data?[index].currentPrice)!))}\nCurrent price",
                       style: const TextStyle(
                         fontSize: 18,
                         color: Colors.white,

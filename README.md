@@ -1,16 +1,21 @@
-# dozen_diamonds
+# Dozen_diamonds
 
-A new Flutter project.
+An Automated trading Application.
 
-## Getting Started
+## Our Solutions
 
-This project is a starting point for a Flutter application.
+### Intutive 
 
-A few resources to get you started if this is your first Flutter project:
+An intuitive trading strategy that ensures an executable plan in every market condition
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+### Stressless 
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+A Stressless trading system that is as easy to manage as placing a trade
+
+### WOW
+
+A cash management System that provides regular cash extraction amount proportional to the stock price variance 
+
+## Codebase
+
+Here we have the entire Codebase of our platform documented here.
