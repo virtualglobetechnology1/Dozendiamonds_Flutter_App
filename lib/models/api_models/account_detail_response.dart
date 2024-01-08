@@ -25,18 +25,24 @@ class AccountDetailResponse {
 class Data {
   String? totalCashForActiveLadders;
   String? totalAvailableCashInAccount;
+  String? totalCash;
 
-  Data({this.totalCashForActiveLadders, this.totalAvailableCashInAccount});
+  Data(
+      {this.totalCashForActiveLadders,
+      this.totalAvailableCashInAccount,
+      this.totalCash});
 
   Data.fromJson(Map<String, dynamic> json) {
     totalCashForActiveLadders = json['total_cash_for_active_ladders'];
     totalAvailableCashInAccount = json['total_available_cash_in_account'];
+    totalCash = json['total_cash'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['total_cash_for_active_ladders'] = this.totalCashForActiveLadders;
     data['total_available_cash_in_account'] = this.totalAvailableCashInAccount;
+    data['total_cash'] = this.totalCash;
     return data;
   }
 }

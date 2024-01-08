@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../models/api_models/get_user_stock_draft_request.dart';
 import '../../models/api_models/get_user_stock_draft_response.dart';
 import '../../widgets/nav_drawer.dart';
+import '../../widgets/selected_stock_warning_dialog.dart';
 
 class StockBySectorPage extends StatefulWidget {
   final String selectedSector;
@@ -76,7 +77,13 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       if (!value!.error!) {
         getSelectedStockList();
       } else {
-        Fluttertoast.showToast(msg: value.message!);
+        showDialog(
+            context: context,
+            builder: (context) {
+              return SelectedStockWarningDialog(
+                warningMessage: value.message!,
+              );
+            });
       }
     });
   }
@@ -100,7 +107,13 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
         _socketProvider(listen: false).updateSelectedStock(index, false);
         deleteStock = true;
       } else {
-        Fluttertoast.showToast(msg: value.message!);
+        showDialog(
+            context: context,
+            builder: (context) {
+              return SelectedStockWarningDialog(
+                warningMessage: value.message!,
+              );
+            });
       }
     });
     return deleteStock;

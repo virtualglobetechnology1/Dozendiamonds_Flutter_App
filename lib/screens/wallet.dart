@@ -81,7 +81,8 @@ class _WalletState extends State<Wallet> {
                     ),
                     Expanded(
                       child: Text(
-                        "0.0",
+                        amountToInrFormat(
+                            double.parse(accountDetail!.data!.totalCash!)),
                         textAlign: TextAlign.end,
                         style: TextStyle(
                           fontSize: 16,
