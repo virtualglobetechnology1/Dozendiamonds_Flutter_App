@@ -365,27 +365,18 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                                       targetPriceEditingController.text) ??
                                   0.0),
                               ladStockName: widget.stockName,
-                              ladAllowcatedCash: widget.allocatedCash,
-                              ladMaxPurchaseCost: _maxPurchaseCost,
+                              ladAvailableCash: widget.allocatedCash,
+                              ladMaxPurchaseCashGain: _maxPurchaseCost,
                               ladStocksBoughtAfterInitalPurchase:
                                   defaultBuySellQty.toDouble(),
-                              ladCash: _cashForLadder,
-                              ladCostForNewStock: (Provider.of<BuySellProvider>(
-                                          context,
-                                          listen: false)
-                                      .diff /
-                                  defaultBuySellQty),
-                              ladCostForAllStock: (((_initialBuyQty *
-                                              Provider.of<BuySellProvider>(
-                                                      context,
-                                                      listen: false)
-                                                  .firstBuyingTrade) +
-                                          Provider.of<BuySellProvider>(context,
-                                                  listen: false)
-                                              .diff) /
-                                      _initialBuyQty +
-                                  defaultBuySellQty),
-                              ladInitialPurchaseCost: _initialPurchaseCost,
+                              ladCashNeeded: _cashForLadder,
+                              ladCashGainForNewStock: double.tryParse(
+                                      _cashForLadder.toStringAsFixed(2)) ??
+                                  0.0,
+                              ladCashGainForAllStock:
+                                  _maxPurchaseCost + _maxPurchaseCost,
+                              ladCashGainForInitialPurchase:
+                                  _initialPurchaseCost,
                               ladStepSize: _stepSize,
                               ladId: widget.ladderId,
                               ladLadderName: widget.ladderName,
@@ -468,32 +459,18 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                               ladTargetPrice:
                                   (double.tryParse(widget.tE) ?? 0.0),
                               ladStockName: widget.symSecurityId,
-                              ladAllowcatedCash: widget.allocatedCash,
-                              ladMaxPurchaseCost: _maxPurchaseCost,
+                              ladAvailableCash: widget.allocatedCash,
+                              ladMaxPurchaseCashGain: _maxPurchaseCost,
                               ladStocksBoughtAfterInitalPurchase:
-                                  defaultBuySellQty.toDouble(),
-                              ladCash: _cashForLadder,
-                              ladCostForNewStock: double.tryParse(
-                                      (Provider.of<BuySellProvider>(context,
-                                                      listen: false)
-                                                  .diff /
-                                              defaultBuySellQty)
-                                          .toStringAsFixed(2)) ??
+                                  _noOfStocksAfterFirstPurchase,
+                              ladCashNeeded: _cashForLadder,
+                              ladCashGainForNewStock: double.tryParse(
+                                      _cashForLadder.toStringAsFixed(2)) ??
                                   0.0,
-                              ladCostForAllStock: double.tryParse((((_initialBuyQty *
-                                                      Provider.of<BuySellProvider>(
-                                                              context,
-                                                              listen: false)
-                                                          .firstBuyingTrade) +
-                                                  Provider.of<BuySellProvider>(
-                                                          context,
-                                                          listen: false)
-                                                      .diff) /
-                                              _initialBuyQty +
-                                          defaultBuySellQty)
-                                      .toStringAsFixed(2)) ??
-                                  0.0,
-                              ladInitialPurchaseCost: _initialPurchaseCost,
+                              ladCashGainForAllStock:
+                                  _maxPurchaseCost + _maxPurchaseCost,
+                              ladCashGainForInitialPurchase:
+                                  _initialPurchaseCost,
                               ladStepSize: _stepSize,
                               ladMarketOrder: widget.isMarketOrder,
                             ),

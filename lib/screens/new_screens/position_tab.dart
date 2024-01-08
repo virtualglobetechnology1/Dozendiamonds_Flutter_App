@@ -44,7 +44,7 @@ class _PositionsTabState extends State<PositionsTab> {
   }
 
   Future<void> closePositionDialog(String? stockName, int? quantity,
-      int? totalReturn, ClosePositionRequest closePositionReq) {
+      String? totalReturn, ClosePositionRequest closePositionReq) {
     return showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -129,7 +129,8 @@ class _PositionsTabState extends State<PositionsTab> {
   }
 
   Widget positionUI(int index) {
-    int? totalPL = getAllPositionResponse?.data?[index].posTtlPL;
+    double? totalPL =
+        double.parse(getAllPositionResponse?.data?[index].posTtlPL ?? "0.0");
     return InkWell(
       onTap: () {
         setState(() {

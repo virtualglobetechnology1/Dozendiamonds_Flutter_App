@@ -281,14 +281,22 @@ class _OrdersTabState extends State<OrdersTab> {
                                   ?.data?[index].orderType ==
                               "BUY")
                             Text(
-                              "Order cost: ${numToCurrency(double.parse(((getAllStockOrderListResponse?.data?[index].opoBuyOrderCost))!))}\nProfit after order: N/A\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}",
+// <<<<<<< main
+//                               "Order cost: ${getAllStockOrderListResponse?.data?[index].opoCashGainAfterOrder}\nProfit after order: N/A\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}",
+// =======
+//                               "Order cost: ${numToCurrency(double.parse(((getAllStockOrderListResponse?.data?[index].opoBuyOrderCost))!))}\nProfit after order: N/A\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}",
+// >>>>>>> Saif
                               style: TextStyle(
                                 fontSize: 16,
                               ),
                             )
                           else
                             Text(
-                              "Order return: ${numToCurrency(double.parse((getAllStockOrderListResponse?.data?[index].opoSellOrderReturn)!))}\nProfit after order: ${numToCurrency(double.parse((getAllStockOrderListResponse?.data?[index].opoSellRemainingCash)!))}\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoSellTicketNum}",
+// <<<<<<< main
+//                               "Order return: ${getAllStockOrderListResponse?.data?[index].opoCashGainAfterOrder}\nProfit after order: ${getAllStockOrderListResponse?.data?[index].opoSellRemainingCash}\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoSellTicketNum}",
+// =======
+//                               "Order return: ${numToCurrency(double.parse((getAllStockOrderListResponse?.data?[index].opoSellOrderReturn)!))}\nProfit after order: ${numToCurrency(double.parse((getAllStockOrderListResponse?.data?[index].opoSellRemainingCash)!))}\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoSellTicketNum}",
+// >>>>>>> Saif
                               style: TextStyle(
                                 fontSize: 16,
                               ),

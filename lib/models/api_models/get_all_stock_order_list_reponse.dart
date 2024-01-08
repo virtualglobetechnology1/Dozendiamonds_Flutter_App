@@ -9,7 +9,7 @@ class GetAllStockOrderListResponse {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(Data.fromJson(v));
+        data!.add(new Data.fromJson(v));
       });
     }
     status = json['status'];
@@ -17,12 +17,12 @@ class GetAllStockOrderListResponse {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
+    final Map<String, dynamic> data = new Map<String, dynamic>();
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
-    data['status'] = status;
-    data['msg'] = msg;
+    data['status'] = this.status;
+    data['msg'] = this.msg;
     return data;
   }
 }
@@ -34,20 +34,23 @@ class Data {
   String? opoBuyLadderName;
   int? userId;
   String? opoBuyEntry;
-  String? opoBuyOrderCost;
+  String? opoCashGainAfterOrder;
   String? opoBuyRemainingCash;
   String? opoBuyStepSize;
   String? opoBuyTicketNum;
   int? opoDefBuyQty;
+  bool? isReplicatedOpo;
+  int? isDeleted;
+  int? ladId;
   String? createdAt;
   String? updatedAt;
   String? orderType;
+  int? time;
   int? opoSellId;
   int? opoSellUnit;
   String? opoSellStockName;
   String? opoSellLadName;
   String? opoSellEntry;
-  String? opoSellOrderReturn;
   String? opoSellRemainingCash;
   String? opoSellStepSize;
   String? opoSellTicketNum;
@@ -60,20 +63,23 @@ class Data {
       this.opoBuyLadderName,
       this.userId,
       this.opoBuyEntry,
-      this.opoBuyOrderCost,
+      this.opoCashGainAfterOrder,
       this.opoBuyRemainingCash,
       this.opoBuyStepSize,
       this.opoBuyTicketNum,
       this.opoDefBuyQty,
+      this.isReplicatedOpo,
+      this.isDeleted,
+      this.ladId,
       this.createdAt,
       this.updatedAt,
       this.orderType,
+      this.time,
       this.opoSellId,
       this.opoSellUnit,
       this.opoSellStockName,
       this.opoSellLadName,
       this.opoSellEntry,
-      this.opoSellOrderReturn,
       this.opoSellRemainingCash,
       this.opoSellStepSize,
       this.opoSellTicketNum,
@@ -86,20 +92,23 @@ class Data {
     opoBuyLadderName = json['opo_buy_ladder_name'];
     userId = json['user_id'];
     opoBuyEntry = json['opo_buy_entry'];
-    opoBuyOrderCost = json['opo_buy_order_cost'];
+    opoCashGainAfterOrder = json['opo_cash_gain_after_order'];
     opoBuyRemainingCash = json['opo_buy_remaining_cash'];
     opoBuyStepSize = json['opo_buy_step_size'];
     opoBuyTicketNum = json['opo_buy_ticket_num'];
     opoDefBuyQty = json['opo_def_buy_qty'];
+    isReplicatedOpo = json['is_replicated_opo'];
+    isDeleted = json['is_deleted'];
+    ladId = json['lad_id'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     orderType = json['order_type'];
+    time = json['time'];
     opoSellId = json['opo_sell_id'];
     opoSellUnit = json['opo_sell_unit'];
     opoSellStockName = json['opo_sell_stock_name'];
     opoSellLadName = json['opo_sell_lad_name'];
     opoSellEntry = json['opo_sell_entry'];
-    opoSellOrderReturn = json['opo_sell_order_return'];
     opoSellRemainingCash = json['opo_sell_remaining_cash'];
     opoSellStepSize = json['opo_sell_step_size'];
     opoSellTicketNum = json['opo_sell_ticket_num'];
@@ -107,31 +116,34 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['opo_buy_id'] = opoBuyId;
-    data['opo_buy_unit'] = opoBuyUnit;
-    data['opo_buy_stock_name'] = opoBuyStockName;
-    data['opo_buy_ladder_name'] = opoBuyLadderName;
-    data['user_id'] = userId;
-    data['opo_buy_entry'] = opoBuyEntry;
-    data['opo_buy_order_cost'] = opoBuyOrderCost;
-    data['opo_buy_remaining_cash'] = opoBuyRemainingCash;
-    data['opo_buy_step_size'] = opoBuyStepSize;
-    data['opo_buy_ticket_num'] = opoBuyTicketNum;
-    data['opo_def_buy_qty'] = opoDefBuyQty;
-    data['createdAt'] = createdAt;
-    data['updatedAt'] = updatedAt;
-    data['order_type'] = orderType;
-    data['opo_sell_id'] = opoSellId;
-    data['opo_sell_unit'] = opoSellUnit;
-    data['opo_sell_stock_name'] = opoSellStockName;
-    data['opo_sell_lad_name'] = opoSellLadName;
-    data['opo_sell_entry'] = opoSellEntry;
-    data['opo_sell_order_return'] = opoSellOrderReturn;
-    data['opo_sell_remaining_cash'] = opoSellRemainingCash;
-    data['opo_sell_step_size'] = opoSellStepSize;
-    data['opo_sell_ticket_num'] = opoSellTicketNum;
-    data['opo_def_sell_qty'] = opoDefSellQty;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['opo_buy_id'] = this.opoBuyId;
+    data['opo_buy_unit'] = this.opoBuyUnit;
+    data['opo_buy_stock_name'] = this.opoBuyStockName;
+    data['opo_buy_ladder_name'] = this.opoBuyLadderName;
+    data['user_id'] = this.userId;
+    data['opo_buy_entry'] = this.opoBuyEntry;
+    data['opo_cash_gain_after_order'] = this.opoCashGainAfterOrder;
+    data['opo_buy_remaining_cash'] = this.opoBuyRemainingCash;
+    data['opo_buy_step_size'] = this.opoBuyStepSize;
+    data['opo_buy_ticket_num'] = this.opoBuyTicketNum;
+    data['opo_def_buy_qty'] = this.opoDefBuyQty;
+    data['is_replicated_opo'] = this.isReplicatedOpo;
+    data['is_deleted'] = this.isDeleted;
+    data['lad_id'] = this.ladId;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
+    data['order_type'] = this.orderType;
+    data['time'] = this.time;
+    data['opo_sell_id'] = this.opoSellId;
+    data['opo_sell_unit'] = this.opoSellUnit;
+    data['opo_sell_stock_name'] = this.opoSellStockName;
+    data['opo_sell_lad_name'] = this.opoSellLadName;
+    data['opo_sell_entry'] = this.opoSellEntry;
+    data['opo_sell_remaining_cash'] = this.opoSellRemainingCash;
+    data['opo_sell_step_size'] = this.opoSellStepSize;
+    data['opo_sell_ticket_num'] = this.opoSellTicketNum;
+    data['opo_def_sell_qty'] = this.opoDefSellQty;
     return data;
   }
 }
