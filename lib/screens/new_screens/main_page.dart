@@ -464,7 +464,7 @@ class _MainPageState extends State<MainPage>
                   ladderListData.add(LadderListModel(
                     initialPurchasePrice: j.ladInitialPurchasePrice ?? 0.0,
                     ladCostForAllStock: j.ladCostForAllStock ?? 0.0,
-                    ladCostForNewStock: j.ladCostForNewStock ?? 0.0,
+                    ladCashGainForNewStock: j.ladCashGainForNewStock ?? 0.0,
                     ladName: j.ladLadderName.toString(),
                     ladStockName: j.ladStockName.toString(),
                     stockBoughtAfterInitialPurchase:
@@ -476,13 +476,13 @@ class _MainPageState extends State<MainPage>
                         : "Active Ladder",
                     subTitle: j.ladLadderName.toString(),
                     trailingcolor: Colors.green,
-                    allocatedCash: j.ladAllowcatedCash ?? 0.0,
-                    cashForladder: j.ladCash ?? 0.0,
+                    allocatedCash: j.ladAvailableCash ?? 0.0,
+                    cashForladder: j.ladCashNeeded ?? 0.0,
                     currentPrice: j.ladInitialPurchasePrice ?? 0.0,
                     defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
                     iBq: j.ladInitialBuyQuantity ?? 0,
-                    initialPurchaseCost: j.ladInitialPurchaseCost ?? 0.0,
-                    maxPurchaseCost: j.ladMaxPurchaseCost ?? 0.0,
+                    initialPurchaseCost: j.ladCashGainForInitialPurchase ?? 0.0,
+                    maxPurchaseCost: j.ladMaxPurchaseCashGain ?? 0.0,
                     minimumPrice: j.ladMinimumPrice ?? 0.0,
                     targetPrice: j.ladTargetPrice ?? 0.0,
                     stepSize: j.ladStepSize ?? 0.0,
@@ -490,8 +490,8 @@ class _MainPageState extends State<MainPage>
                     isVisible: false,
                     marketOrder: j.ladMarketOrder ?? false,
                     tradePrice: j.ladInitialPurchasePrice ?? 0.0,
-                    ladCashSpent: j.ladCashSpent ?? "",
-                    ladCashSpentFrom: j.ladCashSpentFrom ?? "",
+                    ladCashNeededSpent: j.ladCashNeededSpent ?? "",
+                    ladCashNeededSpentFrom: j.ladCashNeededSpentFrom ?? "",
                   ));
                 }
               }
@@ -525,7 +525,7 @@ class _MainPageState extends State<MainPage>
                   ladderListData.add(LadderListModel(
                     initialPurchasePrice: j.ladInitialPurchasePrice ?? 0.0,
                     ladCostForAllStock: j.ladCostForAllStock ?? 0.0,
-                    ladCostForNewStock: j.ladCostForNewStock ?? 0.0,
+                    ladCashGainForNewStock: j.ladCashGainForNewStock ?? 0.0,
                     ladName: j.ladLadderName.toString(),
                     ladStockName: j.ladStockName.toString(),
                     stockBoughtAfterInitialPurchase:
@@ -537,13 +537,13 @@ class _MainPageState extends State<MainPage>
                         : "Active Ladder",
                     subTitle: j.ladLadderName.toString(),
                     trailingcolor: Colors.green,
-                    allocatedCash: j.ladAllowcatedCash ?? 0.0,
-                    cashForladder: j.ladCash ?? 0.0,
+                    allocatedCash: j.ladAvailableCash ?? 0.0,
+                    cashForladder: j.ladCashNeeded ?? 0.0,
                     currentPrice: j.ladInitialPurchasePrice ?? 0.0,
                     defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
                     iBq: j.ladInitialBuyQuantity ?? 0,
-                    initialPurchaseCost: j.ladInitialPurchaseCost ?? 0.0,
-                    maxPurchaseCost: j.ladMaxPurchaseCost ?? 0.0,
+                    initialPurchaseCost: j.ladCashGainForInitialPurchase ?? 0.0,
+                    maxPurchaseCost: j.ladMaxPurchaseCashGain ?? 0.0,
                     minimumPrice: j.ladMinimumPrice ?? 0.0,
                     targetPrice: j.ladTargetPrice ?? 0.0,
                     stepSize: j.ladStepSize ?? 0.0,
@@ -551,8 +551,8 @@ class _MainPageState extends State<MainPage>
                     isVisible: false,
                     marketOrder: j.ladMarketOrder ?? false,
                     tradePrice: j.ladInitialPurchasePrice ?? 0.0,
-                    ladCashSpent: j.ladCashSpent ?? "",
-                    ladCashSpentFrom: j.ladCashSpentFrom ?? "",
+                    ladCashNeededSpent: j.ladCashNeededSpent ?? "",
+                    ladCashNeededSpentFrom: j.ladCashNeededSpentFrom ?? "",
                   ));
                 }
               }
@@ -599,7 +599,7 @@ class _MainPageState extends State<MainPage>
               ladderListData.add(LadderListModel(
                 initialPurchasePrice: j.ladInitialPurchasePrice ?? 0.0,
                 ladCostForAllStock: j.ladCostForAllStock ?? 0.0,
-                ladCostForNewStock: j.ladCostForNewStock ?? 0.0,
+                ladCashGainForNewStock: j.ladCashGainForNewStock ?? 0.0,
                 ladName: j.ladLadderName.toString(),
                 ladStockName: j.ladStockName.toString(),
                 stockBoughtAfterInitialPurchase:
@@ -611,13 +611,13 @@ class _MainPageState extends State<MainPage>
                     : "Active Ladder",
                 subTitle: j.ladLadderName.toString(),
                 trailingcolor: Colors.green,
-                allocatedCash: j.ladAllowcatedCash ?? 0.0,
-                cashForladder: j.ladCash ?? 0.0,
+                allocatedCash: j.ladAvailableCash ?? 0.0,
+                cashForladder: j.ladCashNeeded ?? 0.0,
                 currentPrice: j.ladInitialPurchasePrice ?? 0.0,
                 defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
                 iBq: j.ladInitialBuyQuantity ?? 0,
-                initialPurchaseCost: j.ladInitialPurchaseCost ?? 0.0,
-                maxPurchaseCost: j.ladMaxPurchaseCost ?? 0.0,
+                initialPurchaseCost: j.ladCashGainForInitialPurchase ?? 0.0,
+                maxPurchaseCost: j.ladMaxPurchaseCashGain ?? 0.0,
                 minimumPrice: j.ladMinimumPrice ?? 0.0,
                 targetPrice: j.ladTargetPrice ?? 0.0,
                 stepSize: j.ladStepSize ?? 0.0,
@@ -625,8 +625,8 @@ class _MainPageState extends State<MainPage>
                 isVisible: false,
                 marketOrder: j.ladMarketOrder ?? false,
                 tradePrice: j.ladInitialPurchasePrice ?? 0.0,
-                ladCashSpent: j.ladCashSpent ?? "",
-                ladCashSpentFrom: j.ladCashSpentFrom ?? "",
+                ladCashNeededSpent: j.ladCashNeededSpent ?? "",
+                ladCashNeededSpentFrom: j.ladCashNeededSpentFrom ?? "",
               ));
             }
           }

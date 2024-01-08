@@ -39,21 +39,22 @@ class Data {
   String? ladTargetPrice;
   int? ladDefaultBuySellQuantity;
   bool? ladMarketOrder;
-  String? ladCash;
-  String? ladMaxPurchaseCost;
-  String? ladAllowcatedCash;
-  String? ladAlwCash;
-  String? ladStocksBoughtAfterInitalPurchase;
-  String? ladCostForNewStock;
-  String? ladCostForAllStock;
-  String? ladInitialPurchaseCost;
-  int? ladStepSize;
+  String? ladCashNeeded;
+  String? ladMaxPurchaseCashGain;
+  String? ladAvailableCash;
+  String? ladCashInitialAllocated;
+  int? ladStocksBoughtAfterInitalPurchase;
+  String? ladCashGainForNewStock;
+  String? ladCashGainForAllStock;
+  String? ladCashGainForInitialPurchase;
+  String? ladStepSize;
   bool? ladReinvestProfit;
   bool? ladTradingStatus;
   String? ladCreatedAt;
   bool? ladderExist;
   bool? isNewLadder;
   String? currentPrice;
+  int? isDeleted;
   String? createdAt;
   String? updatedAt;
 
@@ -69,14 +70,14 @@ class Data {
       this.ladTargetPrice,
       this.ladDefaultBuySellQuantity,
       this.ladMarketOrder,
-      this.ladCash,
-      this.ladMaxPurchaseCost,
-      this.ladAllowcatedCash,
-      this.ladAlwCash,
+      this.ladCashNeeded,
+      this.ladMaxPurchaseCashGain,
+      this.ladAvailableCash,
+      this.ladCashInitialAllocated,
       this.ladStocksBoughtAfterInitalPurchase,
-      this.ladCostForNewStock,
-      this.ladCostForAllStock,
-      this.ladInitialPurchaseCost,
+      this.ladCashGainForNewStock,
+      this.ladCashGainForAllStock,
+      this.ladCashGainForInitialPurchase,
       this.ladStepSize,
       this.ladReinvestProfit,
       this.ladTradingStatus,
@@ -84,6 +85,7 @@ class Data {
       this.ladderExist,
       this.isNewLadder,
       this.currentPrice,
+      this.isDeleted,
       this.createdAt,
       this.updatedAt});
 
@@ -99,15 +101,15 @@ class Data {
     ladTargetPrice = json['lad_target_price'];
     ladDefaultBuySellQuantity = json['lad_default_buy_sell_quantity'];
     ladMarketOrder = json['lad_market_order'];
-    ladCash = json['lad_cash'];
-    ladMaxPurchaseCost = json['lad_max_purchase_cost'];
-    ladAllowcatedCash = json['lad_allowcated_cash'];
-    ladAlwCash = json['lad_alw_cash'];
+    ladCashNeeded = json['lad_cash_needed'];
+    ladMaxPurchaseCashGain = json['lad_max_purchase_cash_gain'];
+    ladAvailableCash = json['lad_available_cash'];
+    ladCashInitialAllocated = json['lad_cash_initial_allocated'];
     ladStocksBoughtAfterInitalPurchase =
         json['lad_stocks_bought_after_inital_purchase'];
-    ladCostForNewStock = json['lad_cost_for_new_stock'];
-    ladCostForAllStock = json['lad_cost_for_all_stock'];
-    ladInitialPurchaseCost = json['lad_initial_purchase_cost'];
+    ladCashGainForNewStock = json['lad_cash_gain_for_new_stock'];
+    ladCashGainForAllStock = json['lad_cash_gain_for_all_stock'];
+    ladCashGainForInitialPurchase = json['lad_cash_gain_for_initial_purchase'];
     ladStepSize = json['lad_step_size'];
     ladReinvestProfit = json['lad_reinvest_profit'];
     ladTradingStatus = json['lad_trading_status'];
@@ -115,6 +117,7 @@ class Data {
     ladderExist = json['ladderExist'];
     isNewLadder = json['is_new_ladder'];
     currentPrice = json['current_price'];
+    isDeleted = json['is_deleted'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
   }
@@ -132,15 +135,16 @@ class Data {
     data['lad_target_price'] = this.ladTargetPrice;
     data['lad_default_buy_sell_quantity'] = this.ladDefaultBuySellQuantity;
     data['lad_market_order'] = this.ladMarketOrder;
-    data['lad_cash'] = this.ladCash;
-    data['lad_max_purchase_cost'] = this.ladMaxPurchaseCost;
-    data['lad_allowcated_cash'] = this.ladAllowcatedCash;
-    data['lad_alw_cash'] = this.ladAlwCash;
+    data['lad_cash_needed'] = this.ladCashNeeded;
+    data['lad_max_purchase_cash_gain'] = this.ladMaxPurchaseCashGain;
+    data['lad_available_cash'] = this.ladAvailableCash;
+    data['lad_cash_initial_allocated'] = this.ladCashInitialAllocated;
     data['lad_stocks_bought_after_inital_purchase'] =
         this.ladStocksBoughtAfterInitalPurchase;
-    data['lad_cost_for_new_stock'] = this.ladCostForNewStock;
-    data['lad_cost_for_all_stock'] = this.ladCostForAllStock;
-    data['lad_initial_purchase_cost'] = this.ladInitialPurchaseCost;
+    data['lad_cash_gain_for_new_stock'] = this.ladCashGainForNewStock;
+    data['lad_cash_gain_for_all_stock'] = this.ladCashGainForAllStock;
+    data['lad_cash_gain_for_initial_purchase'] =
+        this.ladCashGainForInitialPurchase;
     data['lad_step_size'] = this.ladStepSize;
     data['lad_reinvest_profit'] = this.ladReinvestProfit;
     data['lad_trading_status'] = this.ladTradingStatus;
@@ -148,6 +152,7 @@ class Data {
     data['ladderExist'] = this.ladderExist;
     data['is_new_ladder'] = this.isNewLadder;
     data['current_price'] = this.currentPrice;
+    data['is_deleted'] = this.isDeleted;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     return data;

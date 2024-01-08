@@ -66,17 +66,17 @@ class LadderData {
   double? ladMinimumPrice;
   bool? ladMarketOrder;
   String? ladStatus;
-  double? ladCash;
+  double? ladCashNeeded;
   double? ladStepSize;
-  double? ladMaxPurchaseCost;
-  double? ladAllowcatedCash;
+  double? ladMaxPurchaseCashGain;
+  double? ladAvailableCash;
   double? ladStocksBoughtAfterInitalPurchase;
-  double? ladCostForNewStock;
+  double? ladCashGainForNewStock;
   double? ladCostForAllStock;
-  double? ladInitialPurchaseCost;
+  double? ladCashGainForInitialPurchase;
   String? ladCreatedAt;
-  String? ladCashSpent;
-  String? ladCashSpentFrom;
+  String? ladCashNeededSpent;
+  String? ladCashNeededSpentFrom;
   bool? ladReinvestProfit;
 
   LadderData(
@@ -92,18 +92,18 @@ class LadderData {
       this.ladDefaultBuySellQuantity,
       this.ladMinimumPrice,
       this.ladStatus,
-      this.ladCash,
+      this.ladCashNeeded,
       this.ladStepSize,
-      this.ladMaxPurchaseCost,
-      this.ladAllowcatedCash,
+      this.ladMaxPurchaseCashGain,
+      this.ladAvailableCash,
       this.ladStocksBoughtAfterInitalPurchase,
-      this.ladCostForNewStock,
+      this.ladCashGainForNewStock,
       this.ladCostForAllStock,
-      this.ladInitialPurchaseCost,
+      this.ladCashGainForInitialPurchase,
       this.ladCreatedAt,
       this.ladReinvestProfit,
-      this.ladCashSpent,
-      this.ladCashSpentFrom});
+      this.ladCashNeededSpent,
+      this.ladCashNeededSpentFrom});
 
   LadderData.fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
@@ -123,24 +123,24 @@ class LadderData {
     ladMinimumPrice =
         double.tryParse(json['lad_minimum_price'].toString()) ?? 0.0;
     ladStatus = json['lad_status'];
-    ladCash = double.tryParse(json['lad_cash'].toString()) ?? 0.0;
+    ladCashNeeded = double.tryParse(json['lad_cash'].toString()) ?? 0.0;
     ladStepSize = double.tryParse(json['lad_step_size'].toString()) ?? 0.0;
-    ladMaxPurchaseCost =
+    ladMaxPurchaseCashGain =
         double.tryParse(json['lad_max_purchase_cost'].toString()) ?? 0.0;
-    ladAllowcatedCash =
+    ladAvailableCash =
         double.tryParse(json['lad_allowcated_cash'].toString()) ?? 0.0;
     ladStocksBoughtAfterInitalPurchase = double.tryParse(
             json['lad_stocks_bought_after_inital_purchase'].toString()) ??
         0.0;
-    ladCostForNewStock =
+    ladCashGainForNewStock =
         double.tryParse(json['lad_cost_for_new_stock'].toString()) ?? 0.0;
     ladCostForAllStock =
         double.tryParse(json['lad_cost_for_all_stock'].toString()) ?? 0.0;
-    ladInitialPurchaseCost =
+    ladCashGainForInitialPurchase =
         double.tryParse(json['lad_initial_purchase_cost'].toString()) ?? 0.0;
     ladCreatedAt = json['lad_created_at'];
-    ladCashSpentFrom = json['lad_cash_spent_from'];
-    ladCashSpent = json['lad_cash_spent'];
+    ladCashNeededSpentFrom = json['lad_cash_spent_from'];
+    ladCashNeededSpent = json['lad_cash_spent'];
   }
 
   Map<String, dynamic> toJson() {
@@ -157,19 +157,19 @@ class LadderData {
     data['lad_default_buy_sell_quantity'] = ladDefaultBuySellQuantity;
     data['lad_minimum_price'] = ladMinimumPrice;
     data['lad_status'] = ladStatus;
-    data['lad_cash'] = ladCash;
+    data['lad_cash'] = ladCashNeeded;
     data['lad_step_size'] = ladStepSize;
-    data['lad_max_purchase_cost'] = ladMaxPurchaseCost;
-    data['lad_allowcated_cash'] = ladAllowcatedCash;
+    data['lad_max_purchase_cost'] = ladMaxPurchaseCashGain;
+    data['lad_allowcated_cash'] = ladAvailableCash;
     data['lad_stocks_bought_after_inital_purchase'] =
         ladStocksBoughtAfterInitalPurchase;
-    data['lad_cost_for_new_stock'] = ladCostForNewStock;
+    data['lad_cost_for_new_stock'] = ladCashGainForNewStock;
     data['lad_cost_for_all_stock'] = ladCostForAllStock;
-    data['lad_initial_purchase_cost'] = ladInitialPurchaseCost;
+    data['lad_initial_purchase_cost'] = ladCashGainForInitialPurchase;
     data['lad_created_at'] = ladCreatedAt;
     data['lad_reinvest_profit'] = ladReinvestProfit;
-    data['lad_cash_spent_from'] = ladCashSpentFrom;
-    data['ladCashSpent'] = ladCashSpent;
+    data['lad_cash_spent_from'] = ladCashNeededSpentFrom;
+    data['ladCashNeededSpent'] = ladCashNeededSpent;
     return data;
   }
 }

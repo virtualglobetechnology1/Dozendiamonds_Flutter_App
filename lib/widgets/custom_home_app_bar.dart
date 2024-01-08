@@ -143,7 +143,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      height: _isExpanded ? 390 : AppBar().preferredSize.height,
+      height: _isExpanded ? 400 : AppBar().preferredSize.height,
       decoration: BoxDecoration(
         color: _isExpanded ? const Color(0xFF0066C0) : const Color(0xFF15181F),
         borderRadius: const BorderRadius.only(
@@ -183,7 +183,8 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
           _rowElement("Open trades cost", null ?? "0.0", true),
           Divider(
             color: Colors.white,
-            height: 2,
+            thickness: 2,
+            height: 13,
             endIndent: 5,
             indent: 5,
           ),

@@ -34,10 +34,11 @@ class Data {
   String? posLadName;
   int? userId;
   String? posStatus;
+  int? ladId;
   String? createdAt;
   String? updatedAt;
-  int? posTtlPL;
-  int? totalReturn;
+  String? posTtlPL;
+  String? totalReturn;
   String? averagePurchaseCost;
   String? currentPrice;
 
@@ -48,6 +49,7 @@ class Data {
       this.posLadName,
       this.userId,
       this.posStatus,
+      this.ladId,
       this.createdAt,
       this.updatedAt,
       this.posTtlPL,
@@ -62,6 +64,7 @@ class Data {
     posLadName = json['pos_lad_name'];
     userId = json['user_id'];
     posStatus = json['pos_status'];
+    ladId = json['lad_id'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     posTtlPL = json['pos_ttl_p_l'];
@@ -78,6 +81,7 @@ class Data {
     data['pos_lad_name'] = this.posLadName;
     data['user_id'] = this.userId;
     data['pos_status'] = this.posStatus;
+    data['lad_id'] = this.ladId;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     data['pos_ttl_p_l'] = this.posTtlPL;
