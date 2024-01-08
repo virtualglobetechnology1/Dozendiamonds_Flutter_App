@@ -13,7 +13,7 @@ class UpdateLadderRequest {
   double? ladAvailableCash;
   double? ladStocksBoughtAfterInitalPurchase;
   double? ladCashGainForNewStock;
-  double? ladCostForAllStock;
+  double? ladCashGainForAllStock;
   double? ladCashGainForInitialPurchase;
   double? ladStepSize;
   bool? ladReinvestProfit;
@@ -34,7 +34,7 @@ class UpdateLadderRequest {
     this.ladAvailableCash,
     this.ladStocksBoughtAfterInitalPurchase,
     this.ladCashGainForNewStock,
-    this.ladCostForAllStock,
+    this.ladCashGainForAllStock,
     this.ladStepSize,
     this.ladCashGainForInitialPurchase,
     this.ladReinvestProfit,
@@ -59,7 +59,7 @@ class UpdateLadderRequest {
     ladStocksBoughtAfterInitalPurchase =
         json['lad_stocks_bought_after_inital_purchase'];
     ladCashGainForNewStock = json['lad_cost_for_new_stock'];
-    ladCostForAllStock = json['lad_cost_for_all_stock'];
+    ladCashGainForAllStock = json['lad_cash_gain_for_all_stock'];
     ladStepSize = json['lad_step_size'];
     ladCashGainForInitialPurchase = json['lad_initial_purchase_cost'];
   }
@@ -85,7 +85,7 @@ class UpdateLadderRequest {
     data['lad_stocks_bought_after_inital_purchase'] =
         ladStocksBoughtAfterInitalPurchase;
     data['lad_cost_for_new_stock'] = ladCashGainForNewStock;
-    data['lad_cost_for_all_stock'] = ladCostForAllStock;
+    data['lad_cash_gain_for_all_stock'] = ladCashGainForAllStock;
     return data;
   }
 }
