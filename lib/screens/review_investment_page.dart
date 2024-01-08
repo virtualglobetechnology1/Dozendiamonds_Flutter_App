@@ -1,7 +1,9 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
+import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_request.dart';
 import 'package:dozen_diamond/models/api_models/get_user_remaining_amount_request.dart';
 import 'package:dozen_diamond/models/api_models/update_stock_allocated_amount_request.dart';
+import 'package:dozen_diamond/screens/addFunds.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
 import 'package:dozen_diamond/widgets/review_allocate_amount_warning_dialog.dart';
 import 'package:flutter/material.dart';
@@ -100,7 +102,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                 TextEditingController allocatedAmountController =
                     new TextEditingController();
                 allocatedAmountController.text =
-                    res.data![i].allocatedAmount!.toString();
+                    numToComma(res.data![i].allocatedAmount!).toString();
                 stockAmountController.add(allocatedAmountController);
                 focusNodes.add(FocusNode());
                 _stockLister.add(
@@ -172,11 +174,11 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                     ),
                   ),
                   SizedBox(
-                    width: 5,
+                    width: 2.5,
                   ),
                   Flexible(
                     child: Text(
-                      remainingAmount,
+                      numToComma(double.parse(remainingAmount)),
                       style: const TextStyle(
                         fontSize: 16,
                       ),
@@ -266,19 +268,42 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                     child: TextFormField(
                       controller: stockAmountController[index],
                       keyboardType: TextInputType.number,
+                      inputFormatters: <TextInputFormatter>[
+                        FilteringTextInputFormatter.allow(
+                          RegExp(r'^[0-9,\.]+$'),
+                        ),
+                        NumberToCurrencyFormatter()
+                      ],
                       validator: (value) {
                         RegExp regex = RegExp(r'(\..*){2,}');
-                        if (value == null || value.isEmpty) {
-                          return 'Please enter valid value';
-                        } else if (regex.hasMatch(value)) {
-                          return 'More than one "." not allowed';
-                        } else if (RegExp(r'\.').hasMatch(value) &&
-                            !RegExp(r'\.\d+').hasMatch(value)) {
-                          return "Please enter valid value";
+
+                        if (value != null || value!.isNotEmpty) {
+                          if (regex.hasMatch(value)) {
+                            return 'More than one "." not allowed';
+                          } else if (RegExp(r'\.').hasMatch(value) &&
+                              !RegExp(r'\.\d+').hasMatch(value)) {
+                            return "Please enter valid value";
+                          } else if (RegExp(r'^0+$').hasMatch(value)) {
+                            return "Please enter value greater than zero";
+                          } else {
+                            return null;
+                          }
                         } else {
                           return null;
                         }
                       },
+                      //   RegExp regex = RegExp(r'(\..*){2,}');
+                      //   if (value == null || value.isEmpty) {
+                      //     return 'Please enter valid value';
+                      //   } else if (regex.hasMatch(value)) {
+                      //     return 'More than one "." not allowed';
+                      //   } else if (RegExp(r'\.').hasMatch(value) &&
+                      //       !RegExp(r'\.\d+').hasMatch(value)) {
+                      //     return "Please enter valid value";
+                      //   } else {
+                      //     return null;
+                      //   }
+                      // },
                       onEditingComplete: () {
                         if (amountExceedingTotalCash) {
                           showDialog(
@@ -293,16 +318,16 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                       focusNode: focusNodes[index],
                       enabled: !fetchingTotalCashAvailable,
                       autovalidateMode: AutovalidateMode.onUserInteraction,
-                      inputFormatters: <TextInputFormatter>[
-                        FilteringTextInputFormatter.allow(
-                            RegExp(r'^[0-9\.]+$')),
-                      ],
                       readOnly: fetchingTotalCashAvailable,
                       onChanged: (String value) {
                         double sum = 0;
+                        // String? formattedAmount = "";
+                        // formattedAmount = value.replaceAll(',', '');
                         for (int i = 0; i < stockAmountController.length; i++) {
                           sum += stockAmountController[i].text.length > 0
-                              ? double.parse(stockAmountController[i].text)
+                              ? double.parse(stockAmountController[i]
+                                  .text
+                                  .replaceAll(',', ''))
                               : 0;
                         }
                         this.remainingAmount = totalAllocatedAmount - sum >= 0
