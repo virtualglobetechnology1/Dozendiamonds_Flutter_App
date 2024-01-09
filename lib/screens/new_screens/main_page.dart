@@ -86,7 +86,7 @@ class _MainPageState extends State<MainPage>
 
   List<String> activeLadderTickers = ["Select ticker"];
   String? selectedTickerSimulation;
-
+  bool singleLadderActive = true;
   bool activeLadderListLoading = true;
 
   late final MainPageModels data;
@@ -112,6 +112,16 @@ class _MainPageState extends State<MainPage>
     super.initState();
     _tabController =
         TabController(length: 5, vsync: this, initialIndex: widget.goToIndex);
+    ApiDataProvider()
+        .startTrading(
+      StartTradingRequest(
+        actTradingStatus: true,
+      ),
+    )
+        .then((res) {
+      singleLadderActive = res!.status!;
+    });
+    print(singleLadderActive);
     selectedTickerSimulation = activeLadderTickers[0];
     getActiveLadderTickers();
     _toggleController.addListener(
@@ -1742,6 +1752,22 @@ class _MainPageState extends State<MainPage>
                             child: Column(
                               children: [
                                 Container(
+                                  margin: EdgeInsets.only(right: 15),
+                                  child: ladderlist.isEmpty
+                                      ? SizedBox()
+                                      : ElevatedButton(
+                                          onPressed: singleLadderActive
+                                              ? null
+                                              : () {
+                                                  tradingStatusDialog(
+                                                      "Do you really want to activate all the ladders?");
+                                                },
+                                          child: singleLadderActive
+                                              ? Text("Deactivate all Lad.")
+                                              : Text("Activate all Lad.")),
+                                  decoration: BoxDecoration(),
+                                ),
+                                Container(
                                   margin: const EdgeInsets.only(right: 20),
                                   child: Align(
                                     alignment: Alignment.topRight,
@@ -1833,9 +1859,10 @@ class _MainPageState extends State<MainPage>
                                                         }
                                                       });
                                                     },
-                                                    child: const Text(
+                                                    child: Text(
                                                       "Start Trading",
                                                     ),
+                                                    // Icon(Icons.lock),
                                                   ),
                                   ),
                                 ),

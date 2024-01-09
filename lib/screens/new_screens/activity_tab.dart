@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
+import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -80,7 +81,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Target Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.targetPrice} \nInitial Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.initialPurchasePrice} \nMinimum Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.minimumPrice} \nStep Size: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.stepSize}"
+              "Target Price: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.targetPrice)} \nInitial Purchase Price: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.initialPurchasePrice)} \nMinimum Purchase Price: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.minimumPrice)} \nStep Size: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.stepSize}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -140,7 +141,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Target Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.targetPrice}\nMinimum Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.minimumPrice}\nStep Size: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.stepSize}"
+              "Target Price: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.targetPrice)}\nMinimum Purchase Price: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.minimumPrice)}\nStep Size: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.stepSize}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -176,7 +177,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Target Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.targetPrice} \nMinimum Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.minimumPrice} \nStep Size: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.stepSize}"
+              "Target Price: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.targetPrice)} \nMinimum Purchase Price: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.minimumPrice)} \nStep Size: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.stepSize}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -211,7 +212,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}\nTrade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice} \nBuy Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}"
+              "${getUserNewActivityResponse?.data?[index].actMessageTitle}\nTrade Execution Price: ${numToComma(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice)} \nBuy Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -246,7 +247,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}\nClosing Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.currentPrice} \nTotal Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalQuantity}\nTotal Return: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalReturn}"
+              "${getUserNewActivityResponse?.data?[index].actMessageTitle}\nClosing Price: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.currentPrice)} \nTotal Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalQuantity}\nTotal Return: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalReturn)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -308,7 +309,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Current Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.currentPrice} \nSell Entry: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.sellEntry}\nBuy Entry: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyEntry}"
+              "Current Price: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.currentPrice)} \nSell Entry: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.sellEntry)}\nBuy Entry: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyEntry)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -344,7 +345,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Trade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice}\nBuy Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}\nTicket# : ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
+              "Trade Execution Price: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice)}\nBuy Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}\nTicket# : ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -488,7 +489,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Quantity sold: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle!.totalQuantity} units"
+              "Quantity sold: ${numToComma(getUserNewActivityResponse?.data?[index].actMessageSubtitle!.totalQuantity)} units"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -497,7 +498,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Sell execution price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle!.currentPrice}"
+              "Sell execution price: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle!.currentPrice)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -542,7 +543,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Trade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice}\nSell Qty: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.sellQuantity}"
+              "Trade Execution Price: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice)}\nSell Qty: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.sellQuantity}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -561,7 +562,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     children: [
                   TextSpan(
                     text:
-                        " +${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.profit}",
+                        " +${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.profit)}",
                     style: TextStyle(
                       color: Colors.green,
                     ),
@@ -604,7 +605,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Trade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice}\nSell Qty: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}\nTicket#:${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
+              "Trade Execution Price: ${numToCurrency(getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice)}\nSell Qty: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}\nTicket#:${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
