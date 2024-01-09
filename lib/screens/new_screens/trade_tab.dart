@@ -530,7 +530,7 @@ class _TradesTabState extends State<TradesTab> {
                                                     textAlign: TextAlign.end,
                                                     text: TextSpan(
                                                         text:
-                                                            "${double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway!) * (getAllExecutedTradeListResponse!.data![index].tradeUnit!).toDouble()}",
+                                                            "${(double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway!) * (getAllExecutedTradeListResponse!.data![index].tradeUnit!).toDouble()).toStringAsFixed(2)}",
                                                         style: TextStyle(
                                                           color: double.parse(getAllExecutedTradeListResponse!
                                                                       .data![
