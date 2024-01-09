@@ -83,45 +83,37 @@ class _LadderTabState extends State<LadderTab> {
             for (var j in i.ladderData!) {
               setState(() {
                 ladderListData.add(LadderListModel(
-                    initialPurchasePrice:
-                        double.tryParse(j.initialPurchasePrice ?? "0.0") ?? 0.0,
-                    ladCostForAllStock:
-                        double.tryParse(j.ladCashGainForAllStock ?? "0.0") ??
-                            0.0,
-                    ladCashGainForNewStock:
-                        double.tryParse(j.ladCashGainForNewStock ?? "0.0") ??
-                            0.0,
-                    ladName: j.ladLadderName.toString(),
-                    ladStockName: j.ladStockName.toString(),
-                    stockBoughtAfterInitialPurchase:
-                        j.ladStocksBoughtAfterInitalPurchase ?? 0,
-                    ladderId: j.ladId ?? 0,
-                    title: j.ladStockName.toString(),
-                    status: j.ladStatus.toString() == "INACTIVE"
-                        ? "Inactive Ladder"
-                        : "Active Ladder",
-                    subTitle: j.ladLadderName.toString(),
-                    trailingcolor: Colors.green,
-                    ladCashInitialAllocated:
-                        double.tryParse(j.ladCashInitialAllocated ?? "0.0") ??
-                            0.0,
-                    currentPrice:
-                        double.tryParse(j.currentPrice ?? "0.0") ?? 0.0,
-                    defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
-                    iBq: j.ladInitialBuyQuantity ?? 0,
-                    ladMaxPurchaseCashGain:
-                        double.tryParse(j.ladMaxPurchaseCashGain ?? "0.0") ??
-                            0.0,
-                    minimumPrice:
-                        double.tryParse(j.ladMinimumPrice ?? "0.0") ?? 0.0,
-                    targetPrice:
-                        double.tryParse(j.ladTargetPrice ?? "0.0") ?? 0.0,
-                    stepSize: double.tryParse(j.ladStepSize ?? "0.0") ?? 0.0,
-                    reinvestProfit: j.ladReinvestProfit ?? false,
-                    isVisible: false,
-                    marketOrder: j.ladMarketOrder ?? false,
-                    ladCashNeeded: j.ladCashNeeded ?? "",
-                    ladCashAllocated: j.ladCashAllocated));
+                  initialPurchasePrice: j.ladInitialPurchasePrice ?? 0.0,
+                  ladCostForAllStock: j.ladCostForAllStock ?? 0.0,
+                  ladCashGainForNewStock: j.ladCashGainForNewStock ?? 0.0,
+                  ladName: j.ladLadderName.toString(),
+                  ladStockName: j.ladStockName.toString(),
+                  stockBoughtAfterInitialPurchase:
+                      j.ladStocksBoughtAfterInitalPurchase ?? 0.0,
+                  ladderId: j.ladId ?? 0,
+                  title: j.ladStockName.toString(),
+                  status: j.ladStatus.toString() == "INACTIVE"
+                      ? "Inactive Ladder"
+                      : "Active Ladder",
+                  subTitle: j.ladLadderName.toString(),
+                  trailingcolor: Colors.green,
+                  allocatedCash: j.ladAvailableCash ?? 0.0,
+                  cashForladder: j.ladCashNeeded ?? 0.0,
+                  currentPrice: j.ladInitialPurchasePrice ?? 0.0,
+                  defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
+                  iBq: j.ladInitialBuyQuantity ?? 0,
+                  initialPurchaseCost: j.ladCashGainForInitialPurchase ?? 0.0,
+                  maxPurchaseCost: j.ladMaxPurchaseCashGain ?? 0.0,
+                  minimumPrice: j.ladMinimumPrice ?? 0.0,
+                  targetPrice: j.ladTargetPrice ?? 0.0,
+                  stepSize: j.ladStepSize ?? 0.0,
+                  reinvestProfit: j.ladReinvestProfit ?? false,
+                  isVisible: false,
+                  marketOrder: j.ladMarketOrder ?? false,
+                  tradePrice: j.ladInitialPurchasePrice ?? 0.0,
+                  ladCashNeededSpent: j.ladCashNeededSpent ?? "",
+                  ladCashNeededSpentFrom: j.ladCashNeededSpentFrom ?? "",
+                ));
               });
             }
           }
@@ -160,39 +152,37 @@ class _LadderTabState extends State<LadderTab> {
         if (i.ladderData != null) {
           for (var j in i.ladderData!) {
             ladderListData.add(LadderListModel(
-                initialPurchasePrice:
-                    double.tryParse(j.initialPurchasePrice ?? "0.0") ?? 0.0,
-                ladCostForAllStock:
-                    double.tryParse(j.ladCashGainForAllStock ?? "0.0") ?? 0.0,
-                ladCashGainForNewStock:
-                    double.tryParse(j.ladCashGainForNewStock ?? "0.0") ?? 0.0,
-                ladName: j.ladLadderName.toString(),
-                ladStockName: j.ladStockName.toString(),
-                stockBoughtAfterInitialPurchase:
-                    j.ladStocksBoughtAfterInitalPurchase ?? 0,
-                ladderId: j.ladId ?? 0,
-                title: j.ladStockName.toString(),
-                status: j.ladStatus.toString() == "INACTIVE"
-                    ? "Inactive Ladder"
-                    : "Active Ladder",
-                subTitle: j.ladLadderName.toString(),
-                trailingcolor: Colors.green,
-                ladCashInitialAllocated:
-                    double.tryParse(j.ladCashInitialAllocated ?? "0.0") ?? 0.0,
-                currentPrice: double.tryParse(j.currentPrice ?? "0.0") ?? 0.0,
-                defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
-                iBq: j.ladInitialBuyQuantity ?? 0,
-                ladMaxPurchaseCashGain:
-                    double.tryParse(j.ladMaxPurchaseCashGain ?? "0.0") ?? 0.0,
-                minimumPrice:
-                    double.tryParse(j.ladMinimumPrice ?? "0.0") ?? 0.0,
-                targetPrice: double.tryParse(j.ladTargetPrice ?? "0.0") ?? 0.0,
-                stepSize: double.tryParse(j.ladStepSize ?? "0.0") ?? 0.0,
-                reinvestProfit: j.ladReinvestProfit ?? false,
-                isVisible: false,
-                marketOrder: j.ladMarketOrder ?? false,
-                ladCashNeeded: j.ladCashNeeded ?? "",
-                ladCashAllocated: j.ladCashAllocated));
+              initialPurchasePrice: j.ladInitialPurchasePrice ?? 0.0,
+              ladCostForAllStock: j.ladCostForAllStock ?? 0.0,
+              ladCashGainForNewStock: j.ladCashGainForNewStock ?? 0.0,
+              ladName: j.ladLadderName.toString(),
+              ladStockName: j.ladStockName.toString(),
+              stockBoughtAfterInitialPurchase:
+                  j.ladStocksBoughtAfterInitalPurchase ?? 0.0,
+              ladderId: j.ladId ?? 0,
+              title: j.ladStockName.toString(),
+              status: j.ladStatus.toString() == "INACTIVE"
+                  ? "Inactive Ladder"
+                  : "Active Ladder",
+              subTitle: j.ladLadderName.toString(),
+              trailingcolor: Colors.green,
+              allocatedCash: j.ladAvailableCash ?? 0.0,
+              cashForladder: j.ladCashNeeded ?? 0.0,
+              currentPrice: j.ladInitialPurchasePrice ?? 0.0,
+              defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
+              iBq: j.ladInitialBuyQuantity ?? 0,
+              initialPurchaseCost: j.ladCashGainForInitialPurchase ?? 0.0,
+              maxPurchaseCost: j.ladMaxPurchaseCashGain ?? 0.0,
+              minimumPrice: j.ladMinimumPrice ?? 0.0,
+              targetPrice: j.ladTargetPrice ?? 0.0,
+              stepSize: j.ladStepSize ?? 0.0,
+              reinvestProfit: j.ladReinvestProfit ?? false,
+              isVisible: false,
+              marketOrder: j.ladMarketOrder ?? false,
+              tradePrice: j.ladInitialPurchasePrice ?? 0.0,
+              ladCashNeededSpent: j.ladCashNeededSpent ?? "",
+              ladCashNeededSpentFrom: j.ladCashNeededSpentFrom ?? "",
+            ));
           }
         }
         if (mounted) {
@@ -294,7 +284,7 @@ class _LadderTabState extends State<LadderTab> {
                                     .defaultBuySellQty,
                             allocatedCash:
                                 ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
-                                    .ladCashInitialAllocated,
+                                    .allocatedCash,
                             stockName: ((widget.ladderlist[index]["Data"] as List)[i]
                                     as LadderListModel)
                                 .ladStockName,
@@ -587,15 +577,6 @@ class _LadderTabState extends State<LadderTab> {
                                             //   ),
 
                                             alignment: Alignment.topLeft,
-// <<<<<<< main
-//                                             child: Text(
-//                                               "Cash spent/allocated: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeeded}/${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashAllocated}",
-//                                               style: const TextStyle(
-//                                                 fontSize: 16,
-//                                                 color: Colors.white,
-//                                                 fontWeight: FontWeight.normal,
-//                                               ),
-// =======
                                             child: Row(
                                               mainAxisAlignment:
                                                   MainAxisAlignment
@@ -611,7 +592,7 @@ class _LadderTabState extends State<LadderTab> {
                                                   ),
                                                 ),
                                                 Text(
-                                                  "${numToCurrency(double.parse((((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeeded!)))}/${numToCurrency(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashAllocated)}",
+                                                  "${numToCurrency(double.parse((((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeededSpent!)))}/${numToCurrency(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).allocatedCash)}",
                                                   style: TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.green,
@@ -621,7 +602,6 @@ class _LadderTabState extends State<LadderTab> {
                                                 )
                                               ],
 // >>>>>>> Saif
-
                                             ),
                                           ),
                                           // Container(
