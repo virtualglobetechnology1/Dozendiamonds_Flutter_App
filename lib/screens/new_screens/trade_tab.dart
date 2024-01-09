@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:dozen_diamond/models/api_models/total_position_trade_action_request.dart';
 import 'package:dozen_diamond/widgets/close_trade_dialog.dart';
 
@@ -421,7 +422,7 @@ class _TradesTabState extends State<TradesTab> {
                                               top: 10,
                                             ),
                                             child: Text(
-                                              "LONG@ ${getAllExecutedTradeListResponse?.data?[index].tradeExePrice}",
+                                              "LONG@ ${numToCurrency(double.parse((getAllExecutedTradeListResponse?.data?[index].tradeExePrice)!))}",
                                               style: const TextStyle(
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.normal,
@@ -435,7 +436,7 @@ class _TradesTabState extends State<TradesTab> {
                                               // bottom: 5,
                                             ),
                                             child: Text(
-                                              "Buy cost: ${double.parse(getAllExecutedTradeListResponse!.data![index].tradeExePrice!) * (getAllExecutedTradeListResponse?.data?[index].tradeUnit)!}",
+                                              "Buy cost: ${numToCurrency(double.parse(getAllExecutedTradeListResponse!.data![index].tradeExePrice!) * (getAllExecutedTradeListResponse?.data?[index].tradeUnit)!)}",
                                               style: const TextStyle(
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.normal,
@@ -530,7 +531,7 @@ class _TradesTabState extends State<TradesTab> {
                                                     textAlign: TextAlign.end,
                                                     text: TextSpan(
                                                         text:
-                                                            "${double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway!) * (getAllExecutedTradeListResponse!.data![index].tradeUnit!).toDouble()}",
+                                                            "${numToCurrency(double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway!) * (getAllExecutedTradeListResponse!.data![index].tradeUnit!).toDouble())}",
                                                         style: TextStyle(
                                                           color: double.parse(getAllExecutedTradeListResponse!
                                                                       .data![
@@ -568,7 +569,7 @@ class _TradesTabState extends State<TradesTab> {
                                             ),
                                             child: FittedBox(
                                               child: Text(
-                                                "${getAllExecutedTradeListResponse?.data?[index].stockCurrentPrice}\nCurrent price",
+                                                "${numToCurrency(double.parse((getAllExecutedTradeListResponse?.data?[index].stockCurrentPrice)!))}\nCurrent price",
                                                 style: const TextStyle(
                                                   fontSize: 18,
                                                   color: Colors.white,
