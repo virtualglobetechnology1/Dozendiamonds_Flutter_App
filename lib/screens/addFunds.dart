@@ -270,7 +270,7 @@ class _AddFundsState extends State<AddFunds> {
                               key: _paperAmount,
                               child: TextFormField(
                                 focusNode: _paperAmountFocus,
-                                maxLength: 8,
+                                maxLength: 10,
                                 inputFormatters: <TextInputFormatter>[
                                   FilteringTextInputFormatter.allow(
                                     RegExp(r'^[0-9,\.]+$'),

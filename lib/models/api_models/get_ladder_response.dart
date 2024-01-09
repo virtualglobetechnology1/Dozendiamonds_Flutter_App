@@ -78,7 +78,7 @@ class LadderData {
   String? ladStockName;
   String? updatedAt;
   String? ladCashAllocated;
-  int? profitFromLadder;
+  int? ladCurrentQuantiy;
   String? currentPrice;
   String? ladCashGain;
 
@@ -107,7 +107,7 @@ class LadderData {
       this.ladStockName,
       this.updatedAt,
       this.ladCashAllocated,
-      this.profitFromLadder,
+      this.ladCurrentQuantiy,
       this.currentPrice,
       this.ladCashGain});
 
@@ -137,7 +137,7 @@ class LadderData {
     ladStockName = json['lad_stock_name'];
     updatedAt = json['updatedAt'];
     ladCashAllocated = json['lad_cash_allocated'];
-    profitFromLadder = json['profit_from_ladder'];
+    ladCurrentQuantiy = json['lad_current_quantiy'];
     currentPrice = json['current_price'];
     ladCashGain = json['lad_cash_gain'];
   }
@@ -169,7 +169,7 @@ class LadderData {
     data['lad_stock_name'] = this.ladStockName;
     data['updatedAt'] = this.updatedAt;
     data['lad_cash_allocated'] = this.ladCashAllocated;
-    data['profit_from_ladder'] = this.profitFromLadder;
+    data['lad_current_quantiy'] = this.ladCurrentQuantiy;
     data['current_price'] = this.currentPrice;
     data['lad_cash_gain'] = this.ladCashGain;
     return data;
