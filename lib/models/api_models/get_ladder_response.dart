@@ -9,7 +9,7 @@ class GetLadderResponse {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(Data.fromJson(v));
+        data!.add(new Data.fromJson(v));
       });
     }
     status = json['status'];
@@ -17,12 +17,12 @@ class GetLadderResponse {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
+    final Map<String, dynamic> data = new Map<String, dynamic>();
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
-    data['status'] = status;
-    data['msg'] = msg;
+    data['status'] = this.status;
+    data['msg'] = this.msg;
     return data;
   }
 }
@@ -38,16 +38,16 @@ class Data {
     if (json['ladder_data'] != null) {
       ladderData = <LadderData>[];
       json['ladder_data'].forEach((v) {
-        ladderData!.add(LadderData.fromJson(v));
+        ladderData!.add(new LadderData.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['stock_name'] = stockName;
-    if (ladderData != null) {
-      data['ladder_data'] = ladderData!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['stock_name'] = this.stockName;
+    if (this.ladderData != null) {
+      data['ladder_data'] = this.ladderData!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -55,121 +55,123 @@ class Data {
 
 class LadderData {
   int? ladId;
+  String? ladCashInitialAllocated;
   int? userId;
   String? ladLadderName;
-  String? ladStockName;
+  String? initialPurchasePrice;
   int? ladInitialBuyQuantity;
-  double? ladInitialPurchasePrice;
-  double? initialPurchasePrice;
-  double? ladTargetPrice;
-  int? ladDefaultBuySellQuantity;
-  double? ladMinimumPrice;
-  bool? ladMarketOrder;
+  String? ladMinimumPrice;
   String? ladStatus;
-  double? ladCashNeeded;
-  double? ladStepSize;
-  double? ladMaxPurchaseCashGain;
-  double? ladAvailableCash;
-  double? ladStocksBoughtAfterInitalPurchase;
-  double? ladCashGainForNewStock;
-  double? ladCostForAllStock;
-  double? ladCashGainForInitialPurchase;
+  String? ladTargetPrice;
+  int? ladDefaultBuySellQuantity;
+  String? ladCashNeeded;
+  String? ladMaxPurchaseCashGain;
+  String? ladAvailableCash;
+  int? ladStocksBoughtAfterInitalPurchase;
+  String? ladCashGainForNewStock;
+  String? ladCashGainForAllStock;
   String? ladCreatedAt;
-  String? ladCashNeededSpent;
-  String? ladCashNeededSpentFrom;
+  String? ladStepSize;
+  bool? ladMarketOrder;
   bool? ladReinvestProfit;
+  bool? ladTradingStatus;
+  String? ladStockName;
+  String? updatedAt;
+  String? ladCashAllocated;
+  int? profitFromLadder;
+  String? currentPrice;
+  String? ladCashGain;
 
   LadderData(
       {this.ladId,
+      this.ladCashInitialAllocated,
       this.userId,
       this.ladLadderName,
-      this.ladStockName,
       this.initialPurchasePrice,
       this.ladInitialBuyQuantity,
-      this.ladInitialPurchasePrice,
-      this.ladTargetPrice,
-      this.ladMarketOrder,
-      this.ladDefaultBuySellQuantity,
       this.ladMinimumPrice,
       this.ladStatus,
+      this.ladTargetPrice,
+      this.ladDefaultBuySellQuantity,
       this.ladCashNeeded,
-      this.ladStepSize,
       this.ladMaxPurchaseCashGain,
       this.ladAvailableCash,
       this.ladStocksBoughtAfterInitalPurchase,
       this.ladCashGainForNewStock,
-      this.ladCostForAllStock,
-      this.ladCashGainForInitialPurchase,
+      this.ladCashGainForAllStock,
       this.ladCreatedAt,
+      this.ladStepSize,
+      this.ladMarketOrder,
       this.ladReinvestProfit,
-      this.ladCashNeededSpent,
-      this.ladCashNeededSpentFrom});
+      this.ladTradingStatus,
+      this.ladStockName,
+      this.updatedAt,
+      this.ladCashAllocated,
+      this.profitFromLadder,
+      this.currentPrice,
+      this.ladCashGain});
 
   LadderData.fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
+    ladCashInitialAllocated = json['lad_cash_initial_allocated'];
     userId = json['user_id'];
     ladLadderName = json['lad_ladder_name'];
-    ladStockName = json['lad_stock_name'];
+    initialPurchasePrice = json['Initial_purchase_price'];
     ladInitialBuyQuantity = json['lad_initial_buy_quantity'];
-    ladInitialPurchasePrice =
-        double.tryParse(json['lad_initial_purchase_price'].toString()) ?? 0.0;
-    initialPurchasePrice =
-        double.tryParse(json['initial_purchase_price'].toString()) ?? 0.0;
-    ladMarketOrder = json['lad_market_order'];
-    ladTargetPrice =
-        double.tryParse(json['lad_target_price'].toString()) ?? 0.0;
-    ladReinvestProfit = json['lad_reinvest_profit'];
-    ladDefaultBuySellQuantity = json['lad_default_buy_sell_quantity'];
-    ladMinimumPrice =
-        double.tryParse(json['lad_minimum_price'].toString()) ?? 0.0;
+    ladMinimumPrice = json['lad_minimum_price'];
     ladStatus = json['lad_status'];
-    ladCashNeeded = double.tryParse(json['lad_cash'].toString()) ?? 0.0;
-    ladStepSize = double.tryParse(json['lad_step_size'].toString()) ?? 0.0;
-    ladMaxPurchaseCashGain =
-        double.tryParse(json['lad_max_purchase_cost'].toString()) ?? 0.0;
-    ladAvailableCash =
-        double.tryParse(json['lad_allowcated_cash'].toString()) ?? 0.0;
-    ladStocksBoughtAfterInitalPurchase = double.tryParse(
-            json['lad_stocks_bought_after_inital_purchase'].toString()) ??
-        0.0;
-    ladCashGainForNewStock =
-        double.tryParse(json['lad_cost_for_new_stock'].toString()) ?? 0.0;
-    ladCostForAllStock =
-        double.tryParse(json['lad_cost_for_all_stock'].toString()) ?? 0.0;
-    ladCashGainForInitialPurchase =
-        double.tryParse(json['lad_initial_purchase_cost'].toString()) ?? 0.0;
+    ladTargetPrice = json['lad_target_price'];
+    ladDefaultBuySellQuantity = json['lad_default_buy_sell_quantity'];
+    ladCashNeeded = json['lad_cash_needed'];
+    ladMaxPurchaseCashGain = json['lad_max_purchase_cash_gain'];
+    ladAvailableCash = json['lad_available_cash'];
+    ladStocksBoughtAfterInitalPurchase =
+        json['lad_stocks_bought_after_inital_purchase'];
+    ladCashGainForNewStock = json['lad_cash_gain_for_new_stock'];
+    ladCashGainForAllStock = json['lad_cash_gain_for_all_stock'];
     ladCreatedAt = json['lad_created_at'];
-    ladCashNeededSpentFrom = json['lad_cash_spent_from'];
-    ladCashNeededSpent = json['lad_cash_spent'];
+    ladStepSize = json['lad_step_size'];
+    ladMarketOrder = json['lad_market_order'];
+    ladReinvestProfit = json['lad_reinvest_profit'];
+    ladTradingStatus = json['lad_trading_status'];
+    ladStockName = json['lad_stock_name'];
+    updatedAt = json['updatedAt'];
+    ladCashAllocated = json['lad_cash_allocated'];
+    profitFromLadder = json['profit_from_ladder'];
+    currentPrice = json['current_price'];
+    ladCashGain = json['lad_cash_gain'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['lad_id'] = ladId;
-    data['user_id'] = userId;
-    data['lad_ladder_name'] = ladLadderName;
-    data['lad_stock_name'] = ladStockName;
-    data['lad_market_order'] = ladMarketOrder;
-    data['lad_initial_buy_quantity'] = ladInitialBuyQuantity;
-    data['lad_initial_purchase_price'] = ladInitialPurchasePrice;
-    data['initial_purchase_price'] = initialPurchasePrice;
-    data['lad_target_price'] = ladTargetPrice;
-    data['lad_default_buy_sell_quantity'] = ladDefaultBuySellQuantity;
-    data['lad_minimum_price'] = ladMinimumPrice;
-    data['lad_status'] = ladStatus;
-    data['lad_cash'] = ladCashNeeded;
-    data['lad_step_size'] = ladStepSize;
-    data['lad_max_purchase_cost'] = ladMaxPurchaseCashGain;
-    data['lad_allowcated_cash'] = ladAvailableCash;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['lad_id'] = this.ladId;
+    data['lad_cash_initial_allocated'] = this.ladCashInitialAllocated;
+    data['user_id'] = this.userId;
+    data['lad_ladder_name'] = this.ladLadderName;
+    data['Initial_purchase_price'] = this.initialPurchasePrice;
+    data['lad_initial_buy_quantity'] = this.ladInitialBuyQuantity;
+    data['lad_minimum_price'] = this.ladMinimumPrice;
+    data['lad_status'] = this.ladStatus;
+    data['lad_target_price'] = this.ladTargetPrice;
+    data['lad_default_buy_sell_quantity'] = this.ladDefaultBuySellQuantity;
+    data['lad_cash_needed'] = this.ladCashNeeded;
+    data['lad_max_purchase_cash_gain'] = this.ladMaxPurchaseCashGain;
+    data['lad_available_cash'] = this.ladAvailableCash;
     data['lad_stocks_bought_after_inital_purchase'] =
-        ladStocksBoughtAfterInitalPurchase;
-    data['lad_cost_for_new_stock'] = ladCashGainForNewStock;
-    data['lad_cost_for_all_stock'] = ladCostForAllStock;
-    data['lad_initial_purchase_cost'] = ladCashGainForInitialPurchase;
-    data['lad_created_at'] = ladCreatedAt;
-    data['lad_reinvest_profit'] = ladReinvestProfit;
-    data['lad_cash_spent_from'] = ladCashNeededSpentFrom;
-    data['ladCashNeededSpent'] = ladCashNeededSpent;
+        this.ladStocksBoughtAfterInitalPurchase;
+    data['lad_cash_gain_for_new_stock'] = this.ladCashGainForNewStock;
+    data['lad_cash_gain_for_all_stock'] = this.ladCashGainForAllStock;
+    data['lad_created_at'] = this.ladCreatedAt;
+    data['lad_step_size'] = this.ladStepSize;
+    data['lad_market_order'] = this.ladMarketOrder;
+    data['lad_reinvest_profit'] = this.ladReinvestProfit;
+    data['lad_trading_status'] = this.ladTradingStatus;
+    data['lad_stock_name'] = this.ladStockName;
+    data['updatedAt'] = this.updatedAt;
+    data['lad_cash_allocated'] = this.ladCashAllocated;
+    data['profit_from_ladder'] = this.profitFromLadder;
+    data['current_price'] = this.currentPrice;
+    data['lad_cash_gain'] = this.ladCashGain;
     return data;
   }
 }
