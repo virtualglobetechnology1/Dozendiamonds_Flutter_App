@@ -6,10 +6,8 @@ class LadderListModel {
   double minimumPrice;
   int iBq;
   double initialPurchasePrice;
-  double stockBoughtAfterInitialPurchase;
+  int stockBoughtAfterInitialPurchase;
   int defaultBuySellQty;
-  double initialPurchaseCost;
-  double cashForladder;
   final String title;
   double ladCashGainForNewStock;
   double ladCostForAllStock;
@@ -17,23 +15,21 @@ class LadderListModel {
   final String ladStockName;
   final String status;
   final String subTitle;
-  double maxPurchaseCost;
+  double ladMaxPurchaseCashGain;
   final Color trailingcolor;
-  final double tradePrice;
   double stepSize;
   final int ladderId;
   bool? reinvestProfit;
   bool isVisible;
-  double allocatedCash;
+  double ladCashInitialAllocated;
   bool? marketOrder;
-  String? ladCashNeededSpent;
-  String? ladCashNeededSpentFrom;
+  String? ladCashNeeded;
+  String? ladCashAllocated;
 
   LadderListModel(
       {required this.currentPrice,
       required this.targetPrice,
       required this.minimumPrice,
-      this.tradePrice = 0.0,
       required this.title,
       this.trailingcolor = Colors.white,
       required this.status,
@@ -44,9 +40,7 @@ class LadderListModel {
       required this.iBq,
       required this.ladderId,
       required this.defaultBuySellQty,
-      required this.initialPurchaseCost,
-      required this.cashForladder,
-      required this.maxPurchaseCost,
+      required this.ladMaxPurchaseCashGain,
       required this.stepSize,
       required this.initialPurchasePrice,
       required this.stockBoughtAfterInitialPurchase,
@@ -54,7 +48,7 @@ class LadderListModel {
       required this.ladCostForAllStock,
       required this.ladName,
       required this.ladStockName,
-      required this.ladCashNeededSpent,
-      required this.ladCashNeededSpentFrom,
-      required this.allocatedCash});
+      required this.ladCashNeeded,
+      required this.ladCashInitialAllocated,
+      required this.ladCashAllocated});
 }
