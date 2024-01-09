@@ -1,7 +1,9 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/components/helper.dart';
+import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:dozen_diamond/models/api_models/get_updated_laddder_status_request.dart';
 import 'package:dozen_diamond/models/api_models/update_ladder_request.dart';
+import 'package:dozen_diamond/screens/addFunds.dart';
 import 'package:dozen_diamond/widgets/edit_recommended_dialog1.dart';
 import 'package:flutter/material.dart';
 
@@ -354,9 +356,18 @@ class _LadderTabState extends State<LadderTab> {
                         title: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              widget.ladderlist[index]["Title"].toString(),
-                              style: const TextStyle(color: Colors.white),
+                            Row(
+                              children: [
+                                Text(
+                                  widget.ladderlist[index]["Title"].toString(),
+                                  style: const TextStyle(color: Colors.white),
+                                ),
+                                SizedBox(width: 5),
+                                Text(
+                                    "${numToCurrency(((widget.ladderlist[index]["Data"] as List)[0] as LadderListModel).currentPrice)}",
+                                    style: const TextStyle(color: Colors.white),
+                                ),
+                              ],
                             ),
                             InkWell(
                               onTap: () {
@@ -515,22 +526,22 @@ class _LadderTabState extends State<LadderTab> {
                                                   ],
                                                 ),
                                               ),
-                                              Container(
-                                                alignment: Alignment.topLeft,
-                                                child: Text(
-                                                  "IBQ: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).iBq}",
-                                                  style: TextStyle(
-                                                    fontSize: 20,
-                                                    color: ((widget.ladderlist[
-                                                                        index]
-                                                                    ["Data"]
-                                                                as List)[i]
-                                                            as LadderListModel)
-                                                        .trailingcolor,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ),
+                                              // Container(
+                                              //   alignment: Alignment.topLeft,
+                                              //   child: Text(
+                                              //     "IBQ: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).iBq}",
+                                              //     style: TextStyle(
+                                              //       fontSize: 20,
+                                              //       color: ((widget.ladderlist[
+                                              //                           index]
+                                              //                       ["Data"]
+                                              //                   as List)[i]
+                                              //               as LadderListModel)
+                                              //           .trailingcolor,
+                                              //       fontWeight: FontWeight.bold,
+                                              //     ),
+                                              //   ),
+                                              // ),
                                             ],
                                           ),
                                           SizedBox(
@@ -538,77 +549,161 @@ class _LadderTabState extends State<LadderTab> {
                                           ),
                                           Container(
                                             alignment: Alignment.topLeft,
-                                            child: Text(
-                                              "Min./Target price: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).minimumPrice}/${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).targetPrice}",
-                                              style: const TextStyle(
-                                                fontSize: 16,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.normal,
-                                              ),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "Min./Initial/Target price: ",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.yellow[200],
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  "${numToCurrency(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).minimumPrice)}/${numToCurrency(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).initialPurchasePrice)}/${numToCurrency(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).targetPrice)}",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.yellow[200],
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ),
                                           Container(
                                             alignment: Alignment.topLeft,
-                                            child: Text(
-                                              "Cash spent/allocated: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeeded}/${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashAllocated}",
-                                              style: const TextStyle(
-                                                fontSize: 16,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.normal,
-                                              ),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "Cash gain/Needed: ",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.green,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  "${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeeded!))}/${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeeded!))}",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.green,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ),
                                           Container(
                                             alignment: Alignment.topLeft,
-                                            child: Text(
-                                              "Profit from closed trades: N/A",
-                                              style: const TextStyle(
-                                                fontSize: 16,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.normal,
-                                              ),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "Cash Available/Extra:",
+                                                  style: const TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.green,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  "Cash Available/Extra:",
+                                                  style: const TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.green,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ),
 
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Container(
-                                                alignment: Alignment.topLeft,
-                                                child: Text(
-                                                  "Ladder number: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId}",
-                                                  style: const TextStyle(
-                                                    fontSize: 16,
-                                                    color: Colors.white,
-                                                    fontWeight:
-                                                        FontWeight.normal,
-                                                  ),
-                                                ),
-                                              ),
-                                              Container(
-                                                alignment: Alignment.topLeft,
-                                                child: Text(
-                                                  "Current Price: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).currentPrice.toStringAsFixed(2)}",
-                                                  style: const TextStyle(
-                                                    fontSize: 16,
-                                                    color: Colors.white,
-                                                    fontWeight:
-                                                        FontWeight.normal,
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
+                                          // Row(
+                                          //   mainAxisAlignment:
+                                          //       MainAxisAlignment.spaceBetween,
+                                          //   children: [
                                           Container(
                                             alignment: Alignment.topLeft,
-                                            child: Text(
-                                              "Step Size: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).stepSize}",
-                                              style: const TextStyle(
-                                                fontSize: 16,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.normal,
-                                              ),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "Ladder number: ",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.indigo[200],
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  "${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId} ",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.indigo[200],
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          // Container(
+                                          //   alignment: Alignment.topLeft,
+                                          //   child: Text(
+                                          //     "Current Price: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).currentPrice.toStringAsFixed(2)}",
+                                          //     style: const TextStyle(
+                                          //       fontSize: 16,
+                                          //       color: Colors.white,
+                                          //       fontWeight:
+                                          //           FontWeight.normal,
+                                          //     ),
+                                          //   ),
+                                          // ),
+                                          //   ],
+                                          // ),
+                                          Container(
+                                            alignment: Alignment.topLeft,
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "Step Size: ",
+                                                  style: const TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.white,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  "${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).stepSize}",
+                                                  style: const TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.white,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ),
                                           // Container(
@@ -622,14 +717,15 @@ class _LadderTabState extends State<LadderTab> {
                                           //     ),
                                           //   ),
                                           // ),
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Container(
-                                                alignment: Alignment.topLeft,
-                                                child: Text(
-                                                  "BuySellQty: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).defaultBuySellQty}",
+                                          Container(
+                                            alignment: Alignment.topLeft,
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "Qty init/buysell/current",
                                                   style: const TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.white,
@@ -637,502 +733,508 @@ class _LadderTabState extends State<LadderTab> {
                                                         FontWeight.normal,
                                                   ),
                                                 ),
-                                              ),
-                                              if (((widget.ladderlist[index]
-                                                                  ["Data"]
-                                                              as List)[i]
-                                                          as LadderListModel)
-                                                      .status ==
-                                                  "Active Ladder") ...[
-                                                if (((widget.ladderlist[index]
-                                                                    ["Data"]
-                                                                as List)[i]
-                                                            as LadderListModel)
-                                                        .reinvestProfit ==
-                                                    true)
-                                                  const Text(
-                                                    "(ReinvestProfit)",
-                                                    style: TextStyle(
-                                                        color:
-                                                            Colors.blueAccent),
-                                                  )
-                                                else if (((widget.ladderlist[
-                                                                        index]
-                                                                    ["Data"]
-                                                                as List)[i]
-                                                            as LadderListModel)
-                                                        .reinvestProfit ==
-                                                    false)
-                                                  const Text(
-                                                    "(Does not ReinvestProfit)",
-                                                    style: TextStyle(
-                                                        color:
-                                                            Colors.blueAccent),
-                                                  )
-                                              ]
-                                            ],
-                                          ),
-
-                                          // Container(
-                                          //   alignment: Alignment.topLeft,
-                                          //   child: Text(
-                                          //     "Cash For Ladder: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).cashForladder}",
-                                          //     style: const TextStyle(
-                                          //       fontSize: 16,
-                                          //       color: Colors.white70,
-                                          //       fontWeight: FontWeight.normal,
-                                          //     ),
-                                          //   ),
-                                          // ),
-
-                                          if (((widget.ladderlist[index]["Data"]
-                                                      as List)[i]
-                                                  as LadderListModel)
-                                              .isVisible)
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Expanded(
-                                                  child: OutlinedButton(
-                                                    style: OutlinedButton
-                                                        .styleFrom(
-                                                      shape:
-                                                          RoundedRectangleBorder(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(5),
-                                                      ),
-                                                      side: const BorderSide(
-                                                        color:
-                                                            Color(0xFF0099CC),
-                                                      ),
-                                                    ),
-                                                    onPressed: () {
-                                                      ApiDataProvider()
-                                                          .getStartTrading()
-                                                          .then((res) {
-                                                        if (res?.status ==
-                                                            true) {
-                                                          if (res?.data
-                                                                  ?.regTradingStatus ==
-                                                              true) {
-                                                            showDialog(
-                                                              context: context,
-                                                              builder:
-                                                                  (context) =>
-                                                                      AlertDialog(
-                                                                backgroundColor:
-                                                                    Colors
-                                                                        .transparent,
-                                                                content:
-                                                                    Container(
-                                                                  padding:
-                                                                      const EdgeInsets
-                                                                          .only(
-                                                                    top: 20,
-                                                                    bottom: 10,
-                                                                    left: 20,
-                                                                    right: 20,
-                                                                  ),
-                                                                  width: double
-                                                                      .infinity,
-                                                                  decoration:
-                                                                      BoxDecoration(
-                                                                    color: Colors
-                                                                        .black,
-                                                                    borderRadius:
-                                                                        BorderRadius
-                                                                            .circular(
-                                                                      20,
-                                                                    ),
-                                                                    border:
-                                                                        Border
-                                                                            .all(
-                                                                      color: Colors
-                                                                          .white,
-                                                                    ),
-                                                                  ),
-                                                                  child: Column(
-                                                                    mainAxisSize:
-                                                                        MainAxisSize
-                                                                            .min,
-                                                                    crossAxisAlignment:
-                                                                        CrossAxisAlignment
-                                                                            .center,
-                                                                    children: [
-                                                                      const Text(
-                                                                        "Trading Status is currently active. To Modify the Ladder please stop trading first.",
-                                                                        textAlign:
-                                                                            TextAlign.center,
-                                                                        style:
-                                                                            TextStyle(
-                                                                          color:
-                                                                              Colors.white,
-                                                                        ),
-                                                                      ),
-                                                                      const SizedBox(
-                                                                        height:
-                                                                            20,
-                                                                      ),
-                                                                      TextButton(
-                                                                        onPressed:
-                                                                            () {
-                                                                          Navigator.of(context)
-                                                                              .pop();
-                                                                        },
-                                                                        child:
-                                                                            const Text(
-                                                                          "OK",
-                                                                        ),
-                                                                      )
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                            );
-                                                          } else {
-                                                            if (!modifyLadderDialogOpen) {
-                                                              setState(() {
-                                                                modifyLadderDialogOpen =
-                                                                    !modifyLadderDialogOpen;
-                                                              });
-                                                              showDialog(
-                                                                barrierDismissible:
-                                                                    false,
-                                                                context:
-                                                                    context,
-                                                                builder: (context) =>
-                                                                    modifyLadderDialog(
-                                                                        i,
-                                                                        index),
-                                                              );
-                                                            }
-                                                          }
-                                                        } else {
-                                                          ScaffoldMessenger.of(
-                                                                  context)
-                                                              .showSnackBar(
-                                                            const SnackBar(
-                                                              content: Text(
-                                                                "Something went wrong!",
-                                                              ),
-                                                            ),
-                                                          );
-                                                        }
-                                                      });
-                                                    },
-                                                    child: const Text("Modify"),
+                                                Text(
+                                                  "${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).iBq}/ ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).defaultBuySellQty}/yet",
+                                                  style: const TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.white,
+                                                    fontWeight:
+                                                        FontWeight.normal,
                                                   ),
                                                 ),
-                                                const SizedBox(
-                                                  width: 7,
-                                                ),
-                                                if (((widget.ladderlist[index]
-                                                                    ["Data"]
-                                                                as List)[i]
-                                                            as LadderListModel)
-                                                        .status ==
-                                                    "Inactive Ladder")
-                                                  Expanded(
-                                                    child: ElevatedButton(
-                                                      onPressed: () async {
-                                                        showDialog(
-                                                          context: context,
-                                                          builder: (context) {
-                                                            return AlertDialog(
-                                                              backgroundColor:
-                                                                  Colors
-                                                                      .transparent,
-                                                              content: Column(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
+                                              ],
+                                            ),
+                                          ),
+                                          if (((widget.ladderlist[index]["Data"]
+                                                          as List)[i]
+                                                      as LadderListModel)
+                                                  .status ==
+                                              "Active Ladder") ...[
+                                            if (((widget.ladderlist[index]
+                                                            ["Data"] as List)[i]
+                                                        as LadderListModel)
+                                                    .reinvestProfit ==
+                                                true)
+                                              const Text(
+                                                "(ReinvestProfit)",
+                                                style: TextStyle(
+                                                    color: Colors.blueAccent),
+                                              )
+                                            else if (((widget.ladderlist[index]
+                                                            ["Data"] as List)[i]
+                                                        as LadderListModel)
+                                                    .reinvestProfit ==
+                                                false)
+                                              const Text(
+                                                "(Does not ReinvestProfit)",
+                                                style: TextStyle(
+                                                    color: Colors.blueAccent),
+                                              ),
+                                          ],
+                                        ],
+                                      ),
+
+                                      // Container(
+                                      //   alignment: Alignment.topLeft,
+                                      //   child: Text(
+                                      //     "Cash For Ladder: ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).cashForladder}",
+                                      //     style: const TextStyle(
+                                      //       fontSize: 16,
+                                      //       color: Colors.white70,
+                                      //       fontWeight: FontWeight.normal,
+                                      //     ),
+                                      //   ),
+                                      // ),
+                                    ),
+                                  ),
+                                  if (((widget.ladderlist[index]["Data"]
+                                          as List)[i] as LadderListModel)
+                                      .isVisible)
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Expanded(
+                                          child: OutlinedButton(
+                                            style: OutlinedButton.styleFrom(
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(5),
+                                              ),
+                                              side: const BorderSide(
+                                                color: Color(0xFF0099CC),
+                                              ),
+                                            ),
+                                            onPressed: () {
+                                              ApiDataProvider()
+                                                  .getStartTrading()
+                                                  .then((res) {
+                                                if (res?.status == true) {
+                                                  if (res?.data
+                                                          ?.regTradingStatus ==
+                                                      true) {
+                                                    showDialog(
+                                                      context: context,
+                                                      builder: (context) =>
+                                                          AlertDialog(
+                                                        backgroundColor:
+                                                            Colors.transparent,
+                                                        content: Container(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .only(
+                                                            top: 20,
+                                                            bottom: 10,
+                                                            left: 20,
+                                                            right: 20,
+                                                          ),
+                                                          width:
+                                                              double.infinity,
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: Colors.black,
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                              20,
+                                                            ),
+                                                            border: Border.all(
+                                                              color:
+                                                                  Colors.white,
+                                                            ),
+                                                          ),
+                                                          child: Column(
+                                                            mainAxisSize:
+                                                                MainAxisSize
+                                                                    .min,
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .center,
+                                                            children: [
+                                                              const Text(
+                                                                "Trading Status is currently active. To Modify the Ladder please stop trading first.",
+                                                                textAlign:
+                                                                    TextAlign
                                                                         .center,
-                                                                children: [
-                                                                  Container(
-                                                                    padding:
-                                                                        const EdgeInsets
-                                                                            .only(
-                                                                      top: 20,
-                                                                      bottom:
-                                                                          10,
-                                                                      left: 20,
-                                                                      right: 20,
-                                                                    ),
-                                                                    width: double
-                                                                        .infinity,
-                                                                    decoration:
-                                                                        BoxDecoration(
-                                                                      color: Colors
-                                                                          .black,
-                                                                      borderRadius:
-                                                                          BorderRadius
-                                                                              .circular(
-                                                                        20,
-                                                                      ),
-                                                                      border:
-                                                                          Border
-                                                                              .all(
+                                                                style:
+                                                                    TextStyle(
+                                                                  color: Colors
+                                                                      .white,
+                                                                ),
+                                                              ),
+                                                              const SizedBox(
+                                                                height: 20,
+                                                              ),
+                                                              TextButton(
+                                                                onPressed: () {
+                                                                  Navigator.of(
+                                                                          context)
+                                                                      .pop();
+                                                                },
+                                                                child:
+                                                                    const Text(
+                                                                  "OK",
+                                                                ),
+                                                              )
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    );
+                                                  } else {
+                                                    if (!modifyLadderDialogOpen) {
+                                                      setState(() {
+                                                        modifyLadderDialogOpen =
+                                                            !modifyLadderDialogOpen;
+                                                      });
+                                                      showDialog(
+                                                        barrierDismissible:
+                                                            false,
+                                                        context: context,
+                                                        builder: (context) =>
+                                                            modifyLadderDialog(
+                                                                i, index),
+                                                      );
+                                                    }
+                                                  }
+                                                } else {
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
+                                                    const SnackBar(
+                                                      content: Text(
+                                                        "Something went wrong!",
+                                                      ),
+                                                    ),
+                                                  );
+                                                }
+                                              });
+                                            },
+                                            child: const Text("Modify"),
+                                          ),
+                                        ),
+                                        const SizedBox(
+                                          width: 7,
+                                        ),
+                                        if (((widget.ladderlist[index]["Data"]
+                                                        as List)[i]
+                                                    as LadderListModel)
+                                                .status ==
+                                            "Inactive Ladder")
+                                          Expanded(
+                                            child: ElevatedButton(
+                                              onPressed: () async {
+                                                showDialog(
+                                                  context: context,
+                                                  builder: (context) {
+                                                    return AlertDialog(
+                                                      backgroundColor:
+                                                          Colors.transparent,
+                                                      content: Column(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .center,
+                                                        children: [
+                                                          Container(
+                                                            padding:
+                                                                const EdgeInsets
+                                                                    .only(
+                                                              top: 20,
+                                                              bottom: 10,
+                                                              left: 20,
+                                                              right: 20,
+                                                            ),
+                                                            width:
+                                                                double.infinity,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              color:
+                                                                  Colors.black,
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                20,
+                                                              ),
+                                                              border:
+                                                                  Border.all(
+                                                                color: Colors
+                                                                    .white,
+                                                              ),
+                                                            ),
+                                                            child: Column(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .min,
+                                                              children: [
+                                                                Row(
+                                                                  mainAxisAlignment:
+                                                                      MainAxisAlignment
+                                                                          .spaceBetween,
+                                                                  children: [
+                                                                    const Text(
+                                                                      "Reinvest Profit?",
+                                                                      style:
+                                                                          TextStyle(
                                                                         color: Colors
                                                                             .white,
                                                                       ),
                                                                     ),
-                                                                    child:
-                                                                        Column(
-                                                                      mainAxisSize:
-                                                                          MainAxisSize
-                                                                              .min,
-                                                                      children: [
-                                                                        Row(
-                                                                          mainAxisAlignment:
-                                                                              MainAxisAlignment.spaceBetween,
-                                                                          children: [
-                                                                            const Text(
-                                                                              "Reinvest Profit?",
-                                                                              style: TextStyle(
-                                                                                color: Colors.white,
-                                                                              ),
-                                                                            ),
-                                                                            Theme(
-                                                                              data: ThemeData(unselectedWidgetColor: Colors.white),
-                                                                              child: StatefulBuilder(
-                                                                                builder: (context, localSetState) => Checkbox(
-                                                                                  activeColor: Colors.blue,
-                                                                                  value: (((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).reinvestProfit),
-                                                                                  onChanged: (value) {
-                                                                                    localSetState(() {
-                                                                                      ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).reinvestProfit = value;
-                                                                                      print("trudr$value");
-                                                                                    });
-                                                                                  },
-                                                                                ),
-                                                                              ),
-                                                                            )
-                                                                          ],
+                                                                    Theme(
+                                                                      data: ThemeData(
+                                                                          unselectedWidgetColor:
+                                                                              Colors.white),
+                                                                      child:
+                                                                          StatefulBuilder(
+                                                                        builder:
+                                                                            (context, localSetState) =>
+                                                                                Checkbox(
+                                                                          activeColor:
+                                                                              Colors.blue,
+                                                                          value:
+                                                                              (((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).reinvestProfit),
+                                                                          onChanged:
+                                                                              (value) {
+                                                                            localSetState(() {
+                                                                              ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).reinvestProfit = value;
+                                                                              print("trudr$value");
+                                                                            });
+                                                                          },
                                                                         ),
-                                                                        const SizedBox(
-                                                                          height:
-                                                                              10,
-                                                                        ),
-                                                                        Row(
-                                                                          mainAxisAlignment:
-                                                                              MainAxisAlignment.spaceBetween,
-                                                                          children: [
-                                                                            TextButton(
-                                                                              onPressed: () {
-                                                                                Navigator.of(context).pop();
-                                                                              },
-                                                                              child: const Text(
-                                                                                "Cancel",
-                                                                                style: TextStyle(color: Colors.red),
-                                                                              ),
-                                                                            ),
-                                                                            TextButton(
-                                                                              onPressed: () async {
-                                                                                // Navigator.of(context)
-                                                                                //     .pop();
-                                                                                await ApiDataProvider().updateLadder(UpdateLadderRequest(ladId: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId, ladStockName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladStockName, ladReinvestProfit: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).reinvestProfit, ladLadderName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladName));
-                                                                                await ApiDataProvider()
-                                                                                    .getUpdatedLadderStatus(
-                                                                                  GetUpdatedLadderStatusRequest(
-                                                                                    ladLadderName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladName,
-                                                                                    ladId: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId,
-                                                                                    ladStatus: "ACTIVE",
-                                                                                    ladReinvestProfit: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).reinvestProfit,
-                                                                                    ladStockName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladStockName,
-                                                                                  ),
-                                                                                )
-                                                                                    .then((res) {
-                                                                                  Navigator.of(context).pushReplacement(MaterialPageRoute(
-                                                                                    builder: (context) {
-                                                                                      return BottomNavigationbar(
-                                                                                        enableBackButton: false,
-                                                                                        enableMenuButton: true,
-                                                                                        switchIndex: 3,
-                                                                                        goToIndex: 0,
-                                                                                      );
-                                                                                    },
-                                                                                  ));
-                                                                                  if (res?.status == true) {
-                                                                                    updateLadderData();
-                                                                                  } else {
-                                                                                    if (res?.msg != null) {
-                                                                                      showDialog(
-                                                                                        context: context,
-                                                                                        builder: (context) {
-                                                                                          return AlertDialog(
-                                                                                            backgroundColor: Colors.transparent,
-                                                                                            content: Column(
-                                                                                              mainAxisAlignment: MainAxisAlignment.center,
-                                                                                              children: [
-                                                                                                Container(
-                                                                                                  padding: const EdgeInsets.only(
-                                                                                                    top: 20,
-                                                                                                    bottom: 10,
-                                                                                                    left: 20,
-                                                                                                    right: 20,
-                                                                                                  ),
-                                                                                                  width: double.infinity,
-                                                                                                  decoration: BoxDecoration(
-                                                                                                    color: Colors.black,
-                                                                                                    borderRadius: BorderRadius.circular(
-                                                                                                      20,
-                                                                                                    ),
-                                                                                                    border: Border.all(
-                                                                                                      color: Colors.white,
-                                                                                                    ),
-                                                                                                  ),
-                                                                                                  child: Column(
-                                                                                                    mainAxisSize: MainAxisSize.min,
-                                                                                                    children: [
-                                                                                                      Text(
-                                                                                                        "${res?.msg}",
-                                                                                                        style: const TextStyle(
-                                                                                                          color: Colors.white,
-                                                                                                        ),
-                                                                                                      ),
-                                                                                                      const SizedBox(
-                                                                                                        height: 10,
-                                                                                                      ),
-                                                                                                      TextButton(
-                                                                                                        onPressed: () {
-                                                                                                          Navigator.of(context).pop();
-                                                                                                        },
-                                                                                                        child: const Text(
-                                                                                                          "Ok",
-                                                                                                          style: TextStyle(color: Colors.cyanAccent),
-                                                                                                        ),
-                                                                                                      )
-                                                                                                    ],
-                                                                                                  ),
-                                                                                                ),
-                                                                                              ],
-                                                                                            ),
-                                                                                          );
-                                                                                        },
-                                                                                      );
-                                                                                    } else {
-                                                                                      showCustomAlertDialogFromHelper(context, res?.msg ?? "");
-                                                                                    }
-                                                                                  }
-                                                                                });
-                                                                              },
-                                                                              child: const Text(
-                                                                                "Ok",
-                                                                                style: TextStyle(color: Colors.cyanAccent),
-                                                                              ),
-                                                                            ),
-                                                                          ],
-                                                                        )
-                                                                      ],
+                                                                      ),
+                                                                    )
+                                                                  ],
+                                                                ),
+                                                                const SizedBox(
+                                                                  height: 10,
+                                                                ),
+                                                                Row(
+                                                                  mainAxisAlignment:
+                                                                      MainAxisAlignment
+                                                                          .spaceBetween,
+                                                                  children: [
+                                                                    TextButton(
+                                                                      onPressed:
+                                                                          () {
+                                                                        Navigator.of(context)
+                                                                            .pop();
+                                                                      },
+                                                                      child:
+                                                                          const Text(
+                                                                        "Cancel",
+                                                                        style: TextStyle(
+                                                                            color:
+                                                                                Colors.red),
+                                                                      ),
                                                                     ),
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                            );
-                                                          },
-                                                        );
-                                                      },
-                                                      child: const Text(
-                                                        "Activate Ladder",
-                                                        textAlign:
-                                                            TextAlign.center,
+                                                                    TextButton(
+                                                                      onPressed:
+                                                                          () async {
+                                                                        // Navigator.of(context)
+                                                                        //     .pop();
+                                                                        await ApiDataProvider().updateLadder(UpdateLadderRequest(
+                                                                            ladId:
+                                                                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId,
+                                                                            ladStockName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladStockName,
+                                                                            ladReinvestProfit: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).reinvestProfit,
+                                                                            ladLadderName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladName));
+                                                                        await ApiDataProvider()
+                                                                            .getUpdatedLadderStatus(
+                                                                          GetUpdatedLadderStatusRequest(
+                                                                            ladLadderName:
+                                                                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladName,
+                                                                            ladId:
+                                                                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId,
+                                                                            ladStatus:
+                                                                                "ACTIVE",
+                                                                            ladReinvestProfit:
+                                                                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).reinvestProfit,
+                                                                            ladStockName:
+                                                                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladStockName,
+                                                                          ),
+                                                                        )
+                                                                            .then((res) {
+                                                                          Navigator.of(context)
+                                                                              .pushReplacement(MaterialPageRoute(
+                                                                            builder:
+                                                                                (context) {
+                                                                              return BottomNavigationbar(
+                                                                                enableBackButton: false,
+                                                                                enableMenuButton: true,
+                                                                                switchIndex: 3,
+                                                                                goToIndex: 0,
+                                                                              );
+                                                                            },
+                                                                          ));
+                                                                          if (res?.status ==
+                                                                              true) {
+                                                                            updateLadderData();
+                                                                          } else {
+                                                                            if (res?.msg !=
+                                                                                null) {
+                                                                              showDialog(
+                                                                                context: context,
+                                                                                builder: (context) {
+                                                                                  return AlertDialog(
+                                                                                    backgroundColor: Colors.transparent,
+                                                                                    content: Column(
+                                                                                      mainAxisAlignment: MainAxisAlignment.center,
+                                                                                      children: [
+                                                                                        Container(
+                                                                                          padding: const EdgeInsets.only(
+                                                                                            top: 20,
+                                                                                            bottom: 10,
+                                                                                            left: 20,
+                                                                                            right: 20,
+                                                                                          ),
+                                                                                          width: double.infinity,
+                                                                                          decoration: BoxDecoration(
+                                                                                            color: Colors.black,
+                                                                                            borderRadius: BorderRadius.circular(
+                                                                                              20,
+                                                                                            ),
+                                                                                            border: Border.all(
+                                                                                              color: Colors.white,
+                                                                                            ),
+                                                                                          ),
+                                                                                          child: Column(
+                                                                                            mainAxisSize: MainAxisSize.min,
+                                                                                            children: [
+                                                                                              Text(
+                                                                                                "${res?.msg}",
+                                                                                                style: const TextStyle(
+                                                                                                  color: Colors.white,
+                                                                                                ),
+                                                                                              ),
+                                                                                              const SizedBox(
+                                                                                                height: 10,
+                                                                                              ),
+                                                                                              TextButton(
+                                                                                                onPressed: () {
+                                                                                                  Navigator.of(context).pop();
+                                                                                                },
+                                                                                                child: const Text(
+                                                                                                  "Ok",
+                                                                                                  style: TextStyle(color: Colors.cyanAccent),
+                                                                                                ),
+                                                                                              )
+                                                                                            ],
+                                                                                          ),
+                                                                                        ),
+                                                                                      ],
+                                                                                    ),
+                                                                                  );
+                                                                                },
+                                                                              );
+                                                                            } else {
+                                                                              showCustomAlertDialogFromHelper(context, res?.msg ?? "");
+                                                                            }
+                                                                          }
+                                                                        });
+                                                                      },
+                                                                      child:
+                                                                          const Text(
+                                                                        "Ok",
+                                                                        style: TextStyle(
+                                                                            color:
+                                                                                Colors.cyanAccent),
+                                                                      ),
+                                                                    ),
+                                                                  ],
+                                                                )
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ],
                                                       ),
-                                                    ),
-                                                  )
-                                                else
-                                                  Expanded(
-                                                    child: ElevatedButton(
-                                                      style: ElevatedButton
-                                                          .styleFrom(
-                                                              backgroundColor:
-                                                                  Colors.red),
-                                                      onPressed: () async {
-                                                        await ApiDataProvider()
-                                                            .getPositionById(
-                                                                ((widget.ladderlist[index]["Data"]
-                                                                            as List)[i]
-                                                                        as LadderListModel)
-                                                                    .ladderId)
-                                                            .then((response) {
-                                                          String dialogMessage =
-                                                              "Are you sure you want to deactivate the ladder ?";
-                                                          showCustomAlertDialogFromHelper(
-                                                              context,
-                                                              dialogMessage,
-                                                              () async {
-                                                            await ApiDataProvider()
-                                                                .getUpdatedLadderStatus(
-                                                              GetUpdatedLadderStatusRequest(
-                                                                  ladLadderName:
-                                                                      ((widget.ladderlist[index]["Data"] as List)[i]
-                                                                              as LadderListModel)
-                                                                          .ladName,
-                                                                  ladId: ((widget.ladderlist[index]["Data"]
-                                                                              as List)[i]
-                                                                          as LadderListModel)
-                                                                      .ladderId,
-                                                                  ladStatus:
-                                                                      "INACTIVE",
-                                                                  ladStockName: ((widget.ladderlist[index]["Data"]
-                                                                              as List)[i]
-                                                                          as LadderListModel)
-                                                                      .ladStockName,
-                                                                  ladReinvestProfit:
-                                                                      ((widget.ladderlist[index]["Data"] as List)[i]
-                                                                              as LadderListModel)
-                                                                          .reinvestProfit),
-                                                            )
-                                                                .then((res) {
-                                                              Navigator.of(
-                                                                      context)
-                                                                  .pushReplacement(
-                                                                      MaterialPageRoute(
-                                                                builder:
-                                                                    (context) {
-                                                                  return BottomNavigationbar(
-                                                                    enableBackButton:
-                                                                        false,
-                                                                    enableMenuButton:
-                                                                        true,
-                                                                    switchIndex:
-                                                                        3,
-                                                                    goToIndex:
-                                                                        0,
-                                                                  );
-                                                                },
-                                                              ));
-                                                              updateLadderData();
-                                                            });
-                                                          });
-                                                        });
-                                                      },
-                                                      child: const Text(
-                                                        "Deactivate Ladder",
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                const SizedBox(
-                                                  width: 5,
-                                                ),
-                                              ],
+                                                    );
+                                                  },
+                                                );
+                                              },
+                                              child: const Text(
+                                                "Activate Ladder",
+                                                textAlign: TextAlign.center,
+                                              ),
                                             ),
-                                        ],
-                                      ),
+                                          )
+                                        else
+                                          Expanded(
+                                            child: ElevatedButton(
+                                              style: ElevatedButton.styleFrom(
+                                                  backgroundColor: Colors.red),
+                                              onPressed: () async {
+                                                await ApiDataProvider()
+                                                    .getPositionById(
+                                                        ((widget.ladderlist[index]
+                                                                        ["Data"]
+                                                                    as List)[i]
+                                                                as LadderListModel)
+                                                            .ladderId)
+                                                    .then((response) {
+                                                  String dialogMessage =
+                                                      "Are you sure you want to deactivate the ladder ?";
+                                                  showCustomAlertDialogFromHelper(
+                                                      context, dialogMessage,
+                                                      () async {
+                                                    await ApiDataProvider()
+                                                        .getUpdatedLadderStatus(
+                                                      GetUpdatedLadderStatusRequest(
+                                                          ladLadderName:
+                                                              ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
+                                                                  .ladName,
+                                                          ladId: ((widget.ladderlist[index]["Data"]
+                                                                      as List)[i]
+                                                                  as LadderListModel)
+                                                              .ladderId,
+                                                          ladStatus: "INACTIVE",
+                                                          ladStockName: ((widget.ladderlist[index]
+                                                                          ["Data"]
+                                                                      as List)[i]
+                                                                  as LadderListModel)
+                                                              .ladStockName,
+                                                          ladReinvestProfit:
+                                                              ((widget.ladderlist[index]["Data"] as List)[i]
+                                                                      as LadderListModel)
+                                                                  .reinvestProfit),
+                                                    )
+                                                        .then((res) {
+                                                      Navigator.of(context)
+                                                          .pushReplacement(
+                                                              MaterialPageRoute(
+                                                        builder: (context) {
+                                                          return BottomNavigationbar(
+                                                            enableBackButton:
+                                                                false,
+                                                            enableMenuButton:
+                                                                true,
+                                                            switchIndex: 3,
+                                                            goToIndex: 0,
+                                                          );
+                                                        },
+                                                      ));
+                                                      updateLadderData();
+                                                    });
+                                                  });
+                                                });
+                                              },
+                                              child: const Text(
+                                                "Deactivate Ladder",
+                                                textAlign: TextAlign.center,
+                                              ),
+                                            ),
+                                          ),
+                                        const SizedBox(
+                                          width: 5,
+                                        ),
+                                      ],
                                     ),
-                                  ),
-                                  const Divider(
-                                    height: 20,
-                                    thickness: 1,
-                                    color: Colors.white54,
-                                    indent: 15,
-                                    endIndent: 15,
-                                  )
                                 ],
                               ),
+                          const Divider(
+                            height: 20,
+                            thickness: 1,
+                            color: Colors.white54,
+                            indent: 15,
+                            endIndent: 15,
+                          )
                         ],
                       ),
                     )
