@@ -25,30 +25,35 @@ class LadderListModel {
   bool? marketOrder;
   String? ladCashNeeded;
   String? ladCashAllocated;
+  String? ladCashGain;
+  int? ladCurrentQuantiy;
 
-  LadderListModel(
-      {required this.currentPrice,
-      required this.targetPrice,
-      required this.minimumPrice,
-      required this.title,
-      this.trailingcolor = Colors.white,
-      required this.status,
-      required this.marketOrder,
-      required this.isVisible,
-      required this.reinvestProfit,
-      required this.subTitle,
-      required this.iBq,
-      required this.ladderId,
-      required this.defaultBuySellQty,
-      required this.ladMaxPurchaseCashGain,
-      required this.stepSize,
-      required this.initialPurchasePrice,
-      required this.stockBoughtAfterInitialPurchase,
-      required this.ladCashGainForNewStock,
-      required this.ladCostForAllStock,
-      required this.ladName,
-      required this.ladStockName,
-      required this.ladCashNeeded,
-      required this.ladCashInitialAllocated,
-      required this.ladCashAllocated});
+  LadderListModel({
+    required this.currentPrice,
+    required this.targetPrice,
+    required this.minimumPrice,
+    required this.title,
+    this.trailingcolor = Colors.white,
+    required this.status,
+    required this.marketOrder,
+    required this.isVisible,
+    required this.reinvestProfit,
+    required this.subTitle,
+    required this.iBq,
+    required this.ladderId,
+    required this.defaultBuySellQty,
+    required this.ladMaxPurchaseCashGain,
+    required this.stepSize,
+    required this.initialPurchasePrice,
+    required this.stockBoughtAfterInitialPurchase,
+    required this.ladCashGainForNewStock,
+    required this.ladCostForAllStock,
+    required this.ladName,
+    required this.ladStockName,
+    required this.ladCashNeeded,
+    required this.ladCashInitialAllocated,
+    required this.ladCashAllocated,
+    required this.ladCashGain,
+    required this.ladCurrentQuantiy,
+  });
 }

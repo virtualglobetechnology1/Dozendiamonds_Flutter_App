@@ -39,7 +39,7 @@ class EditRecommendedDialog extends StatefulWidget {
   final bool? editLadder;
   final bool? isMarketOrder;
   final int? setDefaultBuySellQty;
-  bool? newLadder;
+  final bool? newLadder;
 
   EditRecommendedDialog({
     Key? key,
@@ -167,7 +167,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     final lastLLV = _ladderLinesValueBelowCP.last;
     final result = lastLLV - minimumPrice;
     final halfStepSize = _stepSize / 2;
-    if (result > halfStepSize) {
+    if (result >= halfStepSize) {
       final tempLastShbcp = _stocksHeldBelowCP.last;
       _stocksHeldBelowCP.add(tempLastShbcp + _buySellQty);
       _stoocksBoughtSoldQtyBelowCp.add(defaultBuySellQty.toString());
@@ -219,7 +219,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   }
 
   void calculate([bool updateLadder = false]) {
-    // final targetPrice = double.tryParse(widget.tE.trim()) ?? 0.0;
+    // final targetPrice = double.tryParse(widget.tE.trim()) ?? 0.0;updateLadder
     final targetPrice =
         double.tryParse(targetPriceEditingController.text) ?? 0.0;
     k = targetPrice / _firstPurchasePrice;
@@ -381,7 +381,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                               ladId: widget.ladderId,
                               ladLadderName: widget.ladderName,
                               ladStatus: "",
-                              ladMarketOrder: widget.isMarketOrder,
+                              ladMarketOrder: marketOrder,
                             ),
                           )
                               .then((res) {
@@ -472,7 +472,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                               ladCashGainForInitialPurchase:
                                   _initialPurchaseCost,
                               ladStepSize: _stepSize,
-                              ladMarketOrder: widget.isMarketOrder,
+                              ladMarketOrder: marketOrder,
                             ),
                           )
                               .then((res) {
@@ -559,14 +559,16 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     );
   }
 
-  Widget generatedRowWithTextFeild(
-      {required String title,
-      String? hint,
-      double? minVal,
-      double? maxVal,
-      TextEditingController? tEC,
-      void Function(String)? onSubmit,
-      void Function(String)? onChange}) {
+  Widget generatedRowWithTextFeild({
+    required String title,
+    String? hint,
+    double? minVal,
+    double? maxVal,
+    TextEditingController? tEC,
+    void Function(String)? onSubmit,
+    void Function(String)? onChange,
+    bool? readOnly,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -590,6 +592,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
               color: Colors.white,
             ),
             keyboardType: TextInputType.datetime,
+            readOnly: readOnly ?? false,
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
               NumericalRangeFormatter(max: maxVal, min: minVal),
@@ -1270,54 +1273,60 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                               maxVal:
                                   double.parse(widget.currentStockPrice) * 10),
                         ],
-                        // const SizedBox(
-                        //   height: 10,
-                        // ),
-                        // if (!graphicalModeEnable) ...[
-                        //   generatedRowWithTextFeild(
-                        //       title: "Initial purchase price",
-                        //       hint: "0",
-                        //       onSubmit: (p0) {
-                        //         setState(() {
-                        //           widget.tE;
-                        //         });
-                        //       },
-                        //       tEC: initialPurchasePriceController,
-                        //       onChange: (p0) {
-                        //         if (p0.isEmpty) {
-                        //           setState(() {});
-                        //         } else {
-                        //           calculate(true);
-                        //         }
-                        //       },
-                        //       maxVal: double.parse(widget.currentStockPrice)),
-                        // ],
-                        // const SizedBox(
-                        //   height: 10,
-                        // ),
-                        // if (!graphicalModeEnable) ...[
-                        //   Row(
-                        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        //     children: [
-                        //       Text(
-                        //         "Market order",
-                        //         textAlign: TextAlign.center,
-                        //         style: const TextStyle(
-                        //           fontWeight: FontWeight.bold,
-                        //           color: Colors.white70,
-                        //           fontSize: 16,
-                        //         ),
-                        //       ),
-                        //       SizedBox(
-                        //           height: 30,
-                        //           width: 80,
-                        //           child: checkBox(marketOrder!, (p0) {
-                        //             marketOrder = !marketOrder!;
-                        //             _updateState();
-                        //           })),
-                        //     ],
-                        //   )
-                        // ],
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        if (!graphicalModeEnable) ...[
+                          generatedRowWithTextFeild(
+                              title: "Initial purchase price",
+                              hint: "0",
+                              onSubmit: (p0) {
+                                setState(() {});
+                              },
+                              tEC: initialPurchasePriceController,
+                              onChange: (p0) {
+                                if (p0.isEmpty) {
+                                  setState(() {});
+                                } else {
+                                  _firstPurchasePrice = double.tryParse(p0) ??
+                                      _firstPurchasePrice;
+                                  calculate(true);
+                                }
+                              },
+                              maxVal: double.parse(widget.currentStockPrice),
+                              readOnly: marketOrder),
+                        ],
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        if (!graphicalModeEnable) ...[
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "Market order",
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white70,
+                                  fontSize: 16,
+                                ),
+                              ),
+                              SizedBox(
+                                  height: 30,
+                                  width: 80,
+                                  child: checkBox(marketOrder!, (p0) {
+                                    marketOrder = !marketOrder!;
+                                    _firstPurchasePrice = double.tryParse(
+                                            widget.currentStockPrice) ??
+                                        0.0;
+                                    initialPurchasePriceController.text =
+                                        _firstPurchasePrice.toString();
+                                    _updateState();
+                                  })),
+                            ],
+                          )
+                        ],
                         const SizedBox(
                           height: 10,
                         ),
@@ -1391,6 +1400,28 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                               },
                               maxVal:
                                   double.parse(widget.initialPurchasePrice!)),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Text("Step size",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white70,
+                                    fontSize: 16,
+                                  )),
+                              Text(_stepSize.toString(),
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white70,
+                                    fontSize: 16,
+                                  )),
+                            ],
+                          ),
                           if (graphicalModeEnable) ...[
                             const SizedBox(
                               height: 10,
