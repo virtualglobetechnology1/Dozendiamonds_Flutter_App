@@ -493,9 +493,9 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           child: TextFormField(
                             controller: reviewStockList[index]
                                 .allocatedAmountController,
-                            onChanged: (newValue) {
+                            onChanged: (val) {
                               Map<String, dynamic> updatedValues;
-
+                              String newValue = val.replaceAll(',', '');
                               if (reviewStockList[index].isNewLadder!) {
                                 updatedValues = calculate(
                                     double.parse(newValue),
