@@ -69,6 +69,7 @@ class _MainPageState extends State<MainPage>
 
   bool isError = false;
   bool isColor = false;
+  bool singleActiveLadder = false;
   final _toggleController = ValueNotifier<bool>(false);
   bool _toggledOption = false;
 
@@ -109,11 +110,14 @@ class _MainPageState extends State<MainPage>
 
   void initState() {
     print("khauf");
+    // print("StatusLadder: $singleActiveLadder");
     super.initState();
     _tabController =
         TabController(length: 5, vsync: this, initialIndex: widget.goToIndex);
     selectedTickerSimulation = activeLadderTickers[0];
     getActiveLadderTickers();
+    getSingleActiveLadderStatus();
+
     _toggleController.addListener(
       () {
         if (_toggledOption) {
@@ -132,6 +136,23 @@ class _MainPageState extends State<MainPage>
       },
     );
     customInitState();
+  }
+
+  Future<void> getSingleActiveLadderStatus() async {
+    final startTradingResponse = await ApiDataProvider().startTrading(
+      StartTradingRequest(
+        actTradingStatus: true,
+      ),
+    );
+
+    if (startTradingResponse != null) {
+      if (mounted) {
+        setState(() {
+          singleActiveLadder = startTradingResponse.status!;
+          print("StatusLadder: $singleActiveLadder");
+        });
+      }
+    }
   }
 
   Future<void> tradingStatusDialog(
