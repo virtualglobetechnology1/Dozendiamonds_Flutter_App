@@ -3,7 +3,7 @@ import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_request.dart';
 import 'package:dozen_diamond/models/api_models/get_user_remaining_amount_request.dart';
 import 'package:dozen_diamond/models/api_models/update_stock_allocated_amount_request.dart';
-import 'package:dozen_diamond/screens/addFunds.dart';
+import 'package:dozen_diamond/screens/review_ladder_page.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
 import 'package:dozen_diamond/widgets/review_allocate_amount_warning_dialog.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +14,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/custom_colors_light.dart';
 import '../models/stocklister_model.dart';
-import 'review_ladder_page.dart';
 
 class ReviewInvestmentPage extends StatefulWidget {
   const ReviewInvestmentPage({super.key});

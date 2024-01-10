@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 
+import 'package:dozen_diamond/functions/num_formatting.dart';
 import '../core/custom_colors_light.dart';
 import '../widgets/bottom_nav_bar.dart';
 import '../widgets/custom_home_app_bar.dart';
@@ -489,36 +490,5 @@ class _AddFundsState extends State<AddFunds> {
         ),
       ),
     );
-  }
-}
-
-class NumberToCurrencyFormatter extends TextInputFormatter {
-  String? amountToInrFormat(double? amount) {
-    return amount == null
-        ? null
-        : NumberFormat.currency(locale: 'en_IN', symbol: "", decimalDigits: 0)
-            .format(amount);
-  }
-
-  @override
-  TextEditingValue formatEditUpdate(
-    TextEditingValue oldValue,
-    TextEditingValue newValue,
-  ) {
-    if (newValue.text == '') {
-      return TextEditingValue()
-          .copyWith(text: "", selection: TextSelection.collapsed(offset: 0));
-    }
-    String? formattedAmount = "";
-    formattedAmount =
-        amountToInrFormat(double.tryParse(newValue.text.replaceAll(',', '')));
-    if (formattedAmount == null) {
-      return oldValue;
-    } else {
-      return TextEditingValue().copyWith(
-        text: formattedAmount,
-        selection: TextSelection.collapsed(offset: formattedAmount.length),
-      );
-    }
   }
 }
