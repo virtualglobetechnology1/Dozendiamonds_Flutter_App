@@ -7,6 +7,7 @@ import '../Provider/socketProvider.dart';
 import '../models/api_models/get_account_details_response.dart';
 import '../models/api_models/get_stock_name_list_request.dart';
 import '../models/sector_stock_selected_model.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class CustomAppBar extends StatefulWidget {
   final bool showExpandButton;
@@ -26,16 +27,29 @@ class _CustomAppBarState extends State<CustomAppBar> {
   bool isLoading = true;
   int currentPage = 1;
   GetUserAccountDetailsResponse? getUserAccountDetails;
-
+  PackageInfo _packageInfo = PackageInfo(
+    appName: 'Dozen Diamonds',
+    packageName: 'Unknown',
+    version: '',
+    buildNumber: 'Unknown',
+    buildSignature: 'Unknown',
+    installerStore: 'Unknown',
+  );
   @override
   void initState() {
     super.initState();
-    print("books");
+    _initPackageInfo();
     ApiDataProvider().getUserAccountDetails().then((res) {
       setState(() {
         getUserAccountDetails = res;
       });
-      print("kitab: ${getUserAccountDetails?.data?.usrAccuntRealizedPOrL}");
+    });
+  }
+
+  Future<void> _initPackageInfo() async {
+    final info = await PackageInfo.fromPlatform();
+    setState(() {
+      _packageInfo = info;
     });
   }
 
@@ -136,11 +150,26 @@ class _CustomAppBarState extends State<CustomAppBar> {
           ),
         ),
         const SizedBox(),
-        Image.asset(
-          "lib/assets/logos/dozendiamond_logo.jpeg",
-          fit: BoxFit.contain,
-          height: MediaQuery.of(context).size.height * 0.04,
-          width: MediaQuery.of(context).size.width * 0.3,
+        Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              "lib/assets/logos/dozendiamond_logo.jpeg",
+              fit: BoxFit.contain,
+              height: MediaQuery.of(context).size.height * 0.04,
+              width: MediaQuery.of(context).size.width * 0.3,
+            ),
+            SizedBox(
+              height: 2,
+            ),
+            Text(
+              "v${_packageInfo.version}",
+              style: TextStyle(
+                color: Colors.white,
+              ),
+            )
+          ],
         ),
       ],
     );
