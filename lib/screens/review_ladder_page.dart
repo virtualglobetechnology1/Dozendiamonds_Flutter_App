@@ -3,16 +3,17 @@ import 'package:dozen_diamond/components/helper.dart';
 import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:flutter/services.dart';
 
 import 'package:dozen_diamond/models/review_stock_model.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/api_models/get_review_purchase_request.dart';
 import '../models/api_models/get_stocks_allocated_amount_request.dart';
 import '../widgets/bottom_nav_bar.dart';
 import '../widgets/edit_recommended_dialog1.dart';
-import '../widgets/help_dialog_box.dart';
+// import '../widgets/help_dialog_box.dart';
 
 class ReviewLadderPage extends StatefulWidget {
   const ReviewLadderPage({Key? key}) : super(key: key);
@@ -84,7 +85,9 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
           ladderCount++;
           TextEditingController allocatedAmountController =
               TextEditingController(
-                  text: response.data?[i].ladCashInitialAllocated ?? "0.0");
+                  text: numToComma(double.tryParse(
+                          response.data?[i].ladCashInitialAllocated ?? "0.0") ??
+                      0.0));
           if (response.data![i].isNewLadder!) {
             inactiveLadderExist = true;
             Map<String, dynamic> calculatedLadderData = calculate(
@@ -180,9 +183,9 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
     } catch (e) {}
   }
 
-  String amountToInrFormat(double amount) {
-    return NumberFormat.currency(locale: 'en_IN', symbol: "").format(amount);
-  }
+  // String amountToInrFormat(double amount) {
+  //   return NumberFormat.currency(locale: 'en_IN', symbol: "").format(amount);
+  // }
 
   Map<String, dynamic> calculate([
     double allocatedCash = 0.0,
@@ -541,6 +544,12 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                               color: Colors.white,
                             ),
                             keyboardType: TextInputType.number,
+                            inputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.allow(
+                                  RegExp(r'^[0-9,\.]+$')),
+                              // Add the formatter below to allow commas and format numbers
+                              NumberToCurrencyFormatter(),
+                            ],
                             decoration: InputDecoration(
                               errorStyle: const TextStyle(
                                 color: Colors.white,
