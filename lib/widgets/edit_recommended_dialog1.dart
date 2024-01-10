@@ -1413,7 +1413,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                                     color: Colors.white70,
                                     fontSize: 16,
                                   )),
-                              Text(_stepSize.toString(),
+                              Text(_stepSize.toStringAsFixed(2),
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
                                     fontWeight: FontWeight.bold,
@@ -1670,24 +1670,24 @@ class NumericalRangeFormatter extends TextInputFormatter {
     if (newValue.text == '') {
       if (min != null) {
         return TextEditingValue().copyWith(
-          text: min!.toStringAsFixed(0),
+          text: min!.toStringAsFixed(2),
           selection:
               TextSelection.collapsed(offset: min!.toStringAsFixed(0).length),
         );
       } else {
-        return TextEditingValue()
-            .copyWith(text: "0", selection: TextSelection.collapsed(offset: 1));
+        return TextEditingValue().copyWith(
+            text: "0.00", selection: TextSelection.collapsed(offset: 0));
       }
     }
-    if (min != null && int.parse(newValue.text) < min!) {
+    if (min != null && double.parse(newValue.text) < min!) {
       return TextEditingValue().copyWith(
-        text: min!.toStringAsFixed(0),
+        text: min!.toStringAsFixed(2),
         selection:
             TextSelection.collapsed(offset: min!.toStringAsFixed(0).length),
       );
-    } else if (max != null && int.parse(newValue.text) > max!) {
+    } else if (max != null && double.parse(newValue.text) > max!) {
       return TextEditingValue().copyWith(
-        text: max!.toStringAsFixed(0),
+        text: max!.toStringAsFixed(2),
         selection:
             TextSelection.collapsed(offset: max!.toStringAsFixed(0).length),
       );
