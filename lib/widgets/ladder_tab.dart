@@ -120,7 +120,7 @@ class _LadderTabState extends State<LadderTab> {
                   marketOrder: j.ladMarketOrder ?? false,
                   ladCashNeeded: j.ladCashNeeded ?? "",
                   ladCashAllocated: j.ladCashAllocated,
-                  ladCashGain: j.ladCashNeeded ?? "0.0",
+                  ladCashGain: j.ladCashGain ?? "0.0",
                   ladCurrentQuantiy: j.ladCurrentQuantiy ?? 0,
                 ));
               });
@@ -593,7 +593,7 @@ class _LadderTabState extends State<LadderTab> {
                                                   ),
                                                 ),
                                                 Text(
-                                                  "${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeeded!))}/${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeeded!))}",
+                                                  "${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashGain!))}/${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeeded!))}",
                                                   style: TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.green,
