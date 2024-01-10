@@ -1245,13 +1245,13 @@ class _LadderTabState extends State<LadderTab> {
                                   )
                                 ],
                               ),
-                          const Divider(
-                            height: 20,
-                            thickness: 1,
-                            color: Colors.white54,
-                            indent: 15,
-                            endIndent: 15,
-                          )
+                          // const Divider(
+                          //   height: 20,
+                          //   thickness: 1,
+                          //   color: Colors.white54,
+                          //   indent: 15,
+                          //   endIndent: 15,
+                          // )
                         ],
                       ),
                     )
