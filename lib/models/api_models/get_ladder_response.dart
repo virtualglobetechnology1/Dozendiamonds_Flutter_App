@@ -78,9 +78,10 @@ class LadderData {
   String? ladStockName;
   String? updatedAt;
   String? ladCashAllocated;
-  int? ladCurrentQuantiy;
+  int? ladCurrentQuantity;
   String? currentPrice;
   String? ladCashGain;
+  String? ladExtraCash;
 
   LadderData(
       {this.ladId,
@@ -107,9 +108,10 @@ class LadderData {
       this.ladStockName,
       this.updatedAt,
       this.ladCashAllocated,
-      this.ladCurrentQuantiy,
+      this.ladCurrentQuantity,
       this.currentPrice,
-      this.ladCashGain});
+      this.ladCashGain,
+      this.ladExtraCash});
 
   LadderData.fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
@@ -137,9 +139,10 @@ class LadderData {
     ladStockName = json['lad_stock_name'];
     updatedAt = json['updatedAt'];
     ladCashAllocated = json['lad_cash_allocated'];
-    ladCurrentQuantiy = json['lad_current_quantiy'];
+    ladCurrentQuantity = json['lad_current_quantity'];
     currentPrice = json['current_price'];
     ladCashGain = json['lad_cash_gain'];
+    ladExtraCash = json['lad_extra_cash'];
   }
 
   Map<String, dynamic> toJson() {
@@ -169,9 +172,10 @@ class LadderData {
     data['lad_stock_name'] = this.ladStockName;
     data['updatedAt'] = this.updatedAt;
     data['lad_cash_allocated'] = this.ladCashAllocated;
-    data['lad_current_quantiy'] = this.ladCurrentQuantiy;
+    data['lad_current_quantity'] = this.ladCurrentQuantity;
     data['current_price'] = this.currentPrice;
     data['lad_cash_gain'] = this.ladCashGain;
+    data['lad_extra_cash'] = this.ladExtraCash;
     return data;
   }
 }

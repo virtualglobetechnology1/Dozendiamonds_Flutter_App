@@ -26,6 +26,8 @@ class LadderListModel {
   String? ladCashNeeded;
   String? ladCashAllocated;
   String? ladCashGain;
+  String? ladExtraCash;
+  String? ladCashAvailable;
   int? ladCurrentQuantiy;
 
   LadderListModel({
@@ -55,5 +57,7 @@ class LadderListModel {
     required this.ladCashAllocated,
     required this.ladCashGain,
     required this.ladCurrentQuantiy,
+    required this.ladExtraCash,
+    required this.ladCashAvailable,
   });
 }
