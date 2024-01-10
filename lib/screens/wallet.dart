@@ -106,7 +106,7 @@ class _WalletState extends State<Wallet> {
                     Expanded(
                       flex: 3,
                       child: const Text(
-                        "Allocated cash to active ladder",
+                        "Cash needed for active ladder",
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
@@ -116,8 +116,8 @@ class _WalletState extends State<Wallet> {
                     Expanded(
                       flex: 2,
                       child: Text(
-                        amountToInrFormat(double.parse(
-                            accountDetail!.data!.totalCashForActiveLadders!)),
+                        amountToInrFormat(double.parse(accountDetail!
+                            .data!.totalCashNeededForActiveLadders!)),
                         textAlign: TextAlign.end,
                         style: TextStyle(
                           fontSize: 16,
@@ -149,8 +149,8 @@ class _WalletState extends State<Wallet> {
                     ),
                     Expanded(
                       child: Text(
-                        amountToInrFormat(double.parse(
-                            accountDetail!.data!.totalAvailableCashInAccount!)),
+                        amountToInrFormat(double.parse(accountDetail!
+                            .data!.totalAvailableCashForNewLadder!)),
                         textAlign: TextAlign.end,
                         style: TextStyle(
                           fontSize: 16,
