@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/components/helper.dart';
+import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 
@@ -453,7 +454,10 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           ),
                         ),
                         Text(
-                          '${reviewStockList[index].currentPrice.toString()}',
+                          numToCurrency(double.tryParse(
+                                  reviewStockList[index].currentPrice ??
+                                      "0.0") ??
+                              0.0),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
@@ -604,7 +608,10 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           ),
                         ),
                         Text(
-                          reviewStockList[index].currentPrice!,
+                          numToCurrency(double.tryParse(reviewStockList[index]
+                                      .ladInitialPurchasePrice ??
+                                  "0.0") ??
+                              0.0),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
@@ -628,7 +635,10 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           ),
                         ),
                         Text(
-                          reviewStockList[index].ladTargetPrice!,
+                          numToCurrency(double.tryParse(
+                                  reviewStockList[index].ladTargetPrice ??
+                                      "0.0") ??
+                              0.0),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
@@ -652,7 +662,10 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           ),
                         ),
                         Text(
-                          reviewStockList[index].ladMinimumPrice!,
+                          numToCurrency(double.tryParse(
+                                  reviewStockList[index].ladMinimumPrice ??
+                                      "0.0") ??
+                              0.0),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
@@ -676,9 +689,9 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           ),
                         ),
                         Text(
-                          reviewStockList[index]
-                              .ladInitialBuyQuantity!
-                              .toString(),
+                          numToComma(
+                              reviewStockList[index].ladInitialBuyQuantity ??
+                                  "0.0"),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
@@ -702,9 +715,9 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           ),
                         ),
                         Text(
-                          reviewStockList[index]
-                              .ladDefaultBuySellQuantity
-                              .toString(),
+                          numToComma(reviewStockList[index]
+                                  .ladDefaultBuySellQuantity ??
+                              "0.0"),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
@@ -728,7 +741,10 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           ),
                         ),
                         Text(
-                          reviewStockList[index].ladStepSize.toString(),
+                          numToCurrency(double.tryParse(
+                                  reviewStockList[index].ladStepSize ??
+                                      "0.0") ??
+                              0.0),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
@@ -752,10 +768,9 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           ),
                         ),
                         Text(
-                          amountToInrFormat(double.tryParse(
-                                  reviewStockList[index]
-                                          .ladMaxPurchaseCashGain ??
-                                      "0.0") ??
+                          numToCurrency(double.tryParse(reviewStockList[index]
+                                      .ladMaxPurchaseCashGain ??
+                                  "0.0") ??
                               0.0),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
@@ -780,10 +795,9 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           ),
                         ),
                         Text(
-                          amountToInrFormat(double.tryParse(
-                                  reviewStockList[index]
-                                          .ladCashGainForInitialPurchase ??
-                                      "0.0") ??
+                          numToCurrency(double.tryParse(reviewStockList[index]
+                                      .ladCashGainForInitialPurchase ??
+                                  "0.0") ??
                               0.0),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
@@ -808,7 +822,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           ),
                         ),
                         Text(
-                          amountToInrFormat(double.tryParse(
+                          numToCurrency(double.tryParse(
                                   reviewStockList[index].ladCashNeeded ??
                                       "0.0") ??
                               0.0),
