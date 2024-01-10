@@ -1045,7 +1045,7 @@ class _LadderTabState extends State<LadderTab> {
                                                                           () async {
                                                                         // Navigator.of(context)
                                                                         //     .pop();
-                                                                      
+
                                                                         await ApiDataProvider()
                                                                             .getUpdatedLadderStatus(
                                                                           GetUpdatedLadderStatusRequest(
@@ -1236,6 +1236,13 @@ class _LadderTabState extends State<LadderTab> {
                                         ),
                                       ],
                                     ),
+                                  const Divider(
+                                    height: 20,
+                                    thickness: 1,
+                                    color: Colors.white54,
+                                    indent: 15,
+                                    endIndent: 15,
+                                  )
                                 ],
                               ),
                           const Divider(
