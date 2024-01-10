@@ -3,7 +3,7 @@ import 'package:dozen_diamond/components/helper.dart';
 import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:dozen_diamond/models/api_models/get_updated_laddder_status_request.dart';
 import 'package:dozen_diamond/models/api_models/update_ladder_request.dart';
-import 'package:dozen_diamond/screens/addFunds.dart';
+// import 'package:dozen_diamond/screens/addFunds.dart';
 import 'package:dozen_diamond/widgets/edit_recommended_dialog1.dart';
 import 'package:flutter/material.dart';
 
