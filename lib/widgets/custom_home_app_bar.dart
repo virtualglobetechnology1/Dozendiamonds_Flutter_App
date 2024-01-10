@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/models/api_models/get_account_details_response.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../Provider/api_data_provider.dart';
 import 'bottom_nav_bar.dart';
@@ -9,6 +10,7 @@ class CustomHomePageAppBar extends StatefulWidget {
   final Function leadingAction;
   final bool backButton;
   final bool inSearchScreen;
+
   CustomHomePageAppBar(
       {super.key,
       required this.leadingAction,
@@ -21,18 +23,32 @@ class CustomHomePageAppBar extends StatefulWidget {
 
 class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
   var _isExpanded = false;
-
+  PackageInfo _packageInfo = PackageInfo(
+    appName: 'Dozen Diamonds',
+    packageName: 'Unknown',
+    version: '',
+    buildNumber: 'Unknown',
+    buildSignature: 'Unknown',
+    installerStore: 'Unknown',
+  );
   GetUserAccountDetailsResponse? getUserAccountDetails;
 
   @override
   void initState() {
     super.initState();
-    print("books");
+
+    _initPackageInfo();
     ApiDataProvider().getUserAccountDetails().then((res) {
       setState(() {
         getUserAccountDetails = res;
       });
-      print("kitab: ${getUserAccountDetails?.data?.usrAccuntRealizedPOrL}");
+    });
+  }
+
+  Future<void> _initPackageInfo() async {
+    final info = await PackageInfo.fromPlatform();
+    setState(() {
+      _packageInfo = info;
     });
   }
 
@@ -102,11 +118,26 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
           ),
         ),
         const SizedBox(),
-        Image.asset(
-          "lib/assets/logos/dozendiamond_logo.jpeg",
-          fit: BoxFit.contain,
-          height: MediaQuery.of(context).size.height * 0.04,
-          width: MediaQuery.of(context).size.width * 0.3,
+        Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              "lib/assets/logos/dozendiamond_logo.jpeg",
+              fit: BoxFit.contain,
+              height: MediaQuery.of(context).size.height * 0.04,
+              width: MediaQuery.of(context).size.width * 0.3,
+            ),
+            SizedBox(
+              height: 2,
+            ),
+            Text(
+              "v${_packageInfo.version}",
+              style: TextStyle(
+                color: Colors.white,
+              ),
+            )
+          ],
         ),
       ],
     );

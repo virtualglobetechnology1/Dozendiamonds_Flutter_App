@@ -802,6 +802,9 @@ class _LadderTabState extends State<LadderTab> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
+                                        SizedBox(
+                                          width: 5,
+                                        ),
                                         Expanded(
                                           child: OutlinedButton(
                                             style: OutlinedButton.styleFrom(
@@ -917,7 +920,11 @@ class _LadderTabState extends State<LadderTab> {
                                                 }
                                               });
                                             },
-                                            child: const Text("Modify"),
+                                            child: const Text(
+                                              "Modify",
+                                              style: TextStyle(
+                                                  color: Color(0xFF0099CC)),
+                                            ),
                                           ),
                                         ),
                                         const SizedBox(
@@ -1038,12 +1045,7 @@ class _LadderTabState extends State<LadderTab> {
                                                                           () async {
                                                                         // Navigator.of(context)
                                                                         //     .pop();
-                                                                        await ApiDataProvider().updateLadder(UpdateLadderRequest(
-                                                                            ladId:
-                                                                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId,
-                                                                            ladStockName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladStockName,
-                                                                            ladReinvestProfit: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).reinvestProfit,
-                                                                            ladLadderName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladName));
+                                                                      
                                                                         await ApiDataProvider()
                                                                             .getUpdatedLadderStatus(
                                                                           GetUpdatedLadderStatusRequest(

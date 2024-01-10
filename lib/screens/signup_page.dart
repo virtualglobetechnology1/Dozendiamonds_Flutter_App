@@ -665,7 +665,8 @@ class _SingUpPageState extends State<SignUpPage> {
         showCustomAlertDialogFromHelper(context, res!.message.toString());
       } else {
         showCustomAlertDialogFromHelper(context, res!.message.toString(), () {
-          Navigator.of(context).pop();
+          Navigator.pushReplacement(
+              context, MaterialPageRoute(builder: (context) => LoginPage()));
         });
       }
     });

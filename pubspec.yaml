@@ -57,6 +57,7 @@ dependencies:
   validators: ^3.0.0
   flutter_pw_validator: ^1.6.0
   flutter_advanced_switch: ^3.0.1
+  package_info_plus: ^4.2.0
 
 dev_dependencies:
   flutter_test:
