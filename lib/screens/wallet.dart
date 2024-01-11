@@ -48,6 +48,7 @@ class _WalletState extends State<Wallet> {
       if (value!.status!) {
         accountDetail = value;
       } else {
+        accountDetail = null;
         Fluttertoast.showToast(msg: value.msg!);
       }
       _updateState();
@@ -81,8 +82,10 @@ class _WalletState extends State<Wallet> {
                     ),
                     Expanded(
                       child: Text(
-                        amountToInrFormat(
-                            double.parse(accountDetail!.data!.totalCash!)),
+                        accountDetail != null
+                            ? amountToInrFormat(double.parse(
+                                accountDetail?.data?.totalCash ?? "0.0"))
+                            : "NA",
                         textAlign: TextAlign.end,
                         style: TextStyle(
                           fontSize: 16,
@@ -116,8 +119,10 @@ class _WalletState extends State<Wallet> {
                     Expanded(
                       flex: 2,
                       child: Text(
-                        amountToInrFormat(double.parse(accountDetail!
-                            .data!.totalCashNeededForActiveLadders!)),
+                        accountDetail != null
+                            ? amountToInrFormat(double.parse(accountDetail!
+                                .data!.totalCashNeededForActiveLadders!))
+                            : "NA",
                         textAlign: TextAlign.end,
                         style: TextStyle(
                           fontSize: 16,
@@ -149,8 +154,10 @@ class _WalletState extends State<Wallet> {
                     ),
                     Expanded(
                       child: Text(
-                        amountToInrFormat(double.parse(accountDetail!
-                            .data!.totalAvailableCashForNewLadder!)),
+                        accountDetail != null
+                            ? amountToInrFormat(double.parse(accountDetail!
+                                .data!.totalAvailableCashForNewLadder!))
+                            : "NA",
                         textAlign: TextAlign.end,
                         style: TextStyle(
                           fontSize: 16,
