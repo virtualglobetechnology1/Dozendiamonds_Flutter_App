@@ -28,9 +28,9 @@ class Data {
   String? totalAvailableCashForNewLadder;
 
   Data(
-      {this.totalCash,
-      this.totalCashNeededForActiveLadders,
-      this.totalAvailableCashForNewLadder});
+      {this.totalCash = "0.0",
+      this.totalCashNeededForActiveLadders = "0.0",
+      this.totalAvailableCashForNewLadder = "0.0"});
 
   Data.fromJson(Map<String, dynamic> json) {
     totalCash = json['total_cash'];
