@@ -143,7 +143,7 @@ class _PositionsTabState extends State<PositionsTab> {
         });
       },
       child: Container(
-        padding: const EdgeInsets.only(left: 0, right: 0, bottom: 10, top: 0),
+        padding: const EdgeInsets.only(left: 0, right: 0, bottom: 10, top: 10),
         margin: const EdgeInsets.only(left: 20, right: 20, bottom: 10, top: 0),
         decoration: BoxDecoration(
           border: Border(
