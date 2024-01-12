@@ -4,7 +4,6 @@ import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:dozen_diamond/models/api_models/get_user_remaining_amount_request.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:flutter/services.dart';
 
 import 'package:dozen_diamond/models/review_stock_model.dart';
