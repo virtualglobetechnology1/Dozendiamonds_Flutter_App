@@ -449,7 +449,7 @@ class _MainPageState extends State<MainPage>
   final List<Tab> _tabs = [
     Tab(
         child: Container(
-            margin: const EdgeInsets.all(10), child: const Text("Ladders"))),
+            margin: const EdgeInsets.all(10), child: const Text("Positions"))),
     Tab(
         child: Container(
             margin: const EdgeInsets.all(10), child: const Text("Trades"))),
@@ -458,7 +458,7 @@ class _MainPageState extends State<MainPage>
             margin: const EdgeInsets.all(10), child: const Text("Orders"))),
     Tab(
         child: Container(
-            margin: const EdgeInsets.all(10), child: const Text("Positions"))),
+            margin: const EdgeInsets.all(10), child: const Text("Ladders"))),
     Tab(
         child: Container(
             margin: const EdgeInsets.all(10), child: const Text("Activities"))),
@@ -1942,10 +1942,7 @@ class _MainPageState extends State<MainPage>
                         physics: NeverScrollableScrollPhysics(),
                         dragStartBehavior: DragStartBehavior.down,
                         children: [
-                          LadderTab(
-                              initiallyExpanded: widget.initiallyExpanded,
-                              ladderlist: ladderlist1,
-                              ladderDataRequest: getLadderDataRequest,
+                          PositionsTab(
                               selectedTicker:
                                   selectedTickerSimulation != "Select ticker"
                                       ? selectedTickerSimulation
@@ -1962,7 +1959,10 @@ class _MainPageState extends State<MainPage>
                                       ? selectedTickerSimulation
                                       : null),
 
-                          PositionsTab(
+                          LadderTab(
+                              initiallyExpanded: widget.initiallyExpanded,
+                              ladderlist: ladderlist1,
+                              ladderDataRequest: getLadderDataRequest,
                               selectedTicker:
                                   selectedTickerSimulation != "Select ticker"
                                       ? selectedTickerSimulation

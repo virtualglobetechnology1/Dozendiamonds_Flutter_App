@@ -1,23 +1,23 @@
 class GetUserAccountDetailsResponse {
-  Data? data;
-  String? msg;
   bool? status;
+  String? msg;
+  Data? data;
 
-  GetUserAccountDetailsResponse({this.data, this.msg, this.status});
+  GetUserAccountDetailsResponse({this.status, this.msg, this.data});
 
   GetUserAccountDetailsResponse.fromJson(Map<String, dynamic> json) {
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
-    msg = json['msg'];
     status = json['status'];
+    msg = json['msg'];
+    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['msg'] = this.msg;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
-    data['msg'] = this.msg;
-    data['status'] = this.status;
     return data;
   }
 }
@@ -30,11 +30,16 @@ class Data {
   String? usrAccuntRealizedPOrL;
   String? usrAccuntBalance;
   String? usrAccuntPositionValue;
-  String? usrAccuntTrade;
-  String? usrAccuntOrders;
+  int? usrAccuntTrade;
+  int? usrAccuntOrders;
   int? userId;
+  String? usrAccuntCashAvailable;
+  String? userAccntOpenTradeGain;
   String? createdAt;
   String? updatedAt;
+  int? userAccntNumOfTickers;
+  int? userAccntActiveLadders;
+  int? userAccntInactiveLadders;
 
   Data(
       {this.usrAccuntId,
@@ -47,8 +52,13 @@ class Data {
       this.usrAccuntTrade,
       this.usrAccuntOrders,
       this.userId,
+      this.usrAccuntCashAvailable,
+      this.userAccntOpenTradeGain,
       this.createdAt,
-      this.updatedAt});
+      this.updatedAt,
+      this.userAccntNumOfTickers,
+      this.userAccntActiveLadders,
+      this.userAccntInactiveLadders});
 
   Data.fromJson(Map<String, dynamic> json) {
     usrAccuntId = json['usr_accunt_id'];
@@ -61,8 +71,13 @@ class Data {
     usrAccuntTrade = json['usr_accunt_trade'];
     usrAccuntOrders = json['usr_accunt_orders'];
     userId = json['user_id'];
+    usrAccuntCashAvailable = json['usr_accunt_cash_available'];
+    userAccntOpenTradeGain = json['user_accnt_open_trade_gain'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+    userAccntNumOfTickers = json['user_accnt_num_of_tickers'];
+    userAccntActiveLadders = json['user_accnt_active_ladders'];
+    userAccntInactiveLadders = json['user_accnt_inactive_ladders'];
   }
 
   Map<String, dynamic> toJson() {
@@ -77,8 +92,13 @@ class Data {
     data['usr_accunt_trade'] = this.usrAccuntTrade;
     data['usr_accunt_orders'] = this.usrAccuntOrders;
     data['user_id'] = this.userId;
+    data['usr_accunt_cash_available'] = this.usrAccuntCashAvailable;
+    data['user_accnt_open_trade_gain'] = this.userAccntOpenTradeGain;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
+    data['user_accnt_num_of_tickers'] = this.userAccntNumOfTickers;
+    data['user_accnt_active_ladders'] = this.userAccntActiveLadders;
+    data['user_accnt_inactive_ladders'] = this.userAccntInactiveLadders;
     return data;
   }
 }

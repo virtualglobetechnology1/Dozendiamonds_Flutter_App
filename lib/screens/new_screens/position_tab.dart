@@ -88,7 +88,7 @@ class _PositionsTabState extends State<PositionsTab> {
                               enableBackButton: false,
                               enableMenuButton: true,
                               switchIndex: 3,
-                              goToIndex: 3,
+                              goToIndex: 0,
                             ),
                           ));
                         },

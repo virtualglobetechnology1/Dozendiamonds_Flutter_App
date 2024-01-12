@@ -143,11 +143,11 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                       calculatedLadderData['ladDefaultBuySellQuantity'],
                   ladMinimumPrice:
                       double.parse(response.data![i].ladMinimumPrice ?? "0")
-                          .toStringAsFixed(0),
+                          .toStringAsFixed(2),
                   ladStepSize: calculatedLadderData['ladStepSize'],
                   ladTargetPrice:
                       double.parse(response.data![i].ladTargetPrice!)
-                          .toStringAsFixed(0),
+                          .toStringAsFixed(2),
                   ladInitialPurchasePrice:
                       calculatedLadderData['ladInitialPurchasePrice'],
                   ladStockName: response.data![i].ladStockName,
@@ -521,8 +521,9 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           child: TextFormField(
                             controller: reviewStockList[index]
                                 .allocatedAmountController,
-                            onChanged: (newValue) {
+                            onChanged: (val) {
                               Map<String, dynamic> updatedValues;
+                              String newValue = val.replaceAll(',', '');
                               double secondValue =
                                   double.parse(newValue.replaceAll(",", ""));
                               if (secondValue > (remainingAmount)) {
@@ -895,242 +896,122 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        if (reviewStockList[index].isNewLadder!)
-                          Expanded(
-                              child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                "Click",
-                                style: TextStyle(
-                                    color: Colors.white, fontSize: 17),
-                              ),
-                              SizedBox(
-                                height: 40,
-                                width: 40,
-                                child: InkWell(
-                                  onTap: () {
-                                    // final enteredTp =
-                                    //     reviewStockList[index].ladTargetPrice;
-                                    // final enteredIpp =
-                                    //     reviewStockList[index].ladInitialPurchasePrice;
-                                    // final iPP = double.tryParse(enteredIpp!) ?? 0.0;
-                                    // final cP = double.tryParse(
-                                    //         reviewStockList[index].currentPrice!) ??
-                                    //     0.0;
+                        Expanded(
+                            child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              "Click",
+                              style:
+                                  TextStyle(color: Colors.white, fontSize: 17),
+                            ),
+                            SizedBox(
+                              height: 40,
+                              width: 40,
+                              child: InkWell(
+                                onTap: () {
+                                  // final enteredTp =
+                                  //     reviewStockList[index].ladTargetPrice;
+                                  // final enteredIpp =
+                                  //     reviewStockList[index].ladInitialPurchasePrice;
+                                  // final iPP = double.tryParse(enteredIpp!) ?? 0.0;
+                                  // final cP = double.tryParse(
+                                  //         reviewStockList[index].currentPrice!) ??
+                                  //     0.0;
 
-                                    // final isMO = reviewStockList[index].ladMarketOrder;
+                                  // final isMO = reviewStockList[index].ladMarketOrder;
 
-                                    // final tP = double.tryParse(enteredTp!) ?? 0.0;
-                                    // if (_targetPriceHighLightCell)
+                                  // final tP = double.tryParse(enteredTp!) ?? 0.0;
+                                  // if (_targetPriceHighLightCell)
 
-                                    showDialog(
-                                        context: context,
-                                        builder: (context) {
-                                          if (reviewStockList[index]
-                                              .isNewLadder!) {
-                                            return EditRecommendedDialog(
-                                              symSecurityId:
-                                                  reviewStockList[index]
-                                                      .ladStockName!,
-                                              stockName: reviewStockList[index]
+                                  showDialog(
+                                      context: context,
+                                      builder: (context) {
+                                        if (reviewStockList[index]
+                                            .isNewLadder!) {
+                                          return EditRecommendedDialog(
+                                            symSecurityId:
+                                                reviewStockList[index]
+                                                    .ladStockName!,
+                                            stockName: reviewStockList[index]
+                                                .ladStockName!,
+                                            tE: reviewStockList[index]
+                                                .ladTargetPrice!,
+                                            initialPurchasePrice:
+                                                reviewStockList[index]
+                                                    .ladInitialPurchasePrice,
+                                            currentStockPrice:
+                                                reviewStockList[index]
+                                                    .currentPrice!,
+                                            allocatedCash: double.parse(
+                                                reviewStockList[index]
+                                                    .ladCashInitialAllocated!),
+                                            isMarketOrder:
+                                                reviewStockList[index]
+                                                    .ladMarketOrder,
+                                            minimumPriceForUpdateLadder: 0,
+                                            updateLadder: true,
+                                            editLadder: false,
+                                            newLadder: true,
+                                          );
+                                        } else {
+                                          return EditRecommendedDialog(
+                                              symSecurityId: reviewStockList[index]
                                                   .ladStockName!,
+                                              newLadder: false,
                                               tE: reviewStockList[index]
                                                   .ladTargetPrice!,
-                                              initialPurchasePrice:
-                                                  reviewStockList[index]
-                                                      .ladInitialPurchasePrice,
                                               currentStockPrice:
                                                   reviewStockList[index]
                                                       .currentPrice!,
                                               allocatedCash: double.parse(
                                                   reviewStockList[index]
                                                       .ladCashInitialAllocated!),
-                                              isMarketOrder:
+                                              setDefaultBuySellQty:
                                                   reviewStockList[index]
-                                                      .ladMarketOrder,
-                                              minimumPriceForUpdateLadder: 0,
-                                              updateLadder: true,
-                                              editLadder: false,
-                                              newLadder: true,
-                                            );
-                                          } else {
-                                            return EditRecommendedDialog(
-                                                symSecurityId:
-                                                    reviewStockList[index]
-                                                        .ladStockName!,
-                                                newLadder: false,
-                                                tE: reviewStockList[index]
-                                                    .ladTargetPrice!,
-                                                currentStockPrice:
-                                                    reviewStockList[index]
-                                                        .currentPrice!,
-                                                allocatedCash: double.parse(
-                                                    reviewStockList[index]
-                                                        .ladCashInitialAllocated!),
-                                                setDefaultBuySellQty:
-                                                    reviewStockList[index]
-                                                        .ladDefaultBuySellQuantity,
-                                                stockName: reviewStockList[index]
-                                                    .ladStockName!,
-                                                initialPurchasePrice:
-                                                    reviewStockList[index]
-                                                        .ladInitialPurchasePrice,
-                                                minimumPriceForUpdateLadder:
-                                                    double.parse(
-                                                        reviewStockList[index]
-                                                            .ladMinimumPrice!),
-                                                updateLadder: true,
-                                                editLadder: true,
-                                                updateLadderList: () {},
-                                                ladStatus: reviewStockList[index]
-                                                    .ladStatus,
-                                                ladderId:
-                                                    reviewStockList[index].ladId,
-                                                isMarketOrder: reviewStockList[index].ladMarketOrder,
-                                                ladderName: reviewStockList[index].ladLadderName);
-                                          }
-                                        }).then((value) {
-                                      refreshReviewAllocation();
-                                      getAllSelectedStockLadderExist();
-                                    });
-                                  },
-                                  child: Container(
-                                    alignment: Alignment.centerRight,
-                                    width: double.infinity,
-                                    height: double.infinity,
-                                    child: Image.asset(
-                                      "lib/assets/icons/ladder4.png",
-                                      height: 27,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              Text(
-                                "   to create ladder",
-                                style: TextStyle(
-                                    color: Colors.white, fontSize: 17),
-                              ),
-                            ],
-                          )),
-                        if (!reviewStockList[index].isNewLadder!)
-                          Expanded(
-                              child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                "Click",
-                                style: TextStyle(
-                                    color: Colors.white, fontSize: 17),
-                              ),
-                              SizedBox(
-                                height: 40,
-                                width: 40,
-                                child: InkWell(
-                                  onTap: () {
-                                    // final enteredTp =
-                                    //     reviewStockList[index].ladTargetPrice;
-                                    // final enteredIpp =
-                                    //     reviewStockList[index].ladInitialPurchasePrice;
-                                    // final iPP = double.tryParse(enteredIpp!) ?? 0.0;
-                                    // final cP = double.tryParse(
-                                    //         reviewStockList[index].currentPrice!) ??
-                                    //     0.0;
-
-                                    // final isMO = reviewStockList[index].ladMarketOrder;
-
-                                    // final tP = double.tryParse(enteredTp!) ?? 0.0;
-                                    // if (_targetPriceHighLightCell)
-
-                                    showDialog(
-                                        context: context,
-                                        builder: (context) {
-                                          if (reviewStockList[index]
-                                              .isNewLadder!) {
-                                            return EditRecommendedDialog(
-                                              symSecurityId:
-                                                  reviewStockList[index]
-                                                      .ladStockName!,
+                                                      .ladDefaultBuySellQuantity,
                                               stockName: reviewStockList[index]
                                                   .ladStockName!,
-                                              tE: reviewStockList[index]
-                                                  .ladTargetPrice!,
                                               initialPurchasePrice:
                                                   reviewStockList[index]
                                                       .ladInitialPurchasePrice,
-                                              currentStockPrice:
-                                                  reviewStockList[index]
-                                                      .currentPrice!,
-                                              allocatedCash: double.parse(
-                                                  reviewStockList[index]
-                                                      .ladCashInitialAllocated!),
-                                              isMarketOrder:
-                                                  reviewStockList[index]
-                                                      .ladMarketOrder,
-                                              minimumPriceForUpdateLadder: 0,
+                                              minimumPriceForUpdateLadder:
+                                                  double.parse(reviewStockList[index]
+                                                      .ladMinimumPrice!),
                                               updateLadder: true,
-                                              editLadder: false,
-                                              newLadder: true,
-                                            );
-                                          } else {
-                                            return EditRecommendedDialog(
-                                                symSecurityId:
-                                                    reviewStockList[index]
-                                                        .ladStockName!,
-                                                newLadder: false,
-                                                tE: reviewStockList[index]
-                                                    .ladTargetPrice!,
-                                                currentStockPrice:
-                                                    reviewStockList[index]
-                                                        .currentPrice!,
-                                                allocatedCash: double.parse(
-                                                    reviewStockList[index]
-                                                        .ladCashInitialAllocated!),
-                                                setDefaultBuySellQty:
-                                                    reviewStockList[index]
-                                                        .ladDefaultBuySellQuantity,
-                                                stockName: reviewStockList[index]
-                                                    .ladStockName!,
-                                                initialPurchasePrice:
-                                                    reviewStockList[index]
-                                                        .ladInitialPurchasePrice,
-                                                minimumPriceForUpdateLadder:
-                                                    double.parse(
-                                                        reviewStockList[index]
-                                                            .ladMinimumPrice!),
-                                                updateLadder: true,
-                                                editLadder: true,
-                                                updateLadderList: () {},
-                                                ladStatus: reviewStockList[index]
-                                                    .ladStatus,
-                                                ladderId:
-                                                    reviewStockList[index].ladId,
-                                                isMarketOrder: reviewStockList[index].ladMarketOrder,
-                                                ladderName: reviewStockList[index].ladLadderName);
-                                          }
-                                        }).then((value) {
-                                      refreshReviewAllocation();
-                                      getAllSelectedStockLadderExist();
-                                    });
-                                  },
-                                  child: Container(
-                                    alignment: Alignment.centerRight,
-                                    width: double.infinity,
-                                    height: double.infinity,
-                                    child: Image.asset(
-                                      "lib/assets/icons/ladder4.png",
-                                      height: 27,
-                                    ),
+                                              editLadder: true,
+                                              updateLadderList: () {},
+                                              ladStatus: reviewStockList[index]
+                                                  .ladStatus,
+                                              ladderId:
+                                                  reviewStockList[index].ladId,
+                                              isMarketOrder:
+                                                  reviewStockList[index].ladMarketOrder,
+                                              ladderName: reviewStockList[index].ladLadderName);
+                                        }
+                                      }).then((value) {
+                                    refreshReviewAllocation();
+                                    getAllSelectedStockLadderExist();
+                                  });
+                                },
+                                child: Container(
+                                  alignment: Alignment.centerRight,
+                                  width: double.infinity,
+                                  height: double.infinity,
+                                  child: Image.asset(
+                                    "lib/assets/icons/ladder4.png",
+                                    height: 27,
                                   ),
                                 ),
                               ),
-                              Text(
-                                "   to edit ladder",
-                                style: TextStyle(
-                                    color: Colors.white, fontSize: 17),
-                              ),
-                            ],
-                          )),
+                            ),
+                            Text(
+                              "${!reviewStockList[index].isNewLadder! ? '   to edit ladder' : '   to create ladder'}",
+                              style:
+                                  TextStyle(color: Colors.white, fontSize: 17),
+                            ),
+                          ],
+                        )),
                       ],
                     ),
                     SizedBox(
@@ -1241,7 +1122,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                                     enableBackButton: false,
                                     enableMenuButton: true,
                                     switchIndex: 3,
-                                    goToIndex: 0,
+                                    goToIndex: 3,
                                   ),
                                 ));
                               } else {

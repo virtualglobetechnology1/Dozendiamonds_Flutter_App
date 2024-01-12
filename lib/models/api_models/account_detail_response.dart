@@ -23,26 +23,30 @@ class AccountDetailResponse {
 }
 
 class Data {
-  String? totalCashForActiveLadders;
-  String? totalAvailableCashInAccount;
   String? totalCash;
+  String? totalCashNeededForActiveLadders;
+  String? totalAvailableCashForNewLadder;
 
   Data(
-      {this.totalCashForActiveLadders,
-      this.totalAvailableCashInAccount,
-      this.totalCash});
+      {this.totalCash = "0.0",
+      this.totalCashNeededForActiveLadders = "0.0",
+      this.totalAvailableCashForNewLadder = "0.0"});
 
   Data.fromJson(Map<String, dynamic> json) {
-    totalCashForActiveLadders = json['total_cash_for_active_ladders'];
-    totalAvailableCashInAccount = json['total_available_cash_in_account'];
     totalCash = json['total_cash'];
+    totalCashNeededForActiveLadders =
+        json['total_cash_needed_for_active_ladders'];
+    totalAvailableCashForNewLadder =
+        json['total_available_cash_for_new_ladder'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['total_cash_for_active_ladders'] = this.totalCashForActiveLadders;
-    data['total_available_cash_in_account'] = this.totalAvailableCashInAccount;
     data['total_cash'] = this.totalCash;
+    data['total_cash_needed_for_active_ladders'] =
+        this.totalCashNeededForActiveLadders;
+    data['total_available_cash_for_new_ladder'] =
+        this.totalAvailableCashForNewLadder;
     return data;
   }
 }
