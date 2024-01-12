@@ -233,8 +233,10 @@ class _CustomAppBarState extends State<CustomAppBar> {
               getUserAccountDetails?.data?.usrAccuntBalance ?? "0.0", true
               // "${double.parse("50249.00") - double.parse("-1282.50")}"
               ),
-          _rowElement("Cash Available",
-              getUserAccountDetails?.data?.usrAccuntTca ?? "0.0", true),
+          _rowElement(
+              "Cash Available",
+              getUserAccountDetails?.data?.usrAccuntCashAvailable ?? "0.0",
+              true),
           _rowElement(
               "Realized P/L",
               getUserAccountDetails?.data?.usrAccuntRealizedPOrL ?? "0.0",
@@ -243,7 +245,10 @@ class _CustomAppBarState extends State<CustomAppBar> {
               "Position Value",
               getUserAccountDetails?.data?.usrAccuntPositionValue ?? "0.0",
               true),
-          _rowElement("Open trades cost", null ?? "0.0", true),
+          _rowElement(
+              "Open trades cost",
+              getUserAccountDetails?.data?.userAccntOpenTradeGain ?? "0.0",
+              true),
           Divider(
             color: Colors.white,
             thickness: 2,
@@ -251,11 +256,30 @@ class _CustomAppBarState extends State<CustomAppBar> {
             endIndent: 5,
             indent: 5,
           ),
-          _rowElement("Number of tickers", null ?? "0", false),
-          _rowElement("Active ladders", null ?? "0", false),
-          _rowElement("Inactive ladders", null ?? "0", false),
-          _rowElement("Trades", null ?? "0", false),
-          _rowElement("Orders", null ?? "0", false),
+          _rowElement(
+              "Number of tickers",
+              getUserAccountDetails?.data?.userAccntNumOfTickers.toString() ??
+                  "0",
+              false),
+          _rowElement(
+              "Active ladders",
+              getUserAccountDetails?.data?.userAccntActiveLadders.toString() ??
+                  "0",
+              false),
+          _rowElement(
+              "Inactive ladders",
+              getUserAccountDetails?.data?.userAccntInactiveLadders
+                      .toString() ??
+                  "0",
+              false),
+          _rowElement(
+              "Trades",
+              getUserAccountDetails?.data?.usrAccuntTrade.toString() ?? "0",
+              false),
+          _rowElement(
+              "Orders",
+              getUserAccountDetails?.data?.usrAccuntOrders.toString() ?? "0",
+              false),
         ],
       ),
     );
