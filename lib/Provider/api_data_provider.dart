@@ -1980,7 +1980,7 @@ class ApiDataProvider {
         throw Exception(appModule.dataStrings.genericError);
       } else {
         final userId = await getUserID();
-        var url = Uri.parse("$baseUrl$userId/useraccounttcavalues");
+        var url = Uri.parse("$baseUrl$userId/useraccounttcavalue");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
           Constants.authorizationHeaderKeyName: accessToken,
