@@ -452,13 +452,13 @@ class _MainPageState extends State<MainPage>
             margin: const EdgeInsets.all(10), child: const Text("Positions"))),
     Tab(
         child: Container(
+            margin: const EdgeInsets.all(10), child: const Text("Ladders"))),
+    Tab(
+        child: Container(
             margin: const EdgeInsets.all(10), child: const Text("Trades"))),
     Tab(
         child: Container(
             margin: const EdgeInsets.all(10), child: const Text("Orders"))),
-    Tab(
-        child: Container(
-            margin: const EdgeInsets.all(10), child: const Text("Ladders"))),
     Tab(
         child: Container(
             margin: const EdgeInsets.all(10), child: const Text("Activities"))),
@@ -1947,6 +1947,14 @@ class _MainPageState extends State<MainPage>
                                   selectedTickerSimulation != "Select ticker"
                                       ? selectedTickerSimulation
                                       : null),
+                          LadderTab(
+                              initiallyExpanded: widget.initiallyExpanded,
+                              ladderlist: ladderlist1,
+                              ladderDataRequest: getLadderDataRequest,
+                              selectedTicker:
+                                  selectedTickerSimulation != "Select ticker"
+                                      ? selectedTickerSimulation
+                                      : null),
                           TradesTab(
                               toggleReturnPrice: _toggledOption,
                               selectedTicker:
@@ -1959,14 +1967,6 @@ class _MainPageState extends State<MainPage>
                                       ? selectedTickerSimulation
                                       : null),
 
-                          LadderTab(
-                              initiallyExpanded: widget.initiallyExpanded,
-                              ladderlist: ladderlist1,
-                              ladderDataRequest: getLadderDataRequest,
-                              selectedTicker:
-                                  selectedTickerSimulation != "Select ticker"
-                                      ? selectedTickerSimulation
-                                      : null),
                           const ActivityTab(),
 
                           // const FavoriteTab()
