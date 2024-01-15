@@ -75,7 +75,8 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
     stockAmountController.clear();
     _stockLister.clear();
     ApiDataProvider().totalCashAvailable().then((value) {
-      totalAllocatedAmount = double.parse(value.data!.usrAccuntTca ?? "0");
+      totalAllocatedAmount =
+          double.parse(value.data!.usrAccuntCashAvailable ?? "0");
       if (totalAllocatedAmount <= 0) {
         // warningMessage =
         //     "Your current cash balance is not enough for allocation. Please add funds to your account to proceed.";
