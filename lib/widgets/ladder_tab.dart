@@ -44,7 +44,7 @@ class _LadderTabState extends State<LadderTab> {
           enableBackButton: false,
           enableMenuButton: true,
           switchIndex: 3,
-          goToIndex: 3,
+          goToIndex: 1,
         ),
       ));
       if (mounted) {
@@ -1070,7 +1070,7 @@ class _LadderTabState extends State<LadderTab> {
                                                                                 enableBackButton: false,
                                                                                 enableMenuButton: true,
                                                                                 switchIndex: 3,
-                                                                                goToIndex: 3,
+                                                                                goToIndex: 1,
                                                                               );
                                                                             },
                                                                           ));
@@ -1216,7 +1216,7 @@ class _LadderTabState extends State<LadderTab> {
                                                             enableMenuButton:
                                                                 true,
                                                             switchIndex: 3,
-                                                            goToIndex: 3,
+                                                            goToIndex: 1,
                                                           );
                                                         },
                                                       ));
