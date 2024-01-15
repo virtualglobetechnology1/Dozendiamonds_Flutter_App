@@ -1,6 +1,6 @@
 class GetStocksAllocatedAmountResponse {
   bool? error;
-  int? remainingAmount;
+  String? remainingAmount;
   List<Data>? data;
 
   GetStocksAllocatedAmountResponse(
@@ -12,15 +12,15 @@ class GetStocksAllocatedAmountResponse {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(Data.fromJson(v));
+        data!.add(new Data.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['error'] = error;
-    data['remainingAmount'] = remainingAmount;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['error'] = this.error;
+    data['remainingAmount'] = this.remainingAmount;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -37,7 +37,7 @@ class Data {
   String? symSymbol;
   String? symSectorName;
   int? symId;
-  int? allocatedAmount;
+  String? allocatedAmount;
 
   Data(
       {this.symIssuerName,
@@ -63,16 +63,16 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['sym_issuer_name'] = symIssuerName;
-    data['sym_security_id'] = symSecurityId;
-    data['sym_group'] = symGroup;
-    data['sym_exchange'] = symExchange;
-    data['sym_security_name'] = symSecurityName;
-    data['sym_symbol'] = symSymbol;
-    data['sym_sector_name'] = symSectorName;
-    data['sym_id'] = symId;
-    data['allocated_amount'] = allocatedAmount;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['sym_issuer_name'] = this.symIssuerName;
+    data['sym_security_id'] = this.symSecurityId;
+    data['sym_group'] = this.symGroup;
+    data['sym_exchange'] = this.symExchange;
+    data['sym_security_name'] = this.symSecurityName;
+    data['sym_symbol'] = this.symSymbol;
+    data['sym_sector_name'] = this.symSectorName;
+    data['sym_id'] = this.symId;
+    data['allocated_amount'] = this.allocatedAmount;
     return data;
   }
 }
