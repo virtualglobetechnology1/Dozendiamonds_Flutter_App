@@ -1,9 +1,9 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/components/helper.dart';
 import 'package:dozen_diamond/functions/num_formatting.dart';
+import 'package:dozen_diamond/models/api_models/get_user_remaining_amount_request.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:flutter/services.dart';
 
 import 'package:dozen_diamond/models/review_stock_model.dart';
@@ -30,11 +30,15 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
   bool inactiveLadderExist = false;
   List<String> ladderFilter = ["Both", "Active ladder", "Inactive ladder"];
   String? selectedLadderFilter;
+  int remainingAmount = 0;
+  bool isLoading = true;
 
   @override
   void initState() {
     super.initState();
+    _getUserRemainingAmount();
     selectedLadderFilter = ladderFilter[0];
+
     Future.delayed(Duration.zero).then((value) async {
       await getReviewPuchase();
     });
@@ -45,6 +49,29 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
     if (mounted) {
       setState(() {});
     }
+  }
+
+  void _getUserRemainingAmount() async {
+    SharedPreferences.getInstance().then((pref) {
+      ApiDataProvider()
+          .getUserRemainingAmount(GetUserRemainingAmountRequest(
+        regId: pref.getInt("reg_id").toString(),
+      ))
+          .then((res) {
+        try {
+          if (mounted) {
+            setState(() {
+              isLoading = false;
+
+              remainingAmount = res!.data!;
+              print("trackRecord:$remainingAmount");
+            });
+          }
+        } catch (e) {
+          print("Error of getting user remaining Amount ${e.toString()}");
+        }
+      });
+    });
   }
 
   Future<void> getAllSelectedStockLadderExist() async {
@@ -182,7 +209,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
       }
     } catch (e) {}
   }
-
+  //we have replaced these function with other function in a functions/num_formatting.dart file
   // String amountToInrFormat(double amount) {
   //   return NumberFormat.currency(locale: 'en_IN', symbol: "").format(amount);
   // }
@@ -496,6 +523,12 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                             onChanged: (val) {
                               Map<String, dynamic> updatedValues;
                               String newValue = val.replaceAll(',', '');
+                              double secondValue =
+                                  double.parse(newValue.replaceAll(",", ""));
+                              if (secondValue > (remainingAmount)) {
+                                Fluttertoast.showToast(
+                                    msg: "You dont have enough amount");
+                              }
                               if (reviewStockList[index].isNewLadder!) {
                                 updatedValues = calculate(
                                     double.parse(newValue),
@@ -544,12 +577,25 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                               color: Colors.white,
                             ),
                             keyboardType: TextInputType.number,
-                            inputFormatters: <TextInputFormatter>[
-                              FilteringTextInputFormatter.allow(
-                                  RegExp(r'^[0-9,\.]+$')),
-                              // Add the formatter below to allow commas and format numbers
-                              NumberToCurrencyFormatter(),
-                            ],
+                            // inputFormatters: <TextInputFormatter>[
+                            //   FilteringTextInputFormatter.allow(
+                            //       RegExp(r'^[0-9,\.]+$')),
+                            //   // Add the formatter below to allow commas and format numbers
+                            //   NumberToCurrencyFormatter(),
+
+                            //   // MaxValueFormatter(
+                            //   //   1000,
+                            //   //   (maxValue) {
+                            //   //     // Display a SnackBar when the entered value exceeds 1000
+                            //   //     ScaffoldMessenger.of(context).showSnackBar(
+                            //   //       SnackBar(
+                            //   //         content: Text(
+                            //   //             'Please enter a value less than or equal to $maxValue.'),
+                            //   //       ),
+                            //   //     );
+                            //   //   },
+                            //   // ),
+                            // ],
                             decoration: InputDecoration(
                               errorStyle: const TextStyle(
                                 color: Colors.white,
@@ -1110,6 +1156,37 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class MaxValueFormatter extends TextInputFormatter {
+  final double maxValue;
+  final Function(double) onExceedMaxValue;
+
+  MaxValueFormatter(this.maxValue, this.onExceedMaxValue);
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    // Parse the entered value as a double
+    double enteredValue = double.tryParse(newValue.text) ?? 0.0;
+
+    // Check if the entered value is greater than the maximum allowed value
+    if (enteredValue > maxValue) {
+      // If it is greater, set the value to the maximum allowed value
+      enteredValue = maxValue;
+
+      // Show a SnackBar with a message
+      onExceedMaxValue(maxValue);
+    }
+
+    // Return the updated TextEditingValue
+    return TextEditingValue(
+      text: enteredValue.toString(),
+      selection: newValue.selection,
     );
   }
 }
