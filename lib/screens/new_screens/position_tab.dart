@@ -198,7 +198,7 @@ class _PositionsTabState extends State<PositionsTab> {
                                     text: "Total P&L:",
                                   ),
                                   TextSpan(
-                                    text: " ${numToCurrency(totalPL)}",
+                                    text: " ${numToCurrency(totalPL ?? 0.0)}",
                                     style: TextStyle(
                                       fontSize: 16,
                                       color: totalPL == 0
@@ -222,7 +222,8 @@ class _PositionsTabState extends State<PositionsTab> {
                                     text: "Total P&L:",
                                   ),
                                   TextSpan(
-                                    text: " { ${numToCurrency(totalPL)} }",
+                                    text:
+                                        " { ${numToCurrency(totalPL ?? 0.0)} }",
                                     style: const TextStyle(
                                       fontSize: 16,
                                       color: Colors.red,

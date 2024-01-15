@@ -101,7 +101,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                 TextEditingController allocatedAmountController =
                     new TextEditingController();
                 allocatedAmountController.text =
-                    numToComma(res.data![i].allocatedAmount!).toString();
+                    numToComma(res.data![i].allocatedAmount ?? 0.0);
                 stockAmountController.add(allocatedAmountController);
                 focusNodes.add(FocusNode());
                 _stockLister.add(
@@ -177,7 +177,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                   ),
                   Flexible(
                     child: Text(
-                      numToComma(double.parse(remainingAmount)),
+                      numToComma(double.parse(remainingAmount ?? "")),
                       style: const TextStyle(
                         fontSize: 16,
                       ),
