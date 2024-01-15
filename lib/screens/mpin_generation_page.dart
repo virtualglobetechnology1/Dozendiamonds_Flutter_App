@@ -3,6 +3,7 @@ import 'package:dozen_diamond/models/api_models/get_mpin_request.dart';
 import 'package:dozen_diamond/screens/mpin_validator_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../components/helper.dart';
@@ -58,12 +59,9 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
               onPressed: () {
                 Navigator.of(context).pop();
                 if (value!.error == false) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                          'M-pin generated successfully. Enter M-pin to Login.'),
-                    ),
-                  );
+                  Fluttertoast.showToast(
+                      msg:
+                          'M-pin generated successfully. Enter M-pin to Login');
                   pref.setInt("reg_id", widget.regId);
                   Navigator.of(context).pushReplacement(MaterialPageRoute(
                     builder: (context) {
