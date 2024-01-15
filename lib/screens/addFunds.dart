@@ -61,7 +61,7 @@ class _AddFundsState extends State<AddFunds> {
 
   Future<void> getTotalCashAvailable() async {
     ApiDataProvider().totalCashAvailable().then((value) {
-      totalCashAvailable = value.data!.usrAccuntTca!;
+      totalCashAvailable = value.data!.usrAccuntCashAvailable!;
 
       _updateState();
     });
