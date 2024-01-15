@@ -77,8 +77,8 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
     ApiDataProvider().totalCashAvailable().then((value) {
       totalAllocatedAmount = double.parse(value.data!.usrAccuntTca ?? "0");
       if (totalAllocatedAmount <= 0) {
-        warningMessage =
-            "Your current cash balance is not enough for allocation. Please add funds to your account to proceed.";
+        // warningMessage =
+        //     "Your current cash balance is not enough for allocation. Please add funds to your account to proceed.";
       }
       fetchingTotalCashAvailable = false;
       _updateState();
@@ -98,8 +98,10 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
               isLoading = false;
 
               for (var i = 0; i < res!.data!.length; i++) {
+                print("maaaa");
                 TextEditingController allocatedAmountController =
                     new TextEditingController();
+
                 allocatedAmountController.text =
                     numToComma(res.data![i].allocatedAmount ?? 0.0);
                 stockAmountController.add(allocatedAmountController);
@@ -109,8 +111,8 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                     stockSecurityId: res.data![i].symSecurityId!,
                     stockName: res.data![i].symIssuerName!,
                     stockCompanyName: res.data![i].symExchange!,
-                    allocatedPrice: res.data![i].allocatedAmount!.toString(),
-                    remainingAmount: res.remainingAmount.toString(),
+                    allocatedPrice: res.data![i].allocatedAmount!,
+                    remainingAmount: res.remainingAmount!,
                     symId: res.data![i].symId!,
                   ),
                 );

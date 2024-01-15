@@ -4,6 +4,7 @@ import 'package:dozen_diamond/screens/mpin_validator_page.dart';
 import 'package:dozen_diamond/widgets/background_image.dart';
 import 'package:dozen_diamond/widgets/signup_button.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -78,10 +79,9 @@ class _LoginPageState extends State<LoginPage> {
         .then((res) {
       print("shoot asd: ${res?.message}");
       if (res?.message == "Please verify your email address") {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(
-              'Email sent to registered email ID containing verification pin!'),
-        ));
+        Fluttertoast.showToast(
+          msg: 'Email sent to registered email ID containing verification pin!',
+        );
         verifyEmailShootOtp();
       } else if (res != null && res.error == false) {
         SharedPreferences.getInstance().then((pref) {

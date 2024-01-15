@@ -1121,7 +1121,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                                     enableBackButton: false,
                                     enableMenuButton: true,
                                     switchIndex: 3,
-                                    goToIndex: 3,
+                                    goToIndex: 1,
                                   ),
                                 ));
                               } else {
