@@ -144,14 +144,18 @@ class _SettingPageState extends State<SettingPage> {
                           const TextStyle(color: Colors.white54, fontSize: 16),
                     ),
                     onTap: () async {
-                      Fluttertoast.showToast(
-                          msg: "This feature will unlock soon");
-                      // var test = await Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //     builder: (context) => e.routes,
-                      //   ),
-                      // );
+                      if (e.routes == settingscontentlist[1].routes) {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => e.routes,
+                          ),
+                        );
+                      } else {
+                        Fluttertoast.showToast(
+                            msg: "This feature will unlock soon");
+                      }
+
                       // print("test$test");
                     },
                   ),

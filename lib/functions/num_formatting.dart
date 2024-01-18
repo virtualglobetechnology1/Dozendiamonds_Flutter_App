@@ -5,6 +5,10 @@ String numToCurrency(dynamic price) {
   return NumberFormat.currency(locale: 'HI', symbol: '₹').format(price);
 }
 
+String intToUnits(int units) {
+  return NumberFormat('##,##,##,###').format(units);
+}
+
 String numToComma(dynamic price) {
   return NumberFormat.currency(locale: 'HI', symbol: ' ').format(price);
 }

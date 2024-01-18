@@ -86,6 +86,10 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   var _initialPurchaseCost = 0.0;
   var k = 0.0;
   var _defaultBuySellQuantityAdjustmentDone = false;
+  String? targetPriceErrorText;
+  String? minimumPriceErrorText;
+  String? initPurchPriceErrorText;
+  String? defaultBuySellQtyErrorText;
 
   //stockLadder1 variables
   final List<double> _ladderLinesValueAboveCP = [];
@@ -287,8 +291,8 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       ))
           .then((res) {
         Fluttertoast.showToast(msg: res);
-        widget.updateLadderList!();
         Navigator.pop(context);
+        widget.updateLadderList!();
       });
 
       // await updateLadderData();
@@ -595,7 +599,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             readOnly: readOnly ?? false,
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
-              NumericalRangeFormatter(max: maxVal, min: minVal),
+              // NumericalRangeFormatter(max: maxVal, min: minVal),
             ],
             decoration: InputDecoration(
               hintText: hint,
@@ -713,9 +717,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(3),
-            border: Border.all(
-              color: Colors.blueAccent,
-            ),
+            border: Border.all(color: Colors.white70),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -742,33 +744,50 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                 // width: 100,
                 constraints: BoxConstraints(maxWidth: 100),
                 // padding: const EdgeInsets.fromLTRB(5, 5, 5, 4),
-                decoration: const BoxDecoration(
-                  border: Border.symmetric(
-                    vertical: BorderSide(
-                      width: 1,
-                      style: BorderStyle.solid,
-                      color: Colors.blue,
-                    ),
-                  ),
-                ),
+
                 child: TextFormField(
                   controller: defaultBuySellQtyController,
                   keyboardType: TextInputType.number,
                   textAlign: TextAlign.center,
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
-                    NumericalRangeFormatter(
-                        max: _initialBuyQty.toDouble(), min: 1),
                   ],
-                  onChanged: (value) {
-                    if (int.tryParse(value)! <= _initialBuyQty &&
-                        int.tryParse(value)! >= 1) {
+                  onFieldSubmitted: (value) {
+                    if (value.isEmpty) {
+                      defaultBuySellQty = 1;
+                      defaultBuySellQtyController.text = "1";
+                    } else if (int.tryParse(value)! > _initialBuyQty) {
+                      defaultBuySellQty = _initialBuyQty;
+                      defaultBuySellQtyController.text =
+                          _initialBuyQty.toString();
+                    } else if (int.tryParse(value)! < 1) {
+                      defaultBuySellQty = 1;
+                      defaultBuySellQtyController.text = "1";
+                    } else {
                       defaultBuySellQty = int.parse(value);
                     }
+                    defaultBuySellQtyErrorText = null;
+                    _updateState();
+                  },
+                  onChanged: (value) {
+                    if (value.isEmpty) {
+                      defaultBuySellQtyErrorText =
+                          "* Default Buy/Sell quantity should greater than or equal to 1";
+                    } else if (int.tryParse(value)! > _initialBuyQty) {
+                      defaultBuySellQtyErrorText =
+                          "* Default Buy/Sell quantity can't be greater than Initial buy quantity";
+                    } else if (int.tryParse(value)! < 1) {
+                      defaultBuySellQtyErrorText =
+                          "* Default Buy/Sell quantity should greater than or equal to 1";
+                    } else {
+                      defaultBuySellQtyErrorText = null;
+                      defaultBuySellQty = int.parse(value);
+                    }
+                    _updateState();
                   },
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: Colors.cyanAccent,
+                    color: Colors.white,
                     fontSize: 16,
                   ),
                   decoration: InputDecoration(
@@ -1257,6 +1276,24 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                               title: "Target Price",
                               hint: "0",
                               onSubmit: (p0) {
+                                if (p0.isEmpty) {
+                                  targetPriceEditingController.text =
+                                      widget.currentStockPrice;
+                                } else if (double.parse(p0) >
+                                    double.parse(widget.currentStockPrice) *
+                                        10) {
+                                  targetPriceEditingController.text =
+                                      (double.tryParse(
+                                                  widget.currentStockPrice)! *
+                                              10)
+                                          .toString();
+                                  targetPriceErrorText = null;
+                                } else if (double.parse(p0) <
+                                    double.parse(widget.currentStockPrice)) {
+                                  targetPriceEditingController.text =
+                                      widget.currentStockPrice;
+                                  targetPriceErrorText = null;
+                                }
                                 setState(() {
                                   widget.tE;
                                 });
@@ -1264,40 +1301,87 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                               tEC: targetPriceEditingController,
                               onChange: (p0) {
                                 if (p0.isEmpty) {
-                                  setState(() {});
+                                  targetPriceErrorText =
+                                      "Please enter valid Target price";
+                                } else if (double.parse(p0) >
+                                    double.parse(widget.currentStockPrice) *
+                                        10) {
+                                  targetPriceErrorText =
+                                      "* The target price should be no more than 10 times the current stock price.";
+                                } else if (double.parse(p0) <
+                                    double.parse(widget.currentStockPrice)) {
+                                  targetPriceErrorText =
+                                      "* The target price should be greater than the current stock price.";
                                 } else {
+                                  targetPriceErrorText = null;
                                   calculate(true);
                                 }
+                                setState(() {});
                               },
                               minVal: double.parse(widget.currentStockPrice),
                               maxVal:
                                   double.parse(widget.currentStockPrice) * 10),
                         ],
                         const SizedBox(
-                          height: 10,
+                          height: 5,
+                        ),
+                        if (targetPriceErrorText != null)
+                          Container(
+                            margin: EdgeInsets.symmetric(horizontal: 10),
+                            child: Text(
+                              targetPriceErrorText!,
+                              style: TextStyle(color: Colors.yellow),
+                            ),
+                          ),
+                        const SizedBox(
+                          height: 5,
                         ),
                         if (!graphicalModeEnable) ...[
                           generatedRowWithTextFeild(
                               title: "Initial purchase price",
                               hint: "0",
                               onSubmit: (p0) {
+                                if (double.parse(p0) >
+                                    double.parse(widget.currentStockPrice)) {
+                                  initialPurchasePriceController.text =
+                                      widget.currentStockPrice;
+                                  initPurchPriceErrorText = null;
+                                  _firstPurchasePrice = double.tryParse(
+                                      widget.currentStockPrice)!;
+                                  calculate(true);
+                                }
                                 setState(() {});
                               },
                               tEC: initialPurchasePriceController,
                               onChange: (p0) {
                                 if (p0.isEmpty) {
-                                  setState(() {});
+                                  initPurchPriceErrorText =
+                                      "Please enter valid value";
+                                } else if (double.parse(p0) >
+                                    double.parse(widget.currentStockPrice)) {
+                                  initPurchPriceErrorText =
+                                      "* Initial purchase price should be less than current price.";
                                 } else {
+                                  initPurchPriceErrorText = null;
                                   _firstPurchasePrice = double.tryParse(p0) ??
                                       _firstPurchasePrice;
                                   calculate(true);
                                 }
+                                _updateState();
                               },
                               maxVal: double.parse(widget.currentStockPrice),
                               readOnly: marketOrder),
                         ],
+                        if (initPurchPriceErrorText != null)
+                          Container(
+                            margin: EdgeInsets.symmetric(horizontal: 10),
+                            child: Text(
+                              initPurchPriceErrorText!,
+                              style: TextStyle(color: Colors.yellow),
+                            ),
+                          ),
                         const SizedBox(
-                          height: 10,
+                          height: 5,
                         ),
                         if (!graphicalModeEnable) ...[
                           Row(
@@ -1322,6 +1406,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                                         0.0;
                                     initialPurchasePriceController.text =
                                         _firstPurchasePrice.toString();
+                                    initPurchPriceErrorText = null;
                                     _updateState();
                                   })),
                             ],
@@ -1377,14 +1462,24 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                           ],
                         ),
                         const SizedBox(
-                          height: 10,
+                          height: 5,
+                        ),
+                        if (defaultBuySellQtyErrorText != null)
+                          Container(
+                            margin: EdgeInsets.symmetric(horizontal: 10),
+                            child: Text(
+                              defaultBuySellQtyErrorText!,
+                              style: TextStyle(color: Colors.yellow),
+                            ),
+                          ),
+                        const SizedBox(
+                          height: 5,
                         ),
                         if (_defaultBuySellQuantityAdjustmentDone) ...[
                           generatedRowWithTextFeild(
                               title: "Minimum Price",
                               hint: "0",
                               onSubmit: (p0) {
-                                print("kaa");
                                 setState(() {
                                   final minPrice = double.tryParse(
                                           minimumPriceEditingContoller.text) ??
@@ -1395,8 +1490,16 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                               tEC: minimumPriceEditingContoller,
                               onChange: (p0) {
                                 if (p0.isEmpty) {
-                                  setState(() {});
+                                  minimumPriceEditingContoller.text = "0";
+                                } else if (double.tryParse(p0)! >
+                                    _firstPurchasePrice) {
+                                  minimumPriceErrorText =
+                                      "* Minimum price should be less than Initial purchase price";
+                                } else {
+                                  minimumPriceErrorText = null;
+                                  minimumPrice = double.tryParse(p0) ?? 0.0;
                                 }
+                                _updateState();
                               },
                               maxVal:
                                   double.parse(widget.initialPurchasePrice!)),
