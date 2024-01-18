@@ -613,7 +613,7 @@ class _LadderTabState extends State<LadderTab> {
                                                   ),
                                                 ),
                                                 Text(
-                                                  "${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashGain!))}/${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeeded!))}",
+                                                  "${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashGain ?? "0.0"))}/${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashNeeded ?? "0.0"))}",
                                                   style: TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.green,
@@ -641,7 +641,7 @@ class _LadderTabState extends State<LadderTab> {
                                                   ),
                                                 ),
                                                 Text(
-                                                  "${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashAvailable!))}/${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladExtraCash!))}",
+                                                  "${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladCashAvailable ?? "0.0"))}/${numToCurrency(double.parse(((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladExtraCash ?? "0.0"))}",
                                                   style: const TextStyle(
                                                     fontSize: 16,
                                                     color: Colors.green,
