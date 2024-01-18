@@ -65,7 +65,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
             });
           }
         } catch (e) {
-          print(e.toString());
+          print("here an exception is occuring ${e.toString()}");
         }
       });
     });
@@ -102,8 +102,9 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                 TextEditingController allocatedAmountController =
                     new TextEditingController();
 
-                allocatedAmountController.text =
-                    numToComma(res.data![i].allocatedAmount ?? 0.0);
+                allocatedAmountController.text = numToComma(
+                        double.tryParse(res.data![i].allocatedAmount ?? "0.0"))
+                    .toString();
                 stockAmountController.add(allocatedAmountController);
                 focusNodes.add(FocusNode());
                 _stockLister.add(

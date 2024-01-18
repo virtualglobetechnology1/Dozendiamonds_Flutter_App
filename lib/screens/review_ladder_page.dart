@@ -30,13 +30,13 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
   bool inactiveLadderExist = false;
   List<String> ladderFilter = ["Both", "Active ladder", "Inactive ladder"];
   String? selectedLadderFilter;
-  int remainingAmount = 0;
+  // int remainingAmount = 0;
   bool isLoading = true;
 
   @override
   void initState() {
     super.initState();
-    _getUserRemainingAmount();
+    // _getUserRemainingAmount();
     selectedLadderFilter = ladderFilter[0];
 
     Future.delayed(Duration.zero).then((value) async {
@@ -51,28 +51,28 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
     }
   }
 
-  void _getUserRemainingAmount() async {
-    SharedPreferences.getInstance().then((pref) {
-      ApiDataProvider()
-          .getUserRemainingAmount(GetUserRemainingAmountRequest(
-        regId: pref.getInt("reg_id").toString(),
-      ))
-          .then((res) {
-        try {
-          if (mounted) {
-            setState(() {
-              isLoading = false;
+  // Future<void> _getUserRemainingAmount() async {
+  //   SharedPreferences.getInstance().then((pref) {
+  //     ApiDataProvider()
+  //         .getUserRemainingAmount(GetUserRemainingAmountRequest(
+  //       regId: pref.getInt("reg_id").toString(),
+  //     ))
+  //         .then((res) {
+  //       try {
+  //         if (mounted) {
+  //           setState(() {
+  //             isLoading = false;
 
-              remainingAmount = res!.data!;
-              print("trackRecord:$remainingAmount");
-            });
-          }
-        } catch (e) {
-          print("Error of getting user remaining Amount ${e.toString()}");
-        }
-      });
-    });
-  }
+  //             remainingAmount = res!.data!;
+  //             print("trackRecord:$remainingAmount");
+  //           });
+  //         }
+  //       } catch (e) {
+  //         print("Error1 of getting user remaining Amount ${e.toString()}");
+  //       }
+  //     });
+  //   });
+  // }
 
   Future<void> getAllSelectedStockLadderExist() async {
     ApiDataProvider().allStockLadderExist().then((value) {
@@ -525,7 +525,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                               String newValue = val.replaceAll(',', '');
                               double secondValue =
                                   double.parse(newValue.replaceAll(",", ""));
-                              if (secondValue > (remainingAmount)) {
+                              if (secondValue > (0.0)) {
                                 Fluttertoast.showToast(
                                     msg: "You dont have enough amount");
                               }
