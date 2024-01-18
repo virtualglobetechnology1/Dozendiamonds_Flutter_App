@@ -63,6 +63,19 @@ class _LadderTabState extends State<LadderTab> {
     }
   }
 
+  void refreshAfterDeleteLddr() {
+    if (mounted) {
+      Navigator.of(context).pushReplacement(MaterialPageRoute(
+        builder: (context) => BottomNavigationbar(
+          enableBackButton: false,
+          enableMenuButton: true,
+          switchIndex: 3,
+          goToIndex: 1,
+        ),
+      ));
+    }
+  }
+
   void getLadderData() {
     if (mounted) {
       setState(() {
@@ -317,7 +330,7 @@ class _LadderTabState extends State<LadderTab> {
                             updateLadder: true,
                             editLadder: true,
                             newLadder: false,
-                            updateLadderList: updateLadderData,
+                            updateLadderList: refreshAfterDeleteLddr,
                             ladStatus: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).status,
                             ladderId: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId,
                             ladderName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladName);
