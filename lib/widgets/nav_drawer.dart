@@ -22,6 +22,12 @@ class NavigationDrawerWidget extends StatefulWidget {
 
 class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   String username = "";
+  bool showAccountOption = false;
+  void _updateState() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
 
   @override
   void initState() {
@@ -100,20 +106,28 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 ),
                 child: ListTile(
                   onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).pushReplacement(MaterialPageRoute(
-                      builder: (context) {
-                        return BottomNavigationbar(
-                          enableBackButton: false,
-                          enableMenuButton: true,
-                          switchIndex: 0,
-                        );
-                      },
-                    ));
+                    showAccountOption = !showAccountOption;
+                    _updateState();
+                    // Navigator.of(context).pop();
+                    // Navigator.of(context).pushReplacement(MaterialPageRoute(
+                    //   builder: (context) {
+                    //     return BottomNavigationbar(
+                    //       enableBackButton: false,
+                    //       enableMenuButton: true,
+                    //       switchIndex: 0,
+                    //     );
+                    //   },
+                    // ));
                   },
                   leading: Image.asset(
                     "lib/assets/icons/ic_wallet.png",
                     width: 25,
+                    color: Colors.white70,
+                  ),
+                  trailing: Icon(
+                    showAccountOption
+                        ? Icons.keyboard_arrow_up
+                        : Icons.keyboard_arrow_down,
                     color: Colors.white70,
                   ),
                   title: const Text(
@@ -122,6 +136,93 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                 ),
               ),
+              if (showAccountOption) ...[
+                Divider(
+                  color: Colors.white70,
+                  height: 1,
+                ),
+                Container(
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF15181F),
+                  ),
+                  child: ListTile(
+                    onTap: () {
+                      Fluttertoast.showToast(
+                          msg: "This feature will unlock soon");
+                    },
+                    // leading: Image.asset(
+                    //   "lib/assets/icons/suitcase.png",
+                    //   width: 25,
+                    //   color: Colors.white70,
+                    // ),
+                    title: Container(
+                      margin: EdgeInsets.only(left: 70),
+                      child: const Text(
+                        'Rebalance frequency',
+                        style: kBodyTextbig,
+                      ),
+                    ),
+                  ),
+                ),
+                Divider(
+                  color: Colors.white70,
+                  height: 1,
+                ),
+                Container(
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF15181F),
+                  ),
+                  child: ListTile(
+                    onTap: () {
+                      Fluttertoast.showToast(
+                          msg: "This feature will unlock soon");
+                    },
+                    // leading: Image.asset(
+                    //   "lib/assets/icons/suitcase.png",
+                    //   width: 70,
+                    //   color: Colors.white70,
+                    // ),
+                    title: Container(
+                      margin: EdgeInsets.only(left: 70),
+                      child: const Text(
+                        'Review allocation',
+                        style: kBodyTextbig,
+                      ),
+                    ),
+                  ),
+                ),
+                Divider(
+                  color: Colors.white70,
+                  height: 1,
+                ),
+                Container(
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF15181F),
+                  ),
+                  child: ListTile(
+                    onTap: () {
+                      Fluttertoast.showToast(
+                          msg: "This feature will unlock soon");
+                    },
+                    // leading: Image.asset(
+                    //   "lib/assets/icons/suitcase.png",
+                    //   width: 70,
+                    //   color: Colors.white70,
+                    // ),
+                    title: Container(
+                      margin: EdgeInsets.only(left: 70),
+                      child: const Text(
+                        'Review ladder',
+                        style: kBodyTextbig,
+                      ),
+                    ),
+                  ),
+                ),
+                Divider(
+                  color: Colors.white70,
+                  height: 1,
+                ),
+              ],
               Container(
                 decoration: const BoxDecoration(
                   color: Color(0xFF15181F),
