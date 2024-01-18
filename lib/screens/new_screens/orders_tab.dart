@@ -281,14 +281,14 @@ class _OrdersTabState extends State<OrdersTab> {
                                   ?.data?[index].orderType ==
                               "BUY")
                             Text(
-                              "Order cost: ${numToCurrency(double.parse((getAllStockOrderListResponse?.data?[index].opoCashGainAfterOrder)!))}\nProfit after order: N/A\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}",
+                              "Order cost: ${numToCurrency(double.parse((getAllStockOrderListResponse?.data?[index].opoCashGainAfterOrder)!))}\nProfit after order: N/A\nTicket# : NA",
                               style: TextStyle(
                                 fontSize: 16,
                               ),
                             )
                           else
                             Text(
-                              "Order return: ${getAllStockOrderListResponse?.data?[index].opoCashGainAfterOrder}\nProfit after order: ${getAllStockOrderListResponse?.data?[index].opoSellRemainingCash}\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoSellTicketNum}",
+                              "Order return: ${getAllStockOrderListResponse?.data?[index].opoCashGainAfterOrder}\nProfit after order: N/A\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoSellTicketNum}",
                               style: TextStyle(
                                 fontSize: 16,
                               ),
