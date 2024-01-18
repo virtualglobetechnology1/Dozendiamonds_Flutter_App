@@ -20,17 +20,17 @@ class TotalCashAvailableResponse {
 }
 
 class Data {
-  String? usrAccuntTca;
+  String? usrAccuntCashAvailable;
 
-  Data({this.usrAccuntTca});
+  Data({this.usrAccuntCashAvailable});
 
   Data.fromJson(Map<String, dynamic> json) {
-    usrAccuntTca = json['usr_accunt_tca'];
+    usrAccuntCashAvailable = json['usr_accunt_cash_available'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['usr_accunt_tca'] = this.usrAccuntTca;
+    data['usr_accunt_cash_available'] = this.usrAccuntCashAvailable;
     return data;
   }
 }
