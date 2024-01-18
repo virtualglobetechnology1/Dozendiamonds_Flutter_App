@@ -698,9 +698,9 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           ),
                         ),
                         Text(
-                          numToComma(
+                          intToUnits(
                               reviewStockList[index].ladInitialBuyQuantity ??
-                                  "0.0"),
+                                  0),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
@@ -724,9 +724,9 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                           ),
                         ),
                         Text(
-                          numToComma(reviewStockList[index]
+                          intToUnits(reviewStockList[index]
                                   .ladDefaultBuySellQuantity ??
-                              "0.0"),
+                              0),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
