@@ -132,7 +132,7 @@ class _SelectedStocksPageState extends State<SelectedStocksPage> {
       ))
           .then((res) {
         try {
-          if (!res!.error!) {
+          if (!res!.status!) {
             if (mounted) {
               setState(() {
                 isLoading = false;

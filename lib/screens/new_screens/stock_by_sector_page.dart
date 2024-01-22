@@ -74,7 +74,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       stockList: [symId],
     ))
         .then((value) {
-      if (!value!.error!) {
+      if (!value!.status!) {
         getSelectedStockList();
       } else {
         showDialog(
@@ -102,7 +102,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       ],
     ))
         .then((value) {
-      if (!value!.error!) {
+      if (!value!.status!) {
         getSelectedStockList();
         _socketProvider(listen: false).updateSelectedStock(index, false);
         deleteStock = true;
@@ -433,7 +433,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                                       Container(
                                                         padding:
                                                             const EdgeInsets
-                                                                    .symmetric(
+                                                                .symmetric(
                                                                 horizontal: 10,
                                                                 vertical: 5),
                                                         decoration: BoxDecoration(

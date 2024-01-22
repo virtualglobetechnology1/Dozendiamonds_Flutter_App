@@ -133,7 +133,7 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
         isLoading = false;
       });
 
-      if (!res!.error!) {
+      if (!res!.status!) {
         stockDelete = true;
       } else {
         Fluttertoast.showToast(msg: res.message!);
@@ -758,7 +758,7 @@ class _CreatePortfolioPageState extends State<CreatePortfolioPage> {
                                               children: [
                                                 Container(
                                                   padding: const EdgeInsets
-                                                          .symmetric(
+                                                      .symmetric(
                                                       horizontal: 10,
                                                       vertical: 5),
                                                   decoration: BoxDecoration(
