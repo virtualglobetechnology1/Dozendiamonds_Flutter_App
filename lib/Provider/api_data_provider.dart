@@ -69,7 +69,7 @@ import '../models/api_models/delete_ladder_request.dart';
 import '../models/api_models/delete_user_stocks_draft_request.dart';
 import '../models/api_models/delete_user_stocks_draft_response.dart';
 import '../models/api_models/download_as_csv_response.dart';
-import '../models/api_models/forgot_password_reqponse.dart';
+import '../models/api_models/forgot_password_response.dart';
 import '../models/api_models/forgot_password_request.dart';
 import '../models/api_models/get_account_details_response.dart';
 import '../models/api_models/get_all_executed_trade_list_response.dart';
@@ -813,7 +813,7 @@ class ApiDataProvider {
         });
         print("justice${response.body}");
         if (response.statusCode == 200) {
-          return GetLadderResponse.fromJson(jsonDecode(response.body));
+          return GetLadderResponse().fromJson(jsonDecode(response.body));
         }
         print(";ladsnv");
         throw Exception(appModule.dataStrings.genericError);
