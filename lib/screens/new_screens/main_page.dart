@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:dozen_diamond/components/helper.dart';
 import 'package:dozen_diamond/models/ladder_list_model.dart';
 import 'package:dozen_diamond/models/main_page_models.dart';
-import 'package:dozen_diamond/screens/new_screens/modify_trades.dart';
-import 'package:dozen_diamond/widgets/custom_alert_dialog.dart';
+// import 'package:dozen_diamond/screens/new_screens/modify_trades.dart';
+// import 'package:dozen_diamond/widgets/custom_alert_dialog.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
 import 'package:dozen_diamond/widgets/ladder_csv_confirm_dialog.dart';
 import 'package:dozen_diamond/widgets/order_csv_confirm_dialog.dart';
@@ -20,11 +20,11 @@ import '../../Provider/global_state_provider.dart';
 import '../../models/api_models/simulate_stock_request.dart';
 import '../../models/api_models/start_trading_request.dart';
 import '../../widgets/bottom_nav_bar.dart';
-import '../../widgets/custom_alert_dialog1.dart';
+// import '../../widgets/custom_alert_dialog1.dart';
 import '../../widgets/custom_home_app_bar.dart';
 import '../../widgets/ladder_tab.dart';
 import '../../widgets/nav_drawer.dart';
-import '../../widgets/replicate_trade_custom_dialog.dart';
+// import '../../widgets/replicate_trade_custom_dialog.dart';
 import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
 
 import 'activity_tab.dart';
@@ -757,361 +757,361 @@ class _MainPageState extends State<MainPage>
     });
   }
 
-  Widget firstTab() {
-    return Column(
-      children: [
-        Expanded(
-          child: ListView.separated(
-            itemBuilder: (context, index) {
-              return Theme(
-                data: ThemeData(unselectedWidgetColor: Colors.white),
-                child: ExpansionTile(
-                  initiallyExpanded: widget.initiallyExpanded,
-                  title: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        mainPageList[index]["Title"] as String,
-                        style: const TextStyle(color: Colors.white),
-                      ),
-                      InkWell(
-                        onTap: () {
-                          setState(() {
-                            if (mainPageList[index]["SelectedFilterOption"] ==
-                                "both") {
-                              mainPageList[index]["SelectedFilterOption"] =
-                                  "automated";
-                            } else if (mainPageList[index]
-                                    ["SelectedFilterOption"] ==
-                                "automated") {
-                              mainPageList[index]["SelectedFilterOption"] =
-                                  "manual";
-                            } else {
-                              mainPageList[index]["SelectedFilterOption"] =
-                                  "both";
-                            }
-                          });
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 5, horizontal: 10),
-                          decoration: BoxDecoration(
-                              border: Border.all(
-                                color: mainPageList[index]
-                                            ["SelectedFilterOption"] ==
-                                        "both"
-                                    ? Colors.green
-                                    : mainPageList[index]
-                                                ["SelectedFilterOption"] ==
-                                            "automated"
-                                        ? Colors.orange
-                                        : Colors.blue,
-                              ),
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(20))),
-                          child: Text(
-                            mainPageList[index]["SelectedFilterOption"] ==
-                                    "both"
-                                ? "Both"
-                                : mainPageList[index]["SelectedFilterOption"] ==
-                                        "automated"
-                                    ? "Auto"
-                                    : "Manual",
-                            style: TextStyle(
-                              color: mainPageList[index]
-                                          ["SelectedFilterOption"] ==
-                                      "both"
-                                  ? Colors.green
-                                  : mainPageList[index]
-                                              ["SelectedFilterOption"] ==
-                                          "automated"
-                                      ? Colors.orange
-                                      : Colors.blue,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  children: [
-                    for (var i = 0;
-                        i < (mainPageList[index]["Data"]).length;
-                        i++)
-                      if (mainPageList[index]["SelectedFilterOption"] ==
-                              "both" ||
-                          mainPageList[index]["SelectedFilterOption"] ==
-                              (mainPageList[index]["Data"]
-                                      as List<MainPageModels>)[i]
-                                  .tradeModes)
-                        Column(
-                          children: [
-                            GestureDetector(
-                              onTap: () {
-                                if (mounted) {
-                                  setState(() {
-                                    ((mainPageList[index]["Data"] as List)[i]
-                                            as MainPageModels)
-                                        .isVisible = !((mainPageList[index]
-                                                ["Data"] as List)[i]
-                                            as MainPageModels)
-                                        .isVisible;
-                                  });
-                                }
-                              },
-                              child: Container(
-                                margin:
-                                    const EdgeInsets.only(left: 20, right: 20),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Container(
-                                          alignment: Alignment.topLeft,
-                                          child: Row(
-                                            children: [
-                                              Text(
-                                                "${((mainPageList[index]["Data"] as List)[i] as MainPageModels).title}  ${((mainPageList[index]["Data"] as List)[i] as MainPageModels).units} UNITS",
-                                                style: const TextStyle(
-                                                  fontSize: 20,
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                              // const SizedBox(
-                                              //   width: 5,
-                                              // ),
-                                              Text(
-                                                ((mainPageList[index]["Data"]
-                                                                    as List)[i]
-                                                                as MainPageModels)
-                                                            .tradeModes ==
-                                                        "automated"
-                                                    ? "(A)"
-                                                    : "(M)",
-                                                style: TextStyle(
-                                                  color: mainPageList[index][
-                                                              "SelectedFilterOption"] ==
-                                                          "automated"
-                                                      ? Colors.orange
-                                                      : mainPageList[index][
-                                                                  "SelectedFilterOption"] ==
-                                                              "manual"
-                                                          ? Colors.blue
-                                                          : Colors.green,
-                                                  fontSize: 20,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        Container(
-                                          alignment: Alignment.topLeft,
-                                          child: Text(
-                                            ((mainPageList[index]["Data"]
-                                                        as List)[i]
-                                                    as MainPageModels)
-                                                .value1,
-                                            style: TextStyle(
-                                              fontSize: 20,
-                                              color: ((mainPageList[index]
-                                                          ["Data"] as List)[i]
-                                                      as MainPageModels)
-                                                  .trailingcolor,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    Container(
-                                      alignment: Alignment.topLeft,
-                                      child: Text(
-                                        ((mainPageList[index]["Data"]
-                                                as List)[i] as MainPageModels)
-                                            .subtitle,
-                                        style: const TextStyle(
-                                          fontSize: 16,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.normal,
-                                        ),
-                                      ),
-                                    ),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Container(
-                                          alignment: Alignment.topLeft,
-                                          child: Text(
-                                            ((mainPageList[index]["Data"]
-                                                        as List)[i]
-                                                    as MainPageModels)
-                                                .description2,
-                                            style: const TextStyle(
-                                              fontSize: 16,
-                                              color: Colors.white70,
-                                              fontWeight: FontWeight.normal,
-                                            ),
-                                          ),
-                                        ),
-                                        Container(
-                                          alignment: Alignment.topLeft,
-                                          child: Text(
-                                            ((mainPageList[index]["Data"]
-                                                        as List)[i]
-                                                    as MainPageModels)
-                                                .value2,
-                                            style: const TextStyle(
-                                              fontSize: 16,
-                                              color: Colors.white70,
-                                              fontWeight: FontWeight.normal,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    if (((mainPageList[index]["Data"]
-                                            as List)[i] as MainPageModels)
-                                        .isVisible)
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          OutlinedButton(
-                                            style: OutlinedButton.styleFrom(
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(5),
-                                              ),
-                                              side: const BorderSide(
-                                                color: Color(0xFF0099CC),
-                                              ),
-                                            ),
-                                            onPressed: () {
-                                              Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        ModifyTradesPage(
-                                                      mainPageModels:
-                                                          ((mainPageList[index]
-                                                                      ["Data"]
-                                                                  as List)[i]
-                                                              as MainPageModels),
-                                                    ),
-                                                  ));
-                                            },
-                                            child: const Text("Modify"),
-                                          ),
-                                          const SizedBox(
-                                            width: 5,
-                                          ),
-                                          ElevatedButton(
-                                            onPressed: () {
-                                              showDialog(
-                                                context: context,
-                                                builder: (context) =>
-                                                    const CustomAlertDialog(),
-                                              );
-                                            },
-                                            child: const Text("Reduce"),
-                                          ),
-                                          const SizedBox(
-                                            width: 5,
-                                          ),
-                                          ElevatedButton(
-                                            style: ElevatedButton.styleFrom(
-                                                backgroundColor: Colors.red),
-                                            onPressed: () {
-                                              showDialog(
-                                                context: context,
-                                                builder: (context) =>
-                                                    CustomAlertDialog1(
-                                                  mainPageModels:
-                                                      ((mainPageList[index]
-                                                                  ["Data"]
-                                                              as List)[i]
-                                                          as MainPageModels),
-                                                ),
-                                              );
-                                            },
-                                            child: const Text("Close"),
-                                          ),
-                                          const SizedBox(
-                                            width: 5,
-                                          ),
-                                          ElevatedButton(
-                                            style: ElevatedButton.styleFrom(
-                                                backgroundColor:
-                                                    Colors.deepPurpleAccent),
-                                            onPressed: () async {
-                                              final temp = (mainPageList[index]
-                                                      ["Data"] as List)[i]
-                                                  as MainPageModels;
-                                              final temp1 = MainPageModels(
-                                                title: temp.title,
-                                                units: temp.units,
-                                                trailingcolor:
-                                                    temp.trailingcolor,
-                                                description1: temp.description1,
-                                                description2: temp.description2,
-                                                description3: temp.description3,
-                                                subtitle: temp.subtitle,
-                                                isVisible: temp.isVisible,
-                                                routes: temp.routes,
-                                                tradeModes: temp.tradeModes,
-                                                type: temp.type,
-                                                value1: temp.value1,
-                                                value2: temp.value2,
-                                              );
-                                              final result = await showDialog(
-                                                context: context,
-                                                builder: (context) =>
-                                                    ReplicateTradeCustomDialog(
-                                                  data: temp1,
-                                                  replicateFunction:
-                                                      confirmReplicateTrade,
-                                                ),
-                                              );
-                                              setState(() {
-                                                data = result as MainPageModels;
-                                              });
-                                            },
-                                            child: const Text("Replicate"),
-                                          ),
-                                        ],
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            const Divider(
-                              height: 20,
-                              thickness: 1,
-                              color: Colors.white54,
-                              indent: 15,
-                              endIndent: 15,
-                            )
-                          ],
-                        ),
-                  ],
-                ),
-              );
-            },
-            separatorBuilder: (context, index) => const Divider(
-              color: Colors.white70,
-            ),
-            itemCount: mainPageList.length,
-          ),
-        ),
-      ],
-    );
-  }
+  // Widget firstTab() {
+  //   return Column(
+  //     children: [
+  //       Expanded(
+  //         child: ListView.separated(
+  //           itemBuilder: (context, index) {
+  //             return Theme(
+  //               data: ThemeData(unselectedWidgetColor: Colors.white),
+  //               child: ExpansionTile(
+  //                 initiallyExpanded: widget.initiallyExpanded,
+  //                 title: Row(
+  //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                   children: [
+  //                     Text(
+  //                       mainPageList[index]["Title"] as String,
+  //                       style: const TextStyle(color: Colors.white),
+  //                     ),
+  //                     InkWell(
+  //                       onTap: () {
+  //                         setState(() {
+  //                           if (mainPageList[index]["SelectedFilterOption"] ==
+  //                               "both") {
+  //                             mainPageList[index]["SelectedFilterOption"] =
+  //                                 "automated";
+  //                           } else if (mainPageList[index]
+  //                                   ["SelectedFilterOption"] ==
+  //                               "automated") {
+  //                             mainPageList[index]["SelectedFilterOption"] =
+  //                                 "manual";
+  //                           } else {
+  //                             mainPageList[index]["SelectedFilterOption"] =
+  //                                 "both";
+  //                           }
+  //                         });
+  //                       },
+  //                       child: Container(
+  //                         padding: const EdgeInsets.symmetric(
+  //                             vertical: 5, horizontal: 10),
+  //                         decoration: BoxDecoration(
+  //                             border: Border.all(
+  //                               color: mainPageList[index]
+  //                                           ["SelectedFilterOption"] ==
+  //                                       "both"
+  //                                   ? Colors.green
+  //                                   : mainPageList[index]
+  //                                               ["SelectedFilterOption"] ==
+  //                                           "automated"
+  //                                       ? Colors.orange
+  //                                       : Colors.blue,
+  //                             ),
+  //                             borderRadius:
+  //                                 const BorderRadius.all(Radius.circular(20))),
+  //                         child: Text(
+  //                           mainPageList[index]["SelectedFilterOption"] ==
+  //                                   "both"
+  //                               ? "Both"
+  //                               : mainPageList[index]["SelectedFilterOption"] ==
+  //                                       "automated"
+  //                                   ? "Auto"
+  //                                   : "Manual",
+  //                           style: TextStyle(
+  //                             color: mainPageList[index]
+  //                                         ["SelectedFilterOption"] ==
+  //                                     "both"
+  //                                 ? Colors.green
+  //                                 : mainPageList[index]
+  //                                             ["SelectedFilterOption"] ==
+  //                                         "automated"
+  //                                     ? Colors.orange
+  //                                     : Colors.blue,
+  //                           ),
+  //                         ),
+  //                       ),
+  //                     ),
+  //                   ],
+  //                 ),
+  //                 children: [
+  //                   for (var i = 0;
+  //                       i < (mainPageList[index]["Data"]).length;
+  //                       i++)
+  //                     if (mainPageList[index]["SelectedFilterOption"] ==
+  //                             "both" ||
+  //                         mainPageList[index]["SelectedFilterOption"] ==
+  //                             (mainPageList[index]["Data"]
+  //                                     as List<MainPageModels>)[i]
+  //                                 .tradeModes)
+  //                       Column(
+  //                         children: [
+  //                           GestureDetector(
+  //                             onTap: () {
+  //                               if (mounted) {
+  //                                 setState(() {
+  //                                   ((mainPageList[index]["Data"] as List)[i]
+  //                                           as MainPageModels)
+  //                                       .isVisible = !((mainPageList[index]
+  //                                               ["Data"] as List)[i]
+  //                                           as MainPageModels)
+  //                                       .isVisible;
+  //                                 });
+  //                               }
+  //                             },
+  //                             child: Container(
+  //                               margin:
+  //                                   const EdgeInsets.only(left: 20, right: 20),
+  //                               child: Column(
+  //                                 mainAxisAlignment: MainAxisAlignment.start,
+  //                                 crossAxisAlignment: CrossAxisAlignment.start,
+  //                                 children: [
+  //                                   Row(
+  //                                     mainAxisAlignment:
+  //                                         MainAxisAlignment.spaceBetween,
+  //                                     children: [
+  //                                       Container(
+  //                                         alignment: Alignment.topLeft,
+  //                                         child: Row(
+  //                                           children: [
+  //                                             Text(
+  //                                               "${((mainPageList[index]["Data"] as List)[i] as MainPageModels).title}  ${((mainPageList[index]["Data"] as List)[i] as MainPageModels).units} UNITS",
+  //                                               style: const TextStyle(
+  //                                                 fontSize: 20,
+  //                                                 color: Colors.white,
+  //                                                 fontWeight: FontWeight.bold,
+  //                                               ),
+  //                                             ),
+  //                                             // const SizedBox(
+  //                                             //   width: 5,
+  //                                             // ),
+  //                                             Text(
+  //                                               ((mainPageList[index]["Data"]
+  //                                                                   as List)[i]
+  //                                                               as MainPageModels)
+  //                                                           .tradeModes ==
+  //                                                       "automated"
+  //                                                   ? "(A)"
+  //                                                   : "(M)",
+  //                                               style: TextStyle(
+  //                                                 color: mainPageList[index][
+  //                                                             "SelectedFilterOption"] ==
+  //                                                         "automated"
+  //                                                     ? Colors.orange
+  //                                                     : mainPageList[index][
+  //                                                                 "SelectedFilterOption"] ==
+  //                                                             "manual"
+  //                                                         ? Colors.blue
+  //                                                         : Colors.green,
+  //                                                 fontSize: 20,
+  //                                                 fontWeight: FontWeight.bold,
+  //                                               ),
+  //                                             ),
+  //                                           ],
+  //                                         ),
+  //                                       ),
+  //                                       Container(
+  //                                         alignment: Alignment.topLeft,
+  //                                         child: Text(
+  //                                           ((mainPageList[index]["Data"]
+  //                                                       as List)[i]
+  //                                                   as MainPageModels)
+  //                                               .value1,
+  //                                           style: TextStyle(
+  //                                             fontSize: 20,
+  //                                             color: ((mainPageList[index]
+  //                                                         ["Data"] as List)[i]
+  //                                                     as MainPageModels)
+  //                                                 .trailingcolor,
+  //                                             fontWeight: FontWeight.bold,
+  //                                           ),
+  //                                         ),
+  //                                       ),
+  //                                     ],
+  //                                   ),
+  //                                   Container(
+  //                                     alignment: Alignment.topLeft,
+  //                                     child: Text(
+  //                                       ((mainPageList[index]["Data"]
+  //                                               as List)[i] as MainPageModels)
+  //                                           .subtitle,
+  //                                       style: const TextStyle(
+  //                                         fontSize: 16,
+  //                                         color: Colors.white,
+  //                                         fontWeight: FontWeight.normal,
+  //                                       ),
+  //                                     ),
+  //                                   ),
+  //                                   Row(
+  //                                     mainAxisAlignment:
+  //                                         MainAxisAlignment.spaceBetween,
+  //                                     children: [
+  //                                       Container(
+  //                                         alignment: Alignment.topLeft,
+  //                                         child: Text(
+  //                                           ((mainPageList[index]["Data"]
+  //                                                       as List)[i]
+  //                                                   as MainPageModels)
+  //                                               .description2,
+  //                                           style: const TextStyle(
+  //                                             fontSize: 16,
+  //                                             color: Colors.white70,
+  //                                             fontWeight: FontWeight.normal,
+  //                                           ),
+  //                                         ),
+  //                                       ),
+  //                                       Container(
+  //                                         alignment: Alignment.topLeft,
+  //                                         child: Text(
+  //                                           ((mainPageList[index]["Data"]
+  //                                                       as List)[i]
+  //                                                   as MainPageModels)
+  //                                               .value2,
+  //                                           style: const TextStyle(
+  //                                             fontSize: 16,
+  //                                             color: Colors.white70,
+  //                                             fontWeight: FontWeight.normal,
+  //                                           ),
+  //                                         ),
+  //                                       ),
+  //                                     ],
+  //                                   ),
+  //                                   if (((mainPageList[index]["Data"]
+  //                                           as List)[i] as MainPageModels)
+  //                                       .isVisible)
+  //                                     Row(
+  //                                       mainAxisAlignment:
+  //                                           MainAxisAlignment.spaceBetween,
+  //                                       children: [
+  //                                         OutlinedButton(
+  //                                           style: OutlinedButton.styleFrom(
+  //                                             shape: RoundedRectangleBorder(
+  //                                               borderRadius:
+  //                                                   BorderRadius.circular(5),
+  //                                             ),
+  //                                             side: const BorderSide(
+  //                                               color: Color(0xFF0099CC),
+  //                                             ),
+  //                                           ),
+  //                                           onPressed: () {
+  //                                             Navigator.push(
+  //                                                 context,
+  //                                                 MaterialPageRoute(
+  //                                                   builder: (context) =>
+  //                                                       ModifyTradesPage(
+  //                                                     mainPageModels:
+  //                                                         ((mainPageList[index]
+  //                                                                     ["Data"]
+  //                                                                 as List)[i]
+  //                                                             as MainPageModels),
+  //                                                   ),
+  //                                                 ));
+  //                                           },
+  //                                           child: const Text("Modify"),
+  //                                         ),
+  //                                         const SizedBox(
+  //                                           width: 5,
+  //                                         ),
+  //                                         ElevatedButton(
+  //                                           onPressed: () {
+  //                                             showDialog(
+  //                                               context: context,
+  //                                               builder: (context) =>
+  //                                                   const CustomAlertDialog(),
+  //                                             );
+  //                                           },
+  //                                           child: const Text("Reduce"),
+  //                                         ),
+  //                                         const SizedBox(
+  //                                           width: 5,
+  //                                         ),
+  //                                         ElevatedButton(
+  //                                           style: ElevatedButton.styleFrom(
+  //                                               backgroundColor: Colors.red),
+  //                                           onPressed: () {
+  //                                             showDialog(
+  //                                               context: context,
+  //                                               builder: (context) =>
+  //                                                   CustomAlertDialog1(
+  //                                                 mainPageModels:
+  //                                                     ((mainPageList[index]
+  //                                                                 ["Data"]
+  //                                                             as List)[i]
+  //                                                         as MainPageModels),
+  //                                               ),
+  //                                             );
+  //                                           },
+  //                                           child: const Text("Close"),
+  //                                         ),
+  //                                         const SizedBox(
+  //                                           width: 5,
+  //                                         ),
+  //                                         ElevatedButton(
+  //                                           style: ElevatedButton.styleFrom(
+  //                                               backgroundColor:
+  //                                                   Colors.deepPurpleAccent),
+  //                                           onPressed: () async {
+  //                                             final temp = (mainPageList[index]
+  //                                                     ["Data"] as List)[i]
+  //                                                 as MainPageModels;
+  //                                             final temp1 = MainPageModels(
+  //                                               title: temp.title,
+  //                                               units: temp.units,
+  //                                               trailingcolor:
+  //                                                   temp.trailingcolor,
+  //                                               description1: temp.description1,
+  //                                               description2: temp.description2,
+  //                                               description3: temp.description3,
+  //                                               subtitle: temp.subtitle,
+  //                                               isVisible: temp.isVisible,
+  //                                               routes: temp.routes,
+  //                                               tradeModes: temp.tradeModes,
+  //                                               type: temp.type,
+  //                                               value1: temp.value1,
+  //                                               value2: temp.value2,
+  //                                             );
+  //                                             final result = await showDialog(
+  //                                               context: context,
+  //                                               builder: (context) =>
+  //                                                   ReplicateTradeCustomDialog(
+  //                                                 data: temp1,
+  //                                                 replicateFunction:
+  //                                                     confirmReplicateTrade,
+  //                                               ),
+  //                                             );
+  //                                             setState(() {
+  //                                               data = result as MainPageModels;
+  //                                             });
+  //                                           },
+  //                                           child: const Text("Replicate"),
+  //                                         ),
+  //                                       ],
+  //                                     ),
+  //                                 ],
+  //                               ),
+  //                             ),
+  //                           ),
+  //                           const Divider(
+  //                             height: 20,
+  //                             thickness: 1,
+  //                             color: Colors.white54,
+  //                             indent: 15,
+  //                             endIndent: 15,
+  //                           )
+  //                         ],
+  //                       ),
+  //                 ],
+  //               ),
+  //             );
+  //           },
+  //           separatorBuilder: (context, index) => const Divider(
+  //             color: Colors.white70,
+  //           ),
+  //           itemCount: mainPageList.length,
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
 
   Widget sellBuyContainer(String info, String text) {
     return Row(
