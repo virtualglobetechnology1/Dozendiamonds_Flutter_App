@@ -505,13 +505,14 @@ class _SearchPageState extends State<SearchPage> {
 
         _socketProviderWithoutListener!.updateSelectedStock(index, false);
       } else {
-        showDialog(
-            context: context,
-            builder: (context) {
-              return SelectedStockWarningDialog(
-                warningMessage: value.message!,
-              );
-            });
+        Fluttertoast.showToast(msg: value.message!);
+        // showDialog(
+        //     context: context,
+        //     builder: (context) {
+        //       return SelectedStockWarningDialog(
+        //         warningMessage: value.message!,
+        //       );
+        //     });
       }
     });
     // setState(() {
