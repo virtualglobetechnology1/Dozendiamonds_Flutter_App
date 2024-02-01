@@ -85,18 +85,18 @@ class _LoginPageState extends State<LoginPage> {
         verifyEmailShootOtp();
       } else if (res != null && res.error == false) {
         SharedPreferences.getInstance().then((pref) {
-          if (widget.forgotMpin || res.data!.first.regMpin!.isEmpty) {
+          if (widget.forgotMpin || !res.data!.regMpinExist!) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
                 builder: (context) => MpinGenerationPage(
-                  regId: res.data![0].regId!,
+                  regId: res.data!.regId!,
                 ),
               ),
             );
           } else {
-            pref.setString("reg_user", res.data?[0].regUsername ?? "");
-            pref.setInt("reg_id", res.data![0].regId!);
+            pref.setString("reg_user", res.data?.regUsername ?? "");
+            pref.setInt("reg_id", res.data!.regId!);
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
