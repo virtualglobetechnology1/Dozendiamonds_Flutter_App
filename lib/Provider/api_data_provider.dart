@@ -70,7 +70,7 @@ import '../models/api_models/delete_ladder_request.dart';
 import '../models/api_models/delete_user_stocks_draft_request.dart';
 import '../models/api_models/delete_user_stocks_draft_response.dart';
 import '../models/api_models/download_as_csv_response.dart';
-import '../models/api_models/forgot_password_reqponse.dart';
+import '../models/api_models/forgot_password_response.dart';
 import '../models/api_models/forgot_password_request.dart';
 import '../models/api_models/get_account_details_response.dart';
 import '../models/api_models/get_all_executed_trade_list_response.dart';
@@ -232,7 +232,7 @@ class ApiDataProvider {
     } catch (e) {
       print("hello world$e");
       return LoginUserResponse(
-        data: [],
+        data: null,
         message: e.toString(),
       );
     }
@@ -2420,31 +2420,6 @@ class ApiDataProvider {
         print("dawnm: ${response.body}");
         if (response.statusCode == 200) {
           return GetUserAccountDetailsResponse.fromJson(
-              jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
-      }
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  Future<GetUserStockAndLadderResponse?> getUserStockAndLadder() async {
-    try {
-      var accessToken = await _generateToken();
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
-      } else {
-        final userId = await getUserID();
-        var url = Uri.parse("$baseUrl$userId/get-selected-stocks-with-ladders");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
-        });
-        print("dusktiol: ${response.statusCode}");
-        print("dawnm: ${response.body}");
-        if (response.statusCode == 200) {
-          return GetUserStockAndLadderResponse.fromJson(
               jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
