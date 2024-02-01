@@ -1,5 +1,5 @@
 import 'package:dozen_diamond/components/helper.dart';
-import 'package:dozen_diamond/screens/new_screens/createladder_step1.dart';
+import 'package:dozen_diamond/createLadderSelectStock/screens/createladderSelectStock.dart';
 import 'package:dozen_diamond/screens/new_screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -20,6 +20,7 @@ import '../../models/api_models/get_user_stock_draft_response.dart';
 import '../../models/sector_stock_selected_model.dart';
 import '../../widgets/bottom_nav_bar.dart';
 import '../../widgets/custom_home_app_bar.dart';
+import '../../widgets/nav_drawer.dart';
 import '../../widgets/selected_stock_warning_dialog.dart';
 import '../selected_stocks.dart';
 
@@ -710,6 +711,7 @@ class _SearchPageState extends State<SearchPage> {
       //     },
       //   ),
       // ),
+      drawer: const NavigationDrawerWidget(),
       body: SafeArea(
         child: Stack(
           children: [
@@ -1029,7 +1031,7 @@ class _SearchPageState extends State<SearchPage> {
                         child: ElevatedButton(
                             onPressed: () async {
                               Navigator.of(context).push(MaterialPageRoute(
-                                builder: (context) => CreateLadder_1(),
+                                builder: (context) => CreateLadderSelectStock(),
                                 // BottomNavigationbar(
                                 //   enableBackButton: false,
                                 //   enableMenuButton: true,
