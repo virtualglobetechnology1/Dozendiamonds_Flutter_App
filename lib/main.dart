@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'Provider/dataProvider.dart';
 import 'Provider/simulationProvider.dart';
 import 'Provider/socketProvider.dart';
+import 'createLadderSelectStock/stateManagement/create_ladder_select_stock_provider.dart';
 import 'screens/login_page.dart';
 import 'dart:io';
 
@@ -54,6 +55,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: SimulationProvider()),
         ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
         ChangeNotifierProvider.value(value: GLobalStateProvider()),
+        ChangeNotifierProvider.value(value: CreateLadderSelectStockProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

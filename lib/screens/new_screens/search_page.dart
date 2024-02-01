@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/components/helper.dart';
+import 'package:dozen_diamond/createLadderSelectStock/screens/createladderSelectStock.dart';
 import 'package:dozen_diamond/screens/new_screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -19,6 +20,7 @@ import '../../models/api_models/get_user_stock_draft_response.dart';
 import '../../models/sector_stock_selected_model.dart';
 import '../../widgets/bottom_nav_bar.dart';
 import '../../widgets/custom_home_app_bar.dart';
+import '../../widgets/nav_drawer.dart';
 import '../../widgets/selected_stock_warning_dialog.dart';
 import '../selected_stocks.dart';
 
@@ -35,6 +37,7 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
   int currentPage = 0;
   bool isLoading = false;
   SocketProvider? _socketProvider;
@@ -42,6 +45,9 @@ class _SearchPageState extends State<SearchPage> {
   final textEditingController = TextEditingController();
   List<GetUserStockDraftResponse> _selectedStockList = [];
   DataProvider? _dataProvider;
+  void _triggerDrawer() {
+    _key.currentState!.openDrawer();
+  }
 
   final List<String> filterList = [
     "Select stocks by sector",
@@ -494,7 +500,7 @@ class _SearchPageState extends State<SearchPage> {
       stockList: [_socketProvider!.bankingSectorStockSelectedList[index].symId],
     ))
         .then((value) {
-      if (!value!.error!) {
+      if (!value!.status!) {
         getSelectedStockList();
 
         _socketProviderWithoutListener!.updateSelectedStock(index, false);
@@ -616,14 +622,17 @@ class _SearchPageState extends State<SearchPage> {
       stockList: [symId],
     ))
         .then((value) {
-      if (!value!.error!) {
+      if (value!.status!) {
         getSelectedStockList();
       } else {
+        print("Error: ${value.message}");
+        print("Ladder Names: ${value.data?.ladders}");
         showDialog(
             context: context,
             builder: (context) {
               return SelectedStockWarningDialog(
                 warningMessage: value.message!,
+                ladderName: value.data?.ladders,
               );
             });
       }
@@ -669,6 +678,7 @@ class _SearchPageState extends State<SearchPage> {
                   if (_stockInListExist) {
                     await _deleteStockDraftList(indexIfExist!);
                   } else {
+                    print("kkkkkk");
                     _removeSelectedStock(selectedStock.symId!);
                   }
                 },
@@ -685,6 +695,7 @@ class _SearchPageState extends State<SearchPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: _key,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       resizeToAvoidBottomInset: false,
       backgroundColor: const Color(0xFF15181F),
@@ -700,6 +711,7 @@ class _SearchPageState extends State<SearchPage> {
       //     },
       //   ),
       // ),
+      drawer: const NavigationDrawerWidget(),
       body: SafeArea(
         child: Stack(
           children: [
@@ -891,17 +903,18 @@ class _SearchPageState extends State<SearchPage> {
                                                     .bankingSectorStockSelectedList[
                                                         index]
                                                     .isSelected
-                                                ? IconButton(
-                                                    onPressed: () async {
-                                                      await _deleteStockDraftList(
-                                                          index);
-                                                    },
-                                                    icon: Icon(
-                                                      Icons
-                                                          .remove_circle_outline,
-                                                      color: Colors.red,
-                                                    ),
-                                                  )
+                                                ? SizedBox()
+                                                // IconButton(
+                                                //     onPressed: () async {
+                                                //       await _deleteStockDraftList(
+                                                //           index);
+                                                //     },
+                                                //     icon: Icon(
+                                                //       Icons
+                                                //           .remove_circle_outline,
+                                                //       color: Colors.red,
+                                                //     ),
+                                                //   )
                                                 : IconButton(
                                                     onPressed: () async {
                                                       await updateSelectedStockList(
@@ -1017,13 +1030,13 @@ class _SearchPageState extends State<SearchPage> {
                         alignment: Alignment.centerLeft,
                         child: ElevatedButton(
                             onPressed: () async {
-                              Navigator.of(context)
-                                  .pushReplacement(MaterialPageRoute(
-                                builder: (context) => BottomNavigationbar(
-                                  enableBackButton: false,
-                                  enableMenuButton: true,
-                                  switchIndex: 1,
-                                ),
+                              Navigator.of(context).push(MaterialPageRoute(
+                                builder: (context) => CreateLadderSelectStock(),
+                                // BottomNavigationbar(
+                                //   enableBackButton: false,
+                                //   enableMenuButton: true,
+                                //   switchIndex: 1,
+                                // ),
                               ));
                               // Navigator.of(context).pop();
                             },
@@ -1040,9 +1053,8 @@ class _SearchPageState extends State<SearchPage> {
               ],
             ),
             CustomHomePageAppBar(
-              leadingAction: () {},
-              backButton: true,
-              inSearchScreen: true,
+              leadingAction:
+                  _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
             ),
           ],
         ),

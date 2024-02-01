@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/screens/addFunds.dart';
 import 'package:dozen_diamond/screens/new_screens/create_portfolio1.dart';
 import 'package:dozen_diamond/screens/new_screens/main_page.dart';
+import 'package:dozen_diamond/screens/new_screens/search_page.dart';
 import 'package:dozen_diamond/screens/selected_stocks.dart';
 import 'package:flutter/material.dart';
 
@@ -39,7 +40,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
 
   List get pages => [
         Wallet(),
-        SelectedStocksPage(updateIndex: _onItemTapped),
+        SearchPage(updateIndex: () {}, refreshProviderState: true),
         AddFunds(
           updateIndex: _onItemTapped,
         ),
@@ -103,10 +104,10 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
             ),
             const BottomNavigationBarItem(
               icon: Icon(
-                Icons.class_outlined,
+                Icons.search,
                 color: kSecondaryTextColor,
               ),
-              label: 'Selected Stocks',
+              label: 'Search',
               backgroundColor: kSecondaryTextColor,
             ),
             const BottomNavigationBarItem(

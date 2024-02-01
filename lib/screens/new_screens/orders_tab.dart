@@ -265,8 +265,8 @@ class _OrdersTabState extends State<OrdersTab> {
                             getAllStockOrderListResponse
                                         ?.data?[index].orderType ==
                                     "BUY"
-                                ? "Buy Entry@ : ${numToCurrency(double.parse((getAllStockOrderListResponse?.data?[index].opoBuyEntry)!))}"
-                                : "Sell Entry@ : ${numToCurrency(double.parse((getAllStockOrderListResponse?.data?[index].opoSellEntry)!))}",
+                                ? "Buy Entry@ : ${numToCurrency(double.parse(getAllStockOrderListResponse?.data?[index].opoBuyEntry ?? "0.0"))}"
+                                : "Sell Entry@ : ${numToCurrency(double.parse(getAllStockOrderListResponse?.data?[index].opoSellEntry ?? "0.0"))}",
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.normal,
@@ -281,7 +281,8 @@ class _OrdersTabState extends State<OrdersTab> {
                                   ?.data?[index].orderType ==
                               "BUY")
                             Text(
-                              "Order cost: ${numToCurrency(double.parse((getAllStockOrderListResponse?.data?[index].opoCashGainAfterOrder)!))}\nProfit after order: N/A\nTicket# : NA",
+
+                              "Order cost: ${numToCurrency(double.parse(getAllStockOrderListResponse?.data?[index].opoCashGainAfterOrder ?? "0.0"))}\nProfit after order: N/A\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}",
                               style: TextStyle(
                                 fontSize: 16,
                               ),

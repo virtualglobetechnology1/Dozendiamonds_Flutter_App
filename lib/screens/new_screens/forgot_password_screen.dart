@@ -4,6 +4,7 @@ import 'package:dozen_diamond/screens/login_page.dart';
 import 'package:dozen_diamond/screens/signup_page.dart';
 import 'package:dozen_diamond/widgets/forgotPasswordDialog.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../models/api_models/forgot_password_request.dart';
@@ -30,12 +31,16 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       ));
       if (mounted) {
         if (result?.status == true) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                  'Email sent successfully to registered email ID containing OTP to reset password.'),
-            ),
-          );
+          Fluttertoast.showToast(
+              msg:
+                  'Email sent successfully to registered email ID containing OTP to reset password.',
+              backgroundColor: Colors.black38);
+          // ScaffoldMessenger.of(context).showSnackBar(
+          //   SnackBar(
+          //     content: Text(
+          //         'Email sent successfully to registered email ID containing OTP to reset password.'),
+          //   ),
+          // );
           showDialog(
             context: context,
             builder: (context) {
@@ -48,7 +53,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       }
     } catch (e) {
       showCustomAlertDialogFromHelper(
-          context, "Please Enter Valid Email Address");
+          context, "Please Enter Valid Email Address $e");
       emailController.clear();
     }
   }
