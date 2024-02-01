@@ -65,7 +65,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
             });
           }
         } catch (e) {
-          print(e.toString());
+          print("here an exception is occuring ${e.toString()}");
         }
       });
     });
@@ -102,6 +102,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                 print("maaaa");
                 TextEditingController allocatedAmountController =
                     new TextEditingController();
+
                 allocatedAmountController.text = numToComma(
                         double.tryParse(res.data![i].allocatedAmount ?? "0.0"))
                     .toString();
@@ -180,7 +181,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                   ),
                   Flexible(
                     child: Text(
-                      numToComma(double.parse(remainingAmount)),
+                      numToComma(double.parse(remainingAmount ?? "")),
                       style: const TextStyle(
                         fontSize: 16,
                       ),

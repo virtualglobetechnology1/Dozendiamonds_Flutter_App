@@ -422,7 +422,7 @@ class _TradesTabState extends State<TradesTab> {
                                               top: 10,
                                             ),
                                             child: Text(
-                                              "LONG@ ${numToCurrency(double.parse((getAllExecutedTradeListResponse?.data?[index].tradeExePrice)!))}",
+                                              "LONG@ ${numToCurrency(double.parse(getAllExecutedTradeListResponse?.data?[index].tradeExePrice ?? "0.0"))}",
                                               style: const TextStyle(
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.normal,
@@ -436,7 +436,7 @@ class _TradesTabState extends State<TradesTab> {
                                               // bottom: 5,
                                             ),
                                             child: Text(
-                                              "Buy cost: ${numToCurrency(double.parse(getAllExecutedTradeListResponse!.data![index].tradeExePrice!) * (getAllExecutedTradeListResponse?.data?[index].tradeUnit)!)}",
+                                              "Buy cost: ${numToCurrency(double.parse(getAllExecutedTradeListResponse!.data![index].tradeExePrice!) * (getAllExecutedTradeListResponse?.data?[index].tradeUnit ?? 0.0))}",
                                               style: const TextStyle(
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.normal,
@@ -531,7 +531,7 @@ class _TradesTabState extends State<TradesTab> {
                                                     textAlign: TextAlign.end,
                                                     text: TextSpan(
                                                         text:
-                                                            "${numToCurrency(double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway!) * (getAllExecutedTradeListResponse!.data![index].tradeUnit!).toDouble())}",
+                                                            "${numToCurrency(double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway ?? "0.0") * (getAllExecutedTradeListResponse!.data![index].tradeUnit ?? 0))}",
 // <<<<<<< HEAD
 
                                                         // "${(double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway!) * (getAllExecutedTradeListResponse!.data![index].tradeUnit!).toDouble()).toStringAsFixed(2)}",
@@ -574,7 +574,7 @@ class _TradesTabState extends State<TradesTab> {
                                             ),
                                             child: FittedBox(
                                               child: Text(
-                                                "${numToCurrency(double.parse((getAllExecutedTradeListResponse?.data?[index].stockCurrentPrice)!))}\nCurrent price",
+                                                "${numToCurrency(double.parse(getAllExecutedTradeListResponse?.data?[index].stockCurrentPrice ?? "0.0"))}\nCurrent price",
                                                 style: const TextStyle(
                                                   fontSize: 18,
                                                   color: Colors.white,

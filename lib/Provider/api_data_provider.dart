@@ -18,6 +18,7 @@ import 'package:dozen_diamond/models/api_models/get_all_temp_executed_trad_respo
 import 'package:dozen_diamond/models/api_models/get_position_by_id_response.dart';
 import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_request.dart';
 import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_response.dart';
+import 'package:dozen_diamond/models/api_models/get_user_stock_and_ladder_response.dart';
 import 'package:dozen_diamond/models/api_models/login_user_request.dart';
 import 'package:dozen_diamond/models/api_models/login_user_response.dart';
 import 'package:dozen_diamond/models/api_models/profit_vs_price_analytics_csv_request.dart';
@@ -231,7 +232,7 @@ class ApiDataProvider {
     } catch (e) {
       print("hello world$e");
       return LoginUserResponse(
-        data: [],
+        data: null,
         message: e.toString(),
       );
     }
@@ -476,15 +477,14 @@ class ApiDataProvider {
             Constants.authorizationHeaderKeyName: accessToken,
           },
         );
-        print("Delete stock draft ${response.body}");
 
         if (response.statusCode == 200) {
           final apiResponse = json.decode(response.body);
           return DeleteUserStocksDraftResponse.fromJson(apiResponse);
         } else if (response.statusCode == 400) {
           final apiResponse = json.decode(response.body);
-          return DeleteUserStocksDraftResponse(
-              error: true, message: apiResponse["message"]);
+          print("Delete stock draft ${apiResponse}");
+          return DeleteUserStocksDraftResponse.fromJson(apiResponse);
         }
       }
     } catch (e) {
