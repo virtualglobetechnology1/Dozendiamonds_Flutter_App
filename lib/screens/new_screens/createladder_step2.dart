@@ -90,7 +90,7 @@ class _CreateLadder_2State extends State<CreateLadder_2> {
                         Padding(
                           padding:
                               const EdgeInsets.only(left: 20.0, bottom: 20.0),
-                          child: Text("Select Prices",
+                          child: Text("Select Price",
                               style: TextStyle(fontSize: 18)),
                         ),
                         Container(
@@ -101,7 +101,7 @@ class _CreateLadder_2State extends State<CreateLadder_2> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text("Target Prices",
+                                  Text("Target Price",
                                       style: TextStyle(fontSize: 16)),
                                   SizedBox(
                                     width: MediaQuery.of(context).size.width *
@@ -119,7 +119,7 @@ class _CreateLadder_2State extends State<CreateLadder_2> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text("Initial Buy Prices",
+                                  Text("Initial Buy Price",
                                       style: TextStyle(fontSize: 16)),
                                   SizedBox(
                                     width: MediaQuery.of(context).size.width *
@@ -137,7 +137,7 @@ class _CreateLadder_2State extends State<CreateLadder_2> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text("Minimum Prices",
+                                  Text("Minimum Price",
                                       style: TextStyle(fontSize: 16)),
                                   SizedBox(
                                     width: MediaQuery.of(context).size.width *
