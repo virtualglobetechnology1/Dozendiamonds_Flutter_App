@@ -7,9 +7,9 @@ import 'package:local_auth/local_auth.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../widgets/background_image.dart';
+import '../login/widgets/background_image.dart';
 import '../widgets/bottom_nav_bar.dart';
-import 'login_page.dart';
+import '../login/screens/login_page.dart';
 
 class MpinValidatorPage extends StatefulWidget {
   const MpinValidatorPage({super.key});

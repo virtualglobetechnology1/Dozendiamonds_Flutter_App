@@ -1,5 +1,5 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
-import 'package:dozen_diamond/functions/num_formatting.dart';
+import 'package:dozen_diamond/global/functions/num_formatting.dart';
 import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_request.dart';
 import 'package:dozen_diamond/models/api_models/get_user_remaining_amount_request.dart';
 import 'package:dozen_diamond/models/api_models/update_stock_allocated_amount_request.dart';

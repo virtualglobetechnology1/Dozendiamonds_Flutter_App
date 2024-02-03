@@ -1,0 +1,43 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../global/constants/api_constants.dart';
+
+class RestApiService {
+  static const baseUrl = ApiConstant.baseUrl;
+  static const baseUrl1 = ApiConstant.baseUrl1;
+  static const baseUrl2 = ApiConstant.baseUrl2;
+
+  Future<String> generateToken() async {
+    try {
+      var accessToken = "";
+      var url = Uri.parse('${baseUrl}generateToken/');
+      var payload = json.encode({
+        "clientID": ApiConstant.clientID,
+        "secretKey": ApiConstant.secretKey,
+      });
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+        },
+      );
+      if (response.statusCode == 200) {
+        dynamic apiResponse = jsonDecode(response.body);
+        if (apiResponse["status"] == true) {
+          accessToken = apiResponse["token"];
+        }
+      }
+      return accessToken;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  Future<int> getUserID() async {
+    final pref = await SharedPreferences.getInstance();
+    final userId = pref.getInt("reg_id") ?? 0;
+    return userId;
+  }
+}

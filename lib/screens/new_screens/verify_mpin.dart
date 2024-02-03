@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:pin_code_fields/pin_code_fields.dart';
 
-import '../../widgets/background_image.dart';
+import '../../login/widgets/background_image.dart';
 
 class MpinVeryficationScreen extends StatefulWidget {
   const MpinVeryficationScreen({super.key});

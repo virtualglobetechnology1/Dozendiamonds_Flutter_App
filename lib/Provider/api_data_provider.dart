@@ -19,8 +19,8 @@ import 'package:dozen_diamond/models/api_models/get_position_by_id_response.dart
 import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_request.dart';
 import 'package:dozen_diamond/models/api_models/get_stocks_allocated_amount_response.dart';
 import 'package:dozen_diamond/models/api_models/get_user_stock_and_ladder_response.dart';
-import 'package:dozen_diamond/models/api_models/login_user_request.dart';
-import 'package:dozen_diamond/models/api_models/login_user_response.dart';
+import 'package:dozen_diamond/login/models/login_user_request.dart';
+import 'package:dozen_diamond/login/models/login_user_response.dart';
 import 'package:dozen_diamond/models/api_models/profit_vs_price_analytics_csv_request.dart';
 import 'package:dozen_diamond/models/api_models/profit_vs_price_analytics_csv_response.dart';
 import 'package:dozen_diamond/models/api_models/replicate_trade_request.dart';
@@ -39,7 +39,9 @@ import 'package:dozen_diamond/models/api_models/user_trade_download_csv_response
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../constants/api_constants.dart';
+import '../global/constants/api_constants.dart';
+import '../login/models/reset_password_link_request.dart';
+import '../login/models/reset_password_link_response.dart';
 import '../models/api_models/account_detail_response.dart';
 import '../models/api_models/activity_csv_response.dart';
 import '../models/api_models/actual_vs_computed_alpha_csv_request.dart';
@@ -70,8 +72,8 @@ import '../models/api_models/delete_ladder_request.dart';
 import '../models/api_models/delete_user_stocks_draft_request.dart';
 import '../models/api_models/delete_user_stocks_draft_response.dart';
 import '../models/api_models/download_as_csv_response.dart';
-import '../models/api_models/forgot_password_response.dart';
-import '../models/api_models/forgot_password_request.dart';
+import '../login/models/forgot_password_response.dart';
+import '../login/models/forgot_password_request.dart';
 import '../models/api_models/get_account_details_response.dart';
 import '../models/api_models/get_all_executed_trade_list_response.dart';
 import '../models/api_models/get_all_position_response.dart';
@@ -107,8 +109,6 @@ import '../models/api_models/get_validate_mpin_request.dart';
 import '../models/api_models/get_validate_mpin_response.dart';
 import '../models/api_models/reduce_trade_request.dart';
 import '../models/api_models/reduce_trade_response.dart';
-import '../models/api_models/reset_password_link_response.dart';
-import '../models/api_models/reset_password_link_request.dart';
 import '../models/api_models/simulate_stock_reponse.dart';
 import '../models/api_models/simulate_stock_request.dart';
 import '../models/api_models/start_trading_response.dart';
@@ -130,9 +130,9 @@ import '../models/api_models/verify_email_request.dart';
 import '../models/api_models/verify_email_response.dart';
 
 class ApiDataProvider {
-  static const baseUrl = Constants.baseUrl;
-  static const baseUrl1 = Constants.baseUrl1;
-  static const baseUrl2 = Constants.baseUrl2;
+  static const baseUrl = ApiConstant.baseUrl;
+  static const baseUrl1 = ApiConstant.baseUrl1;
+  static const baseUrl2 = ApiConstant.baseUrl2;
 
   AppModule get appModule => AppModule();
 
@@ -141,8 +141,8 @@ class ApiDataProvider {
       var accessToken = "";
       var url = Uri.parse('${baseUrl}generateToken/');
       var payload = json.encode({
-        "clientID": Constants.clientID,
-        "secretKey": Constants.secretKey,
+        "clientID": ApiConstant.clientID,
+        "secretKey": ApiConstant.secretKey,
       });
       var response = await http.post(
         url,
@@ -182,7 +182,7 @@ class ApiDataProvider {
           body: json.encode(payload),
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
 
@@ -193,46 +193,6 @@ class ApiDataProvider {
       }
     } catch (e) {
       return RegisterUserResponse(
-        message: e.toString(),
-      );
-    }
-  }
-
-  Future<LoginUserResponse?> getLoginUser(
-      LoginUserRequest getLoginUserRequest) async {
-    try {
-      var accessToken = await _generateToken();
-      print("accessToken$accessToken");
-      if (accessToken.isEmpty) {
-        return LoginUserResponse(
-          message: appModule.dataStrings.genericError,
-        );
-      } else {
-        var url = Uri.parse("${baseUrl}login/");
-        var payload = json.encode(
-          {
-            "useremail": getLoginUserRequest.useremail,
-            "password": getLoginUserRequest.password,
-          },
-        );
-        print("frmafgsg$payload");
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
-          },
-        );
-        print("objectrestted: ${response.statusCode}");
-        print("object${response.body}");
-        dynamic apiResponse = jsonDecode(response.body);
-        return LoginUserResponse.fromJson(apiResponse);
-      }
-    } catch (e) {
-      print("hello world$e");
-      return LoginUserResponse(
-        data: null,
         message: e.toString(),
       );
     }
@@ -253,7 +213,7 @@ class ApiDataProvider {
   //         body: payload,
   //         headers: {
   //           "Content-Type": "application/json",
-  //           Constants.authorizationHeaderKeyName: accessToken,
+  //           ApiConstant.authorizationHeaderKeyName: accessToken,
   //         },
   //       );
   //       print("getAmountAllocationStock123$payload");
@@ -293,7 +253,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
         print("response.body${response.body}");
@@ -332,7 +292,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
         if (response.statusCode == 200) {
@@ -359,7 +319,7 @@ class ApiDataProvider {
           url,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
         if (response.statusCode == 200) {
@@ -395,7 +355,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
         print("object786$payload");
@@ -444,7 +404,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
         print("object786$payload");
@@ -474,7 +434,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
 
@@ -508,7 +468,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
         print("Add paper funds ${response.body}");
@@ -543,7 +503,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
         print("closeTradeById ${response.body}");
@@ -576,7 +536,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
         print("object786$payload");
@@ -614,7 +574,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
         print("object786$payload");
@@ -640,7 +600,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/analytics");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: _accessToken
+          ApiConstant.authorizationHeaderKeyName: _accessToken
         });
         print("Analytics: ${response.body}");
         if (response.statusCode == 200) {
@@ -669,7 +629,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
         print("object786$payload");
@@ -699,7 +659,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
         print("getAmountAllocationStock123$payload");
@@ -730,7 +690,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
         print("getAmountAllocationStock321$payload");
@@ -764,7 +724,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
         print("objectify${response.body}");
@@ -809,7 +769,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl2$userId/ladder");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("justice${response.body}");
         if (response.statusCode == 200) {
@@ -833,7 +793,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl2$userId/ladder/csv");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("goodfame${response.body}");
         if (response.statusCode == 200) {
@@ -861,7 +821,7 @@ class ApiDataProvider {
         print("sdgbd$payload");
         var response = await http.put(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("gai${response.statusCode}");
         print("gai${response.body}");
@@ -909,7 +869,7 @@ class ApiDataProvider {
         Uri url = Uri.parse("$baseUrl$userId/stock/analytics");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: _accessToken
+          ApiConstant.authorizationHeaderKeyName: _accessToken
         });
         print("Analytics price vs stock value graph: ${response.body}");
         if (response.statusCode == 200) {
@@ -941,7 +901,7 @@ class ApiDataProvider {
         var payload = json.encode(deleteLadderRequest.toJson());
         var response = await http.delete(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("justiceleagjue${response.body}");
         if (response.statusCode != 204) {
@@ -966,7 +926,7 @@ class ApiDataProvider {
         var payload = json.encode(createUserActivityRequest.toJson());
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("gaigaij: ${response.statusCode}");
         print("gaigaij: ${response.body}");
@@ -990,7 +950,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/activity");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("dusktiol: ${response.statusCode}");
         print("dawnm: ${response.body}");
@@ -1014,7 +974,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/activity/trading/downloadCsv");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("user trade download csv: ${response.statusCode}");
         print("user trade download csv: ${response.body}");
@@ -1039,7 +999,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/position/downloadCsv");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("user position download csv: ${response.statusCode}");
         print("user position download csv: ${response.body}");
@@ -1064,7 +1024,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl2$userId/ladder/csv");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("user ladder download csv: ${response.statusCode}");
         print("user ladder download csv: ${response.body}");
@@ -1089,7 +1049,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/ladder/openorder/downloadCsv");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("user order download csv: ${response.statusCode}");
         print("user order download csv: ${response.body}");
@@ -1117,7 +1077,7 @@ class ApiDataProvider {
         print("gai13434:$payload");
         var response = await http.put(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("gai1:${response.statusCode}");
         print("gai2:${response.body}");
@@ -1142,7 +1102,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/setting");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("gaigai1:${response.statusCode}");
         print("gaigai2:${response.body}");
@@ -1171,7 +1131,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/ladder/order");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("frmaalsfkn:${response.body}");
         if (response.statusCode == 200) {
@@ -1195,7 +1155,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/ladder/openorder");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("truck:${response.statusCode}");
         print("truck2:${response.body}");
@@ -1222,7 +1182,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/activity/trading");
         var response = await http.put(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("tukhomseshhar: ${response.body}");
         return StartTradingResponse.fromJson(jsonDecode(response.body));
@@ -1243,7 +1203,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/activity/status");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("frametext${response.body}");
         if (response.statusCode == 200) {
@@ -1271,7 +1231,7 @@ class ApiDataProvider {
         var payload = json.encode(createTradesRequest.toJson());
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("frametext${response.body}");
         if (response.statusCode == 200) {
@@ -1295,7 +1255,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/ladder/order/trad");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("frametext${response.body}");
         if (response.statusCode == 200) {
@@ -1323,7 +1283,7 @@ class ApiDataProvider {
         print("drum$payload");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("frametext4:${response.body}");
 
@@ -1349,7 +1309,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/ladder/order/temp/trad");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("frametext5:${response.body}");
         if (response.statusCode == 200) {
@@ -1357,28 +1317,6 @@ class ApiDataProvider {
               jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
-      }
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  Future<ForgotPasswordResponse?> forgotPassword(
-      ForgotPasswordRequest forgotPasswordRequest) async {
-    try {
-      var accessToken = await _generateToken();
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
-      } else {
-        var url = Uri.parse("$baseUrl/forgetpassword");
-        var payload = json.encode(forgotPasswordRequest.toJson());
-        print("drums$payload");
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
-        });
-        print("frametext4:${response.body}");
-        return ForgotPasswordResponse.fromJson(jsonDecode(response.body));
       }
     } catch (e) {
       rethrow;
@@ -1399,7 +1337,7 @@ class ApiDataProvider {
         print("drums$payload");
         var response = await http.patch(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("frametext4:${response.body}");
         return ResetPasswordLinkResponse.fromJson(jsonDecode(response.body));
@@ -1424,7 +1362,7 @@ class ApiDataProvider {
 
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("frametext4:${response.body}");
 
@@ -1448,7 +1386,7 @@ class ApiDataProvider {
         print("drums$payload");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("frametext4:${response.body}");
 
@@ -1472,7 +1410,7 @@ class ApiDataProvider {
         print("drums$payload");
         var response = await http.patch(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("frametext4:${response.body}");
 
@@ -1495,7 +1433,7 @@ class ApiDataProvider {
 
         var response = await http.put(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("Activate all ladder: ${response.body}");
         if (response.statusCode == 200) {
@@ -1521,7 +1459,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/activity");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("dusktiol: ${response.statusCode}");
         print("dawnm: ${response.body}");
@@ -1545,7 +1483,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/activity/trading");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("dusktiol: ${response.statusCode}");
         print("dawnm: ${response.body}");
@@ -1573,37 +1511,11 @@ class ApiDataProvider {
         print("drumsStick: $payload");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("frametext4:${response.body}");
 
         return SimulateStockReponse.fromJson(jsonDecode(response.body));
-      }
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  Future<VerifyEmailResponse?> verifyEmail(
-      VerifyEmailRequest verifyEmailRequest) async {
-    try {
-      var accessToken = await _generateToken();
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
-      } else {
-        var url = Uri.parse("$baseUrl/resendotp");
-        var payload = json.encode(verifyEmailRequest.toJson());
-        print("drumsStick1: $payload");
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
-        });
-        print("frametext4:${response.body}");
-        if (response.statusCode == 200) {
-          return VerifyEmailResponse.fromJson(jsonDecode(response.body));
-        } else {
-          return VerifyEmailResponse.fromJson(jsonDecode(response.body));
-        }
       }
     } catch (e) {
       rethrow;
@@ -1621,7 +1533,7 @@ class ApiDataProvider {
             Uri.parse("$baseUrl/emailverify/${verifyEmailOtpRequest.otp}");
         var response = await http.patch(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("frametext4:${response.body}");
         return VerifyEmailOtpResponse.fromJson(jsonDecode(response.body));
@@ -1641,7 +1553,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/position");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("dusktiol: ${response.statusCode}");
         print("dawnm: ${response.body}");
@@ -1665,7 +1577,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/activity/csv");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("Activity Csv: ${response.statusCode}");
         print("Activity Csv body: ${response.body}");
@@ -1691,7 +1603,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/position/close");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print(
             "close position status: ${response.statusCode} \n body: ${response.body}");
@@ -1715,7 +1627,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/position/exist?lad_id=$ladderId");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print(response.statusCode);
         print("get position by id: ${response.statusCode}");
@@ -1748,7 +1660,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/ladder/openorder/close");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print(
             "close order status: ${response.statusCode} \n body: ${response.body}");
@@ -1774,7 +1686,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/trade/replicate");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print(
             "Replicate trade: ${response.statusCode} \n body: ${response.body}");
@@ -1803,7 +1715,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/trade/reduce");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("Reduce trade: ${response.statusCode} \n body: ${response.body}");
         if (response.statusCode == 200) {
@@ -1831,7 +1743,7 @@ class ApiDataProvider {
             "$baseUrl$userId/stock/analytic-table/settled/downloadCSV");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print(
             "Closest settled trade : ${response.statusCode} \n body: ${response.body}");
@@ -1862,7 +1774,7 @@ class ApiDataProvider {
             "$baseUrl$userId/stock/analytic-table/unsettled/downloadCSV");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print(
             "Unsettled closest buy : ${response.statusCode} \n body: ${response.body}");
@@ -1892,7 +1804,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/updateStockAllowcatedAmount");
         var response = await http.put(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print(
             "Update stock allocated amount : $payload \n body: ${response.body}");
@@ -1923,7 +1835,7 @@ class ApiDataProvider {
             Uri.parse("$baseUrl$userId/stock/analytic-table/allTradeList");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print(
             "All trade analytics : ${response.statusCode} \n body: ${response.body}");
@@ -1951,7 +1863,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/trade/totalunit");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print(
             "Total position after trade action: ${response.statusCode} \n body: ${response.body}");
@@ -1983,7 +1895,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/useraccounttcavalue");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print(
             "Total cash available: ${response.statusCode} \n body: ${response.body}");
@@ -2027,7 +1939,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
 
@@ -2065,7 +1977,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
 
@@ -2099,7 +2011,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
 
@@ -2135,7 +2047,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
 
@@ -2170,7 +2082,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
 
@@ -2205,7 +2117,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
 
@@ -2245,7 +2157,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
 
@@ -2281,7 +2193,7 @@ class ApiDataProvider {
           url,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
 
@@ -2311,7 +2223,7 @@ class ApiDataProvider {
           url,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
 
@@ -2341,7 +2253,7 @@ class ApiDataProvider {
           url,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
 
@@ -2385,7 +2297,7 @@ class ApiDataProvider {
           body: payload,
           headers: {
             "Content-Type": "application/json",
-            Constants.authorizationHeaderKeyName: accessToken,
+            ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
 
@@ -2414,7 +2326,7 @@ class ApiDataProvider {
         var url = Uri.parse("$baseUrl$userId/account");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
-          Constants.authorizationHeaderKeyName: accessToken,
+          ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("dusktiol: ${response.statusCode}");
         print("dawnm: ${response.body}");

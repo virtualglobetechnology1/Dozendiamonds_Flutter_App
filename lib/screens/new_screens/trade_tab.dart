@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:dozen_diamond/models/api_models/total_position_trade_action_request.dart';
 import 'package:dozen_diamond/widgets/close_trade_dialog.dart';
 
@@ -10,6 +9,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 
 import '../../Provider/api_data_provider.dart';
+import '../../functions/num_formatting.dart';
 import '../../models/api_models/get_all_executed_trade_list_response.dart';
 
 class TradesTab extends StatefulWidget {
