@@ -80,7 +80,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         }
 
         stateProvider!.addListOfStocksAndLadders(stocksLaddersList);
-        updateState();
+        // updateState();
       } else {
         print("Error: ${value.msg}");
       }
