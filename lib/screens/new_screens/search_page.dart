@@ -107,6 +107,8 @@ class _SearchPageState extends State<SearchPage> {
     await restApiService.resetCreationStockList().then((value) {
       if (value.status!) {
         print(value.msg);
+        Navigator.of(context).push(
+            MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
       } else {
         print("Error: ${value.msg}");
       }
@@ -1044,17 +1046,8 @@ class _SearchPageState extends State<SearchPage> {
                         alignment: Alignment.centerLeft,
                         child: ElevatedButton(
                             onPressed: () async {
-                              Navigator.of(context)
-                                  .push(MaterialPageRoute(builder: (context) {
-                                _resetCreationStockList();
-                                return CreateLadderSelectStock();
-                              }
-                                      // BottomNavigationbar(
-                                      //   enableBackButton: false,
-                                      //   enableMenuButton: true,
-                                      //   switchIndex: 1,
-                                      // ),
-                                      ));
+                              _resetCreationStockList();
+
                               // Navigator.of(context).pop();
                             },
                             style: ElevatedButton.styleFrom(
