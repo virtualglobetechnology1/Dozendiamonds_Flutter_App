@@ -271,9 +271,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                           onPressed: () {
                             Navigator.of(context).push(MaterialPageRoute(
                                 builder: (context) => CreateLadder_2(
-                                    value.stockAndLadderList[0].stockName,
-                                    value.stockAndLadderList[0].stockLadders![0]
-                                        .ladderName)));
+                                      value.stockAndLadderList[0].stockName,
+                                    )));
                           },
                           child: Text(
                               "Select ${value.stockAndLadderList[0].stockName} Parameters"),
