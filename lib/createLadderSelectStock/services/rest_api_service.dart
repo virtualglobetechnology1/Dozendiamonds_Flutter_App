@@ -114,3 +114,40 @@ class RestApiService {
     }
   }
 }
+
+//post api
+// Future<T?> performApiRequest<T, R>(
+//   String url,
+//   R request,
+// ) async {
+//   try {
+//     var accessToken = await _generateToken();
+//     print("accessToken: $accessToken");
+//     if (accessToken.isEmpty) {
+//       return DefaultResponse(
+//         message: appModule.dataStrings.genericError,
+//       ) as T?;
+//     } else {
+//       var requestUrl = Uri.parse(url);
+//       var payload = request.toJson();
+//       var response = await http.post(
+//         requestUrl,
+//         body: json.encode(payload),
+//         headers: {
+//           "Content-Type": "application/json",
+//           Constants.authorizationHeaderKeyName: accessToken,
+//         },
+//       );
+
+//       print("Request payload: ${json.encode(payload)}");
+//       print("Response body: ${response.body}");
+
+//       dynamic apiResponse = jsonDecode(response.body);
+//       return DefaultResponse.fromJson(apiResponse) as T?;
+//     }
+//   } catch (e) {
+//     return DefaultResponse(
+//       message: e.toString(),
+//     ) as T?;
+//   }
+// }
