@@ -4,10 +4,9 @@ import 'package:dozen_diamond/widgets/custom_home_app_bar.dart';
 
 class CreateLadder_2 extends StatefulWidget {
   final String? stockName;
-  final String? ladStockName; // Declare the stockName parameter
+  final String ladStockName = "Random"; // Declare the stockName parameter
 
-  const CreateLadder_2(this.stockName, this.ladStockName, {Key? key})
-      : super(key: key);
+  const CreateLadder_2(this.stockName, {Key? key}) : super(key: key);
   @override
   State<CreateLadder_2> createState() => _CreateLadder_2State();
 }
