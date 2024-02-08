@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/createLadderSelectStock/services/rest_api_service.dart';
 import 'package:dozen_diamond/models/api_models/get_account_details_response.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -10,11 +11,12 @@ class CustomHomePageAppBar extends StatefulWidget {
   final Function leadingAction;
   final bool backButton;
   final bool inSearchScreen;
-
+  final bool reset;
   CustomHomePageAppBar(
       {super.key,
       required this.leadingAction,
       this.backButton = false,
+      this.reset = false,
       this.inSearchScreen = false});
 
   @override
@@ -43,6 +45,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
         getUserAccountDetails = res;
       });
     });
+    // _resetCreationStockList();
   }
 
   Future<void> _initPackageInfo() async {

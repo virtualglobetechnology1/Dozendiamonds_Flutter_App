@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/components/helper.dart';
 import 'package:dozen_diamond/createLadderSelectStock/screens/createladderSelectStock.dart';
+import 'package:dozen_diamond/createLadderSelectStock/services/rest_api_service.dart';
 import 'package:dozen_diamond/screens/new_screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -45,6 +46,8 @@ class _SearchPageState extends State<SearchPage> {
   final textEditingController = TextEditingController();
   List<GetUserStockDraftResponse> _selectedStockList = [];
   DataProvider? _dataProvider;
+  RestApiService restApiService = RestApiService();
+
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
   }
@@ -98,6 +101,18 @@ class _SearchPageState extends State<SearchPage> {
     if (mounted) {
       setState(() {});
     }
+  }
+
+  Future<void> _resetCreationStockList() async {
+    await restApiService.resetCreationStockList().then((value) {
+      if (value.status!) {
+        print(value.msg);
+        Navigator.of(context).push(
+            MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
+      } else {
+        print("Error: ${value.msg}");
+      }
+    });
   }
 
   Future<void> _sectorWiseStock() async {
@@ -505,13 +520,14 @@ class _SearchPageState extends State<SearchPage> {
 
         _socketProviderWithoutListener!.updateSelectedStock(index, false);
       } else {
-        showDialog(
-            context: context,
-            builder: (context) {
-              return SelectedStockWarningDialog(
-                warningMessage: value.message!,
-              );
-            });
+        Fluttertoast.showToast(msg: value.message!);
+        // showDialog(
+        //     context: context,
+        //     builder: (context) {
+        //       return SelectedStockWarningDialog(
+        //         warningMessage: value.message!,
+        //       );
+        //     });
       }
     });
     // setState(() {
@@ -1030,14 +1046,8 @@ class _SearchPageState extends State<SearchPage> {
                         alignment: Alignment.centerLeft,
                         child: ElevatedButton(
                             onPressed: () async {
-                              Navigator.of(context).push(MaterialPageRoute(
-                                builder: (context) => CreateLadderSelectStock(),
-                                // BottomNavigationbar(
-                                //   enableBackButton: false,
-                                //   enableMenuButton: true,
-                                //   switchIndex: 1,
-                                // ),
-                              ));
+                              _resetCreationStockList();
+
                               // Navigator.of(context).pop();
                             },
                             style: ElevatedButton.styleFrom(

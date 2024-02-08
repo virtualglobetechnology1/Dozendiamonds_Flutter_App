@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'package:dozen_diamond/createLadderSelectStock/constants/message_constant.dart';
+import 'package:dozen_diamond/createLadderSelectStock/models/creation_stock_list.dart';
+import 'package:dozen_diamond/createLadderSelectStock/models/reset_creation_stock_list.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../models/api_models/get_user_stock_and_ladder_response.dart';
@@ -44,21 +46,66 @@ class RestApiService {
     return userId;
   }
 
-  Future<GetUserStockAndLadderResponse?> getUserStockAndLadder() async {
+  Future<CreationStockList?> getUserStockAndLadder() async {
     try {
       var accessToken = await _generateToken();
       if (accessToken.isEmpty) {
         throw Exception(constMessage.genericError);
       } else {
         final userId = await getUserID();
-        var url = Uri.parse("$baseUrl$userId/get-selected-stocks-with-ladders");
+        var url = Uri.parse("$baseUrl$userId/get-ladder-creation-stock-list");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
           HttpApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return GetUserStockAndLadderResponse.fromJson(
-              jsonDecode(response.body));
+          return CreationStockList.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(constMessage.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<CreationStockList?> deleteUserStockFromCreationStockList(
+      int? userClpID) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(constMessage.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/ladder-creation-parameter/delete");
+        var payload = json.encode({"clp_id": userClpID});
+        var response = await http.delete(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          HttpApiConstant.authorizationHeaderKeyName: accessToken,
+        });
+        if (response.statusCode == 200) {
+          return CreationStockList.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(constMessage.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ResetCreationStockList> resetCreationStockList() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(constMessage.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/ladder-creation-all-stock/reset");
+        var response = await http.put(url, headers: {
+          "Content-Type": "application/json",
+          HttpApiConstant.authorizationHeaderKeyName: accessToken,
+        });
+        if (response.statusCode == 200) {
+          return ResetCreationStockList.fromJson(jsonDecode(response.body));
         }
         throw Exception(constMessage.genericError);
       }
@@ -67,3 +114,40 @@ class RestApiService {
     }
   }
 }
+
+//post api
+// Future<T?> performApiRequest<T, R>(
+//   String url,
+//   R request,
+// ) async {
+//   try {
+//     var accessToken = await _generateToken();
+//     print("accessToken: $accessToken");
+//     if (accessToken.isEmpty) {
+//       return DefaultResponse(
+//         message: appModule.dataStrings.genericError,
+//       ) as T?;
+//     } else {
+//       var requestUrl = Uri.parse(url);
+//       var payload = request.toJson();
+//       var response = await http.post(
+//         requestUrl,
+//         body: json.encode(payload),
+//         headers: {
+//           "Content-Type": "application/json",
+//           Constants.authorizationHeaderKeyName: accessToken,
+//         },
+//       );
+
+//       print("Request payload: ${json.encode(payload)}");
+//       print("Response body: ${response.body}");
+
+//       dynamic apiResponse = jsonDecode(response.body);
+//       return DefaultResponse.fromJson(apiResponse) as T?;
+//     }
+//   } catch (e) {
+//     return DefaultResponse(
+//       message: e.toString(),
+//     ) as T?;
+//   }
+// }

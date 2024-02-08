@@ -3,10 +3,11 @@ import 'package:dozen_diamond/createLadderSelectStock/models/ladder_model.dart';
 import 'package:dozen_diamond/screens/new_screens/createladder_step2.dart';
 import 'package:dozen_diamond/widgets/custom_home_app_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:dozen_diamond/models/api_models/get_user_stock_and_ladder_response.dart';
+// import 'package:dozen_diamond/models/api_models/get_user_stock_and_ladder_response.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
+import '../models/creation_stock_list.dart';
 import '../models/stock_ladder_name_model.dart';
 import '../services/rest_api_service.dart';
 import '../stateManagement/create_ladder_select_stock_provider.dart';
@@ -26,6 +27,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     fontSize: 20,
   );
   List<Data>? stockNameAndLadder;
+  List<bool> copychoose = List.filled(10, false);
 
   void initState() {
     super.initState();
@@ -40,34 +42,47 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     }
   }
 
+  Future<void> _deleteUserStockFromCreationStockList(int? userClipID) async {
+    await restApiService
+        .deleteUserStockFromCreationStockList(userClipID)
+        .then((value) {
+      if (value!.status!) {
+        Fluttertoast.showToast(
+            msg: "Stock excluded from ladder creation process");
+        _getUserStockAndLadder();
+      } else {
+        Fluttertoast.showToast(msg: "Error while deleting the stock");
+      }
+    });
+  }
+
   Future<void> _getUserStockAndLadder() async {
     await restApiService.getUserStockAndLadder().then((value) {
       if (value!.status!) {
-        stockNameAndLadder = value.data!;
+        stockNameAndLadder = value.data;
         List<StockLadderNameModel> stocksLaddersList = [];
         if (value.data != null && value.data!.isNotEmpty) {
-          for (int i = 0; i < 10; i++) {
-            stocksLaddersList = value.data!.map((stockAndLadderData) {
-              List<LadderModel> ladders = [];
-              if (stockAndLadderData.ladderName != null &&
-                  stockAndLadderData.ladderName!.isNotEmpty) {
-                ladders = stockAndLadderData.ladderName!.map((ladderData) {
-                  return LadderModel(
-                      ladderName: ladderData.ladLadderName,
-                      ladderStatus: ladderData.ladStatus);
-                }).toList();
-              }
-              return StockLadderNameModel(
-                  stockLadders: ladders,
-                  stockName: stockAndLadderData.stockName);
-            }).toList();
-          }
+          stocksLaddersList = value.data!.map((stockAndLadderData) {
+            List<LadderModel> ladders = [];
+            if (stockAndLadderData.ladderName != null &&
+                stockAndLadderData.ladderName!.isNotEmpty) {
+              ladders = stockAndLadderData.ladderName!.map((ladderData) {
+                return LadderModel(
+                    ladderName: ladderData.ladLadderName,
+                    ladderStatus: ladderData.ladStatus);
+              }).toList();
+            }
+            return StockLadderNameModel(
+                userClpID: stockAndLadderData.clpId,
+                stockLadders: ladders,
+                stockName: stockAndLadderData.clpStockName);
+          }).toList();
         }
 
         stateProvider!.addListOfStocksAndLadders(stocksLaddersList);
-        updateState();
+        // updateState();
       } else {
-        print("Error: ${value.message}");
+        print("Error: ${value.msg}");
       }
     });
   }
@@ -106,7 +121,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               Expanded(
                 child: IconButton(
                   onPressed: () {
-                    Fluttertoast.showToast(msg: "These feature is locked");
+                    _deleteUserStockFromCreationStockList(
+                        stockLadderProvData.userClpID);
                   },
                   icon: Icon(
                     Icons.remove_circle_outline,
@@ -123,9 +139,49 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 for (int i = 0;
                     i < stockLadderProvData.stockLadders!.length;
                     i++)
-                  Text(
-                      " ${stockLadderProvData.stockName} ${stockLadderProvData.stockLadders?[i].ladderName} - ${stockLadderProvData.stockLadders?[i].ladderStatus}",
-                      style: TextStyle(fontSize: 15)),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        " ${stockLadderProvData.stockName} ${stockLadderProvData.stockLadders?[i].ladderName} - ${stockLadderProvData.stockLadders?[i].ladderStatus}",
+                        style: TextStyle(fontSize: 15),
+                      ),
+                      Row(
+                        children: [
+                          ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                              minimumSize: Size(0, 0),
+                              fixedSize: Size(70, 20),
+                            ),
+                            child:
+                                Text("Review", style: TextStyle(fontSize: 12)),
+                          ),
+                          Checkbox(
+                              value: copychoose[i],
+                              onChanged: (bool? value) {
+                                // Update the state variable when the checkbox is changed
+                                if (copychoose[i]) {
+                                  setState(() {
+                                    copychoose[i] = false;
+                                  });
+                                } else {
+                                  setState(() {
+                                    for (int j = 0;
+                                        j <
+                                            stockLadderProvData
+                                                .stockLadders!.length;
+                                        j++) {
+                                      copychoose[j] = false;
+                                    }
+                                    copychoose[i] = true;
+                                  });
+                                }
+                              }),
+                        ],
+                      ),
+                    ],
+                  ),
               ],
             ),
           ),
@@ -215,9 +271,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                           onPressed: () {
                             Navigator.of(context).push(MaterialPageRoute(
                                 builder: (context) => CreateLadder_2(
-                                    value.stockAndLadderList[0].stockName,
-                                    value.stockAndLadderList[0].stockLadders![0]
-                                        .ladderName)));
+                                      value.stockAndLadderList[0].stockName,
+                                    )));
                           },
                           child: Text(
                               "Select ${value.stockAndLadderList[0].stockName} Parameters"),
@@ -233,6 +288,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             CustomHomePageAppBar(
               leadingAction: () {},
               backButton: true,
+              // reset: true,
             ),
           ],
         ),

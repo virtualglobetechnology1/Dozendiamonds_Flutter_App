@@ -41,6 +41,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
   List get pages => [
         Wallet(),
         SearchPage(updateIndex: () {}, refreshProviderState: true),
+        SelectedStocksPage(updateIndex: _onItemTapped),
         AddFunds(
           updateIndex: _onItemTapped,
         ),
@@ -108,6 +109,14 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                 color: kSecondaryTextColor,
               ),
               label: 'Search',
+              backgroundColor: kSecondaryTextColor,
+            ),
+            const BottomNavigationBarItem(
+              icon: Icon(
+                Icons.cancel,
+                color: kSecondaryTextColor,
+              ),
+              label: 'Selected Stocks',
               backgroundColor: kSecondaryTextColor,
             ),
             const BottomNavigationBarItem(

@@ -34,6 +34,9 @@ class _SelectedStockWarningDialogState
           Padding(
             padding: const EdgeInsets.only(top: 15.0),
             child: Container(
+              margin: widget.ladderName == null
+                  ? EdgeInsets.only(left: 20, right: 10, bottom: 10)
+                  : null,
               // margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
               child: Text(
                 widget.warningMessage ?? "Something went wrong",
