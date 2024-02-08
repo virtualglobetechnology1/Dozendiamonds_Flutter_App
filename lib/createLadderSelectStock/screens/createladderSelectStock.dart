@@ -1,14 +1,14 @@
 import 'package:dozen_diamond/createLadderSelectStock/models/ladder_model.dart';
 
-import 'package:dozen_diamond/screens/new_screens/createladder_step2.dart';
+import './createladder_step2.dart';
 import 'package:dozen_diamond/widgets/custom_home_app_bar.dart';
 import 'package:flutter/material.dart';
 // import 'package:dozen_diamond/models/api_models/get_user_stock_and_ladder_response.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
-import '../models/creation_stock_list.dart';
-import '../models/stock_ladder_name_model.dart';
+import '../models/ladder_creation_stock_list_with_parameters.dart';
+import '../models/provider_models/stock_ladder_name_model.dart';
 import '../services/rest_api_service.dart';
 import '../stateManagement/create_ladder_select_stock_provider.dart';
 
@@ -57,7 +57,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   }
 
   Future<void> _getUserStockAndLadder() async {
-    await restApiService.getUserStockAndLadder().then((value) {
+    await restApiService.getUserStockAndLadderWithParameters().then((value) {
       if (value!.status!) {
         stockNameAndLadder = value.data;
         List<StockLadderNameModel> stocksLaddersList = [];
@@ -73,9 +73,21 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               }).toList();
             }
             return StockLadderNameModel(
-                userClpID: stockAndLadderData.clpId,
-                stockLadders: ladders,
-                stockName: stockAndLadderData.clpStockName);
+              clpStockName: stockAndLadderData.clpStockName,
+              stockLadders: ladders,
+              clpId: stockAndLadderData.clpId,
+              clpStockId: stockAndLadderData.clpStockId,
+              isLadderCreated: stockAndLadderData.isLadderCreated,
+              clpTargetPrice: stockAndLadderData.clpTargetPrice,
+              clpMinimumPrice: stockAndLadderData.clpMinimumPrice,
+              clpInitialPurchasePrice:
+                  stockAndLadderData.clpInitialPurchasePrice,
+              clpDefaultBuySellQuantity:
+                  stockAndLadderData.clpDefaultBuySellQuantity,
+              clpInitialBuyQuantity: stockAndLadderData.clpInitialBuyQuantity,
+              clpCashAllocated: stockAndLadderData.clpCashAllocated,
+              clpStepSize: stockAndLadderData.clpStepSize,
+            );
           }).toList();
         }
 
@@ -110,7 +122,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               Expanded(
                 flex: 2,
                 child: Text(
-                  stockLadderProvData.stockName ?? "Stock name NA",
+                  stockLadderProvData.clpStockName ?? "Stock name NA",
                   style: normalHead,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -122,7 +134,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 child: IconButton(
                   onPressed: () {
                     _deleteUserStockFromCreationStockList(
-                        stockLadderProvData.userClpID);
+                        stockLadderProvData.clpId);
                   },
                   icon: Icon(
                     Icons.remove_circle_outline,
@@ -143,7 +155,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        " ${stockLadderProvData.stockName} ${stockLadderProvData.stockLadders?[i].ladderName} - ${stockLadderProvData.stockLadders?[i].ladderStatus}",
+                        " ${stockLadderProvData.clpStockName} ${stockLadderProvData.stockLadders?[i].ladderName} - ${stockLadderProvData.stockLadders?[i].ladderStatus}",
                         style: TextStyle(fontSize: 15),
                       ),
                       Row(
@@ -270,12 +282,22 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                         child: ElevatedButton(
                           onPressed: () {
                             Navigator.of(context).push(MaterialPageRoute(
-                                builder: (context) => CreateLadder_2(
-                                      value.stockAndLadderList[0].stockName,
+                                builder: (context) => CreateLadder2(
+                                      value.stockAndLadderList[0].clpId,
+                                      value.stockAndLadderList[0].clpStockName,
+                                      value.stockAndLadderList[0].stockLadders
+                                                  ?.isNotEmpty ??
+                                              false
+                                          ? value
+                                                  .stockAndLadderList[0]
+                                                  .stockLadders![0]
+                                                  .ladderName ??
+                                              ""
+                                          : "",
                                     )));
                           },
                           child: Text(
-                              "Select ${value.stockAndLadderList[0].stockName} Parameters"),
+                              "Select ${value.stockAndLadderList[0].clpStockName} Parameters"),
                         ),
                       );
                     },
@@ -288,6 +310,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             CustomHomePageAppBar(
               leadingAction: () {},
               backButton: true,
+              backWarning: true,
               // reset: true,
             ),
           ],

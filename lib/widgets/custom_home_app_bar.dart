@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/createLadderSelectStock/services/rest_api_service.dart';
 import 'package:dozen_diamond/models/api_models/get_account_details_response.dart';
+import 'package:dozen_diamond/screens/new_screens/search_page.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -11,12 +12,13 @@ class CustomHomePageAppBar extends StatefulWidget {
   final Function leadingAction;
   final bool backButton;
   final bool inSearchScreen;
-  final bool reset;
+  final bool backWarning;
+
   CustomHomePageAppBar(
       {super.key,
       required this.leadingAction,
       this.backButton = false,
-      this.reset = false,
+      this.backWarning = false,
       this.inSearchScreen = false});
 
   @override
@@ -45,7 +47,6 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
         getUserAccountDetails = res;
       });
     });
-    // _resetCreationStockList();
   }
 
   Future<void> _initPackageInfo() async {
@@ -61,6 +62,42 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
         _isExpanded = !_isExpanded;
       });
     }
+  }
+
+  Future<void> lossingProgressDialogBox(BuildContext context) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Colors.black,
+          title: Text("Warning", style: TextStyle(color: Colors.red)),
+          content: Text(
+            "All your progress will be lost. Are you sure?",
+          ),
+          actions: [
+            // Cancel Button
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // Close the dialog
+              },
+              child: Text("Cancel"),
+            ),
+            // OK Button
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(
+                    builder: (context) => SearchPage(
+                        updateIndex: () {}, refreshProviderState: true),
+                  ),
+                ); // Close the dialog
+              },
+              child: Text("OK"),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Widget _mainAppBarContent() {
@@ -79,7 +116,13 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
                       ),
                     ));
                   } else {
-                    Navigator.pop(context);
+                    if (widget.backWarning) {
+                      Future.delayed(Duration.zero, () {
+                        lossingProgressDialogBox(context);
+                      });
+                    } else {
+                      Navigator.pop(context);
+                    }
                   }
                 },
                 icon: const Icon(
