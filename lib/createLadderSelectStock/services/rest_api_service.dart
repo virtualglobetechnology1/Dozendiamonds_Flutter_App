@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'package:dozen_diamond/createLadderSelectStock/constants/message_constant.dart';
-import 'package:dozen_diamond/createLadderSelectStock/models/creation_stock_list.dart';
+import 'package:dozen_diamond/createLadderSelectStock/models/ladder_creation_stock_list.dart';
+import 'package:dozen_diamond/createLadderSelectStock/models/ladder_creation_parameter_values.dart';
+import 'package:dozen_diamond/createLadderSelectStock/models/ladder_creation_stock_list_with_parameters.dart';
+import 'package:dozen_diamond/createLadderSelectStock/models/requests/ladder_creation_parameter_values_request.dart';
 import 'package:dozen_diamond/createLadderSelectStock/models/reset_creation_stock_list.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -46,7 +49,8 @@ class RestApiService {
     return userId;
   }
 
-  Future<CreationStockList?> getUserStockAndLadder() async {
+  Future<LadderCreationStockListWithParameters?>
+      getUserStockAndLadderWithParameters() async {
     try {
       var accessToken = await _generateToken();
       if (accessToken.isEmpty) {
@@ -59,7 +63,8 @@ class RestApiService {
           HttpApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return CreationStockList.fromJson(jsonDecode(response.body));
+          return LadderCreationStockListWithParameters.fromJson(
+              jsonDecode(response.body));
         }
         throw Exception(constMessage.genericError);
       }
@@ -68,7 +73,7 @@ class RestApiService {
     }
   }
 
-  Future<CreationStockList?> deleteUserStockFromCreationStockList(
+  Future<LadderCreationStockList?> deleteUserStockFromCreationStockList(
       int? userClpID) async {
     try {
       var accessToken = await _generateToken();
@@ -83,7 +88,7 @@ class RestApiService {
           HttpApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return CreationStockList.fromJson(jsonDecode(response.body));
+          return LadderCreationStockList.fromJson(jsonDecode(response.body));
         }
         throw Exception(constMessage.genericError);
       }
@@ -110,6 +115,38 @@ class RestApiService {
         throw Exception(constMessage.genericError);
       }
     } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<LadderCreationParameterValues> getLadderPrices(
+      LadderCreationParameterValuesRequest
+          ladderCreationParameterValuesRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(constMessage.genericError);
+      } else {
+        final userId = await getUserID();
+        var url =
+            Uri.parse("$baseUrl$userId/get-ladder-creation-stock-parameters");
+        var payload =
+            jsonEncode({"clp_id": ladderCreationParameterValuesRequest.clpId});
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          HttpApiConstant.authorizationHeaderKeyName: accessToken,
+        });
+        if (response.statusCode == 200) {
+          print("Purchasing somethiong ${response.body}");
+          return LadderCreationParameterValues.fromJson(
+              jsonDecode(response.body));
+        } else {
+          print("something went wrong in else statement");
+          throw Exception(constMessage.genericError);
+        }
+      }
+    } catch (e) {
+      print("something went wrong in the try block $e");
       rethrow;
     }
   }
