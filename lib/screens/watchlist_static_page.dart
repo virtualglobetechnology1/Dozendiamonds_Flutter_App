@@ -1,5 +1,5 @@
 import 'package:dozen_diamond/screens/rebalance_page.dart';
-import 'package:dozen_diamond/widgets/login_button.dart';
+import 'package:dozen_diamond/login/widgets/login_button.dart';
 import 'package:flutter/material.dart';
 
 import '../models/add_stocks_list_model.dart';

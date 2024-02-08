@@ -9,7 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../components/helper.dart';
 
 import 'package:pin_code_fields/pin_code_fields.dart';
-import '../widgets/background_image.dart';
+import '../login/widgets/background_image.dart';
 
 class MpinGenerationPage extends StatefulWidget {
   const MpinGenerationPage({super.key, required this.regId});

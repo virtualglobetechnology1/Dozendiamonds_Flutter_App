@@ -1,7 +1,7 @@
 import 'package:dozen_diamond/components/helper.dart';
 import 'package:dozen_diamond/models/api_models/get_resgistered_user_request.dart';
 import 'package:dozen_diamond/models/mobile_number_codes_model.dart';
-import 'package:dozen_diamond/screens/login_page.dart';
+import 'package:dozen_diamond/login/screens/login_page.dart';
 import 'package:dozen_diamond/widgets/custom_drop_down.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

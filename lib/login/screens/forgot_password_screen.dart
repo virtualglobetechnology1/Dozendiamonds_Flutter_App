@@ -1,13 +1,13 @@
-import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/components/helper.dart';
-import 'package:dozen_diamond/screens/login_page.dart';
+import 'package:dozen_diamond/login/screens/login_page.dart';
 import 'package:dozen_diamond/screens/signup_page.dart';
-import 'package:dozen_diamond/widgets/forgotPasswordDialog.dart';
+import 'package:dozen_diamond/login/widgets/forgotPasswordDialog.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import '../../models/api_models/forgot_password_request.dart';
+import '../models/forgot_password_request.dart';
+import '../services/login_rest_api_service.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -26,7 +26,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   Future<void> forgotPassword() async {
     try {
       final result =
-          await ApiDataProvider().forgotPassword(ForgotPasswordRequest(
+          await LoginRestApiService().forgotPassword(ForgotPasswordRequest(
         email: emailController.text.toString(),
       ));
       if (mounted) {

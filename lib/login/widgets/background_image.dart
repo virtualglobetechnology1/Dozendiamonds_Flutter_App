@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../constants/constants.dart';
+import '../../constants/constants.dart';
 
 class BackgroundImage extends StatelessWidget {
   const BackgroundImage({super.key});

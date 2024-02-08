@@ -8,7 +8,7 @@ import 'Provider/dataProvider.dart';
 import 'Provider/simulationProvider.dart';
 import 'Provider/socketProvider.dart';
 import 'createLadderSelectStock/stateManagement/create_ladder_select_stock_provider.dart';
-import 'screens/login_page.dart';
+import 'login/screens/login_page.dart';
 import 'dart:io';
 
 const appTextStyle =

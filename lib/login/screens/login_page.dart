@@ -1,18 +1,17 @@
-import 'package:dozen_diamond/models/api_models/login_user_request.dart';
+import 'package:dozen_diamond/login/models/login_user_request.dart';
 import 'package:dozen_diamond/screens/mpin_generation_page.dart';
 import 'package:dozen_diamond/screens/mpin_validator_page.dart';
-import 'package:dozen_diamond/widgets/background_image.dart';
-import 'package:dozen_diamond/widgets/signup_button.dart';
+import 'package:dozen_diamond/login/widgets/background_image.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../Provider/api_data_provider.dart';
-import '../models/api_models/verify_email_request.dart';
+import '../../models/api_models/verify_email_request.dart';
+import '../services/login_rest_api_service.dart';
 import '../widgets/login_button.dart';
-import '../widgets/verify_email_dialog.dart';
-import 'new_screens/forgot_password_screen.dart';
+import '../../widgets/verify_email_dialog.dart';
+import '../widgets/signup_button.dart';
+import 'forgot_password_screen.dart';
 
 class LoginPage extends StatefulWidget {
   final bool forgotMpin;
@@ -51,7 +50,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> verifyEmailShootOtp() async {
-    final result = await ApiDataProvider().verifyEmail(VerifyEmailRequest(
+    final result = await LoginRestApiService().verifyEmail(VerifyEmailRequest(
       email: textEditingController.text,
     ));
     if (mounted) {
@@ -71,7 +70,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _loginUser() async {
-    ApiDataProvider()
+    LoginRestApiService()
         .getLoginUser(LoginUserRequest(
       useremail: textEditingController.text,
       password: textEditingController1.text,

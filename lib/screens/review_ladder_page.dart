@@ -1,6 +1,6 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/components/helper.dart';
-import 'package:dozen_diamond/functions/num_formatting.dart';
+import 'package:dozen_diamond/global/functions/num_formatting.dart';
 import 'package:dozen_diamond/models/api_models/get_user_remaining_amount_request.dart';
 import 'package:dozen_diamond/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';

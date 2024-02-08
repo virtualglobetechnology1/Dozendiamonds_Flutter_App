@@ -1,11 +1,13 @@
-class GetLadderResponse {
+import '../api_request_response.dart';
+
+class GetLadderResponse implements ApiRequestResponse {
   List<Data>? data;
   bool? status;
   String? msg;
 
   GetLadderResponse({this.data, this.status, this.msg});
 
-  GetLadderResponse.fromJson(Map<String, dynamic> json) {
+  GetLadderResponse fromJson(Map<String, dynamic> json) {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
@@ -14,6 +16,7 @@ class GetLadderResponse {
     }
     status = json['status'];
     msg = json['msg'];
+    return GetLadderResponse(msg: msg, data: data, status: status);
   }
 
   Map<String, dynamic> toJson() {

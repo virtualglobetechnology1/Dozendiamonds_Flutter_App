@@ -1,11 +1,12 @@
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
-import 'package:dozen_diamond/functions/num_formatting.dart';
 import 'package:dozen_diamond/models/api_models/close_order_request.dart';
 import 'package:dozen_diamond/models/api_models/get_all_stock_order_list_reponse.dart';
 import 'package:dozen_diamond/screens/new_screens/modify_orders.dart';
 import 'package:dozen_diamond/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+
+import '../../functions/num_formatting.dart';
 
 class OrdersTab extends StatefulWidget {
   final String? selectedTicker;
@@ -281,7 +282,6 @@ class _OrdersTabState extends State<OrdersTab> {
                                   ?.data?[index].orderType ==
                               "BUY")
                             Text(
-
                               "Order cost: ${numToCurrency(double.parse(getAllStockOrderListResponse?.data?[index].opoCashGainAfterOrder ?? "0.0"))}\nProfit after order: N/A\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}",
                               style: TextStyle(
                                 fontSize: 16,

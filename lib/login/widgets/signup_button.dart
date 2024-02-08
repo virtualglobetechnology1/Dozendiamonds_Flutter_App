@@ -1,7 +1,7 @@
 import 'package:dozen_diamond/screens/signup_page.dart';
 import 'package:flutter/material.dart';
 
-import '../core/custom_colors_light.dart';
+import '../constants/loginStyleConstants.dart';
 
 class SignUpButton extends StatelessWidget {
   const SignUpButton({
@@ -40,7 +40,7 @@ class SignUpButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 14),
           child: Text(
             buttonText,
-            style: kBodyTextbig,
+            style: kBodyTextBig,
           ),
         ),
       ),

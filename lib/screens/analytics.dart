@@ -13,7 +13,7 @@ import 'package:dozen_diamond/models/api_models/trade_analytics_price_value_grap
 import 'package:dozen_diamond/models/api_models/trade_analytics_unsettled_buy_table_request.dart';
 import 'package:dozen_diamond/models/api_models/trade_analytics_unsettled_buy_table_response.dart'
     as unsettledBuyModel;
-import 'package:dozen_diamond/models/trade_analytics_time_dropdown._model.dart';
+import 'package:dozen_diamond/models/trade_analytics_time_dropdown_model.dart';
 import 'package:dozen_diamond/widgets/actual_vs_computed_alpha_csv_dialog.dart';
 import 'package:dozen_diamond/widgets/all_trade_csv_dialog.dart';
 import 'package:dozen_diamond/widgets/alpha_gain_csv_dialog.dart';

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
-import '../Provider/api_data_provider.dart';
-import '../components/helper.dart';
-import '../models/api_models/reset_password_link_request.dart';
+import '../../Provider/api_data_provider.dart';
+import '../../components/helper.dart';
+import '../models/reset_password_link_request.dart';
 
 class ForgotPasswordDialog extends StatefulWidget {
   const ForgotPasswordDialog({super.key});
