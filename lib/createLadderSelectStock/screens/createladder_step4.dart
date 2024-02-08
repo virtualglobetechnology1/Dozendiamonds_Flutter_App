@@ -1,18 +1,20 @@
-import 'package:dozen_diamond/screens/new_screens/createladder_step3.dart';
+import 'package:dozen_diamond/createLadderSelectStock/models/provider_models/stock_ladder_name_model.dart';
+import 'package:dozen_diamond/createLadderSelectStock/stateManagement/create_ladder_select_stock_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:dozen_diamond/widgets/custom_home_app_bar.dart';
+import 'package:provider/provider.dart';
 
-class CreateLadder_4 extends StatefulWidget {
+class CreateLadder4 extends StatefulWidget {
   final String? stockName;
   final String? ladStockName; // Declare the stockName parameter
 
-  const CreateLadder_4(this.stockName, this.ladStockName, {Key? key})
+  const CreateLadder4(this.stockName, this.ladStockName, {Key? key})
       : super(key: key);
   @override
-  State<CreateLadder_4> createState() => _CreateLadder_4State();
+  State<CreateLadder4> createState() => _CreateLadder4State();
 }
 
-class _CreateLadder_4State extends State<CreateLadder_4> {
+class _CreateLadder4State extends State<CreateLadder4> {
   InputDecoration allocatedAmountFieldDecoration() {
     return InputDecoration(
         errorMaxLines: 8,
@@ -95,44 +97,57 @@ class _CreateLadder_4State extends State<CreateLadder_4> {
                         ),
                         Container(
                           margin: EdgeInsets.only(left: 30.0, right: 20.0),
-                          child: Column(
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                          child: Consumer<CreateLadderSelectStockProvider>(
+                            builder: (context, value, child) {
+                              return Column(
                                 children: [
-                                  Text("Step Size",
-                                      style: TextStyle(fontSize: 16)),
-                                  SizedBox(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.30,
-                                    child: TextFormField(
-                                      decoration:
-                                          allocatedAmountFieldDecoration(),
-                                      keyboardType: TextInputType.number,
-                                    ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text("Step Size",
+                                          style: TextStyle(fontSize: 16)),
+                                      SizedBox(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.30,
+                                        child: TextFormField(
+                                          initialValue: value
+                                              .stockAndLadderList[0]
+                                              .clpStepSize,
+                                          decoration:
+                                              allocatedAmountFieldDecoration(),
+                                          keyboardType: TextInputType.number,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(height: 10),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text("Def. buy/sell Qty",
+                                          style: TextStyle(fontSize: 16)),
+                                      SizedBox(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.30,
+                                        child: TextFormField(
+                                          initialValue: value
+                                              .stockAndLadderList[0]
+                                              .clpDefaultBuySellQuantity
+                                              .toString(),
+                                          decoration:
+                                              allocatedAmountFieldDecoration(),
+                                          keyboardType: TextInputType.number,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ],
-                              ),
-                              SizedBox(height: 10),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text("Def. buy/sell Qty",
-                                      style: TextStyle(fontSize: 16)),
-                                  SizedBox(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.30,
-                                    child: TextFormField(
-                                      decoration:
-                                          allocatedAmountFieldDecoration(),
-                                      keyboardType: TextInputType.number,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
+                              );
+                            },
                           ),
                         ),
                       ],
