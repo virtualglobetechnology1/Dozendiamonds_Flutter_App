@@ -6,7 +6,7 @@ import 'package:dozen_diamond/models/api_models/update_ladder_request.dart';
 import 'package:dozen_diamond/widgets/edit_recommended_dialog1.dart';
 import 'package:flutter/material.dart';
 
-import '../functions/num_formatting.dart';
+import '../global/functions/num_formatting.dart';
 import '../models/api_models/delete_ladder_request.dart';
 import '../models/ladder_list_model.dart';
 import 'bottom_nav_bar.dart';

@@ -6,7 +6,7 @@ import 'package:dozen_diamond/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
-import '../../functions/num_formatting.dart';
+import '../../global/functions/num_formatting.dart';
 
 class OrdersTab extends StatefulWidget {
   final String? selectedTicker;

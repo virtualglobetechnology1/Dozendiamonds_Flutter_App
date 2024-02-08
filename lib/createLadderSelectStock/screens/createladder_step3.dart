@@ -1,5 +1,5 @@
 import 'package:dozen_diamond/createLadderSelectStock/stateManagement/create_ladder_select_stock_provider.dart';
-import '../functions/num_formatting.dart';
+import 'package:dozen_diamond/global/functions/num_formatting.dart';
 import 'package:provider/provider.dart';
 
 import './createladder_step4.dart';

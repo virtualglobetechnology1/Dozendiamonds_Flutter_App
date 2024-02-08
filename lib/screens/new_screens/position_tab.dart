@@ -3,7 +3,7 @@ import 'package:dozen_diamond/models/api_models/close_position_request.dart';
 import 'package:dozen_diamond/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
 
-import '../../functions/num_formatting.dart';
+import '../../global/functions/num_formatting.dart';
 import '../../models/api_models/get_all_position_response.dart';
 
 class PositionsTab extends StatefulWidget {
