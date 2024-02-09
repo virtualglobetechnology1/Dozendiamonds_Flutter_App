@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
+import '../services/trades_rest_api_service.dart';
 
 class TradeCsvConfirmDialog extends StatefulWidget {
   const TradeCsvConfirmDialog({super.key});
@@ -42,7 +42,7 @@ class _TradeCsvConfirmDialogState extends State<TradeCsvConfirmDialog> {
               child: ElevatedButton(
                 onPressed: () async {
                   Navigator.pop(context);
-                  ApiDataProvider().userTradeDownloadCsv().then((value) {
+                  TradesRestApiService().userTradeDownloadCsv().then((value) {
                     Fluttertoast.showToast(msg: value!.msg!);
                   });
                 },

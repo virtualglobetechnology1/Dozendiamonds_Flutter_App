@@ -1,5 +1,5 @@
 import '../../ZN_stockDetail/screens/detail_particular_stock_page.dart';
-import '../../ZZZZZ_notUsed/screens/watchlist_static_page.dart';
+// import '../../ZZZZZ_notUsed/screens/watchlist_static_page.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:tab_indicator_styler/tab_indicator_styler.dart';
@@ -593,12 +593,12 @@ class _AllStockDetailPageState extends State<AllStockDetailPage> {
           Flexible(
             child: OutlinedButton(
               onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const WatchListStaticPage(),
-                  ),
-                );
+                // Navigator.push(
+                //   context,
+                //   MaterialPageRoute(
+                //     builder: (context) => const WatchListStaticPage(),
+                //   ),
+                // );
               },
               style: OutlinedButton.styleFrom(
                 padding:

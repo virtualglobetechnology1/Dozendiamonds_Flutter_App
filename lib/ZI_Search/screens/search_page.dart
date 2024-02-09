@@ -1,3 +1,4 @@
+import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../createLadder/screens/createladderSelectStock.dart';
 import '../../ZI_search/screens/stock_by_sector_page.dart';
@@ -6,23 +7,20 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
-import '../../search/stateManagement/dataProvider.dart';
-import '../../ZZZZZ_notUsed/stateManagement/socketProvider.dart';
 import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../ZI_search/models/add_sector_wise_stock_list.dart';
-import '../../search/models/add_user_stocks_draft_request.dart';
-import '../../search/models/delete_user_stocks_draft_request.dart';
 import '../../ZI_search/models/get_searching_stocks_by_name_request.dart';
 import '../../ZI_search/models/get_stock_name_list_request.dart';
 import '../../ZI_search/models/get_user_stock_draft_request.dart';
 import '../../ZI_search/models/get_user_stock_draft_response.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
-import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
-import '../../ZZZZZ_notUsed/widgets/selected_stock_warning_dialog.dart';
-import '../../ZZZZZ_notUsed/screens/selected_stocks.dart';
+import '../models/add_user_stocks_draft_request.dart';
+import '../models/delete_user_stocks_draft_request.dart';
+import '../services/search_rest_api_service.dart';
+import '../stateManagement/dataProvider.dart';
+import '../stateManagement/socketProvider.dart';
 
 class SearchPage extends StatefulWidget {
   final Function updateIndex;
@@ -102,7 +100,7 @@ class _SearchPageState extends State<SearchPage> {
 
   Future<void> _sectorWiseStock() async {
     Future.delayed(Duration(seconds: 60), () {
-      ApiDataProvider().getSectorWiseStockList().then((res) {
+      SearchRestApiService().getSectorWiseStockList().then((res) {
         try {
           // if (mounted) {
           //   setState(() {
@@ -127,7 +125,7 @@ class _SearchPageState extends State<SearchPage> {
         }
       });
     });
-    ApiDataProvider().getSectorWiseStockList().then((res) {
+    SearchRestApiService().getSectorWiseStockList().then((res) {
       try {
         // if (mounted) {
         //   setState(() {
@@ -431,7 +429,7 @@ class _SearchPageState extends State<SearchPage> {
       //   // isLoading = true;
       // });
       final pref = await SharedPreferences.getInstance();
-      await ApiDataProvider()
+      await SearchRestApiService()
           .addUserStocksDraftList(AddUserStocksDraftRequest(
         regId: pref.getInt("reg_id").toString(),
         stockList: [
@@ -475,7 +473,7 @@ class _SearchPageState extends State<SearchPage> {
 
   Future<void> getSelectedStockList() async {
     SharedPreferences.getInstance().then((pref) {
-      ApiDataProvider()
+      SearchRestApiService()
           .getUserStocksDraftList(GetUserStockDraftRequest(
         regId: pref.getInt("reg_id").toString(),
       ))
@@ -494,7 +492,7 @@ class _SearchPageState extends State<SearchPage> {
     // });
 
     final pref = await SharedPreferences.getInstance();
-    await ApiDataProvider()
+    await SearchRestApiService()
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
       regId: pref.getInt("reg_id").toString(),
       stockList: [_socketProvider!.bankingSectorStockSelectedList[index].symId],
@@ -524,7 +522,7 @@ class _SearchPageState extends State<SearchPage> {
       setState(() {
         // isLoading = true;
       });
-      final res = await ApiDataProvider().getSearchingStocksByName(
+      final res = await SearchRestApiService().getSearchingStocksByName(
           GetSearchingStocksByNameRequest(
               pageNumber: pageNumber, stockName: query));
       if (res?.status == true) {
@@ -577,7 +575,7 @@ class _SearchPageState extends State<SearchPage> {
       isLoading = true;
     });
     final res =
-        await ApiDataProvider().getStockNameList(GetStockNameListRequest(
+        await SearchRestApiService().getStockNameList(GetStockNameListRequest(
       sector: "",
       pageNumber: pageNunmber,
     ));
@@ -616,7 +614,7 @@ class _SearchPageState extends State<SearchPage> {
 
   Future<void> _removeSelectedStock(int symId) async {
     final pref = await SharedPreferences.getInstance();
-    await ApiDataProvider()
+    await SearchRestApiService()
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
       regId: pref.getInt("reg_id").toString(),
       stockList: [symId],

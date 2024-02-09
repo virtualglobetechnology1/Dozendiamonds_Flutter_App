@@ -1,10 +1,10 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
-import '../../global/notknown/num_formatting.dart';
+import '../../F_funds/services/funds_rest_api_service.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../global/services/num_formatting.dart';
 import '../../ZR_allocation/models/get_stocks_allocated_amount_request.dart';
 import '../../ZR_allocation/models/get_user_remaining_amount_request.dart';
 import '../../ZR_allocation/models/update_stock_allocated_amount_request.dart';
-import '../../AB_ladder/screens/review_ladder_page.dart';
-import '../../ZB_accountInfoBar/widgets/custom_app_bar.dart';
+// import '../../AB_ladder/screens/review_ladder_page.dart';
 import '../../ZR_allocation/widgets/review_allocate_amount_warning_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../ZR_allocation/models/stocklister_model.dart';
+import '../services/allocation_rest_api_service.dart';
 
 class ReviewInvestmentPage extends StatefulWidget {
   const ReviewInvestmentPage({super.key});
@@ -50,7 +51,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
 
   void _getUserRemainingAmount() async {
     SharedPreferences.getInstance().then((pref) {
-      ApiDataProvider()
+      AllocationRestApiService()
           .getUserRemainingAmount(GetUserRemainingAmountRequest(
         regId: pref.getInt("reg_id").toString(),
       ))
@@ -74,7 +75,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
   void getTotalCashAvailable() {
     stockAmountController.clear();
     _stockLister.clear();
-    ApiDataProvider().totalCashAvailable().then((value) {
+    FundsRestApiService().totalCashAvailable().then((value) {
       totalAllocatedAmount =
           double.parse(value.data!.usrAccuntCashAvailable ?? "0");
       if (totalAllocatedAmount <= 0) {
@@ -88,7 +89,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
 
   void _getStocksAllocatedAmountList() async {
     SharedPreferences.getInstance().then((pref) {
-      ApiDataProvider()
+      AllocationRestApiService()
           .getStocksAllocatedAmountList(GetStocksAllocatedAmountRequest(
         regId: pref.getInt("reg_id").toString(),
       ))
@@ -520,26 +521,26 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                                                 .text
                                                 .replaceAll(",", "")));
                                   }
-                                  ApiDataProvider()
+                                  AllocationRestApiService()
                                       .updateStockAllocatedAmount(
                                           UpdateStockAllocatedAmountRequest(
                                               data: listOfAllocatedAmount))
                                       .then((value) {
                                     if (value.message ==
                                         "allocate amount updated") {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) =>
-                                              const ReviewLadderPage(),
-                                        ),
-                                      ).then(
-                                        (value) {
-                                          getTotalCashAvailable();
-                                          _getStocksAllocatedAmountList();
-                                          _getUserRemainingAmount();
-                                        },
-                                      );
+                                      // Navigator.push(
+                                      //   context,
+                                      //   MaterialPageRoute(
+                                      //     builder: (context) =>
+                                      //         const ReviewLadderPage(),
+                                      //   ),
+                                      // ).then(
+                                      //   (value) {
+                                      //     getTotalCashAvailable();
+                                      //     _getStocksAllocatedAmountList();
+                                      //     _getUserRemainingAmount();
+                                      //   },
+                                      // );
                                     } else {
                                       Fluttertoast.showToast(
                                           msg:
@@ -576,7 +577,10 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                       ),
                     ),
                   ),
-            const CustomAppBar()
+            CustomHomePageAppBar(
+              backButton: true,
+              leadingAction: () {},
+            )
           ],
         ),
       ),

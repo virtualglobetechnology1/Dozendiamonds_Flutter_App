@@ -1,4 +1,3 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../AB_ladder/constants/ladder_data.dart';
 import '../../AB_ladder/models/create_ladder_request.dart';
 import '../../AB_ladder/models/update_ladder_request.dart';
@@ -12,6 +11,7 @@ import '../../AB_ladder/models/delete_ladder_request.dart';
 import '../../AB_ladder/models/ladder_list_model.dart';
 import '../../AB_ladder/widgets/line_chart_sample4.dart';
 import '../../AB_ladder/widgets/stockladder1.dart';
+import '../services/ladder_rest_api_service.dart';
 
 class CurrentStepSize {
   double currentStepSize = 5.0;
@@ -285,7 +285,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
 
   void deleteLadder() async {
     try {
-      ApiDataProvider()
+      LadderRestApiService()
           .deleteLadder(DeleteLadderRequest(
         ladId: widget.ladderId,
       ))
@@ -358,7 +358,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                         // Navigator.of(context).pop();
                         Navigator.of(context).pop();
                         if (!widget.newLadder!) {
-                          await ApiDataProvider()
+                          await LadderRestApiService()
                               .updateLadder(
                             UpdateLadderRequest(
                               ladDefaultBuySellQuantity: defaultBuySellQty,
@@ -453,7 +453,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                             }
                           });
                         } else {
-                          await ApiDataProvider()
+                          await LadderRestApiService()
                               .createLadder(
                             CreateLadderRequest(
                               ladDefaultBuySellQuantity: defaultBuySellQty,

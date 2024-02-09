@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../settings/models/multiple_ladder_support_request.dart';
-import '../../ZB_accountInfoBar/widgets/custom_app_bar.dart';
+import '../services/settings_rest_api_service.dart';
 
 class MultipleLadderCreation extends StatefulWidget {
   const MultipleLadderCreation({super.key});
@@ -21,18 +21,17 @@ class _MultipleLadderCreationState extends State<MultipleLadderCreation> {
   }
 
   Future<void> getUserLadderSupportSettings() async {
-    await ApiDataProvider().getMultipleLadderSupport().then((res) {
+    await SettingRestApiService().getMultipleLadderSupport().then((res) {
       if (res?.status == true) {
         setState(() {
           switchOnOff = res?.data?.regMultipleLadderSupport ?? false;
         });
       }
-      print("sadngfadofn$switchOnOff");
     });
   }
 
   Future<void> userLadderSetting() async {
-    await ApiDataProvider()
+    await SettingRestApiService()
         .multipleLadderSupport(MultipleLadderSupportRequest(
       regMultipleLadderSupport: switchOnOff,
     ))
@@ -120,7 +119,10 @@ class _MultipleLadderCreationState extends State<MultipleLadderCreation> {
                 ],
               ),
             ),
-            const CustomAppBar()
+            CustomHomePageAppBar(
+              backButton: true,
+              leadingAction: () {},
+            )
           ],
         ),
       ),

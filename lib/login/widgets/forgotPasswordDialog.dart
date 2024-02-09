@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../login/models/reset_password_link_request.dart';
+import '../services/login_rest_api_service.dart';
 
 class ForgotPasswordDialog extends StatefulWidget {
   const ForgotPasswordDialog({super.key});
@@ -34,7 +34,7 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
   Future<void> resetPassword() async {
     progressbar(context);
     final result =
-        await ApiDataProvider().resetPasswordLink(ResetPasswordLinkRequest(
+        await LoginRestApiService().resetPasswordLink(ResetPasswordLinkRequest(
       newpassword: passwordController.text,
       confirmPassword: confirmPasswordController.text,
       otp: otpController.text,

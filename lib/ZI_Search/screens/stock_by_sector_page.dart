@@ -1,20 +1,18 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
-import '../../ZZZZZ_notUsed/stateManagement/socketProvider.dart';
-import '../../search/models/add_user_stocks_draft_request.dart';
-import '../../search/models/delete_user_stocks_draft_request.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../ZI_search/models/get_stock_name_list_request.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
-import '../../ZZZZZ_notUsed/screens/selected_stocks.dart';
-import '../../ZB_accountInfoBar/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../ZI_search/models/get_user_stock_draft_request.dart';
 import '../../ZI_search/models/get_user_stock_draft_response.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
-import '../../ZZZZZ_notUsed/widgets/selected_stock_warning_dialog.dart';
+import '../../global/widgets/selected_stock_warning_dialog.dart';
+import '../models/add_user_stocks_draft_request.dart';
+import '../models/delete_user_stocks_draft_request.dart';
+import '../services/search_rest_api_service.dart';
+import '../stateManagement/socketProvider.dart';
 
 class StockBySectorPage extends StatefulWidget {
   final String selectedSector;
@@ -68,7 +66,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
 
   Future<void> _removeSelectedStock(int symId) async {
     final pref = await SharedPreferences.getInstance();
-    await ApiDataProvider()
+    await SearchRestApiService()
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
       regId: pref.getInt("reg_id").toString(),
       stockList: [symId],
@@ -92,7 +90,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     bool deleteStock = false;
 
     final pref = await SharedPreferences.getInstance();
-    await ApiDataProvider()
+    await SearchRestApiService()
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
       regId: pref.getInt("reg_id").toString(),
       stockList: [
@@ -122,7 +120,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   Future<void> getSelectedStockList() async {
     isLoading = true;
     SharedPreferences.getInstance().then((pref) {
-      ApiDataProvider()
+      SearchRestApiService()
           .getUserStocksDraftList(GetUserStockDraftRequest(
         regId: pref.getInt("reg_id").toString(),
       ))
@@ -140,7 +138,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
         isLoading = true;
       });
     }
-    ApiDataProvider()
+    SearchRestApiService()
         .getStockNameList(GetStockNameListRequest(
       sector: widget.selectedSector,
       pageNumber: pageNumber,
@@ -207,7 +205,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     // }
     // progressbar(context);
     final pref = await SharedPreferences.getInstance();
-    await ApiDataProvider()
+    await SearchRestApiService()
         .addUserStocksDraftList(AddUserStocksDraftRequest(
       regId: pref.getInt("reg_id").toString(),
       stockList: [
@@ -247,7 +245,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     });
     getSelectedStockList();
     final res =
-        await ApiDataProvider().getStockNameList(GetStockNameListRequest(
+        await SearchRestApiService().getStockNameList(GetStockNameListRequest(
       sector: "",
       pageNumber: pageNunmber,
     ));
@@ -433,7 +431,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                                       Container(
                                                         padding:
                                                             const EdgeInsets
-                                                                .symmetric(
+                                                                    .symmetric(
                                                                 horizontal: 10,
                                                                 vertical: 5),
                                                         decoration: BoxDecoration(
@@ -657,16 +655,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                     right: 10, top: 5, bottom: 10),
                                 alignment: Alignment.centerRight,
                                 child: ElevatedButton(
-                                    onPressed: () async {
-                                      await Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: ((context) =>
-                                                  SelectedStocksPage(
-                                                      updateIndex: () {}))));
-                                      // Navigator.of(context).pop(paneer);
-                                      Navigator.pop(context);
-                                    },
+                                    onPressed: () async {},
                                     style: ElevatedButton.styleFrom(
                                         backgroundColor: Colors.cyan,
                                         padding: EdgeInsets.zero),
@@ -712,8 +701,9 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                   ],
                 ),
               ),
-              const CustomAppBar(
-                refreshProviderState: true,
+              CustomHomePageAppBar(
+                backButton: true,
+                leadingAction: () {},
               )
             ],
           ),

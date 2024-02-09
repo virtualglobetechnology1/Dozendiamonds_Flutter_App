@@ -1,0 +1,144 @@
+import 'dart:convert';
+import '../../Reusableconstantservices/notknown/app_modules.dart';
+import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/constants/api_constants.dart';
+import 'package:http/http.dart' as http;
+
+import '../models/activate_all_ladder_response.dart';
+import '../models/active_ladder_list_response.dart';
+import '../models/activity_csv_response.dart';
+import '../models/get_start_trading_response.dart';
+import '../models/start_trading_request.dart';
+import '../models/start_trading_response.dart';
+
+class TradeMainRestApiService {
+  AuthenticationRestApiService authentication = AuthenticationRestApiService();
+  AppModule appModule = AppModule();
+  static const baseUrl = ApiConstant.baseUrl;
+  static const baseUrl1 = ApiConstant.baseUrl1;
+  static const baseUrl2 = ApiConstant.baseUrl2;
+
+  Future<String> get _generateToken => authentication.generateToken();
+  Future<int> get _getUserID => authentication.getUserID();
+
+  Future<ActiveLadderListResponse?> activeLadderList() async {
+    try {
+      var accessToken = await _generateToken;
+      if (accessToken.isEmpty) {
+        return ActiveLadderListResponse(
+            msg: appModule.dataStrings.genericError, status: false);
+      } else {
+        final userId = await _getUserID;
+        var url = Uri.parse("$baseUrl2$userId/ladder/active-list");
+
+        var response = await http.get(
+          url,
+          headers: {
+            "Content-Type": "application/json",
+            ApiConstant.authorizationHeaderKeyName: accessToken,
+          },
+        );
+
+        if (response.statusCode == 200) {
+          dynamic apiResponse = jsonDecode(response.body);
+          return ActiveLadderListResponse.fromJson(apiResponse);
+        }
+      }
+    } catch (e) {
+      return ActiveLadderListResponse(msg: e.toString(), status: false);
+    }
+    return null;
+  }
+
+  Future<GetStartTradingResponse?> getStartTrading() async {
+    try {
+      var accessToken = await _generateToken;
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await _getUserID;
+        var url = Uri.parse("$baseUrl$userId/activity/status");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        });
+        if (response.statusCode == 200) {
+          return GetStartTradingResponse.fromJson(json.decode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ActivateAllLadderResponse?> activateAllLadder() async {
+    try {
+      var accessToken = await _generateToken;
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await _getUserID;
+        var url = Uri.parse("$baseUrl2$userId/ladders/activate-all");
+
+        var response = await http.put(url, headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        });
+        if (response.statusCode == 200) {
+          return ActivateAllLadderResponse.fromJson(jsonDecode(response.body));
+        } else {
+          return ActivateAllLadderResponse(
+              msg: "Something went wrong", status: false);
+        }
+      }
+    } catch (e) {
+      return ActivateAllLadderResponse(
+          msg: "Something went wrong", status: false);
+    }
+  }
+
+  Future<ActivityCsvResponse?> activityDownloadCsv() async {
+    try {
+      var accessToken = await _generateToken;
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await _getUserID;
+        var url = Uri.parse("$baseUrl$userId/activity/csv");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        });
+        if (response.statusCode == 200) {
+          return ActivityCsvResponse.fromJson(jsonDecode(response.body));
+        }
+        throw Exception(appModule.dataStrings.genericError);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<StartTradingResponse?> startTrading(
+      StartTradingRequest startTradingRequest) async {
+    try {
+      var accessToken = await _generateToken;
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await _getUserID;
+        var payload = json.encode(startTradingRequest.toJson());
+        var url = Uri.parse("$baseUrl$userId/activity/trading");
+        var response = await http.put(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        });
+        print("tukhomseshhar: ${response.body}");
+        return StartTradingResponse.fromJson(jsonDecode(response.body));
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+}

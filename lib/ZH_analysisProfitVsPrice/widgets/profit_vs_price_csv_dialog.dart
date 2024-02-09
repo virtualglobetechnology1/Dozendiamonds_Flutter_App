@@ -2,7 +2,7 @@ import '../../ZH_analysisProfitVsPrice/models/profit_vs_price_analytics_csv_requ
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
+import '../services/analysis_profit_vs_price_rest_api_service.dart';
 
 class ProfitVsPriceCsvDialog extends StatefulWidget {
   final String? stockName;
@@ -47,7 +47,7 @@ class _ProfitVsPriceCsvDialogState extends State<ProfitVsPriceCsvDialog> {
               child: ElevatedButton(
                 onPressed: () async {
                   Navigator.pop(context);
-                  ApiDataProvider()
+                  AnalysisProfitVsPriceRestApiService()
                       .profitVsPriceAnalyticsCsv(
                           ProfitVsPriceAnalyticsCsvRequest(
                               stockName: widget.stockName,

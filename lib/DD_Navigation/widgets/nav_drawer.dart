@@ -1,8 +1,5 @@
 import '../../reusableConstantServices/notknown/helper.dart';
-import '../../settings/screens/support_app_page.dart';
-import '../../subAccounts/screens/select_account.dart';
 import '../../ZH_analysis/screens/select_analysis_type.dart';
-import '../../F_funds/screens/wallet.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';

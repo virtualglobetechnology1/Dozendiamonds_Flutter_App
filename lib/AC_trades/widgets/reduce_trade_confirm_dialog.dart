@@ -3,6 +3,7 @@ import '../../AC_trades/models/reduce_trade_request.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
 import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
+import '../services/trades_rest_api_service.dart';
 
 class ReduceTradeConfirmDialog extends StatefulWidget {
   final Data tradeData;
@@ -175,7 +176,7 @@ class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
             Expanded(
               child: ElevatedButton(
                 onPressed: () async {
-                  ApiDataProvider()
+                  TradesRestApiService()
                       .reduceTrade(ReduceTradeRequest(
                     tradeId: widget.tradeData.tradeId,
                     tradeOrderPrice: widget.reduceOrderPrice,

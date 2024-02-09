@@ -3,7 +3,7 @@ class MobileNumberCodeModel {
   final String countryCode;
   final String countryFlagAssetPath;
 
-  MobileNumberCodeModel({
+  const MobileNumberCodeModel({
     required this.countryCode,
     required this.countryName,
     required this.countryFlagAssetPath,

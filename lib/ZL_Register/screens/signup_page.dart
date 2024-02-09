@@ -1,14 +1,15 @@
 import '../../reusableConstantServices/notknown/helper.dart';
-import '../../ZL_register/models/get_resgistered_user_request.dart';
 import '../../ZL_register/models/mobile_number_codes_model.dart';
 import '../../login/screens/login_page.dart';
 import '../../ZL_register/widgets/custom_drop_down.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import 'package:validators/validators.dart';
+
+import '../models/get_resgistered_user_request.dart';
+import '../services/signup_rest_api_service.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({Key? key}) : super(key: key);
@@ -649,7 +650,7 @@ class _SingUpPageState extends State<SignUpPage> {
   ];
 
   void _registerUser() async {
-    ApiDataProvider()
+    SignupRestApiService()
         .getRegisteredUser(RegisterUserRequest(
       emailId: emailController.text,
       mobileNo:

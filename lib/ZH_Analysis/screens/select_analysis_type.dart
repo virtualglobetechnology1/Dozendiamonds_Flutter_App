@@ -6,6 +6,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
+import '../services/analytics_rest_api_service.dart';
 
 class SelectAnalysisType extends StatefulWidget {
   const SelectAnalysisType({super.key});
@@ -47,7 +48,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
 
   Future<void> getSelectedStockList() async {
     SharedPreferences.getInstance().then((pref) {
-      ApiDataProvider().tradeAnalyticStockList().then((value) {
+      AnalyticsRestApiService().tradeAnalyticStockList().then((value) {
         _stockListApiCall = true;
         selectedStockList = value!.data!;
         selectedStockList.insert(0, 'Tickers');
@@ -130,12 +131,12 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               "No stocks available") {
             Fluttertoast.showToast(msg: "No stock available for analysis");
           } else {
-            Navigator.push(context, MaterialPageRoute(builder: (context) {
-              return Analytics(
-                userSelectedAnalysis: analysisType,
-                userSelectedStock: _selectedStock!,
-              );
-            }));
+            // Navigator.push(context, MaterialPageRoute(builder: (context) {
+            //   return Analytics(
+            //     userSelectedAnalysis: analysisType,
+            //     userSelectedStock: _selectedStock!,
+            //   );
+            // }));
           }
         },
         child: Container(

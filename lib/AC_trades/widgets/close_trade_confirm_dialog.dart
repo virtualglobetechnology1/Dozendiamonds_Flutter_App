@@ -1,9 +1,9 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../AC_trades/models/close_trade_request.dart';
 import 'package:flutter/material.dart';
 import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
 
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
+import '../services/trades_rest_api_service.dart';
 
 class CloseTradeConfirmDialog extends StatefulWidget {
   final Data tradeData;
@@ -176,7 +176,7 @@ class _CloseTradeConfirmDialogState extends State<CloseTradeConfirmDialog> {
             Expanded(
               child: ElevatedButton(
                 onPressed: () async {
-                  ApiDataProvider()
+                  TradesRestApiService()
                       .closeTradeById(CloseTradeRequest(
                           tradeId: widget.tradeData.tradeId,
                           repurchaseAfterSale: widget.repurchaseAfterSale))

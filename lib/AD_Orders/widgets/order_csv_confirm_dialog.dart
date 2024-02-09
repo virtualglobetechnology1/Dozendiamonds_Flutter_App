@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
+import '../services/orders_rest_api_service.dart';
 
 class OrderCsvConfirmDialog extends StatefulWidget {
   const OrderCsvConfirmDialog({super.key});
@@ -42,7 +42,7 @@ class _OrderCsvConfirmDialogState extends State<OrderCsvConfirmDialog> {
               child: ElevatedButton(
                 onPressed: () async {
                   Navigator.pop(context);
-                  ApiDataProvider().userOrderDownloadCsv().then((value) {
+                  OrdersRestApiService().userOrderDownloadCsv().then((value) {
                     Fluttertoast.showToast(msg: value!.msg!);
                   });
                 },

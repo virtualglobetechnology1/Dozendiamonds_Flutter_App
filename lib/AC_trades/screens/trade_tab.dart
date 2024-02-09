@@ -7,10 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
-
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
-import '../../global/notknown/num_formatting.dart';
+import '../../global/services/num_formatting.dart';
 import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
+import '../services/trades_rest_api_service.dart';
 
 class TradesTab extends StatefulWidget {
   final bool toggleReturnPrice;
@@ -36,7 +35,7 @@ class _TradesTabState extends State<TradesTab> {
   @override
   void initState() {
     super.initState();
-    ApiDataProvider().getAllExecutedTradeList().then((res) {
+    TradesRestApiService().getAllExecutedTradeList().then((res) {
       if (res?.status == true && res?.data != null) {
         if (res!.data!.isEmpty) {
           if (mounted) {
@@ -228,7 +227,7 @@ class _TradesTabState extends State<TradesTab> {
                     child: ElevatedButton(
                       onPressed: () async {
                         if (_replicateTradeFormKey.currentState!.validate()) {
-                          ApiDataProvider()
+                          TradesRestApiService()
                               .totalPositionTradeAction(
                             TotalPositionTradeActionRequest(
                                 tradeId: tradeId,

@@ -1,10 +1,10 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../AC_trades/models/total_position_trade_action_request.dart';
 import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../AC_trades/widgets/close_trade_confirm_dialog.dart';
+import '../services/trades_rest_api_service.dart';
 
 class CloseTradeDialog extends StatefulWidget {
   final Data tradeData;
@@ -115,7 +115,7 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
             Expanded(
               child: ElevatedButton(
                 onPressed: () async {
-                  ApiDataProvider()
+                  TradesRestApiService()
                       .totalPositionTradeAction(TotalPositionTradeActionRequest(
                           tradeId: widget.tradeData.tradeId,
                           tradeOrderPrice: widget.tradeData.stockCurrentPrice,

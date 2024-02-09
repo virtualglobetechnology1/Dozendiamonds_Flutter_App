@@ -2,7 +2,7 @@ import '../../ZI_search/models/add_sector_wise_stock_list.dart';
 import '../../ZI_search/screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
+import '../services/search_rest_api_service.dart';
 
 class SectorWiseStockListDialog extends StatefulWidget {
   final BuildContext activityContext;
@@ -90,7 +90,7 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
   }
 
   void _sectorWiseStock() async {
-    ApiDataProvider().getSectorWiseStockList().then((res) {
+    SearchRestApiService().getSectorWiseStockList().then((res) {
       try {
         if (mounted) {
           setState(() {

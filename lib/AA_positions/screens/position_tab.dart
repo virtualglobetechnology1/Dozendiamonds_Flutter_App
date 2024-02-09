@@ -1,10 +1,10 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../AA_positions/models/close_position_request.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
 
-import '../../global/notknown/num_formatting.dart';
+import '../../global/services/num_formatting.dart';
 import '../../AA_positions/models/get_all_position_response.dart';
+import '../services/positions_rest_api_service.dart';
 
 class PositionsTab extends StatefulWidget {
   final String? selectedTicker;
@@ -26,7 +26,7 @@ class _PositionsTabState extends State<PositionsTab> {
   }
 
   void getAll() async {
-    await ApiDataProvider().getAllPosition().then((res) {
+    await PositionRestApiService().getAllPosition().then((res) {
       if (res?.status == true && res?.data != null) {
         if (res!.data!.isEmpty) {
           if (mounted) {
@@ -67,7 +67,7 @@ class _PositionsTabState extends State<PositionsTab> {
                   Expanded(
                     child: ElevatedButton(
                         onPressed: () async {
-                          await ApiDataProvider()
+                          await PositionRestApiService()
                               .closePosition(closePositionReq)
                               .then((res) {
                             if (res.status!) {

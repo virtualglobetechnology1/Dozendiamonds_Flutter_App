@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
+import '../services/analysis_alpha_rest_api_service.dart';
 
 class AlphaGainCsvDialog extends StatefulWidget {
   final String? stockName;
@@ -45,7 +46,7 @@ class _AlphaGainCsvDialogState extends State<AlphaGainCsvDialog> {
               child: ElevatedButton(
                 onPressed: () async {
                   Navigator.pop(context);
-                  ApiDataProvider()
+                  AnalysisAlphaRestApiService()
                       .alphaGainCsv(AlphaGainCsvRequest(
                           stockName: widget.stockName, month: 100))
                       .then((value) {

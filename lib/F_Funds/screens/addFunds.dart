@@ -1,15 +1,15 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
-import '../../F_funds/models/add_funds_to_user_account_request.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 
-import '../../global/notknown/num_formatting.dart';
+import '../../global/services/num_formatting.dart';
 import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
+import '../models/add_funds_to_user_account_request.dart';
+import '../services/funds_rest_api_service.dart';
 
 class AddFunds extends StatefulWidget {
   final Function updateIndex;
@@ -60,7 +60,7 @@ class _AddFundsState extends State<AddFunds> {
   }
 
   Future<void> getTotalCashAvailable() async {
-    ApiDataProvider().totalCashAvailable().then((value) {
+    FundsRestApiService().totalCashAvailable().then((value) {
       totalCashAvailable = value.data!.usrAccuntCashAvailable!;
 
       _updateState();
@@ -68,7 +68,7 @@ class _AddFundsState extends State<AddFunds> {
   }
 
   Future<void> addPaperFunds() async {
-    ApiDataProvider()
+    FundsRestApiService()
         .addFundsToUserPaperAccount(AddFundsToUserAccountRequest(
             amount: paperFundsAmount.text.replaceAll(',', '')))
         .then((value) {

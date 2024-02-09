@@ -1,12 +1,13 @@
 import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
-import '../../AD_orders/models/close_order_request.dart';
-import '../../AD_orders/models/get_all_stock_order_list_reponse.dart';
 import '../../AD_orders/screens/modify_orders.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
-import '../../global/notknown/num_formatting.dart';
+import '../../global/services/num_formatting.dart';
+import '../models/close_order_request.dart';
+import '../models/get_all_stock_order_list_reponse.dart';
+import '../services/orders_rest_api_service.dart';
 
 class OrdersTab extends StatefulWidget {
   final String? selectedTicker;
@@ -28,7 +29,7 @@ class _OrdersTabState extends State<OrdersTab> {
   }
 
   void getAll() async {
-    await ApiDataProvider().getAllStockOrderList().then((res) {
+    await OrdersRestApiService().getAllStockOrderList().then((res) {
       if (res?.status == true && res?.data != null) {
         if (res!.data!.isEmpty) {
           if (mounted) {
@@ -138,7 +139,7 @@ class _OrdersTabState extends State<OrdersTab> {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () async {
-                        await ApiDataProvider()
+                        await OrdersRestApiService()
                             .closeOrder(closeOrderReq!)
                             .then((res) {
                           if (res.status!) {

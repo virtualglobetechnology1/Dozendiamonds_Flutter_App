@@ -1,5 +1,5 @@
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../settings/models/settings_content_model.dart';
-import '../../ZB_accountInfoBar/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
@@ -202,7 +202,10 @@ class _SettingPageState extends State<SettingPage> {
                 ],
               ),
             ),
-            const CustomAppBar()
+            CustomHomePageAppBar(
+              backButton: true,
+              leadingAction: () {},
+            )
           ],
         ),
       ),

@@ -3,12 +3,12 @@ import '../../createLadder/models/ladder_model.dart';
 import '../../createLadder/screens/createladder_step2.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import 'package:flutter/material.dart';
-import '../../ZZZZZ_notUsed/notknown/get_user_stock_and_ladder_response.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../../createLadder/models/stock_ladder_name_model.dart';
-import '../../createLadder/services/rest_api_service.dart';
+import '../models/get_user_stock_and_ladder_response.dart';
+import '../services/create_ladder_rest_api_service.dart';
 import '../../createLadder/stateManagement/create_ladder_select_stock_provider.dart';
 
 class CreateLadderSelectStock extends StatefulWidget {
@@ -21,7 +21,7 @@ class CreateLadderSelectStock extends StatefulWidget {
 
 class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   CreateLadderSelectStockProvider? stateProvider;
-  RestApiService restApiService = RestApiService();
+  CreateLadderRestApiService restApiService = CreateLadderRestApiService();
   TextStyle normalHead = TextStyle(
     fontSize: 20,
   );

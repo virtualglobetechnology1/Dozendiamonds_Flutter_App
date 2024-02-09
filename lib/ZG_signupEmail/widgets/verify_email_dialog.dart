@@ -3,11 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../ZG_signupEmail/models/verify_email_otp_request.dart';
 import '../../ZM_mpin/screens/mpin_generation_page.dart';
 import '../../ZM_mpin/screens/mpin_validator_page.dart';
+import '../services/signup_email_rest_api_service.dart';
 
 class VerifyEmailDialog extends StatefulWidget {
   const VerifyEmailDialog({super.key, required this.resendOtp});
@@ -30,7 +30,8 @@ class _VerifyEmailDialogState extends State<VerifyEmailDialog> {
   Future<void> verifyEmailOtp() async {
     // Navigator.of(context).pop();
     progressbar(context);
-    final result = await ApiDataProvider().verifyEmailOtp(VerifyEmailOtpRequest(
+    final result =
+        await SignupEmailRestApiService().verifyEmailOtp(VerifyEmailOtpRequest(
       otp: otpController.text,
     ));
     Navigator.of(context).pop();

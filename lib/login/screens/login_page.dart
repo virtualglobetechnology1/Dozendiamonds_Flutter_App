@@ -1,3 +1,4 @@
+import '../../ZG_signupEmail/services/signup_email_rest_api_service.dart';
 import '../../login/models/login_user_request.dart';
 import '../../ZM_mpin/screens/mpin_generation_page.dart';
 import '../../ZM_mpin/screens/mpin_validator_page.dart';
@@ -50,7 +51,8 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> verifyEmailShootOtp() async {
-    final result = await LoginRestApiService().verifyEmail(VerifyEmailRequest(
+    final result =
+        await SignupEmailRestApiService().verifyEmail(VerifyEmailRequest(
       email: textEditingController.text,
     ));
     if (mounted) {

@@ -1,4 +1,3 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../ZM_mpin/models/get_mpin_request.dart';
 import '../../ZM_mpin/screens/mpin_validator_page.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +9,7 @@ import '../../reusableConstantServices/notknown/helper.dart';
 
 import 'package:pin_code_fields/pin_code_fields.dart';
 import '../../login/widgets/background_image.dart';
+import '../services/mpin_rest_api_service.dart';
 
 class MpinGenerationPage extends StatefulWidget {
   const MpinGenerationPage({super.key, required this.regId});
@@ -28,7 +28,7 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
     if (textEditingController.text.length < 6) return;
     progressbar(context);
     final pref = await SharedPreferences.getInstance();
-    ApiDataProvider()
+    MpinRestApiService()
         .getMpin(
       GetMpinRequest(
         userId: widget.regId.toString(),

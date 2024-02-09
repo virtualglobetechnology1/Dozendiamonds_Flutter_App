@@ -1,14 +1,13 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
-import '../../ZB_accountInfoBar/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 
-import '../../F_funds/models/account_detail_response.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import '../../F_funds/widgets/withdrawal_option.dart';
+import '../models/account_detail_response.dart';
+import '../services/funds_rest_api_service.dart';
 
 class Wallet extends StatefulWidget {
   const Wallet({
@@ -24,7 +23,7 @@ class Wallet extends StatefulWidget {
 class _WalletState extends State<Wallet> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   AccountDetailResponse? accountDetail;
-  ApiDataProvider _apiDataProvider = ApiDataProvider();
+  FundsRestApiService fundsRestApiService = FundsRestApiService();
   bool _accountDetailLoading = false;
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -43,7 +42,7 @@ class _WalletState extends State<Wallet> {
   void getAccountDetail() {
     _accountDetailLoading = true;
     _updateState();
-    _apiDataProvider.accountDetails().then((value) {
+    fundsRestApiService.accountDetails().then((value) {
       _accountDetailLoading = false;
       if (value!.status!) {
         accountDetail = value;

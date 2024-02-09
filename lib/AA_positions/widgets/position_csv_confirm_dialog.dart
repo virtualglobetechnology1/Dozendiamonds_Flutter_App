@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
+import '../services/positions_rest_api_service.dart';
 
 class PositionCsvConfirmDialog extends StatefulWidget {
   const PositionCsvConfirmDialog({super.key});
@@ -43,7 +44,9 @@ class _PositionCsvConfirmDialogState extends State<PositionCsvConfirmDialog> {
               child: ElevatedButton(
                 onPressed: () async {
                   Navigator.pop(context);
-                  ApiDataProvider().userPositonDownloadCsv().then((value) {
+                  PositionRestApiService()
+                      .userPositonDownloadCsv()
+                      .then((value) {
                     Fluttertoast.showToast(msg: value!.msg!);
                   });
                 },

@@ -1,9 +1,8 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../ZU_rebalance/models/add_rebalance_stock_request.dart';
 import '../../ZU_rebalance/models/get_rebalance_stock_draft_request.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
 import '../../ZR_allocation/screens/review_investment_page.dart';
-import '../../ZB_accountInfoBar/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -13,7 +12,8 @@ import '../../ZU_rebalance/widgets/helprebalancedialogbox.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'dart:convert';
 
-import '../../ZZZZZ_notUsed/widgets/selected_stock_warning_dialog.dart';
+import '../../global/widgets/selected_stock_warning_dialog.dart';
+import '../services/rebalance_rest_api_service.dart';
 
 class RebalancePage extends StatefulWidget {
   const RebalancePage({Key? key}) : super(key: key);
@@ -112,7 +112,7 @@ class _RebalancePageState extends State<RebalancePage> {
 
   void _getRebalanceStockDraft() async {
     SharedPreferences.getInstance().then((pref) {
-      ApiDataProvider()
+      RebalanceRestApiService()
           .getRebalanceStocksDraftList(GetRebalanceStockDraftRequest(
         regId: pref.getInt("reg_id").toString(),
       ))
@@ -156,7 +156,7 @@ class _RebalancePageState extends State<RebalancePage> {
 
   void _addrebalanceStockDraft() async {
     SharedPreferences.getInstance().then((pref) {
-      ApiDataProvider()
+      RebalanceRestApiService()
           .addRebalanceStockList(AddRebalanceStockRequest(
         rebalanceFrequency: dropdownvalue.toLowerCase(),
         regId: pref.getInt("reg_id").toString(),
@@ -543,7 +543,10 @@ class _RebalancePageState extends State<RebalancePage> {
                 ],
               ),
             ),
-            const CustomAppBar()
+            CustomHomePageAppBar(
+              backButton: true,
+              leadingAction: () {},
+            )
           ],
         ),
       ),

@@ -1,4 +1,5 @@
 import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
+import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../AB_ladder/models/get_updated_laddder_status_request.dart';
 import '../../AB_ladder/models/update_ladder_request.dart';
@@ -6,10 +7,11 @@ import '../../AB_ladder/models/update_ladder_request.dart';
 import '../../AB_ladder/widgets/edit_recommended_dialog1.dart';
 import 'package:flutter/material.dart';
 
-import '../../global/notknown/num_formatting.dart';
+import '../../global/services/num_formatting.dart';
 import '../../AB_ladder/models/delete_ladder_request.dart';
 import '../../AB_ladder/models/ladder_list_model.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
+import '../services/ladder_rest_api_service.dart';
 
 // ignore: must_be_immutable
 class LadderTab extends StatefulWidget {
@@ -36,7 +38,7 @@ class _LadderTabState extends State<LadderTab> {
 
   void deleteLadder(int ladderId) async {
     try {
-      final res = await ApiDataProvider().deleteLadder(DeleteLadderRequest(
+      final res = await LadderRestApiService().deleteLadder(DeleteLadderRequest(
         ladId: ladderId,
       ));
       Navigator.of(context).pushReplacement(MaterialPageRoute(
@@ -82,7 +84,7 @@ class _LadderTabState extends State<LadderTab> {
         widget.ladderlist.clear();
       });
     }
-    ApiDataProvider().getLadder().then((res) {
+    LadderRestApiService().getLadder().then((res) {
       if (res?.status == true && res?.data != null) {
         if (res!.data!.isEmpty) {
           if (mounted) {
@@ -164,7 +166,7 @@ class _LadderTabState extends State<LadderTab> {
   Future<void> updateLadderData() async {
     widget.ladderlist.clear();
 
-    final res = await ApiDataProvider().getLadder();
+    final res = await LadderRestApiService().getLadder();
     if (res?.status == true && res?.data != null) {
       if (res!.data!.isEmpty) {
         if (mounted) {
@@ -830,7 +832,7 @@ class _LadderTabState extends State<LadderTab> {
                                               ),
                                             ),
                                             onPressed: () {
-                                              ApiDataProvider()
+                                              TradeMainRestApiService()
                                                   .getStartTrading()
                                                   .then((res) {
                                                 if (res?.status == true) {
@@ -1059,7 +1061,7 @@ class _LadderTabState extends State<LadderTab> {
                                                                         // Navigator.of(context)
                                                                         //     .pop();
 
-                                                                        await ApiDataProvider()
+                                                                        await LadderRestApiService()
                                                                             .getUpdatedLadderStatus(
                                                                           GetUpdatedLadderStatusRequest(
                                                                             ladLadderName:
@@ -1184,7 +1186,7 @@ class _LadderTabState extends State<LadderTab> {
                                               style: ElevatedButton.styleFrom(
                                                   backgroundColor: Colors.red),
                                               onPressed: () async {
-                                                await ApiDataProvider()
+                                                await LadderRestApiService()
                                                     .getPositionById(
                                                         ((widget.ladderlist[index]
                                                                         ["Data"]
@@ -1197,7 +1199,7 @@ class _LadderTabState extends State<LadderTab> {
                                                   showCustomAlertDialogFromHelper(
                                                       context, dialogMessage,
                                                       () async {
-                                                    await ApiDataProvider()
+                                                    await LadderRestApiService()
                                                         .getUpdatedLadderStatus(
                                                       GetUpdatedLadderStatusRequest(
                                                           ladLadderName:

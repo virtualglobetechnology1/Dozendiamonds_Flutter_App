@@ -1,8 +1,8 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../AE_Activity/models/get_new_user_activity_response.dart';
+import '../models/get_new_user_activity_response.dart';
+import '../services/activity_rest_api_service.dart';
 
 class ActivityTab extends StatefulWidget {
   const ActivityTab({super.key});
@@ -25,7 +25,7 @@ class _ActivityTabState extends State<ActivityTab> {
     //     getUserActivityResponse = res;
     //   });
     // });
-    ApiDataProvider().getNewUserActivity().then((res) {
+    ActivityRestApiService().getNewUserActivity().then((res) {
       if (res?.status == true && res?.data != null) {
         if (res!.data!.isEmpty) {
           if (mounted) {

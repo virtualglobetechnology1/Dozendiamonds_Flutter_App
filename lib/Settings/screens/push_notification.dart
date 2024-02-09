@@ -1,5 +1,6 @@
-import '../../ZB_accountInfoBar/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
+
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 
 class PushNotificationPage extends StatefulWidget {
   const PushNotificationPage({super.key});
@@ -233,7 +234,10 @@ class _PushNotificationPageState extends State<PushNotificationPage> {
                 ],
               ),
             ),
-            const CustomAppBar()
+            CustomHomePageAppBar(
+              backButton: true,
+              leadingAction: () {},
+            )
           ],
         ),
       ),

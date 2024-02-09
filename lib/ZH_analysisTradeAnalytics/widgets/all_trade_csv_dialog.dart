@@ -1,7 +1,8 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../ZH_analysisTradeAnalytics/models/all_trade_analytics_csv_request.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+
+import '../services/analysis_trade_analytics_rest_api_service.dart';
 
 class AllTradeCsvDialog extends StatefulWidget {
   final String? stockName;
@@ -46,7 +47,7 @@ class _AllTradeCsvDialogState extends State<AllTradeCsvDialog> {
               child: ElevatedButton(
                 onPressed: () async {
                   Navigator.pop(context);
-                  ApiDataProvider()
+                  AnalysisTradeAnalyticsRestApiService()
                       .allTradeAnalyticsCsv(AllTradeAnalyticsCsvRequest(
                           stockName: widget.stockName, month: widget.duration))
                       .then((value) {

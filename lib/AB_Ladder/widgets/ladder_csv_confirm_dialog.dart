@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
+import '../services/ladder_rest_api_service.dart';
 
 class LadderCsvConfirmDialog extends StatefulWidget {
   const LadderCsvConfirmDialog({super.key});
@@ -42,7 +41,7 @@ class _LadderCsvConfirmDialogState extends State<LadderCsvConfirmDialog> {
               child: ElevatedButton(
                 onPressed: () async {
                   Navigator.pop(context);
-                  ApiDataProvider().userLadderDownloadCsv().then((value) {
+                  LadderRestApiService().userLadderDownloadCsv().then((value) {
                     Fluttertoast.showToast(msg: value!.msg!);
                   });
                 },

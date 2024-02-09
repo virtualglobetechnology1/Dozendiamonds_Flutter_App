@@ -1,7 +1,8 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../AC_trades/models/replicate_trade_request.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
+
+import '../services/trades_rest_api_service.dart';
 
 class ReplicateTradeReviewDialog extends StatefulWidget {
   final String? stockName;
@@ -190,7 +191,7 @@ class _ReplicateTradeReviewDialogState
             Expanded(
               child: ElevatedButton(
                 onPressed: () async {
-                  ApiDataProvider()
+                  TradesRestApiService()
                       .replicateTrade(ReplicateTradeRequest(
                           tradeId: widget.tradeId,
                           tradeExePrice:

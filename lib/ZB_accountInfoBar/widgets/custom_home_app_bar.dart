@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
+import '../services/account_info_bar_rest_api_service.dart';
 
 class CustomHomePageAppBar extends StatefulWidget {
   final Function leadingAction;
@@ -38,7 +38,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
     super.initState();
 
     _initPackageInfo();
-    ApiDataProvider().getUserAccountDetails().then((res) {
+    AccountInfoBarRestApiService().getUserAccountDetails().then((res) {
       setState(() {
         getUserAccountDetails = res;
       });

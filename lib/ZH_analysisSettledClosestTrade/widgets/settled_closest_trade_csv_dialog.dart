@@ -3,6 +3,8 @@ import '../../ZH_analysisSettledClosestTrade/models/settled_closest_trade_csv_re
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
+import '../services/analysis_settled_closest_trade_rest_api_service.dart';
+
 class SettledClosestTradeCsvDialog extends StatefulWidget {
   final String? stockName;
   SettledClosestTradeCsvDialog({super.key, required this.stockName});
@@ -46,7 +48,7 @@ class _SettledClosestTradeCsvDialogState
               child: ElevatedButton(
                 onPressed: () async {
                   Navigator.pop(context);
-                  ApiDataProvider()
+                  AnalysisSettledClosestTradeRestApiService()
                       .settledClosestTradeCsvRequest(
                           SettledClosestTradeCsvRequest(
                               stockName: widget.stockName))

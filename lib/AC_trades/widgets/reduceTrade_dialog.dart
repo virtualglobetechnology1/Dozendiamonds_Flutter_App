@@ -1,4 +1,3 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
 import '../../AC_trades/models/total_position_trade_action_request.dart';
 import '../../AC_trades/widgets/reduce_trade_confirm_dialog.dart';
@@ -6,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
 import 'package:pinput/pinput.dart';
+
+import '../services/trades_rest_api_service.dart';
 
 class ReduceTradeDialog extends StatefulWidget {
   final Data tradeData;
@@ -222,7 +223,7 @@ class _ReduceTradeDialogState extends State<ReduceTradeDialog> {
                 onPressed: () async {
                   if (_reduceTradeFormKey.currentState!.validate() &&
                       _reduceTradeUnitController.length > 0) {
-                    ApiDataProvider()
+                    TradesRestApiService()
                         .totalPositionTradeAction(
                             TotalPositionTradeActionRequest(
                                 tradeId: widget.tradeData.tradeId,

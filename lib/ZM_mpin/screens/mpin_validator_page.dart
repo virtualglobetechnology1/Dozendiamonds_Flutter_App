@@ -1,4 +1,3 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../ZM_mpin/models/get_validate_mpin_request.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../login/widgets/background_image.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../login/screens/login_page.dart';
+import '../services/mpin_rest_api_service.dart';
 
 class MpinValidatorPage extends StatefulWidget {
   const MpinValidatorPage({super.key});
@@ -28,7 +28,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
     if (textEditingController.text.length < 6) return;
     progressbar(context);
     final pref = await SharedPreferences.getInstance();
-    ApiDataProvider()
+    MpinRestApiService()
         .getValidateMpin(
       GetValidateMpinRequest(
         userId: pref.getInt("reg_id").toString(),

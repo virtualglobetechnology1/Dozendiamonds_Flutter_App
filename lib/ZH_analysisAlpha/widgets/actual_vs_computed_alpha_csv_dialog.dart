@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
+import '../services/analysis_alpha_rest_api_service.dart';
 
 class ActualVsComputedAlphaCsvDialog extends StatefulWidget {
   final String? stockName;
@@ -47,7 +48,7 @@ class _ActualVsComputedAlphaCsvDialogState
               child: ElevatedButton(
                 onPressed: () async {
                   Navigator.pop(context);
-                  ApiDataProvider()
+                  AnalysisAlphaRestApiService()
                       .actualVsComputedAlphaCsv(ActualVsComputedAlphaCsvRequest(
                           month: 100, stockName: widget.stockName))
                       .then((value) {
