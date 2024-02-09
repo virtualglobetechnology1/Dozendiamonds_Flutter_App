@@ -2,9 +2,12 @@ import 'dart:convert';
 import 'package:dozen_diamond/createLadderSelectStock/constants/message_constant.dart';
 import 'package:dozen_diamond/createLadderSelectStock/models/ladder_creation_stock_list.dart';
 import 'package:dozen_diamond/createLadderSelectStock/models/ladder_creation_parameter_values.dart';
+import 'package:dozen_diamond/createLadderSelectStock/models/ladder_creation_stock_list_update_values_response.dart';
 import 'package:dozen_diamond/createLadderSelectStock/models/ladder_creation_stock_list_with_parameters.dart';
 import 'package:dozen_diamond/createLadderSelectStock/models/requests/ladder_creation_parameter_values_request.dart';
+import 'package:dozen_diamond/createLadderSelectStock/models/requests/ladder_creation_stock_list_update_values_request.dart';
 import 'package:dozen_diamond/createLadderSelectStock/models/reset_creation_stock_list.dart';
+import 'package:dozen_diamond/global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../models/api_models/get_user_stock_and_ladder_response.dart';
@@ -116,6 +119,40 @@ class RestApiService {
       }
     } catch (e) {
       rethrow;
+    }
+  }
+
+//update the ladder
+  Future<LadderCreationStockListUpdateValuesResponse>
+      updateLadderValuesForCreationStock(
+          LadderCreationStockListUpdateValuesRequest
+              ladderCreationStockListUpdateValuesRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(constMessage.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/ladder-creation-parameter/update");
+        var payload =
+            json.encode(ladderCreationStockListUpdateValuesRequest.toJson());
+        print("lets see the payload that we are sending $payload");
+        var response = await http.put(
+          url,
+          body: payload,
+          headers: {
+            'Content-Type': 'application/json',
+            HttpApiConstant.authorizationHeaderKeyName: accessToken
+          },
+        );
+        if (response.statusCode == 200) {
+          return LadderCreationStockListUpdateValuesResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(constMessage.genericError);
+      }
+    } catch (e) {
+      throw ("Updating the ladder values has an error $e");
     }
   }
 
