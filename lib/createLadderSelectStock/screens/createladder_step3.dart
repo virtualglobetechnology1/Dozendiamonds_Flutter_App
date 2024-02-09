@@ -101,58 +101,62 @@ class _CreateLadder3State extends State<CreateLadder3> {
                             margin: EdgeInsets.only(left: 30.0, right: 20.0),
                             child: Consumer<CreateLadderSelectStockProvider>(
                               builder: (context, value, child) {
-                                return Column(
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text("Buy Qty",
-                                            style: TextStyle(fontSize: 16)),
-                                        SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.30,
-                                          child: TextFormField(
-                                            initialValue: value
-                                                .stockAndLadderList[0]
-                                                .clpInitialBuyQuantity
-                                                .toString(),
-                                            decoration:
-                                                allocatedAmountFieldDecoration(),
-                                            keyboardType: TextInputType.number,
+                                return value.stockAndLadderList.isEmpty
+                                    ? CircularProgressIndicator()
+                                    : Column(
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text("Buy Qty",
+                                                  style:
+                                                      TextStyle(fontSize: 16)),
+                                              SizedBox(
+                                                width: MediaQuery.of(context)
+                                                        .size
+                                                        .width *
+                                                    0.30,
+                                                child: TextFormField(
+                                                  initialValue: value
+                                                      .stockAndLadderList[0]
+                                                      .clpInitialBuyQuantity
+                                                      .toString(),
+                                                  decoration:
+                                                      allocatedAmountFieldDecoration(),
+                                                  keyboardType:
+                                                      TextInputType.number,
+                                                ),
+                                              ),
+                                            ],
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: 10),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text("Cash Allocated",
-                                            style: TextStyle(fontSize: 16)),
-                                        SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.30,
-                                          child: TextFormField(
-                                            initialValue: (numToComma(
-                                                double.parse((value
-                                                        .stockAndLadderList[0]
-                                                        .clpCashAllocated) ??
-                                                    ""))),
-                                            decoration:
-                                                allocatedAmountFieldDecoration(),
-                                            keyboardType: TextInputType.number,
+                                          SizedBox(height: 10),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text("Cash Allocated",
+                                                  style:
+                                                      TextStyle(fontSize: 16)),
+                                              SizedBox(
+                                                width: MediaQuery.of(context)
+                                                        .size
+                                                        .width *
+                                                    0.30,
+                                                child: TextFormField(
+                                                  initialValue: (((value
+                                                      .stockAndLadderList[0]
+                                                      .clpCashAllocated))),
+                                                  decoration:
+                                                      allocatedAmountFieldDecoration(),
+                                                  keyboardType:
+                                                      TextInputType.number,
+                                                ),
+                                              ),
+                                            ],
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                );
+                                        ],
+                                      );
                               },
                             ),
                           ),
