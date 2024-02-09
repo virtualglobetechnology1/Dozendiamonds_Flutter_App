@@ -23,7 +23,6 @@ class CreateLadder2 extends StatefulWidget {
 class _CreateLadder2State extends State<CreateLadder2> {
   RestApiService restApiService = RestApiService();
   bool properPricingCheck = false;
-  final _formKey = GlobalKey<FormState>();
   String warningMessage = "";
   Data? ladderCreationParametersValues;
   final FocusNode _focusNode = FocusNode();
