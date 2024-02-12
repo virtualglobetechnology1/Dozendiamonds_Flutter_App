@@ -8,6 +8,7 @@ import 'package:dozen_diamond/createLadderSelectStock/models/requests/ladder_cre
 import 'package:dozen_diamond/createLadderSelectStock/models/requests/ladder_creation_stock_list_update_values_request.dart';
 import 'package:dozen_diamond/createLadderSelectStock/models/reset_creation_stock_list.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
+import 'package:dozen_diamond/models/api_models/get_account_details_response.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../models/api_models/get_user_stock_and_ladder_response.dart';
@@ -184,6 +185,31 @@ class RestApiService {
       }
     } catch (e) {
       print("something went wrong in the try block $e");
+      rethrow;
+    }
+  }
+
+  Future<GetUserAccountDetailsResponse?> getUserAccountDetails() async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw Exception(constMessage.genericError);
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/account");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        });
+        print("dusktiol: ${response.statusCode}");
+        print("dawnm: ${response.body}");
+        if (response.statusCode == 200) {
+          return GetUserAccountDetailsResponse.fromJson(
+              jsonDecode(response.body));
+        }
+        throw Exception(constMessage.genericError);
+      }
+    } catch (e) {
       rethrow;
     }
   }
