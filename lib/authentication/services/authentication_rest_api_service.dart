@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../global/constants/api_constants.dart';
 
-class RestApiService {
+class AuthenticationRestApiService {
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;

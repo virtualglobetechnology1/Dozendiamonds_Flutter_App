@@ -1,13 +1,13 @@
-import 'package:dozen_diamond/components/helper.dart';
-import 'package:dozen_diamond/login/screens/login_page.dart';
-import 'package:dozen_diamond/screens/signup_page.dart';
-import 'package:dozen_diamond/login/widgets/forgotPasswordDialog.dart';
+import '../../reusableConstantServices/notknown/helper.dart';
+import '../../login/screens/login_page.dart';
+import '../../ZL_register/screens/signup_page.dart';
+import '../../login/widgets/forgotPasswordDialog.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import '../models/forgot_password_request.dart';
-import '../services/login_rest_api_service.dart';
+import '../../login/models/forgot_password_request.dart';
+import '../../login/services/login_rest_api_service.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -153,7 +153,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(7),
                   child: Image.asset(
-                    "lib/assets/logos/dozendiamond_logo.jpeg",
+                    "lib/global/assets/logos/dozendiamond_logo.jpeg",
                     fit: BoxFit.fill,
                     errorBuilder: (context, error, stackTrace) {
                       return Container(
@@ -262,21 +262,21 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             //   mainAxisAlignment: MainAxisAlignment.center,
             //   children: [
             //     Image.asset(
-            //       "lib/assets/images/google.png",
+            //       "lib/global/assets/images/google.png",
             //       scale: 2,
             //     ),
             //     SizedBox(
             //       width: MediaQuery.of(context).size.width * 0.04,
             //     ),
             //     Image.asset(
-            //       "lib/assets/images/facebook.png",
+            //       "lib/global/assets/images/facebook.png",
             //       scale: 2,
             //     ),
             //     SizedBox(
             //       width: MediaQuery.of(context).size.width * 0.04,
             //     ),
             //     Image.asset(
-            //       "lib/assets/images/apple.png",
+            //       "lib/global/assets/images/apple.png",
             //       scale: 2,
             //       color: Colors.white,
             //     ),

@@ -1,0 +1,214 @@
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../settings/models/settings_content_model.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+
+import '../../settings/screens/multiple_ladder_creation_setting.dart';
+import '../../settings/screens/notification_page1.dart';
+
+class SettingPage extends StatefulWidget {
+  const SettingPage({super.key});
+
+  @override
+  State<SettingPage> createState() => _SettingPageState();
+}
+
+class _SettingPageState extends State<SettingPage> {
+  final List<SettingsContentModel> settingscontentlist = [
+    SettingsContentModel(
+      icons: const Icon(
+        Icons.arrow_forward_ios_rounded,
+        color: Colors.white,
+      ),
+      routes: const NotificationPage1(),
+      subtitle: "Notifications and messages",
+      title: "Account",
+    ),
+    SettingsContentModel(
+      icons: const Icon(
+        Icons.arrow_forward_ios_rounded,
+        color: Colors.white,
+      ),
+      routes: const MultipleLadderCreation(),
+      subtitle: "Enabling and Disabling Multiple Ladder Creation",
+      title: "Ladder Creation",
+    ),
+    SettingsContentModel(
+      icons: const Icon(
+        Icons.arrow_forward_ios_rounded,
+        color: Colors.white,
+      ),
+      routes: const Text(""),
+      subtitle: "Invite Friends, Past Invites",
+      title: "Free Stocks",
+    ),
+    SettingsContentModel(
+      icons: const Icon(
+        Icons.arrow_forward_ios_rounded,
+        color: Colors.white,
+      ),
+      routes: const Text(""),
+      subtitle: "Status, Balance, Docs, Taxes",
+      title: "Account Summary",
+    ),
+    SettingsContentModel(
+      icons: const Icon(
+        Icons.arrow_forward_ios_rounded,
+        color: Colors.white,
+      ),
+      routes: const Text(""),
+      subtitle: "Deposits, Withdrawals",
+      title: "Transfers",
+    ),
+    SettingsContentModel(
+      icons: const Icon(
+        Icons.arrow_forward_ios_rounded,
+        color: Colors.white,
+      ),
+      routes: const Text(""),
+      subtitle: "Traders, Dividends, Transfers",
+      title: "History",
+    ),
+    SettingsContentModel(
+      icons: const Icon(
+        Icons.arrow_forward_ios_rounded,
+        color: Colors.white,
+      ),
+      routes: const Text(""),
+      subtitle: "Support, Guides",
+      title: "Help",
+    ),
+    SettingsContentModel(
+      icons: const Icon(
+        Icons.arrow_forward_ios_rounded,
+        color: Colors.white,
+      ),
+      routes: const Text(""),
+      subtitle: "IRHSI 992555960",
+      title: "Account No.",
+    ),
+  ];
+  Widget header() {
+    return Container(
+      alignment: Alignment.topLeft,
+      margin: const EdgeInsets.only(
+        left: 20,
+        top: 10,
+        bottom: 10,
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Total Value",
+            style: TextStyle(
+              color: Color(0xFF0099CC),
+              fontSize: 24,
+            ),
+          ),
+          Text(
+            "₹ 10,000.50",
+            style: TextStyle(
+              color: Color(0xFF0099CC),
+              fontSize: 24,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget mainContent() {
+    return Expanded(
+        child: SingleChildScrollView(
+      child: Column(
+        children: settingscontentlist
+            .map(
+              (e) => Column(
+                children: [
+                  ListTile(
+                    dense: true,
+                    trailing: const Icon(
+                      Icons.arrow_forward_ios_rounded,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                    title: Text(
+                      e.title,
+                      style: const TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                    subtitle: Text(
+                      e.subtitle,
+                      style:
+                          const TextStyle(color: Colors.white54, fontSize: 16),
+                    ),
+                    onTap: () async {
+                      if (e.routes == settingscontentlist[1].routes) {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => e.routes,
+                          ),
+                        );
+                      } else {
+                        Fluttertoast.showToast(
+                            msg: "This feature will unlock soon");
+                      }
+
+                      // print("test$test");
+                    },
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 8.0),
+                    child: Divider(
+                      color: Colors.white54,
+                      thickness: 1,
+                    ),
+                  )
+                ],
+              ),
+            )
+            .toList(),
+      ),
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Stack(
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 60.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // header(),
+                  Container(
+                    margin:
+                        const EdgeInsets.only(left: 15, top: 20, bottom: 20),
+                    child: const Text(
+                      "Settings",
+                      textAlign: TextAlign.left,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 30,
+                      ),
+                    ),
+                  ),
+                  mainContent(),
+                ],
+              ),
+            ),
+            CustomHomePageAppBar(
+              backButton: true,
+              leadingAction: () {},
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}

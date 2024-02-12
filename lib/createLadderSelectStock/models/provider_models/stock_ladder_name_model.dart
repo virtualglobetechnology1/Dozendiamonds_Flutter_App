@@ -1,4 +1,4 @@
-import 'package:dozen_diamond/createLadderSelectStock/models/ladder_model.dart';
+import '../../../createLadder/models/ladder_model.dart';
 
 class StockLadderNameModel {
   String? clpStockName;

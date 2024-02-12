@@ -69,11 +69,11 @@ dev_dependencies:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path_android: "lib/assets/logos/dozendiamond_logo2.jpeg"
-  image_path_ios: "lib/assets/logos/dozendiamond_logo_ios.jpeg"
+  image_path_android: "lib/global/assets/logos/dozendiamond_logo2.jpeg"
+  image_path_ios: "lib/global/assets/logos/dozendiamond_logo_ios.jpeg"
   min_sdk_android: 21
   remove_alpha_ios: true
-  adaptive_icon_foreground: "lib/assets/logos/dozendiamond_logo2.jpeg"
+  adaptive_icon_foreground: "lib/global/assets/logos/dozendiamond_logo2.jpeg"
   adaptive_icon_background: "#000000"
   
 
@@ -95,64 +95,64 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - lib/assets/images/home_bg1.png
-    - lib/assets/logos/dozendiamond_logo.jpeg
-    - lib/assets/flags1/
-    - lib/assets/images/animatedtrade.gif
-    - lib/assets/images/home_bg.png
-    - lib/assets/images/img1.png
-    - lib/assets/images/img1.jpeg
-    - lib/assets/images/gp_logo.png
-    - lib/assets/images/bhim_upi_icon.png
-    - lib/assets/images/wallet_image.png
-    - lib/assets/icons/filter.png
-    - lib/assets/icons/notification_asset.png
-    - lib/assets/icons/order_book.png
-    - lib/assets/logos/logo.png
-    - lib/assets/logos/ladder.png
-    - lib/assets/icons/docs.png
-    - lib/assets/icons/ladder_icon.gif
-    - lib/assets/icons/sort.png
-    - lib/assets/logos/appBarLogo.png
-    - lib/assets/logos/new_dds_logo.jpeg
-    - lib/assets/icons/money.png
-    - lib/assets/icons/ladder4.png
-    - lib/assets/icons/sell_buy_icon.png
-    - lib/assets/icons/frequency.png
-    - lib/assets/icons/setting.png
-    - lib/assets/icons/diamond1.png
-    - lib/assets/icons/bullet.png
-    - lib/assets/icons/suitcase.png
-    - lib/assets/logos/dd_logo7.png
-    - lib/assets/logos/dd_logo2.png
-    - lib/assets/images/home_bg1.png
-    - lib/assets/logos/logodrawer1.png
-    - lib/assets/icons/ic_profile.png
-    - lib/assets/images/ic_profile.png
-    - lib/assets/images/repurchase.png
-    - lib/assets/icons/ic_wallet.png
-    - lib/assets/icons/ic_investments.png
-    - lib/assets/icons/ic_popular_icon.png
-    - lib/assets/icons/ic_market.png
-    - lib/assets/icons/ic_news.png
-    - lib/assets/icons/ic_terms_of_use.png
-    - lib/assets/icons/ic_privacy_policy.png
-    - lib/assets/icons/ic_subscribe.png
-    - lib/assets/icons/ic_change_password.png
-    - lib/assets/icons/ic_faqs.png
-    - lib/assets/icons/ic_support.png
-    - lib/assets/icons/ic_logout.png
-    - lib/assets/icons/ic_about.png
-    - lib/assets/icons/ic_about.png
-    - lib/assets/icons/ic_loss.png
-    - lib/assets/icons/ic_profit.png
-    - lib/assets/icons/data-analytics-icon.png
-    - lib/assets/images/
+    - lib/global/assets/images/home_bg1.png
+    - lib/global/assets/logos/dozendiamond_logo.jpeg
+    - lib/ZL_register/assets/images/flags1/
+    - lib/global/assets/images/animatedtrade.gif
+    - lib/global/assets/images/home_bg.png
+    - lib/global/assets/images/img1.png
+    - lib/global/assets/images/img1.jpeg
+    - lib/global/assets/images/gp_logo.png
+    - lib/global/assets/images/bhim_upi_icon.png
+    - lib/global/assets/images/wallet_image.png
+    - lib/global/assets/icons/filter.png
+    - lib/global/assets/icons/notification_asset.png
+    - lib/global/assets/icons/order_book.png
+    - lib/global/assets/logos/logo.png
+    - lib/global/assets/logos/ladder.png
+    - lib/global/assets/icons/docs.png
+    - lib/global/assets/icons/ladder_icon.gif
+    - lib/global/assets/icons/sort.png
+    - lib/global/assets/logos/appBarLogo.png
+    - lib/global/assets/logos/new_dds_logo.jpeg
+    - lib/global/assets/icons/money.png
+    - lib/global/assets/icons/ladder4.png
+    - lib/global/assets/icons/sell_buy_icon.png
+    - lib/global/assets/icons/frequency.png
+    - lib/global/assets/icons/setting.png
+    - lib/global/assets/icons/diamond1.png
+    - lib/global/assets/icons/bullet.png
+    - lib/global/assets/icons/suitcase.png
+    - lib/global/assets/logos/dd_logo7.png
+    - lib/global/assets/logos/dd_logo2.png
+    - lib/global/assets/images/home_bg1.png
+    - lib/global/assets/logos/logodrawer1.png
+    - lib/global/assets/icons/ic_profile.png
+    - lib/global/assets/images/ic_profile.png
+    - lib/global/assets/images/repurchase.png
+    - lib/global/assets/icons/ic_wallet.png
+    - lib/global/assets/icons/ic_investments.png
+    - lib/global/assets/icons/ic_popular_icon.png
+    - lib/global/assets/icons/ic_market.png
+    - lib/global/assets/icons/ic_news.png
+    - lib/global/assets/icons/ic_terms_of_use.png
+    - lib/global/assets/icons/ic_privacy_policy.png
+    - lib/global/assets/icons/ic_subscribe.png
+    - lib/global/assets/icons/ic_change_password.png
+    - lib/global/assets/icons/ic_faqs.png
+    - lib/global/assets/icons/ic_support.png
+    - lib/global/assets/icons/ic_logout.png
+    - lib/global/assets/icons/ic_about.png
+    - lib/global/assets/icons/ic_about.png
+    - lib/global/assets/icons/ic_loss.png
+    - lib/global/assets/icons/ic_profit.png
+    - lib/global/assets/icons/data-analytics-icon.png
+    - lib/global/assets/images/
   # An image asset can refer to one or more resolution-specific "variants", see
-  # https://flutter.dev/assets-and-images/#resolution-aware
+  # https://flutter.dev/global/assets-and-images/#resolution-aware
 
-  # For details regarding adding assets from package dependencies, see
-  # https://flutter.dev/assets-and-images/#from-packages
+  # For details regarding adding global/assets from package dependencies, see
+  # https://flutter.dev/global/assets-and-images/#from-packages
 
   # To add custom fonts to your application, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a
@@ -162,11 +162,11 @@ flutter:
   fonts:
     - family: Roboto_Condensed
       fonts:
-        - asset: lib/assets/fonts/Roboto_Condensed/RobotoCondensed-Regular.ttf
-        - asset: lib/assets/fonts/Roboto_Condensed/RobotoCondensed-Bold.ttf
+        - asset: lib/global/assets/fonts/Roboto_Condensed/RobotoCondensed-Regular.ttf
+        - asset: lib/global/assets/fonts/Roboto_Condensed/RobotoCondensed-Bold.ttf
           weight: 700
-        - asset: lib/assets/fonts/Roboto_Condensed/RobotoCondensed-Italic.ttf
+        - asset: lib/global/assets/fonts/Roboto_Condensed/RobotoCondensed-Italic.ttf
           style: italic
-        - asset: lib/assets/fonts/Roboto_Condensed/RobotoCondensed-Light.ttf
+        - asset: lib/global/assets/fonts/Roboto_Condensed/RobotoCondensed-Light.ttf
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
