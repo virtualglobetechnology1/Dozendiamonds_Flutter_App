@@ -241,7 +241,12 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                         Consumer<CreateLadderSelectStockProvider>(
                           builder: (context, value, child) {
                             if (value.stockAndLadderList.isEmpty) {
-                              return Center(child: CircularProgressIndicator());
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Center(child: CircularProgressIndicator()),
+                                ],
+                              );
                             }
                             return Container(
                                 margin: EdgeInsets.all(18),
@@ -276,7 +281,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   child: Consumer<CreateLadderSelectStockProvider>(
                     builder: (context, value, child) {
                       if (value.stockAndLadderList.isEmpty) {
-                        return Center(child: CircularProgressIndicator());
+                        return Center(child: Container());
                       }
                       return Center(
                         child: ElevatedButton(
