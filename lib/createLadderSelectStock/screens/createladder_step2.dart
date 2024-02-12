@@ -4,6 +4,7 @@ import 'package:dozen_diamond/createLadderSelectStock/models/requests/ladder_cre
 import 'package:dozen_diamond/createLadderSelectStock/screens/experimentalFile.dart';
 import 'package:dozen_diamond/createLadderSelectStock/services/rest_api_service.dart';
 import 'package:dozen_diamond/createLadderSelectStock/stateManagement/create_ladder_select_stock_provider.dart';
+import 'package:dozen_diamond/createLadderSelectStock/widgets/warning_dialog.dart';
 import 'package:provider/provider.dart';
 
 import './createladder_step3.dart';
@@ -27,6 +28,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
   Data? ladderCreationParametersValues;
   final FocusNode _focusNode = FocusNode();
   final FocusNode _minimumPriceFocusNode = FocusNode();
+  bool minimumPriceCheck = true;
+  bool targetPriceCheck = true;
 
   void initState() {
     super.initState();
@@ -114,27 +117,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
         ));
   }
 
-  Future<void> _showAlert(BuildContext context, String message) async {
-    return showDialog<void>(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: Colors.black,
-          title: Text("Price Error", style: TextStyle(color: Colors.red)),
-          content: Text(message),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: Text('OK'),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -211,17 +193,27 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                             if (targetPrice != null &&
                                                 initialPrice != null &&
                                                 targetPrice < initialPrice) {
-                                              warningMessage =
-                                                  "Target price can't be smaller than Initial Price";
+                                              value.warningMessage =
+                                                  "*Target price can't be smaller than Initial Price";
                                               properPricingCheck = true;
+                                              targetPriceCheck = false;
                                             } else {
+                                              targetPriceCheck = true;
+                                              if (minimumPriceCheck) {
+                                                value.warningMessage = "";
+                                              } else {
+                                                value.warningMessage =
+                                                    "*Minimum price can't be greater than Initial Price";
+                                              }
                                               properPricingCheck = false;
                                             }
                                           },
                                           onEditingComplete: () {
                                             if (properPricingCheck) {
-                                              _showAlert(
-                                                  context, warningMessage);
+                                              showAlert(context, {
+                                                "title": "Minimum Price Error",
+                                                "content": value.warningMessage
+                                              });
                                             } else {
                                               // Hide the keyboard when editing is complete
                                               _focusNode.unfocus();
@@ -235,6 +227,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                       ),
                                     ],
                                   ),
+                                  // or any other Widget you want to use when there's no warningMessage
+
                                   SizedBox(height: 10),
                                   Row(
                                     mainAxisAlignment:
@@ -290,17 +284,28 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                                 initialPrice != null &&
                                                 minimumPrice >= initialPrice) {
                                               // Show alert box
-                                              warningMessage =
-                                                  "*Minimum price can't be  greater than Initial Price";
+                                              value.warningMessage =
+                                                  "*Minimum price can't be greater than Initial Price";
                                               properPricingCheck = true;
+                                              minimumPriceCheck = false;
                                             } else {
+                                              minimumPriceCheck = true;
+                                              if (targetPriceCheck) {
+                                                value.warningMessage = "";
+                                              } else {
+                                                value.warningMessage =
+                                                    "*Target price can't be smaller than Initial Price";
+                                              }
+
                                               properPricingCheck = false;
                                             }
                                           },
                                           onEditingComplete: () {
                                             if (properPricingCheck) {
-                                              _showAlert(
-                                                  context, warningMessage);
+                                              showAlert(context, {
+                                                "title": "Target Price Error",
+                                                "content": value.warningMessage
+                                              });
                                             } else {
                                               _minimumPriceFocusNode.unfocus();
                                             }
@@ -313,6 +318,20 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                       ),
                                     ],
                                   ),
+                                  value.warningMessage.length != 0
+                                      ? Column(
+                                          children: [
+                                            SizedBox(
+                                              height: 10,
+                                            ),
+                                            Text(
+                                              value.warningMessage,
+                                              style: TextStyle(
+                                                  color: Colors.yellow),
+                                            ),
+                                          ],
+                                        )
+                                      : Container(),
                                 ],
                               );
                             },
@@ -320,17 +339,9 @@ class _CreateLadder2State extends State<CreateLadder2> {
                         ),
                       ],
                     )),
-                    if (warningMessage.length != 0)
-                      Container(
-                        margin:
-                            EdgeInsets.symmetric(vertical: 5, horizontal: 25),
-                        child: Text(
-                          warningMessage,
-                          style: TextStyle(color: Colors.yellowAccent),
-                        ),
-                      ),
+
                     SizedBox(
-                      height: 30,
+                      height: 20,
                     ),
                     Align(
                       alignment: Alignment.bottomCenter,
@@ -352,7 +363,13 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                     builder: (context) => CreateLadder3(
                                         widget.stockName,
                                         widget.ladStockName)));
-                              } else {}
+                              } else {
+                                showAlert(context, {
+                                  "title": "Alert",
+                                  "content":
+                                      "You have not Entered a valid price"
+                                });
+                              }
                             },
                             child: Text("Select ladder Initial Buy"),
                           ),

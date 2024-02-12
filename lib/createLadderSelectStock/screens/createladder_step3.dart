@@ -1,6 +1,9 @@
 import 'package:dozen_diamond/createLadderSelectStock/stateManagement/create_ladder_select_stock_provider.dart';
+import 'package:dozen_diamond/createLadderSelectStock/widgets/warning_dialog.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
+import 'package:dozen_diamond/models/api_models/get_account_details_response.dart';
 import 'package:provider/provider.dart';
+import 'package:dozen_diamond/createLadderSelectStock/services/rest_api_service.dart';
 
 import './createladder_step4.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +20,22 @@ class CreateLadder3 extends StatefulWidget {
 }
 
 class _CreateLadder3State extends State<CreateLadder3> {
+  GetUserAccountDetailsResponse?
+      getUserAccountDetails; // put these class file in global floder or in these components floder
+  bool cashLessWarning = false;
+  final FocusNode _focusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+
+    RestApiService().getUserAccountDetails().then((res) {
+      setState(() {
+        getUserAccountDetails = res;
+      });
+    });
+  }
+
   InputDecoration allocatedAmountFieldDecoration() {
     return InputDecoration(
         errorMaxLines: 8,
@@ -147,14 +166,62 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                   initialValue: (((value
                                                       .stockAndLadderList[0]
                                                       .clpCashAllocated))),
+                                                  onChanged: (onChangedValue) {
+                                                    value.stockAndLadderList[0]
+                                                            .clpCashAllocated =
+                                                        onChangedValue;
+                                                    double? clpCashAllocated =
+                                                        double.tryParse(
+                                                            onChangedValue);
+                                                    if ((clpCashAllocated ??
+                                                            0.0) >
+                                                        double.parse(
+                                                            getUserAccountDetails
+                                                                    ?.data
+                                                                    ?.usrAccuntCashAvailable ??
+                                                                "0.0")) {
+                                                      cashLessWarning = true;
+                                                      value.warningMessage =
+                                                          "You don't have enough cash in your portfolio";
+                                                    } else {
+                                                      value.warningMessage = "";
+                                                      cashLessWarning = false;
+                                                    }
+                                                  },
+                                                  onEditingComplete: () {
+                                                    if (cashLessWarning) {
+                                                      showAlert(context, {
+                                                        "title": "Warning",
+                                                        "content":
+                                                            value.warningMessage
+                                                      });
+                                                    } else {
+                                                      _focusNode.unfocus();
+                                                    }
+                                                  },
                                                   decoration:
                                                       allocatedAmountFieldDecoration(),
                                                   keyboardType:
                                                       TextInputType.number,
+                                                  focusNode: _focusNode,
                                                 ),
                                               ),
                                             ],
                                           ),
+                                          value.warningMessage.length != 0
+                                              ? Column(
+                                                  children: [
+                                                    SizedBox(
+                                                      height: 10,
+                                                    ),
+                                                    Text(
+                                                      value.warningMessage,
+                                                      style: TextStyle(
+                                                          color: Colors.yellow),
+                                                    ),
+                                                  ],
+                                                )
+                                              : Container(),
                                         ],
                                       );
                               },
@@ -179,10 +246,18 @@ class _CreateLadder3State extends State<CreateLadder3> {
                           ),
                           ElevatedButton(
                               onPressed: () {
-                                Navigator.of(context).push(MaterialPageRoute(
-                                    builder: ((context) => CreateLadder4(
-                                        widget.stockName,
-                                        widget.ladStockName))));
+                                if (cashLessWarning) {
+                                  showAlert(context, {
+                                    "title": "Alert",
+                                    "Content":
+                                        "Your Cash Allocated for these Stock is more than the cash you have, please make changes to proceed further "
+                                  });
+                                } else {
+                                  Navigator.of(context).push(MaterialPageRoute(
+                                      builder: ((context) => CreateLadder4(
+                                          widget.stockName,
+                                          widget.ladStockName))));
+                                }
                               },
                               child: Text("Select ladder Step Size")),
                         ],
