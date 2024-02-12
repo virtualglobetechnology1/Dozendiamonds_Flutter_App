@@ -51,7 +51,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
               Column(
                 children: [
                   Image.asset(
-                    "lib/assets/images/ic_profile.png",
+                    "lib/global/assets/images/ic_profile.png",
                     color: Colors.white70,
                     height: 80,
                     width: 80,
@@ -117,7 +117,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     // ));
                   },
                   leading: Image.asset(
-                    "lib/assets/icons/ic_wallet.png",
+                    "lib/global/assets/icons/ic_wallet.png",
                     width: 25,
                     color: Colors.white70,
                   ),
@@ -148,7 +148,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                           msg: "This feature will unlock soon");
                     },
                     // leading: Image.asset(
-                    //   "lib/assets/icons/suitcase.png",
+                    //   "lib/global/assets/icons/suitcase.png",
                     //   width: 25,
                     //   color: Colors.white70,
                     // ),
@@ -175,7 +175,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                           msg: "This feature will unlock soon");
                     },
                     // leading: Image.asset(
-                    //   "lib/assets/icons/suitcase.png",
+                    //   "lib/global/assets/icons/suitcase.png",
                     //   width: 70,
                     //   color: Colors.white70,
                     // ),
@@ -202,7 +202,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                           msg: "This feature will unlock soon");
                     },
                     // leading: Image.asset(
-                    //   "lib/assets/icons/suitcase.png",
+                    //   "lib/global/assets/icons/suitcase.png",
                     //   width: 70,
                     //   color: Colors.white70,
                     // ),
@@ -239,7 +239,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     ));
                   },
                   leading: Image.asset(
-                    "lib/assets/icons/suitcase.png",
+                    "lib/global/assets/icons/suitcase.png",
                     width: 25,
                     color: Colors.white70,
                   ),
@@ -263,7 +263,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     ));
                   },
                   leading: Image.asset(
-                    "lib/assets/icons/data-analytics-icon.png",
+                    "lib/global/assets/icons/data-analytics-icon.png",
                     width: 25,
                     color: Colors.white70,
                   ),
@@ -318,7 +318,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     // ));
                   },
                   leading: Image.asset(
-                    "lib/assets/icons/ic_faqs.png",
+                    "lib/global/assets/icons/ic_faqs.png",
                     width: 25,
                     color: Colors.white70,
                   ),
@@ -347,7 +347,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         msg: "This feature will unlock soon");
                   },
                   leading: Image.asset(
-                    "lib/assets/icons/ic_support.png",
+                    "lib/global/assets/icons/ic_support.png",
                     width: 25,
                     color: Colors.white70,
                   ),
@@ -376,7 +376,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         msg: "This feature will unlock soon");
                   },
                   leading: Image.asset(
-                    "lib/assets/icons/ic_about.png",
+                    "lib/global/assets/icons/ic_about.png",
                     width: 25,
                     color: Colors.white70,
                   ),
@@ -404,7 +404,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     });
                   },
                   leading: Image.asset(
-                    "lib/assets/icons/ic_logout.png",
+                    "lib/global/assets/icons/ic_logout.png",
                     width: 25,
                     color: Colors.white70,
                   ),

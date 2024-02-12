@@ -128,7 +128,7 @@ class _AllStockDetailPageState extends State<AllStockDetailPage> {
             borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(15), topRight: Radius.circular(15)),
             child: Image.asset(
-              'lib/assets/images/first_news.jpg',
+              'lib/global/assets/images/first_news.jpg',
               fit: BoxFit.fill,
             ),
           ),
@@ -246,7 +246,7 @@ class _AllStockDetailPageState extends State<AllStockDetailPage> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(15),
                 child: Image.asset(
-                  'lib/assets/images/first_news.jpg',
+                  'lib/global/assets/images/first_news.jpg',
                   height: 60,
                   width: 60,
                 ),

@@ -797,7 +797,7 @@ class _SearchPageState extends State<SearchPage> {
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             Image.asset(
-                              "lib/assets/icons/filter.png",
+                              "lib/global/assets/icons/filter.png",
                               color: Colors.white,
                               height: 22,
                               width: 22,

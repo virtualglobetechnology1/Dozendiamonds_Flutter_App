@@ -123,7 +123,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Image.asset(
-              "lib/assets/logos/dozendiamond_logo.jpeg",
+              "lib/global/assets/logos/dozendiamond_logo.jpeg",
               fit: BoxFit.contain,
               height: MediaQuery.of(context).size.height * 0.04,
               width: MediaQuery.of(context).size.width * 0.3,

@@ -121,7 +121,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(7),
                           child: Image.asset(
-                            "lib/assets/logos/dozendiamond_logo.jpeg",
+                            "lib/global/assets/logos/dozendiamond_logo.jpeg",
                             fit: BoxFit.fill,
                             errorBuilder: (context, error, stackTrace) {
                               return Container(

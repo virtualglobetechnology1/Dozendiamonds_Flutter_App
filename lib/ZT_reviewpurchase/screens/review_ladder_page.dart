@@ -999,7 +999,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                                   width: double.infinity,
                                   height: double.infinity,
                                   child: Image.asset(
-                                    "lib/assets/icons/ladder4.png",
+                                    "lib/global/assets/icons/ladder4.png",
                                     height: 27,
                                   ),
                                 ),

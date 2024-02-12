@@ -120,7 +120,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
             ),
             BottomNavigationBarItem(
               icon: Image.asset(
-                "lib/assets/icons/suitcase.png",
+                "lib/global/assets/icons/suitcase.png",
                 width: 25,
                 color: Colors.white,
               ),

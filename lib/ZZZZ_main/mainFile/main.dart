@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
 import '../../ZI_search/stateManagement/dataProvider.dart';
 import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
+import '../../ZI_search/stateManagement/socketProvider.dart';
 import '../../ZZZZY_tradingMainPage/stateManagement/global_state_provider.dart';
 import '../../createLadder/stateManagement/create_ladder_select_stock_provider.dart';
 import '../../login/screens/login_page.dart';
@@ -49,7 +50,7 @@ class _MyAppState extends State<MyApp> {
       providers: [
         ChangeNotifierProvider.value(value: DataProvider()),
         ChangeNotifierProvider.value(value: BuySellProvider()),
-        // ChangeNotifierProvider.value(value: SocketProvider()),
+        ChangeNotifierProvider.value(value: SocketProvider()),
         // ChangeNotifierProvider.value(value: SimulationProvider()),
         ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
         ChangeNotifierProvider.value(value: GLobalStateProvider()),

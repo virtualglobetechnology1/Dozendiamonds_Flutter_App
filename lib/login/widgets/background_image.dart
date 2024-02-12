@@ -19,7 +19,7 @@ class BackgroundImage extends StatelessWidget {
         ),
         image: DecorationImage(
           fit: BoxFit.fill,
-          image: const AssetImage('lib/assets/images/home_bg1.png'),
+          image: const AssetImage('lib/global/assets/images/home_bg1.png'),
           colorFilter:
               ColorFilter.mode(Colors.black.withOpacity(0.7), BlendMode.darken),
         ),

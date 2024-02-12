@@ -346,7 +346,7 @@ class _AddFundsState extends State<AddFunds> {
                           Row(
                             children: [
                               Image.asset(
-                                'lib/assets/images/bhim_upi_icon.png',
+                                'lib/global/assets/images/bhim_upi_icon.png',
                                 height: 24,
                               ),
                               const SizedBox(
@@ -380,7 +380,7 @@ class _AddFundsState extends State<AddFunds> {
                           Row(
                             children: [
                               Image.asset(
-                                'lib/assets/images/gp_logo.png',
+                                'lib/global/assets/images/gp_logo.png',
                                 height: 24,
                               ),
                               const SizedBox(
@@ -417,7 +417,7 @@ class _AddFundsState extends State<AddFunds> {
                                 width: 5,
                               ),
                               Image.asset(
-                                'lib/assets/images/wallet_image.png',
+                                'lib/global/assets/images/wallet_image.png',
                                 height: 24,
                                 color: Colors.white,
                               ),
