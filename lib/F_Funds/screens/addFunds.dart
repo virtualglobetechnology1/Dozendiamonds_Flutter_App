@@ -2,13 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
-<<<<<<< HEAD:lib/screens/addFunds.dart
-import '../core/custom_colors_light.dart';
-import '../global/functions/num_formatting.dart';
-import '../widgets/bottom_nav_bar.dart';
-import '../widgets/custom_home_app_bar.dart';
-import '../widgets/nav_drawer.dart';
-=======
 
 import '../../global/services/num_formatting.dart';
 import '../../reusableConstantServices/constants/custom_colors_light.dart';
@@ -19,7 +12,6 @@ import '../models/account_detail_response.dart';
 import '../models/add_funds_to_user_account_request.dart';
 import '../services/funds_rest_api_service.dart';
 import '../widgets/withdrawal_option.dart';
->>>>>>> microservice_approach:lib/F_Funds/screens/addFunds.dart
 
 class AddFunds extends StatefulWidget {
   final Function updateIndex;

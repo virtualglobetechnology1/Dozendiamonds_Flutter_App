@@ -1,31 +1,17 @@
-<<<<<<< HEAD:lib/widgets/ladder_tab.dart
-import 'package:dozen_diamond/Provider/api_data_provider.dart';
-import 'package:dozen_diamond/components/helper.dart';
-import 'package:dozen_diamond/models/api_models/get_updated_laddder_status_request.dart';
-import 'package:dozen_diamond/models/api_models/update_ladder_request.dart';
-=======
 import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../AB_ladder/models/get_updated_laddder_status_request.dart';
 import '../../AB_ladder/models/update_ladder_request.dart';
->>>>>>> microservice_approach:lib/AB_Ladder/widgets/ladder_tab.dart
 // import 'package:dozen_diamond/screens/addFunds.dart';
 import '../../AB_ladder/widgets/edit_recommended_dialog1.dart';
 import 'package:flutter/material.dart';
 
-<<<<<<< HEAD:lib/widgets/ladder_tab.dart
-import '../global/functions/num_formatting.dart';
-import '../models/api_models/delete_ladder_request.dart';
-import '../models/ladder_list_model.dart';
-import 'bottom_nav_bar.dart';
-=======
 import '../../global/services/num_formatting.dart';
 import '../../AB_ladder/models/delete_ladder_request.dart';
 import '../../AB_ladder/models/ladder_list_model.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../services/ladder_rest_api_service.dart';
->>>>>>> microservice_approach:lib/AB_Ladder/widgets/ladder_tab.dart
 
 // ignore: must_be_immutable
 class LadderTab extends StatefulWidget {

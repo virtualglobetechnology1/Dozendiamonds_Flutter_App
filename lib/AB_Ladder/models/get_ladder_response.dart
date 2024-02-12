@@ -1,8 +1,4 @@
-<<<<<<< HEAD:lib/models/api_models/get_ladder_response.dart
-import '../api_request_response.dart';
-=======
 import '../../global/notknown/api_request_response.dart';
->>>>>>> microservice_approach:lib/AB_Ladder/models/get_ladder_response.dart
 
 class GetLadderResponse implements ApiRequestResponse {
   List<Data>? data;

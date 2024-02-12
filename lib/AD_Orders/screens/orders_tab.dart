@@ -1,14 +1,3 @@
-<<<<<<< HEAD:lib/screens/new_screens/orders_tab.dart
-import 'package:dozen_diamond/Provider/api_data_provider.dart';
-import 'package:dozen_diamond/models/api_models/close_order_request.dart';
-import 'package:dozen_diamond/models/api_models/get_all_stock_order_list_reponse.dart';
-import 'package:dozen_diamond/screens/new_screens/modify_orders.dart';
-import 'package:dozen_diamond/widgets/bottom_nav_bar.dart';
-import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
-
-import '../../global/functions/num_formatting.dart';
-=======
 import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../AD_orders/screens/modify_orders.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
@@ -19,7 +8,6 @@ import '../../global/services/num_formatting.dart';
 import '../models/close_order_request.dart';
 import '../models/get_all_stock_order_list_reponse.dart';
 import '../services/orders_rest_api_service.dart';
->>>>>>> microservice_approach:lib/AD_Orders/screens/orders_tab.dart
 
 class OrdersTab extends StatefulWidget {
   final String? selectedTicker;
