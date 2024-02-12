@@ -10,6 +10,19 @@ class CreateLadderSelectStockProvider extends ChangeNotifier {
   List<StockLadderNameModel> get stockAndLadderList => _stockAndLadderList;
   // List<StockLadderParameterValues> get stockLadderParameterValues =>
   //     _stockLadderParameterValues;
+  String _warningMessage = "";
+
+  String get warningMessage => _warningMessage;
+
+  set warningMessage(String warningMessageBunch) {
+    _warningMessage = warningMessageBunch;
+    notifyListeners();
+  }
+
+  void updateWarningMessage(String warningMessageBunch) {
+    _warningMessage = warningMessageBunch;
+    notifyListeners();
+  }
 
   void addListOfStocksAndLadders(
       List<StockLadderNameModel> stockAndLaddersBunch) {
