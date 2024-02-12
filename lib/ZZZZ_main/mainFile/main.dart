@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
+import '../../ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import '../../ZI_search/stateManagement/dataProvider.dart';
 import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
 import '../../ZI_search/stateManagement/socketProvider.dart';
@@ -51,7 +52,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: DataProvider()),
         ChangeNotifierProvider.value(value: BuySellProvider()),
         ChangeNotifierProvider.value(value: SocketProvider()),
-        // ChangeNotifierProvider.value(value: SimulationProvider()),
+        ChangeNotifierProvider.value(value: CustomHomeAppBarProvider()),
         ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
         ChangeNotifierProvider.value(value: GLobalStateProvider()),
         ChangeNotifierProvider.value(value: CreateLadderSelectStockProvider()),

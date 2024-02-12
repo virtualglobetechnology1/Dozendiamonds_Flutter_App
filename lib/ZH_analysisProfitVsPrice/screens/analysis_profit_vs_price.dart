@@ -46,7 +46,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
-
+    _selectedTimePeriod = timePeriodOptions[timePeriodOptions.length - 1];
     getProfitVsPriceGraphData();
     // getSelectedStockList();
   }

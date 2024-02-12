@@ -607,7 +607,8 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                       ? actualVsComputedAlpha != null
                           ? actualVsComputedAlphaWidget()
                           : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
+                              margin:
+                                  EdgeInsets.only(top: 10, left: 20, right: 20),
                               child: Text(warningMessage!),
                             )
                       : Container(),
@@ -615,7 +616,8 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                       ? alphaGain != null
                           ? alphaGainAnalysisWidget()
                           : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
+                              margin:
+                                  EdgeInsets.only(top: 10, left: 20, right: 20),
                               child: Text(warningMessage!),
                             )
                       : Container(),

@@ -1,12 +1,12 @@
 import '../../F_funds/screens/addFunds.dart';
 // import '../../ZZZZZ_notUsed/screens/create_portfolio1.dart';
+import '../../ZH_analysis/screens/select_analysis_type.dart';
 import '../../ZZZZY_tradingMainPage/screens/main_page.dart';
 import '../../ZI_search/screens/search_page.dart';
 // import '../../ZZZZZ_notUsed/screens/selected_stocks.dart';
 import 'package:flutter/material.dart';
 
 import '../../reusableConstantServices/constants/constants.dart';
-import '../../F_funds/screens/wallet.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 
 class BottomNavigationbar extends StatefulWidget {
@@ -39,11 +39,11 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
   bool displayFilterDialog = true;
 
   List get pages => [
-        Wallet(),
-        SearchPage(updateIndex: () {}, refreshProviderState: true),
         AddFunds(
           updateIndex: _onItemTapped,
         ),
+        SearchPage(updateIndex: () {}, refreshProviderState: true),
+
         MainPage(
           enableBackButton: false,
           enableMenuButton: true,
@@ -51,7 +51,8 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
           goToIndex: widget.goToIndex,
           initiallyExpanded: widget.initiallyExpanded,
           selectedTicker: widget.selectedTicker,
-        )
+        ),
+        SelectAnalysisType()
         // FinalPage(
         //   updateIndex: _onItemTapped,
         // ),
@@ -96,10 +97,10 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
           items: [
             const BottomNavigationBarItem(
               icon: Icon(
-                Icons.home,
+                Icons.account_balance_wallet_outlined,
                 color: kSecondaryTextColor,
               ),
-              label: 'Home',
+              label: 'Add Funds',
               backgroundColor: kSecondaryTextColor,
             ),
             const BottomNavigationBarItem(
@@ -110,14 +111,6 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
               label: 'Search',
               backgroundColor: kSecondaryTextColor,
             ),
-            const BottomNavigationBarItem(
-              icon: Icon(
-                Icons.account_balance_wallet_outlined,
-                color: kSecondaryTextColor,
-              ),
-              label: 'Add Funds',
-              backgroundColor: kSecondaryTextColor,
-            ),
             BottomNavigationBarItem(
               icon: Image.asset(
                 "lib/global/assets/icons/suitcase.png",
@@ -126,6 +119,16 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
               ),
               // ),
               label: 'Trade',
+              backgroundColor: kSecondaryTextColor,
+            ),
+            BottomNavigationBarItem(
+              icon: Image.asset(
+                "lib/global/assets/icons/data-analytics-icon.png",
+                width: 25,
+                color: Colors.white,
+              ),
+              // ),
+              label: 'Analytics',
               backgroundColor: kSecondaryTextColor,
             ),
           ],

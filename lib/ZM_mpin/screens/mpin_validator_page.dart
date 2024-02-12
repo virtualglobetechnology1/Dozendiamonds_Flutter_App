@@ -42,7 +42,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
           context,
           MaterialPageRoute(
             builder: (context) => const BottomNavigationbar(
-              switchIndex: 2,
+              switchIndex: 0,
             ),
           ),
         );
@@ -85,15 +85,9 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
   void initState() {
     super.initState();
 
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       FocusScope.of(context).requestFocus(pinFocusNode);
     });
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-    pinFocusNode.dispose();
   }
 
   @override

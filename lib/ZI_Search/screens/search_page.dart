@@ -1,3 +1,5 @@
+import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+
 import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../createLadder/screens/createladderSelectStock.dart';
@@ -25,6 +27,7 @@ import '../stateManagement/socketProvider.dart';
 class SearchPage extends StatefulWidget {
   final Function updateIndex;
   final bool refreshProviderState;
+
   const SearchPage(
       {super.key,
       required this.updateIndex,
@@ -35,6 +38,7 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
+  CustomHomeAppBarProvider? appBarProvider;
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   int currentPage = 0;
   bool isLoading = false;
@@ -82,6 +86,8 @@ class _SearchPageState extends State<SearchPage> {
     getSelectedStockList().then((value) {
       searchingStocKByName(currentPage);
     });
+    appBarProvider =
+        Provider.of<CustomHomeAppBarProvider>(context, listen: false);
     _sectorWiseStock();
     Future.delayed(Duration.zero).then((value) async {
       await showDialog(
@@ -456,6 +462,7 @@ class _SearchPageState extends State<SearchPage> {
                 );
               });
         } else {
+          appBarProvider!.fetchUserAccountDetails();
           _socketProviderWithoutListener!.updateSelectedStock(index, true);
           getSelectedStockList();
         }
@@ -498,9 +505,9 @@ class _SearchPageState extends State<SearchPage> {
       stockList: [_socketProvider!.bankingSectorStockSelectedList[index].symId],
     ))
         .then((value) {
-      if (!value!.status!) {
+      if (value!.status!) {
         getSelectedStockList();
-
+        appBarProvider!.fetchUserAccountDetails();
         _socketProviderWithoutListener!.updateSelectedStock(index, false);
       } else {
         showDialog(
@@ -622,9 +629,8 @@ class _SearchPageState extends State<SearchPage> {
         .then((value) {
       if (value!.status!) {
         getSelectedStockList();
+        appBarProvider!.fetchUserAccountDetails();
       } else {
-        print("Error: ${value.message}");
-        print("Ladder Names: ${value.data?.ladders}");
         showDialog(
             context: context,
             builder: (context) {
@@ -676,7 +682,6 @@ class _SearchPageState extends State<SearchPage> {
                   if (_stockInListExist) {
                     await _deleteStockDraftList(indexIfExist!);
                   } else {
-                    print("kkkkkk");
                     _removeSelectedStock(selectedStock.symId!);
                   }
                 },
@@ -960,7 +965,6 @@ class _SearchPageState extends State<SearchPage> {
                                     ?.unsubscribeStock();
                                 searchingStocKByName(currentPage,
                                     query: textEditingController.text);
-                                print("redrocky:$currentPage");
                               }
                             },
                           ),
@@ -986,7 +990,6 @@ class _SearchPageState extends State<SearchPage> {
                                   ?.unsubscribeStock();
                               searchingStocKByName(currentPage,
                                   query: textEditingController.text);
-                              print("redrock:$currentPage");
                             },
                           ),
                         )

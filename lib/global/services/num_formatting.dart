@@ -25,7 +25,7 @@ String numToComma(dynamic price) {
 }
 
 String amountToInrFormat(double amount) {
-  return NumberFormat.currency(locale: 'en_IN', symbol: "").format(amount);
+  return NumberFormat.currency(locale: 'en_IN', symbol: "₹").format(amount);
 }
 
 class NumberToCurrencyFormatter extends TextInputFormatter {

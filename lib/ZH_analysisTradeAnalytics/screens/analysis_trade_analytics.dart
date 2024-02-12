@@ -51,7 +51,8 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
-
+    selectedTimeForAllTrade =
+        timePeriodOptionsForAllTrade[timePeriodOptionsForAllTrade.length - 1];
     getAllTradeData();
     // getSelectedStockList();
   }

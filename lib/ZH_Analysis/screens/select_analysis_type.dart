@@ -1,11 +1,17 @@
+import 'package:dozen_diamond/ZH_analysisAlpha/screens/analysis_alpha.dart';
+import 'package:dozen_diamond/ZH_analysisProfitVsPrice/screens/analysis_profit_vs_price.dart';
+import 'package:dozen_diamond/ZH_analysisSettledClosestTrade/screens/analysis_settled_closest_trade.dart';
+import 'package:dozen_diamond/ZH_analysisSettledRecentTrade/screens/analysis_settled_recent_trade.dart';
+import 'package:dozen_diamond/ZH_analysisTradeAnalytics/screens/analysis_trade_analytics.dart';
+import 'package:dozen_diamond/ZH_analysisUnsettledClosestBuy/screens/analysis_unsettled_closest_buy.dart';
+import 'package:dozen_diamond/ZH_analysisUnsettledRecentBuy/screens/analysis_unsettled_recent_buy.dart';
+
 import '../../ZH_analysis/models/analysis_type.dart';
-import '../../ZH_analysis/screens/analytics.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../services/analytics_rest_api_service.dart';
 
 class SelectAnalysisType extends StatefulWidget {
@@ -17,7 +23,10 @@ class SelectAnalysisType extends StatefulWidget {
 
 class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   List<AnalysisType> _analysisTypes = [
-    AnalysisType(itemId: 1, itemString: 'Profit vs Price (Chart)'),
+    AnalysisType(
+      itemId: 1,
+      itemString: 'Profit vs Price (Chart)',
+    ),
     AnalysisType(itemId: 2, itemString: 'Unsettled (Table) Closest buys'),
     AnalysisType(itemId: 3, itemString: 'Settled (Table) Closest buys'),
     AnalysisType(itemId: 4, itemString: 'Unsettled (Table) Recent buys'),
@@ -131,12 +140,56 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               "No stocks available") {
             Fluttertoast.showToast(msg: "No stock available for analysis");
           } else {
-            // Navigator.push(context, MaterialPageRoute(builder: (context) {
-            //   return Analytics(
-            //     userSelectedAnalysis: analysisType,
-            //     userSelectedStock: _selectedStock!,
-            //   );
-            // }));
+            Navigator.push(context, MaterialPageRoute(builder: (context) {
+              switch (analysisType.itemId) {
+                case 1:
+                  return AnalysisProfitVsPrice(
+                    userSelectedAnalysis: analysisType,
+                    userSelectedStock: _selectedStock!,
+                  );
+                case 2:
+                  return AnalysisUnsettledClosestBuy(
+                    userSelectedAnalysis: analysisType,
+                    userSelectedStock: _selectedStock!,
+                  );
+                case 3:
+                  return AnalysisSettledClosestTrade(
+                    userSelectedAnalysis: analysisType,
+                    userSelectedStock: _selectedStock!,
+                  );
+                case 4:
+                  return AnalysisUnsettledRecentBuy(
+                    userSelectedAnalysis: analysisType,
+                    userSelectedStock: _selectedStock!,
+                  );
+                case 5:
+                  return AnalysisSettledRecentTrade(
+                    userSelectedAnalysis: analysisType,
+                    userSelectedStock: _selectedStock!,
+                  );
+                case 6:
+                  return AnalysisTradeAnalytics(
+                    userSelectedAnalysis: analysisType,
+                    userSelectedStock: _selectedStock!,
+                  );
+                case 7:
+                  return AnalysisAlpha(
+                    userSelectedAnalysis: analysisType,
+                    userSelectedStock: _selectedStock!,
+                  );
+                case 8:
+                  return AnalysisAlpha(
+                    userSelectedAnalysis: analysisType,
+                    userSelectedStock: _selectedStock!,
+                  );
+
+                default:
+                  return AnalysisProfitVsPrice(
+                    userSelectedAnalysis: analysisType,
+                    userSelectedStock: _selectedStock!,
+                  );
+              }
+            }));
           }
         },
         child: Container(

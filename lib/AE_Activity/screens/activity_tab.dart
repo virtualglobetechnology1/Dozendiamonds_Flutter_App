@@ -36,9 +36,11 @@ class _ActivityTabState extends State<ActivityTab> {
           return;
         }
       }
-      setState(() {
-        getUserNewActivityResponse = res;
-      });
+      if (mounted) {
+        setState(() {
+          getUserNewActivityResponse = res;
+        });
+      }
     });
   }
 

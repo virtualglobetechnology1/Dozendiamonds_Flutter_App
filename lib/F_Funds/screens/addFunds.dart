@@ -8,8 +8,10 @@ import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
+import '../models/account_detail_response.dart';
 import '../models/add_funds_to_user_account_request.dart';
 import '../services/funds_rest_api_service.dart';
+import '../widgets/withdrawal_option.dart';
 
 class AddFunds extends StatefulWidget {
   final Function updateIndex;
@@ -27,9 +29,10 @@ class _AddFundsState extends State<AddFunds> {
   String totalCashAvailable = "0.0";
   TextEditingController paperFundsAmount = TextEditingController();
   bool showFloatingActionBtn = false;
-
+  AccountDetailResponse? accountDetail;
+  FundsRestApiService fundsRestApiService = FundsRestApiService();
+  bool _accountDetailLoading = false;
   void _triggerDrawer() {
-    print("object786");
     _key.currentState!.openDrawer();
     // Scaffold.of(context).openDrawer();
     // if (Scaffold.of(context).isDrawerOpen) {
@@ -45,6 +48,8 @@ class _AddFundsState extends State<AddFunds> {
   void initState() {
     super.initState();
     getTotalCashAvailable();
+
+    getAccountDetail();
     _paperAmountFocus.addListener(_handlePaperAmountFocus);
   }
 
@@ -59,10 +64,183 @@ class _AddFundsState extends State<AddFunds> {
     }
   }
 
+  void getAccountDetail() {
+    _accountDetailLoading = true;
+    _updateState();
+    fundsRestApiService.accountDetails().then((value) {
+      _accountDetailLoading = false;
+      if (value!.status!) {
+        accountDetail = value;
+      } else {
+        accountDetail = null;
+        Fluttertoast.showToast(msg: value.msg!);
+      }
+      _updateState();
+    });
+  }
+
+  Widget accountDetailsWidget() {
+    return _accountDetailLoading
+        ? Container(
+            child: Center(
+              child: CircularProgressIndicator(),
+            ),
+          )
+        : Container(
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // SizedBox(
+                    //   width: 15,
+                    // ),
+                    // Expanded(
+                    //   child: const Text(
+                    //     "Total cash",
+                    //     style: TextStyle(
+                    //       fontSize: 16,
+                    //       fontWeight: FontWeight.w500,
+                    //     ),
+                    //   ),
+                    // ),
+                    // Expanded(
+                    //   child: Text(
+                    //     accountDetail != null
+                    //         ? amountToInrFormat(double.parse(
+                    //             accountDetail?.data?.totalCash ?? "0.0"))
+                    //         : "NA",
+                    //     textAlign: TextAlign.end,
+                    //     style: TextStyle(
+                    //       fontSize: 16,
+                    //     ),
+                    //   ),
+                    // ),
+                    SizedBox(
+                      width: 15,
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                      width: 15,
+                    ),
+                    Expanded(
+                      flex: 3,
+                      child: const Text(
+                        "Cash needed for active ladder",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        accountDetail != null
+                            ? amountToInrFormat(double.parse(accountDetail!
+                                .data!.totalCashNeededForActiveLadders!))
+                            : "NA",
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 15,
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                      width: 15,
+                    ),
+                    Expanded(
+                      child: const Text(
+                        "Cash for new ladder",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        accountDetail != null
+                            ? amountToInrFormat(double.parse(accountDetail!
+                                .data!.totalAvailableCashForNewLadder!))
+                            : "NA",
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 15,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          );
+  }
+
+  Widget addWithdrawFundsBtn() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.all(10.0),
+            margin: EdgeInsets.symmetric(
+                horizontal: MediaQuery.of(context).size.width * 0.2),
+            child: OutlinedButton(
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => const WithdrawalOptionDialogBox(),
+                );
+              },
+              style: OutlinedButton.styleFrom(
+                side: const BorderSide(width: 1.5, color: Colors.blue),
+                backgroundColor: Colors.white,
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.repeat),
+                    Text(
+                      "Withdraw",
+                      style: TextStyle(fontSize: 15),
+                    )
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   Future<void> getTotalCashAvailable() async {
     FundsRestApiService().totalCashAvailable().then((value) {
       totalCashAvailable = value.data!.usrAccuntCashAvailable!;
-
       _updateState();
     });
   }
@@ -132,10 +310,6 @@ class _AddFundsState extends State<AddFunds> {
         ),
       ),
     );
-  }
-
-  String amountToInrFormat(double amount) {
-    return NumberFormat.currency(locale: 'en_IN', symbol: "").format(amount);
   }
 
   String? enterAmountValid(String? value) {
@@ -214,15 +388,23 @@ class _AddFundsState extends State<AddFunds> {
                                   "Total Cash Available ",
                                   style: TextStyle(fontSize: 18),
                                 ),
-                                Text(
-                                  amountToInrFormat(
-                                      double.parse(totalCashAvailable)),
-                                  style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0Xff98d6e9),
-                                  ),
-                                ),
+                                _accountDetailLoading || accountDetail == null
+                                    ? CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      )
+                                    : Text(
+                                        accountDetail != null
+                                            ? amountToInrFormat(double.parse(
+                                                accountDetail
+                                                        ?.data?.totalCash ??
+                                                    "0.0"))
+                                            : "NA",
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold,
+                                          color: Color(0Xff98d6e9),
+                                        ),
+                                      ),
                               ],
                             ),
                             // SizedBox(
@@ -321,6 +503,8 @@ class _AddFundsState extends State<AddFunds> {
                     // const SizedBox(
                     //   height: 0,
                     // ),
+                    accountDetailsWidget(),
+                    addWithdrawFundsBtn(),
                     Container(
                       margin: const EdgeInsets.fromLTRB(20, 20, 0, 0),
                       child: const Text(
@@ -479,6 +663,9 @@ class _AddFundsState extends State<AddFunds> {
                       color: Colors.white60,
                       height: 10,
                     ),
+                    SizedBox(
+                      height: 50,
+                    )
                   ],
                 ),
               ),

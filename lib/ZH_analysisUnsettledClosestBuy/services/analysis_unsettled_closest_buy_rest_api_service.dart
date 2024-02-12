@@ -32,7 +32,8 @@ class AnalysisUnsettledClosestBuyRestApiService {
       } else {
         final userId = await _getUserID;
 
-        var url = Uri.parse("$baseUrl$userId/stock/unsettled-buy?sort=closest");
+        var url = Uri.parse(
+            "$baseUrl$userId/stock/analytic/unsettled-buy?sort=closest");
 
         var payload = jsonEncode(stockData.toJson());
         var response = await http.post(
@@ -45,6 +46,7 @@ class AnalysisUnsettledClosestBuyRestApiService {
         );
 
         if (response.statusCode == 200) {
+          print("jajajajjaja");
           dynamic apiResponse = jsonDecode(response.body);
           return AnalyticsUnsettledClosestBuyTableResponse.fromJson(
               apiResponse);
@@ -69,7 +71,7 @@ class AnalysisUnsettledClosestBuyRestApiService {
         final userId = await _getUserID;
         var payload = json.encode(stockName.toJson());
         var url = Uri.parse(
-            "$baseUrl$userId/stock/analytic-table/unsettled-buy/downloadCSV");
+            "$baseUrl$userId/stock/analytic/unsettled-buy/downloadCSV?sort=closest");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,

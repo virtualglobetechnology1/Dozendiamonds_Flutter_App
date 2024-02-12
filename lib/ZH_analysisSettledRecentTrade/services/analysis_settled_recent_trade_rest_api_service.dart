@@ -67,7 +67,7 @@ class AnalysisSettledRecentTradeRestApiService {
         final userId = await _getUserID;
         var payload = json.encode(stockName.toJson());
         var url = Uri.parse(
-            "$baseUrl$userId/stock/analytic-table/settled-trade/downloadCSV");
+            "$baseUrl$userId/stock/analytic-table/settled-trade/downloadCSV?sort=recent");
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,

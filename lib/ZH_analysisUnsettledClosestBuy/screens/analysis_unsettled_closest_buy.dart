@@ -53,6 +53,7 @@ class _AnalysisUnsettledClosestBuyState
             AnalyticsUnsettledClosestBuyTableRequest(stockName: _selectedStock),
             false)
         .then((value) {
+      print("oannnner${value!.msg!}");
       if (value!.status!) {
         unsettledBuy = value;
         _updateState();
@@ -122,7 +123,6 @@ class _AnalysisUnsettledClosestBuyState
   }
 
   Widget unsettledClosestBuyTableWidget() {
-    print("mat ${unsettledBuy!.data!.isNotEmpty}");
     return Container(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
