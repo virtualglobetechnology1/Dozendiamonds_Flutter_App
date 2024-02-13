@@ -10,7 +10,7 @@ import 'package:dozen_diamond/createLadder/models/requests/ladder_creation_stock
 import 'package:dozen_diamond/createLadder/models/provider_models/stock_ladder_name_model.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_select_stock_provider.dart';
-import 'package:dozen_diamond/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 
 class CreateLadder4 extends StatefulWidget {
   final String? stockName;
@@ -68,7 +68,15 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                       value.stockAndLadderList[value.index]
                                           .clpStockName,
                                       value.stockAndLadderList[value.index]
-                                          .stockLadders![0].ladderName,
+                                                  .stockLadders?.isNotEmpty ??
+                                              false
+                                          ? value
+                                                  .stockAndLadderList[
+                                                      value.index]
+                                                  .stockLadders![0]
+                                                  .ladderName ??
+                                              ""
+                                          : "",
                                       value.index)));
                         }
                       },

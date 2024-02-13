@@ -1,7 +1,7 @@
-import 'package:dozen_diamond/createLadder/models/provider_models/stock_ladder_parameter_values.dart';
 import 'package:flutter/material.dart';
-
+import 'dart:math';
 import '../models/provider_models/stock_ladder_name_model.dart';
+import '../models/ladder_model.dart';
 
 class CreateLadderSelectStockProvider extends ChangeNotifier {
   List<StockLadderNameModel> _stockAndLadderList = [];
@@ -51,6 +51,28 @@ class CreateLadderSelectStockProvider extends ChangeNotifier {
     }
     return 0;
   }
+
+  int get clpInitialBuyQuantity {
+    if (_index >= 0 && _stockAndLadderList.isNotEmpty) {
+      String cashAllocatedString =
+          _stockAndLadderList[_index].clpCashAllocated ?? "0";
+      String initialPurchasePriceString =
+          _stockAndLadderList[_index].clpInitialPurchasePrice ?? "0";
+
+      double cashAllocated = double.tryParse(cashAllocatedString) ?? 0;
+      double initialPurchasePrice =
+          double.tryParse(initialPurchasePriceString) ?? 0;
+
+      if (initialPurchasePrice != 0) {
+        double formulaResult =
+            (cashAllocated / initialPurchasePrice) * (k1 / k2);
+        return formulaResult.floor();
+      }
+    }
+    return 0;
+  }
+
+  // ... (rest of the code remains unchanged)
 
   // int initialBuyQuantity = (_stockAndLadderList[_index].clpCashAllocated/_stockAndLadderList[_index].clpInitialPurchasePrice) *
   String _warningMessage = "";

@@ -7,7 +7,7 @@ import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 
 import './createladder_step4.dart';
 import 'package:flutter/material.dart';
-import 'package:dozen_diamond/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 
 class CreateLadder3 extends StatefulWidget {
   final String? stockName;
@@ -138,7 +138,6 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                     0.30,
                                                 child: TextFormField(
                                                   initialValue: value
-                                                      .stockAndLadderList[0]
                                                       .clpInitialBuyQuantity
                                                       .toString(),
                                                   decoration:

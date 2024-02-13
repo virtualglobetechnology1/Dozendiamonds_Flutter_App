@@ -8,7 +8,7 @@ import 'package:provider/provider.dart';
 
 import './createladder_step3.dart';
 import 'package:flutter/material.dart';
-import 'package:dozen_diamond/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 
 class CreateLadder2 extends StatefulWidget {
   final String? stockName;
