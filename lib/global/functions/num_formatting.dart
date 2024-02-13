@@ -5,12 +5,27 @@ String numToCurrency(dynamic price) {
   return NumberFormat.currency(locale: 'HI', symbol: '₹').format(price);
 }
 
+String? formatUtcToLocalDate(String? utcTime) {
+  DateTime unFormatedUtcTime =
+      new DateFormat("dd/MM/yyyy").parse(utcTime!, true);
+  DateTime formatedUtcTime = DateTime.parse(unFormatedUtcTime.toString());
+  DateFormat outputFormat = DateFormat('dd-MM-yy');
+
+  String localTime =
+      outputFormat.format(formatedUtcTime.toLocal()); // UTC to local time
+  return localTime;
+}
+
 String intToUnits(int units) {
   return NumberFormat('##,##,##,###').format(units);
 }
 
 String numToComma(dynamic price) {
   return NumberFormat.currency(locale: 'HI', symbol: ' ').format(price);
+}
+
+String amountToInrFormat(double amount) {
+  return NumberFormat.currency(locale: 'en_IN', symbol: "₹").format(amount);
 }
 
 class NumberToCurrencyFormatter extends TextInputFormatter {

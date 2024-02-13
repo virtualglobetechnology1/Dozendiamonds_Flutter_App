@@ -1,17 +1,18 @@
-import 'package:dozen_diamond/login/models/login_user_request.dart';
-import 'package:dozen_diamond/screens/mpin_generation_page.dart';
-import 'package:dozen_diamond/screens/mpin_validator_page.dart';
-import 'package:dozen_diamond/login/widgets/background_image.dart';
+import '../../ZG_signupEmail/services/signup_email_rest_api_service.dart';
+import '../../login/models/login_user_request.dart';
+import '../../ZM_mpin/screens/mpin_generation_page.dart';
+import '../../ZM_mpin/screens/mpin_validator_page.dart';
+import '../../login/widgets/background_image.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../models/api_models/verify_email_request.dart';
-import '../services/login_rest_api_service.dart';
-import '../widgets/login_button.dart';
-import '../../widgets/verify_email_dialog.dart';
-import '../widgets/signup_button.dart';
-import 'forgot_password_screen.dart';
+import '../../ZG_signupEmail/models/verify_email_request.dart';
+import '../../login/services/login_rest_api_service.dart';
+import '../../login/widgets/login_button.dart';
+import '../../ZG_signupEmail/widgets/verify_email_dialog.dart';
+import '../../login/widgets/signup_button.dart';
+import '../../login/screens/forgot_password_screen.dart';
 
 class LoginPage extends StatefulWidget {
   final bool forgotMpin;
@@ -50,7 +51,8 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> verifyEmailShootOtp() async {
-    final result = await LoginRestApiService().verifyEmail(VerifyEmailRequest(
+    final result =
+        await SignupEmailRestApiService().verifyEmail(VerifyEmailRequest(
       email: textEditingController.text,
     ));
     if (mounted) {
@@ -264,7 +266,7 @@ class _LoginPageState extends State<LoginPage> {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(7),
                               child: Image.asset(
-                                "lib/assets/logos/dozendiamond_logo.jpeg",
+                                "lib/global/assets/logos/dozendiamond_logo.jpeg",
                                 fit: BoxFit.fill,
                                 errorBuilder: (context, error, stackTrace) {
                                   return Container(

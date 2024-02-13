@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../models/provider_models/stock_ladder_name_model.dart';
+import '../models/stock_ladder_name_model.dart';
 
 class LadderPricesProvider extends ChangeNotifier {
   List<StockLadderNameModel> _stockAndLadderList = [];

@@ -1,26 +1,31 @@
 import 'dart:convert';
-import 'package:dozen_diamond/global/constants/api_constants.dart';
+import '../../Reusableconstantservices/notknown/app_modules.dart';
+import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 
-import '../../models/api_models/verify_email_request.dart';
-import '../../models/api_models/verify_email_response.dart';
-import '../models/forgot_password_request.dart';
-import '../models/forgot_password_response.dart';
-import '../models/login_user_request.dart';
-import '../models/login_user_response.dart';
+import '../../login/models/forgot_password_request.dart';
+import '../../login/models/forgot_password_response.dart';
+import '../../login/models/login_user_request.dart';
+import '../../login/models/login_user_response.dart';
+import '../models/reset_password_link_request.dart';
+import '../models/reset_password_link_response.dart';
 
 class LoginRestApiService {
+  AuthenticationRestApiService authentication = AuthenticationRestApiService();
+  AppModule appModule = AppModule();
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
 
+  Future<String> get _generateToken => authentication.generateToken();
+
   Future<ForgotPasswordResponse?> forgotPassword(
       ForgotPasswordRequest forgotPasswordRequest) async {
     try {
-      var accessToken = "";
-      // await _generateToken();
+      var accessToken = await _generateToken;
       if (accessToken.isEmpty) {
-        // throw Exception(appModule.dataStrings.genericError);
+        throw Exception(appModule.dataStrings.genericError);
       } else {
         var url = Uri.parse("$baseUrl/forgetpassword");
         var payload = json.encode(forgotPasswordRequest.toJson());
@@ -35,27 +40,22 @@ class LoginRestApiService {
     }
   }
 
-  Future<VerifyEmailResponse?> verifyEmail(
-      VerifyEmailRequest verifyEmailRequest) async {
+  Future<ResetPasswordLinkResponse?> resetPasswordLink(
+      ResetPasswordLinkRequest resetPasswordLinkRequest) async {
+    print("zumba${resetPasswordLinkRequest.otp}");
     try {
-      var accessToken = "";
-      // await _generateToken();
+      var accessToken = await _generateToken;
       if (accessToken.isEmpty) {
-        // throw Exception(appModule.dataStrings.genericError);
+        throw Exception(appModule.dataStrings.genericError);
       } else {
-        var url = Uri.parse("$baseUrl/resendotp");
-        var payload = json.encode(verifyEmailRequest.toJson());
-        print("drumsStick1: $payload");
-        var response = await http.post(url, body: payload, headers: {
+        var url =
+            Uri.parse("$baseUrl/resetpassword/${resetPasswordLinkRequest.otp}");
+        var payload = json.encode(resetPasswordLinkRequest.toJson());
+        var response = await http.patch(url, body: payload, headers: {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        print("frametext4:${response.body}");
-        if (response.statusCode == 200) {
-          return VerifyEmailResponse.fromJson(jsonDecode(response.body));
-        } else {
-          return VerifyEmailResponse.fromJson(jsonDecode(response.body));
-        }
+        return ResetPasswordLinkResponse.fromJson(jsonDecode(response.body));
       }
     } catch (e) {
       rethrow;
@@ -65,13 +65,12 @@ class LoginRestApiService {
   Future<LoginUserResponse?> getLoginUser(
       LoginUserRequest getLoginUserRequest) async {
     try {
-      var accessToken = "";
-      // await _generateToken();
+      var accessToken = await _generateToken;
       print("accessToken$accessToken");
       if (accessToken.isEmpty) {
         return LoginUserResponse(
-            // message: appModule.dataStrings.genericError,
-            );
+          message: appModule.dataStrings.genericError,
+        );
       } else {
         var url = Uri.parse("${baseUrl}login/");
         var payload = json.encode(
@@ -80,7 +79,6 @@ class LoginRestApiService {
             "password": getLoginUserRequest.password,
           },
         );
-        print("frmafgsg$payload");
         var response = await http.post(
           url,
           body: payload,
@@ -89,13 +87,10 @@ class LoginRestApiService {
             ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
-        print("objectrestted: ${response.statusCode}");
-        print("object${response.body}");
         dynamic apiResponse = jsonDecode(response.body);
         return LoginUserResponse.fromJson(apiResponse);
       }
     } catch (e) {
-      print("hello world$e");
       return LoginUserResponse(
         data: null,
         message: e.toString(),

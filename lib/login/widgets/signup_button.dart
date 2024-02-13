@@ -1,7 +1,7 @@
-import 'package:dozen_diamond/screens/signup_page.dart';
+import '../../ZL_register/screens/signup_page.dart';
 import 'package:flutter/material.dart';
 
-import '../constants/loginStyleConstants.dart';
+import '../../login/constants/loginStyleConstants.dart';
 
 class SignUpButton extends StatelessWidget {
   const SignUpButton({
