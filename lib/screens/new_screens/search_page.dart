@@ -1,6 +1,6 @@
 import 'package:dozen_diamond/components/helper.dart';
-import 'package:dozen_diamond/createLadderSelectStock/screens/createladderSelectStock.dart';
-import 'package:dozen_diamond/createLadderSelectStock/services/rest_api_service.dart';
+import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
+import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/screens/new_screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';

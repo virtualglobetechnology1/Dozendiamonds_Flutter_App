@@ -1,4 +1,4 @@
-import 'package:dozen_diamond/createLadderSelectStock/services/rest_api_service.dart';
+import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/models/api_models/get_account_details_response.dart';
 import 'package:dozen_diamond/screens/new_screens/search_page.dart';
 import 'package:flutter/material.dart';

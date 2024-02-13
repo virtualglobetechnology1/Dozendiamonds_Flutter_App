@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 import 'Provider/dataProvider.dart';
 import 'Provider/simulationProvider.dart';
 import 'Provider/socketProvider.dart';
-import 'createLadderSelectStock/stateManagement/create_ladder_select_stock_provider.dart';
+import 'createLadder/stateManagement/create_ladder_select_stock_provider.dart';
 import 'login/screens/login_page.dart';
 import 'dart:io';
 
