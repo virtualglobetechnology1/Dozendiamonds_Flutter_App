@@ -1,7 +1,7 @@
+import 'package:dozen_diamond/ZB_accountInfoBar/models/get_account_details_response.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_select_stock_provider.dart';
 import 'package:dozen_diamond/createLadder/widgets/warning_dialog.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
-import 'package:dozen_diamond/models/api_models/get_account_details_response.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 

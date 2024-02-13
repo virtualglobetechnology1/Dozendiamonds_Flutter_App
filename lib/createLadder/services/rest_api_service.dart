@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dozen_diamond/ZB_accountInfoBar/models/get_account_details_response.dart';
 import 'package:dozen_diamond/createLadder/constants/message_constant.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
@@ -8,10 +9,8 @@ import 'package:dozen_diamond/createLadder/models/requests/ladder_creation_param
 import 'package:dozen_diamond/createLadder/models/requests/ladder_creation_stock_list_update_values_request.dart';
 import 'package:dozen_diamond/createLadder/models/reset_creation_stock_list.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
-import 'package:dozen_diamond/models/api_models/get_account_details_response.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../models/api_models/get_user_stock_and_ladder_response.dart';
 import '../constants/http_api_constant.dart';
 
 class RestApiService {
