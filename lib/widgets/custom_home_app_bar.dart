@@ -1,12 +1,11 @@
+import 'package:dozen_diamond/DD_Navigation/widgets/bottom_nav_bar.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/models/get_account_details_response.dart';
+import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
-import 'package:dozen_diamond/models/api_models/get_account_details_response.dart';
-import 'package:dozen_diamond/screens/new_screens/search_page.dart';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-
-import '../Provider/api_data_provider.dart';
-import 'bottom_nav_bar.dart';
 
 class CustomHomePageAppBar extends StatefulWidget {
   final Function leadingAction;
