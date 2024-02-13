@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
-import '../../settings/models/multiple_ladder_support_request.dart';
+import '../models/multiple_ladder_support_request.dart';
 import '../services/settings_rest_api_service.dart';
 
 class MultipleLadderCreation extends StatefulWidget {

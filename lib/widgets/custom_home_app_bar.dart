@@ -41,7 +41,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
     super.initState();
 
     _initPackageInfo();
-    ApiDataProvider().getUserAccountDetails().then((res) {
+    RestApiService().getUserAccountDetails().then((res) {
       setState(() {
         getUserAccountDetails = res;
       });
