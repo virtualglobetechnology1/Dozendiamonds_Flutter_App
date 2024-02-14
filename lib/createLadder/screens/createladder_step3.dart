@@ -137,6 +137,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                         .width *
                                                     0.30,
                                                 child: TextFormField(
+                                                  //initialValue: value.stockAndLadderList[value.index].clpInitialBuyQuantity
                                                   initialValue: value
                                                       .clpInitialBuyQuantity
                                                       .toString(),
@@ -163,10 +164,13 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                     0.30,
                                                 child: TextFormField(
                                                   initialValue: (((value
-                                                      .stockAndLadderList[0]
+                                                      .stockAndLadderList[
+                                                          value.index]
                                                       .clpCashAllocated))),
                                                   onChanged: (onChangedValue) {
-                                                    value.stockAndLadderList[0]
+                                                    value
+                                                            .stockAndLadderList[
+                                                                value.index]
                                                             .clpCashAllocated =
                                                         onChangedValue;
                                                     double? clpCashAllocated =

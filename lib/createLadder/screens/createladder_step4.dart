@@ -58,7 +58,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   actions: [
                     TextButton(
                       onPressed: () {
-                        value.index++;
+                        value.index = value.index + 1;
+                        print("these is the index of the ${value.index}");
                         if (value.index <= value.stockAndLadderList.length) {
                           Navigator.of(context).pushReplacement(
                               MaterialPageRoute(
@@ -246,7 +247,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                       0.30,
                                                   child: TextFormField(
                                                     initialValue: value
-                                                        .stockAndLadderList[0]
+                                                        .stockAndLadderList[
+                                                            value.index]
                                                         .clpStepSize,
                                                     decoration:
                                                         allocatedAmountFieldDecoration(),
@@ -272,7 +274,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                       0.30,
                                                   child: TextFormField(
                                                     initialValue: value
-                                                        .stockAndLadderList[0]
+                                                        .stockAndLadderList[
+                                                            value.index]
                                                         .clpDefaultBuySellQuantity
                                                         .toString(),
                                                     decoration:

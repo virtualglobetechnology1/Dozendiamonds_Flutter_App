@@ -31,6 +31,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
   final FocusNode _minimumPriceFocusNode = FocusNode();
   bool minimumPriceCheck = true;
   bool targetPriceCheck = true;
+  int storingIndex = 0;
 
   void initState() {
     super.initState();
@@ -158,6 +159,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
                           margin: EdgeInsets.only(left: 30.0, right: 20.0),
                           child: Consumer<CreateLadderSelectStockProvider>(
                             builder: (context, value, child) {
+                              storingIndex = value.index;
                               if (value.stockAndLadderList.isEmpty) {
                                 return Center(
                                     child: CircularProgressIndicator());
@@ -178,16 +180,18 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                                 0.30,
                                         child: TextFormField(
                                           initialValue: value
-                                              .stockAndLadderList[0]
+                                              .stockAndLadderList[value.index]
                                               .clpTargetPrice,
                                           onChanged: (onChangeValue) {
-                                            value.stockAndLadderList[0]
+                                            value
+                                                .stockAndLadderList[value.index]
                                                 .clpTargetPrice = onChangeValue;
                                             double? targetPrice =
                                                 double.tryParse(onChangeValue);
                                             double? initialPrice =
                                                 double.tryParse(value
-                                                        .stockAndLadderList[0]
+                                                        .stockAndLadderList[
+                                                            value.index]
                                                         .clpInitialPurchasePrice ??
                                                     '');
 
@@ -243,7 +247,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                                 0.30,
                                         child: TextFormField(
                                           initialValue: value
-                                              .stockAndLadderList[0]
+                                              .stockAndLadderList[value.index]
                                               .clpInitialPurchasePrice,
                                           decoration:
                                               allocatedAmountFieldDecoration(),
@@ -267,17 +271,18 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                                 0.30,
                                         child: TextFormField(
                                           initialValue: value
-                                              .stockAndLadderList[0]
+                                              .stockAndLadderList[value.index]
                                               .clpMinimumPrice,
                                           onChanged: (onChangedValue) {
-                                            value.stockAndLadderList[0]
-                                                    .clpMinimumPrice =
-                                                onChangedValue;
+                                            value
+                                                .stockAndLadderList[value.index]
+                                                .clpMinimumPrice = onChangedValue;
                                             double? minimumPrice =
                                                 double.tryParse(onChangedValue);
                                             double? initialPrice =
                                                 double.tryParse(value
-                                                        .stockAndLadderList[0]
+                                                        .stockAndLadderList[
+                                                            value.index]
                                                         .clpInitialPurchasePrice ??
                                                     '');
 
@@ -357,6 +362,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
                           ),
                           ElevatedButton(
                             onPressed: () {
+                              print("value of storingIndex is $storingIndex");
                               // If the form is valid, display a snackbar. In the real world,
                               // you'd often call a server or save the information in a database.
                               if (!properPricingCheck) {

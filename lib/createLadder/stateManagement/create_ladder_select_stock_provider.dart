@@ -8,7 +8,7 @@ class CreateLadderSelectStockProvider extends ChangeNotifier {
 
   List<StockLadderNameModel> get stockAndLadderList => _stockAndLadderList;
 
-  int _index = -1;
+  int _index = 0;
 
   CreateLadderSelectStockProvider(); // Constructor
 
