@@ -33,7 +33,7 @@ class LoginRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        return ForgotPasswordResponse.fromJson(jsonDecode(response.body));
+        return ForgotPasswordResponse().fromJson(jsonDecode(response.body));
       }
     } catch (e) {
       rethrow;
@@ -55,7 +55,7 @@ class LoginRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        return ResetPasswordLinkResponse.fromJson(jsonDecode(response.body));
+        return ResetPasswordLinkResponse().fromJson(jsonDecode(response.body));
       }
     } catch (e) {
       rethrow;
@@ -88,7 +88,7 @@ class LoginRestApiService {
           },
         );
         dynamic apiResponse = jsonDecode(response.body);
-        return LoginUserResponse.fromJson(apiResponse);
+        return LoginUserResponse().fromJson(apiResponse);
       }
     } catch (e) {
       return LoginUserResponse(

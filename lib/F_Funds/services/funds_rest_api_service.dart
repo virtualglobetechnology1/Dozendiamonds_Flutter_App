@@ -35,7 +35,8 @@ class FundsRestApiService {
         print(
             "Total cash available: ${response.statusCode} \n body: ${response.body}");
         if (response.statusCode == 200) {
-          return TotalCashAvailableResponse.fromJson(jsonDecode(response.body));
+          return TotalCashAvailableResponse()
+              .fromJson(jsonDecode(response.body));
         } else if (response.statusCode == 400) {
           dynamic apiResponse = jsonDecode(response.body);
           return TotalCashAvailableResponse(
@@ -72,7 +73,7 @@ class FundsRestApiService {
 
         if (response.statusCode == 200) {
           final apiResponse = json.decode(response.body);
-          return AddFundsToUserAccountResponse.fromJson(apiResponse);
+          return AddFundsToUserAccountResponse().fromJson(apiResponse);
         } else if (response.statusCode == 400) {
           final apiResponse = json.decode(response.body);
           return AddFundsToUserAccountResponse(
@@ -106,7 +107,7 @@ class FundsRestApiService {
         if (response.statusCode == 200) {
           dynamic apiResponse = jsonDecode(response.body);
           print("Account details: $apiResponse");
-          return AccountDetailResponse.fromJson(apiResponse);
+          return AccountDetailResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {

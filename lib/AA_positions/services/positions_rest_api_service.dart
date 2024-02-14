@@ -33,7 +33,7 @@ class PositionRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return GetAllPositionResponse.fromJson(jsonDecode(response.body));
+          return GetAllPositionResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
@@ -57,7 +57,7 @@ class PositionRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return ClosePositionResponse.fromJson(jsonDecode(response.body));
+          return ClosePositionResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
@@ -81,8 +81,8 @@ class PositionRestApiService {
         print("user position download csv: ${response.statusCode}");
         print("user position download csv: ${response.body}");
         if (response.statusCode == 200) {
-          return UserPositionDownloadCsvResponse.fromJson(
-              jsonDecode(response.body));
+          return UserPositionDownloadCsvResponse()
+              .fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }

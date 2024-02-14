@@ -33,8 +33,8 @@ class SettingRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return MultipleLadderSupportResponse.fromJson(
-              jsonDecode(response.body));
+          return MultipleLadderSupportResponse()
+              .fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
@@ -56,8 +56,8 @@ class SettingRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return GetMultipleLadderSupportResponse.fromJson(
-              jsonDecode(response.body));
+          return GetMultipleLadderSupportResponse()
+              .fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }

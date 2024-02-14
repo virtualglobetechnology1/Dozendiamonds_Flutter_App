@@ -1,4 +1,6 @@
-class CreateLadderRequest {
+import '../../global/models/api_request_response.dart';
+
+class CreateLadderRequest implements ApiRequestResponse {
   String? ladStockName;
   int? ladInitialBuyQuantity;
   double? ladInitialPurchasePrice;
@@ -32,23 +34,25 @@ class CreateLadderRequest {
       this.ladCashGainForInitialPurchase,
       this.ladStepSize});
 
-  CreateLadderRequest.fromJson(Map<String, dynamic> json) {
-    ladStockName = json['lad_stock_name'];
-    ladInitialBuyQuantity = json['lad_initial_buy_quantity'];
-    ladInitialPurchasePrice = json['lad_initial_purchase_price'];
-    ladTargetPrice = json['lad_target_price'];
-    ladDefaultBuySellQuantity = json['lad_default_buy_sell_quantity'];
-    ladMinimumPrice = json['lad_minimum_price'];
-    ladMarketOrder = json['lad_market_order'];
-    ladCashNeeded = json['lad_cash_needed'];
-    ladMaxPurchaseCashGain = json['lad_max_purchase_cash_gain'];
-    ladAvailableCash = json['lad_available_cash'];
-    ladStocksBoughtAfterInitalPurchase =
-        json['lad_stocks_bought_after_inital_purchase'];
-    ladCashGainForNewStock = json['lad_cash_gain_for_new_stock'];
-    ladCashGainForAllStock = json['lad_cash_gain_for_all_stock'];
-    ladCashGainForInitialPurchase = json['lad_cash_gain_for_initial_purchase'];
-    ladStepSize = json['lad_step_size'];
+  CreateLadderRequest fromJson(Map<String, dynamic> json) {
+    return CreateLadderRequest(
+        ladStockName: json['lad_stock_name'],
+        ladInitialBuyQuantity: json['lad_initial_buy_quantity'],
+        ladInitialPurchasePrice: json['lad_initial_purchase_price'],
+        ladTargetPrice: json['lad_target_price'],
+        ladDefaultBuySellQuantity: json['lad_default_buy_sell_quantity'],
+        ladMinimumPrice: json['lad_minimum_price'],
+        ladMarketOrder: json['lad_market_order'],
+        ladCashNeeded: json['lad_cash_needed'],
+        ladMaxPurchaseCashGain: json['lad_max_purchase_cash_gain'],
+        ladAvailableCash: json['lad_available_cash'],
+        ladStocksBoughtAfterInitalPurchase:
+            json['lad_stocks_bought_after_inital_purchase'],
+        ladCashGainForNewStock: json['lad_cash_gain_for_new_stock'],
+        ladCashGainForAllStock: json['lad_cash_gain_for_all_stock'],
+        ladCashGainForInitialPurchase:
+            json['lad_cash_gain_for_initial_purchase'],
+        ladStepSize: json['lad_step_size']);
   }
 
   Map<String, dynamic> toJson() {

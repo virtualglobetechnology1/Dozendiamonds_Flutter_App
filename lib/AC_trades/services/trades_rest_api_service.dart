@@ -41,8 +41,8 @@ class TradesRestApiService {
         print("dusktiol: ${response.statusCode}");
         print("dawnm: ${response.body}");
         if (response.statusCode == 200) {
-          return GetAllExecutedTradeListResponse.fromJson(
-              jsonDecode(response.body));
+          return GetAllExecutedTradeListResponse()
+              .fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
@@ -68,8 +68,8 @@ class TradesRestApiService {
         print(
             "Total position after trade action: ${response.statusCode} \n body: ${response.body}");
         if (response.statusCode == 200) {
-          return TotalPositionTradeActionResponse.fromJson(
-              jsonDecode(response.body));
+          return TotalPositionTradeActionResponse()
+              .fromJson(jsonDecode(response.body));
         } else if (response.statusCode == 400) {
           dynamic apiResponse = jsonDecode(response.body);
           return TotalPositionTradeActionResponse(
@@ -106,7 +106,7 @@ class TradesRestApiService {
 
         if (response.statusCode == 200) {
           final apiResponse = json.decode(response.body);
-          return CloseTradeResponse.fromJson(apiResponse);
+          return CloseTradeResponse().fromJson(apiResponse);
         } else if (response.statusCode == 400) {
           final apiResponse = json.decode(response.body);
           return CloseTradeResponse(status: false, msg: apiResponse["msg"]);
@@ -133,9 +133,9 @@ class TradesRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return ReduceTradeResponse.fromJson(jsonDecode(response.body));
+          return ReduceTradeResponse().fromJson(jsonDecode(response.body));
         } else if (response.statusCode == 400) {
-          return ReduceTradeResponse.fromJson(jsonDecode(response.body));
+          return ReduceTradeResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
@@ -159,9 +159,9 @@ class TradesRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return ReplicateTradeResponse.fromJson(jsonDecode(response.body));
+          return ReplicateTradeResponse().fromJson(jsonDecode(response.body));
         } else if (response.statusCode == 400) {
-          return ReplicateTradeResponse.fromJson(jsonDecode(response.body));
+          return ReplicateTradeResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
@@ -183,8 +183,8 @@ class TradesRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return UserTradeDownloadCsvResponse.fromJson(
-              jsonDecode(response.body));
+          return UserTradeDownloadCsvResponse()
+              .fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }

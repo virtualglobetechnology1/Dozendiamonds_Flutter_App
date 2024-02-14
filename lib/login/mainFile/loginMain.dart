@@ -48,46 +48,35 @@ class _LoginMainState extends State<LoginMain> {
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider.value(value: DataProvider()),
-        ChangeNotifierProvider.value(value: BuySellProvider()),
-        ChangeNotifierProvider.value(value: SocketProvider()),
-        // ChangeNotifierProvider.value(value: SimulationProvider()),
-        ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
-        ChangeNotifierProvider.value(value: GLobalStateProvider()),
-        ChangeNotifierProvider.value(value: CreateLadderSelectStockProvider()),
-      ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'Flutter LoginPage',
-        theme: ThemeData(
-          scaffoldBackgroundColor: const Color(0xFF15181F),
-          textTheme: const TextTheme(
-            displayLarge: appTextStyle,
-            displayMedium: appTextStyle,
-            displaySmall: appTextStyle,
-            headlineLarge: appTextStyle,
-            headlineMedium: appTextStyle,
-            headlineSmall: appTextStyle,
-            titleLarge: appTextStyle,
-            titleMedium: appTextStyle,
-            titleSmall: appTextStyle,
-            bodyLarge: appTextStyle,
-            bodyMedium: appTextStyle,
-            bodySmall: appTextStyle,
-            labelLarge: appTextStyle,
-            labelMedium: appTextStyle,
-            labelSmall: appTextStyle,
-          ),
-          primarySwatch: Colors.blue,
-          visualDensity: VisualDensity.adaptivePlatformDensity,
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Flutter LoginPage',
+      theme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFF15181F),
+        textTheme: const TextTheme(
+          displayLarge: appTextStyle,
+          displayMedium: appTextStyle,
+          displaySmall: appTextStyle,
+          headlineLarge: appTextStyle,
+          headlineMedium: appTextStyle,
+          headlineSmall: appTextStyle,
+          titleLarge: appTextStyle,
+          titleMedium: appTextStyle,
+          titleSmall: appTextStyle,
+          bodyLarge: appTextStyle,
+          bodyMedium: appTextStyle,
+          bodySmall: appTextStyle,
+          labelLarge: appTextStyle,
+          labelMedium: appTextStyle,
+          labelSmall: appTextStyle,
         ),
-        routes: {
-          "/": (context) => MainPage(),
-        },
-        // home: const LoginPage(),
+        primarySwatch: Colors.blue,
+        visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
+      routes: {
+        "/": (context) => LoginPage(),
+      },
+      // home: const LoginPage(),
     );
   }
 }

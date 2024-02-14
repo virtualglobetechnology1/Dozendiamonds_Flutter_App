@@ -47,7 +47,7 @@ class SearchRestApiService {
           },
         );
         final apiResponse = json.decode(response.body);
-        return AddUserStocksDraftResponse.fromJson(apiResponse);
+        return AddUserStocksDraftResponse().fromJson(apiResponse);
       }
     } catch (e) {
       return null;
@@ -76,7 +76,7 @@ class SearchRestApiService {
           List apiResponse = json.decode(response.body);
           for (var i = 0; i < apiResponse.length; i++) {
             userStocksDraftList
-                .add(GetUserStockDraftResponse.fromJson(apiResponse[i]));
+                .add(GetUserStockDraftResponse().fromJson(apiResponse[i]));
           }
           return userStocksDraftList;
         }
@@ -110,10 +110,10 @@ class SearchRestApiService {
 
         if (response.statusCode == 200) {
           final apiResponse = json.decode(response.body);
-          return DeleteUserStocksDraftResponse.fromJson(apiResponse);
+          return DeleteUserStocksDraftResponse().fromJson(apiResponse);
         } else if (response.statusCode == 400) {
           final apiResponse = json.decode(response.body);
-          return DeleteUserStocksDraftResponse.fromJson(apiResponse);
+          return DeleteUserStocksDraftResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {
@@ -139,8 +139,8 @@ class SearchRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
 
-        return GetSearchingStocksByNameResponse.fromJson(
-            jsonDecode(response.body));
+        return GetSearchingStocksByNameResponse()
+            .fromJson(jsonDecode(response.body));
       }
     } catch (e) {
       rethrow;
@@ -210,7 +210,7 @@ class SearchRestApiService {
           List apiResponse = json.decode(response.body);
           for (var i = 0; i < apiResponse.length; i++) {
             sectorList
-                .add(GetSectorWiseStockListResponse.fromJson(apiResponse[i]));
+                .add(GetSectorWiseStockListResponse().fromJson(apiResponse[i]));
           }
           return sectorList;
         }

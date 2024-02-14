@@ -1,4 +1,6 @@
-class UpdateLadderRequest {
+import '../../global/models/api_request_response.dart';
+
+class UpdateLadderRequest implements ApiRequestResponse {
   int? ladId;
   double? ladMinimumPrice;
   String? ladStatus;
@@ -41,29 +43,33 @@ class UpdateLadderRequest {
     this.ladMarketOrder,
   });
 
-  UpdateLadderRequest.fromJson(Map<String, dynamic> json) {
-    ladId = json['lad_id'];
-    ladMinimumPrice = json['lad_minimum_price'];
-    ladStatus = json['lad_status'];
-    ladInitialBuyQuantity = json['lad_initial_buy_quantity'];
-    ladInitialPurchasePrice = json['lad_initial_purchase_price'];
-    ladTargetPrice = json['lad_target_price'];
-    ladDefaultBuySellQuantity = json['lad_default_buy_sell_quantity'];
-    ladStockName = json['lad_stock_name'];
-    ladLadderName = json['lad_ladder_name'];
-    ladCashNeeded = json['lad_cash'];
-    ladReinvestProfit = json['lad_reinvest_profit'];
-    ladMarketOrder = json['lad_market_order'];
-    ladMaxPurchaseCashGain = json['lad_max_purchase_cost'];
-    ladAvailableCash = json['lad_allowcated_cash'];
-    ladStocksBoughtAfterInitalPurchase =
-        json['lad_stocks_bought_after_inital_purchase'];
-    ladCashGainForNewStock = json['lad_cost_for_new_stock'];
-    ladCashGainForAllStock = json['lad_cash_gain_for_all_stock'];
-    ladStepSize = json['lad_step_size'];
-    ladCashGainForInitialPurchase = json['lad_initial_purchase_cost'];
+  @override
+  UpdateLadderRequest fromJson(Map<String, dynamic> json) {
+    return UpdateLadderRequest(
+      ladId: json['lad_id'],
+      ladMinimumPrice: json['lad_minimum_price'],
+      ladStatus: json['lad_status'],
+      ladInitialBuyQuantity: json['lad_initial_buy_quantity'],
+      ladInitialPurchasePrice: json['lad_initial_purchase_price'],
+      ladTargetPrice: json['lad_target_price'],
+      ladDefaultBuySellQuantity: json['lad_default_buy_sell_quantity'],
+      ladStockName: json['lad_stock_name'],
+      ladLadderName: json['lad_ladder_name'],
+      ladCashNeeded: json['lad_cash'],
+      ladReinvestProfit: json['lad_reinvest_profit'],
+      ladMarketOrder: json['lad_market_order'],
+      ladMaxPurchaseCashGain: json['lad_max_purchase_cost'],
+      ladAvailableCash: json['lad_allowcated_cash'],
+      ladStocksBoughtAfterInitalPurchase:
+          json['lad_stocks_bought_after_inital_purchase'],
+      ladCashGainForNewStock: json['lad_cost_for_new_stock'],
+      ladCashGainForAllStock: json['lad_cash_gain_for_all_stock'],
+      ladStepSize: json['lad_step_size'],
+      ladCashGainForInitialPurchase: json['lad_initial_purchase_cost'],
+    );
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['lad_id'] = ladId;

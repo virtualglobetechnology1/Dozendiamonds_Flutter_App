@@ -33,8 +33,8 @@ class OrdersRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return GetAllStockOrderListResponse.fromJson(
-              jsonDecode(response.body));
+          return GetAllStockOrderListResponse()
+              .fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
@@ -59,7 +59,7 @@ class OrdersRestApiService {
         print(
             "close order status: ${response.statusCode} \n body: ${response.body}");
         if (response.statusCode == 200) {
-          return CloseOrderResponse.fromJson(jsonDecode(response.body));
+          return CloseOrderResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
@@ -83,8 +83,8 @@ class OrdersRestApiService {
         print("user order download csv: ${response.statusCode}");
         print("user order download csv: ${response.body}");
         if (response.statusCode == 200) {
-          return UserOrderDownloadCsvResponse.fromJson(
-              jsonDecode(response.body));
+          return UserOrderDownloadCsvResponse()
+              .fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }

@@ -1,16 +1,21 @@
-class ResetPasswordLinkResponse {
+import '../../global/models/api_request_response.dart';
+
+class ResetPasswordLinkResponse implements ApiRequestResponse {
   Data? data;
   bool? error;
   String? msg;
 
   ResetPasswordLinkResponse({this.data, this.error, this.msg});
 
-  ResetPasswordLinkResponse.fromJson(Map<String, dynamic> json) {
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+  @override
+  ResetPasswordLinkResponse fromJson(Map<String, dynamic> json) {
+    data = json['data'] != null ? new Data().fromJson(json['data']) : null;
     error = json['error'];
     msg = json['msg'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     if (this.data != null) {
@@ -22,7 +27,7 @@ class ResetPasswordLinkResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   int? regId;
   String? regUsername;
   String? regEmail;
@@ -56,7 +61,8 @@ class Data {
       this.regOtp,
       this.regEmailVerify});
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     regId = json['reg_id'];
     regUsername = json['reg_username'];
     regEmail = json['reg_email'];
@@ -72,8 +78,10 @@ class Data {
     regPassResetTokenExp = json['reg_pass_reset_token_exp'];
     regOtp = json['reg_otp'];
     regEmailVerify = json['reg_email_verify'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['reg_id'] = this.regId;

@@ -7,7 +7,7 @@
         {
             "name": "dozen_diamonds",
             "request": "launch",
-            "program": "lib/ZZZZ_main/mainFile/main.dart",
+            "program": "lib/login/mainFile/loginMain.dart",
             "type": "dart"
         },
         {
