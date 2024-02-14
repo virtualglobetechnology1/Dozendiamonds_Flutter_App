@@ -104,6 +104,18 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
+  Future<void> _resetCreationStockList() async {
+    await SearchRestApiService().resetCreationStockList().then((value) {
+      if (value.status!) {
+        print(value.msg);
+        Navigator.of(context).push(
+            MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
+      } else {
+        print("Error: ${value.msg}");
+      }
+    });
+  }
+
   Future<void> _sectorWiseStock() async {
     Future.delayed(Duration(seconds: 60), () {
       SearchRestApiService().getSectorWiseStockList().then((res) {
@@ -1031,14 +1043,15 @@ class _SearchPageState extends State<SearchPage> {
                         alignment: Alignment.centerLeft,
                         child: ElevatedButton(
                             onPressed: () async {
-                              Navigator.of(context).push(MaterialPageRoute(
-                                builder: (context) => CreateLadderSelectStock(),
-                                // BottomNavigationbar(
-                                //   enableBackButton: false,
-                                //   enableMenuButton: true,
-                                //   switchIndex: 1,
-                                // ),
-                              ));
+                              _resetCreationStockList();
+                              // Navigator.of(context).push(MaterialPageRoute(
+                              //   builder: (context) => CreateLadderSelectStock(),
+                              //   // BottomNavigationbar(
+                              //   //   enableBackButton: false,
+                              //   //   enableMenuButton: true,
+                              //   //   switchIndex: 1,
+                              //   // ),
+                              // ));
                               // Navigator.of(context).pop();
                             },
                             style: ElevatedButton.styleFrom(

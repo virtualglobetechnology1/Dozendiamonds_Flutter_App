@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:dozen_diamond/createLadder/models/reset_creation_stock_list.dart';
+
 import '../../Reusableconstantservices/notknown/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
@@ -219,5 +221,27 @@ class SearchRestApiService {
       return [];
     }
     return null;
+  }
+
+  Future<ResetCreationStockList> resetCreationStockList() async {
+    try {
+      var accessToken = await _generateToken;
+      if (accessToken.isEmpty) {
+        return ResetCreationStockList();
+      } else {
+        final userId = await _getUserID;
+        var url = Uri.parse("$baseUrl$userId/ladder-creation-all-stock/reset");
+        var response = await http.put(url, headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        });
+        if (response.statusCode == 200) {
+          return ResetCreationStockList.fromJson(jsonDecode(response.body));
+        }
+        return ResetCreationStockList();
+      }
+    } catch (e) {
+      rethrow;
+    }
   }
 }
