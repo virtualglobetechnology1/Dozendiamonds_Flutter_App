@@ -31,7 +31,7 @@ class SimulateRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        return SimulateStockReponse.fromJson(jsonDecode(response.body));
+        return SimulateStockReponse().fromJson(jsonDecode(response.body));
       }
     } catch (e) {
       rethrow;

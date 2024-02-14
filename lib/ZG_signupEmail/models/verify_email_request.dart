@@ -1,12 +1,17 @@
-class VerifyEmailRequest {
+import 'package:dozen_diamond/global/models/api_request_response.dart';
+
+class VerifyEmailRequest implements ApiRequestResponse {
   String? email;
 
   VerifyEmailRequest({this.email});
 
-  VerifyEmailRequest.fromJson(Map<String, dynamic> json) {
+  @override
+  VerifyEmailRequest fromJson(Map<String, dynamic> json) {
     email = json['email'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['email'] = email;

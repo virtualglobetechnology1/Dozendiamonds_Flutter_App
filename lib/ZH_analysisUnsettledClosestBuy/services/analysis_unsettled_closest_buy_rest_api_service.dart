@@ -48,8 +48,8 @@ class AnalysisUnsettledClosestBuyRestApiService {
         if (response.statusCode == 200) {
           print("jajajajjaja");
           dynamic apiResponse = jsonDecode(response.body);
-          return AnalyticsUnsettledClosestBuyTableResponse.fromJson(
-              apiResponse);
+          return AnalyticsUnsettledClosestBuyTableResponse()
+              .fromJson(apiResponse);
         } else {
           return AnalyticsUnsettledClosestBuyTableResponse(
               data: [], msg: "No data found", status: false);
@@ -78,11 +78,11 @@ class AnalysisUnsettledClosestBuyRestApiService {
         });
 
         if (response.statusCode == 200) {
-          return UnsettledClosestBuyCsvResponse.fromJson(
-              jsonDecode(response.body));
+          return UnsettledClosestBuyCsvResponse()
+              .fromJson(jsonDecode(response.body));
         } else if (response.statusCode == 400) {
-          return UnsettledClosestBuyCsvResponse.fromJson(
-              jsonDecode(response.body));
+          return UnsettledClosestBuyCsvResponse()
+              .fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }

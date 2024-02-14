@@ -36,7 +36,7 @@ class AnalysisProfitVsPriceRestApiService {
         if (response.statusCode == 200) {
           var apiResponse = json.decode(response.body);
           if (apiResponse['status']) {
-            return AnalyticsProfitVsPriceGraphResponse.fromJson(apiResponse);
+            return AnalyticsProfitVsPriceGraphResponse().fromJson(apiResponse);
           } else {
             return AnalyticsProfitVsPriceGraphResponse(
                 data: [],
@@ -76,7 +76,7 @@ class AnalysisProfitVsPriceRestApiService {
         if (response.statusCode == 200) {
           dynamic apiResponse = jsonDecode(response.body);
           print("Profit vs price csv response: $apiResponse");
-          return ProfitVsPriceAnalyticsCsvResponse.fromJson(apiResponse);
+          return ProfitVsPriceAnalyticsCsvResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {

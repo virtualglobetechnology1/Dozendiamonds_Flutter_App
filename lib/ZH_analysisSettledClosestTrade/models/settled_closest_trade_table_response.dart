@@ -1,4 +1,6 @@
-class SettledClosestTradeTableResponse {
+import 'package:dozen_diamond/global/models/api_request_response.dart';
+
+class SettledClosestTradeTableResponse implements ApiRequestResponse {
   List<Data>? data;
   String? totalProfit;
   String? msg;
@@ -7,20 +9,23 @@ class SettledClosestTradeTableResponse {
   SettledClosestTradeTableResponse(
       {this.data, this.totalProfit, this.msg, this.status});
 
-  SettledClosestTradeTableResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  SettledClosestTradeTableResponse fromJson(Map<String, dynamic> json) {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(new Data().fromJson(v));
       });
     }
     totalProfit = json['total_profit'];
     msg = json['msg'];
     status = json['status'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -31,7 +36,7 @@ class SettledClosestTradeTableResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   int? tradeNumber;
   String? purchasePrice;
   String? salePrice;
@@ -49,7 +54,8 @@ class Data {
       this.profit,
       this.purchaseDate});
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     tradeNumber = json['trade_number'];
     purchasePrice = json['purchase_price'];
     salePrice = json['sale_price'];
@@ -57,10 +63,12 @@ class Data {
     type = json['type'];
     profit = json['profit'];
     purchaseDate = json['purchase_date'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['trade_number'] = this.tradeNumber;
     data['purchase_price'] = this.purchasePrice;
     data['sale_price'] = this.salePrice;

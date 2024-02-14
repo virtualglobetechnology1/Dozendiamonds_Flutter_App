@@ -1,11 +1,14 @@
-class GetTradesResponse {
+import 'package:dozen_diamond/global/models/api_request_response.dart';
+
+class GetTradesResponse implements ApiRequestResponse {
   List<TradesData>? data;
   bool? status;
   String? msg;
 
   GetTradesResponse({this.data, this.status, this.msg});
 
-  GetTradesResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  GetTradesResponse fromJson(Map<String, dynamic> json) {
     if (json['data'] != null) {
       data = <TradesData>[];
       json['data'].forEach((v) {
@@ -14,8 +17,10 @@ class GetTradesResponse {
     }
     status = json['status'];
     msg = json['msg'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     if (this.data != null) {

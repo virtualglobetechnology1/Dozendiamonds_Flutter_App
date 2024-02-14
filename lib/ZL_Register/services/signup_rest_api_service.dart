@@ -37,7 +37,7 @@ class SignupRestApiService {
         );
 
         dynamic apiResponse = jsonDecode(response.body);
-        return RegisterUserResponse.fromJson(apiResponse);
+        return RegisterUserResponse().fromJson(apiResponse);
       }
     } catch (e) {
       return RegisterUserResponse(

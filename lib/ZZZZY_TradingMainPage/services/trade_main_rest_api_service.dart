@@ -41,7 +41,7 @@ class TradeMainRestApiService {
 
         if (response.statusCode == 200) {
           dynamic apiResponse = jsonDecode(response.body);
-          return ActiveLadderListResponse.fromJson(apiResponse);
+          return ActiveLadderListResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {
@@ -63,7 +63,7 @@ class TradeMainRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return GetStartTradingResponse.fromJson(json.decode(response.body));
+          return GetStartTradingResponse().fromJson(json.decode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
@@ -86,7 +86,8 @@ class TradeMainRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return ActivateAllLadderResponse.fromJson(jsonDecode(response.body));
+          return ActivateAllLadderResponse()
+              .fromJson(jsonDecode(response.body));
         } else {
           return ActivateAllLadderResponse(
               msg: "Something went wrong", status: false);
@@ -111,7 +112,7 @@ class TradeMainRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return ActivityCsvResponse.fromJson(jsonDecode(response.body));
+          return ActivityCsvResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
@@ -135,7 +136,7 @@ class TradeMainRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         print("tukhomseshhar: ${response.body}");
-        return StartTradingResponse.fromJson(jsonDecode(response.body));
+        return StartTradingResponse().fromJson(jsonDecode(response.body));
       }
     } catch (e) {
       rethrow;

@@ -48,7 +48,7 @@ class MpinRestApiService {
         print("response.body${response.body}");
         if (response.statusCode == 200) {
           dynamic apiResponse = jsonDecode(response.body);
-          return GetMpinResponse.fromJson(apiResponse);
+          return GetMpinResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {
@@ -85,7 +85,7 @@ class MpinRestApiService {
         );
         if (response.statusCode == 200) {
           dynamic apiResponse = jsonDecode(response.body);
-          return GetValidateMpinResponse.fromJson(apiResponse);
+          return GetValidateMpinResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {

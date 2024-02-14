@@ -1,4 +1,6 @@
-class RegisterUserRequest {
+import 'package:dozen_diamond/global/models/api_request_response.dart';
+
+class RegisterUserRequest implements ApiRequestResponse {
   String? firstName;
   String? lastName;
   String? password;
@@ -15,15 +17,18 @@ class RegisterUserRequest {
     this.confirmPassword,
   });
 
-  RegisterUserRequest.fromJson(Map<String, dynamic> json) {
+  @override
+  RegisterUserRequest fromJson(Map<String, dynamic> json) {
     firstName = json['firstName'];
     lastName = json['lastName'];
     password = json['password'];
     confirmPassword = json['confirmPassword'];
     emailId = json['emailId'];
     mobileNo = json['mobileNo'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['firstName'] = firstName;
