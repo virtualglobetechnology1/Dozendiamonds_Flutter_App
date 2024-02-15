@@ -471,8 +471,8 @@ class _LoginPageState extends State<LoginPage> {
                                 SizedBox(
                                   height: 50,
                                 ),
-                                const Text(
-                                  "All right reserved\nCopyright @2023",
+                                Text(
+                                  "All right reserved\nCopyright @${DateTime.now().year}",
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 16,
