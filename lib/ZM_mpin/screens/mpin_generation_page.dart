@@ -146,111 +146,134 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
         const BackgroundImage(),
         Scaffold(
           backgroundColor: Colors.transparent,
-          body: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Consumer<AppDetailsProvider>(
-                      builder: (context, value, child) {
-                        return Container(
-                            margin: EdgeInsets.only(left: 20, top: 45),
-                            child: Text("v ${value.packageInfo.version}"));
-                      },
-                    )
-                  ],
-                ),
-                Center(
-                  child: SizedBox(
-                    width: 280,
-                    height: 150,
-                    child: Image.asset(
-                      "lib/global/assets/logos/dozendiamond_logo.jpeg",
-                      fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          color: Colors.amber,
-                          alignment: Alignment.center,
-                          child: const Text(
-                            'Whoops!',
-                            style: TextStyle(fontSize: 30),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          body: Stack(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Consumer<AppDetailsProvider>(
+                    builder: (context, value, child) {
+                      return Container(
+                          margin: EdgeInsets.only(right: 20, top: 65),
+                          child: Text("v ${value.packageInfo.version}"));
+                    },
+                  )
+                ],
+              ),
+              Center(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        "Generate 6-digit M-pin",
-                        style: TextStyle(
-                            fontSize: 26, fontWeight: FontWeight.bold),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Consumer<AppDetailsProvider>(
+                            builder: (context, value, child) {
+                              return Container(
+                                  margin: EdgeInsets.only(left: 20, top: 45),
+                                  child:
+                                      Text("v ${value.packageInfo.version}"));
+                            },
+                          )
+                        ],
                       ),
-                      InkWell(
-                        child: Icon(
-                          _isObscure ? Icons.visibility : Icons.visibility_off,
-                          color: Colors.white,
+                      Center(
+                        child: SizedBox(
+                          width: 280,
+                          height: 150,
+                          child: Image.asset(
+                            "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                color: Colors.amber,
+                                alignment: Alignment.center,
+                                child: const Text(
+                                  'Whoops!',
+                                  style: TextStyle(fontSize: 30),
+                                ),
+                              );
+                            },
+                          ),
                         ),
-                        onTap: () {
-                          setState(() {
-                            _isObscure = !_isObscure;
-                          });
-                        },
-                      )
+                      ),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Text(
+                              "Generate 6-digit M-pin",
+                              style: TextStyle(
+                                  fontSize: 26, fontWeight: FontWeight.bold),
+                            ),
+                            InkWell(
+                              child: Icon(
+                                _isObscure
+                                    ? Icons.visibility
+                                    : Icons.visibility_off,
+                                color: Colors.white,
+                              ),
+                              onTap: () {
+                                setState(() {
+                                  _isObscure = !_isObscure;
+                                });
+                              },
+                            )
+                          ],
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 40,
+                      ),
+                      Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
+                        child: PinCodeTextField(
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly
+                          ],
+                          length: 6,
+                          obscureText: _isObscure,
+                          obscuringCharacter: "*",
+                          animationType: AnimationType.fade,
+                          pinTheme: PinTheme(
+                            shape: PinCodeFieldShape.box,
+                            activeColor: Colors.blue,
+                            activeFillColor: Colors.blue,
+                            disabledColor: Colors.white,
+                            errorBorderColor: Colors.white,
+                            inactiveColor: Colors.white,
+                            inactiveFillColor: Colors.white,
+                            selectedColor: Colors.white,
+                            selectedFillColor: Colors.white,
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          animationDuration: const Duration(milliseconds: 300),
+                          controller: textEditingController,
+                          onCompleted: (v) async {
+                            confirmGenerateMPinDialog();
+                          },
+                          onChanged: (value) {
+                            print(value);
+                          },
+                          beforeTextPaste: (text) {
+                            print("Allowing to paste $text");
+                            return true;
+                          },
+                          appContext: context,
+                        ),
+                      ),
                     ],
                   ),
                 ),
-                const SizedBox(
-                  height: 40,
-                ),
-                Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 20),
-                  child: PinCodeTextField(
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    length: 6,
-                    obscureText: _isObscure,
-                    obscuringCharacter: "*",
-                    animationType: AnimationType.fade,
-                    pinTheme: PinTheme(
-                      shape: PinCodeFieldShape.box,
-                      activeColor: Colors.blue,
-                      activeFillColor: Colors.blue,
-                      disabledColor: Colors.white,
-                      errorBorderColor: Colors.white,
-                      inactiveColor: Colors.white,
-                      inactiveFillColor: Colors.white,
-                      selectedColor: Colors.white,
-                      selectedFillColor: Colors.white,
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    animationDuration: const Duration(milliseconds: 300),
-                    controller: textEditingController,
-                    onCompleted: (v) async {
-                      confirmGenerateMPinDialog();
-                    },
-                    onChanged: (value) {
-                      print(value);
-                    },
-                    beforeTextPaste: (text) {
-                      print("Allowing to paste $text");
-                      return true;
-                    },
-                    appContext: context,
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ],

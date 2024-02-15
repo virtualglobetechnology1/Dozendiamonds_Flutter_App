@@ -120,7 +120,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
                   Consumer<AppDetailsProvider>(
                     builder: (context, value, child) {
                       return Container(
-                          margin: EdgeInsets.only(left: 20, top: 45),
+                          margin: EdgeInsets.only(right: 20, top: 65),
                           child: Text("v ${value.packageInfo.version}"));
                     },
                   )
