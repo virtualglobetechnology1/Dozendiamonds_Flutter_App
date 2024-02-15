@@ -1,16 +1,16 @@
 import '../../AB_ladder/constants/ladder_data.dart';
-import '../../AB_ladder/models/create_ladder_request.dart';
-import '../../AB_ladder/models/update_ladder_request.dart';
+import '../models/create_ladder_request.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
-import '../../AB_ladder/models/delete_ladder_request.dart';
+import '../models/delete_ladder_request.dart';
 import '../../AB_ladder/models/ladder_list_model.dart';
 import '../../AB_ladder/widgets/line_chart_sample4.dart';
 import '../../AB_ladder/widgets/stockladder1.dart';
+import '../models/update_ladder_request.dart';
 import '../services/ladder_rest_api_service.dart';
 
 class CurrentStepSize {

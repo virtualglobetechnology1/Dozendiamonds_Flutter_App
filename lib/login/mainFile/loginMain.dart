@@ -9,8 +9,6 @@ import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
 import '../../ZI_search/stateManagement/socketProvider.dart';
 import '../../ZZZZY_tradingMainPage/screens/main_page.dart';
 import '../../ZZZZY_tradingMainPage/stateManagement/global_state_provider.dart';
-import '../../createLadder/stateManagement/create_ladder_select_stock_provider.dart';
-import '../screens/login_page.dart';
 
 const appTextStyle =
     TextStyle(color: Colors.white, fontFamily: "Roboto_Condensed");
@@ -48,27 +46,39 @@ class _LoginMainState extends State<LoginMain> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Flutter LoginPage',
-      theme: ThemeData(
-        scaffoldBackgroundColor: const Color(0xFF15181F),
-        textTheme: const TextTheme(
-          displayLarge: appTextStyle,
-          displayMedium: appTextStyle,
-          displaySmall: appTextStyle,
-          headlineLarge: appTextStyle,
-          headlineMedium: appTextStyle,
-          headlineSmall: appTextStyle,
-          titleLarge: appTextStyle,
-          titleMedium: appTextStyle,
-          titleSmall: appTextStyle,
-          bodyLarge: appTextStyle,
-          bodyMedium: appTextStyle,
-          bodySmall: appTextStyle,
-          labelLarge: appTextStyle,
-          labelMedium: appTextStyle,
-          labelSmall: appTextStyle,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: DataProvider()),
+        ChangeNotifierProvider.value(value: BuySellProvider()),
+        ChangeNotifierProvider.value(value: SocketProvider()),
+        // ChangeNotifierProvider.value(value: SimulationProvider()),
+        ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
+        ChangeNotifierProvider.value(value: GLobalStateProvider()),
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Flutter LoginPage',
+        theme: ThemeData(
+          scaffoldBackgroundColor: const Color(0xFF15181F),
+          textTheme: const TextTheme(
+            displayLarge: appTextStyle,
+            displayMedium: appTextStyle,
+            displaySmall: appTextStyle,
+            headlineLarge: appTextStyle,
+            headlineMedium: appTextStyle,
+            headlineSmall: appTextStyle,
+            titleLarge: appTextStyle,
+            titleMedium: appTextStyle,
+            titleSmall: appTextStyle,
+            bodyLarge: appTextStyle,
+            bodyMedium: appTextStyle,
+            bodySmall: appTextStyle,
+            labelLarge: appTextStyle,
+            labelMedium: appTextStyle,
+            labelSmall: appTextStyle,
+          ),
+          primarySwatch: Colors.blue,
+          visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
         primarySwatch: Colors.blue,
         visualDensity: VisualDensity.adaptivePlatformDensity,

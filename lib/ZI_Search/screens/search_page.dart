@@ -1,8 +1,8 @@
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
 
 import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
-import '../../createLadder/screens/createladderSelectStock.dart';
 import '../../ZI_search/screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -11,10 +11,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../ZI_search/models/add_sector_wise_stock_list.dart';
-import '../../ZI_search/models/get_searching_stocks_by_name_request.dart';
-import '../../ZI_search/models/get_stock_name_list_request.dart';
-import '../../ZI_search/models/get_user_stock_draft_request.dart';
-import '../../ZI_search/models/get_user_stock_draft_response.dart';
+import '../models/get_searching_stocks_by_name_request.dart';
+import '../models/get_stock_name_list_request.dart';
+import '../models/get_user_stock_draft_request.dart';
+import '../models/get_user_stock_draft_response.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
@@ -102,6 +102,18 @@ class _SearchPageState extends State<SearchPage> {
     if (mounted) {
       setState(() {});
     }
+  }
+
+  Future<void> _resetCreationStockList() async {
+    await SearchRestApiService().resetCreationStockList().then((value) {
+      if (value.status!) {
+        print(value.msg);
+        Navigator.of(context).push(
+            MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
+      } else {
+        print("Error: ${value.msg}");
+      }
+    });
   }
 
   Future<void> _sectorWiseStock() async {
@@ -1031,14 +1043,15 @@ class _SearchPageState extends State<SearchPage> {
                         alignment: Alignment.centerLeft,
                         child: ElevatedButton(
                             onPressed: () async {
-                              Navigator.of(context).push(MaterialPageRoute(
-                                builder: (context) => CreateLadderSelectStock(),
-                                // BottomNavigationbar(
-                                //   enableBackButton: false,
-                                //   enableMenuButton: true,
-                                //   switchIndex: 1,
-                                // ),
-                              ));
+                              _resetCreationStockList();
+                              // Navigator.of(context).push(MaterialPageRoute(
+                              //   builder: (context) => CreateLadderSelectStock(),
+                              //   // BottomNavigationbar(
+                              //   //   enableBackButton: false,
+                              //   //   enableMenuButton: true,
+                              //   //   switchIndex: 1,
+                              //   // ),
+                              // ));
                               // Navigator.of(context).pop();
                             },
                             style: ElevatedButton.styleFrom(

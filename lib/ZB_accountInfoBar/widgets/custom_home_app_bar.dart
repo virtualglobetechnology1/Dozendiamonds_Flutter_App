@@ -1,22 +1,23 @@
-import 'package:provider/provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/bottom_nav_bar.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/models/get_account_details_response.dart';
+import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
+import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 
-import '../../ZB_accountInfoBar/models/get_account_details_response.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-
-import '../../global/services/num_formatting.dart';
-import '../stateManagement/custom_home_app_bar_provider.dart';
 
 class CustomHomePageAppBar extends StatefulWidget {
   final Function leadingAction;
   final bool backButton;
   final bool inSearchScreen;
+  final bool backWarning;
 
   CustomHomePageAppBar(
       {super.key,
       required this.leadingAction,
       this.backButton = false,
+      this.backWarning = false,
       this.inSearchScreen = false});
 
   @override
@@ -24,31 +25,106 @@ class CustomHomePageAppBar extends StatefulWidget {
 }
 
 class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
-  CustomHomeAppBarProvider? _appBarProvider;
+  var _isExpanded = false;
+  PackageInfo _packageInfo = PackageInfo(
+    appName: 'Dozen Diamonds',
+    packageName: 'Unknown',
+    version: '',
+    buildNumber: 'Unknown',
+    buildSignature: 'Unknown',
+    installerStore: 'Unknown',
+  );
   GetUserAccountDetailsResponse? getUserAccountDetails;
 
   @override
   void initState() {
     super.initState();
 
-    _appBarProvider =
-        Provider.of<CustomHomeAppBarProvider>(context, listen: false);
-    _appBarProvider!.fetchUserAccountDetails();
-    _appBarProvider!.getAppPackageInfo();
-    if (_appBarProvider!.isExpanded!) {
-      _appBarProvider!.onTapOfAppBar();
+    _initPackageInfo();
+    RestApiService().getUserAccountDetails().then((res) {
+      setState(() {
+        getUserAccountDetails = res;
+      });
+    });
+  }
+
+  Future<void> _initPackageInfo() async {
+    final info = await PackageInfo.fromPlatform();
+    setState(() {
+      _packageInfo = info;
+    });
+  }
+
+  _ontap() {
+    if (mounted) {
+      setState(() {
+        _isExpanded = !_isExpanded;
+      });
     }
   }
 
-  Widget _mainAppBarContent(GetUserAccountDetailsResponse? accountDetails,
-      Function onTapOfAppBar, PackageInfo packageInfo) {
+  Future<void> lossingProgressDialogBox(BuildContext context) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Colors.black,
+          title: Text("Warning", style: TextStyle(color: Colors.red)),
+          content: Text(
+            "All your progress will be lost. Are you sure?",
+          ),
+          actions: [
+            // Cancel Button
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // Close the dialog
+              },
+              child: Text("Cancel"),
+            ),
+            // OK Button
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                Navigator.of(context).pop();
+                // Navigator.of(context).pushReplacement(
+                //   MaterialPageRoute(
+                //     builder: (context) => SearchPage(
+                //         updateIndex: () {}, refreshProviderState: true),
+                //   ),
+                // ); // Close the dialog
+              },
+              child: Text("OK"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _mainAppBarContent() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         widget.backButton
             ? IconButton(
                 onPressed: () {
-                  Navigator.pop(context);
+                  if (widget.inSearchScreen) {
+                    Navigator.of(context).pushReplacement(MaterialPageRoute(
+                      builder: (context) => BottomNavigationbar(
+                        enableBackButton: false,
+                        enableMenuButton: true,
+                        switchIndex: 1,
+                      ),
+                    ));
+                  } else {
+                    if (widget.backWarning) {
+                      Future.delayed(Duration.zero, () {
+                        lossingProgressDialogBox(context);
+                      });
+                    } else {
+                      Navigator.pop(context);
+                    }
+                  }
                 },
                 icon: const Icon(
                   Icons.arrow_back_ios,
@@ -69,13 +145,13 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
         ),
         InkWell(
           onTap: () {
-            onTapOfAppBar();
+            _ontap();
           },
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
-                "NAV ${amountToInrFormat(double.tryParse(accountDetails?.data?.usrAccuntNva ?? "0.0") ?? 0.0)}",
+                "NAV ${amountToInrFormat(double.tryParse(getUserAccountDetails?.data?.usrAccuntNva ?? "0.0") ?? 0.0)}",
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 18,
@@ -103,7 +179,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
               height: 2,
             ),
             Text(
-              "v${packageInfo.version}",
+              "v${_packageInfo.version}",
               style: TextStyle(
                 color: Colors.white,
               ),
@@ -138,103 +214,89 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
     );
   }
 
+  String amountToInrFormat(double amount) {
+    return NumberFormat.currency(locale: 'en_IN', symbol: "₹ ").format(amount);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Consumer<CustomHomeAppBarProvider>(
-      builder: (context, value, child) {
-        GetUserAccountDetailsResponse? getUserAccountDetails =
-            value.getUserAccountDetails;
-
-        return AnimatedContainer(
-          height: value.isExpanded! ? 400 : AppBar().preferredSize.height,
-          decoration: BoxDecoration(
-            color: value.isExpanded!
-                ? const Color(0xFF0066C0)
-                : const Color(0xFF15181F),
-            borderRadius: const BorderRadius.only(
-              bottomLeft: Radius.circular(20),
-              bottomRight: Radius.circular(20),
-            ),
+    return AnimatedContainer(
+      height: _isExpanded ? 400 : AppBar().preferredSize.height,
+      decoration: BoxDecoration(
+        color: _isExpanded ? const Color(0xFF0066C0) : const Color(0xFF15181F),
+        borderRadius: const BorderRadius.only(
+          bottomLeft: Radius.circular(20),
+          bottomRight: Radius.circular(20),
+        ),
+      ),
+      duration: const Duration(milliseconds: 200),
+      child: ListView(
+        physics: const NeverScrollableScrollPhysics(),
+        children: [
+          SizedBox(
+            height: AppBar().preferredSize.height,
+            child: _mainAppBarContent(),
           ),
-          duration: const Duration(milliseconds: 200),
-          child: ListView(
-            physics: const NeverScrollableScrollPhysics(),
-            children: [
-              SizedBox(
-                height: AppBar().preferredSize.height,
-                child: _mainAppBarContent(
-                  getUserAccountDetails,
-                  value.onTapOfAppBar,
-                  value.packageInfo,
-                ),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              _rowElement("NAV",
-                  getUserAccountDetails?.data?.usrAccuntNva ?? "0.0", true),
-              _rowElement(
-                  "Unrealized P/L",
-                  getUserAccountDetails?.data?.usrAccuntUnrealizedPOrL ?? "",
-                  true),
-              _rowElement("Balance",
-                  getUserAccountDetails?.data?.usrAccuntBalance ?? "0.0", true
-                  // "${double.parse("50249.00") - double.parse("-1282.50")}"
-                  ),
-              _rowElement(
-                  "Cash Available",
-                  getUserAccountDetails?.data?.usrAccuntCashAvailable ?? "0.0",
-                  true),
-              _rowElement(
-                  "Realized P/L",
-                  getUserAccountDetails?.data?.usrAccuntRealizedPOrL ?? "0.0",
-                  true),
-              _rowElement(
-                  "Position Value",
-                  getUserAccountDetails?.data?.usrAccuntPositionValue ?? "0.0",
-                  true),
-              _rowElement(
-                  "Open trades cost",
-                  getUserAccountDetails?.data?.userAccntOpenTradeGain ?? "0.0",
-                  true),
-              Divider(
-                color: Colors.white,
-                thickness: 2,
-                height: 13,
-                endIndent: 5,
-                indent: 5,
-              ),
-              _rowElement(
-                  "Number of tickers",
-                  getUserAccountDetails?.data?.userAccntNumOfTickers
-                          .toString() ??
-                      "0",
-                  false),
-              _rowElement(
-                  "Active ladders",
-                  getUserAccountDetails?.data?.userAccntActiveLadders
-                          .toString() ??
-                      "0",
-                  false),
-              _rowElement(
-                  "Inactive ladders",
-                  getUserAccountDetails?.data?.userAccntInactiveLadders
-                          .toString() ??
-                      "0",
-                  false),
-              _rowElement(
-                  "Trades",
-                  getUserAccountDetails?.data?.usrAccuntTrade.toString() ?? "0",
-                  false),
-              _rowElement(
-                  "Orders",
-                  getUserAccountDetails?.data?.usrAccuntOrders.toString() ??
-                      "0",
-                  false),
-            ],
+          const SizedBox(
+            height: 10,
           ),
-        );
-      },
+          _rowElement(
+              "NAV", getUserAccountDetails?.data?.usrAccuntNva ?? "0.0", true),
+          _rowElement("Unrealized P/L",
+              getUserAccountDetails?.data?.usrAccuntUnrealizedPOrL ?? "", true),
+          _rowElement("Balance",
+              getUserAccountDetails?.data?.usrAccuntBalance ?? "0.0", true
+              // "${double.parse("50249.00") - double.parse("-1282.50")}"
+              ),
+          _rowElement(
+              "Cash Available",
+              getUserAccountDetails?.data?.usrAccuntCashAvailable ?? "0.0",
+              true),
+          _rowElement(
+              "Realized P/L",
+              getUserAccountDetails?.data?.usrAccuntRealizedPOrL ?? "0.0",
+              true),
+          _rowElement(
+              "Position Value",
+              getUserAccountDetails?.data?.usrAccuntPositionValue ?? "0.0",
+              true),
+          _rowElement(
+              "Open trades cost",
+              getUserAccountDetails?.data?.userAccntOpenTradeGain ?? "0.0",
+              true),
+          Divider(
+            color: Colors.white,
+            thickness: 2,
+            height: 13,
+            endIndent: 5,
+            indent: 5,
+          ),
+          _rowElement(
+              "Number of tickers",
+              getUserAccountDetails?.data?.userAccntNumOfTickers.toString() ??
+                  "0",
+              false),
+          _rowElement(
+              "Active ladders",
+              getUserAccountDetails?.data?.userAccntActiveLadders.toString() ??
+                  "0",
+              false),
+          _rowElement(
+              "Inactive ladders",
+              getUserAccountDetails?.data?.userAccntInactiveLadders
+                      .toString() ??
+                  "0",
+              false),
+          _rowElement(
+              "Trades",
+              getUserAccountDetails?.data?.usrAccuntTrade.toString() ?? "0",
+              false),
+          _rowElement(
+              "Orders",
+              getUserAccountDetails?.data?.usrAccuntOrders.toString() ?? "0",
+              false),
+        ],
+      ),
     );
   }
 }
