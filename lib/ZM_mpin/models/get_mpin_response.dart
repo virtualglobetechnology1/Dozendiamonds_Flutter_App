@@ -1,16 +1,21 @@
-class GetMpinResponse {
+import 'package:dozen_diamond/global/models/api_request_response.dart';
+
+class GetMpinResponse implements ApiRequestResponse {
   bool? error;
   Data? data;
   String? message;
 
   GetMpinResponse({this.error, this.data, this.message});
 
-  GetMpinResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  GetMpinResponse fromJson(Map<String, dynamic> json) {
     error = json['error'];
-    data = json['data'] != null ? Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data().fromJson(json['data']) : null;
     message = json['message'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['error'] = error;
@@ -22,7 +27,7 @@ class GetMpinResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   int? fieldCount;
   int? affectedRows;
   int? insertId;
@@ -32,17 +37,19 @@ class Data {
   bool? protocol41;
   int? changedRows;
 
-  Data(
-      {this.fieldCount,
-      this.affectedRows,
-      this.insertId,
-      this.serverStatus,
-      this.warningCount,
-      this.message,
-      this.protocol41,
-      this.changedRows});
+  Data({
+    this.fieldCount,
+    this.affectedRows,
+    this.insertId,
+    this.serverStatus,
+    this.warningCount,
+    this.message,
+    this.protocol41,
+    this.changedRows,
+  });
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     fieldCount = json['fieldCount'];
     affectedRows = json['affectedRows'];
     insertId = json['insertId'];
@@ -51,8 +58,10 @@ class Data {
     message = json['message'];
     protocol41 = json['protocol41'];
     changedRows = json['changedRows'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['fieldCount'] = fieldCount;

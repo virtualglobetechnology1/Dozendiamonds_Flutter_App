@@ -1,16 +1,21 @@
-class GetUserAccountDetailsResponse {
+import '../../global/models/api_request_response.dart';
+
+class GetUserAccountDetailsResponse implements ApiRequestResponse {
   bool? status;
   String? msg;
   Data? data;
 
   GetUserAccountDetailsResponse({this.status, this.msg, this.data});
 
-  GetUserAccountDetailsResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  GetUserAccountDetailsResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     msg = json['msg'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? new Data().fromJson(json['data']) : null;
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['status'] = this.status;
@@ -41,26 +46,28 @@ class Data {
   int? userAccntActiveLadders;
   int? userAccntInactiveLadders;
 
-  Data(
-      {this.usrAccuntId,
-      this.usrAccuntNva,
-      this.usrAccuntTca,
-      this.usrAccuntUnrealizedPOrL,
-      this.usrAccuntRealizedPOrL,
-      this.usrAccuntBalance,
-      this.usrAccuntPositionValue,
-      this.usrAccuntTrade,
-      this.usrAccuntOrders,
-      this.userId,
-      this.usrAccuntCashAvailable,
-      this.userAccntOpenTradeGain,
-      this.createdAt,
-      this.updatedAt,
-      this.userAccntNumOfTickers,
-      this.userAccntActiveLadders,
-      this.userAccntInactiveLadders});
+  Data({
+    this.usrAccuntId,
+    this.usrAccuntNva,
+    this.usrAccuntTca,
+    this.usrAccuntUnrealizedPOrL,
+    this.usrAccuntRealizedPOrL,
+    this.usrAccuntBalance,
+    this.usrAccuntPositionValue,
+    this.usrAccuntTrade,
+    this.usrAccuntOrders,
+    this.userId,
+    this.usrAccuntCashAvailable,
+    this.userAccntOpenTradeGain,
+    this.createdAt,
+    this.updatedAt,
+    this.userAccntNumOfTickers,
+    this.userAccntActiveLadders,
+    this.userAccntInactiveLadders,
+  });
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     usrAccuntId = json['usr_accunt_id'];
     usrAccuntNva = json['usr_accunt_nva'];
     usrAccuntTca = json['usr_accunt_tca'];
@@ -78,8 +85,10 @@ class Data {
     userAccntNumOfTickers = json['user_accnt_num_of_tickers'];
     userAccntActiveLadders = json['user_accnt_active_ladders'];
     userAccntInactiveLadders = json['user_accnt_inactive_ladders'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['usr_accunt_id'] = this.usrAccuntId;

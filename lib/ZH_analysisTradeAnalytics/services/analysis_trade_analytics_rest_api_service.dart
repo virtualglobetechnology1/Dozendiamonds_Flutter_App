@@ -37,7 +37,8 @@ class AnalysisTradeAnalyticsRestApiService {
         });
 
         if (response.statusCode == 200) {
-          return AllTradeAnalyticsResponse.fromJson(jsonDecode(response.body));
+          return AllTradeAnalyticsResponse()
+              .fromJson(jsonDecode(response.body));
         } else {
           return AllTradeAnalyticsResponse(
               data: [], msg: "Something went wrong", status: false);
@@ -71,7 +72,7 @@ class AnalysisTradeAnalyticsRestApiService {
         );
         if (response.statusCode == 200) {
           dynamic apiResponse = jsonDecode(response.body);
-          return AllTradeAnalyticsCsvResponse.fromJson(apiResponse);
+          return AllTradeAnalyticsCsvResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {

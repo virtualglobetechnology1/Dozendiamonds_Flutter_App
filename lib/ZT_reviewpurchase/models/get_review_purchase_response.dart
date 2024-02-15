@@ -1,21 +1,26 @@
-class GetReviewPurchaseResponse {
+import 'package:dozen_diamond/global/models/api_request_response.dart';
+
+class GetReviewPurchaseResponse implements ApiRequestResponse {
   bool? error;
   String? remainingAmount;
   List<Data>? data;
 
   GetReviewPurchaseResponse({this.error, this.remainingAmount, this.data});
 
-  GetReviewPurchaseResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  GetReviewPurchaseResponse fromJson(Map<String, dynamic> json) {
     error = json['error'];
     remainingAmount = json['remainingAmount'];
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(new Data().fromJson(v));
       });
     }
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['error'] = this.error;
@@ -27,7 +32,7 @@ class GetReviewPurchaseResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   int? ladId;
   int? userId;
   String? ladLadderName;
@@ -89,7 +94,8 @@ class Data {
       this.createdAt,
       this.updatedAt});
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
     userId = json['user_id'];
     ladLadderName = json['lad_ladder_name'];
@@ -120,8 +126,10 @@ class Data {
     isDeleted = json['is_deleted'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['lad_id'] = this.ladId;

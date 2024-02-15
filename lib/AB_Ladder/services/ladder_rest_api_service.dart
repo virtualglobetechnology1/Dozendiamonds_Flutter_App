@@ -67,9 +67,9 @@ class LadderRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return UpdateLadderResponse.fromJson(jsonDecode(response.body));
+          return UpdateLadderResponse().fromJson(jsonDecode(response.body));
         } else if (response.statusCode == 400) {
-          return UpdateLadderResponse.fromJson(jsonDecode(response.body));
+          return UpdateLadderResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
@@ -99,10 +99,10 @@ class LadderRestApiService {
           },
         );
         if (response.statusCode == 201) {
-          return CreateLadderResponse.fromJson(jsonDecode(response.body));
+          return CreateLadderResponse().fromJson(jsonDecode(response.body));
         }
         if (response.statusCode == 409) {
-          return CreateLadderResponse.fromJson(jsonDecode(response.body));
+          return CreateLadderResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
@@ -124,8 +124,8 @@ class LadderRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return UserLadderDownloadCsvResponse.fromJson(
-              jsonDecode(response.body));
+          return UserLadderDownloadCsvResponse()
+              .fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
@@ -148,8 +148,8 @@ class LadderRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        return GetUpdatedLadderStatusResponse.fromJson(
-            jsonDecode(response.body));
+        return GetUpdatedLadderStatusResponse()
+            .fromJson(jsonDecode(response.body));
       }
     } catch (e) {
       rethrow;
@@ -194,11 +194,12 @@ class LadderRestApiService {
         print("get position by id: ${response.statusCode}");
         print("get position by id: ${response.body}");
         if (response.statusCode == 200) {
-          return GetPositionByIdResponse.fromJson(jsonDecode(response.body));
+          return GetPositionByIdResponse().fromJson(jsonDecode(response.body));
         } else if (response.statusCode == 400) {
           var apiResponse = jsonDecode(response.body);
           if (!apiResponse['status']) {
-            return GetPositionByIdResponse.fromJson(jsonDecode(response.body));
+            return GetPositionByIdResponse()
+                .fromJson(jsonDecode(response.body));
           } else {
             throw Exception(appModule.dataStrings.genericError);
           }

@@ -1,25 +1,32 @@
-class GetUpdatedLadderStatusRequest {
+import '../../global/models/api_request_response.dart';
+
+class GetUpdatedLadderStatusRequest implements ApiRequestResponse {
   int? ladId;
   String? ladStockName;
   String? ladLadderName;
   String? ladStatus;
   bool? ladReinvestProfit;
 
-  GetUpdatedLadderStatusRequest(
-      {this.ladId,
-      this.ladStockName,
-      this.ladLadderName,
-      this.ladStatus,
-      this.ladReinvestProfit});
+  GetUpdatedLadderStatusRequest({
+    this.ladId,
+    this.ladStockName,
+    this.ladLadderName,
+    this.ladStatus,
+    this.ladReinvestProfit,
+  });
 
-  GetUpdatedLadderStatusRequest.fromJson(Map<String, dynamic> json) {
-    ladId = json['lad_id'];
-    ladStockName = json['lad_stock_name'];
-    ladLadderName = json['lad_ladder_name'];
-    ladStatus = json['lad_status'];
-    ladReinvestProfit = json['lad_reinvest_profit'];
+  @override
+  GetUpdatedLadderStatusRequest fromJson(Map<String, dynamic> json) {
+    return GetUpdatedLadderStatusRequest(
+      ladId: json['lad_id'],
+      ladStockName: json['lad_stock_name'],
+      ladLadderName: json['lad_ladder_name'],
+      ladStatus: json['lad_status'],
+      ladReinvestProfit: json['lad_reinvest_profit'],
+    );
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['lad_id'] = ladId;

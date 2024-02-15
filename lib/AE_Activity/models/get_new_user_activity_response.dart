@@ -1,21 +1,26 @@
-class GetNewUserActivityResponse {
+import '../../global/models/api_request_response.dart';
+
+class GetNewUserActivityResponse implements ApiRequestResponse {
   List<Data>? data;
   bool? status;
   String? msg;
 
   GetNewUserActivityResponse({this.data, this.status, this.msg});
 
-  GetNewUserActivityResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  GetNewUserActivityResponse fromJson(Map<String, dynamic> json) {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(Data.fromJson(v));
+        data!.add(Data().fromJson(v));
       });
     }
     status = json['status'];
     msg = json['msg'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     if (this.data != null) {
@@ -27,7 +32,7 @@ class GetNewUserActivityResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   int? actId;
   String? actMessageTitle;
   ActMessageSubtitle? actMessageSubtitle;
@@ -45,18 +50,21 @@ class Data {
       this.createdAt,
       this.updatedAt});
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     actId = json['act_id'];
     actMessageTitle = json['act_message_title'];
     actMessageSubtitle = json['act_message_subtitle'] != null
-        ? ActMessageSubtitle.fromJson(json['act_message_subtitle'])
+        ? ActMessageSubtitle().fromJson(json['act_message_subtitle'])
         : null;
     actType = json['act_type'];
     userId = json['user_id'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['act_id'] = actId;
@@ -72,7 +80,7 @@ class Data {
   }
 }
 
-class ActMessageSubtitle {
+class ActMessageSubtitle implements ApiRequestResponse {
   double? tradeExePrice;
   int? buyQuantity;
   int? sellQuantity;
@@ -106,7 +114,8 @@ class ActMessageSubtitle {
       this.initialPurchasePrice,
       this.ladAmount});
 
-  ActMessageSubtitle.fromJson(Map<String, dynamic> json) {
+  @override
+  ActMessageSubtitle fromJson(Map<String, dynamic> json) {
     tradeExePrice = double.tryParse(json['trade_exe_price'].toString()) ?? 0.0;
     buyQuantity = int.tryParse(json['buyQuantity'].toString()) ?? 0;
     sellQuantity = json['sellQuantity'];
@@ -123,8 +132,10 @@ class ActMessageSubtitle {
     initialPurchasePrice =
         double.tryParse(json['initial_purchase_price'].toString()) ?? 0.0;
     ladAmount = double.tryParse(json['lad_amount'].toString()) ?? 0.0;
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['trade_exe_price'] = tradeExePrice;

@@ -1,21 +1,26 @@
-class GetValidateMpinResponse {
+import 'package:dozen_diamond/global/models/api_request_response.dart';
+
+class GetValidateMpinResponse implements ApiRequestResponse {
   bool? error;
   List<Data>? data;
   String? message;
 
   GetValidateMpinResponse({this.error, this.data, this.message});
 
-  GetValidateMpinResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  GetValidateMpinResponse fromJson(Map<String, dynamic> json) {
     error = json['error'];
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(Data.fromJson(v));
+        data!.add(Data().fromJson(v));
       });
     }
     message = json['message'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['error'] = error;
@@ -27,7 +32,7 @@ class GetValidateMpinResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   int? regId;
   String? regUsername;
   String? regEmail;
@@ -38,18 +43,20 @@ class Data {
   String? regDatetime;
   String? regToken;
 
-  Data(
-      {this.regId,
-      this.regUsername,
-      this.regEmail,
-      this.regPassword,
-      this.regMobile,
-      this.regMpin,
-      this.regStatus,
-      this.regDatetime,
-      this.regToken});
+  Data({
+    this.regId,
+    this.regUsername,
+    this.regEmail,
+    this.regPassword,
+    this.regMobile,
+    this.regMpin,
+    this.regStatus,
+    this.regDatetime,
+    this.regToken,
+  });
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     regId = json['reg_id'];
     regUsername = json['reg_username'];
     regEmail = json['reg_email'];
@@ -59,8 +66,10 @@ class Data {
     regStatus = json['reg_status'];
     regDatetime = json['reg_datetime'];
     regToken = json['reg_token'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['reg_id'] = regId;

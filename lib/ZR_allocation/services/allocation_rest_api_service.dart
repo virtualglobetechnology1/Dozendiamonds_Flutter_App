@@ -41,7 +41,7 @@ class AllocationRestApiService {
         );
         if (response.statusCode == 200) {
           final apiResponse = json.decode(response.body);
-          return GetUserRemainingAmountResponse.fromJson(apiResponse);
+          return GetUserRemainingAmountResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {
@@ -71,7 +71,7 @@ class AllocationRestApiService {
 
         if (response.statusCode == 200) {
           final apiResponse = json.decode(response.body);
-          return GetStocksAllocatedAmountResponse.fromJson(apiResponse);
+          return GetStocksAllocatedAmountResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {
@@ -97,8 +97,8 @@ class AllocationRestApiService {
         print(
             "Update stock allocated amount : $payload \n body: ${response.body}");
         if (response.statusCode == 200) {
-          return UpdateStockAllocatedAmountResponse.fromJson(
-              jsonDecode(response.body));
+          return UpdateStockAllocatedAmountResponse()
+              .fromJson(jsonDecode(response.body));
         } else if (response.statusCode == 400) {
           return UpdateStockAllocatedAmountResponse(
               message: "Something went wrong", status: false);

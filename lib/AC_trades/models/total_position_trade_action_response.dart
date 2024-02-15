@@ -1,18 +1,23 @@
-class TotalPositionTradeActionResponse {
+import '../../global/models/api_request_response.dart';
+
+class TotalPositionTradeActionResponse implements ApiRequestResponse {
   Data? data;
   String? msg;
   bool? status;
 
   TotalPositionTradeActionResponse({this.data, this.msg, this.status});
 
-  TotalPositionTradeActionResponse.fromJson(Map<String, dynamic> json) {
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+  @override
+  TotalPositionTradeActionResponse fromJson(Map<String, dynamic> json) {
+    data = json['data'] != null ? Data().fromJson(json['data']) : null;
     msg = json['msg'];
     status = json['status'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -22,7 +27,7 @@ class TotalPositionTradeActionResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   int? totalUnit;
   int? curntPositionUnit;
   String? curntBalance;
@@ -34,15 +39,18 @@ class Data {
       this.curntBalance,
       this.futureBalance});
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     totalUnit = json['total_unit'];
     curntPositionUnit = json['curnt_position_unit'];
     curntBalance = json['curnt_balance'];
     futureBalance = json['future_balance'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['total_unit'] = this.totalUnit;
     data['curnt_position_unit'] = this.curntPositionUnit;
     data['curnt_balance'] = this.curntBalance;

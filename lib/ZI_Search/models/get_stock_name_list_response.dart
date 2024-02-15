@@ -1,4 +1,6 @@
-class GetStockNameListResponse {
+import '../../global/models/api_request_response.dart';
+
+class GetStockNameListResponse implements ApiRequestResponse {
   String? symIssuerName;
   String? symSecurityId;
   String? symGroup;
@@ -8,17 +10,19 @@ class GetStockNameListResponse {
   String? symSecurityName;
   String? symSectorName;
 
-  GetStockNameListResponse(
-      {this.symIssuerName,
-      this.symSecurityId,
-      this.symGroup,
-      this.symId,
-      this.symSymbol,
-      this.symExchange,
-      this.symSecurityName,
-      this.symSectorName});
+  GetStockNameListResponse({
+    this.symIssuerName,
+    this.symSecurityId,
+    this.symGroup,
+    this.symId,
+    this.symSymbol,
+    this.symExchange,
+    this.symSecurityName,
+    this.symSectorName,
+  });
 
-  GetStockNameListResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  GetStockNameListResponse fromJson(Map<String, dynamic> json) {
     symIssuerName = json['sym_issuer_name'];
     symSecurityId = json['sym_security_id'];
     symGroup = json['sym_group'];
@@ -27,8 +31,10 @@ class GetStockNameListResponse {
     symExchange = json['sym_exchange'];
     symSecurityName = json['sym_security_name'];
     symSectorName = json['sym_sector_name'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['sym_issuer_name'] = symIssuerName;

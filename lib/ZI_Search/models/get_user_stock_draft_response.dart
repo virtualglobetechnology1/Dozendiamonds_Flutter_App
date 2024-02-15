@@ -1,4 +1,6 @@
-class GetUserStockDraftResponse {
+import '../../global/models/api_request_response.dart';
+
+class GetUserStockDraftResponse implements ApiRequestResponse {
   String? symIssuerName;
   String? symSecurityId;
   String? symGroup;
@@ -20,7 +22,8 @@ class GetUserStockDraftResponse {
       this.stockCurrentPrice,
       this.symId});
 
-  GetUserStockDraftResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  GetUserStockDraftResponse fromJson(Map<String, dynamic> json) {
     symIssuerName = json['sym_issuer_name'];
     stockCurrentPrice = json['stock_current_price'];
     symSecurityId = json['sym_security_id'];
@@ -30,8 +33,10 @@ class GetUserStockDraftResponse {
     symSectorName = json['sym_sector_name'];
     symSymbol = json['sym_symbol'];
     symId = json['sym_id'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['sym_issuer_name'] = symIssuerName;

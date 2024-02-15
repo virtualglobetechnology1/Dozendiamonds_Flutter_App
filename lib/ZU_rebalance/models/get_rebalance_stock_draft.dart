@@ -1,4 +1,6 @@
-class GetRebalanceStockDraftResponse {
+import 'package:dozen_diamond/global/models/api_request_response.dart';
+
+class GetRebalanceStockDraftResponse implements ApiRequestResponse {
   bool? error;
   String? rebalanceFrequency;
   int? regId;
@@ -12,7 +14,8 @@ class GetRebalanceStockDraftResponse {
       this.orderId,
       this.data});
 
-  GetRebalanceStockDraftResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  GetRebalanceStockDraftResponse fromJson(Map<String, dynamic> json) {
     error = json['error'];
     rebalanceFrequency = json['rebalanceFrequency'];
     regId = json['reg_id'];
@@ -20,11 +23,13 @@ class GetRebalanceStockDraftResponse {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(Data.fromJson(v));
+        data!.add(Data().fromJson(v));
       });
     }
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['error'] = error;
@@ -38,7 +43,7 @@ class GetRebalanceStockDraftResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   String? symIssuerName;
   String? symSecurityId;
   String? symGroup;
@@ -60,7 +65,8 @@ class Data {
       this.symSectorName,
       this.symId});
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     symIssuerName = json['sym_issuer_name'];
     stockCurrentPrice = json['stock_current_price'];
     symSecurityId = json['sym_security_id'];
@@ -70,8 +76,10 @@ class Data {
     symSymbol = json['sym_symbol'];
     symSectorName = json['sym_sector_name'];
     symId = json['sym_id'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['sym_issuer_name'] = symIssuerName;

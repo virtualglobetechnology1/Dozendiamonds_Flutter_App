@@ -1,16 +1,21 @@
-class VerifyEmailOtpResponse {
+import 'package:dozen_diamond/global/models/api_request_response.dart';
+
+class VerifyEmailOtpResponse implements ApiRequestResponse {
   Data? data;
   bool? status;
   String? msg;
 
   VerifyEmailOtpResponse({this.data, this.status, this.msg});
 
-  VerifyEmailOtpResponse.fromJson(Map<String, dynamic> json) {
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+  @override
+  VerifyEmailOtpResponse fromJson(Map<String, dynamic> json) {
+    data = json['data'] != null ? new Data().fromJson(json['data']) : null;
     status = json['status'];
     msg = json['msg'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     if (this.data != null) {
@@ -22,7 +27,7 @@ class VerifyEmailOtpResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   int? regId;
   String? regUsername;
   String? regEmail;
@@ -56,7 +61,8 @@ class Data {
       this.regOtp,
       this.regEmailVerify});
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     regId = json['reg_id'];
     regUsername = json['reg_username'];
     regEmail = json['reg_email'];
@@ -72,8 +78,10 @@ class Data {
     regPassResetTokenExp = json['reg_pass_reset_token_exp'];
     regOtp = json['reg_otp'];
     regEmailVerify = json['reg_email_verify'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['reg_id'] = this.regId;

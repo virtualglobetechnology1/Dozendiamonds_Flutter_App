@@ -38,7 +38,7 @@ class RebalanceRestApiService {
         );
         if (response.statusCode == 200) {
           final apiResponse = json.decode(response.body);
-          return GetRebalanceStockDraftResponse.fromJson(apiResponse);
+          return GetRebalanceStockDraftResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {
@@ -69,7 +69,7 @@ class RebalanceRestApiService {
         );
         if (response.statusCode == 200) {
           final apiResponse = json.decode(response.body);
-          return AddRebalanceStockResponse.fromJson(apiResponse);
+          return AddRebalanceStockResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {

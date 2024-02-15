@@ -1,4 +1,6 @@
-class GetStocksAllocatedAmountResponse {
+import 'package:dozen_diamond/global/models/api_request_response.dart';
+
+class GetStocksAllocatedAmountResponse implements ApiRequestResponse {
   bool? error;
   String? remainingAmount;
   List<Data>? data;
@@ -6,19 +8,22 @@ class GetStocksAllocatedAmountResponse {
   GetStocksAllocatedAmountResponse(
       {this.error, this.remainingAmount, this.data});
 
-  GetStocksAllocatedAmountResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  GetStocksAllocatedAmountResponse fromJson(Map<String, dynamic> json) {
     error = json['error'];
     remainingAmount = json['remainingAmount'];
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(new Data().fromJson(v));
       });
     }
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['error'] = this.error;
     data['remainingAmount'] = this.remainingAmount;
     if (this.data != null) {
@@ -28,7 +33,7 @@ class GetStocksAllocatedAmountResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   String? symIssuerName;
   String? symSecurityId;
   String? symGroup;
@@ -50,7 +55,8 @@ class Data {
       this.symId,
       this.allocatedAmount});
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     symIssuerName = json['sym_issuer_name'];
     symSecurityId = json['sym_security_id'];
     symGroup = json['sym_group'];
@@ -60,10 +66,12 @@ class Data {
     symSectorName = json['sym_sector_name'];
     symId = json['sym_id'];
     allocatedAmount = json['allocated_amount'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['sym_issuer_name'] = this.symIssuerName;
     data['sym_security_id'] = this.symSecurityId;
     data['sym_group'] = this.symGroup;

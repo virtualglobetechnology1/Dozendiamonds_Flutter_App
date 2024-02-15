@@ -1,21 +1,26 @@
-class GetSearchingStocksByNameResponse {
+import '../../global/models/api_request_response.dart';
+
+class GetSearchingStocksByNameResponse implements ApiRequestResponse {
   List<Data>? data;
   String? msg;
   bool? status;
 
   GetSearchingStocksByNameResponse({this.data, this.msg, this.status});
 
-  GetSearchingStocksByNameResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  GetSearchingStocksByNameResponse fromJson(Map<String, dynamic> json) {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(Data.fromJson(v));
+        data!.add(Data().fromJson(v));
       });
     }
     msg = json['msg'];
     status = json['status'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     if (this.data != null) {
@@ -27,7 +32,7 @@ class GetSearchingStocksByNameResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   int? symId;
   int? symSecurityCode;
   String? symExchange;
@@ -45,25 +50,27 @@ class Data {
   String? symIgroupName;
   String? symIsubgroupName;
 
-  Data(
-      {this.symId,
-      this.symSecurityCode,
-      this.symExchange,
-      this.symIssuerName,
-      this.symSecurityId,
-      this.symSecurityName,
-      this.symStatus,
-      this.symGroup,
-      this.symFaceValue,
-      this.symIsinNo,
-      this.symIndustry,
-      this.symInstrument,
-      this.symSectorName,
-      this.symIndustryNewName,
-      this.symIgroupName,
-      this.symIsubgroupName});
+  Data({
+    this.symId,
+    this.symSecurityCode,
+    this.symExchange,
+    this.symIssuerName,
+    this.symSecurityId,
+    this.symSecurityName,
+    this.symStatus,
+    this.symGroup,
+    this.symFaceValue,
+    this.symIsinNo,
+    this.symIndustry,
+    this.symInstrument,
+    this.symSectorName,
+    this.symIndustryNewName,
+    this.symIgroupName,
+    this.symIsubgroupName,
+  });
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     symId = json['sym_id'];
     symSecurityCode = json['sym_security_code'];
     symExchange = json['sym_exchange'];
@@ -80,8 +87,10 @@ class Data {
     symIndustryNewName = json['sym_industry_new_name'];
     symIgroupName = json['sym_igroup_name'];
     symIsubgroupName = json['sym_isubgroup_name'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['sym_id'] = symId;

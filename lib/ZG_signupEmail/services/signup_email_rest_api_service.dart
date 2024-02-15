@@ -32,9 +32,9 @@ class SignupEmailRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return VerifyEmailResponse.fromJson(jsonDecode(response.body));
+          return VerifyEmailResponse().fromJson(jsonDecode(response.body));
         } else {
-          return VerifyEmailResponse.fromJson(jsonDecode(response.body));
+          return VerifyEmailResponse().fromJson(jsonDecode(response.body));
         }
       }
     } catch (e) {
@@ -55,7 +55,7 @@ class SignupEmailRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        return VerifyEmailOtpResponse.fromJson(jsonDecode(response.body));
+        return VerifyEmailOtpResponse().fromJson(jsonDecode(response.body));
       }
     } catch (e) {
       rethrow;

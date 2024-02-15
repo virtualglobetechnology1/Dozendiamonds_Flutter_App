@@ -38,7 +38,7 @@ class ReviewPurchaseRestApiService {
 
         if (response.statusCode == 200) {
           dynamic apiResponse = jsonDecode(response.body);
-          return AllSelectedStockLadderExistResponse.fromJson(apiResponse);
+          return AllSelectedStockLadderExistResponse().fromJson(apiResponse);
         } else {
           return AllSelectedStockLadderExistResponse(
               isAllSelectedStockLadExist: false,
@@ -66,7 +66,7 @@ class ReviewPurchaseRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
 
-        return GetReviewPurchaseResponse.fromJson(jsonDecode(response.body));
+        return GetReviewPurchaseResponse().fromJson(jsonDecode(response.body));
       }
     } catch (e) {
       rethrow;

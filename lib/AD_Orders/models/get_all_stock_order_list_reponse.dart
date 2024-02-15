@@ -1,21 +1,26 @@
-class GetAllStockOrderListResponse {
+import '../../global/models/api_request_response.dart';
+
+class GetAllStockOrderListResponse implements ApiRequestResponse {
   List<Data>? data;
   bool? status;
   String? msg;
 
   GetAllStockOrderListResponse({this.data, this.status, this.msg});
 
-  GetAllStockOrderListResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  GetAllStockOrderListResponse fromJson(Map<String, dynamic> json) {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(new Data().fromJson(v));
       });
     }
     status = json['status'];
     msg = json['msg'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     if (this.data != null) {
@@ -27,7 +32,7 @@ class GetAllStockOrderListResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   int? opoBuyId;
   int? opoBuyUnit;
   String? opoBuyStockName;
@@ -56,36 +61,38 @@ class Data {
   String? opoSellTicketNum;
   int? opoDefSellQty;
 
-  Data(
-      {this.opoBuyId,
-      this.opoBuyUnit,
-      this.opoBuyStockName,
-      this.opoBuyLadderName,
-      this.userId,
-      this.opoBuyEntry,
-      this.opoCashGainAfterOrder,
-      this.opoBuyRemainingCash,
-      this.opoBuyStepSize,
-      this.opoBuyTicketNum,
-      this.opoDefBuyQty,
-      this.isReplicatedOpo,
-      this.isDeleted,
-      this.ladId,
-      this.createdAt,
-      this.updatedAt,
-      this.orderType,
-      this.time,
-      this.opoSellId,
-      this.opoSellUnit,
-      this.opoSellStockName,
-      this.opoSellLadName,
-      this.opoSellEntry,
-      this.opoSellRemainingCash,
-      this.opoSellStepSize,
-      this.opoSellTicketNum,
-      this.opoDefSellQty});
+  Data({
+    this.opoBuyId,
+    this.opoBuyUnit,
+    this.opoBuyStockName,
+    this.opoBuyLadderName,
+    this.userId,
+    this.opoBuyEntry,
+    this.opoCashGainAfterOrder,
+    this.opoBuyRemainingCash,
+    this.opoBuyStepSize,
+    this.opoBuyTicketNum,
+    this.opoDefBuyQty,
+    this.isReplicatedOpo,
+    this.isDeleted,
+    this.ladId,
+    this.createdAt,
+    this.updatedAt,
+    this.orderType,
+    this.time,
+    this.opoSellId,
+    this.opoSellUnit,
+    this.opoSellStockName,
+    this.opoSellLadName,
+    this.opoSellEntry,
+    this.opoSellRemainingCash,
+    this.opoSellStepSize,
+    this.opoSellTicketNum,
+    this.opoDefSellQty,
+  });
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     opoBuyId = json['opo_buy_id'];
     opoBuyUnit = json['opo_buy_unit'];
     opoBuyStockName = json['opo_buy_stock_name'];
@@ -113,8 +120,10 @@ class Data {
     opoSellStepSize = json['opo_sell_step_size'];
     opoSellTicketNum = json['opo_sell_ticket_num'];
     opoDefSellQty = json['opo_def_sell_qty'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['opo_buy_id'] = this.opoBuyId;

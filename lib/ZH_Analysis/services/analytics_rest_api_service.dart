@@ -31,7 +31,7 @@ class AnalyticsRestApiService {
         });
         if (response.statusCode == 200) {
           final apiResponse = json.decode(response.body);
-          return TradeAnalyticsStocksResponse.fromJson(apiResponse);
+          return TradeAnalyticsStocksResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {

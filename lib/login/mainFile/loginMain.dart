@@ -80,11 +80,13 @@ class _LoginMainState extends State<LoginMain> {
           primarySwatch: Colors.blue,
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        routes: {
-          "/": (context) => MainPage(),
-        },
-        // home: const LoginPage(),
+        primarySwatch: Colors.blue,
+        visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
+      routes: {
+        "/": (context) => LoginPage(),
+      },
+      // home: const LoginPage(),
     );
   }
 }
