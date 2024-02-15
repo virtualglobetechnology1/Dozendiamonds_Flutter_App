@@ -167,19 +167,6 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Consumer<AppDetailsProvider>(
-                            builder: (context, value, child) {
-                              return Container(
-                                  margin: EdgeInsets.only(left: 20, top: 45),
-                                  child:
-                                      Text("v ${value.packageInfo.version}"));
-                            },
-                          )
-                        ],
-                      ),
                       Center(
                         child: SizedBox(
                           width: 280,
