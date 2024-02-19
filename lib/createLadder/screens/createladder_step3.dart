@@ -95,9 +95,9 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                     0.30,
                                                 child: TextFormField(
                                                   //initialValue: value.stockAndLadderList[value.index].clpInitialBuyQuantity
-                                                  initialValue: value
-                                                      .clpInitialBuyQuantity
-                                                      .toString(),
+                                                  initialValue: numToComma((value
+                                                          .clpInitialBuyQuantity)
+                                                      .toDouble()),
                                                   decoration:
                                                       allocatedAmountFieldDecoration(
                                                           Icon(

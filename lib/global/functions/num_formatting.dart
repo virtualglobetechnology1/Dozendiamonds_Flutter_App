@@ -21,7 +21,13 @@ String intToUnits(int units) {
 }
 
 String numToComma(dynamic price) {
-  return NumberFormat.currency(locale: 'HI', symbol: ' ').format(price);
+  String formattedPrice =
+      NumberFormat.currency(locale: 'HI', symbol: ' ').format(price);
+
+  // Remove decimal point and trailing zeros after the decimal point
+  formattedPrice = formattedPrice.replaceAll(RegExp(r"(\.0+)?"), "");
+
+  return formattedPrice;
 }
 
 String amountToInrFormat(double amount) {
