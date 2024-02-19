@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/login/screens/login_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -7,7 +8,6 @@ import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
 import '../../ZI_search/stateManagement/dataProvider.dart';
 import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
 import '../../ZI_search/stateManagement/socketProvider.dart';
-import '../../ZZZZY_tradingMainPage/screens/main_page.dart';
 import '../../ZZZZY_tradingMainPage/stateManagement/global_state_provider.dart';
 
 const appTextStyle =
@@ -80,12 +80,10 @@ class _LoginMainState extends State<LoginMain> {
           primarySwatch: Colors.blue,
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        primarySwatch: Colors.blue,
-        visualDensity: VisualDensity.adaptivePlatformDensity,
+        routes: {
+          "/": (context) => LoginPage(),
+        },
       ),
-      routes: {
-        "/": (context) => LoginPage(),
-      },
       // home: const LoginPage(),
     );
   }

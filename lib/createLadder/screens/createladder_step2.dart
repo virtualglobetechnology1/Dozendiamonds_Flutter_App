@@ -4,6 +4,7 @@ import 'package:dozen_diamond/createLadder/models/requests/ladder_creation_param
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_select_stock_provider.dart';
 import 'package:dozen_diamond/createLadder/widgets/warning_dialog.dart';
+import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import 'package:provider/provider.dart';
 
 import './createladder_step3.dart';
@@ -74,50 +75,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
   //     print("something went wrong: $e");
   //   }
   // }
-
-  InputDecoration allocatedAmountFieldDecoration() {
-    return InputDecoration(
-        errorMaxLines: 8,
-        errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),
-        disabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.grey,
-          ),
-        ),
-        hintStyle: TextStyle(color: Colors.grey),
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: 10,
-          vertical: 5,
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.red,
-          ),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.red,
-          ),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.white,
-          ),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.white,
-          ),
-        ),
-        prefixIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 2.0),
-          child: Icon(
-            Icons.currency_rupee_rounded,
-            color: Colors.white,
-            size: 18,
-          ),
-        ));
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -225,7 +182,12 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                             }
                                           },
                                           decoration:
-                                              allocatedAmountFieldDecoration(),
+                                              allocatedAmountFieldDecoration(
+                                                  Icon(
+                                            Icons.currency_rupee_sharp,
+                                            color: Colors.white,
+                                            size: 18,
+                                          )),
                                           keyboardType: TextInputType.number,
                                           focusNode: _focusNode,
                                         ),
@@ -250,7 +212,12 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                               .stockAndLadderList[value.index]
                                               .clpInitialPurchasePrice,
                                           decoration:
-                                              allocatedAmountFieldDecoration(),
+                                              allocatedAmountFieldDecoration(
+                                                  Icon(
+                                            Icons.currency_rupee_sharp,
+                                            color: Colors.white,
+                                            size: 18,
+                                          )),
                                           keyboardType: TextInputType.number,
                                           enabled: false,
                                           style: TextStyle(color: Colors.white),
@@ -317,7 +284,12 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                             }
                                           },
                                           decoration:
-                                              allocatedAmountFieldDecoration(),
+                                              allocatedAmountFieldDecoration(
+                                                  Icon(
+                                            Icons.currency_rupee_sharp,
+                                            color: Colors.white,
+                                            size: 18,
+                                          )),
                                           keyboardType: TextInputType.number,
                                           focusNode: _minimumPriceFocusNode,
                                         ),

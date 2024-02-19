@@ -203,8 +203,8 @@ class RestApiService {
         print("dusktiol: ${response.statusCode}");
         print("dawnm: ${response.body}");
         if (response.statusCode == 200) {
-          return GetUserAccountDetailsResponse.fromJson(
-              jsonDecode(response.body));
+          return GetUserAccountDetailsResponse()
+              .fromJson(jsonDecode(response.body));
         }
         throw Exception(constMessage.genericError);
       }
