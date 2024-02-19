@@ -2,6 +2,7 @@ import 'package:dozen_diamond/ZB_accountInfoBar/models/get_account_details_respo
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_select_stock_provider.dart';
 import 'package:dozen_diamond/createLadder/widgets/warning_dialog.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
+import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 
@@ -34,50 +35,6 @@ class _CreateLadder3State extends State<CreateLadder3> {
         getUserAccountDetails = res;
       });
     });
-  }
-
-  InputDecoration allocatedAmountFieldDecoration() {
-    return InputDecoration(
-        errorMaxLines: 8,
-        errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),
-        disabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.grey,
-          ),
-        ),
-        hintStyle: TextStyle(color: Colors.grey),
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: 10,
-          vertical: 5,
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.red,
-          ),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.red,
-          ),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.white,
-          ),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.white,
-          ),
-        ),
-        prefixIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 2.0),
-          child: Icon(
-            Icons.currency_rupee_rounded,
-            color: Colors.white,
-            size: 18,
-          ),
-        ));
   }
 
   @override
@@ -142,7 +99,12 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                       .clpInitialBuyQuantity
                                                       .toString(),
                                                   decoration:
-                                                      allocatedAmountFieldDecoration(),
+                                                      allocatedAmountFieldDecoration(
+                                                          Icon(
+                                                    Icons.storage_outlined,
+                                                    color: Colors.white,
+                                                    size: 18,
+                                                  )),
                                                   keyboardType:
                                                       TextInputType.number,
                                                 ),
@@ -163,10 +125,12 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                         .width *
                                                     0.30,
                                                 child: TextFormField(
-                                                  initialValue: (((value
-                                                      .stockAndLadderList[
-                                                          value.index]
-                                                      .clpCashAllocated))),
+                                                  initialValue: (numToComma(
+                                                      double.parse(value
+                                                              .stockAndLadderList[
+                                                                  value.index]
+                                                              .clpCashAllocated ??
+                                                          ""))),
                                                   onChanged: (onChangedValue) {
                                                     value
                                                             .stockAndLadderList[
@@ -203,7 +167,12 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                     }
                                                   },
                                                   decoration:
-                                                      allocatedAmountFieldDecoration(),
+                                                      allocatedAmountFieldDecoration(
+                                                          Icon(
+                                                    Icons.currency_rupee_sharp,
+                                                    color: Colors.white,
+                                                    size: 18,
+                                                  )),
                                                   keyboardType:
                                                       TextInputType.number,
                                                   focusNode: _focusNode,
