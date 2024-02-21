@@ -1,3 +1,5 @@
+import 'package:dozen_diamond/Settings/screens/theme_screen.dart';
+
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../settings/models/settings_content_model.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +25,15 @@ class _SettingPageState extends State<SettingPage> {
       routes: const NotificationPage1(),
       subtitle: "Notifications and messages",
       title: "Account",
+    ),
+    SettingsContentModel(
+      icons: const Icon(
+        Icons.arrow_forward_ios_rounded,
+        color: Colors.white,
+      ),
+      routes: const ThemeScreen(),
+      subtitle: "Change the theme of the App",
+      title: "Theme",
     ),
     SettingsContentModel(
       icons: const Icon(
