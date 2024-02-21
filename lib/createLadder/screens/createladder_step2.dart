@@ -32,7 +32,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
   final FocusNode _minimumPriceFocusNode = FocusNode();
   bool minimumPriceCheck = true;
   bool targetPriceCheck = true;
-  int storingIndex = 0;
 
   void initState() {
     super.initState();
@@ -116,7 +115,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
                           margin: EdgeInsets.only(left: 30.0, right: 20.0),
                           child: Consumer<CreateLadderSelectStockProvider>(
                             builder: (context, value, child) {
-                              storingIndex = value.index;
+                              print("Step 2 Index is ${value.index}");
                               if (value.stockAndLadderList.isEmpty) {
                                 return Center(
                                     child: CircularProgressIndicator());
@@ -334,7 +333,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
                           ),
                           ElevatedButton(
                             onPressed: () {
-                              print("value of storingIndex is $storingIndex");
                               // If the form is valid, display a snackbar. In the real world,
                               // you'd often call a server or save the information in a database.
                               if (!properPricingCheck) {

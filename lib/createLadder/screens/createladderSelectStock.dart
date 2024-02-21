@@ -241,7 +241,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                         Consumer<CreateLadderSelectStockProvider>(
                           builder: (context, value, child) {
                             value.index = 0;
-                            print("the value of k ${value.k}");
+                            print("Step 1 index is ${value.index}");
                             if (value.stockAndLadderList.isEmpty) {
                               return Column(
                                 mainAxisAlignment: MainAxisAlignment.center,

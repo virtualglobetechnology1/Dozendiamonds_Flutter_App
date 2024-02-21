@@ -1,11 +1,8 @@
 import 'dart:convert';
 
-import 'package:dozen_diamond/createLadder/screens/createLadderSelectStock.dart';
 import 'package:dozen_diamond/createLadder/screens/createladder_step2.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
-import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list_with_parameters.dart';
 import 'package:dozen_diamond/createLadder/models/requests/ladder_creation_stock_list_update_values_request.dart';
 import 'package:dozen_diamond/createLadder/models/provider_models/stock_ladder_name_model.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
@@ -59,27 +56,25 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   actions: [
                     TextButton(
                       onPressed: () {
-                        value.index = value.index + 1;
                         print("these is the index of the ${value.index}");
-                        if (value.index <= value.stockAndLadderList.length) {
+                        if (value.index < value.stockAndLadderList.length - 1) {
                           Navigator.of(context).pushReplacement(
-                              MaterialPageRoute(
-                                  builder: (context) => CreateLadder2(
-                                      value.stockAndLadderList[value.index]
-                                          .clpId,
-                                      value.stockAndLadderList[value.index]
-                                          .clpStockName,
-                                      value.stockAndLadderList[value.index]
-                                                  .stockLadders?.isNotEmpty ??
-                                              false
-                                          ? value
-                                                  .stockAndLadderList[
-                                                      value.index]
-                                                  .stockLadders![0]
-                                                  .ladderName ??
-                                              ""
-                                          : "",
-                                      value.index)));
+                            MaterialPageRoute(
+                              builder: (context) => CreateLadder2(
+                                value.stockAndLadderList[value.index + 1].clpId,
+                                value.stockAndLadderList[value.index + 1]
+                                    .clpStockName,
+                                value.stockAndLadderList[value.index + 1]
+                                            .stockLadders?.isNotEmpty ??
+                                        false
+                                    ? value.stockAndLadderList[value.index + 1]
+                                            .stockLadders![0].ladderName ??
+                                        ""
+                                    : "",
+                                value.index + 1,
+                              ),
+                            ),
+                          );
                         }
                       },
                       child: Text("OK"),
@@ -157,6 +152,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   ),
                   Consumer<CreateLadderSelectStockProvider>(
                     builder: (context, value, child) {
+                      print("Step4 Index is ${value.index}");
                       return value.stockAndLadderList.isEmpty
                           ? Center(child: CircularProgressIndicator())
                           : Column(
@@ -277,8 +273,10 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                       ),
                                       ElevatedButton(
                                         onPressed: () {
-                                          readyForUpdatingTheLadder(context,
-                                              value.stockAndLadderList[0]);
+                                          readyForUpdatingTheLadder(
+                                              context,
+                                              value.stockAndLadderList[
+                                                  value.index]);
                                         },
                                         child: Text(
                                             "Select next ladder Parameters"),
