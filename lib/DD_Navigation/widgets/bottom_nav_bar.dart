@@ -1,3 +1,6 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:provider/provider.dart';
+
 import '../../F_funds/screens/addFunds.dart';
 // import '../../ZZZZZ_notUsed/screens/create_portfolio1.dart';
 import '../../ZH_analysis/screens/select_analysis_type.dart';
@@ -78,64 +81,61 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: const Alignment(0, -0.1),
-            colors: [
-              kBackgroundColor.withOpacity(0),
-              kBackgroundColor,
-            ],
+      bottomNavigationBar:
+          Consumer<ThemeProvider>(builder: (context, value, child) {
+        return Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: const Alignment(0, -0.1),
+              colors: value.defaultTheme
+                  ? [kPrimaryTextColor.withOpacity(0), kPrimaryColor]
+                  : [
+                      kBackgroundColor.withOpacity(0),
+                      kBackgroundColor,
+                    ],
+            ),
           ),
-        ),
-        child: BottomNavigationBar(
-          backgroundColor: kBackgroundColor,
-          type: BottomNavigationBarType.fixed,
-          selectedItemColor: Colors.white,
-          unselectedItemColor: Colors.white.withOpacity(.60),
-          items: [
-            const BottomNavigationBarItem(
-              icon: Icon(
-                Icons.account_balance_wallet_outlined,
-                color: kSecondaryTextColor,
+          child: BottomNavigationBar(
+            type: BottomNavigationBarType.fixed,
+            items: [
+              const BottomNavigationBarItem(
+                icon: Icon(
+                  Icons.account_balance_wallet_outlined,
+                ),
+                label: 'Add Funds',
+                backgroundColor: kSecondaryTextColor,
               ),
-              label: 'Add Funds',
-              backgroundColor: kSecondaryTextColor,
-            ),
-            const BottomNavigationBarItem(
-              icon: Icon(
-                Icons.search,
-                color: kSecondaryTextColor,
+              const BottomNavigationBarItem(
+                icon: Icon(
+                  Icons.search,
+                ),
+                label: 'Search',
+                backgroundColor: kSecondaryTextColor,
               ),
-              label: 'Search',
-              backgroundColor: kSecondaryTextColor,
-            ),
-            BottomNavigationBarItem(
-              icon: Image.asset(
-                "lib/global/assets/icons/suitcase.png",
-                width: 25,
-                color: Colors.white,
+              BottomNavigationBarItem(
+                icon: Image.asset("lib/global/assets/icons/suitcase.png",
+                    width: 25,
+                    color: value.defaultTheme ? kSecondaryColor : Colors.white),
+                // ),
+                label: 'Trade',
+                backgroundColor: kSecondaryTextColor,
               ),
-              // ),
-              label: 'Trade',
-              backgroundColor: kSecondaryTextColor,
-            ),
-            BottomNavigationBarItem(
-              icon: Image.asset(
-                "lib/global/assets/icons/data-analytics-icon.png",
-                width: 25,
-                color: Colors.white,
+              BottomNavigationBarItem(
+                icon: Image.asset(
+                    "lib/global/assets/icons/data-analytics-icon.png",
+                    width: 25,
+                    color: value.defaultTheme ? kSecondaryColor : Colors.white),
+                // ),
+                label: 'Analytics',
+                backgroundColor: kSecondaryTextColor,
               ),
-              // ),
-              label: 'Analytics',
-              backgroundColor: kSecondaryTextColor,
-            ),
-          ],
-          currentIndex: selectedIndex,
-          onTap: _onItemTapped,
-        ),
-      ),
+            ],
+            currentIndex: selectedIndex,
+            onTap: _onItemTapped,
+          ),
+        );
+      }),
       body: pages[selectedIndex],
     );
   }
