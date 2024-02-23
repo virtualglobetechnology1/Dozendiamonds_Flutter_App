@@ -1,5 +1,5 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
-import 'package:dozen_diamond/widgets/custom_home_app_bar.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -11,20 +11,17 @@ class ThemeScreen extends StatefulWidget {
 }
 
 class _ThemeScreenState extends State<ThemeScreen> {
-  bool defaultTheme = false;
-  bool darkTheme = false;
-
   TextStyle checkerFont = TextStyle(fontSize: 20);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 60.0),
-              child: Consumer<ThemeProvider>(builder: (context, value, child) {
-                return Column(
+    return Consumer<ThemeProvider>(builder: (context, value, child) {
+      return Scaffold(
+        body: SafeArea(
+          child: Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 60.0),
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // header(),
@@ -35,7 +32,6 @@ class _ThemeScreenState extends State<ThemeScreen> {
                         "Select your Theme",
                         textAlign: TextAlign.left,
                         style: TextStyle(
-                          color: Colors.white,
                           fontSize: 30,
                         ),
                       ),
@@ -65,26 +61,26 @@ class _ThemeScreenState extends State<ThemeScreen> {
                           Text("Dark", style: TextStyle(fontSize: 20)),
                           Checkbox(
                               activeColor: Colors.white,
-                              checkColor: Colors.amber,
+                              checkColor: Colors.blue,
                               shape: const CircleBorder(),
-                              value: !defaultTheme,
+                              value: !value.defaultTheme,
                               onChanged: (bool? newValue) {
-                                value.defaultTheme = newValue!;
+                                value.defaultTheme = !newValue!;
                               })
                         ],
                       ),
                     ),
                   ],
-                );
-              }),
-            ),
-            CustomHomePageAppBar(
-              backButton: true,
-              leadingAction: () {},
-            )
-          ],
+                ),
+              ),
+              CustomHomePageAppBar(
+                backButton: true,
+                leadingAction: () {},
+              )
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }
