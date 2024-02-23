@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ThemeProvider extends ChangeNotifier {
-  bool _defaultTheme = false;
+  bool _defaultTheme = true;
 
   bool get defaultTheme => _defaultTheme;
 
