@@ -373,7 +373,7 @@ class _AddFundsState extends State<AddFunds> {
                   children: [
                     Card(
                       elevation: 20,
-                      color: Colors.black,
+                      color: Color(0xFF6C5F5B),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 10.0,
@@ -540,7 +540,6 @@ class _AddFundsState extends State<AddFunds> {
                                 "UPI",
                                 style: TextStyle(
                                   fontSize: 20,
-                                  color: Colors.white,
                                 ),
                               ),
                             ],
@@ -574,7 +573,6 @@ class _AddFundsState extends State<AddFunds> {
                                 "GPAY",
                                 style: TextStyle(
                                   fontSize: 20,
-                                  color: Colors.white,
                                 ),
                               ),
                             ],
@@ -603,7 +601,6 @@ class _AddFundsState extends State<AddFunds> {
                               Image.asset(
                                 'lib/global/assets/images/wallet_image.png',
                                 height: 24,
-                                color: Colors.white,
                               ),
                               const SizedBox(
                                 width: 55,
@@ -612,7 +609,6 @@ class _AddFundsState extends State<AddFunds> {
                                 "WALLETS",
                                 style: TextStyle(
                                   fontSize: 20,
-                                  color: Colors.white,
                                 ),
                               ),
                             ],
@@ -647,7 +643,6 @@ class _AddFundsState extends State<AddFunds> {
                                 "Others",
                                 style: TextStyle(
                                   fontSize: 20,
-                                  color: Colors.white,
                                 ),
                               ),
                             ],

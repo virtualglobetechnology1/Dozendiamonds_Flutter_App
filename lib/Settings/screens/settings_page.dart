@@ -74,7 +74,6 @@ class _SettingPageState extends State<SettingPage> {
     SettingsContentModel(
       icons: const Icon(
         Icons.arrow_forward_ios_rounded,
-        color: Colors.white,
       ),
       routes: const Text(""),
       subtitle: "Traders, Dividends, Transfers",
@@ -142,17 +141,15 @@ class _SettingPageState extends State<SettingPage> {
                     dense: true,
                     trailing: const Icon(
                       Icons.arrow_forward_ios_rounded,
-                      color: Colors.white,
                       size: 18,
                     ),
                     title: Text(
                       e.title,
-                      style: const TextStyle(color: Colors.white, fontSize: 18),
+                      style: const TextStyle(fontSize: 18),
                     ),
                     subtitle: Text(
                       e.subtitle,
-                      style:
-                          const TextStyle(color: Colors.white54, fontSize: 16),
+                      style: const TextStyle(fontSize: 16),
                     ),
                     onTap: () async {
                       if (e.routes == settingscontentlist[1].routes) {
@@ -204,7 +201,6 @@ class _SettingPageState extends State<SettingPage> {
                       "Settings",
                       textAlign: TextAlign.left,
                       style: TextStyle(
-                        color: Colors.white,
                         fontSize: 30,
                       ),
                     ),

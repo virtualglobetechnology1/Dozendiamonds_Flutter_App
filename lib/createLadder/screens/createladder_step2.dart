@@ -184,7 +184,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                               allocatedAmountFieldDecoration(
                                                   Icon(
                                             Icons.currency_rupee_sharp,
-                                            color: Colors.white,
                                             size: 18,
                                           )),
                                           keyboardType: TextInputType.number,
@@ -214,12 +213,10 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                               allocatedAmountFieldDecoration(
                                                   Icon(
                                             Icons.currency_rupee_sharp,
-                                            color: Colors.white,
                                             size: 18,
                                           )),
                                           keyboardType: TextInputType.number,
                                           enabled: false,
-                                          style: TextStyle(color: Colors.white),
                                         ),
                                       ),
                                     ],
@@ -286,7 +283,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                               allocatedAmountFieldDecoration(
                                                   Icon(
                                             Icons.currency_rupee_sharp,
-                                            color: Colors.white,
                                             size: 18,
                                           )),
                                           keyboardType: TextInputType.number,
