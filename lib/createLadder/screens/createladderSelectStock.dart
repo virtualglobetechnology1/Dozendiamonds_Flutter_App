@@ -105,7 +105,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: Colors.white, // Specify the border color
+          // Specify the border color
           width: 2.0, // Specify the border width
         ),
         // color: Colors.purple,
