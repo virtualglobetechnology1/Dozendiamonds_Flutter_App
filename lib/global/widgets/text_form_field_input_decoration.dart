@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
-InputDecoration allocatedAmountFieldDecoration(Icon iconAtRight) {
+InputDecoration allocatedAmountFieldDecoration(
+    Icon iconAtRight, bool themeValue) {
   return InputDecoration(
       errorMaxLines: 8,
       errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),
       disabledBorder: OutlineInputBorder(
         borderSide: BorderSide(
-          color: Colors.grey,
+          color: themeValue ? Colors.black : Colors.white,
         ),
       ),
-      hintStyle: TextStyle(color: Colors.grey),
       contentPadding: EdgeInsets.symmetric(
         horizontal: 10,
         vertical: 5,
@@ -26,7 +26,7 @@ InputDecoration allocatedAmountFieldDecoration(Icon iconAtRight) {
       ),
       enabledBorder: OutlineInputBorder(
         borderSide: BorderSide(
-          color: Colors.white,
+          color: themeValue ? Colors.black : Colors.white,
         ),
       ),
       focusedBorder: OutlineInputBorder(
