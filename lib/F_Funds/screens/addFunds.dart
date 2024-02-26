@@ -1,7 +1,9 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 import '../../global/services/num_formatting.dart';
 import '../../reusableConstantServices/constants/custom_colors_light.dart';
@@ -371,68 +373,73 @@ class _AddFundsState extends State<AddFunds> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Card(
-                      elevation: 20,
-                      color: Color(0xFF6C5F5B),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10.0,
-                          vertical: 15,
-                        ),
-                        child: Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Total Cash Available ",
-                                  style: TextStyle(fontSize: 18),
-                                ),
-                                _accountDetailLoading || accountDetail == null
-                                    ? CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                      )
-                                    : Text(
-                                        accountDetail != null
-                                            ? amountToInrFormat(double.parse(
-                                                accountDetail
-                                                        ?.data?.totalCash ??
-                                                    "0.0"))
-                                            : "NA",
-                                        style: TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold,
-                                          color: Color(0Xff98d6e9),
+                    Consumer<ThemeProvider>(builder: (context, value, child) {
+                      return Card(
+                        elevation: 20,
+                        color: value.defaultTheme
+                            ? Color(0XFFB5C0D0)
+                            : Colors.black,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10.0,
+                            vertical: 15,
+                          ),
+                          child: Column(
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "Total Cash Available ",
+                                    style: TextStyle(fontSize: 18),
+                                  ),
+                                  _accountDetailLoading || accountDetail == null
+                                      ? CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        )
+                                      : Text(
+                                          accountDetail != null
+                                              ? amountToInrFormat(double.parse(
+                                                  accountDetail
+                                                          ?.data?.totalCash ??
+                                                      "0.0"))
+                                              : "NA",
+                                          style: TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold,
+                                            color: Color(0Xff98d6e9),
+                                          ),
                                         ),
-                                      ),
-                              ],
-                            ),
-                            // SizedBox(
-                            //   height: 13,
-                            // ),
-                            // Row(
-                            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            //   children: [
-                            //     Text(
-                            //       "Value Of Account ",
-                            //       style: TextStyle(
-                            //         fontSize: 18,
-                            //       ),
-                            //     ),
-                            //     Text(
-                            //       "₹50,249.00",
-                            //       style: TextStyle(
-                            //         fontSize: 18,
-                            //         fontWeight: FontWeight.bold,
-                            //         color: Color(0xffd6e998),
-                            //       ),
-                            //     ),
-                            //   ],
-                            // )
-                          ],
+                                ],
+                              ),
+                              // SizedBox(
+                              //   height: 13,
+                              // ),
+                              // Row(
+                              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              //   children: [
+                              //     Text(
+                              //       "Value Of Account ",
+                              //       style: TextStyle(
+                              //         fontSize: 18,
+                              //       ),
+                              //     ),
+                              //     Text(
+                              //       "₹50,249.00",
+                              //       style: TextStyle(
+                              //         fontSize: 18,
+                              //         fontWeight: FontWeight.bold,
+                              //         color: Color(0xffd6e998),
+                              //       ),
+                              //     ),
+                              //   ],
+                              // )
+                            ],
+                          ),
                         ),
-                      ),
-                    ),
+                      );
+                    }),
                     // const SizedBox(
                     //   width: 10,
                     // ),
@@ -634,8 +641,9 @@ class _AddFundsState extends State<AddFunds> {
                               SizedBox(
                                 width: 5,
                               ),
-                              Icon(Icons.add_card_outlined,
-                                  color: Colors.white),
+                              Icon(
+                                Icons.add_card_outlined,
+                              ),
                               SizedBox(
                                 width: 55,
                               ),
