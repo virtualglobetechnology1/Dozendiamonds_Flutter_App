@@ -332,7 +332,6 @@ class _SearchPageState extends State<SearchPage> {
                       },
                       icon: Icon(
                         Icons.arrow_back,
-                        color: Colors.white,
                       ),
                     ),
                     Container(
@@ -833,9 +832,6 @@ class _SearchPageState extends State<SearchPage> {
                               top: MediaQuery.of(context).size.height * 0.25),
                           child: Text(
                             "Does not match any result",
-                            style: TextStyle(
-                              color: Colors.white,
-                            ),
                           ),
                         )
                       : Padding(
