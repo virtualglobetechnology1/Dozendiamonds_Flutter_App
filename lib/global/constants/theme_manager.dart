@@ -9,6 +9,13 @@ const appTextStyleLight =
 class ThemeManager {
   ThemeData defaultThemeData = ThemeData(
     scaffoldBackgroundColor: const Color(0xFFF6F1EE),
+    inputDecorationTheme: InputDecorationTheme(
+      border: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Colors.black,
+        ),
+      ),
+    ),
     textTheme: TextTheme(
       displayLarge: appTextStyleLight,
       displayMedium: appTextStyleLight,
@@ -34,7 +41,7 @@ class ThemeManager {
     ),
     listTileTheme: ListTileThemeData(
         leadingAndTrailingTextStyle: TextStyle(color: Colors.black)),
-    iconTheme: IconThemeData(color: Colors.purple),
+    iconTheme: IconThemeData(color: Colors.black),
     elevatedButtonTheme: ElevatedButtonThemeData(
         style: ButtonStyle(
             backgroundColor: MaterialStateProperty.all(Color(0xFFED7D31)))),
@@ -43,6 +50,13 @@ class ThemeManager {
   );
   ThemeData darkThemeData = ThemeData(
     scaffoldBackgroundColor: const Color(0xFF15181F),
+    inputDecorationTheme: InputDecorationTheme(
+      border: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Colors.black,
+        ),
+      ),
+    ),
     textTheme: TextTheme(
       displayLarge: appTextStyleDark,
       displayMedium: appTextStyleDark,
@@ -74,11 +88,5 @@ class ThemeManager {
             backgroundColor: MaterialStateProperty.all(Colors.blue))),
     primarySwatch: Colors.blue,
     visualDensity: VisualDensity.adaptivePlatformDensity,
-    inputDecorationTheme: InputDecorationTheme(
-      // Add white borders to the containers
-      border: OutlineInputBorder(
-        borderSide: BorderSide(color: Colors.white),
-      ),
-    ),
   );
 }
