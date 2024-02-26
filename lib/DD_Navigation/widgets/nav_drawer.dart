@@ -45,9 +45,10 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
       borderRadius: const BorderRadius.vertical(top: Radius.circular(4.0)),
       child: Drawer(
         elevation: 10,
-        child: Container(
-          child: Consumer<ThemeProvider>(builder: (context, value, child) {
-            return ListView(
+        child: Consumer<ThemeProvider>(builder: (context, value, child) {
+          return Container(
+            color: value.defaultTheme ? Colors.white : Color(0xFF15181F),
+            child: ListView(
               padding: EdgeInsets.zero,
               children: [
                 SizedBox(height: MediaQuery.of(context).size.height * 0.07),
@@ -66,9 +67,9 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ],
                 ),
                 const SizedBox(height: 20),
-                const Divider(
+                Divider(
                   thickness: 0.8,
-                  color: Colors.white70,
+                  color: value.defaultTheme ? Colors.black : Colors.white70,
                   height: 0.3,
                 ),
                 Container(
@@ -433,9 +434,9 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                 ),
               ],
-            );
-          }),
-        ),
+            ),
+          );
+        }),
       ),
     );
   }
