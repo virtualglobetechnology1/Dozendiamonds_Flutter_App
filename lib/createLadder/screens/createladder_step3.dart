@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/models/get_account_details_response.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_select_stock_provider.dart';
 import 'package:dozen_diamond/createLadder/widgets/warning_dialog.dart';
@@ -80,123 +81,145 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                 print(" Step3 index is ${value.index}");
                                 return value.stockAndLadderList.isEmpty
                                     ? CircularProgressIndicator()
-                                    : Column(
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Text("Buy Qty",
-                                                  style:
-                                                      TextStyle(fontSize: 16)),
-                                              SizedBox(
-                                                width: MediaQuery.of(context)
-                                                        .size
-                                                        .width *
-                                                    0.30,
-                                                child: TextFormField(
-                                                  //initialValue: value.stockAndLadderList[value.index].clpInitialBuyQuantity
-                                                  initialValue: numToComma((value
-                                                          .clpInitialBuyQuantity)
-                                                      .toDouble()),
-                                                  decoration:
-                                                      allocatedAmountFieldDecoration(
-                                                          Icon(
-                                                    Icons.storage_outlined,
-                                                    color: Colors.white,
-                                                    size: 18,
-                                                  )),
-                                                  keyboardType:
-                                                      TextInputType.number,
+                                    : Consumer<ThemeProvider>(
+                                        builder: (context, themeValue, child) {
+                                        return Column(
+                                          children: [
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text("Buy Qty",
+                                                    style: TextStyle(
+                                                        fontSize: 16)),
+                                                SizedBox(
+                                                  width: MediaQuery.of(context)
+                                                          .size
+                                                          .width *
+                                                      0.30,
+                                                  child: TextFormField(
+                                                    //initialValue: value.stockAndLadderList[value.index].clpInitialBuyQuantity
+                                                    initialValue: numToComma(
+                                                        (value.clpInitialBuyQuantity)
+                                                            .toDouble()),
+                                                    decoration:
+                                                        allocatedAmountFieldDecoration(
+                                                            Icon(
+                                                              Icons
+                                                                  .storage_outlined,
+                                                              color: themeValue
+                                                                      .defaultTheme
+                                                                  ? Colors.black
+                                                                  : Colors
+                                                                      .white,
+                                                              size: 18,
+                                                            ),
+                                                            themeValue
+                                                                .defaultTheme),
+                                                    keyboardType:
+                                                        TextInputType.number,
+                                                  ),
                                                 ),
-                                              ),
-                                            ],
-                                          ),
-                                          SizedBox(height: 10),
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Text("Cash Allocated",
-                                                  style:
-                                                      TextStyle(fontSize: 16)),
-                                              SizedBox(
-                                                width: MediaQuery.of(context)
-                                                        .size
-                                                        .width *
-                                                    0.30,
-                                                child: TextFormField(
-                                                  initialValue: (numToComma(
-                                                      double.parse(value
+                                              ],
+                                            ),
+                                            SizedBox(height: 10),
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text("Cash Allocated",
+                                                    style: TextStyle(
+                                                        fontSize: 16)),
+                                                SizedBox(
+                                                  width: MediaQuery.of(context)
+                                                          .size
+                                                          .width *
+                                                      0.30,
+                                                  child: TextFormField(
+                                                    initialValue: (numToComma(
+                                                        double.parse(value
+                                                                .stockAndLadderList[
+                                                                    value.index]
+                                                                .clpCashAllocated ??
+                                                            ""))),
+                                                    onChanged:
+                                                        (onChangedValue) {
+                                                      value
                                                               .stockAndLadderList[
                                                                   value.index]
-                                                              .clpCashAllocated ??
-                                                          ""))),
-                                                  onChanged: (onChangedValue) {
-                                                    value
-                                                            .stockAndLadderList[
-                                                                value.index]
-                                                            .clpCashAllocated =
-                                                        onChangedValue;
-                                                    double? clpCashAllocated =
-                                                        double.tryParse(
-                                                            onChangedValue);
-                                                    if ((clpCashAllocated ??
-                                                            0.0) >
-                                                        double.parse(
-                                                            getUserAccountDetails
-                                                                    ?.data
-                                                                    ?.usrAccuntCashAvailable ??
-                                                                "0.0")) {
-                                                      cashLessWarning = true;
-                                                      value.warningMessage =
-                                                          "You don't have enough cash in your portfolio";
-                                                    } else {
-                                                      value.warningMessage = "";
-                                                      cashLessWarning = false;
-                                                    }
-                                                  },
-                                                  onEditingComplete: () {
-                                                    if (cashLessWarning) {
-                                                      showAlert(context, {
-                                                        "title": "Warning",
-                                                        "content":
-                                                            value.warningMessage
-                                                      });
-                                                    } else {
-                                                      _focusNode.unfocus();
-                                                    }
-                                                  },
-                                                  decoration:
-                                                      allocatedAmountFieldDecoration(
-                                                          Icon(
-                                                    Icons.currency_rupee_sharp,
-                                                    color: Colors.white,
-                                                    size: 18,
-                                                  )),
-                                                  keyboardType:
-                                                      TextInputType.number,
-                                                  focusNode: _focusNode,
+                                                              .clpCashAllocated =
+                                                          onChangedValue;
+                                                      double? clpCashAllocated =
+                                                          double.tryParse(
+                                                              onChangedValue);
+                                                      if ((clpCashAllocated ??
+                                                              0.0) >
+                                                          double.parse(
+                                                              getUserAccountDetails
+                                                                      ?.data
+                                                                      ?.usrAccuntCashAvailable ??
+                                                                  "0.0")) {
+                                                        cashLessWarning = true;
+                                                        value.warningMessage =
+                                                            "You don't have enough cash in your portfolio";
+                                                      } else {
+                                                        value.warningMessage =
+                                                            "";
+                                                        cashLessWarning = false;
+                                                      }
+                                                    },
+                                                    onEditingComplete: () {
+                                                      if (cashLessWarning) {
+                                                        showAlert(context, {
+                                                          "title": "Warning",
+                                                          "content": value
+                                                              .warningMessage
+                                                        });
+                                                      } else {
+                                                        _focusNode.unfocus();
+                                                      }
+                                                    },
+                                                    decoration:
+                                                        allocatedAmountFieldDecoration(
+                                                            Icon(
+                                                              Icons
+                                                                  .currency_rupee_sharp,
+                                                              size: 18,
+                                                              color: themeValue
+                                                                      .defaultTheme
+                                                                  ? Colors.black
+                                                                  : Colors
+                                                                      .white,
+                                                            ),
+                                                            themeValue
+                                                                .defaultTheme),
+                                                    keyboardType:
+                                                        TextInputType.number,
+                                                    focusNode: _focusNode,
+                                                  ),
                                                 ),
-                                              ),
-                                            ],
-                                          ),
-                                          value.warningMessage.length != 0
-                                              ? Column(
-                                                  children: [
-                                                    SizedBox(
-                                                      height: 10,
-                                                    ),
-                                                    Text(
-                                                      value.warningMessage,
-                                                      style: TextStyle(
-                                                          color: Colors.yellow),
-                                                    ),
-                                                  ],
-                                                )
-                                              : Container(),
-                                        ],
-                                      );
+                                              ],
+                                            ),
+                                            value.warningMessage.length != 0
+                                                ? Column(
+                                                    children: [
+                                                      SizedBox(
+                                                        height: 10,
+                                                      ),
+                                                      Text(
+                                                        value.warningMessage,
+                                                        style: TextStyle(
+                                                            color:
+                                                                Colors.yellow),
+                                                      ),
+                                                    ],
+                                                  )
+                                                : Container(),
+                                          ],
+                                        );
+                                      });
                               },
                             ),
                           ),

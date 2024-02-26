@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
 import 'package:dozen_diamond/createLadder/models/provider_models/stock_ladder_parameter_values.dart';
 import 'package:dozen_diamond/createLadder/models/requests/ladder_creation_parameter_values_request.dart';
@@ -122,191 +123,223 @@ class _CreateLadder2State extends State<CreateLadder2> {
                               }
                               // print(
                               //     "lets see the error ${value.}");
-                              return Column(
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text("Target Price",
-                                          style: TextStyle(fontSize: 16)),
-                                      SizedBox(
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.30,
-                                        child: TextFormField(
-                                          initialValue: value
-                                              .stockAndLadderList[value.index]
-                                              .clpTargetPrice,
-                                          onChanged: (onChangeValue) {
-                                            value
+                              return Consumer<ThemeProvider>(
+                                  builder: (context, themeValue, child) {
+                                return Column(
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text("Target Price",
+                                            style: TextStyle(fontSize: 16)),
+                                        SizedBox(
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width *
+                                              0.30,
+                                          child: TextFormField(
+                                            initialValue: value
                                                 .stockAndLadderList[value.index]
-                                                .clpTargetPrice = onChangeValue;
-                                            double? targetPrice =
-                                                double.tryParse(onChangeValue);
-                                            double? initialPrice =
-                                                double.tryParse(value
-                                                        .stockAndLadderList[
-                                                            value.index]
-                                                        .clpInitialPurchasePrice ??
-                                                    '');
+                                                .clpTargetPrice,
+                                            onChanged: (onChangeValue) {
+                                              value
+                                                      .stockAndLadderList[
+                                                          value.index]
+                                                      .clpTargetPrice =
+                                                  onChangeValue;
+                                              double? targetPrice =
+                                                  double.tryParse(
+                                                      onChangeValue);
+                                              double? initialPrice =
+                                                  double.tryParse(value
+                                                          .stockAndLadderList[
+                                                              value.index]
+                                                          .clpInitialPurchasePrice ??
+                                                      '');
 
-                                            if (targetPrice != null &&
-                                                initialPrice != null &&
-                                                targetPrice < initialPrice) {
-                                              value.warningMessage =
-                                                  "*Target price can't be smaller than Initial Price";
-                                              properPricingCheck = true;
-                                              targetPriceCheck = false;
-                                            } else {
-                                              targetPriceCheck = true;
-                                              if (minimumPriceCheck) {
-                                                value.warningMessage = "";
-                                              } else {
-                                                value.warningMessage =
-                                                    "*Minimum price can't be greater than Initial Price";
-                                              }
-                                              properPricingCheck = false;
-                                            }
-                                          },
-                                          onEditingComplete: () {
-                                            if (properPricingCheck) {
-                                              showAlert(context, {
-                                                "title": "Minimum Price Error",
-                                                "content": value.warningMessage
-                                              });
-                                            } else {
-                                              // Hide the keyboard when editing is complete
-                                              _focusNode.unfocus();
-                                            }
-                                          },
-                                          decoration:
-                                              allocatedAmountFieldDecoration(
-                                                  Icon(
-                                            Icons.currency_rupee_sharp,
-                                            size: 18,
-                                          )),
-                                          keyboardType: TextInputType.number,
-                                          focusNode: _focusNode,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  // or any other Widget you want to use when there's no warningMessage
-
-                                  SizedBox(height: 10),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text("Initial Buy Price",
-                                          style: TextStyle(fontSize: 16)),
-                                      SizedBox(
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.30,
-                                        child: TextFormField(
-                                          initialValue: value
-                                              .stockAndLadderList[value.index]
-                                              .clpInitialPurchasePrice,
-                                          decoration:
-                                              allocatedAmountFieldDecoration(
-                                                  Icon(
-                                            Icons.currency_rupee_sharp,
-                                            size: 18,
-                                          )),
-                                          keyboardType: TextInputType.number,
-                                          enabled: false,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(height: 10),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text("Minimum Price",
-                                          style: TextStyle(fontSize: 16)),
-                                      SizedBox(
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.30,
-                                        child: TextFormField(
-                                          initialValue: value
-                                              .stockAndLadderList[value.index]
-                                              .clpMinimumPrice,
-                                          onChanged: (onChangedValue) {
-                                            value
-                                                .stockAndLadderList[value.index]
-                                                .clpMinimumPrice = onChangedValue;
-                                            double? minimumPrice =
-                                                double.tryParse(onChangedValue);
-                                            double? initialPrice =
-                                                double.tryParse(value
-                                                        .stockAndLadderList[
-                                                            value.index]
-                                                        .clpInitialPurchasePrice ??
-                                                    '');
-
-                                            if (minimumPrice != null &&
-                                                initialPrice != null &&
-                                                minimumPrice >= initialPrice) {
-                                              // Show alert box
-                                              value.warningMessage =
-                                                  "*Minimum price can't be greater than Initial Price";
-                                              properPricingCheck = true;
-                                              minimumPriceCheck = false;
-                                            } else {
-                                              minimumPriceCheck = true;
-                                              if (targetPriceCheck) {
-                                                value.warningMessage = "";
-                                              } else {
+                                              if (targetPrice != null &&
+                                                  initialPrice != null &&
+                                                  targetPrice < initialPrice) {
                                                 value.warningMessage =
                                                     "*Target price can't be smaller than Initial Price";
+                                                properPricingCheck = true;
+                                                targetPriceCheck = false;
+                                              } else {
+                                                targetPriceCheck = true;
+                                                if (minimumPriceCheck) {
+                                                  value.warningMessage = "";
+                                                } else {
+                                                  value.warningMessage =
+                                                      "*Minimum price can't be greater than Initial Price";
+                                                }
+                                                properPricingCheck = false;
                                               }
-
-                                              properPricingCheck = false;
-                                            }
-                                          },
-                                          onEditingComplete: () {
-                                            if (properPricingCheck) {
-                                              showAlert(context, {
-                                                "title": "Target Price Error",
-                                                "content": value.warningMessage
-                                              });
-                                            } else {
-                                              _minimumPriceFocusNode.unfocus();
-                                            }
-                                          },
-                                          decoration:
-                                              allocatedAmountFieldDecoration(
-                                                  Icon(
-                                            Icons.currency_rupee_sharp,
-                                            size: 18,
-                                          )),
-                                          keyboardType: TextInputType.number,
-                                          focusNode: _minimumPriceFocusNode,
+                                            },
+                                            onEditingComplete: () {
+                                              if (properPricingCheck) {
+                                                showAlert(context, {
+                                                  "title":
+                                                      "Minimum Price Error",
+                                                  "content":
+                                                      value.warningMessage
+                                                });
+                                              } else {
+                                                // Hide the keyboard when editing is complete
+                                                _focusNode.unfocus();
+                                              }
+                                            },
+                                            decoration:
+                                                allocatedAmountFieldDecoration(
+                                                    Icon(
+                                                        Icons
+                                                            .currency_rupee_sharp,
+                                                        size: 18,
+                                                        color: themeValue
+                                                                .defaultTheme
+                                                            ? Colors.black
+                                                            : Colors.white),
+                                                    themeValue.defaultTheme),
+                                            keyboardType: TextInputType.number,
+                                            focusNode: _focusNode,
+                                          ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                  value.warningMessage.length != 0
-                                      ? Column(
-                                          children: [
-                                            SizedBox(
-                                              height: 10,
-                                            ),
-                                            Text(
-                                              value.warningMessage,
-                                              style: TextStyle(
-                                                  color: Colors.yellow),
-                                            ),
-                                          ],
-                                        )
-                                      : Container(),
-                                ],
-                              );
+                                      ],
+                                    ),
+                                    // or any other Widget you want to use when there's no warningMessage
+
+                                    SizedBox(height: 10),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text("Initial Buy Price",
+                                            style: TextStyle(fontSize: 16)),
+                                        SizedBox(
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width *
+                                              0.30,
+                                          child: TextFormField(
+                                            initialValue: value
+                                                .stockAndLadderList[value.index]
+                                                .clpInitialPurchasePrice,
+                                            decoration:
+                                                allocatedAmountFieldDecoration(
+                                                    Icon(
+                                                        Icons
+                                                            .currency_rupee_sharp,
+                                                        size: 18,
+                                                        color: themeValue
+                                                                .defaultTheme
+                                                            ? Colors.black
+                                                            : Colors.white),
+                                                    themeValue.defaultTheme),
+                                            keyboardType: TextInputType.number,
+                                            enabled: false,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: 10),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text("Minimum Price",
+                                            style: TextStyle(fontSize: 16)),
+                                        SizedBox(
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width *
+                                              0.30,
+                                          child: TextFormField(
+                                            initialValue: value
+                                                .stockAndLadderList[value.index]
+                                                .clpMinimumPrice,
+                                            onChanged: (onChangedValue) {
+                                              value
+                                                      .stockAndLadderList[
+                                                          value.index]
+                                                      .clpMinimumPrice =
+                                                  onChangedValue;
+                                              double? minimumPrice =
+                                                  double.tryParse(
+                                                      onChangedValue);
+                                              double? initialPrice =
+                                                  double.tryParse(value
+                                                          .stockAndLadderList[
+                                                              value.index]
+                                                          .clpInitialPurchasePrice ??
+                                                      '');
+
+                                              if (minimumPrice != null &&
+                                                  initialPrice != null &&
+                                                  minimumPrice >=
+                                                      initialPrice) {
+                                                // Show alert box
+                                                value.warningMessage =
+                                                    "*Minimum price can't be greater than Initial Price";
+                                                properPricingCheck = true;
+                                                minimumPriceCheck = false;
+                                              } else {
+                                                minimumPriceCheck = true;
+                                                if (targetPriceCheck) {
+                                                  value.warningMessage = "";
+                                                } else {
+                                                  value.warningMessage =
+                                                      "*Target price can't be smaller than Initial Price";
+                                                }
+
+                                                properPricingCheck = false;
+                                              }
+                                            },
+                                            onEditingComplete: () {
+                                              if (properPricingCheck) {
+                                                showAlert(context, {
+                                                  "title": "Target Price Error",
+                                                  "content":
+                                                      value.warningMessage
+                                                });
+                                              } else {
+                                                _minimumPriceFocusNode
+                                                    .unfocus();
+                                              }
+                                            },
+                                            decoration:
+                                                allocatedAmountFieldDecoration(
+                                                    Icon(
+                                                        Icons
+                                                            .currency_rupee_sharp,
+                                                        size: 18,
+                                                        color: themeValue
+                                                                .defaultTheme
+                                                            ? Colors.black
+                                                            : Colors.white),
+                                                    themeValue.defaultTheme),
+                                            keyboardType: TextInputType.number,
+                                            focusNode: _minimumPriceFocusNode,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    value.warningMessage.length != 0
+                                        ? Column(
+                                            children: [
+                                              SizedBox(
+                                                height: 10,
+                                              ),
+                                              Text(
+                                                value.warningMessage,
+                                                style: TextStyle(
+                                                    color: Colors.yellow),
+                                              ),
+                                            ],
+                                          )
+                                        : Container(),
+                                  ],
+                                );
+                              });
                             },
                           ),
                         ),
