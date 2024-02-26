@@ -43,6 +43,13 @@ class _ThemeScreenState extends State<ThemeScreen> {
                         children: [
                           Text("Default", style: checkerFont),
                           Checkbox(
+                              side: MaterialStateBorderSide.resolveWith(
+                                (states) => BorderSide(
+                                    width: 2.0,
+                                    color: value.defaultTheme
+                                        ? Colors.black54
+                                        : Colors.white),
+                              ),
                               activeColor: Colors.white,
                               checkColor: Colors.amber,
                               shape: const CircleBorder(),
