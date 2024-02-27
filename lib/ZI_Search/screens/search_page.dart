@@ -665,7 +665,7 @@ class _SearchPageState extends State<SearchPage> {
         padding: EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(7),
-          border: Border.all(),
+          border: Border.all(color: Colors.white),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

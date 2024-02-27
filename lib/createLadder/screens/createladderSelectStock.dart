@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/createLadder/models/ladder_model.dart';
+import 'package:dozen_diamond/createLadder/widgets/review_dialog.dart';
 
 import './createladder_step2.dart';
 import 'package:flutter/material.dart';
@@ -106,6 +107,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
           // Specify the border color
+          color: Colors.white,
           width: 2.0, // Specify the border width
         ),
         // color: Colors.purple,
@@ -161,7 +163,11 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       Row(
                         children: [
                           ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              displayDialog(context);
+                              // Navigator.of(context).push(MaterialPageRoute(
+                              //     builder: (context) => DisplayDialog()));
+                            },
                             style: ElevatedButton.styleFrom(
                               minimumSize: Size(0, 0),
                               fixedSize: Size(70, 20),

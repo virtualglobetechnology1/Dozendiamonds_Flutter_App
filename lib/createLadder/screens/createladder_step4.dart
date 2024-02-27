@@ -181,7 +181,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                       Padding(
                                         padding: const EdgeInsets.only(
                                             left: 20.0, bottom: 20.0),
-                                        child: Text("Select Initial Buy",
+                                        child: Text("Select Steps",
                                             style: TextStyle(fontSize: 18)),
                                       ),
                                       Container(
