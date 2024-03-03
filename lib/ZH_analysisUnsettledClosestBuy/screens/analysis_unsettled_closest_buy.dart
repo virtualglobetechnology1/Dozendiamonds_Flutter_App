@@ -53,7 +53,6 @@ class _AnalysisUnsettledClosestBuyState
             AnalyticsUnsettledClosestBuyTableRequest(stockName: _selectedStock),
             false)
         .then((value) {
-      print("oannnner${value!.msg!}");
       if (value!.status!) {
         unsettledBuy = value;
         _updateState();

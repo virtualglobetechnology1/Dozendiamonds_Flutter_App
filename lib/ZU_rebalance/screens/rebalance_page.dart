@@ -30,7 +30,7 @@ class _RebalancePageState extends State<RebalancePage> {
     'Quarterly',
     'Yearly',
   ];
-  List<SectorStockSelectedModel> bankingSectorStockSelectedList = [];
+  List<SectorStockSelectedModel> stockList = [];
 
   IO.Socket socket = IO.io('http://192.168.1.41:3000', <String, dynamic>{
     'transports': ['websocket'],
@@ -43,17 +43,14 @@ class _RebalancePageState extends State<RebalancePage> {
       socket.onConnect((data) {
         print('Connect: ${socket.id}');
       });
-      for (var i = 0; i < bankingSectorStockSelectedList.length; i++) {
-        socket.on(bankingSectorStockSelectedList[i].symSymbol, (stockData3) {
+      for (var i = 0; i < stockList.length; i++) {
+        socket.on(stockList[i].symSymbol, (stockData3) {
           print(("hitman$stockData3").toString());
           try {
             print(("hitman123${stockData3["v"]["chp"]}").toString());
-            bankingSectorStockSelectedList[i].percentVariation =
-                "${stockData3["v"]["chp"]}";
-            bankingSectorStockSelectedList[i].currentValue =
-                "${stockData3["v"]["lp"]}";
-            bankingSectorStockSelectedList[i].changeInValue =
-                "${stockData3["v"]["ch"]}";
+            stockList[i].percentVariation = "${stockData3["v"]["chp"]}";
+            stockList[i].currentValue = "${stockData3["v"]["lp"]}";
+            stockList[i].changeInValue = "${stockData3["v"]["ch"]}";
             _updateUI();
           } catch (e) {
             print(e.toString());
@@ -68,9 +65,9 @@ class _RebalancePageState extends State<RebalancePage> {
   Future<void> emitStock() async {
     try {
       List<String> symbolArrayList = [];
-      for (var i = 0; i < bankingSectorStockSelectedList.length; i++) {
+      for (var i = 0; i < stockList.length; i++) {
         symbolArrayList.add(
-          bankingSectorStockSelectedList[i].symSymbol,
+          stockList[i].symSymbol,
         );
       }
       socket.emit("subscribeStocks", json.encode(symbolArrayList));
@@ -81,9 +78,9 @@ class _RebalancePageState extends State<RebalancePage> {
 
   Future<void> unsubscribeStock() async {
     try {
-      for (var i = 0; i < bankingSectorStockSelectedList.length; i++) {
+      for (var i = 0; i < stockList.length; i++) {
         socket.emit("unsubscribeStocks",
-            "${bankingSectorStockSelectedList[i].symExchange}:${bankingSectorStockSelectedList[i].symSecurityId}-${bankingSectorStockSelectedList[i].symGroup}");
+            "${stockList[i].symExchange}:${stockList[i].symSecurityId}-${stockList[i].symGroup}");
       }
     } catch (e) {
       print(e.toString());
@@ -126,7 +123,7 @@ class _RebalancePageState extends State<RebalancePage> {
           });
           // print("jambo${res!.data!.length}");
           for (var i = 0; i < res!.data!.length; i++) {
-            bankingSectorStockSelectedList.add(
+            stockList.add(
               SectorStockSelectedModel(
                 rebalanceFrequency: res.rebalanceFrequency!,
                 symExchange: res.data![i].symExchange!,
@@ -193,9 +190,8 @@ class _RebalancePageState extends State<RebalancePage> {
     );
   }
 
-  Widget stockList(int index) {
-    final pV =
-        double.tryParse(bankingSectorStockSelectedList[index].percentVariation);
+  Widget stockListingWidget(int index) {
+    final pV = double.tryParse(stockList[index].percentVariation);
     return Column(
       children: [
         Container(
@@ -216,7 +212,7 @@ class _RebalancePageState extends State<RebalancePage> {
                               // index % 2 == 0 ? Colors.green :
                               Colors.transparent),
                       child: Text(
-                        bankingSectorStockSelectedList[index].symExchange,
+                        stockList[index].symExchange,
                         style: const TextStyle(),
                       ),
                     ),
@@ -229,7 +225,7 @@ class _RebalancePageState extends State<RebalancePage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            bankingSectorStockSelectedList[index].symSecurityId,
+                            stockList[index].symSecurityId,
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 18,
@@ -238,9 +234,9 @@ class _RebalancePageState extends State<RebalancePage> {
                           const SizedBox(
                             height: 5,
                           ),
-                          Text(bankingSectorStockSelectedList[index].stockName),
+                          Text(stockList[index].stockName),
                           // Text(
-                          //   " (${bankingSectorStockSelectedList[index].percentVariation}%)",
+                          //   " (${stockList[index].percentVariation}%)",
                           //   style: TextStyle(
                           //     fontSize: 14,
                           //     color: pV != null
@@ -273,7 +269,7 @@ class _RebalancePageState extends State<RebalancePage> {
               ),
               Expanded(
                 child: Text(
-                  bankingSectorStockSelectedList[index].currentValue,
+                  stockList[index].currentValue,
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.normal,
@@ -310,13 +306,13 @@ class _RebalancePageState extends State<RebalancePage> {
           ),
         ),
         Expanded(
-          child: bankingSectorStockSelectedList.isEmpty
+          child: stockList.isEmpty
               ? const Center(
                   child: CircularProgressIndicator(),
                 )
               : ListView.builder(
-                  itemBuilder: (context, index) => stockList(index),
-                  itemCount: bankingSectorStockSelectedList.length,
+                  itemBuilder: (context, index) => stockListingWidget(index),
+                  itemCount: stockList.length,
                 ),
         ),
       ],

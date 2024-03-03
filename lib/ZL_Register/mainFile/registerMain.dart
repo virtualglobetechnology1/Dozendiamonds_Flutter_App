@@ -9,7 +9,6 @@ import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
 import '../../ZI_search/stateManagement/socketProvider.dart';
 import '../../ZZZZY_tradingMainPage/screens/main_page.dart';
 import '../../ZZZZY_tradingMainPage/stateManagement/global_state_provider.dart';
-import '../../createLadder/stateManagement/create_ladder_select_stock_provider.dart';
 import '../screens/signup_page.dart';
 
 const appTextStyle =

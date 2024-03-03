@@ -281,8 +281,6 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                         //       TextStyle(color: Colors.white)));
                         // }
                         for (int i = 0; i < value.length; i++) {
-                          print(
-                              "fulka ${value[i].bar.color!.value == Color(0xffff9800).value}");
                           if (i % 2 == 0) {
                             tooltipData.add(
                                 LineTooltipItem("", TextStyle(fontSize: 0)));

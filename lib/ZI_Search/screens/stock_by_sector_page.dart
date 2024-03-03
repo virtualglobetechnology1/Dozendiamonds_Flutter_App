@@ -55,7 +55,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   }
 
   // void removeFromList(int index) {
-  //   bankingSectorStockSelectedList.removeAt(index);
+  //   stockList.removeAt(index);
   //   notifyListeners();
   // }
   void _updateState() {
@@ -93,11 +93,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     await SearchRestApiService()
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
       regId: pref.getInt("reg_id").toString(),
-      stockList: [
-        _socketProvider(listen: false)
-            .bankingSectorStockSelectedList[index]
-            .symId
-      ],
+      stockList: [_socketProvider(listen: false).stockList[index].symId],
     ))
         .then((value) {
       if (!value!.status!) {
@@ -192,14 +188,14 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     // for (var i = 0;
     //     i <
     //         _socketProvider(listen: false)
-    //             .bankingSectorStockSelectedList
+    //             .stockList
     //             .length;
     //     i++) {
     //   if (_socketProvider(listen: false)
-    //       .bankingSectorStockSelectedList[i]
+    //       .stockList[i]
     //       .isSelected) {
     //     stockIdList.add(_socketProvider(listen: false)
-    //         .bankingSectorStockSelectedList[i]
+    //         .stockList[i]
     //         .symId);
     //   }
     // }
@@ -208,11 +204,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     await SearchRestApiService()
         .addUserStocksDraftList(AddUserStocksDraftRequest(
       regId: pref.getInt("reg_id").toString(),
-      stockList: [
-        _socketProvider(listen: false)
-            .bankingSectorStockSelectedList[index]
-            .symId
-      ],
+      stockList: [_socketProvider(listen: false).stockList[index].symId],
     ))
         .then((response) {
       if (response!.message == "only 12 stocks must be added") {
@@ -320,8 +312,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                   int? indexIfExist;
 
                   List<SectorStockSelectedModel> stockList =
-                      _socketProvider(listen: false)
-                          .bankingSectorStockSelectedList;
+                      _socketProvider(listen: false).stockList;
 
                   for (int i = 0; i < stockList.length; i++) {
                     if (stockList[i].symId == selectedStock.symId) {
@@ -386,9 +377,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                         const SizedBox(
                           height: 10,
                         ),
-                        _socketProvider(listen: false)
-                                .bankingSectorStockSelectedList
-                                .isEmpty
+                        _socketProvider(listen: false).stockList.isEmpty
                             ? Container(
                                 margin: EdgeInsets.only(
                                     top: MediaQuery.of(context).size.height *
@@ -416,8 +405,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                           itemBuilder: (context, index) {
                                             final pV = double.tryParse(
                                                 _socketProvider()
-                                                    .bankingSectorStockSelectedList[
-                                                        index]
+                                                    .stockList[index]
                                                     .percentVariation);
                                             return Row(
                                               mainAxisAlignment:
@@ -445,8 +433,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                                                 : Colors.green),
                                                         child: Text(
                                                           _socketProvider()
-                                                              .bankingSectorStockSelectedList[
-                                                                  index]
+                                                              .stockList[index]
                                                               .symExchange,
                                                           style:
                                                               const TextStyle(),
@@ -463,7 +450,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                                           children: [
                                                             Text(
                                                               _socketProvider()
-                                                                  .bankingSectorStockSelectedList[
+                                                                  .stockList[
                                                                       index]
                                                                   .symSecurityId,
                                                               style:
@@ -477,12 +464,13 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                                             const SizedBox(
                                                               height: 5,
                                                             ),
-                                                            Text(_socketProvider()
-                                                                .bankingSectorStockSelectedList[
-                                                                    index]
-                                                                .stockName),
+                                                            Text(
+                                                                _socketProvider()
+                                                                    .stockList[
+                                                                        index]
+                                                                    .stockName),
                                                             // Text(
-                                                            //   " (${_socketProvider().bankingSectorStockSelectedList[index].percentVariation}%)",
+                                                            //   " (${_socketProvider().stockList[index].percentVariation}%)",
                                                             //   style:
                                                             //       TextStyle(
                                                             //     fontSize: 14,
@@ -509,8 +497,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                                         unselectedWidgetColor:
                                                             Colors.white),
                                                     child: _socketProvider()
-                                                            .bankingSectorStockSelectedList[
-                                                                index]
+                                                            .stockList[index]
                                                             .isSelected
                                                         ? IconButton(
                                                             onPressed:
@@ -551,7 +538,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                             );
                                           },
                                           itemCount: _socketProvider()
-                                              .bankingSectorStockSelectedList
+                                              .stockList
                                               .length,
                                           separatorBuilder: (context, index) =>
                                               const Divider(
@@ -597,7 +584,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                 else
                                   const SizedBox(),
                                 if (_socketProvider(listen: false)
-                                        .bankingSectorStockSelectedList
+                                        .stockList
                                         .length >=
                                     10)
                                   Container(

@@ -1,18 +1,78 @@
-import '../../createLadder/screens/createladder_step3.dart';
+import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
+import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
+import 'package:dozen_diamond/createLadder/widgets/warning_dialog.dart';
+import 'package:provider/provider.dart';
+
+import '../stateManagement/create_ladder_provider.dart';
+import './createladder_step3.dart';
 import 'package:flutter/material.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 
-class CreateLadder_2 extends StatefulWidget {
+class CreateLadder2 extends StatefulWidget {
   final String? stockName;
   final String? ladStockName; // Declare the stockName parameter
-
-  const CreateLadder_2(this.stockName, this.ladStockName, {Key? key})
+  final int? clpId;
+  final int? index;
+  const CreateLadder2(this.clpId, this.stockName, this.ladStockName, this.index,
+      {Key? key})
       : super(key: key);
   @override
-  State<CreateLadder_2> createState() => _CreateLadder_2State();
+  State<CreateLadder2> createState() => _CreateLadder2State();
 }
 
-class _CreateLadder_2State extends State<CreateLadder_2> {
+class _CreateLadder2State extends State<CreateLadder2> {
+  RestApiService restApiService = RestApiService();
+  bool properPricingCheck = false;
+  String warningMessage = "";
+  Data? ladderCreationParametersValues;
+  final FocusNode _focusNode = FocusNode();
+  final FocusNode _minimumPriceFocusNode = FocusNode();
+  bool minimumPriceCheck = true;
+  bool targetPriceCheck = true;
+  int storingIndex = 0;
+
+  void initState() {
+    super.initState();
+  }
+
+  // Future<void> _getLadderPrices() async {
+  //   try {
+  //     LadderCreationParameterValues value =
+  //         await restApiService.getLadderPrices(
+  //       LadderCreationParameterValuesRequest(clpId: widget.clpId),
+  //     );
+
+  //     if (value.status!) {
+  //       ladderCreationParametersValues = value.data;
+
+  //       if (value.data != null) {
+  //         StockLadderParameterValues stockLadderParameterValues =
+  //             StockLadderParameterValues(
+  //           clpId: value.data!.clpId,
+  //           clpUserId: value.data!.clpUserId,
+  //           clpStockId: value.data!.clpStockId,
+  //           isLadderCreated: value.data!.isLadderCreated,
+  //           clpTargetPrice: value.data!.clpTargetPrice,
+  //           clpMinimumPrice: value.data!.clpMinimumPrice,
+  //           clpInitialPurchasePrice: value.data!.clpInitialPurchasePrice,
+  //           clpDefaultBuySellQuantity: value.data!.clpDefaultBuySellQuantity,
+  //           clpInitialBuyQuantity: value.data!.clpInitialBuyQuantity,
+  //           clpCashAllocated: value.data!.clpCashAllocated,
+  //           clpStockName: value.data!.clpStockName,
+  //         );
+
+  //         Provider.of<createLadderProvider>(context, listen: false)
+  //             .addStockLadderParameterValues([stockLadderParameterValues]);
+  //       }
+  //       print(" your initial purchase price is ");
+  //     } else {
+  //       print("your initial purchase price is none");
+  //     }
+  //   } catch (e) {
+  //     print("something went wrong: $e");
+  //   }
+  // }
+
   InputDecoration allocatedAmountFieldDecoration() {
     return InputDecoration(
         errorMaxLines: 8,
@@ -90,73 +150,146 @@ class _CreateLadder_2State extends State<CreateLadder_2> {
                         Padding(
                           padding:
                               const EdgeInsets.only(left: 20.0, bottom: 20.0),
-                          child: Text("Select Prices",
+                          child: Text("Select Price",
                               style: TextStyle(fontSize: 18)),
                         ),
                         Container(
                           margin: EdgeInsets.only(left: 30.0, right: 20.0),
-                          child: Column(
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                          child: Consumer<CreateLadderProvider>(
+                            builder: (context, value, child) {
+                              storingIndex = value.index;
+                              if (value.stockAndLadderList.isEmpty) {
+                                return Center(
+                                    child: CircularProgressIndicator());
+                              }
+                              // print(
+                              //     "lets see the error ${value.}");
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text("Target Prices",
-                                      style: TextStyle(fontSize: 16)),
-                                  SizedBox(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.30,
-                                    child: TextFormField(
-                                      decoration:
-                                          allocatedAmountFieldDecoration(),
-                                      keyboardType: TextInputType.number,
-                                    ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text("Target Price",
+                                          style: TextStyle(fontSize: 16)),
+                                      SizedBox(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.30,
+                                        child: TextFormField(
+                                          initialValue:
+                                              value.targetPrice.toString(),
+                                          onChanged: (onChangeValue) {
+                                            value.updateTargetPrice =
+                                                onChangeValue;
+                                          },
+                                          onEditingComplete: () {
+                                            if (properPricingCheck) {
+                                              showAlert(context, {
+                                                "title": "Minimum Price Error",
+                                                // "content": value.warningMessage
+                                              });
+                                            } else {
+                                              // Hide the keyboard when editing is complete
+                                              _focusNode.unfocus();
+                                            }
+                                          },
+                                          decoration:
+                                              allocatedAmountFieldDecoration(),
+                                          keyboardType: TextInputType.number,
+                                          focusNode: _focusNode,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ],
-                              ),
-                              SizedBox(height: 10),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text("Initial Buy Prices",
-                                      style: TextStyle(fontSize: 16)),
-                                  SizedBox(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.30,
-                                    child: TextFormField(
-                                      decoration:
-                                          allocatedAmountFieldDecoration(),
-                                      keyboardType: TextInputType.number,
-                                    ),
+                                  // or any other Widget you want to use when there's no warningMessage
+
+                                  SizedBox(height: 10),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text("Initial Buy Price",
+                                          style: TextStyle(fontSize: 16)),
+                                      SizedBox(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.30,
+                                        child: TextFormField(
+                                          initialValue:
+                                              value.initialBuyPrice.toString(),
+                                          decoration:
+                                              allocatedAmountFieldDecoration(),
+                                          keyboardType: TextInputType.number,
+                                          enabled: false,
+                                          style: TextStyle(color: Colors.white),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ],
-                              ),
-                              SizedBox(height: 10),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text("Minimum Prices",
-                                      style: TextStyle(fontSize: 16)),
-                                  SizedBox(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.30,
-                                    child: TextFormField(
-                                      decoration:
-                                          allocatedAmountFieldDecoration(),
-                                      keyboardType: TextInputType.number,
-                                    ),
+                                  SizedBox(height: 10),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text("Minimum Price",
+                                          style: TextStyle(fontSize: 16)),
+                                      SizedBox(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.30,
+                                        child: TextFormField(
+                                          initialValue:
+                                              value.minimumPrice.toString(),
+                                          onChanged: (onChangedValue) {
+                                            value.updateMinimumPrice =
+                                                onChangedValue;
+                                          },
+                                          onEditingComplete: () {
+                                            if (properPricingCheck) {
+                                              showAlert(context, {
+                                                "title": "Target Price Error",
+                                                // "content": value.warningMessage
+                                              });
+                                            } else {
+                                              _minimumPriceFocusNode.unfocus();
+                                            }
+                                          },
+                                          decoration:
+                                              allocatedAmountFieldDecoration(),
+                                          keyboardType: TextInputType.number,
+                                          focusNode: _minimumPriceFocusNode,
+                                        ),
+                                      ),
+                                    ],
                                   ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  if (value.targetPriceWarning.length != 0)
+                                    Text(
+                                      value.targetPriceWarning,
+                                      style: TextStyle(color: Colors.yellow),
+                                    ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  if (value.minimumPriceWarning.length != 0)
+                                    Text(
+                                      value.minimumPriceWarning,
+                                      style: TextStyle(color: Colors.yellow),
+                                    ),
                                 ],
-                              ),
-                            ],
+                              );
+                            },
                           ),
                         ),
                       ],
                     )),
+
                     SizedBox(
-                      height: 30,
+                      height: 20,
                     ),
                     Align(
                       alignment: Alignment.bottomCenter,
@@ -170,16 +303,34 @@ class _CreateLadder_2State extends State<CreateLadder_2> {
                             child: Text("Back"),
                           ),
                           ElevatedButton(
-                              onPressed: () {
+                            onPressed: () {
+                              print("value of storingIndex is $storingIndex");
+                              // If the form is valid, display a snackbar. In the real world,
+                              // you'd often call a server or save the information in a database.
+                              if (!properPricingCheck) {
                                 Navigator.of(context).push(MaterialPageRoute(
-                                    builder: (context) => CreateLadder_3(
+                                    builder: (context) => CreateLadder3(
                                         widget.stockName,
                                         widget.ladStockName)));
-                              },
-                              child: Text("Select ladder Initial Buy")),
+                              } else {
+                                showAlert(context, {
+                                  "title": "Alert",
+                                  "content":
+                                      "You have not Entered a valid price"
+                                });
+                              }
+                            },
+                            child: Text("Select ladder Initial Buy"),
+                          ),
                         ],
                       ),
                     ),
+                    // ElevatedButton(
+                    //     onPressed: () {
+                    //       Navigator.of(context).push(
+                    //           MaterialPageRoute(builder: (context) => MyApp()));
+                    //     },
+                    //     child: Text("Click here to open the experimental File"))
                   ],
                 ),
               ],
