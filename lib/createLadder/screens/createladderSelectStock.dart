@@ -4,6 +4,7 @@ import '../stateManagement/create_ladder_provider.dart';
 import './createladder_step2.dart';
 import 'package:flutter/material.dart';
 // import 'package:dozen_diamond/models/api_models/get_user_stock_and_ladder_response.dart';
+// import 'package:dozen_diamond/models/api_models/get_user_stock_and_ladder_response.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
@@ -314,6 +315,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             CustomHomePageAppBar(
               leadingAction: () {},
               backButton: true,
+              backWarning: true,
               // reset: true,
             ),
           ],

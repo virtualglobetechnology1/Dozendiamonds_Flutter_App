@@ -57,8 +57,8 @@ class CreateLadderRestApiService {
           HttpApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return GetUserStockAndLadderResponse.fromJson(
-              jsonDecode(response.body));
+          return GetUserStockAndLadderResponse()
+              .fromJson(jsonDecode(response.body));
         }
         throw Exception(constMessage.genericError);
       }

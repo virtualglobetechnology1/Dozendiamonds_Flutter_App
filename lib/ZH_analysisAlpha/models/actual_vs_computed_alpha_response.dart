@@ -1,23 +1,28 @@
-class ActualVscomputedAlphaResponse {
+import 'package:dozen_diamond/global/models/api_request_response.dart';
+
+class ActualVscomputedAlphaResponse implements ApiRequestResponse {
   List<Data>? data;
   String? msg;
   bool? status;
 
   ActualVscomputedAlphaResponse({this.data, this.msg, this.status});
 
-  ActualVscomputedAlphaResponse.fromJson(Map<String, dynamic> json) {
+  @override
+  ActualVscomputedAlphaResponse fromJson(Map<String, dynamic> json) {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(new Data().fromJson(v));
       });
     }
     msg = json['msg'];
     status = json['status'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -27,7 +32,7 @@ class ActualVscomputedAlphaResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   int? tradeNumber;
   String? price;
   String? type;
@@ -45,7 +50,8 @@ class Data {
       this.profit,
       this.alpha});
 
-  Data.fromJson(Map<String, dynamic> json) {
+  @override
+  Data fromJson(Map<String, dynamic> json) {
     tradeNumber = json['trade_number'];
     price = json['price'];
     type = json['type'];
@@ -53,10 +59,12 @@ class Data {
     sumOfCashGain = json['sum_of_cash_gain'];
     profit = json['profit'];
     alpha = json['alpha'];
+    return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['trade_number'] = this.tradeNumber;
     data['price'] = this.price;
     data['type'] = this.type;

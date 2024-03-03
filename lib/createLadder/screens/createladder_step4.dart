@@ -1,14 +1,12 @@
 import 'dart:convert';
 
-import 'package:dozen_diamond/createLadder/screens/createLadderSelectStock.dart';
 import 'package:dozen_diamond/createLadder/screens/createladder_step2.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
-import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list_with_parameters.dart';
 import 'package:dozen_diamond/createLadder/models/requests/ladder_creation_stock_list_update_values_request.dart';
 import 'package:dozen_diamond/createLadder/models/provider_models/stock_ladder_name_model.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
+import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../stateManagement/create_ladder_provider.dart';
 
@@ -141,50 +139,6 @@ class _CreateLadder4State extends State<CreateLadder4> {
         });
   }
 
-  InputDecoration allocatedAmountFieldDecoration() {
-    return InputDecoration(
-        errorMaxLines: 8,
-        errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),
-        disabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.grey,
-          ),
-        ),
-        hintStyle: TextStyle(color: Colors.grey),
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: 10,
-          vertical: 5,
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.red,
-          ),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.red,
-          ),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.white,
-          ),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.white,
-          ),
-        ),
-        prefixIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 2.0),
-          child: Icon(
-            Icons.currency_rupee_rounded,
-            color: Colors.white,
-            size: 18,
-          ),
-        ));
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -251,7 +205,9 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                             value.index]
                                                         .clpStepSize,
                                                     decoration:
-                                                        allocatedAmountFieldDecoration(),
+                                                        allocatedAmountFieldDecoration(
+                                                            Icon(Icons
+                                                                .currency_rupee)),
                                                     keyboardType:
                                                         TextInputType.number,
                                                   ),
@@ -279,7 +235,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                         .clpDefaultBuySellQuantity
                                                         .toString(),
                                                     decoration:
-                                                        allocatedAmountFieldDecoration(),
+                                                        allocatedAmountFieldDecoration(
+                                                            Icon(Icons.abc)),
                                                     keyboardType:
                                                         TextInputType.number,
                                                   ),

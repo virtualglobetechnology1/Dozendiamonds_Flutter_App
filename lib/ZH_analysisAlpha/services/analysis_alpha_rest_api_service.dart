@@ -49,7 +49,7 @@ class AnalysisAlphaRestApiService {
         if (response.statusCode == 200) {
           dynamic apiResponse = jsonDecode(response.body);
           print("alpha gain response: $apiResponse");
-          return AlphaGainAnalysisResponse.fromJson(apiResponse);
+          return AlphaGainAnalysisResponse().fromJson(apiResponse);
         } else {
           dynamic apiResponse = jsonDecode(response.body);
           return AlphaGainAnalysisResponse(
@@ -90,7 +90,7 @@ class AnalysisAlphaRestApiService {
         if (response.statusCode == 200) {
           dynamic apiResponse = jsonDecode(response.body);
           print("Actual vs computed alpha response: $apiResponse");
-          return ActualVscomputedAlphaResponse.fromJson(apiResponse);
+          return ActualVscomputedAlphaResponse().fromJson(apiResponse);
         } else {
           dynamic apiResponse = jsonDecode(response.body);
           return ActualVscomputedAlphaResponse(
@@ -130,7 +130,7 @@ class AnalysisAlphaRestApiService {
 
         if (response.statusCode == 200) {
           dynamic apiResponse = jsonDecode(response.body);
-          return ActualVsComputedAlphaCsvResponse.fromJson(apiResponse);
+          return ActualVsComputedAlphaCsvResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {
@@ -165,7 +165,7 @@ class AnalysisAlphaRestApiService {
         if (response.statusCode == 200) {
           dynamic apiResponse = jsonDecode(response.body);
           print("Alpha gain csv response: $apiResponse");
-          return AlphaGainCsvResponse.fromJson(apiResponse);
+          return AlphaGainCsvResponse().fromJson(apiResponse);
         }
       }
     } catch (e) {

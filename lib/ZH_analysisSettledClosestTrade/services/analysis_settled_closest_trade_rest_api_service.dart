@@ -45,7 +45,7 @@ class AnalysisSettledClosestTradeRestApiService {
 
         if (response.statusCode == 200) {
           dynamic apiResponse = jsonDecode(response.body);
-          return SettledClosestTradeTableResponse.fromJson(apiResponse);
+          return SettledClosestTradeTableResponse().fromJson(apiResponse);
         } else {
           return SettledClosestTradeTableResponse(
               msg: "Something went wrong", status: false, data: []);
@@ -75,11 +75,11 @@ class AnalysisSettledClosestTradeRestApiService {
         print(
             "Closest settled trade : ${response.statusCode} \n body: ${response.body}");
         if (response.statusCode == 200) {
-          return SettledClosestTradeCsvResponse.fromJson(
-              jsonDecode(response.body));
+          return SettledClosestTradeCsvResponse()
+              .fromJson(jsonDecode(response.body));
         } else if (response.statusCode == 400) {
-          return SettledClosestTradeCsvResponse.fromJson(
-              jsonDecode(response.body));
+          return SettledClosestTradeCsvResponse()
+              .fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
