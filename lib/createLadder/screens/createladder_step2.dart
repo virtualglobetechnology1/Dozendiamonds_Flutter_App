@@ -237,6 +237,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                                     themeValue.defaultTheme),
                                             keyboardType: TextInputType.number,
                                             enabled: false,
+                                            style:
+                                                TextStyle(color: Colors.white),
                                           ),
                                         ),
                                       ],
