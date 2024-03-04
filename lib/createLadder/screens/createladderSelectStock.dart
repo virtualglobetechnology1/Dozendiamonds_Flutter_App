@@ -2,6 +2,7 @@ import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_model.dart';
 import 'package:dozen_diamond/createLadder/models/requests/copy_ladder_request.dart';
 import 'package:dozen_diamond/createLadder/models/requests/ladder_details_request.dart';
+import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
 import './createladder_step2.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +13,6 @@ import '../models/ladder_creation_stock_list_with_parameters.dart';
 import '../models/provider_models/stock_ladder_name_model.dart';
 import '../services/rest_api_service.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
-import '../stateManagement/create_ladder_select_stock_provider.dart';
 import '../models/ladder_details_response.dart';
 
 class CreateLadderSelectStock extends StatefulWidget {
