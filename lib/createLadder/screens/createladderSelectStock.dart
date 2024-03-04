@@ -1,9 +1,10 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_model.dart';
-import 'package:dozen_diamond/createLadder/widgets/review_dialog.dart';
-
+import 'package:dozen_diamond/createLadder/models/requests/copy_ladder_request.dart';
+import 'package:dozen_diamond/createLadder/models/requests/ladder_details_request.dart';
+import 'package:dozen_diamond/global/functions/num_formatting.dart';
 import './createladder_step2.dart';
 import 'package:flutter/material.dart';
-// import 'package:dozen_diamond/models/api_models/get_user_stock_and_ladder_response.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
@@ -12,6 +13,7 @@ import '../models/provider_models/stock_ladder_name_model.dart';
 import '../services/rest_api_service.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../stateManagement/create_ladder_select_stock_provider.dart';
+import '../models/ladder_details_response.dart';
 
 class CreateLadderSelectStock extends StatefulWidget {
   const CreateLadderSelectStock({super.key});
@@ -28,19 +30,38 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     fontSize: 20,
   );
   List<Data>? stockNameAndLadder;
-  List<bool> copychoose = List.filled(10, false);
+  LaddersDetail? ladderDetails;
 
   void initState() {
     super.initState();
     stateProvider ??=
         Provider.of<CreateLadderSelectStockProvider>(context, listen: false);
     _getUserStockAndLadder();
+    // _getLadderDetails();
   }
 
   void updateState() {
     if (mounted) {
       setState(() {});
     }
+  }
+
+  Future<void> _getLadderDetails(
+      LadderDetailsRequest ladderDetailsRequest) async {
+    await RestApiService().getLadderDetails(ladderDetailsRequest).then((value) {
+      print(
+          "here is the value ${value.laddersDetail!.ladCashInitialAllocated}");
+      if (value.status ?? false) {
+        print("here is your ladder Details ${value.laddersDetail}");
+        if (value.laddersDetail == null) {
+          print("something is wrong");
+        } else {
+          ladderDetails = value.laddersDetail;
+        }
+      } else {
+        print("Error in the getladderDetails api as ${value.msg}");
+      }
+    });
   }
 
   Future<void> _deleteUserStockFromCreationStockList(int? userClipID) async {
@@ -69,13 +90,16 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 stockAndLadderData.ladderName!.isNotEmpty) {
               ladders = stockAndLadderData.ladderName!.map((ladderData) {
                 return LadderModel(
+                    ladId: ladderData.ladId,
                     ladderName: ladderData.ladLadderName,
                     ladderStatus: ladderData.ladStatus);
               }).toList();
             }
+
             return StockLadderNameModel(
               clpStockName: stockAndLadderData.clpStockName,
               stockLadders: ladders,
+              ladId: stockAndLadderData.ladId,
               clpId: stockAndLadderData.clpId,
               clpStockId: stockAndLadderData.clpStockId,
               isLadderCreated: stockAndLadderData.isLadderCreated,
@@ -100,7 +124,131 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     });
   }
 
-  Widget stockAndLadderBuilder(StockLadderNameModel stockLadderProvData) {
+  Future<void> _copyLadderParameter(CopyLadderRequest copyLadderRequest) async {
+    await restApiService.copyLadderParameters(copyLadderRequest).then((value) {
+      if (value.status!) {
+        print("Success in updating the ladder parameters");
+        _getUserStockAndLadder();
+      } else {
+        print("error in copy Ladder Parameters ${value.msg}");
+      }
+    });
+  }
+
+  Widget listWidget(
+      BuildContext context, bool themeValue, LaddersDetail ladderDetails) {
+    return SizedBox(
+      child: Container(
+          child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text("${ladderDetails.ladStockName} - ${ladderDetails.ladLadderName}",
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+          Text(
+              "Current Price: ${numToCurrency(double.parse(ladderDetails.ladInitialPurchasePrice ?? "0"))}",
+              style:
+                  TextStyle(fontWeight: FontWeight.bold, color: Colors.blue)),
+          SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("Target Price: "),
+              Text(
+                  "${numToCurrency(double.parse(ladderDetails.ladTargetPrice ?? "0"))}"),
+              // TextFormField(
+              //   initialValue: '200',
+              //   decoration: allocatedAmountFieldDecoration(
+              //       Icon(Icons.currency_rupee_sharp,
+              //           size: 18,
+              //           color: themeValue ? Colors.black : Colors.white),
+              //       themeValue),
+              //   keyboardType: TextInputType.number,
+              //   enabled: false,
+              // ),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("Minimum Price:"),
+              Text(
+                  "${numToCurrency(double.parse(ladderDetails.ladMinimumPrice ?? "0"))}"),
+            ],
+          ),
+          SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("Cash Allocated:"),
+              Text(
+                  "${numToCurrency(double.parse(ladderDetails.ladCashInitialAllocated ?? "0"))}")
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("Initial Buy Quantity:"),
+              Text("${numToComma(ladderDetails.ladInitialBuyQuantity)}"),
+            ],
+          ),
+          SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("Step Size: "),
+              Text(
+                  "${numToCurrency(double.parse(ladderDetails.ladStepSize ?? "0"))}"),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("Default Buy/Sell Quantity:"),
+              Text(" ${numToComma(ladderDetails.ladDefaultBuySellQuantity)}"),
+            ],
+          ),
+        ],
+      )),
+    );
+  }
+
+  Future<void> displayDialog(
+      BuildContext context, LadderDetailsRequest ladderDetailsRequest) async {
+    await _getLadderDetails(ladderDetailsRequest);
+    return showDialog(
+      context: context,
+      builder: (context) {
+        return Consumer<ThemeProvider>(builder: (context, themeValue, child) {
+          return AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16.0),
+            ),
+            title: Row(
+              children: [
+                IconButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  icon: Icon(Icons.arrow_back),
+                ),
+                Text("Review Ladder"),
+              ],
+            ),
+            content:
+                listWidget(context, themeValue.defaultTheme, ladderDetails!),
+          );
+        });
+      },
+    );
+  }
+
+  Widget stockAndLadderBuilder(StockLadderNameModel stockLadderProvData,
+      int valueIndex, int stockListIndex) {
+    // if (stockLadderProvData.stockLadders!.length > 0) {
+    //   stockLadderProvData.stockLadders?[0].copyCheckbox = true;
+    // }
+
     return Container(
       margin: EdgeInsets.only(top: 7, bottom: 7),
       decoration: BoxDecoration(
@@ -148,60 +296,94 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           ),
           Container(
             margin: EdgeInsets.only(left: 60),
-            child: Column(
-              children: [
-                for (int i = 0;
-                    i < stockLadderProvData.stockLadders!.length;
-                    i++)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        " ${stockLadderProvData.clpStockName} ${stockLadderProvData.stockLadders?[i].ladderName} - ${stockLadderProvData.stockLadders?[i].ladderStatus}",
-                        style: TextStyle(fontSize: 15),
-                      ),
-                      Row(
-                        children: [
-                          ElevatedButton(
-                            onPressed: () {
-                              displayDialog(context);
-                              // Navigator.of(context).push(MaterialPageRoute(
-                              //     builder: (context) => DisplayDialog()));
-                            },
-                            style: ElevatedButton.styleFrom(
-                              minimumSize: Size(0, 0),
-                              fixedSize: Size(70, 20),
+            child:
+                Consumer<ThemeProvider>(builder: (context, themeValue, child) {
+              return Column(
+                children: [
+                  for (int i = 0;
+                      i < stockLadderProvData.stockLadders!.length;
+                      i++)
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          " ${stockLadderProvData.clpStockName} ${stockLadderProvData.stockLadders?[i].ladderName} - ${stockLadderProvData.stockLadders?[i].ladderStatus}",
+                          style: TextStyle(fontSize: 15),
+                        ),
+                        Row(
+                          children: [
+                            ElevatedButton(
+                              onPressed: () {
+                                displayDialog(
+                                    context,
+                                    LadderDetailsRequest(
+                                        ladId: stockLadderProvData
+                                            .stockLadders?[i].ladId));
+                                // Navigator.of(context).push(MaterialPageRoute(
+                                //     builder: (context) => DisplayDialog()));
+                              },
+                              style: ElevatedButton.styleFrom(
+                                minimumSize: Size(0, 0),
+                                fixedSize: Size(70, 20),
+                              ),
+                              child: Text("Review",
+                                  style: TextStyle(fontSize: 12)),
                             ),
-                            child:
-                                Text("Review", style: TextStyle(fontSize: 12)),
-                          ),
-                          Checkbox(
-                              value: copychoose[i],
+                            Checkbox(
+                              shape: CircleBorder(),
+                              side: MaterialStateBorderSide.resolveWith(
+                                (states) => BorderSide(
+                                    width: 2.0,
+                                    color: themeValue.defaultTheme
+                                        ? Colors.black54
+                                        : Colors.grey),
+                              ),
+                              value: stockLadderProvData
+                                      .stockLadders?[i].copyCheckbox ??
+                                  false,
                               onChanged: (bool? value) {
+                                print(
+                                    "these is the value in the onChanged Parameter $value");
                                 // Update the state variable when the checkbox is changed
-                                if (copychoose[i]) {
-                                  setState(() {
-                                    copychoose[i] = false;
-                                  });
-                                } else {
-                                  setState(() {
-                                    for (int j = 0;
-                                        j <
-                                            stockLadderProvData
-                                                .stockLadders!.length;
-                                        j++) {
-                                      copychoose[j] = false;
+                                for (int j = 0;
+                                    j <
+                                        stockLadderProvData
+                                            .stockLadders!.length;
+                                    j++) {
+                                  if (i == j) {
+                                    valueIndex = stockListIndex;
+
+                                    stockLadderProvData
+                                        .stockLadders?[i].copyCheckbox = value;
+
+                                    if (stockLadderProvData
+                                            .stockLadders?[i].copyCheckbox ??
+                                        false) {
+                                      _copyLadderParameter(CopyLadderRequest(
+                                          clpId: stockLadderProvData.clpId,
+                                          ladId: stockLadderProvData
+                                              .stockLadders?[i].ladId));
+                                    } else {
+                                      _copyLadderParameter(CopyLadderRequest(
+                                          clpId: stockLadderProvData.clpId,
+                                          ladId: null));
                                     }
-                                    copychoose[i] = true;
-                                  });
+                                    _getUserStockAndLadder();
+                                  } else {
+                                    stockLadderProvData
+                                        .stockLadders?[j].copyCheckbox = false;
+                                  }
                                 }
-                              }),
-                        ],
-                      ),
-                    ],
-                  ),
-              ],
-            ),
+                                setState(() {});
+                              },
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                ],
+              );
+            }),
           ),
           SizedBox(
             height: 20,
@@ -246,7 +428,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                         // child:
                         Consumer<CreateLadderSelectStockProvider>(
                           builder: (context, value, child) {
-                            value.index = 0;
+                            // value.index = 0;
                             print("Step 1 index is ${value.index}");
                             if (value.stockAndLadderList.isEmpty) {
                               return Column(
@@ -257,12 +439,21 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                               );
                             }
                             return Container(
-                                margin: EdgeInsets.all(18),
-                                child: Column(
-                                  children: value.stockAndLadderList
-                                      .map((e) => stockAndLadderBuilder(e))
-                                      .toList(),
-                                ));
+                              margin: EdgeInsets.all(18),
+                              child: Column(
+                                children: [
+                                  for (int stockListIndex = 0;
+                                      stockListIndex <
+                                          value.stockAndLadderList.length;
+                                      stockListIndex++)
+                                    stockAndLadderBuilder(
+                                        value
+                                            .stockAndLadderList[stockListIndex],
+                                        value.index,
+                                        stockListIndex),
+                                ],
+                              ),
+                            );
                           },
                         ),
                         // stockNameAndLadder == null
@@ -294,6 +485,37 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       return Center(
                         child: ElevatedButton(
                           onPressed: () {
+                            // if (value.stockAndLadderList[value.index].ladId !=
+                            //     null) {
+
+                            //   // _getLadderDetails(LadderDetailsRequest(
+                            //   //     ladId: value
+                            //   //         .stockAndLadderList[value.index].ladId));
+                            //   // value.stockAndLadderList[value.index]
+                            //   //         .clpTargetPrice =
+                            //   //     ladderDetails?.ladTargetPrice ?? "0.0";
+                            //   // value.stockAndLadderList[value.index]
+                            //   //         .clpInitialPurchasePrice =
+                            //   //     ladderDetails?.ladInitialPurchasePrice;
+                            //   // value.stockAndLadderList[value.index]
+                            //   //         .clpMinimumPrice =
+                            //   //     ladderDetails?.ladMinimumPrice;
+                            //   // value.stockAndLadderList[value.index]
+                            //   //         .clpCashAllocated =
+                            //   //     ladderDetails?.ladCashInitialAllocated;
+                            //   // value.stockAndLadderList[value.index]
+                            //   //         .clpInitialBuyQuantity =
+                            //   //     ladderDetails?.ladDefaultBuySellQuantity;
+                            //   // value.stockAndLadderList[value.index]
+                            //   //     .clpStepSize = ladderDetails?.ladStepSize;
+                            //   // value.stockAndLadderList[value.index]
+                            //   //         .clpDefaultBuySellQuantity =
+                            //   //     ladderDetails?.ladDefaultBuySellQuantity;
+                            // } else {
+                            //   print("the else statement is executing now");
+                            //   _resetCreationStockList();
+                            //   _getUserStockAndLadder();
+                            // }
                             Navigator.of(context).push(MaterialPageRoute(
                                 builder: (context) => CreateLadder2(
                                     value.stockAndLadderList[value.index].clpId,
