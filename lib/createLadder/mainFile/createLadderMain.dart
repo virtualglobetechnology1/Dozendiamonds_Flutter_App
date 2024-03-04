@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'dart:io';
 
 import '../screens/createladderSelectStock.dart';
-import '../stateManagement/create_ladder_select_stock_provider.dart';
 import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
 import '../../ZI_search/stateManagement/dataProvider.dart';
 import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
@@ -52,7 +51,6 @@ class _LoginMainState extends State<LoginMain> {
         ChangeNotifierProvider.value(value: DataProvider()),
         ChangeNotifierProvider.value(value: BuySellProvider()),
         ChangeNotifierProvider.value(value: SocketProvider()),
-        ChangeNotifierProvider.value(value: CreateLadderSelectStockProvider()),
         ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
         ChangeNotifierProvider.value(value: GLobalStateProvider()),
       ],

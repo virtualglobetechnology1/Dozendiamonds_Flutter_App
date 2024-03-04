@@ -9,8 +9,8 @@ import 'package:dozen_diamond/createLadder/models/requests/ladder_creation_stock
 import 'package:dozen_diamond/createLadder/models/provider_models/stock_ladder_name_model.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
-import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_select_stock_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../stateManagement/create_ladder_provider.dart';
 
 class CreateLadder4 extends StatefulWidget {
   final String? stockName;
@@ -50,7 +50,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
     return showDialog(
         context: context,
         builder: (BuildContext context) {
-          return Consumer<CreateLadderSelectStockProvider>(
+          return Consumer<CreateLadderProvider>(
             builder: (context, value, child) {
               return AlertDialog(
                   backgroundColor: themeValue ? Colors.white : Colors.black,
@@ -109,7 +109,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
     return showDialog(
         context: context,
         builder: (BuildContext context) {
-          return Consumer<CreateLadderSelectStockProvider>(
+          return Consumer<CreateLadderProvider>(
             builder: (context, value, child) {
               return AlertDialog(
                 backgroundColor: themeValue ? Colors.white : Colors.black,
@@ -170,7 +170,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   SizedBox(
                     height: AppBar().preferredSize.height * 1.2,
                   ),
-                  Consumer<CreateLadderSelectStockProvider>(
+                  Consumer<CreateLadderProvider>(
                     builder: (context, value, child) {
                       print("Step4 Index is ${value.index}");
                       return value.stockAndLadderList.isEmpty
@@ -197,6 +197,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                       Padding(
                                         padding: const EdgeInsets.only(
                                             left: 20.0, bottom: 20.0),
+                                        child: Text("Select Steps",
                                         child: Text("Select Steps",
                                             style: TextStyle(fontSize: 18)),
                                       ),

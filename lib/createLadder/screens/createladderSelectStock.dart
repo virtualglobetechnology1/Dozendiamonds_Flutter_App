@@ -24,7 +24,7 @@ class CreateLadderSelectStock extends StatefulWidget {
 }
 
 class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
-  CreateLadderSelectStockProvider? stateProvider;
+  CreateLadderProvider? stateProvider;
   RestApiService restApiService = RestApiService();
   TextStyle normalHead = TextStyle(
     fontSize: 20,
@@ -34,8 +34,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   void initState() {
     super.initState();
-    stateProvider ??=
-        Provider.of<CreateLadderSelectStockProvider>(context, listen: false);
+    stateProvider ??= Provider.of<CreateLadderProvider>(context, listen: false);
     _getUserStockAndLadder();
     // _getLadderDetails();
   }
@@ -395,7 +394,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   @override
   Widget build(BuildContext context) {
-    print("mattar");
     return Scaffold(
       body: SafeArea(
         child:
@@ -426,7 +424,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       children: [
                         // Expanded(
                         // child:
-                        Consumer<CreateLadderSelectStockProvider>(
+                        Consumer<CreateLadderProvider>(
                           builder: (context, value, child) {
                             // value.index = 0;
                             print("Step 1 index is ${value.index}");
@@ -477,7 +475,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 ),
                 Container(
                   height: MediaQuery.of(context).size.height * 0.1,
-                  child: Consumer<CreateLadderSelectStockProvider>(
+                  child: Consumer<CreateLadderProvider>(
                     builder: (context, value, child) {
                       if (value.stockAndLadderList.isEmpty) {
                         return Center(child: Container());

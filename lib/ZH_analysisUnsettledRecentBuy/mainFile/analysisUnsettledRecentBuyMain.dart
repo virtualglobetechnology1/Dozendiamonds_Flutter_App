@@ -80,7 +80,7 @@ class _LoginMainState extends State<LoginMain> {
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
         routes: {
-          "/": (context) => AnalysisUnsettledRecentBuy(),
+          // "/": (context) => AnalysisUnsettledRecentBuy(),
         },
       ),
       // home: const LoginPage(),

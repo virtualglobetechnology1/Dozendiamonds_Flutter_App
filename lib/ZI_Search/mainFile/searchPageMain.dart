@@ -80,7 +80,10 @@ class _LoginMainState extends State<LoginMain> {
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
         routes: {
-          "/": (context) => SearchPage(),
+          "/": (context) => SearchPage(
+                updateIndex: () {},
+                refreshProviderState: false,
+              ),
         },
       ),
       // home: const LoginPage(),

@@ -80,7 +80,7 @@ class _LoginMainState extends State<LoginMain> {
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
         routes: {
-          "/": (context) => MpinGenerationPage(),
+          // "/": (context) => MpinGenerationPage(regId: 0),
         },
       ),
       // home: const LoginPage(),

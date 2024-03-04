@@ -1,13 +1,11 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
-import 'package:dozen_diamond/createLadder/models/provider_models/stock_ladder_parameter_values.dart';
-import 'package:dozen_diamond/createLadder/models/requests/ladder_creation_parameter_values_request.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
-import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_select_stock_provider.dart';
 import 'package:dozen_diamond/createLadder/widgets/warning_dialog.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import 'package:provider/provider.dart';
 
+import '../stateManagement/create_ladder_provider.dart';
 import './createladder_step3.dart';
 import 'package:flutter/material.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
@@ -114,7 +112,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
                         ),
                         Container(
                           margin: EdgeInsets.only(left: 30.0, right: 20.0),
-                          child: Consumer<CreateLadderSelectStockProvider>(
+                          child: Consumer<CreateLadderProvider>(
                             builder: (context, value, child) {
                               print("Step 2 Index is ${value.index}");
                               if (value.stockAndLadderList.isEmpty) {
@@ -207,6 +205,47 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                       ],
                                     ),
                                     // or any other Widget you want to use when there's no warningMessage
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text("Target Price",
+                                          style: TextStyle(fontSize: 16)),
+                                      SizedBox(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.30,
+                                        child: TextFormField(
+                                          initialValue:
+                                              value.targetPrice.toString(),
+                                          onChanged: (onChangeValue) {
+                                            value.updateTargetPrice =
+                                                onChangeValue;
+                                          },
+                                          onEditingComplete: () {
+                                            if (properPricingCheck) {
+                                              showAlert(context, {
+                                                "title": "Minimum Price Error",
+                                                // "content": value.warningMessage
+                                              });
+                                            } else {
+                                              // Hide the keyboard when editing is complete
+                                              _focusNode.unfocus();
+                                            }
+                                          },
+                                          decoration:
+                                              allocatedAmountFieldDecoration(
+                                                  Icon(Icons.currency_rupee)),
+                                          keyboardType: TextInputType.number,
+                                          focusNode: _focusNode,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  // or any other Widget you want to use when there's no warningMessage
 
                                     SizedBox(height: 10),
                                     Row(
@@ -342,6 +381,85 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                   ],
                                 );
                               });
+                                  SizedBox(height: 10),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text("Initial Buy Price",
+                                          style: TextStyle(fontSize: 16)),
+                                      SizedBox(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.30,
+                                        child: TextFormField(
+                                          initialValue:
+                                              value.initialBuyPrice.toString(),
+                                          decoration:
+                                              allocatedAmountFieldDecoration(
+                                                  Icon(Icons.currency_rupee)),
+                                          keyboardType: TextInputType.number,
+                                          enabled: false,
+                                          style: TextStyle(color: Colors.white),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(height: 10),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text("Minimum Price",
+                                          style: TextStyle(fontSize: 16)),
+                                      SizedBox(
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.30,
+                                        child: TextFormField(
+                                          initialValue:
+                                              value.minimumPrice.toString(),
+                                          onChanged: (onChangedValue) {
+                                            value.updateMinimumPrice =
+                                                onChangedValue;
+                                          },
+                                          onEditingComplete: () {
+                                            if (properPricingCheck) {
+                                              showAlert(context, {
+                                                "title": "Target Price Error",
+                                                // "content": value.warningMessage
+                                              });
+                                            } else {
+                                              _minimumPriceFocusNode.unfocus();
+                                            }
+                                          },
+                                          decoration:
+                                              allocatedAmountFieldDecoration(
+                                                  Icon(Icons.currency_rupee)),
+                                          keyboardType: TextInputType.number,
+                                          focusNode: _minimumPriceFocusNode,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  if (value.targetPriceWarning.length != 0)
+                                    Text(
+                                      value.targetPriceWarning,
+                                      style: TextStyle(color: Colors.yellow),
+                                    ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  if (value.minimumPriceWarning.length != 0)
+                                    Text(
+                                      value.minimumPriceWarning,
+                                      style: TextStyle(color: Colors.yellow),
+                                    ),
+                                ],
+                              );
                             },
                           ),
                         ),
@@ -384,6 +502,12 @@ class _CreateLadder2State extends State<CreateLadder2> {
                         ],
                       ),
                     ),
+                    // ElevatedButton(
+                    //     onPressed: () {
+                    //       Navigator.of(context).push(
+                    //           MaterialPageRoute(builder: (context) => MyApp()));
+                    //     },
+                    //     child: Text("Click here to open the experimental File"))
                     // ElevatedButton(
                     //     onPressed: () {
                     //       Navigator.of(context).push(

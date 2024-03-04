@@ -27,7 +27,7 @@ class PositionRestApiService {
         throw Exception(appModule.dataStrings.genericError);
       } else {
         final userId = await authentication.getUserID();
-        var url = Uri.parse("$baseUrl$userId/position");
+        Uri url = Uri.parse("$baseUrl$userId/position");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,

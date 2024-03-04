@@ -6,7 +6,7 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../../ZI_search/models/sector_stock_selected_model.dart';
 
 class SelectedStockSocketProvider extends ChangeNotifier {
-  List<SectorStockSelectedModel> bankingSectorStockSelectedList = [];
+  List<SectorStockSelectedModel> stockList = [];
   // 10.0.2.2
   IO.Socket socket =
       // https://dduat.virtualglobetechnology.com
@@ -17,17 +17,17 @@ class SelectedStockSocketProvider extends ChangeNotifier {
   });
 
   void updateSectorList(List<SectorStockSelectedModel> tempList) {
-    bankingSectorStockSelectedList = tempList;
+    stockList = tempList;
     notifyListeners();
   }
 
   void removeFromList(int index) {
-    bankingSectorStockSelectedList.removeAt(index);
+    stockList.removeAt(index);
     notifyListeners();
   }
 
   void clearList() {
-    bankingSectorStockSelectedList.clear();
+    stockList.clear();
     notifyListeners();
   }
 
@@ -37,16 +37,13 @@ class SelectedStockSocketProvider extends ChangeNotifier {
       socket.onConnect((data) {
         print('Connect: ${socket.id}');
       });
-      for (var i = 0; i < bankingSectorStockSelectedList.length; i++) {
-        socket.on(bankingSectorStockSelectedList[i].symSymbol, (stockData3) {
+      for (var i = 0; i < stockList.length; i++) {
+        socket.on(stockList[i].symSymbol, (stockData3) {
           print(("hitman$stockData3").toString());
           try {
-            bankingSectorStockSelectedList[i].percentVariation =
-                "${stockData3["v"]["chp"]}";
-            bankingSectorStockSelectedList[i].currentValue =
-                "${stockData3["v"]["lp"]}";
-            bankingSectorStockSelectedList[i].changeInValue =
-                "${stockData3["v"]["ch"]}";
+            stockList[i].percentVariation = "${stockData3["v"]["chp"]}";
+            stockList[i].currentValue = "${stockData3["v"]["lp"]}";
+            stockList[i].changeInValue = "${stockData3["v"]["ch"]}";
             notifyListeners();
           } catch (e) {
             print(e.toString());
@@ -61,9 +58,9 @@ class SelectedStockSocketProvider extends ChangeNotifier {
   Future<void> emitStock() async {
     try {
       List<String> symbolArrayList = [];
-      for (var i = 0; i < bankingSectorStockSelectedList.length; i++) {
+      for (var i = 0; i < stockList.length; i++) {
         symbolArrayList.add(
-          bankingSectorStockSelectedList[i].symSymbol,
+          stockList[i].symSymbol,
         );
       }
       socket.emit("subscribeStocks", json.encode(symbolArrayList));
@@ -74,9 +71,9 @@ class SelectedStockSocketProvider extends ChangeNotifier {
 
   Future<void> unsubscribeStock() async {
     try {
-      for (var i = 0; i < bankingSectorStockSelectedList.length; i++) {
+      for (var i = 0; i < stockList.length; i++) {
         socket.emit("unsubscribeStocks",
-            "${bankingSectorStockSelectedList[i].symExchange}:${bankingSectorStockSelectedList[i].symSecurityId}-${bankingSectorStockSelectedList[i].symGroup}");
+            "${stockList[i].symExchange}:${stockList[i].symSecurityId}-${stockList[i].symGroup}");
       }
     } catch (e) {
       print(e.toString());

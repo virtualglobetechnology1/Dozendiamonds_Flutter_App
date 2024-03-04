@@ -10,7 +10,7 @@ import '../../ZI_search/stateManagement/dataProvider.dart';
 import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
 import '../../ZI_search/stateManagement/socketProvider.dart';
 import '../../ZZZZY_tradingMainPage/stateManagement/global_state_provider.dart';
-import '../../createLadder/stateManagement/create_ladder_select_stock_provider.dart';
+import '../../createLadder/stateManagement/create_ladder_provider.dart';
 import '../../login/screens/login_page.dart';
 import 'dart:io';
 
@@ -58,7 +58,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: CustomHomeAppBarProvider()),
         ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
         ChangeNotifierProvider.value(value: GLobalStateProvider()),
-        ChangeNotifierProvider.value(value: CreateLadderSelectStockProvider()),
+        ChangeNotifierProvider.value(value: CreateLadderProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

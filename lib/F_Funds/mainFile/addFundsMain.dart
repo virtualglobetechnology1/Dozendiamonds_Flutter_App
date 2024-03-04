@@ -81,7 +81,7 @@ class _LoginMainState extends State<LoginMain> {
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
         routes: {
-          "/": (context) => AddFunds(updateIndex: ),
+          // "/": (context) => AddFunds(updateIndex: ),
         },
       ),
       // home: const LoginPage(),

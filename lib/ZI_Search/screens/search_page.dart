@@ -453,9 +453,7 @@ class _SearchPageState extends State<SearchPage> {
       await SearchRestApiService()
           .addUserStocksDraftList(AddUserStocksDraftRequest(
         regId: pref.getInt("reg_id").toString(),
-        stockList: [
-          _socketProvider!.bankingSectorStockSelectedList[index].symId
-        ],
+        stockList: [_socketProvider!.stockList[index].symId],
       ))
           .then((response) {
         if (response!.message == "only 12 stocks must be added") {
@@ -517,7 +515,7 @@ class _SearchPageState extends State<SearchPage> {
     await SearchRestApiService()
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
       regId: pref.getInt("reg_id").toString(),
-      stockList: [_socketProvider!.bankingSectorStockSelectedList[index].symId],
+      stockList: [_socketProvider!.stockList[index].symId],
     ))
         .then((value) {
       if (value!.status!) {
@@ -683,7 +681,7 @@ class _SearchPageState extends State<SearchPage> {
                   int? indexIfExist;
 
                   List<SectorStockSelectedModel> stockList =
-                      _socketProvider!.bankingSectorStockSelectedList;
+                      _socketProvider!.stockList;
 
                   for (int i = 0; i < stockList.length; i++) {
                     if (stockList[i].symId == selectedStock.symId) {
@@ -826,7 +824,7 @@ class _SearchPageState extends State<SearchPage> {
                   ],
                 ),
                 Expanded(
-                  child: _socketProvider!.bankingSectorStockSelectedList.isEmpty
+                  child: _socketProvider!.stockList.isEmpty
                       ? Container(
                           margin: EdgeInsets.only(
                               top: MediaQuery.of(context).size.height * 0.25),
@@ -867,8 +865,7 @@ class _SearchPageState extends State<SearchPage> {
                                                 ),
                                                 child: Text(
                                                   _socketProvider!
-                                                      .bankingSectorStockSelectedList[
-                                                          index]
+                                                      .stockList[index]
                                                       .symExchange,
                                                   style: const TextStyle(),
                                                 ),
@@ -881,8 +878,7 @@ class _SearchPageState extends State<SearchPage> {
                                                   children: [
                                                     Text(
                                                       _socketProvider!
-                                                          .bankingSectorStockSelectedList[
-                                                              index]
+                                                          .stockList[index]
                                                           .symSecurityId,
                                                       style: const TextStyle(
                                                         fontWeight:
@@ -893,8 +889,7 @@ class _SearchPageState extends State<SearchPage> {
                                                     const SizedBox(height: 5),
                                                     Text(
                                                       _socketProvider!
-                                                          .bankingSectorStockSelectedList[
-                                                              index]
+                                                          .stockList[index]
                                                           .symIssuerName,
                                                     ),
                                                   ],
@@ -909,9 +904,7 @@ class _SearchPageState extends State<SearchPage> {
                                                 unselectedWidgetColor:
                                                     Colors.white),
                                             child: _socketProvider!
-                                                    .bankingSectorStockSelectedList[
-                                                        index]
-                                                    .isSelected
+                                                    .stockList[index].isSelected
                                                 ? SizedBox()
                                                 // IconButton(
                                                 //     onPressed: () async {
@@ -939,8 +932,7 @@ class _SearchPageState extends State<SearchPage> {
                                       ],
                                     );
                                   },
-                                  itemCount: _socketProvider!
-                                      .bankingSectorStockSelectedList.length,
+                                  itemCount: _socketProvider!.stockList.length,
                                   separatorBuilder: (context, index) =>
                                       const Divider(
                                     color: Colors.white24,
@@ -977,9 +969,7 @@ class _SearchPageState extends State<SearchPage> {
                         )
                       else
                         const SizedBox(),
-                      if (_socketProvider!
-                              .bankingSectorStockSelectedList.length >=
-                          10)
+                      if (_socketProvider!.stockList.length >= 10)
                         Container(
                           margin: const EdgeInsets.only(right: 40, bottom: 0),
                           child: InkWell(
