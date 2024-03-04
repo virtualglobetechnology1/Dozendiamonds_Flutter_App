@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/screens/main_page.dart';
 import 'package:dozen_diamond/createLadder/screens/createladder_step2.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -59,22 +60,37 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   actions: [
                     TextButton(
                       onPressed: () {
+                        value.index++;
                         print("these is the index of the ${value.index}");
-                        if (value.index < value.stockAndLadderList.length - 1) {
+                        if (value.index <=
+                            value.stockAndLadderList.length - 1) {
                           Navigator.of(context).pushReplacement(
                             MaterialPageRoute(
                               builder: (context) => CreateLadder2(
-                                value.stockAndLadderList[value.index + 1].clpId,
-                                value.stockAndLadderList[value.index + 1]
+                                value.stockAndLadderList[value.index].clpId,
+                                value.stockAndLadderList[value.index]
                                     .clpStockName,
-                                value.stockAndLadderList[value.index + 1]
+                                value.stockAndLadderList[value.index]
                                             .stockLadders?.isNotEmpty ??
                                         false
-                                    ? value.stockAndLadderList[value.index + 1]
+                                    ? value.stockAndLadderList[value.index]
                                             .stockLadders![0].ladderName ??
                                         ""
                                     : "",
-                                value.index + 1,
+                                value.index,
+                              ),
+                            ),
+                          );
+                        } else {
+                          Navigator.of(context).pushReplacement(
+                            MaterialPageRoute(
+                              builder: (context) => MainPage(
+                                enableBackButton: false,
+                                enableMenuButton: true,
+                                updateIndex: () {},
+                                goToIndex: 1,
+                                initiallyExpanded: true,
+                                selectedTicker: "Select ticker",
                               ),
                             ),
                           );
@@ -298,16 +314,30 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                           child: Text("Back"),
                                         ),
                                         ElevatedButton(
-                                          onPressed: () {
-                                            readyForUpdatingTheLadder(
-                                                themeValue.defaultTheme,
-                                                context,
-                                                value.stockAndLadderList[
-                                                    value.index]);
-                                          },
-                                          child: Text(
-                                              "Select next ladder Parameters"),
-                                        ),
+                                            onPressed: () {
+                                              readyForUpdatingTheLadder(
+                                                  themeValue.defaultTheme,
+                                                  context,
+                                                  value.stockAndLadderList[
+                                                      value.index]);
+                                            },
+                                            style: value.index ==
+                                                    value.stockAndLadderList
+                                                            .length -
+                                                        1
+                                                ? ButtonStyle(
+                                                    backgroundColor:
+                                                        MaterialStateProperty
+                                                            .all<Color>(
+                                                                Colors.red))
+                                                : null,
+                                            child: value.index ==
+                                                    value.stockAndLadderList
+                                                            .length -
+                                                        1
+                                                ? Text("Start trading")
+                                                : Text(
+                                                    "Select next ladder Parameters")),
                                       ],
                                     );
                                   }),
