@@ -13,6 +13,7 @@ class StockLadderNameModel {
   int? clpInitialBuyQuantity;
   String? clpCashAllocated;
   String? clpStepSize;
+  int? symSecurityCode;
 
   StockLadderNameModel({
     required this.clpStockName,
@@ -27,6 +28,7 @@ class StockLadderNameModel {
     required this.clpInitialBuyQuantity,
     required this.clpCashAllocated,
     required this.clpStepSize,
+    required this.symSecurityCode,
   });
 }
 

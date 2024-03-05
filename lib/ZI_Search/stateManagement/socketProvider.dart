@@ -4,18 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 import '../../ZI_search/models/sector_stock_selected_model.dart';
+import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/services/socket_manager.dart';
 
 class SocketProvider extends ChangeNotifier {
+  AuthenticationRestApiService authentication = AuthenticationRestApiService();
+  Future<int> get _getUserID => authentication.getUserID();
+
   List<SectorStockSelectedModel> stockList = [];
-  IO.Socket socket =
-      IO.io('ws://192.168.29.165:3000?userId=241', <String, dynamic>{
-    'transports': ['websocket'],
-    'extraHeaders': {
-      'access_token':
-          '5+5`3LaZLjE[>nBq10tLcZ-{?/HlG]:uJZZ[A@LJZ/q+BcG^bBMtA(POv!}l2IohUBB/,%tNMep=B5]6GMLi:uJ}Bpm89`/FRlPG)Q8;K)~`:gI+I?'
-    },
-    'autoConnect': true
-  });
 
   void updateSectorList(List<SectorStockSelectedModel> tempList) {
     stockList = tempList;
@@ -39,6 +35,7 @@ class SocketProvider extends ChangeNotifier {
 
   Future<void> initSocket() async {
     try {
+      IO.Socket socket = SocketManager().socket;
       print("stock realtime data ");
       // if (!socket.connected) {
       //   socket.connect();
@@ -47,6 +44,7 @@ class SocketProvider extends ChangeNotifier {
       socket.emit(
         "tick",
       );
+
       // for (var i = 0; i < stockList.length; i++) {
       // socket.on(stockList[i].symSymbol, (stockData3) {
       //   try {
@@ -80,27 +78,27 @@ class SocketProvider extends ChangeNotifier {
   }
 
   Future<void> emitStock() async {
-    try {
-      List<String> symbolArrayList = [];
-      for (var i = 0; i < stockList.length; i++) {
-        symbolArrayList.add(
-          stockList[i].symSymbol,
-        );
-      }
-      socket.emit("subscribeStocks", json.encode(symbolArrayList));
-    } catch (e) {
-      print("don1${e.toString()}");
-    }
+    // try {
+    //   List<String> symbolArrayList = [];
+    //   for (var i = 0; i < stockList.length; i++) {
+    //     symbolArrayList.add(
+    //       stockList[i].symSymbol,
+    //     );
+    //   }
+    //   socket.emit("subscribeStocks", json.encode(symbolArrayList));
+    // } catch (e) {
+    //   print("don1${e.toString()}");
+    // }
   }
 
   Future<void> unsubscribeStock() async {
-    try {
-      for (var i = 0; i < stockList.length; i++) {
-        socket.emit("unsubscribeStocks",
-            "${stockList[i].symExchange}:${stockList[i].symSecurityId}-${stockList[i].symGroup}");
-      }
-    } catch (e) {
-      print(e.toString());
-    }
+    // try {
+    //   for (var i = 0; i < stockList.length; i++) {
+    //     socket.emit("unsubscribeStocks",
+    //         "${stockList[i].symExchange}:${stockList[i].symSecurityId}-${stockList[i].symGroup}");
+    //   }
+    // } catch (e) {
+    //   print(e.toString());
+    // }
   }
 }

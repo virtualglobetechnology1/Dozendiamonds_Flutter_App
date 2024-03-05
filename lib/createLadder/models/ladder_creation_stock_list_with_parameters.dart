@@ -40,6 +40,7 @@ class Data {
   String? clpCashAllocated;
   String? clpStepSize;
   String? clpStockName;
+  int? symSecurityCode;
   List<LadderName>? ladderName;
 
   Data(
@@ -55,6 +56,7 @@ class Data {
       this.clpCashAllocated,
       this.clpStepSize,
       this.clpStockName,
+      this.symSecurityCode,
       this.ladderName});
 
   Data.fromJson(Map<String, dynamic> json) {
@@ -70,6 +72,7 @@ class Data {
     clpCashAllocated = json['clp_cash_allocated'];
     clpStepSize = json['clp_step_size'];
     clpStockName = json['clp_stock_name'];
+    symSecurityCode = json['sym_security_code'];
     if (json['ladderName'] != null) {
       ladderName = <LadderName>[];
       json['ladderName'].forEach((v) {

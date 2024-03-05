@@ -1,3 +1,4 @@
+import '../../global/services/socket_manager.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../ZM_mpin/models/get_validate_mpin_request.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ class MpinValidatorPage extends StatefulWidget {
 }
 
 class _MpinValidatorPageState extends State<MpinValidatorPage> {
+  SocketManager socketManager = SocketManager();
   FocusNode pinFocusNode = FocusNode();
   final textEditingController = TextEditingController();
 
@@ -85,6 +87,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
   void initState() {
     super.initState();
 
+    socketManager.initializeSocket();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       FocusScope.of(context).requestFocus(pinFocusNode);
     });
@@ -222,7 +225,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
                                 MaterialPageRoute(
                                   builder: (context) =>
                                       const BottomNavigationbar(
-                                    switchIndex: 2,
+                                    switchIndex: 0,
                                   ),
                                 ),
                               );

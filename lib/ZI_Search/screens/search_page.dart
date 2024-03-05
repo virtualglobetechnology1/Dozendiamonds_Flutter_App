@@ -575,12 +575,12 @@ class _SearchPageState extends State<SearchPage> {
             isLoading = false;
           });
         }
-        _socketProviderWithoutListener?.initSocket();
-        Future.delayed(const Duration(microseconds: 300)).then(
-          (value) {
-            _socketProviderWithoutListener?.emitStock();
-          },
-        );
+        // _socketProviderWithoutListener?.initSocket();
+        // Future.delayed(const Duration(microseconds: 300)).then(
+        //   (value) {
+        //     _socketProviderWithoutListener?.emitStock();
+        //   },
+        // );
       }
     } catch (e) {
       showCustomAlertDialogFromHelper(context, e.toString());

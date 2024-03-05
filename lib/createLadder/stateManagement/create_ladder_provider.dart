@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:socket_io_client/socket_io_client.dart' as IO;
+import '../../global/services/socket_manager.dart';
 import '../models/provider_models/stock_ladder_name_model.dart';
 
 class CreateLadderProvider extends ChangeNotifier {
@@ -139,5 +143,25 @@ class CreateLadderProvider extends ChangeNotifier {
   void clearAllStockAndLadders() {
     _stockAndLadderList.clear();
     notifyListeners();
+  }
+
+  void listenLtpOfStock() {
+    print('puncytre: ');
+    final IO.Socket socket = SocketManager().socket;
+    socket.emit(
+      "tick",
+    );
+    socket.on('tick', (socketData) {
+      int parsedId = int.parse(jsonDecode(socketData['sym_security_code']));
+      for (int i = 0; i < _stockAndLadderList.length; i++) {
+        if (_stockAndLadderList[i].symSecurityCode == parsedId) {
+          _stockAndLadderList[i].clpInitialPurchasePrice =
+              (int.parse(socketData['stock_current_price']) / 100).toString();
+          break;
+        }
+        print('jamun $i   ${_stockAndLadderList[i].symSecurityCode}');
+      }
+      notifyListeners();
+    });
   }
 }

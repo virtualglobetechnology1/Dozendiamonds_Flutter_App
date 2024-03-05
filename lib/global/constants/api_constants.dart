@@ -1,7 +1,7 @@
 class ApiConstant {
   // https://dduat.virtualglobetechnology.com
-  static const baseUrl = "http://192.168.29.165:3000/user/";
-  static const baseUrl1 = "http://192.168.29.165:3000/stocks/";
+  static const baseUrl = "https://uatdd.virtualglobetechnology.com/user/";
+  static const baseUrl1 = "https://uatdd.virtualglobetechnology.com/stocks/";
   static const baseUrl2 =
       "https://uatdd.virtualglobetechnology.com/ladderRouter/user/";
 

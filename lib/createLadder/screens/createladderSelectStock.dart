@@ -33,6 +33,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   void initState() {
     super.initState();
     stateProvider ??= Provider.of<CreateLadderProvider>(context, listen: false);
+
     _getUserStockAndLadder();
   }
 
@@ -73,25 +74,26 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               }).toList();
             }
             return StockLadderNameModel(
-              clpStockName: stockAndLadderData.clpStockName,
-              stockLadders: ladders,
-              clpId: stockAndLadderData.clpId,
-              clpStockId: stockAndLadderData.clpStockId,
-              isLadderCreated: stockAndLadderData.isLadderCreated,
-              clpTargetPrice: stockAndLadderData.clpTargetPrice,
-              clpMinimumPrice: stockAndLadderData.clpMinimumPrice,
-              clpInitialPurchasePrice:
-                  stockAndLadderData.clpInitialPurchasePrice,
-              clpDefaultBuySellQuantity:
-                  stockAndLadderData.clpDefaultBuySellQuantity,
-              clpInitialBuyQuantity: stockAndLadderData.clpInitialBuyQuantity,
-              clpCashAllocated: stockAndLadderData.clpCashAllocated,
-              clpStepSize: stockAndLadderData.clpStepSize,
-            );
+                clpStockName: stockAndLadderData.clpStockName,
+                stockLadders: ladders,
+                clpId: stockAndLadderData.clpId,
+                clpStockId: stockAndLadderData.clpStockId,
+                isLadderCreated: stockAndLadderData.isLadderCreated,
+                clpTargetPrice: stockAndLadderData.clpTargetPrice,
+                clpMinimumPrice: stockAndLadderData.clpMinimumPrice,
+                clpInitialPurchasePrice:
+                    stockAndLadderData.clpInitialPurchasePrice,
+                clpDefaultBuySellQuantity:
+                    stockAndLadderData.clpDefaultBuySellQuantity,
+                clpInitialBuyQuantity: stockAndLadderData.clpInitialBuyQuantity,
+                clpCashAllocated: stockAndLadderData.clpCashAllocated,
+                clpStepSize: stockAndLadderData.clpStepSize,
+                symSecurityCode: stockAndLadderData.symSecurityCode);
           }).toList();
         }
 
         stateProvider!.addListOfStocksAndLadders(stocksLaddersList);
+        stateProvider!.listenLtpOfStock();
         // updateState();
       } else {
         print("Error: ${value.msg}");
@@ -123,6 +125,13 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 flex: 2,
                 child: Text(
                   stockLadderProvData.clpStockName ?? "Stock name NA",
+                  style: normalHead,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              Expanded(
+                child: Text(
+                  stockLadderProvData.clpInitialPurchasePrice ?? "0.00",
                   style: normalHead,
                   overflow: TextOverflow.ellipsis,
                 ),
