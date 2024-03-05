@@ -126,14 +126,14 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   }
 
   Future<void> _copyLadderParameter(CopyLadderRequest copyLadderRequest) async {
-    // await restApiService.copyLadderParameters(copyLadderRequest).then((value) {
-    //   if (value.status!) {
-    //     print("Success in updating the ladder parameters");
-    //     _getUserStockAndLadder();
-    //   } else {
-    //     print("error in copy Ladder Parameters ${value.msg}");
-    //   }
-    // });
+    await restApiService.copyLadderParameters(copyLadderRequest).then((value) {
+      if (value.status!) {
+        print("Success in updating the ladder parameters");
+        _getUserStockAndLadder();
+      } else {
+        print("error in copy Ladder Parameters ${value.msg}");
+      }
+    });
   }
 
   Widget listWidget(
