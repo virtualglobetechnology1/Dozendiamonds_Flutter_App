@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
 
@@ -169,131 +170,134 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   Widget filterDialogbox() {
-    return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      backgroundColor: const Color(0xff1c1c1c),
-      child: Container(
-        padding: const EdgeInsets.only(bottom: 5),
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: const Color(0xff1c1c1c),
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: Colors.white54,
+    return Consumer<ThemeProvider>(builder: (context, value, child) {
+      return Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: Container(
+          padding: const EdgeInsets.only(bottom: 5),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: value.defaultTheme ? Colors.white : Color(0xFF15181F),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: Colors.white54,
+            ),
           ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                IconButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                  icon: Icon(
-                    Icons.arrow_back,
-                    color: Colors.white,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  IconButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    icon: Icon(Icons.arrow_back,
+                        color:
+                            value.defaultTheme ? Colors.black : Colors.white),
                   ),
-                ),
-                Container(
-                  margin: const EdgeInsets.symmetric(
-                    vertical: 20,
-                    horizontal: 10,
-                  ),
-                  child: const Text(
-                    "Filters",
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                  Container(
+                    margin: const EdgeInsets.symmetric(
+                      vertical: 20,
+                      horizontal: 10,
+                    ),
+                    child: const Text(
+                      "Filters",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: filterList
-                  .map(
-                    (e) => Column(
-                      children: [
-                        Container(
-                          margin: EdgeInsets.zero,
-                          // shape: RoundedRectangleBorder(
-                          //   borderRadius: BorderRadius.circular(
-                          //     0,
+                ],
+              ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: filterList
+                    .map(
+                      (e) => Column(
+                        children: [
+                          Container(
+                            margin: EdgeInsets.zero,
+                            // shape: RoundedRectangleBorder(
+                            //   borderRadius: BorderRadius.circular(
+                            //     0,
+                            //   ),
+                            // ),
+                            // elevation: 20,
+                            color: Colors.transparent,
+                            child: ListTile(
+                              dense: true,
+                              trailing: Icon(
+                                e == 'Select stocks by sector'
+                                    ? Icons.arrow_forward_ios_rounded
+                                    : Icons.lock,
+                                size: 18,
+                              ),
+                              title: Text(
+                                e,
+                                style: TextStyle(
+                                    color: value.defaultTheme
+                                        ? e != 'Select stocks by sector'
+                                            ? Colors.grey
+                                            : Colors.black
+                                        : e != 'Select stocks by sector'
+                                            ? Colors.white
+                                            : Colors.grey,
+                                    fontSize: 16),
+                              ),
+                              onTap: () async {
+                                if (e != 'Select stocks by sector') {
+                                  Fluttertoast.showToast(
+                                      msg: 'This feature will unlock soon!');
+                                  // Navigator.of(context).pop();
+                                } else {
+                                  Navigator.pop(context);
+                                  if (sectorWiseStockList.isEmpty) {
+                                    showDialog(
+                                        context: context,
+                                        builder: (ctx) =>
+                                            sectorListDialogBox());
+                                  } else {
+                                    showDialog(
+                                        context: context,
+                                        builder: (ctx) =>
+                                            sectorListDialogBox());
+                                  }
+
+                                  // var testpanda = await showDialog(
+                                  //   context: context,
+                                  //   builder: (ctx) => SectorWiseStockListDialog(
+                                  //       updateIndex: widget.updateIndex,
+                                  //       activityContext: widget.activityContext),
+                                  // );
+                                  // Navigator.of(context).pop(testpanda);
+                                  // print("testpanda$testpanda");
+                                }
+                              },
+                            ),
+                          ),
+                          // const Padding(
+                          //   padding: EdgeInsets.symmetric(horizontal: 8.0),
+                          //   child: Divider(
+                          //     color: Colors.transparent,
+                          //     height: 3,
+                          //     thickness: 0.5,
                           //   ),
                           // ),
-                          // elevation: 20,
-                          color: Colors.transparent,
-                          child: ListTile(
-                            dense: true,
-                            trailing: Icon(
-                              e == 'Select stocks by sector'
-                                  ? Icons.arrow_forward_ios_rounded
-                                  : Icons.lock,
-                              color: e != 'Select stocks by sector'
-                                  ? Colors.grey
-                                  : Colors.white,
-                              size: 18,
-                            ),
-                            title: Text(
-                              e,
-                              style: TextStyle(
-                                  color: e != 'Select stocks by sector'
-                                      ? Colors.grey
-                                      : Colors.white,
-                                  fontSize: 16),
-                            ),
-                            onTap: () async {
-                              if (e != 'Select stocks by sector') {
-                                Fluttertoast.showToast(
-                                    msg: 'This feature will unlock soon!');
-                                // Navigator.of(context).pop();
-                              } else {
-                                Navigator.pop(context);
-                                if (sectorWiseStockList.isEmpty) {
-                                  showDialog(
-                                      context: context,
-                                      builder: (ctx) => sectorListDialogBox());
-                                } else {
-                                  showDialog(
-                                      context: context,
-                                      builder: (ctx) => sectorListDialogBox());
-                                }
-
-                                // var testpanda = await showDialog(
-                                //   context: context,
-                                //   builder: (ctx) => SectorWiseStockListDialog(
-                                //       updateIndex: widget.updateIndex,
-                                //       activityContext: widget.activityContext),
-                                // );
-                                // Navigator.of(context).pop(testpanda);
-                                // print("testpanda$testpanda");
-                              }
-                            },
+                          const SizedBox(
+                            height: 0,
                           ),
-                        ),
-                        // const Padding(
-                        //   padding: EdgeInsets.symmetric(horizontal: 8.0),
-                        //   child: Divider(
-                        //     color: Colors.transparent,
-                        //     height: 3,
-                        //     thickness: 0.5,
-                        //   ),
-                        // ),
-                        const SizedBox(
-                          height: 0,
-                        ),
-                      ],
-                    ),
-                  )
-                  .toList(),
-            ),
-          ],
+                        ],
+                      ),
+                    )
+                    .toList(),
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 
   Widget sectorListDialogBox() {
@@ -328,7 +332,6 @@ class _SearchPageState extends State<SearchPage> {
                       },
                       icon: Icon(
                         Icons.arrow_back,
-                        color: Colors.white,
                       ),
                     ),
                     Container(
@@ -660,10 +663,7 @@ class _SearchPageState extends State<SearchPage> {
         padding: EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(7),
-          color: Colors.black,
-          border: Border.all(
-            color: Colors.white,
-          ),
+          border: Border.all(color: Colors.white),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -711,7 +711,6 @@ class _SearchPageState extends State<SearchPage> {
       key: _key,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       resizeToAvoidBottomInset: false,
-      backgroundColor: const Color(0xFF15181F),
       // appBar: AppBar(
       //   elevation: 0,
       //   backgroundColor: const Color(0xFF15181F),
@@ -777,7 +776,6 @@ class _SearchPageState extends State<SearchPage> {
                                 padding: EdgeInsets.all(5.0),
                                 child: Icon(
                                   Icons.search,
-                                  color: Colors.white,
                                 ),
                               ),
                             ),
@@ -813,7 +811,6 @@ class _SearchPageState extends State<SearchPage> {
                           children: [
                             Image.asset(
                               "lib/global/assets/icons/filter.png",
-                              color: Colors.white,
                               height: 22,
                               width: 22,
                             ),
@@ -833,9 +830,6 @@ class _SearchPageState extends State<SearchPage> {
                               top: MediaQuery.of(context).size.height * 0.25),
                           child: Text(
                             "Does not match any result",
-                            style: TextStyle(
-                              color: Colors.white,
-                            ),
                           ),
                         )
                       : Padding(
@@ -1045,7 +1039,6 @@ class _SearchPageState extends State<SearchPage> {
                               // Navigator.of(context).pop();
                             },
                             style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.cyan,
                                 padding: EdgeInsets.zero),
                             child: Text('Next',
                                 style: TextStyle(

@@ -1,3 +1,7 @@
+import 'package:dozen_diamond/Settings/screens/theme_screen.dart';
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:provider/provider.dart';
+
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../settings/models/settings_content_model.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +27,15 @@ class _SettingPageState extends State<SettingPage> {
       routes: const NotificationPage1(),
       subtitle: "Notifications and messages",
       title: "Account",
+    ),
+    SettingsContentModel(
+      icons: const Icon(
+        Icons.arrow_forward_ios_rounded,
+        color: Colors.white,
+      ),
+      routes: const ThemeScreen(),
+      subtitle: "Change the theme of the App",
+      title: "Theme",
     ),
     SettingsContentModel(
       icons: const Icon(
@@ -63,7 +76,6 @@ class _SettingPageState extends State<SettingPage> {
     SettingsContentModel(
       icons: const Icon(
         Icons.arrow_forward_ios_rounded,
-        color: Colors.white,
       ),
       routes: const Text(""),
       subtitle: "Traders, Dividends, Transfers",
@@ -72,7 +84,6 @@ class _SettingPageState extends State<SettingPage> {
     SettingsContentModel(
       icons: const Icon(
         Icons.arrow_forward_ios_rounded,
-        color: Colors.white,
       ),
       routes: const Text(""),
       subtitle: "Support, Guides",
@@ -125,49 +136,51 @@ class _SettingPageState extends State<SettingPage> {
       child: Column(
         children: settingscontentlist
             .map(
-              (e) => Column(
-                children: [
-                  ListTile(
-                    dense: true,
-                    trailing: const Icon(
-                      Icons.arrow_forward_ios_rounded,
-                      color: Colors.white,
-                      size: 18,
-                    ),
-                    title: Text(
-                      e.title,
-                      style: const TextStyle(color: Colors.white, fontSize: 18),
-                    ),
-                    subtitle: Text(
-                      e.subtitle,
-                      style:
-                          const TextStyle(color: Colors.white54, fontSize: 16),
-                    ),
-                    onTap: () async {
-                      if (e.routes == settingscontentlist[1].routes) {
-                        await Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => e.routes,
-                          ),
-                        );
-                      } else {
-                        Fluttertoast.showToast(
-                            msg: "This feature will unlock soon");
-                      }
+              (e) => Consumer<ThemeProvider>(builder: (context, value, child) {
+                return Column(
+                  children: [
+                    ListTile(
+                      dense: true,
+                      trailing: Icon(Icons.arrow_forward_ios_rounded,
+                          size: 18,
+                          color:
+                              value.defaultTheme ? Colors.black : Colors.white),
+                      title: Text(
+                        e.title,
+                        style: const TextStyle(fontSize: 18),
+                      ),
+                      subtitle: Text(
+                        e.subtitle,
+                        style: const TextStyle(fontSize: 16),
+                      ),
+                      onTap: () async {
+                        if (e.routes == settingscontentlist[1].routes) {
+                          await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => e.routes,
+                            ),
+                          );
+                        } else {
+                          Fluttertoast.showToast(
+                              msg: "This feature will unlock soon");
+                        }
 
-                      // print("test$test");
-                    },
-                  ),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Divider(
-                      color: Colors.white54,
-                      thickness: 1,
+                        // print("test$test");
+                      },
                     ),
-                  )
-                ],
-              ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 8.0),
+                      child: Divider(
+                        color: value.defaultTheme
+                            ? Colors.black54
+                            : Colors.white54,
+                        thickness: 1,
+                      ),
+                    )
+                  ],
+                );
+              }),
             )
             .toList(),
       ),
@@ -193,7 +206,6 @@ class _SettingPageState extends State<SettingPage> {
                       "Settings",
                       textAlign: TextAlign.left,
                       style: TextStyle(
-                        color: Colors.white,
                         fontSize: 30,
                       ),
                     ),

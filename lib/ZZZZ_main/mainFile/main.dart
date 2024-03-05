@@ -1,3 +1,6 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/Splash_Screen/Screen/splashScreen.dart';
+import 'package:dozen_diamond/global/constants/theme_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -11,8 +14,7 @@ import '../../createLadder/stateManagement/create_ladder_provider.dart';
 import '../../login/screens/login_page.dart';
 import 'dart:io';
 
-const appTextStyle =
-    TextStyle(color: Colors.white, fontFamily: "Roboto_Condensed");
+ThemeManager themeManager = new ThemeManager();
 
 class MyHttpOverrides extends HttpOverrides {
   @override
@@ -49,6 +51,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider.value(value: ThemeProvider()),
         ChangeNotifierProvider.value(value: DataProvider()),
         ChangeNotifierProvider.value(value: BuySellProvider()),
         ChangeNotifierProvider.value(value: SocketProvider()),
@@ -57,36 +60,21 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: GLobalStateProvider()),
         ChangeNotifierProvider.value(value: CreateLadderProvider()),
       ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'Flutter LoginPage',
-        theme: ThemeData(
-          scaffoldBackgroundColor: const Color(0xFF15181F),
-          textTheme: const TextTheme(
-            displayLarge: appTextStyle,
-            displayMedium: appTextStyle,
-            displaySmall: appTextStyle,
-            headlineLarge: appTextStyle,
-            headlineMedium: appTextStyle,
-            headlineSmall: appTextStyle,
-            titleLarge: appTextStyle,
-            titleMedium: appTextStyle,
-            titleSmall: appTextStyle,
-            bodyLarge: appTextStyle,
-            bodyMedium: appTextStyle,
-            bodySmall: appTextStyle,
-            labelLarge: appTextStyle,
-            labelMedium: appTextStyle,
-            labelSmall: appTextStyle,
-          ),
-          primarySwatch: Colors.blue,
-          visualDensity: VisualDensity.adaptivePlatformDensity,
-        ),
-        routes: {
-          "/": (context) => LoginPage(),
-        },
-        // home: const LoginPage(),
-      ),
+      child: Consumer<ThemeProvider>(builder: (context, value, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Flutter LoginPage',
+          theme: value.defaultTheme
+              ? themeManager.defaultThemeData
+              : themeManager.darkThemeData,
+
+          routes: {
+            "/": (context) => SplashScreen(),
+          },
+
+          // home: const LoginPage(),
+        );
+      }),
     );
   }
 }

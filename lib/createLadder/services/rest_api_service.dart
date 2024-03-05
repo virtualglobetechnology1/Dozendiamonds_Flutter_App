@@ -1,12 +1,16 @@
 import 'dart:convert';
 import 'package:dozen_diamond/ZB_accountInfoBar/models/get_account_details_response.dart';
 import 'package:dozen_diamond/createLadder/constants/message_constant.dart';
+import 'package:dozen_diamond/createLadder/models/copy_ladder_response.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list_update_values_response.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list_with_parameters.dart';
+import 'package:dozen_diamond/createLadder/models/ladder_details_response.dart';
+import 'package:dozen_diamond/createLadder/models/requests/copy_ladder_request.dart';
 import 'package:dozen_diamond/createLadder/models/requests/ladder_creation_parameter_values_request.dart';
 import 'package:dozen_diamond/createLadder/models/requests/ladder_creation_stock_list_update_values_request.dart';
+import 'package:dozen_diamond/createLadder/models/requests/ladder_details_request.dart';
 import 'package:dozen_diamond/createLadder/models/reset_creation_stock_list.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
@@ -66,8 +70,9 @@ class RestApiService {
           HttpApiConstant.authorizationHeaderKeyName: accessToken,
         });
         if (response.statusCode == 200) {
-          return LadderCreationStockListWithParameters.fromJson(
-              jsonDecode(response.body));
+          print(" body of your user response is :${response.body}");
+          return LadderCreationStockListWithParameters()
+              .fromJson(jsonDecode(response.body));
         }
         throw Exception(constMessage.genericError);
       }
@@ -210,6 +215,54 @@ class RestApiService {
       }
     } catch (e) {
       rethrow;
+    }
+  }
+
+  Future<LadderDetailsResponse> getLadderDetails(
+      LadderDetailsRequest ladderDetailsRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw "Error occured in accessing the Token";
+      } else {
+        final userId = await getUserID();
+        var url = Uri.parse("$baseUrl$userId/get-ladder-details");
+        var payload = json.encode(ladderDetailsRequest.toJson());
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        });
+        print("Here is the reponse of your getLadderDetails ${response.body}");
+        return LadderDetailsResponse().fromJson(jsonDecode(response.body));
+      }
+    } catch (e) {
+      throw "Here is the Exception $e";
+    }
+  }
+
+  Future<CopyLadderResponse> copyLadderParameters(
+      CopyLadderRequest copyLadderRequest) async {
+    try {
+      var accessToken = await _generateToken();
+      if (accessToken.isEmpty) {
+        throw "error in generating a Token";
+      } else {
+        var userId = await getUserID();
+        var url =
+            Uri.parse("$baseUrl$userId/ladder-creation-parameter/replicate");
+        var payload = json.encode(copyLadderRequest.toJson());
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken
+        });
+        if (response.statusCode == 200) {
+          return CopyLadderResponse().fromJson(jsonDecode(response.body));
+        } else {
+          throw "Error in copyLadderResponse ${response.statusCode}";
+        }
+      }
+    } catch (e) {
+      throw "there is an error in copyLadderResponse $e";
     }
   }
 }

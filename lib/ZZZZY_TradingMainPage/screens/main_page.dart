@@ -788,9 +788,6 @@ class _MainPageState extends State<MainPage>
       children: [
         const Text(
           "Tick By Tick Simulation",
-          style: TextStyle(
-            color: Colors.white70,
-          ),
         ),
         SizedBox(
           height: 10,

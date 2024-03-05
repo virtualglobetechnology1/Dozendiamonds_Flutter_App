@@ -13,23 +13,24 @@ class StockLadderNameModel {
   int? clpInitialBuyQuantity;
   String? clpCashAllocated;
   String? clpStepSize;
+  int? ladId;
   int? symSecurityCode;
 
-  StockLadderNameModel({
-    required this.clpStockName,
-    required this.stockLadders,
-    required this.clpId,
-    required this.clpStockId,
-    required this.isLadderCreated,
-    required this.clpTargetPrice,
-    required this.clpMinimumPrice,
-    required this.clpInitialPurchasePrice,
-    required this.clpDefaultBuySellQuantity,
-    required this.clpInitialBuyQuantity,
-    required this.clpCashAllocated,
-    required this.clpStepSize,
-    required this.symSecurityCode,
-  });
+  StockLadderNameModel(
+      {required this.clpStockName,
+      required this.stockLadders,
+      required this.clpId,
+      required this.clpStockId,
+      required this.isLadderCreated,
+      required this.clpTargetPrice,
+      required this.clpMinimumPrice,
+      required this.clpInitialPurchasePrice,
+      required this.clpDefaultBuySellQuantity,
+      required this.clpInitialBuyQuantity,
+      required this.clpCashAllocated,
+      required this.clpStepSize,
+      required this.symSecurityCode,
+      this.ladId});
 }
 
 

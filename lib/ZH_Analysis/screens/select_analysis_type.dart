@@ -107,7 +107,6 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                 (String? stock) => DropdownMenuItem<String>(
                   child: Text(
                     stock!,
-                    style: TextStyle(color: Colors.white),
                   ),
                   value: stock,
                 ),
@@ -203,7 +202,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               Expanded(
                 child: Text(
                   analysisType.itemString!,
-                  style: TextStyle(fontSize: 18, color: Colors.white),
+                  style: TextStyle(fontSize: 18),
                 ),
               ),
               Icon(
