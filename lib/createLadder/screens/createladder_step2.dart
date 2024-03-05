@@ -140,42 +140,11 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                                   .width *
                                               0.30,
                                           child: TextFormField(
-                                            initialValue: value
-                                                .stockAndLadderList[value.index]
-                                                .clpTargetPrice,
+                                            initialValue:
+                                                value.targetPrice.toString(),
                                             onChanged: (onChangeValue) {
-                                              value
-                                                      .stockAndLadderList[
-                                                          value.index]
-                                                      .clpTargetPrice =
+                                              value.updateTargetPrice =
                                                   onChangeValue;
-                                              double? targetPrice =
-                                                  double.tryParse(
-                                                      onChangeValue);
-                                              double? initialPrice =
-                                                  double.tryParse(value
-                                                          .stockAndLadderList[
-                                                              value.index]
-                                                          .clpInitialPurchasePrice ??
-                                                      '');
-
-                                              if (targetPrice != null &&
-                                                  initialPrice != null &&
-                                                  targetPrice < initialPrice) {
-                                                value.warningMessage =
-                                                    "*Target price can't be smaller than Initial Price";
-                                                properPricingCheck = true;
-                                                targetPriceCheck = false;
-                                              } else {
-                                                targetPriceCheck = true;
-                                                if (minimumPriceCheck) {
-                                                  value.warningMessage = "";
-                                                } else {
-                                                  value.warningMessage =
-                                                      "*Minimum price can't be greater than Initial Price";
-                                                }
-                                                properPricingCheck = false;
-                                              }
                                             },
                                             onEditingComplete: () {
                                               if (properPricingCheck) {
@@ -222,9 +191,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                                   .width *
                                               0.30,
                                           child: TextFormField(
-                                            initialValue: value
-                                                .stockAndLadderList[value.index]
-                                                .clpInitialPurchasePrice,
+                                            initialValue: value.initialBuyPrice
+                                                .toString(),
                                             decoration:
                                                 allocatedAmountFieldDecoration(
                                                     Icon(
@@ -257,45 +225,11 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                                   .width *
                                               0.30,
                                           child: TextFormField(
-                                            initialValue: value
-                                                .stockAndLadderList[value.index]
-                                                .clpMinimumPrice,
+                                            initialValue:
+                                                value.minimumPrice.toString(),
                                             onChanged: (onChangedValue) {
-                                              value
-                                                      .stockAndLadderList[
-                                                          value.index]
-                                                      .clpMinimumPrice =
+                                              value.updateMinimumPrice =
                                                   onChangedValue;
-                                              double? minimumPrice =
-                                                  double.tryParse(
-                                                      onChangedValue);
-                                              double? initialPrice =
-                                                  double.tryParse(value
-                                                          .stockAndLadderList[
-                                                              value.index]
-                                                          .clpInitialPurchasePrice ??
-                                                      '');
-
-                                              if (minimumPrice != null &&
-                                                  initialPrice != null &&
-                                                  minimumPrice >=
-                                                      initialPrice) {
-                                                // Show alert box
-                                                value.warningMessage =
-                                                    "*Minimum price can't be greater than Initial Price";
-                                                properPricingCheck = true;
-                                                minimumPriceCheck = false;
-                                              } else {
-                                                minimumPriceCheck = true;
-                                                if (targetPriceCheck) {
-                                                  value.warningMessage = "";
-                                                } else {
-                                                  value.warningMessage =
-                                                      "*Target price can't be smaller than Initial Price";
-                                                }
-
-                                                properPricingCheck = false;
-                                              }
                                             },
                                             onEditingComplete: () {
                                               if (properPricingCheck) {
@@ -332,11 +266,25 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                               SizedBox(
                                                 height: 10,
                                               ),
-                                              Text(
-                                                value.warningMessage,
-                                                style: TextStyle(
-                                                    color: Colors.yellow),
+                                              if (value.targetPriceWarning
+                                                      .length !=
+                                                  0)
+                                                Text(
+                                                  value.targetPriceWarning,
+                                                  style: TextStyle(
+                                                      color: Colors.yellow),
+                                                ),
+                                              SizedBox(
+                                                height: 10,
                                               ),
+                                              if (value.minimumPriceWarning
+                                                      .length !=
+                                                  0)
+                                                Text(
+                                                  value.minimumPriceWarning,
+                                                  style: TextStyle(
+                                                      color: Colors.yellow),
+                                                ),
                                             ],
                                           )
                                         : Container(),

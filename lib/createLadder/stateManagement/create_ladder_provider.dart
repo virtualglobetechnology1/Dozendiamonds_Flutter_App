@@ -23,6 +23,56 @@ class CreateLadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  StockLadderNameModel get currentStockParameters => _stockAndLadderList[index];
+
+  double get targetPrice =>
+      double.tryParse(currentStockParameters.clpTargetPrice ?? "0.0") ?? 0.0;
+
+  double get initialBuyPrice =>
+      double.tryParse(
+          currentStockParameters.clpInitialPurchasePrice ?? "0.0") ??
+      0.0;
+
+  double get minimumPrice =>
+      double.tryParse(currentStockParameters.clpMinimumPrice ?? "0.0") ?? 0.0;
+
+  double get cashAllocated =>
+      double.tryParse(currentStockParameters.clpCashAllocated ?? "0.0") ?? 0.0;
+
+  int get initialBuyQty => currentStockParameters.clpInitialBuyQuantity ?? 0;
+
+  set updateTargetPrice(String stringTargetPrice) {
+    double? parsedTargetPrice = double.tryParse(stringTargetPrice);
+
+    if (parsedTargetPrice != null && parsedTargetPrice < initialBuyPrice) {
+      updateTargetPriceWarning =
+          "*Target price can't be smaller than initial buy Price";
+    } else if (parsedTargetPrice != null &&
+        parsedTargetPrice > initialBuyPrice * 50) {
+      updateTargetPriceWarning =
+          "*Target price can't be greater than 50 times the initial buy price";
+    } else {
+      updateTargetPriceWarning = "";
+      currentStockParameters.clpTargetPrice = stringTargetPrice;
+    }
+    notifyListeners();
+  }
+
+  set updateMinimumPrice(String stringMinimumPrice) {
+    double? parsedMinimumPrice = double.tryParse(stringMinimumPrice);
+
+    if (parsedMinimumPrice != null && parsedMinimumPrice > initialBuyPrice) {
+      updateMinimumPriceWarning =
+          "*Minimum price can't be greater than initial buy price";
+    } else if (parsedMinimumPrice != null && parsedMinimumPrice < 0) {
+      updateMinimumPriceWarning = "*Minimum price can't be less than zero";
+    } else {
+      updateMinimumPriceWarning = "";
+      currentStockParameters.clpMinimumPrice = stringMinimumPrice;
+    }
+    notifyListeners();
+  }
+
   double get k {
     if (_index >= 0 && _stockAndLadderList.isNotEmpty) {
       String targetPriceString =
@@ -81,15 +131,18 @@ class CreateLadderProvider extends ChangeNotifier {
   String _warningMessage = "";
 
   String get warningMessage => _warningMessage;
+  String _targetPriceWarning = "";
+  String _minimumPriceWarning = "";
 
-  set warningMessage(String warningMessageBunch) {
-    print("here is your $k");
-    _warningMessage = warningMessageBunch;
+  String get targetPriceWarning => _targetPriceWarning;
+  String get minimumPriceWarning => _minimumPriceWarning;
+  set updateTargetPriceWarning(String warningMessage) {
+    _targetPriceWarning = warningMessage;
     notifyListeners();
   }
 
-  void updateWarningMessage(String warningMessageBunch) {
-    _warningMessage = warningMessageBunch;
+  set updateMinimumPriceWarning(String warningMessage) {
+    _minimumPriceWarning = warningMessage;
     notifyListeners();
   }
 

@@ -162,11 +162,11 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                                       ?.usrAccuntCashAvailable ??
                                                                   "0.0")) {
                                                         cashLessWarning = true;
-                                                        value.warningMessage =
-                                                            "You don't have enough cash in your portfolio";
+                                                        // value.warningMessage =
+                                                        //     "You don't have enough cash in your portfolio";
                                                       } else {
-                                                        value.warningMessage =
-                                                            "";
+                                                        // value.warningMessage =
+                                                        //     "";
                                                         cashLessWarning = false;
                                                       }
                                                     },
