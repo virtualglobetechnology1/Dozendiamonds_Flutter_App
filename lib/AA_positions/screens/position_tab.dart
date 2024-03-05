@@ -190,7 +190,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           fontWeight: FontWeight.normal,
                         ),
                       ),
-                      totalPL! >= 0
+                      totalPL >= 0
                           ? RichText(
                               text: TextSpan(
                                 children: [
