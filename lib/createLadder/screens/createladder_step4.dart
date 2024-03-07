@@ -6,9 +6,10 @@ import 'package:dozen_diamond/createLadder/screens/createladder_step2.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/createLadder/models/requests/ladder_creation_stock_list_update_values_request.dart';
-import 'package:dozen_diamond/createLadder/models/provider_models/stock_ladder_name_model.dart';
+import 'package:dozen_diamond/createLadder/models/stock_ladder_name_model.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
+import '../../AB_ladder/widgets/edit_recommended_dialog1.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../stateManagement/create_ladder_provider.dart';
 
@@ -52,6 +53,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
         builder: (BuildContext context) {
           return Consumer<CreateLadderProvider>(
             builder: (context, value, child) {
+              // return
               return AlertDialog(
                   backgroundColor: themeValue ? Colors.white : Colors.black,
                   title: Text("Updated Successfully"),
@@ -64,23 +66,6 @@ class _CreateLadder4State extends State<CreateLadder4> {
                         print("these is the index of the ${value.index}");
                         if (value.index <=
                             value.stockAndLadderList.length - 1) {
-                          Navigator.of(context).pushReplacement(
-                            MaterialPageRoute(
-                              builder: (context) => CreateLadder2(
-                                value.stockAndLadderList[value.index].clpId,
-                                value.stockAndLadderList[value.index]
-                                    .clpStockName,
-                                value.stockAndLadderList[value.index]
-                                            .stockLadders?.isNotEmpty ??
-                                        false
-                                    ? value.stockAndLadderList[value.index]
-                                            .stockLadders![0].ladderName ??
-                                        ""
-                                    : "",
-                                value.index,
-                              ),
-                            ),
-                          );
                         } else {
                           Navigator.of(context).pushReplacement(
                             MaterialPageRoute(
@@ -104,55 +89,84 @@ class _CreateLadder4State extends State<CreateLadder4> {
         });
   }
 
-  Future<void> readyForUpdatingTheLadder(bool themeValue, BuildContext context,
-      StockLadderNameModel stockLadderNameModel) async {
+  Future<void> readyForUpdatingTheLadder(
+    bool themeValue,
+    BuildContext context,
+    StockLadderNameModel stockLadderNameModel,
+    CreateLadderProvider providerValue,
+  ) async {
     return showDialog(
         context: context,
         builder: (BuildContext context) {
-          return Consumer<CreateLadderProvider>(
-            builder: (context, value, child) {
-              return AlertDialog(
-                backgroundColor: themeValue ? Colors.white : Colors.black,
-                title: Text(
-                  "Are you Sure?",
-                  style: TextStyle(color: Colors.blue),
-                ),
-                content: Text(
-                    "Do you want to make a ladder from the values you have saved"),
-                actions: [
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                    child: Text("Cancel"),
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      print(stockLadderNameModel.clpId);
-                      _updateLadderValuesForCreationStock(
-                        themeValue,
-                        LadderCreationStockListUpdateValuesRequest(
-                          clpId: stockLadderNameModel.clpId,
-                          clpMinimumPrice: double.parse(
-                              stockLadderNameModel.clpMinimumPrice ?? "0.0"),
-                          clpTargetPrice: double.parse(
-                              stockLadderNameModel.clpTargetPrice ?? "0.0"),
-                          clpDefaultBuySellQuantity:
-                              stockLadderNameModel.clpDefaultBuySellQuantity,
-                          clpInitialBuyQuantity:
-                              stockLadderNameModel.clpInitialBuyQuantity,
-                          clpCashAllocated: double.parse(
-                              stockLadderNameModel.clpCashAllocated ?? "0.0"),
-                          clpStepSize: double.parse(
-                              stockLadderNameModel.clpStepSize ?? "0.0"),
-                        ),
+          return AlertDialog(
+            backgroundColor: themeValue ? Colors.white : Colors.black,
+            title: Text(
+              "Are you Sure?",
+              style: TextStyle(color: Colors.blue),
+            ),
+            content: Text(
+                "Do you want to make a ladder from the values you have saved"),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text("Cancel"),
+              ),
+              TextButton(
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) {
+                      return EditRecommendedDialog(
+                        symSecurityId: providerValue.stockSymSecurityId,
+                        stockName: providerValue.stockSymSecurityId,
+                        tE: providerValue.targetPrice.toString(),
+                        initialPurchasePrice:
+                            providerValue.initialBuyPrice.toString(),
+                        currentStockPrice:
+                            providerValue.initialBuyPrice.toString(),
+                        allocatedCash: double.parse(
+                            providerValue.cashAllocated.toString()),
+                        isMarketOrder: true,
+                        minimumPriceForUpdateLadder: providerValue.minimumPrice,
+                        updateLadder: true,
+                        editLadder: false,
+                        newLadder: true,
                       );
                     },
-                    child: Text("Yes"),
-                  ),
-                ],
-              );
-            },
+                  ).then((dialogBoxResponse) {
+                    if (dialogBoxResponse == "ladderCreated") {
+                      providerValue.index = providerValue.index + 1;
+                      Navigator.of(context).pushReplacement(
+                        MaterialPageRoute(
+                          builder: (context) => CreateLadder2(
+                            providerValue
+                                .stockAndLadderList[providerValue.index].clpId,
+                            providerValue
+                                .stockAndLadderList[providerValue.index]
+                                .clpStockName,
+                            providerValue
+                                        .stockAndLadderList[providerValue.index]
+                                        .stockLadders
+                                        ?.isNotEmpty ??
+                                    false
+                                ? providerValue
+                                        .stockAndLadderList[providerValue.index]
+                                        .stockLadders![0]
+                                        .ladderName ??
+                                    ""
+                                : "",
+                            providerValue.index,
+                          ),
+                        ),
+                      );
+                    }
+                  });
+                },
+                child: Text("Yes"),
+              ),
+            ],
           );
         });
   }
@@ -222,10 +236,18 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                                 .width *
                                                             0.30,
                                                     child: TextFormField(
-                                                      initialValue: value
-                                                          .stockAndLadderList[
-                                                              value.index]
-                                                          .clpStepSize,
+                                                      controller: value
+                                                          .stepSizeController,
+                                                      onChanged:
+                                                          (inputStepSize) {
+                                                        value.updateStepSize(
+                                                          inputStepSize,
+                                                          value
+                                                              .stepSizeController
+                                                              .selection
+                                                              .baseOffset,
+                                                        );
+                                                      },
                                                       decoration:
                                                           allocatedAmountFieldDecoration(
                                                               Icon(
@@ -263,11 +285,18 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                                 .width *
                                                             0.30,
                                                     child: TextFormField(
-                                                      initialValue: value
-                                                          .stockAndLadderList[
-                                                              value.index]
-                                                          .clpDefaultBuySellQuantity
-                                                          .toString(),
+                                                      controller: value
+                                                          .buySellQtyController,
+                                                      onChanged:
+                                                          (inputBuySellQty) {
+                                                        value.updateBuySellQty(
+                                                          inputBuySellQty,
+                                                          value
+                                                              .buySellQtyController
+                                                              .selection
+                                                              .baseOffset,
+                                                        );
+                                                      },
                                                       decoration:
                                                           allocatedAmountFieldDecoration(
                                                               Icon(
@@ -303,43 +332,48 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                   alignment: Alignment.bottomCenter,
                                   child: Consumer<ThemeProvider>(
                                       builder: (context, themeValue, child) {
-                                    return Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceAround,
-                                      children: [
-                                        ElevatedButton(
-                                          onPressed: () {
-                                            Navigator.pop(context);
-                                          },
-                                          child: Text("Back"),
-                                        ),
-                                        ElevatedButton(
+                                    return Consumer<CreateLadderProvider>(
+                                        builder: (ctx, value, chil) {
+                                      return Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceAround,
+                                        children: [
+                                          ElevatedButton(
                                             onPressed: () {
-                                              readyForUpdatingTheLadder(
+                                              Navigator.pop(context);
+                                            },
+                                            child: Text("Back"),
+                                          ),
+                                          ElevatedButton(
+                                              onPressed: () {
+                                                readyForUpdatingTheLadder(
                                                   themeValue.defaultTheme,
                                                   context,
                                                   value.stockAndLadderList[
-                                                      value.index]);
-                                            },
-                                            style: value.index ==
-                                                    value.stockAndLadderList
-                                                            .length -
-                                                        1
-                                                ? ButtonStyle(
-                                                    backgroundColor:
-                                                        MaterialStateProperty
-                                                            .all<Color>(
-                                                                Colors.red))
-                                                : null,
-                                            child: value.index ==
-                                                    value.stockAndLadderList
-                                                            .length -
-                                                        1
-                                                ? Text("Start trading")
-                                                : Text(
-                                                    "Select next ladder Parameters")),
-                                      ],
-                                    );
+                                                      value.index],
+                                                  value,
+                                                );
+                                              },
+                                              style: value.index ==
+                                                      value.stockAndLadderList
+                                                              .length -
+                                                          1
+                                                  ? ButtonStyle(
+                                                      backgroundColor:
+                                                          MaterialStateProperty
+                                                              .all<Color>(
+                                                                  Colors.red))
+                                                  : null,
+                                              child: value.index ==
+                                                      value.stockAndLadderList
+                                                              .length -
+                                                          1
+                                                  ? Text("Start trading")
+                                                  : Text(
+                                                      "Select next ladder Parameters")),
+                                        ],
+                                      );
+                                    });
                                   }),
                                 ),
                               ],

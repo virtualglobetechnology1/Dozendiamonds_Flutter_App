@@ -117,7 +117,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
                           margin: EdgeInsets.only(left: 30.0, right: 20.0),
                           child: Consumer<CreateLadderProvider>(
                             builder: (context, value, child) {
-                              print("Step 2 Index is ${value.index}");
                               if (value.stockAndLadderList.isEmpty) {
                                 return Center(
                                     child: CircularProgressIndicator());
@@ -140,11 +139,14 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                                   .width *
                                               0.30,
                                           child: TextFormField(
-                                            initialValue:
-                                                value.targetPrice.toString(),
+                                            controller:
+                                                value.targetPriceController,
                                             onChanged: (onChangeValue) {
-                                              value.updateTargetPrice =
-                                                  onChangeValue;
+                                              value.updateTargetPrice(
+                                                onChangeValue,
+                                                value.targetPriceController
+                                                    .selection.baseOffset,
+                                              );
                                             },
                                             onEditingComplete: () {
                                               if (properPricingCheck) {
@@ -191,8 +193,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                                   .width *
                                               0.30,
                                           child: TextFormField(
-                                            initialValue: value.initialBuyPrice
-                                                .toString(),
+                                            controller:
+                                                value.initialBuyPriceController,
                                             decoration:
                                                 allocatedAmountFieldDecoration(
                                                     Icon(
@@ -225,11 +227,14 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                                   .width *
                                               0.30,
                                           child: TextFormField(
-                                            initialValue:
-                                                value.minimumPrice.toString(),
+                                            controller:
+                                                value.minimumPriceController,
                                             onChanged: (onChangedValue) {
-                                              value.updateMinimumPrice =
-                                                  onChangedValue;
+                                              value.updateMinimumPrice(
+                                                onChangedValue,
+                                                value.minimumPriceController
+                                                    .selection.baseOffset,
+                                              );
                                             },
                                             onEditingComplete: () {
                                               if (properPricingCheck) {

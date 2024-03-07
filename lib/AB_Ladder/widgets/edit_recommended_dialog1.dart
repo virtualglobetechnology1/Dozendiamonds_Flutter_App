@@ -481,8 +481,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                           )
                               .then((res) {
                             if (res?.status == true) {
-                              Navigator.of(context)
-                                  .pop(res?.data?.ladId ?? null);
+                              Navigator.of(context).pop("ladderCreated");
 
                               Fluttertoast.showToast(msg: res!.msg!);
                             } else {

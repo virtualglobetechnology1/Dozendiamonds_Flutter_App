@@ -10,7 +10,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../models/ladder_creation_stock_list_with_parameters.dart';
-import '../models/provider_models/stock_ladder_name_model.dart';
+import '../models/stock_ladder_name_model.dart';
 import '../services/rest_api_service.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../models/ladder_details_response.dart';
@@ -103,21 +103,27 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 clpId: stockAndLadderData.clpId,
                 clpStockId: stockAndLadderData.clpStockId,
                 isLadderCreated: stockAndLadderData.isLadderCreated,
-                clpTargetPrice: stockAndLadderData.clpTargetPrice,
-                clpMinimumPrice: stockAndLadderData.clpMinimumPrice,
-                clpInitialPurchasePrice:
-                    stockAndLadderData.clpInitialPurchasePrice,
-                clpDefaultBuySellQuantity:
-                    stockAndLadderData.clpDefaultBuySellQuantity,
-                clpInitialBuyQuantity: stockAndLadderData.clpInitialBuyQuantity,
-                clpCashAllocated: stockAndLadderData.clpCashAllocated,
-                clpStepSize: stockAndLadderData.clpStepSize,
+                clpTargetPrice: TextEditingController(
+                    text: stockAndLadderData.clpTargetPrice),
+                clpMinimumPrice: TextEditingController(
+                    text: stockAndLadderData.clpMinimumPrice),
+                clpInitialPurchasePrice: TextEditingController(
+                    text: stockAndLadderData.clpInitialPurchasePrice),
+                clpDefaultBuySellQuantity: TextEditingController(
+                    text: stockAndLadderData.clpDefaultBuySellQuantity
+                        .toString()),
+                clpInitialBuyQuantity: TextEditingController(
+                    text: stockAndLadderData.clpInitialBuyQuantity.toString()),
+                clpCashAllocated: TextEditingController(
+                    text: stockAndLadderData.clpCashAllocated),
+                clpStepSize:
+                    TextEditingController(text: stockAndLadderData.clpStepSize),
                 symSecurityCode: stockAndLadderData.symSecurityCode);
           }).toList();
         }
 
         stateProvider!.addListOfStocksAndLadders(stocksLaddersList);
-        stateProvider!.listenLtpOfStock();
+        // stateProvider!.listenLtpOfStock();
         // updateState();
       } else {
         print("Error: ${value.msg}");
@@ -279,10 +285,10 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 ),
               ),
               Expanded(
-                child: Text(
-                  stockLadderProvData.clpInitialPurchasePrice ?? "0.00",
+                child: TextField(
+                  controller: stockLadderProvData.clpInitialPurchasePrice,
                   style: normalHead,
-                  overflow: TextOverflow.ellipsis,
+                  // overflow: TextOverflow.ellipsis,
                 ),
               ),
               // SizedBox(
@@ -436,7 +442,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                         Consumer<CreateLadderProvider>(
                           builder: (context, value, child) {
                             // value.index = 0;
-                            print("Step 1 index is ${value.index}");
                             if (value.stockAndLadderList.isEmpty) {
                               return Column(
                                 mainAxisAlignment: MainAxisAlignment.center,

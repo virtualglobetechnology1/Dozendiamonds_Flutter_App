@@ -100,9 +100,19 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                       0.30,
                                                   child: TextFormField(
                                                     //initialValue: value.stockAndLadderList[value.index].clpInitialBuyQuantity
-                                                    initialValue: numToComma(
-                                                        (value.clpInitialBuyQuantity)
-                                                            .toDouble()),
+                                                    controller: value
+                                                        .initialBuyQtyController,
+                                                    onChanged:
+                                                        (inputInitialBuyQty) {
+                                                      value
+                                                          .updateInitialBuyQuantity(
+                                                        inputInitialBuyQty,
+                                                        value
+                                                            .initialBuyQtyController
+                                                            .selection
+                                                            .baseOffset,
+                                                      );
+                                                    },
                                                     decoration:
                                                         allocatedAmountFieldDecoration(
                                                             Icon(
@@ -138,37 +148,17 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                           .width *
                                                       0.30,
                                                   child: TextFormField(
-                                                    initialValue: (numToComma(
-                                                        double.parse(value
-                                                                .stockAndLadderList[
-                                                                    value.index]
-                                                                .clpCashAllocated ??
-                                                            ""))),
+                                                    controller: value
+                                                        .cashAllocatedController,
                                                     onChanged:
-                                                        (onChangedValue) {
-                                                      value
-                                                              .stockAndLadderList[
-                                                                  value.index]
-                                                              .clpCashAllocated =
-                                                          onChangedValue;
-                                                      double? clpCashAllocated =
-                                                          double.tryParse(
-                                                              onChangedValue);
-                                                      if ((clpCashAllocated ??
-                                                              0.0) >
-                                                          double.parse(
-                                                              getUserAccountDetails
-                                                                      ?.data
-                                                                      ?.usrAccuntCashAvailable ??
-                                                                  "0.0")) {
-                                                        cashLessWarning = true;
-                                                        // value.warningMessage =
-                                                        //     "You don't have enough cash in your portfolio";
-                                                      } else {
-                                                        // value.warningMessage =
-                                                        //     "";
-                                                        cashLessWarning = false;
-                                                      }
+                                                        (inputCashAllocated) {
+                                                      value.updateCashAllocated(
+                                                        inputCashAllocated,
+                                                        value
+                                                            .cashAllocatedController
+                                                            .selection
+                                                            .baseOffset,
+                                                      );
                                                     },
                                                     onEditingComplete: () {
                                                       if (cashLessWarning) {
