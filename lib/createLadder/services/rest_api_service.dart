@@ -13,7 +13,6 @@ import '../constants/http_api_constant.dart';
 import '../models/copy_ladder_request.dart';
 import '../models/copy_ladder_response.dart';
 import '../models/ladder_creation_parameter_values_request.dart';
-import '../models/ladder_creation_stock_list_update_values_request.dart';
 import '../models/ladder_creation_stock_list_with_parameters.dart';
 import '../models/ladder_details_request.dart';
 import '../models/ladder_details_response.dart';
