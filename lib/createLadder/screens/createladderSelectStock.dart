@@ -1,9 +1,9 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_model.dart';
-import 'package:dozen_diamond/createLadder/models/requests/copy_ladder_request.dart';
-import 'package:dozen_diamond/createLadder/models/requests/ladder_details_request.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
+import '../models/copy_ladder_request.dart';
+import '../models/ladder_details_request.dart';
 import './createladder_step2.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -104,26 +104,49 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 clpStockId: stockAndLadderData.clpStockId,
                 isLadderCreated: stockAndLadderData.isLadderCreated,
                 clpTargetPrice: TextEditingController(
-                    text: stockAndLadderData.clpTargetPrice),
+                  text: amountToInrFormat(
+                    double.tryParse(
+                            stockAndLadderData.clpTargetPrice ?? "0.0") ??
+                        0.0,
+                  ),
+                ),
                 clpMinimumPrice: TextEditingController(
-                    text: stockAndLadderData.clpMinimumPrice),
+                  text: amountToInrFormat(
+                    double.tryParse(
+                            stockAndLadderData.clpMinimumPrice ?? "0.0") ??
+                        0.0,
+                  ),
+                ),
                 clpInitialPurchasePrice: TextEditingController(
-                    text: stockAndLadderData.clpInitialPurchasePrice),
+                    text: amountToInrFormat(double.tryParse(
+                            stockAndLadderData.clpInitialPurchasePrice ??
+                                "0.0") ??
+                        0.0)),
                 clpDefaultBuySellQuantity: TextEditingController(
-                    text: stockAndLadderData.clpDefaultBuySellQuantity
-                        .toString()),
+                    text: intToUnits(
+                        stockAndLadderData.clpDefaultBuySellQuantity!)),
                 clpInitialBuyQuantity: TextEditingController(
-                    text: stockAndLadderData.clpInitialBuyQuantity.toString()),
+                    text: intToUnits(
+                        stockAndLadderData.clpInitialBuyQuantity ?? 0)),
                 clpCashAllocated: TextEditingController(
-                    text: stockAndLadderData.clpCashAllocated),
-                clpStepSize:
-                    TextEditingController(text: stockAndLadderData.clpStepSize),
+                  text: amountToInrFormat(
+                    double.tryParse(
+                            stockAndLadderData.clpCashAllocated ?? "0.0") ??
+                        0.0,
+                  ),
+                ),
+                clpStepSize: TextEditingController(
+                  text: amountToInrFormat(
+                    double.tryParse(stockAndLadderData.clpStepSize ?? "0.0") ??
+                        0.0,
+                  ),
+                ),
                 symSecurityCode: stockAndLadderData.symSecurityCode);
           }).toList();
         }
 
         stateProvider!.addListOfStocksAndLadders(stocksLaddersList);
-        // stateProvider!.listenLtpOfStock();
+        stateProvider!.listenLtpOfStock();
         // updateState();
       } else {
         print("Error: ${value.msg}");
@@ -277,7 +300,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 width: 20,
               ),
               Expanded(
-                flex: 2,
+                flex: 3,
                 child: Text(
                   stockLadderProvData.clpStockName ?? "Stock name NA",
                   style: normalHead,
@@ -285,6 +308,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 ),
               ),
               Expanded(
+                flex: 3,
                 child: TextField(
                   controller: stockLadderProvData.clpInitialPurchasePrice,
                   style: normalHead,
