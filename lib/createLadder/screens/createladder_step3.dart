@@ -58,8 +58,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                       margin: EdgeInsets.all(20),
                       child: Column(
                         children: [
-                          Text(
-                              "For ${widget.stockName} Ladder ${widget.ladStockName} ",
+                          Text("For ${widget.stockName}",
                               style: TextStyle(fontSize: 20)),
                         ],
                       ),
@@ -78,7 +77,6 @@ class _CreateLadder3State extends State<CreateLadder3> {
                             margin: EdgeInsets.only(left: 30.0, right: 20.0),
                             child: Consumer<CreateLadderProvider>(
                               builder: (context, value, child) {
-                                print(" Step3 index is ${value.index}");
                                 return value.stockAndLadderList.isEmpty
                                     ? CircularProgressIndicator()
                                     : Consumer<ThemeProvider>(
@@ -102,7 +100,6 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                 Expanded(
                                                   flex: 3,
                                                   child: TextFormField(
-                                                    //initialValue: value.stockAndLadderList[value.index].clpInitialBuyQuantity
                                                     controller: value
                                                         .initialBuyQtyController,
                                                     onChanged:
@@ -161,17 +158,6 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                             .baseOffset,
                                                       );
                                                     },
-                                                    onEditingComplete: () {
-                                                      if (cashLessWarning) {
-                                                        showAlert(context, {
-                                                          "title": "Warning",
-                                                          "content": value
-                                                              .warningMessage
-                                                        });
-                                                      } else {
-                                                        _focusNode.unfocus();
-                                                      }
-                                                    },
                                                     decoration:
                                                         allocatedAmountFieldDecoration(
                                                             Icon(
@@ -193,21 +179,32 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                 ),
                                               ],
                                             ),
-                                            value.warningMessage.length != 0
-                                                ? Column(
-                                                    children: [
-                                                      SizedBox(
-                                                        height: 10,
-                                                      ),
-                                                      Text(
-                                                        value.warningMessage,
-                                                        style: TextStyle(
-                                                            color:
-                                                                Colors.yellow),
-                                                      ),
-                                                    ],
-                                                  )
-                                                : Container(),
+                                            Column(
+                                              children: [
+                                                SizedBox(
+                                                  height: 10,
+                                                ),
+                                                if (value.targetPriceWarning
+                                                        .length !=
+                                                    0)
+                                                  Text(
+                                                    value.targetPriceWarning,
+                                                    style: TextStyle(
+                                                        color: Colors.yellow),
+                                                  ),
+                                                SizedBox(
+                                                  height: 10,
+                                                ),
+                                                if (value.minimumPriceWarning
+                                                        .length !=
+                                                    0)
+                                                  Text(
+                                                    value.minimumPriceWarning,
+                                                    style: TextStyle(
+                                                        color: Colors.yellow),
+                                                  ),
+                                              ],
+                                            )
                                           ],
                                         );
                                       });

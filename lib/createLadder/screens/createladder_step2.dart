@@ -98,8 +98,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
                       margin: EdgeInsets.all(20),
                       child: Column(
                         children: [
-                          Text(
-                              "For ${widget.stockName} Ladder ${widget.ladStockName} ",
+                          Text("For ${widget.stockName}",
                               style: TextStyle(fontSize: 20)),
                         ],
                       ),
@@ -143,9 +142,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                         Expanded(
                                           flex: 3,
                                           child: TextFormField(
-                                            controller: value
-                                                .stockAndLadderList[value.index]
-                                                .clpTargetPrice!,
+                                            controller:
+                                                value.targetPriceController,
                                             onChanged: (onChangeValue) {
                                               value.updateTargetPrice(
                                                 onChangeValue.replaceAll(
@@ -153,19 +151,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                                 value.targetPriceController
                                                     .selection.baseOffset,
                                               );
-                                            },
-                                            onEditingComplete: () {
-                                              if (properPricingCheck) {
-                                                showAlert(context, {
-                                                  "title":
-                                                      "Minimum Price Error",
-                                                  "content":
-                                                      value.warningMessage
-                                                });
-                                              } else {
-                                                // Hide the keyboard when editing is complete
-                                                _focusNode.unfocus();
-                                              }
                                             },
                                             decoration:
                                                 allocatedAmountFieldDecoration(
@@ -249,18 +234,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                                     .selection.baseOffset,
                                               );
                                             },
-                                            onEditingComplete: () {
-                                              if (properPricingCheck) {
-                                                showAlert(context, {
-                                                  "title": "Target Price Error",
-                                                  "content":
-                                                      value.warningMessage
-                                                });
-                                              } else {
-                                                _minimumPriceFocusNode
-                                                    .unfocus();
-                                              }
-                                            },
                                             decoration:
                                                 allocatedAmountFieldDecoration(
                                                     Icon(
@@ -278,34 +251,30 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                         ),
                                       ],
                                     ),
-                                    value.warningMessage.length != 0
-                                        ? Column(
-                                            children: [
-                                              SizedBox(
-                                                height: 10,
-                                              ),
-                                              if (value.targetPriceWarning
-                                                      .length !=
-                                                  0)
-                                                Text(
-                                                  value.targetPriceWarning,
-                                                  style: TextStyle(
-                                                      color: Colors.yellow),
-                                                ),
-                                              SizedBox(
-                                                height: 10,
-                                              ),
-                                              if (value.minimumPriceWarning
-                                                      .length !=
-                                                  0)
-                                                Text(
-                                                  value.minimumPriceWarning,
-                                                  style: TextStyle(
-                                                      color: Colors.yellow),
-                                                ),
-                                            ],
-                                          )
-                                        : Container(),
+                                    Column(
+                                      children: [
+                                        SizedBox(
+                                          height: 10,
+                                        ),
+                                        if (value.targetPriceWarning.length !=
+                                            0)
+                                          Text(
+                                            value.targetPriceWarning,
+                                            style:
+                                                TextStyle(color: Colors.yellow),
+                                          ),
+                                        SizedBox(
+                                          height: 10,
+                                        ),
+                                        if (value.minimumPriceWarning.length !=
+                                            0)
+                                          Text(
+                                            value.minimumPriceWarning,
+                                            style:
+                                                TextStyle(color: Colors.yellow),
+                                          ),
+                                      ],
+                                    )
                                   ],
                                 );
                               });
@@ -314,7 +283,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
                         ),
                       ],
                     )),
-
                     SizedBox(
                       height: 20,
                     ),
@@ -351,12 +319,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
                         ],
                       ),
                     ),
-                    // ElevatedButton(
-                    //     onPressed: () {
-                    //       Navigator.of(context).push(
-                    //           MaterialPageRoute(builder: (context) => MyApp()));
-                    //     },
-                    //     child: Text("Click here to open the experimental File"))
                   ],
                 ),
               ],

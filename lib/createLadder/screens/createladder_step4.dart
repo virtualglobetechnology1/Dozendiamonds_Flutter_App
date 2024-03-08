@@ -198,7 +198,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                   child: Column(
                                     children: [
                                       Text(
-                                        "For ${widget.stockName} Ladder ${widget.ladStockName} ",
+                                        "For ${widget.stockName}",
                                         style: TextStyle(fontSize: 20),
                                       ),
                                     ],
@@ -318,6 +318,32 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                   ),
                                                 ],
                                               ),
+                                              Column(
+                                                children: [
+                                                  SizedBox(
+                                                    height: 10,
+                                                  ),
+                                                  if (value.targetPriceWarning
+                                                          .length !=
+                                                      0)
+                                                    Text(
+                                                      value.targetPriceWarning,
+                                                      style: TextStyle(
+                                                          color: Colors.yellow),
+                                                    ),
+                                                  SizedBox(
+                                                    height: 10,
+                                                  ),
+                                                  if (value.minimumPriceWarning
+                                                          .length !=
+                                                      0)
+                                                    Text(
+                                                      value.minimumPriceWarning,
+                                                      style: TextStyle(
+                                                          color: Colors.yellow),
+                                                    ),
+                                                ],
+                                              )
                                             ],
                                           );
                                         }),

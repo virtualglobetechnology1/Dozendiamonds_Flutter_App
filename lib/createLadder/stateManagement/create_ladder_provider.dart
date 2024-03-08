@@ -106,7 +106,9 @@ class CreateLadderProvider extends ChangeNotifier {
       value: stringTargetPrice,
       cursorOffset: cursorOffset,
     );
-
+    _calculateInitialBuyQty();
+    _calculateBuySellQty();
+    _calculateStepSize();
     notifyListeners();
   }
 
@@ -153,7 +155,10 @@ class CreateLadderProvider extends ChangeNotifier {
         cursorOffset: cursorOffset,
       );
       _calculateInitialBuyQty();
-    } else {}
+    } else {
+      print('IBQ: test');
+    }
+
     notifyListeners();
   }
 
@@ -182,20 +187,24 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   void _calculateInitialBuyQty() {
-    updateCurrentStockValues(
-      valueType: StockValueType.initialBuyQty,
-      value: ((cashAllocated / initialBuyPrice * k2) * (k1 / k2))
-          .floor()
-          .toString(),
-    );
+    if (targetPrice > 0 && targetPrice > initialBuyPrice) {
+      updateCurrentStockValues(
+        valueType: StockValueType.initialBuyQty,
+        value:
+            ((cashAllocated / initialBuyPrice) * (k1 / k2)).floor().toString(),
+      );
+    } else {}
   }
 
   void _calculateBuySellQty() {
+    int _calculatedBuySellQty =
+        ((stepSize * initialBuyQty) / (targetPrice - initialBuyPrice)).floor();
+    if (_calculatedBuySellQty <= 0) {
+      _calculatedBuySellQty = 1;
+    }
     updateCurrentStockValues(
         valueType: StockValueType.buySellQty,
-        value: ((stepSize * initialBuyQty) / (targetPrice - initialBuyPrice))
-            .floor()
-            .toString());
+        value: _calculatedBuySellQty.toString());
   }
 
   void _calculateCashAllocated() {
@@ -226,6 +235,7 @@ class CreateLadderProvider extends ChangeNotifier {
         );
         break;
       case StockValueType.cashAllocatedToStock:
+        print('IBQ: $value ${amountToInrFormat(double.parse(value))}');
         _stockAndLadderList[index].clpCashAllocated!.value = TextEditingValue(
           text: amountToInrFormat(double.parse(value)),
           selection: TextSelection.fromPosition(
@@ -295,10 +305,17 @@ class CreateLadderProvider extends ChangeNotifier {
 
   String _targetPriceWarning = "";
   String _minimumPriceWarning = "";
-  String warningMessage = "";
+  String _stepSizeWarning = "";
+  String _cashAllocatedWarning = "";
+  String _initialBuyQtyWarning = "";
+  String _buySellQtyWarning = "";
 
   String get targetPriceWarning => _targetPriceWarning;
   String get minimumPriceWarning => _minimumPriceWarning;
+  String get stepSizeWarning => _stepSizeWarning;
+  String get cashAllocatedWarning => _cashAllocatedWarning;
+  String get initialBuyQtyWarning => _initialBuyQtyWarning;
+  String get buySellQtyWarning => _buySellQtyWarning;
 
   set updateTargetPriceWarning(String warningMessage) {
     _targetPriceWarning = warningMessage;
@@ -343,7 +360,6 @@ class CreateLadderProvider extends ChangeNotifier {
                   int.parse(socketData['stock_current_price']) / 100);
           break;
         }
-        // print('jamun $i   ${_stockAndLadderList[i].symSecurityCode}');
       }
       notifyListeners();
     });
