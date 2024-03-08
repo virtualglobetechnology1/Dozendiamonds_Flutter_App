@@ -77,7 +77,6 @@ class _CreateLadder3State extends State<CreateLadder3> {
                             margin: EdgeInsets.only(left: 30.0, right: 20.0),
                             child: Consumer<CreateLadderProvider>(
                               builder: (context, value, child) {
-                                print(" Step3 index is ${value.index}");
                                 return value.stockAndLadderList.isEmpty
                                     ? CircularProgressIndicator()
                                     : Consumer<ThemeProvider>(

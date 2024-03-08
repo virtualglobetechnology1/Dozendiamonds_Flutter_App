@@ -155,7 +155,10 @@ class CreateLadderProvider extends ChangeNotifier {
         cursorOffset: cursorOffset,
       );
       _calculateInitialBuyQty();
-    } else {}
+    } else {
+      print('IBQ: test');
+    }
+
     notifyListeners();
   }
 
@@ -184,10 +187,13 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   void _calculateInitialBuyQty() {
-    updateCurrentStockValues(
-      valueType: StockValueType.initialBuyQty,
-      value: ((cashAllocated / initialBuyPrice) * (k1 / k2)).floor().toString(),
-    );
+    if (targetPrice > 0 && targetPrice > initialBuyPrice) {
+      updateCurrentStockValues(
+        valueType: StockValueType.initialBuyQty,
+        value:
+            ((cashAllocated / initialBuyPrice) * (k1 / k2)).floor().toString(),
+      );
+    } else {}
   }
 
   void _calculateBuySellQty() {
@@ -229,6 +235,7 @@ class CreateLadderProvider extends ChangeNotifier {
         );
         break;
       case StockValueType.cashAllocatedToStock:
+        print('IBQ: $value ${amountToInrFormat(double.parse(value))}');
         _stockAndLadderList[index].clpCashAllocated!.value = TextEditingValue(
           text: amountToInrFormat(double.parse(value)),
           selection: TextSelection.fromPosition(
@@ -353,7 +360,6 @@ class CreateLadderProvider extends ChangeNotifier {
                   int.parse(socketData['stock_current_price']) / 100);
           break;
         }
-        // print('jamun $i   ${_stockAndLadderList[i].symSecurityCode}');
       }
       notifyListeners();
     });

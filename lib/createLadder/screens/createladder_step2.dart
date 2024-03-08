@@ -142,9 +142,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                         Expanded(
                                           flex: 3,
                                           child: TextFormField(
-                                            controller: value
-                                                .stockAndLadderList[value.index]
-                                                .clpTargetPrice!,
+                                            controller:
+                                                value.targetPriceController,
                                             onChanged: (onChangeValue) {
                                               value.updateTargetPrice(
                                                 onChangeValue.replaceAll(

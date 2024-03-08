@@ -34,7 +34,7 @@ String amountToInrFormat(double amount, {bool showSymbol = false}) {
   return NumberFormat.currency(
     locale: 'en_IN',
     symbol: showSymbol ? "₹" : "",
-    decimalDigits: 2,
+    // decimalDigits: 2,
   ).format(amount);
 }
 
