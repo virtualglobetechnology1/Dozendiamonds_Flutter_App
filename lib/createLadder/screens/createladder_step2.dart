@@ -6,6 +6,7 @@ import 'package:dozen_diamond/createLadder/widgets/warning_dialog.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import 'package:provider/provider.dart';
 
+import '../../global/functions/num_formatting.dart';
 import './createladder_step3.dart';
 import 'package:flutter/material.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
@@ -131,19 +132,24 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text("Target Price",
-                                            style: TextStyle(fontSize: 16)),
+                                        Expanded(
+                                          flex: 2,
+                                          child: Text("Target Price",
+                                              style: TextStyle(fontSize: 16)),
+                                        ),
                                         SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.30,
+                                          width: 30,
+                                        ),
+                                        Expanded(
+                                          flex: 3,
                                           child: TextFormField(
-                                            controller:
-                                                value.targetPriceController,
+                                            controller: value
+                                                .stockAndLadderList[value.index]
+                                                .clpTargetPrice!,
                                             onChanged: (onChangeValue) {
                                               value.updateTargetPrice(
-                                                onChangeValue,
+                                                onChangeValue.replaceAll(
+                                                    ',', ''),
                                                 value.targetPriceController
                                                     .selection.baseOffset,
                                               );
@@ -185,13 +191,16 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text("Initial Buy Price",
-                                            style: TextStyle(fontSize: 16)),
+                                        Expanded(
+                                          flex: 2,
+                                          child: Text("Initial Buy Price",
+                                              style: TextStyle(fontSize: 16)),
+                                        ),
                                         SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.30,
+                                          width: 30,
+                                        ),
+                                        Expanded(
+                                          flex: 3,
                                           child: TextFormField(
                                             controller:
                                                 value.initialBuyPriceController,
@@ -219,19 +228,23 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text("Minimum Price",
-                                            style: TextStyle(fontSize: 16)),
+                                        Expanded(
+                                          flex: 2,
+                                          child: Text("Minimum Price",
+                                              style: TextStyle(fontSize: 16)),
+                                        ),
                                         SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.30,
+                                          width: 30,
+                                        ),
+                                        Expanded(
+                                          flex: 3,
                                           child: TextFormField(
                                             controller:
                                                 value.minimumPriceController,
                                             onChanged: (onChangedValue) {
                                               value.updateMinimumPrice(
-                                                onChangedValue,
+                                                onChangedValue.replaceAll(
+                                                    ',', ''),
                                                 value.minimumPriceController
                                                     .selection.baseOffset,
                                               );

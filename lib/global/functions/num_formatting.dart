@@ -30,15 +30,19 @@ String numToComma(dynamic price) {
   return formattedPrice;
 }
 
-String amountToInrFormat(double amount) {
-  return NumberFormat.currency(locale: 'en_IN', symbol: "₹").format(amount);
+String amountToInrFormat(double amount, {bool showSymbol = false}) {
+  return NumberFormat.currency(
+    locale: 'en_IN',
+    symbol: showSymbol ? "₹" : "",
+    decimalDigits: 2,
+  ).format(amount);
 }
 
 class NumberToCurrencyFormatter extends TextInputFormatter {
   String? amountToInrFormat(double? amount) {
     return amount == null
         ? null
-        : NumberFormat.currency(locale: 'en_IN', symbol: "", decimalDigits: 0)
+        : NumberFormat.currency(locale: 'en_IN', symbol: "", decimalDigits: 2)
             .format(amount);
   }
 
@@ -59,7 +63,8 @@ class NumberToCurrencyFormatter extends TextInputFormatter {
     } else {
       return TextEditingValue().copyWith(
         text: formattedAmount,
-        selection: TextSelection.collapsed(offset: formattedAmount.length),
+        selection:
+            TextSelection.collapsed(offset: formattedAmount.indexOf('.') - 1),
       );
     }
   }

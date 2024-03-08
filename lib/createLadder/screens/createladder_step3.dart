@@ -90,14 +90,17 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                   MainAxisAlignment
                                                       .spaceBetween,
                                               children: [
-                                                Text("Buy Qty",
-                                                    style: TextStyle(
-                                                        fontSize: 16)),
+                                                Expanded(
+                                                  flex: 2,
+                                                  child: Text("Buy Qty",
+                                                      style: TextStyle(
+                                                          fontSize: 16)),
+                                                ),
                                                 SizedBox(
-                                                  width: MediaQuery.of(context)
-                                                          .size
-                                                          .width *
-                                                      0.30,
+                                                  width: 30,
+                                                ),
+                                                Expanded(
+                                                  flex: 3,
                                                   child: TextFormField(
                                                     //initialValue: value.stockAndLadderList[value.index].clpInitialBuyQuantity
                                                     controller: value
@@ -106,7 +109,9 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                         (inputInitialBuyQty) {
                                                       value
                                                           .updateInitialBuyQuantity(
-                                                        inputInitialBuyQty,
+                                                        inputInitialBuyQty
+                                                            .replaceAll(
+                                                                ',', ''),
                                                         value
                                                             .initialBuyQtyController
                                                             .selection
@@ -115,16 +120,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                     },
                                                     decoration:
                                                         allocatedAmountFieldDecoration(
-                                                            Icon(
-                                                              Icons
-                                                                  .storage_outlined,
-                                                              color: themeValue
-                                                                      .defaultTheme
-                                                                  ? Colors.black
-                                                                  : Colors
-                                                                      .white,
-                                                              size: 18,
-                                                            ),
+                                                            null,
                                                             themeValue
                                                                 .defaultTheme),
                                                     keyboardType:
@@ -139,21 +135,26 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                   MainAxisAlignment
                                                       .spaceBetween,
                                               children: [
-                                                Text("Cash Allocated",
-                                                    style: TextStyle(
-                                                        fontSize: 16)),
+                                                Expanded(
+                                                  flex: 2,
+                                                  child: Text("Cash Allocated",
+                                                      style: TextStyle(
+                                                          fontSize: 16)),
+                                                ),
                                                 SizedBox(
-                                                  width: MediaQuery.of(context)
-                                                          .size
-                                                          .width *
-                                                      0.30,
+                                                  width: 30,
+                                                ),
+                                                Expanded(
+                                                  flex: 3,
                                                   child: TextFormField(
                                                     controller: value
                                                         .cashAllocatedController,
                                                     onChanged:
                                                         (inputCashAllocated) {
                                                       value.updateCashAllocated(
-                                                        inputCashAllocated,
+                                                        inputCashAllocated
+                                                            .replaceAll(
+                                                                ',', ''),
                                                         value
                                                             .cashAllocatedController
                                                             .selection

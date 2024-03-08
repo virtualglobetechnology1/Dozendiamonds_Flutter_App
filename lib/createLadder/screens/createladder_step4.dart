@@ -11,6 +11,7 @@ import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import '../../AB_ladder/widgets/edit_recommended_dialog1.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../models/ladder_creation_stock_list_update_values_request.dart';
 import '../stateManagement/create_ladder_provider.dart';
 
 class CreateLadder4 extends StatefulWidget {
@@ -226,22 +227,26 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  Text("Step Size",
-                                                      style: TextStyle(
-                                                          fontSize: 16)),
+                                                  Expanded(
+                                                    flex: 2,
+                                                    child: Text("Step Size",
+                                                        style: TextStyle(
+                                                            fontSize: 16)),
+                                                  ),
                                                   SizedBox(
-                                                    width:
-                                                        MediaQuery.of(context)
-                                                                .size
-                                                                .width *
-                                                            0.30,
+                                                    width: 30,
+                                                  ),
+                                                  Expanded(
+                                                    flex: 3,
                                                     child: TextFormField(
                                                       controller: value
                                                           .stepSizeController,
                                                       onChanged:
                                                           (inputStepSize) {
                                                         value.updateStepSize(
-                                                          inputStepSize,
+                                                          inputStepSize
+                                                              .replaceAll(
+                                                                  ',', ''),
                                                           value
                                                               .stepSizeController
                                                               .selection
@@ -275,22 +280,27 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  Text("Def. buy/sell Qty",
-                                                      style: TextStyle(
-                                                          fontSize: 16)),
+                                                  Expanded(
+                                                    flex: 2,
+                                                    child: Text(
+                                                        "Def. buy/sell Qty",
+                                                        style: TextStyle(
+                                                            fontSize: 16)),
+                                                  ),
                                                   SizedBox(
-                                                    width:
-                                                        MediaQuery.of(context)
-                                                                .size
-                                                                .width *
-                                                            0.30,
+                                                    width: 30,
+                                                  ),
+                                                  Expanded(
+                                                    flex: 3,
                                                     child: TextFormField(
                                                       controller: value
                                                           .buySellQtyController,
                                                       onChanged:
                                                           (inputBuySellQty) {
                                                         value.updateBuySellQty(
-                                                          inputBuySellQty,
+                                                          inputBuySellQty
+                                                              .replaceAll(
+                                                                  ',', ''),
                                                           value
                                                               .buySellQtyController
                                                               .selection
@@ -299,17 +309,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                       },
                                                       decoration:
                                                           allocatedAmountFieldDecoration(
-                                                              Icon(
-                                                                Icons
-                                                                    .storage_outlined,
-                                                                color: themeValue
-                                                                        .defaultTheme
-                                                                    ? Colors
-                                                                        .black
-                                                                    : Colors
-                                                                        .white,
-                                                                size: 18,
-                                                              ),
+                                                              null,
                                                               themeValue
                                                                   .defaultTheme),
                                                       keyboardType:

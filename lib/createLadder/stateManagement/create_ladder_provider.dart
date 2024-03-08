@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
+import '../../global/functions/num_formatting.dart';
 import '../../global/services/socket_manager.dart';
 import '../models/stock_ladder_name_model.dart';
 
@@ -33,22 +34,39 @@ class CreateLadderProvider extends ChangeNotifier {
   StockLadderNameModel get currentStockParameters => _stockAndLadderList[index];
 
   double get targetPrice =>
-      double.tryParse(currentStockParameters.clpTargetPrice!.text) ?? 0.0;
+      double.tryParse(
+          currentStockParameters.clpTargetPrice!.text.replaceAll(',', '')) ??
+      0.0;
 
   double get initialBuyPrice =>
-      double.tryParse(currentStockParameters.clpInitialPurchasePrice!.text) ??
+      double.tryParse(currentStockParameters.clpInitialPurchasePrice!.text
+          .replaceAll(',', '')) ??
       0.0;
 
   double get minimumPrice =>
-      double.tryParse(currentStockParameters.clpMinimumPrice!.text) ?? 0.0;
+      double.tryParse(
+          currentStockParameters.clpMinimumPrice!.text.replaceAll(',', '')) ??
+      0.0;
+  double get stepSize =>
+      double.tryParse(
+          currentStockParameters.clpStepSize!.text.replaceAll(',', '')) ??
+      0.0;
 
   String get stockSymSecurityId => currentStockParameters.clpStockName ?? "N/A";
 
   double get cashAllocated =>
-      double.tryParse(currentStockParameters.clpCashAllocated!.text) ?? 0.0;
+      double.tryParse(
+          currentStockParameters.clpCashAllocated!.text.replaceAll(',', '')) ??
+      0.0;
 
   int get initialBuyQty =>
-      int.tryParse(currentStockParameters.clpInitialBuyQuantity!.text) ?? 0;
+      int.tryParse(currentStockParameters.clpInitialBuyQuantity!.text
+          .replaceAll(',', '')) ??
+      0;
+  int get buySellQty =>
+      int.tryParse(currentStockParameters.clpDefaultBuySellQuantity!.text
+          .replaceAll(',', '')) ??
+      0;
 
   TextEditingController get initialBuyPriceController =>
       currentStockParameters.clpInitialPurchasePrice!;
@@ -73,7 +91,6 @@ class CreateLadderProvider extends ChangeNotifier {
 
   void updateTargetPrice(String stringTargetPrice, int cursorOffset) {
     double? parsedTargetPrice = double.tryParse(stringTargetPrice);
-
     if (parsedTargetPrice != null && parsedTargetPrice < initialBuyPrice) {
       updateTargetPriceWarning =
           "*Target price can't be smaller than initial buy Price";
@@ -83,12 +100,13 @@ class CreateLadderProvider extends ChangeNotifier {
           "*Target price can't be greater than 50 times the initial buy price";
     } else {
       updateTargetPriceWarning = "";
-      updateCurrentStockValues(
-        valueType: StockValueType.targetPrice,
-        value: stringTargetPrice,
-        cursorOffset: cursorOffset,
-      );
     }
+    updateCurrentStockValues(
+      valueType: StockValueType.targetPrice,
+      value: stringTargetPrice,
+      cursorOffset: cursorOffset,
+    );
+
     notifyListeners();
   }
 
@@ -102,11 +120,12 @@ class CreateLadderProvider extends ChangeNotifier {
       updateMinimumPriceWarning = "*Minimum price can't be less than zero";
     } else {
       updateMinimumPriceWarning = "";
-      updateCurrentStockValues(
-          valueType: StockValueType.minimumPrice,
-          value: stringMinimumPrice,
-          cursorOffset: cursorOffset);
     }
+    updateCurrentStockValues(
+        valueType: StockValueType.minimumPrice,
+        value: stringMinimumPrice,
+        cursorOffset: cursorOffset);
+
     notifyListeners();
   }
 
@@ -119,10 +138,7 @@ class CreateLadderProvider extends ChangeNotifier {
         value: stringInitialBuyQty,
         cursorOffset: cursorOffset,
       );
-      updateCurrentStockValues(
-          valueType: StockValueType.cashAllocatedToStock,
-          value:
-              ((parsedInitialBuyQty * initialBuyPrice * k2) / k1).toString());
+      _calculateCashAllocated();
     } else {}
     notifyListeners();
   }
@@ -136,72 +152,9 @@ class CreateLadderProvider extends ChangeNotifier {
         value: stringCashAllocated!,
         cursorOffset: cursorOffset,
       );
-      updateCurrentStockValues(
-        valueType: StockValueType.initialBuyQty,
-        value: ((parsedCashAllocated / initialBuyPrice * k2) * (k1 / k2))
-            .floor()
-            .toString(),
-      );
+      _calculateInitialBuyQty();
     } else {}
     notifyListeners();
-  }
-
-  void updateCurrentStockValues(
-      {required StockValueType valueType,
-      required String value,
-      int cursorOffset = 1}) {
-    switch (valueType) {
-      case StockValueType.initialBuyQty:
-        _stockAndLadderList[index].clpInitialBuyQuantity!.value =
-            TextEditingValue(
-          text: value,
-          selection: TextSelection.fromPosition(
-            TextPosition(offset: cursorOffset),
-          ),
-        );
-        break;
-      case StockValueType.cashAllocatedToStock:
-        _stockAndLadderList[index].clpCashAllocated!.value = TextEditingValue(
-          text: value,
-          selection: TextSelection.fromPosition(
-            TextPosition(offset: cursorOffset),
-          ),
-        );
-        break;
-      case StockValueType.minimumPrice:
-        _stockAndLadderList[index].clpMinimumPrice!.value = TextEditingValue(
-          text: value,
-          selection: TextSelection.fromPosition(
-            TextPosition(offset: cursorOffset),
-          ),
-        );
-        break;
-      case StockValueType.targetPrice:
-        _stockAndLadderList[index].clpTargetPrice!.value = TextEditingValue(
-          text: value,
-          selection: TextSelection.fromPosition(
-            TextPosition(offset: cursorOffset),
-          ),
-        );
-        break;
-      case StockValueType.stepSize:
-        _stockAndLadderList[index].clpStepSize!.value = TextEditingValue(
-          text: value,
-          selection: TextSelection.fromPosition(
-            TextPosition(offset: cursorOffset),
-          ),
-        );
-        break;
-      case StockValueType.buySellQty:
-        _stockAndLadderList[index].clpDefaultBuySellQuantity!.value =
-            TextEditingValue(
-          text: value,
-          selection: TextSelection.fromPosition(
-            TextPosition(offset: cursorOffset),
-          ),
-        );
-        break;
-    }
   }
 
   void updateStepSize(String? stringStepsize, int cursorOffset) {
@@ -211,12 +164,7 @@ class CreateLadderProvider extends ChangeNotifier {
           valueType: StockValueType.stepSize,
           value: stringStepsize!,
           cursorOffset: cursorOffset);
-      updateCurrentStockValues(
-          valueType: StockValueType.buySellQty,
-          value: ((parsedStepSize * initialBuyQty) /
-                  (targetPrice - initialBuyPrice))
-              .floor()
-              .toString());
+      _calculateBuySellQty();
     } else {}
     notifyListeners();
   }
@@ -229,16 +177,103 @@ class CreateLadderProvider extends ChangeNotifier {
         value: stringBuySellQty!,
         cursorOffset: cursorOffset,
       );
-      updateCurrentStockValues(
-          valueType: StockValueType.stepSize,
-          value: (((targetPrice - initialBuyPrice) * parsedBuySellQty) /
-                  initialBuyQty)
-              .toString());
+      _calculateStepSize();
+    }
+  }
+
+  void _calculateInitialBuyQty() {
+    updateCurrentStockValues(
+      valueType: StockValueType.initialBuyQty,
+      value: ((cashAllocated / initialBuyPrice * k2) * (k1 / k2))
+          .floor()
+          .toString(),
+    );
+  }
+
+  void _calculateBuySellQty() {
+    updateCurrentStockValues(
+        valueType: StockValueType.buySellQty,
+        value: ((stepSize * initialBuyQty) / (targetPrice - initialBuyPrice))
+            .floor()
+            .toString());
+  }
+
+  void _calculateCashAllocated() {
+    updateCurrentStockValues(
+        valueType: StockValueType.cashAllocatedToStock,
+        value: ((initialBuyQty * initialBuyPrice * k2) / k1).toString());
+  }
+
+  void _calculateStepSize() {
+    updateCurrentStockValues(
+        valueType: StockValueType.stepSize,
+        value: (((targetPrice - initialBuyPrice) * buySellQty) / initialBuyQty)
+            .toString());
+  }
+
+  void updateCurrentStockValues(
+      {required StockValueType valueType,
+      required String value,
+      int cursorOffset = 1}) {
+    switch (valueType) {
+      case StockValueType.initialBuyQty:
+        _stockAndLadderList[index].clpInitialBuyQuantity!.value =
+            TextEditingValue(
+          text: intToUnits(int.parse(value)),
+          selection: TextSelection.fromPosition(
+            TextPosition(offset: cursorOffset),
+          ),
+        );
+        break;
+      case StockValueType.cashAllocatedToStock:
+        _stockAndLadderList[index].clpCashAllocated!.value = TextEditingValue(
+          text: amountToInrFormat(double.parse(value)),
+          selection: TextSelection.fromPosition(
+            TextPosition(offset: cursorOffset),
+          ),
+        );
+        break;
+      case StockValueType.minimumPrice:
+        _stockAndLadderList[index].clpMinimumPrice!.value = TextEditingValue(
+          text: amountToInrFormat(double.parse(value)),
+          selection: TextSelection.fromPosition(
+            TextPosition(offset: cursorOffset),
+          ),
+        );
+        break;
+      case StockValueType.targetPrice:
+        _stockAndLadderList[index].clpTargetPrice!.value = TextEditingValue(
+          text: amountToInrFormat(double.parse(value)),
+          selection: TextSelection.fromPosition(
+            TextPosition(offset: cursorOffset),
+          ),
+        );
+        break;
+      case StockValueType.stepSize:
+        _stockAndLadderList[index].clpStepSize!.value = TextEditingValue(
+          text: amountToInrFormat(double.parse(value)),
+          selection: TextSelection.fromPosition(
+            TextPosition(offset: cursorOffset),
+          ),
+        );
+        break;
+      case StockValueType.buySellQty:
+        _stockAndLadderList[index].clpDefaultBuySellQuantity!.value =
+            TextEditingValue(
+          text: intToUnits(int.parse(value)),
+          selection: TextSelection.fromPosition(
+            TextPosition(offset: cursorOffset),
+          ),
+        );
+        break;
     }
   }
 
   double get k {
-    if (_index >= 0 && _stockAndLadderList.isNotEmpty) {
+    if (_index >= 0 &&
+        _stockAndLadderList.isNotEmpty &&
+        targetPrice > 0 &&
+        initialBuyPrice > 0) {
       return targetPrice / initialBuyPrice;
     }
     return 0;
@@ -254,14 +289,6 @@ class CreateLadderProvider extends ChangeNotifier {
   double get k2 {
     if (k > 0 && _stockAndLadderList.isNotEmpty) {
       return (2 * k - 1);
-    }
-    return 0;
-  }
-
-  int get clpInitialBuyQuantity {
-    if (_index >= 0 && _stockAndLadderList.isNotEmpty) {
-      double formulaResult = (cashAllocated / initialBuyPrice) * (k1 / k2);
-      return formulaResult.floor();
     }
     return 0;
   }
@@ -303,7 +330,6 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   void listenLtpOfStock() {
-    print('puncytre: ');
     final IO.Socket socket = SocketManager().socket;
     socket.emit(
       "tick",
@@ -313,7 +339,8 @@ class CreateLadderProvider extends ChangeNotifier {
       for (int i = 0; i < _stockAndLadderList.length; i++) {
         if (_stockAndLadderList[i].symSecurityCode == parsedId) {
           _stockAndLadderList[i].clpInitialPurchasePrice!.text =
-              (int.parse(socketData['stock_current_price']) / 100).toString();
+              amountToInrFormat(
+                  int.parse(socketData['stock_current_price']) / 100);
           break;
         }
         // print('jamun $i   ${_stockAndLadderList[i].symSecurityCode}');
