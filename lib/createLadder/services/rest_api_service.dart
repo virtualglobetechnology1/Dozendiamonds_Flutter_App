@@ -3,6 +3,7 @@ import 'package:dozen_diamond/ZB_accountInfoBar/models/get_account_details_respo
 import 'package:dozen_diamond/createLadder/constants/message_constant.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
+import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list_update_values_request.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list_update_values_response.dart';
 import 'package:dozen_diamond/createLadder/models/reset_creation_stock_list.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
@@ -12,7 +13,6 @@ import '../constants/http_api_constant.dart';
 import '../models/copy_ladder_request.dart';
 import '../models/copy_ladder_response.dart';
 import '../models/ladder_creation_parameter_values_request.dart';
-import '../models/ladder_creation_stock_list_update_values_request.dart';
 import '../models/ladder_creation_stock_list_with_parameters.dart';
 import '../models/ladder_details_request.dart';
 import '../models/ladder_details_response.dart';
