@@ -106,7 +106,9 @@ class CreateLadderProvider extends ChangeNotifier {
       value: stringTargetPrice,
       cursorOffset: cursorOffset,
     );
-
+    _calculateInitialBuyQty();
+    _calculateBuySellQty();
+    _calculateStepSize();
     notifyListeners();
   }
 
@@ -184,18 +186,19 @@ class CreateLadderProvider extends ChangeNotifier {
   void _calculateInitialBuyQty() {
     updateCurrentStockValues(
       valueType: StockValueType.initialBuyQty,
-      value: ((cashAllocated / initialBuyPrice * k2) * (k1 / k2))
-          .floor()
-          .toString(),
+      value: ((cashAllocated / initialBuyPrice) * (k1 / k2)).floor().toString(),
     );
   }
 
   void _calculateBuySellQty() {
+    int _calculatedBuySellQty =
+        ((stepSize * initialBuyQty) / (targetPrice - initialBuyPrice)).floor();
+    if (_calculatedBuySellQty <= 0) {
+      _calculatedBuySellQty = 1;
+    }
     updateCurrentStockValues(
         valueType: StockValueType.buySellQty,
-        value: ((stepSize * initialBuyQty) / (targetPrice - initialBuyPrice))
-            .floor()
-            .toString());
+        value: _calculatedBuySellQty.toString());
   }
 
   void _calculateCashAllocated() {
@@ -295,10 +298,17 @@ class CreateLadderProvider extends ChangeNotifier {
 
   String _targetPriceWarning = "";
   String _minimumPriceWarning = "";
-  String warningMessage = "";
+  String _stepSizeWarning = "";
+  String _cashAllocatedWarning = "";
+  String _initialBuyQtyWarning = "";
+  String _buySellQtyWarning = "";
 
   String get targetPriceWarning => _targetPriceWarning;
   String get minimumPriceWarning => _minimumPriceWarning;
+  String get stepSizeWarning => _stepSizeWarning;
+  String get cashAllocatedWarning => _cashAllocatedWarning;
+  String get initialBuyQtyWarning => _initialBuyQtyWarning;
+  String get buySellQtyWarning => _buySellQtyWarning;
 
   set updateTargetPriceWarning(String warningMessage) {
     _targetPriceWarning = warningMessage;
