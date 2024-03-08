@@ -253,7 +253,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       builder: (context) {
         return Consumer<ThemeProvider>(builder: (context, themeValue, child) {
           return AlertDialog(
+            backgroundColor: Color(0XFF121212),
             shape: RoundedRectangleBorder(
+              side: BorderSide(color: Colors.white),
               borderRadius: BorderRadius.circular(16.0),
             ),
             title: Row(
