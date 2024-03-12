@@ -121,8 +121,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                 return Center(
                                     child: CircularProgressIndicator());
                               }
-                              // print(
-                              //     "lets see the error ${value.}");
                               return Consumer<ThemeProvider>(
                                   builder: (context, themeValue, child) {
                                 return Column(
@@ -144,10 +142,29 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                           child: TextFormField(
                                             controller:
                                                 value.targetPriceController,
-                                            onChanged: (onChangeValue) {
+                                            onTap: () {
+                                              List<String> splittedValues =
+                                                  doublValueSplitterBydot(value
+                                                      .currentStockParameters
+                                                      .clpTargetPrice!
+                                                      .text);
                                               value.updateTargetPrice(
-                                                onChangeValue.replaceAll(
-                                                    ',', ''),
+                                                splittedValues[0],
+                                                splittedValues[1],
+                                                value
+                                                    .currentStockParameters
+                                                    .clpTargetPrice!
+                                                    .text
+                                                    .length,
+                                              );
+                                            },
+                                            onChanged: (onChangeValue) {
+                                              List<String> splittedValues =
+                                                  doublValueSplitterBydot(
+                                                      onChangeValue);
+                                              value.updateTargetPrice(
+                                                splittedValues[0],
+                                                splittedValues[1],
                                                 value.targetPriceController
                                                     .selection.baseOffset,
                                               );
@@ -169,8 +186,61 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                         ),
                                       ],
                                     ),
-                                    // or any other Widget you want to use when there's no warningMessage
-
+                                    SizedBox(height: 10),
+                                    Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Expanded(
+                                          flex: 2,
+                                          child: Text("Target Price Multiplier",
+                                              style: TextStyle(fontSize: 16)),
+                                        ),
+                                        // SizedBox(
+                                        //   width: 30,
+                                        // ),
+                                        Expanded(
+                                          flex: 1,
+                                          child: TextFormField(
+                                            controller: value
+                                                .targetPriceMultiplierController,
+                                            maxLength: 6,
+                                            onTap: () {
+                                              value.updateTargetPriceMultiplier(
+                                                value
+                                                    .currentStockParameters
+                                                    .targetPriceMultiplier!
+                                                    .text,
+                                                value
+                                                    .currentStockParameters
+                                                    .targetPriceMultiplier!
+                                                    .text
+                                                    .length,
+                                              );
+                                            },
+                                            onChanged: (onChangeValue) {
+                                              value.updateTargetPriceMultiplier(
+                                                onChangeValue,
+                                                value
+                                                    .targetPriceMultiplierController
+                                                    .selection
+                                                    .baseOffset,
+                                              );
+                                            },
+                                            decoration:
+                                                allocatedAmountFieldDecoration(
+                                              Icon(Icons.close,
+                                                  size: 14,
+                                                  color: themeValue.defaultTheme
+                                                      ? Colors.black
+                                                      : Colors.white),
+                                              themeValue.defaultTheme,
+                                            ),
+                                            keyboardType: TextInputType.number,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                     SizedBox(height: 10),
                                     Row(
                                       mainAxisAlignment:
@@ -226,10 +296,29 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                           child: TextFormField(
                                             controller:
                                                 value.minimumPriceController,
-                                            onChanged: (onChangedValue) {
+                                            onTap: () {
+                                              List<String> splittedValues =
+                                                  doublValueSplitterBydot(value
+                                                      .currentStockParameters
+                                                      .clpMinimumPrice!
+                                                      .text);
                                               value.updateMinimumPrice(
-                                                onChangedValue.replaceAll(
-                                                    ',', ''),
+                                                splittedValues[0],
+                                                splittedValues[1],
+                                                value
+                                                    .currentStockParameters
+                                                    .clpMinimumPrice!
+                                                    .text
+                                                    .length,
+                                              );
+                                            },
+                                            onChanged: (onChangedValue) {
+                                              List<String> splittedValues =
+                                                  doublValueSplitterBydot(
+                                                      onChangedValue);
+                                              value.updateMinimumPrice(
+                                                splittedValues[0],
+                                                splittedValues[1],
                                                 value.minimumPriceController
                                                     .selection.baseOffset,
                                               );

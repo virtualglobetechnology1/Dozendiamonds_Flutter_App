@@ -65,43 +65,6 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
     }
   }
 
-  Future<void> lossingProgressDialogBox(BuildContext context) async {
-    return showDialog<void>(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text("Warning", style: TextStyle(color: Colors.red)),
-          content: Text(
-            "All your progress will be lost. Are you sure?",
-          ),
-          actions: [
-            // Cancel Button
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop(); // Close the dialog
-              },
-              child: Text("Cancel"),
-            ),
-            // OK Button
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-                Navigator.of(context).pop();
-                // Navigator.of(context).pushReplacement(
-                //   MaterialPageRoute(
-                //     builder: (context) => SearchPage(
-                //         updateIndex: () {}, refreshProviderState: true),
-                //   ),
-                // ); // Close the dialog
-              },
-              child: Text("OK"),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   Widget _mainAppBarContent() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -118,13 +81,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
                       ),
                     ));
                   } else {
-                    if (widget.backWarning) {
-                      Future.delayed(Duration.zero, () {
-                        lossingProgressDialogBox(context);
-                      });
-                    } else {
-                      Navigator.pop(context);
-                    }
+                    Navigator.pop(context);
                   }
                 },
                 icon: const Icon(

@@ -30,11 +30,42 @@ String numToComma(dynamic price) {
   return formattedPrice;
 }
 
-String amountToInrFormat(double amount, {bool showSymbol = false}) {
+List<String> doublValueSplitterBydot(String inputString) {
+  List<String> splittedValues = [];
+  if (inputString.isNotEmpty) {
+    splittedValues.add(inputString.split('.')[0].replaceAll(',', ''));
+    if (inputString.indexOf('.') > 0) {
+      splittedValues.add(inputString.substring(
+          inputString.indexOf('.'),
+          inputString.length - inputString.indexOf('.') < 4
+              ? inputString.length
+              : inputString.indexOf('.') + 4));
+    } else {
+      splittedValues.add("");
+    }
+  } else {
+    splittedValues = ["", ""];
+  }
+  return splittedValues;
+}
+
+String amountStringSplittedFormatted(String? input) {
+  String formattedString = "";
+  formattedString = amountToInrFormat(
+    double.tryParse((input ?? "0.0").split('.')[0]) ?? 0.0,
+  );
+  if (input != null && input.split('.').length > 1) {
+    formattedString += '.' + input.split('.')[1];
+  }
+  return formattedString;
+}
+
+String amountToInrFormat(double amount,
+    {bool showSymbol = false, int decimalDigit = 0}) {
   return NumberFormat.currency(
     locale: 'en_IN',
     symbol: showSymbol ? "₹" : "",
-    // decimalDigits: 2,
+    decimalDigits: decimalDigit,
   ).format(amount);
 }
 
@@ -42,7 +73,7 @@ class NumberToCurrencyFormatter extends TextInputFormatter {
   String? amountToInrFormat(double? amount) {
     return amount == null
         ? null
-        : NumberFormat.currency(locale: 'en_IN', symbol: "", decimalDigits: 2)
+        : NumberFormat.currency(locale: 'en_IN', symbol: "", decimalDigits: 0)
             .format(amount);
   }
 
@@ -63,8 +94,7 @@ class NumberToCurrencyFormatter extends TextInputFormatter {
     } else {
       return TextEditingValue().copyWith(
         text: formattedAmount,
-        selection:
-            TextSelection.collapsed(offset: formattedAmount.indexOf('.') - 1),
+        selection: TextSelection.collapsed(offset: formattedAmount.length),
       );
     }
   }

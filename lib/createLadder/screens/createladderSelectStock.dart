@@ -4,6 +4,7 @@ import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_model.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
+import '../../global/services/stock_price_listener.dart';
 import '../models/copy_ladder_request.dart';
 import '../models/ladder_details_request.dart';
 import './createladder_step2.dart';
@@ -27,6 +28,7 @@ class CreateLadderSelectStock extends StatefulWidget {
 
 class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   CreateLadderProvider? stateProvider;
+  StockPriceListener? stockListenerProvider;
   RestApiService restApiService = RestApiService();
   TextStyle normalHead = TextStyle(
     fontSize: 20,
@@ -37,7 +39,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   void initState() {
     super.initState();
     stateProvider ??= Provider.of<CreateLadderProvider>(context, listen: false);
-
+    stockListenerProvider ??=
+        Provider.of<StockPriceListener>(context, listen: false);
     _getUserStockAndLadder();
     // _getLadderDetails();
   }
@@ -106,24 +109,14 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 clpStockId: stockAndLadderData.clpStockId,
                 isLadderCreated: stockAndLadderData.isLadderCreated,
                 clpTargetPrice: TextEditingController(
-                  text: amountToInrFormat(
-                    double.tryParse(
-                            stockAndLadderData.clpTargetPrice ?? "0.0") ??
-                        0.0,
-                  ),
-                ),
+                    text: amountStringSplittedFormatted(
+                        stockAndLadderData.clpTargetPrice)),
                 clpMinimumPrice: TextEditingController(
-                  text: amountToInrFormat(
-                    double.tryParse(
-                            stockAndLadderData.clpMinimumPrice ?? "0.0") ??
-                        0.0,
-                  ),
-                ),
+                    text: amountStringSplittedFormatted(
+                        stockAndLadderData.clpMinimumPrice)),
                 clpInitialPurchasePrice: TextEditingController(
-                    text: amountToInrFormat(double.tryParse(
-                            stockAndLadderData.clpInitialPurchasePrice ??
-                                "0.0") ??
-                        0.0)),
+                    text: amountStringSplittedFormatted(
+                        stockAndLadderData.clpInitialPurchasePrice)),
                 clpDefaultBuySellQuantity: TextEditingController(
                     text: intToUnits(
                         stockAndLadderData.clpDefaultBuySellQuantity!)),
@@ -131,17 +124,15 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                     text: intToUnits(
                         stockAndLadderData.clpInitialBuyQuantity ?? 0)),
                 clpCashAllocated: TextEditingController(
-                  text: amountToInrFormat(
-                    double.tryParse(
-                            stockAndLadderData.clpCashAllocated ?? "0.0") ??
-                        0.0,
-                  ),
+                  text: amountStringSplittedFormatted(
+                      stockAndLadderData.clpCashAllocated),
                 ),
                 clpStepSize: TextEditingController(
-                  text: amountToInrFormat(
-                    double.tryParse(stockAndLadderData.clpStepSize ?? "0.0") ??
-                        0.0,
-                  ),
+                  text: amountStringSplittedFormatted(
+                      stockAndLadderData.clpStepSize),
+                ),
+                targetPriceMultiplier: TextEditingController(
+                  text: "2",
                 ),
                 symSecurityCode: stockAndLadderData.symSecurityCode);
           }).toList();
@@ -178,7 +169,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           Text("${ladderDetails.ladStockName} - ${ladderDetails.ladLadderName}",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
           Text(
-              "Current Price: ${numToCurrency(double.parse(ladderDetails.ladInitialPurchasePrice ?? "0"))}",
+              "Current Price: ${numToCurrency(double.parse(ladderDetails.ladInitialPurchasePrice ?? "0"))}, real ${Provider.of<StockPriceListener>(context, listen: true).subscribedStockPrice}",
               style:
                   TextStyle(fontWeight: FontWeight.bold, color: Colors.blue)),
           SizedBox(height: 20),
@@ -245,8 +236,10 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     );
   }
 
-  Future<void> displayDialog(
-      BuildContext context, LadderDetailsRequest ladderDetailsRequest) async {
+  Future<void> displayDialog(BuildContext context,
+      LadderDetailsRequest ladderDetailsRequest, int? stockId) async {
+    stockListenerProvider!.updateStockSubscribedId = stockId;
+    stockListenerProvider!.listenLtpOfStock();
     await _getLadderDetails(ladderDetailsRequest);
     return showDialog(
       context: context,
@@ -355,10 +348,12 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                             ElevatedButton(
                               onPressed: () {
                                 displayDialog(
-                                    context,
-                                    LadderDetailsRequest(
-                                        ladId: stockLadderProvData
-                                            .stockLadders?[i].ladId));
+                                  context,
+                                  LadderDetailsRequest(
+                                      ladId: stockLadderProvData
+                                          .stockLadders?[i].ladId),
+                                  stockLadderProvData.symSecurityCode,
+                                );
                                 // Navigator.of(context).push(MaterialPageRoute(
                                 //     builder: (context) => DisplayDialog()));
                               },
@@ -582,7 +577,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             CustomHomePageAppBar(
               leadingAction: () {},
               backButton: true,
-              backWarning: true,
               // reset: true,
             ),
           ],

@@ -11,6 +11,7 @@ import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import '../../AB_ladder/widgets/edit_recommended_dialog1.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../global/functions/num_formatting.dart';
 import '../models/ladder_creation_stock_list_update_values_request.dart';
 import '../stateManagement/create_ladder_provider.dart';
 
@@ -241,12 +242,32 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                     child: TextFormField(
                                                       controller: value
                                                           .stepSizeController,
+                                                      onTap: () {
+                                                        List<String>
+                                                            splittedValues =
+                                                            doublValueSplitterBydot(value
+                                                                .currentStockParameters
+                                                                .clpStepSize!
+                                                                .text);
+                                                        value.updateStepSize(
+                                                          splittedValues[0],
+                                                          splittedValues[1],
+                                                          value
+                                                              .currentStockParameters
+                                                              .clpStepSize!
+                                                              .text
+                                                              .length,
+                                                        );
+                                                      },
                                                       onChanged:
                                                           (inputStepSize) {
+                                                        List<String>
+                                                            splittedValues =
+                                                            doublValueSplitterBydot(
+                                                                inputStepSize);
                                                         value.updateStepSize(
-                                                          inputStepSize
-                                                              .replaceAll(
-                                                                  ',', ''),
+                                                          splittedValues[0],
+                                                          splittedValues[1],
                                                           value
                                                               .stepSizeController
                                                               .selection

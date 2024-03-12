@@ -146,18 +146,42 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                   child: TextFormField(
                                                     controller: value
                                                         .cashAllocatedController,
+                                                    onTap: () {
+                                                      List<String>
+                                                          splittedValues =
+                                                          doublValueSplitterBydot(value
+                                                              .currentStockParameters
+                                                              .clpCashAllocated!
+                                                              .text);
+                                                      value.updateCashAllocated(
+                                                        splittedValues[0],
+                                                        splittedValues[1],
+                                                        value
+                                                            .currentStockParameters
+                                                            .clpCashAllocated!
+                                                            .text
+                                                            .length,
+                                                      );
+                                                    },
                                                     onChanged:
                                                         (inputCashAllocated) {
+                                                      List<String>
+                                                          splittedValues =
+                                                          doublValueSplitterBydot(
+                                                              inputCashAllocated);
+
                                                       value.updateCashAllocated(
-                                                        inputCashAllocated
-                                                            .replaceAll(
-                                                                ',', ''),
+                                                        splittedValues[0],
+                                                        splittedValues[1],
                                                         value
                                                             .cashAllocatedController
                                                             .selection
                                                             .baseOffset,
                                                       );
                                                     },
+                                                    inputFormatters: [
+                                                      // NumberToCurrencyFormatter()
+                                                    ],
                                                     decoration:
                                                         allocatedAmountFieldDecoration(
                                                             Icon(

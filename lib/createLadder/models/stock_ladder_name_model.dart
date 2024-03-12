@@ -14,24 +14,27 @@ class StockLadderNameModel {
   TextEditingController? clpInitialBuyQuantity;
   TextEditingController? clpCashAllocated;
   TextEditingController? clpStepSize;
+  TextEditingController? targetPriceMultiplier;
   int? ladId;
   int? symSecurityCode;
 
-  StockLadderNameModel(
-      {required this.clpStockName,
-      required this.stockLadders,
-      required this.clpId,
-      required this.clpStockId,
-      required this.isLadderCreated,
-      required this.clpTargetPrice,
-      required this.clpMinimumPrice,
-      required this.clpInitialPurchasePrice,
-      required this.clpDefaultBuySellQuantity,
-      required this.clpInitialBuyQuantity,
-      required this.clpCashAllocated,
-      required this.clpStepSize,
-      required this.symSecurityCode,
-      this.ladId});
+  StockLadderNameModel({
+    required this.clpStockName,
+    required this.stockLadders,
+    required this.clpId,
+    required this.clpStockId,
+    required this.isLadderCreated,
+    required this.clpTargetPrice,
+    required this.clpMinimumPrice,
+    required this.clpInitialPurchasePrice,
+    required this.clpDefaultBuySellQuantity,
+    required this.clpInitialBuyQuantity,
+    required this.clpCashAllocated,
+    required this.clpStepSize,
+    required this.symSecurityCode,
+    required this.targetPriceMultiplier,
+    this.ladId,
+  });
 }
 
 

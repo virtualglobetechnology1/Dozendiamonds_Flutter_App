@@ -32,19 +32,19 @@ class SocketManager {
       },
     );
     _socket.on('reconnect', (data) {
-      print('raju ranginla');
+      print('Reconnect');
       socket.emit('tick', () {});
     });
     _socket.onReconnect((data) {
-      print('raju ranginla');
+      print('On Reconnect');
       socket.emit('tick', () {});
     });
     _socket.onReconnectAttempt((data) {
-      print('raju ranginla');
+      print('On Reconnect Attempt');
       socket.emit('tick', () {});
     });
     _socket.onReconnecting((data) {
-      print('raju ranginla');
+      print('On Reconnecting');
       socket.emit('tick', () {});
     });
   }

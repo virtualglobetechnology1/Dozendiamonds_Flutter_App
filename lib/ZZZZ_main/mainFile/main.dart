@@ -11,6 +11,7 @@ import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
 import '../../ZI_search/stateManagement/socketProvider.dart';
 import '../../ZZZZY_tradingMainPage/stateManagement/global_state_provider.dart';
 import '../../createLadder/stateManagement/create_ladder_provider.dart';
+import '../../global/services/stock_price_listener.dart';
 import '../../login/screens/login_page.dart';
 import 'dart:io';
 
@@ -59,6 +60,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
         ChangeNotifierProvider.value(value: GLobalStateProvider()),
         ChangeNotifierProvider.value(value: CreateLadderProvider()),
+        ChangeNotifierProvider.value(value: StockPriceListener()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

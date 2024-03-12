@@ -9,6 +9,8 @@ import 'package:dozen_diamond/createLadder/models/reset_creation_stock_list.dart
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../Reusableconstantservices/notknown/app_modules.dart';
+import '../../authentication/services/authentication_rest_api_service.dart';
 import '../constants/http_api_constant.dart';
 import '../models/copy_ladder_request.dart';
 import '../models/copy_ladder_response.dart';
@@ -18,37 +20,15 @@ import '../models/ladder_details_request.dart';
 import '../models/ladder_details_response.dart';
 
 class RestApiService {
-  static const baseUrl = HttpApiConstant.baseUrl;
-  static const baseUrl1 = HttpApiConstant.baseUrl1;
-  static const baseUrl2 = HttpApiConstant.baseUrl2;
-  MessageConstant constMessage = MessageConstant();
+  AuthenticationRestApiService authentication = AuthenticationRestApiService();
+  AppModule appModule = AppModule();
+  static const baseUrl = ApiConstant.baseUrl;
+  static const baseUrl1 = ApiConstant.baseUrl1;
+  static const baseUrl2 = ApiConstant.baseUrl2;
 
-  Future<String> _generateToken() async {
-    try {
-      var accessToken = "";
-      var url = Uri.parse('${baseUrl}generateToken/');
-      var payload = json.encode({
-        "clientID": HttpApiConstant.clientID,
-        "secretKey": HttpApiConstant.secretKey,
-      });
-      var response = await http.post(
-        url,
-        body: payload,
-        headers: {
-          "Content-Type": "application/json",
-        },
-      );
-      if (response.statusCode == 200) {
-        dynamic apiResponse = jsonDecode(response.body);
-        if (apiResponse["status"] == true) {
-          accessToken = apiResponse["token"];
-        }
-      }
-      return accessToken;
-    } catch (e) {
-      return "";
-    }
-  }
+  Future<String> get _generateToken => authentication.generateToken();
+  Future<int> get _getUserID => authentication.getUserID();
+  MessageConstant constMessage = MessageConstant();
 
   Future<int> getUserID() async {
     final pref = await SharedPreferences.getInstance();
@@ -59,7 +39,7 @@ class RestApiService {
   Future<LadderCreationStockListWithParameters?>
       getUserStockAndLadderWithParameters() async {
     try {
-      var accessToken = await _generateToken();
+      var accessToken = await _generateToken;
       if (accessToken.isEmpty) {
         throw Exception(constMessage.genericError);
       } else {
@@ -84,7 +64,7 @@ class RestApiService {
   Future<LadderCreationStockList?> deleteUserStockFromCreationStockList(
       int? userClpID) async {
     try {
-      var accessToken = await _generateToken();
+      var accessToken = await _generateToken;
       if (accessToken.isEmpty) {
         throw Exception(constMessage.genericError);
       } else {
@@ -107,7 +87,7 @@ class RestApiService {
 
   Future<ResetCreationStockList> resetCreationStockList() async {
     try {
-      var accessToken = await _generateToken();
+      var accessToken = await _generateToken;
       if (accessToken.isEmpty) {
         throw Exception(constMessage.genericError);
       } else {
@@ -133,7 +113,7 @@ class RestApiService {
           LadderCreationStockListUpdateValuesRequest
               ladderCreationStockListUpdateValuesRequest) async {
     try {
-      var accessToken = await _generateToken();
+      var accessToken = await _generateToken;
       if (accessToken.isEmpty) {
         throw Exception(constMessage.genericError);
       } else {
@@ -165,7 +145,7 @@ class RestApiService {
       LadderCreationParameterValuesRequest
           ladderCreationParameterValuesRequest) async {
     try {
-      var accessToken = await _generateToken();
+      var accessToken = await _generateToken;
       if (accessToken.isEmpty) {
         throw Exception(constMessage.genericError);
       } else {
@@ -195,7 +175,7 @@ class RestApiService {
 
   Future<GetUserAccountDetailsResponse?> getUserAccountDetails() async {
     try {
-      var accessToken = await _generateToken();
+      var accessToken = await _generateToken;
       if (accessToken.isEmpty) {
         throw Exception(constMessage.genericError);
       } else {
@@ -221,7 +201,7 @@ class RestApiService {
   Future<LadderDetailsResponse> getLadderDetails(
       LadderDetailsRequest ladderDetailsRequest) async {
     try {
-      var accessToken = await _generateToken();
+      var accessToken = await _generateToken;
       if (accessToken.isEmpty) {
         throw "Error occured in accessing the Token";
       } else {
@@ -243,7 +223,7 @@ class RestApiService {
   Future<CopyLadderResponse> copyLadderParameters(
       CopyLadderRequest copyLadderRequest) async {
     try {
-      var accessToken = await _generateToken();
+      var accessToken = await _generateToken;
       if (accessToken.isEmpty) {
         throw "error in generating a Token";
       } else {
@@ -273,7 +253,7 @@ class RestApiService {
 //   R request,
 // ) async {
 //   try {
-//     var accessToken = await _generateToken();
+//     var accessToken = await _generateToken;
 //     print("accessToken: $accessToken");
 //     if (accessToken.isEmpty) {
 //       return DefaultResponse(
