@@ -1,0 +1,92 @@
+import 'package:flutter/material.dart';
+
+const appTextStyleDark =
+    TextStyle(color: Colors.white, fontFamily: "Roboto_Condensed");
+
+const appTextStyleLight =
+    TextStyle(color: const Color(0xFF15181F), fontFamily: "Roboto_Condensed");
+
+class ThemeManager {
+  ThemeData defaultThemeData = ThemeData(
+    scaffoldBackgroundColor: const Color(0xFFF6F1EE),
+    inputDecorationTheme: InputDecorationTheme(
+      border: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Colors.black,
+        ),
+      ),
+    ),
+    textTheme: TextTheme(
+      displayLarge: appTextStyleLight,
+      displayMedium: appTextStyleLight,
+      displaySmall: appTextStyleLight,
+      headlineLarge: appTextStyleLight,
+      headlineMedium: appTextStyleLight,
+      headlineSmall: appTextStyleLight,
+      titleLarge: appTextStyleLight,
+      titleMedium: appTextStyleLight,
+      titleSmall: appTextStyleLight,
+      bodyLarge: appTextStyleLight,
+      bodyMedium: appTextStyleLight,
+      bodySmall: appTextStyleLight,
+      labelLarge: appTextStyleLight,
+      labelMedium: appTextStyleLight,
+      labelSmall: appTextStyleLight,
+    ),
+    dialogBackgroundColor: Colors.white,
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: Color.fromARGB(255, 246, 244, 243),
+      selectedItemColor: Colors.black,
+      unselectedItemColor: Colors.black.withOpacity(.60),
+    ),
+    listTileTheme: ListTileThemeData(
+        leadingAndTrailingTextStyle: TextStyle(color: Colors.black)),
+    iconTheme: IconThemeData(color: Colors.black),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ButtonStyle(
+            backgroundColor: MaterialStateProperty.all(Color(0xFFED7D31)))),
+    primarySwatch: Colors.blue,
+    visualDensity: VisualDensity.adaptivePlatformDensity,
+  );
+  ThemeData darkThemeData = ThemeData(
+    scaffoldBackgroundColor: const Color(0xFF15181F),
+    inputDecorationTheme: InputDecorationTheme(
+      border: OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Colors.black,
+        ),
+      ),
+    ),
+    textTheme: TextTheme(
+      displayLarge: appTextStyleDark,
+      displayMedium: appTextStyleDark,
+      displaySmall: appTextStyleDark,
+      headlineLarge: appTextStyleDark,
+      headlineMedium: appTextStyleDark,
+      headlineSmall: appTextStyleDark,
+      titleLarge: appTextStyleDark,
+      titleMedium: appTextStyleDark,
+      titleSmall: appTextStyleDark,
+      bodyLarge: appTextStyleDark,
+      bodyMedium: appTextStyleDark,
+      bodySmall: appTextStyleDark,
+      labelLarge: appTextStyleDark,
+      labelMedium: appTextStyleDark,
+      labelSmall: appTextStyleDark,
+    ),
+    dialogBackgroundColor: Colors.black,
+    iconTheme: IconThemeData(color: Colors.white),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: Color(0xFF15181F),
+      selectedItemColor: Colors.white,
+      unselectedItemColor: Colors.white.withOpacity(.60),
+    ),
+    listTileTheme: ListTileThemeData(
+        leadingAndTrailingTextStyle: TextStyle(color: Colors.white)),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ButtonStyle(
+            backgroundColor: MaterialStateProperty.all(Colors.blue))),
+    primarySwatch: Colors.blue,
+    visualDensity: VisualDensity.adaptivePlatformDensity,
+  );
+}

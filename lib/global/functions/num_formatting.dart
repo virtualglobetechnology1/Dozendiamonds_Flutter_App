@@ -1,0 +1,101 @@
+import 'package:intl/intl.dart';
+import 'package:flutter/services.dart';
+
+String numToCurrency(dynamic price) {
+  return NumberFormat.currency(locale: 'HI', symbol: '₹').format(price);
+}
+
+String? formatUtcToLocalDate(String? utcTime) {
+  DateTime unFormatedUtcTime =
+      new DateFormat("dd/MM/yyyy").parse(utcTime!, true);
+  DateTime formatedUtcTime = DateTime.parse(unFormatedUtcTime.toString());
+  DateFormat outputFormat = DateFormat('dd-MM-yy');
+
+  String localTime =
+      outputFormat.format(formatedUtcTime.toLocal()); // UTC to local time
+  return localTime;
+}
+
+String intToUnits(int units) {
+  return NumberFormat('##,##,##,###').format(units);
+}
+
+String numToComma(dynamic price) {
+  String formattedPrice =
+      NumberFormat.currency(locale: 'HI', symbol: ' ').format(price);
+
+  // Remove decimal point and trailing zeros after the decimal point
+  formattedPrice = formattedPrice.replaceAll(RegExp(r"(\.0+)?"), "");
+
+  return formattedPrice;
+}
+
+List<String> doublValueSplitterBydot(String inputString) {
+  List<String> splittedValues = [];
+  if (inputString.isNotEmpty) {
+    splittedValues.add(inputString.split('.')[0].replaceAll(',', ''));
+    if (inputString.indexOf('.') > 0) {
+      splittedValues.add(inputString.substring(
+          inputString.indexOf('.'),
+          inputString.length - inputString.indexOf('.') < 4
+              ? inputString.length
+              : inputString.indexOf('.') + 4));
+    } else {
+      splittedValues.add("");
+    }
+  } else {
+    splittedValues = ["", ""];
+  }
+  return splittedValues;
+}
+
+String amountStringSplittedFormatted(String? input) {
+  String formattedString = "";
+  formattedString = amountToInrFormat(
+    double.tryParse((input ?? "0.0").split('.')[0]) ?? 0.0,
+  );
+  if (input != null && input.split('.').length > 1) {
+    formattedString += '.' + input.split('.')[1];
+  }
+  return formattedString;
+}
+
+String amountToInrFormat(double amount,
+    {bool showSymbol = false, int decimalDigit = 0}) {
+  return NumberFormat.currency(
+    locale: 'en_IN',
+    symbol: showSymbol ? "₹" : "",
+    decimalDigits: decimalDigit,
+  ).format(amount);
+}
+
+class NumberToCurrencyFormatter extends TextInputFormatter {
+  String? amountToInrFormat(double? amount) {
+    return amount == null
+        ? null
+        : NumberFormat.currency(locale: 'en_IN', symbol: "", decimalDigits: 0)
+            .format(amount);
+  }
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    if (newValue.text == '') {
+      return TextEditingValue()
+          .copyWith(text: "", selection: TextSelection.collapsed(offset: 0));
+    }
+    String? formattedAmount = "";
+    formattedAmount =
+        amountToInrFormat(double.tryParse(newValue.text.replaceAll(',', '')));
+    if (formattedAmount == null) {
+      return oldValue;
+    } else {
+      return TextEditingValue().copyWith(
+        text: formattedAmount,
+        selection: TextSelection.collapsed(offset: formattedAmount.length),
+      );
+    }
+  }
+}

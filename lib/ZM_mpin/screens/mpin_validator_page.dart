@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
@@ -48,7 +49,8 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => WelcomeScreen(),
+            builder: (context) =>
+                SearchPage(refreshProviderState: true, updateIndex: () {}),
           ),
         );
         // Navigator.pushReplacement(
@@ -262,7 +264,10 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
                                   Navigator.pushReplacement(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => WelcomeScreen(),
+                                      builder: (context) => SearchPage(
+                                        updateIndex: () {},
+                                        refreshProviderState: true,
+                                      ),
                                     ),
                                   );
                                 }

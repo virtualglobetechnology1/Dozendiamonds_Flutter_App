@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'dart:io';
 
+import '../../ZI_Search/stateManagement/dataProvider.dart';
+import '../../ZI_Search/stateManagement/socketProvider.dart';
 import '../../global/stateManagement/app_details_provider.dart';
 import '../screens/login_page.dart';
 
@@ -46,6 +48,12 @@ class _LoginMainState extends State<LoginMain> {
       providers: [
         ChangeNotifierProvider.value(
           value: AppDetailsProvider(),
+        ),
+        ChangeNotifierProvider.value(
+          value: SocketProvider(),
+        ),
+        ChangeNotifierProvider.value(
+          value: DataProvider(),
         )
       ],
       child: MaterialApp(
