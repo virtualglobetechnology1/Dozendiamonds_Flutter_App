@@ -2,7 +2,6 @@ import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
-import '../../global/screens/welcome_screen.dart';
 import '../../global/stateManagement/app_details_provider.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../ZM_mpin/models/get_validate_mpin_request.dart';

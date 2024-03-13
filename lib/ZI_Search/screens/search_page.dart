@@ -2,6 +2,9 @@
 // import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 // import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
 
+import 'package:dozen_diamond/ZI_Search/screens/selected_stock_page.dart';
+
+import '../../global/stateManagement/app_details_provider.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../ZI_search/screens/stock_by_sector_page.dart';
@@ -18,7 +21,7 @@ import '../models/get_user_stock_draft_request.dart';
 import '../models/get_user_stock_draft_response.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
 // import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
-// import '../../DD_navigation/widgets/nav_drawer.dart';
+import '../../DD_navigation/widgets/nav_drawer.dart';
 import '../models/add_user_stocks_draft_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
 import '../services/search_rest_api_service.dart';
@@ -240,7 +243,7 @@ class _SearchPageState extends State<SearchPage> {
                               style: TextStyle(
                                   color: e != 'Select stocks by sector'
                                       ? Colors.grey
-                                      : Colors.black,
+                                      : Colors.white,
                                   // color: value.defaultTheme
                                   //     ? e != 'Select stocks by sector'
                                   //         ? Colors.grey
@@ -523,16 +526,16 @@ class _SearchPageState extends State<SearchPage> {
       if (value!.status!) {
         getSelectedStockList();
         // appBarProvider!.fetchUserAccountDetails();
-        _socketProviderWithoutListener!.updateSelectedStock(index, false);
       } else {
-        showDialog(
-            context: context,
-            builder: (context) {
-              return SelectedStockWarningDialog(
-                warningMessage: value.message!,
-              );
-            });
+        // showDialog(
+        //     context: context,
+        //     builder: (context) {
+        //       return SelectedStockWarningDialog(
+        //         warningMessage: value.message!,
+        //       );
+        //     });
       }
+      _socketProviderWithoutListener!.updateSelectedStock(index, false);
     });
     // setState(() {
     //   isLoading = false;
@@ -643,17 +646,24 @@ class _SearchPageState extends State<SearchPage> {
     ))
         .then((value) {
       if (value!.status!) {
-        getSelectedStockList();
         // appBarProvider!.fetchUserAccountDetails();
+        // getSelectedStockList();
       } else {
-        showDialog(
-            context: context,
-            builder: (context) {
-              return SelectedStockWarningDialog(
-                warningMessage: value.message!,
-                ladderName: value.data?.ladders,
-              );
-            });
+        for (int i = 0; i < _selectedStockList.length; i++) {
+          if (_selectedStockList[i].symId == symId) {
+            _selectedStockList.removeAt(i);
+            _updateState();
+            break;
+          }
+        }
+        // showDialog(
+        //     context: context,
+        //     builder: (context) {
+        //       return SelectedStockWarningDialog(
+        //         warningMessage: value.message!,
+        //         ladderName: value.data?.ladders,
+        //       );
+        //     });
       }
     });
   }
@@ -707,6 +717,43 @@ class _SearchPageState extends State<SearchPage> {
     }).toList();
   }
 
+  Widget customAppBar() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        IconButton(
+          onPressed: () {
+            _triggerDrawer();
+          },
+          icon: Icon(Icons.menu),
+          color: Colors.white,
+        ),
+        Text(
+          'Search Stocks',
+          style: TextStyle(fontSize: 18),
+        ),
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              "lib/global/assets/logos/dozendiamond_logo.jpeg",
+              height: 40,
+            ),
+            Consumer<AppDetailsProvider>(
+              builder: (context, value, child) {
+                return Container(
+                    margin: EdgeInsets.only(right: 0, top: 5),
+                    child: Text(
+                      "v ${value.packageInfo.version}",
+                    ));
+              },
+            )
+          ],
+        )
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -718,21 +765,23 @@ class _SearchPageState extends State<SearchPage> {
       //   backgroundColor: const Color(0xFF15181F),
       //   centerTitle: true,
       //   title: const Text("Search Stocks"),
-      //   leading: IconButton(
-      //     icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
-      //     onPressed: () {
-      //       Navigator.of(context).pop(true);
-      //     },
-      //   ),
+      //   // leading: IconButton(
+      //   //   icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
+      //   //   onPressed: () {
+      //   //     Navigator.of(context).pop(true);
+      //   //   },
+      //   // ),
+      //   actions: [],
       // ),
-      // drawer: const NavigationDrawerWidget(),
+      drawer: const NavigationDrawerWidget(),
       body: SafeArea(
         child: Stack(
           children: [
             Column(
               children: [
                 SizedBox(
-                  height: AppBar().preferredSize.height * 0.5,
+                  height: AppBar().preferredSize.height * 1.5,
+                  child: customAppBar(),
                 ),
                 Row(
                   children: [
@@ -1031,16 +1080,9 @@ class _SearchPageState extends State<SearchPage> {
                         alignment: Alignment.centerLeft,
                         child: ElevatedButton(
                             onPressed: () async {
-                              _resetCreationStockList();
-                              // Navigator.of(context).push(MaterialPageRoute(
-                              //   builder: (context) => CreateLadderSelectStock(),
-                              //   // BottomNavigationbar(
-                              //   //   enableBackButton: false,
-                              //   //   enableMenuButton: true,
-                              //   //   switchIndex: 1,
-                              //   // ),
-                              // ));
-                              // Navigator.of(context).pop();
+                              Navigator.of(context).push(MaterialPageRoute(
+                                builder: (context) => SelectedStockPage(),
+                              ));
                             },
                             style: ElevatedButton.styleFrom(
                                 padding: EdgeInsets.zero),
