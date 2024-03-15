@@ -774,9 +774,7 @@ class _SearchPageState extends State<SearchPage> {
                               border: InputBorder.none,
                               prefixIcon: Padding(
                                 padding: EdgeInsets.all(5.0),
-                                child: Icon(
-                                  Icons.search,
-                                ),
+                                child: Icon(Icons.search, color: Colors.white),
                               ),
                             ),
                             style: kBodyText,
@@ -813,6 +811,7 @@ class _SearchPageState extends State<SearchPage> {
                               "lib/global/assets/icons/filter.png",
                               height: 22,
                               width: 22,
+                              color: Colors.white,
                             ),
                             const SizedBox(
                               width: 5,
