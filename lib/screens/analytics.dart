@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dozen_diamond/Provider/api_data_provider.dart';
 import 'package:dozen_diamond/helpers/responsive_widget.dart';
 import 'package:dozen_diamond/models/api_models/actual_vs_computed_alpha_request.dart';
@@ -27,6 +29,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:package_info_plus/package_info_plus.dart';
+
 import '../models/analysis_type.dart';
 import '../models/api_models/alpha_gain_analysis_response.dart' as AlphaGain;
 import '../models/api_models/settled_trade_table_response.dart'
@@ -47,6 +51,7 @@ class Analytics extends StatefulWidget {
 }
 
 class _AnalyticsState extends State<Analytics> {
+  String _appVersion = "";
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -175,8 +180,22 @@ class _AnalyticsState extends State<Analytics> {
         _selectedAnalysisType!.itemId == 6) {
       warningMessage = "Please select duration";
     }
+    _loadVersion();
     getSelectedAnalysisData();
     // getSelectedStockList();
+  }
+
+  Future<void> _loadVersion() async {
+    try {
+      PackageInfo packageInfo = await PackageInfo.fromPlatform();
+      String version = packageInfo.version;
+      print("these is your app's version: $version");
+      setState(() {
+        _appVersion = version;
+      });
+    } catch (e) {
+      print("Error loading version: $e");
+    }
   }
 
   void getSelectedAnalysisData() {
@@ -2719,13 +2738,13 @@ class _AnalyticsState extends State<Analytics> {
                 children: [
                   Container(
                     child: Image.asset(
-                      "lib/assets/logos/dozendiamond_logo.png",
+                      "lib/assets/logos/dozendiamond_logo.jpeg",
                       fit: BoxFit.contain,
                       height: MediaQuery.of(context).size.height * 0.06,
                       width: MediaQuery.of(context).size.width * 0.35,
                     ),
                   ),
-                  Text("1.0.0", style: TextStyle(color: Colors.white)),
+                  Text(_appVersion, style: TextStyle(color: Colors.white)),
                 ],
               ),
               IconButton(
