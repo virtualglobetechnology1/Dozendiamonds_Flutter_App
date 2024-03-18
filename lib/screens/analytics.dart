@@ -2715,13 +2715,18 @@ class _AnalyticsState extends State<Analytics> {
           ),
           Row(
             children: [
-              Container(
-                child: Image.asset(
-                  "lib/assets/logos/dozendiamond_logo.png",
-                  fit: BoxFit.contain,
-                  height: MediaQuery.of(context).size.height * 0.06,
-                  width: MediaQuery.of(context).size.width * 0.35,
-                ),
+              Column(
+                children: [
+                  Container(
+                    child: Image.asset(
+                      "lib/assets/logos/dozendiamond_logo.png",
+                      fit: BoxFit.contain,
+                      height: MediaQuery.of(context).size.height * 0.06,
+                      width: MediaQuery.of(context).size.width * 0.35,
+                    ),
+                  ),
+                  Text("1.0.0", style: TextStyle(color: Colors.white)),
+                ],
               ),
               IconButton(
                 icon: FaIcon(
@@ -2751,7 +2756,7 @@ class _AnalyticsState extends State<Analytics> {
           children: [
             _mainHeaderLg(),
             Container(
-                height: MediaQuery.of(context).size.height * 0.82,
+                height: MediaQuery.of(context).size.height * 1,
                 child: Column(
                   children: [
                     if (_mainSelectedTypeOfAnalytic.itemId == 0)
