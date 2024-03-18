@@ -220,11 +220,7 @@ class ApiDataProvider {
         return LoginUserResponse.fromJson(apiResponse);
       }
     } catch (e) {
-      print("hello world$e");
-      return LoginUserResponse(
-        data: [],
-        message: e.toString(),
-      );
+      throw "Here is your error $e";
     }
   }
 
