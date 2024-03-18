@@ -88,6 +88,8 @@ class _MainPageState extends State<MainPage>
   List<String> activeLadderTickers = ["Select ticker"];
   String? selectedTickerSimulation;
 
+  bool singleActiveLadderStatus = false;
+
   bool activeLadderListLoading = true;
 
   Timer? simulationTimmer;
@@ -134,8 +136,12 @@ class _MainPageState extends State<MainPage>
       },
     );
     customInitState();
+    getSingleActiveLadderStatus();
   }
 
+// deactive all the ladders write an api for that Request body stockId, response Status and Message.
+// Get the SingleActiveLadderStatus for an stock ladder in the user's ladders tab. Get Method.
+// Delete the stock from selection stock List, Active ladders
   Future<void> getSingleActiveLadderStatus() async {
     final startTradingResponse = await TradeMainRestApiService().startTrading(
       StartTradingRequest(
@@ -146,10 +152,18 @@ class _MainPageState extends State<MainPage>
     if (startTradingResponse != null) {
       if (mounted) {
         setState(() {
-          singleActiveLadder = startTradingResponse.status!;
-          print("StatusLadder: $singleActiveLadder");
+          singleActiveLadderStatus = startTradingResponse.status ?? false;
         });
       }
+      // if (mounted) {
+
+      //   // setState(() {
+      //   //   singleActiveLadder = startTradingResponse.status!;
+      //   //   print("StatusLadder: $singleActiveLadder");
+      //   // });
+      // }
+    } else {
+      singleActiveLadderStatus = false;
     }
   }
 
@@ -1022,57 +1036,107 @@ class _MainPageState extends State<MainPage>
                                             )
                                           : !singleLadderExist
                                               ? const SizedBox()
-                                              : ElevatedButton(
-                                                  onPressed: () {
-                                                    setState(() {
-                                                      globalStateProvider
-                                                          ?.updateTradingStatus(
-                                                              null);
-                                                    });
-                                                    TradeMainRestApiService()
-                                                        .startTrading(
-                                                      StartTradingRequest(
-                                                        actTradingStatus: true,
+                                              : singleActiveLadderStatus
+                                                  ? ElevatedButton(
+                                                      onPressed: () {
+                                                        // setState(() {
+                                                        //   globalStateProvider
+                                                        //       ?.updateTradingStatus(
+                                                        //           null);
+                                                        // });
+                                                        // TradeMainRestApiService()
+                                                        //     .startTrading(
+                                                        //   StartTradingRequest(
+                                                        //     actTradingStatus:
+                                                        //         true,
+                                                        //   ),
+                                                        // )
+                                                        //     .then((res) {
+                                                        //   print(
+                                                        //       "these is your response when clicking on start trading ${res!.data}");
+                                                        //   Navigator.of(context)
+                                                        //       .pushReplacement(
+                                                        //           MaterialPageRoute(
+                                                        //     builder: (context) {
+                                                        //       return BottomNavigationbar(
+                                                        //         enableBackButton:
+                                                        //             false,
+                                                        //         enableMenuButton:
+                                                        //             true,
+                                                        //         switchIndex: 3,
+                                                        //         goToIndex:
+                                                        //             _tabController
+                                                        //                 .index,
+                                                        //       );
+                                                        //     },
+                                                        //   ));
+                                                        //   setState(() {
+                                                        //     // _tabController.index = 3;
+                                                        //     globalStateProvider
+                                                        //         ?.updateSimulationVisibility(
+                                                        //             true);
+                                                        //   });
+                                                        //   if (res?.status ==
+                                                        //       false) {
+                                                        //     // locking the botton here.
+                                                        //   } else {
+                                                        //     getTradingStatus();
+                                                        //   }
+                                                        // });
+                                                      },
+                                                      child: const Text(
+                                                        "Start Trading",
+                                                        textAlign:
+                                                            TextAlign.center,
                                                       ),
                                                     )
-                                                        .then((res) {
-                                                      Navigator.of(context)
-                                                          .pushReplacement(
-                                                              MaterialPageRoute(
-                                                        builder: (context) {
-                                                          return BottomNavigationbar(
-                                                            enableBackButton:
-                                                                false,
-                                                            enableMenuButton:
-                                                                true,
-                                                            switchIndex: 3,
-                                                            goToIndex:
-                                                                _tabController
-                                                                    .index,
-                                                          );
-                                                        },
-                                                      ));
-                                                      setState(() {
-                                                        // _tabController.index = 3;
-                                                        globalStateProvider
-                                                            ?.updateSimulationVisibility(
-                                                                true);
-                                                      });
-                                                      if (res?.status ==
-                                                          false) {
-                                                        tradingStatusDialog(
-                                                            res?.msg ?? "");
-                                                        getTradingStatus();
-                                                      } else {
-                                                        getTradingStatus();
-                                                      }
-                                                    });
-                                                  },
-                                                  child: const Text(
-                                                    "Start Trading",
-                                                    textAlign: TextAlign.center,
-                                                  ),
-                                                ),
+                                                  : Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        ElevatedButton(
+                                                            style: ButtonStyle(
+                                                                backgroundColor:
+                                                                    MaterialStatePropertyAll(
+                                                                        Colors
+                                                                            .purple)),
+                                                            onPressed: () {
+                                                              tradingStatusDialog(
+                                                                  "Atleast one ladder must be active.");
+                                                              getTradingStatus();
+                                                            },
+                                                            child: Text(
+                                                                "Activate All the Ladders",
+                                                                style: TextStyle(
+                                                                    fontSize:
+                                                                        12))),
+                                                        ElevatedButton(
+                                                          onPressed: () {
+                                                            Fluttertoast.showToast(
+                                                                msg:
+                                                                    "Active any ladder to start trading");
+                                                          },
+                                                          child: Row(
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .spaceBetween,
+                                                            children: [
+                                                              const Text(
+                                                                  "Start Trading",
+                                                                  textAlign:
+                                                                      TextAlign
+                                                                          .center),
+                                                              SizedBox(
+                                                                width: 20,
+                                                              ),
+                                                              Icon(Icons.lock,
+                                                                  size: 20),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
                                 ),
                               ),
                               if (_tabController.index == 2)
