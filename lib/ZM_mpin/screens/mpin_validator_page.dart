@@ -1,3 +1,6 @@
+import 'package:dozen_diamond/global/services/stock_price_listener.dart';
+import 'package:provider/provider.dart';
+
 import '../../global/services/socket_manager.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../ZM_mpin/models/get_validate_mpin_request.dart';
@@ -6,7 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../../login/widgets/background_image.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../login/screens/login_page.dart';
@@ -87,7 +90,10 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
   void initState() {
     super.initState();
 
-    socketManager.initializeSocket();
+    socketManager.initializeSocket().then((value) {
+      Provider.of<StockPriceListener>(context, listen: false)
+          .updateSocketConnection = socketManager.socket;
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       FocusScope.of(context).requestFocus(pinFocusNode);
     });

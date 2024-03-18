@@ -4,9 +4,6 @@ import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_model.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
-import '../../global/services/stock_price_listener.dart';
-import '../models/copy_ladder_request.dart';
-import '../models/ladder_details_request.dart';
 import './createladder_step2.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -28,7 +25,7 @@ class CreateLadderSelectStock extends StatefulWidget {
 
 class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   CreateLadderProvider? stateProvider;
-  StockPriceListener? stockListenerProvider;
+
   RestApiService restApiService = RestApiService();
   TextStyle normalHead = TextStyle(
     fontSize: 20,
@@ -39,8 +36,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   void initState() {
     super.initState();
     stateProvider ??= Provider.of<CreateLadderProvider>(context, listen: false);
-    stockListenerProvider ??=
-        Provider.of<StockPriceListener>(context, listen: false);
+
     _getUserStockAndLadder();
     // _getLadderDetails();
   }
@@ -139,7 +135,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         }
 
         stateProvider!.addListOfStocksAndLadders(stocksLaddersList);
-        stateProvider!.listenLtpOfStock();
+        stateProvider!.listenLtpOfStock(context);
         // updateState();
       } else {
         print("Error: ${value.msg}");
@@ -169,7 +165,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           Text("${ladderDetails.ladStockName} - ${ladderDetails.ladLadderName}",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
           Text(
-              "Current Price: ${numToCurrency(double.parse(ladderDetails.ladInitialPurchasePrice ?? "0"))}, real ${Provider.of<StockPriceListener>(context, listen: true).subscribedStockPrice}",
+              "Current Price: ${numToCurrency(double.parse(ladderDetails.ladInitialPurchasePrice ?? "0"))}, real ${Provider.of<CreateLadderProvider>(context, listen: true).subscribedStockPrice}",
               style:
                   TextStyle(fontWeight: FontWeight.bold, color: Colors.blue)),
           SizedBox(height: 20),
@@ -238,8 +234,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   Future<void> displayDialog(BuildContext context,
       LadderDetailsRequest ladderDetailsRequest, int? stockId) async {
-    stockListenerProvider!.updateStockSubscribedId = stockId;
-    stockListenerProvider!.listenLtpOfStock();
+    stateProvider!.updateStockSubscribedId = stockId;
+
     await _getLadderDetails(ladderDetailsRequest);
     return showDialog(
       context: context,
@@ -366,6 +362,10 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                               child: Text("Review",
                                   style: TextStyle(fontSize: 12)),
                             ),
+                            SizedBox(
+                              width: 10,
+                            ),
+                            Text('      Copy ladder parameters'),
                             Checkbox(
                               shape: CircleBorder(),
                               side: MaterialStateBorderSide.resolveWith(

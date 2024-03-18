@@ -45,8 +45,10 @@ class SocketManager {
     });
     _socket.onReconnecting((data) {
       print('On Reconnecting');
-      socket.emit('tick', () {});
     });
+    _socket.emit(
+      'tick',
+    );
   }
 
   void closeSocket() {

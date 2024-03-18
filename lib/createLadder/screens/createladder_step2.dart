@@ -37,7 +37,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
   void initState() {
     super.initState();
     stateProvider ??= Provider.of<CreateLadderProvider>(context, listen: false);
-    stateProvider!.listenLtpOfStock();
+    stateProvider!.listenLtpOfStock(context);
   }
 
   // Future<void> _getLadderPrices() async {

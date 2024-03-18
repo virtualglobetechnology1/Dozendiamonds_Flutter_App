@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
+import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 
 import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
@@ -242,8 +243,8 @@ class _SearchPageState extends State<SearchPage> {
                                             ? Colors.grey
                                             : Colors.black
                                         : e != 'Select stocks by sector'
-                                            ? Colors.white
-                                            : Colors.grey,
+                                            ? Colors.grey
+                                            : Colors.white,
                                     fontSize: 16),
                               ),
                               onTap: () async {
@@ -475,6 +476,9 @@ class _SearchPageState extends State<SearchPage> {
                 );
               });
         } else {
+          Provider.of<StockPriceListener>(context, listen: false)
+              .socket!
+              .emit('tick');
           appBarProvider!.fetchUserAccountDetails();
           _socketProviderWithoutListener!.updateSelectedStock(index, true);
           getSelectedStockList();
@@ -659,18 +663,18 @@ class _SearchPageState extends State<SearchPage> {
   List<Widget> _selectedStockTag() {
     return _selectedStockList.map((selectedStock) {
       return Container(
-        margin: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-        padding: EdgeInsets.symmetric(horizontal: 10),
+        margin: EdgeInsets.symmetric(vertical: 3, horizontal: 3),
+        padding: EdgeInsets.only(right: 7, left: 7, top: 10),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(7),
           border: Border.all(color: Colors.white),
         ),
-        child: Row(
+        child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(selectedStock.symSecurityId!),
             SizedBox(
-              width: 10,
+              width: 5,
             ),
             IconButton(
                 constraints: BoxConstraints(
@@ -776,6 +780,7 @@ class _SearchPageState extends State<SearchPage> {
                                 padding: EdgeInsets.all(5.0),
                                 child: Icon(
                                   Icons.search,
+                                  color: Colors.white,
                                 ),
                               ),
                             ),
@@ -813,6 +818,7 @@ class _SearchPageState extends State<SearchPage> {
                               "lib/global/assets/icons/filter.png",
                               height: 22,
                               width: 22,
+                              color: Colors.white,
                             ),
                             const SizedBox(
                               width: 5,
@@ -1011,12 +1017,16 @@ class _SearchPageState extends State<SearchPage> {
                     height: 5,
                   ),
                   Container(
-                    constraints: BoxConstraints(maxHeight: 90),
-                    width: MediaQuery.of(context).size.width * 0.9,
-                    child: SingleChildScrollView(
-                      padding: EdgeInsets.zero,
-                      scrollDirection: Axis.vertical,
-                      child: Wrap(children: _selectedStockTag()),
+                    constraints: BoxConstraints(
+                        maxHeight: MediaQuery.of(context).size.height * 0.25),
+                    width: MediaQuery.of(context).size.width * 0.97,
+                    child: Scrollbar(
+                      thumbVisibility: true,
+                      child: SingleChildScrollView(
+                        padding: EdgeInsets.zero,
+                        scrollDirection: Axis.vertical,
+                        child: Wrap(children: _selectedStockTag()),
+                      ),
                     ),
                   ),
                   Row(

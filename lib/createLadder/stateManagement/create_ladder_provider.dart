@@ -1,9 +1,10 @@
 import 'dart:convert';
 
+import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../../global/functions/num_formatting.dart';
-import '../../global/services/socket_manager.dart';
 import '../models/stock_ladder_name_model.dart';
 
 enum StockValueType {
@@ -17,15 +18,28 @@ enum StockValueType {
 }
 
 class CreateLadderProvider extends ChangeNotifier {
+  int? _stockSubscribedId;
+  String? _subscribedStockPrice;
   List<StockLadderNameModel> _stockAndLadderList = [];
+  dynamic Function(dynamic)? tickListener;
+  int _index = 0;
+  late IO.Socket socket;
+
   List<StockLadderNameModel> get stockAndLadderList => _stockAndLadderList;
 
-  int _index = 0;
-
-  CreateLadderProvider(); // Constructor
+  int? get stockSubscribedId => _stockSubscribedId;
+  String? get subscribedStockPrice => _subscribedStockPrice;
 
   // Setting the index
   int get index => _index;
+
+  set updateStockSubscribedId(int? stockId) {
+    _stockSubscribedId = stockId;
+  }
+
+  set updateSubscribedStockPrice(String? newStockPrice) {
+    _subscribedStockPrice = newStockPrice;
+  }
 
   set index(int indexBunch) {
     _index = indexBunch;
@@ -187,9 +201,7 @@ class CreateLadderProvider extends ChangeNotifier {
         cursorOffset: cursorOffset,
       );
       _calculateInitialBuyQty();
-    } else {
-      print('IBQ: test');
-    }
+    } else {}
 
     notifyListeners();
   }
@@ -233,7 +245,15 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   void _calculateTargetPrice() {
-    print('test $targetPriceMultiplier, $initialBuyPrice, ');
+    if (targetPriceMultiplier < 1) {
+      updateTargetPriceWarning =
+          "*Target price can't be smaller than initial buy Price";
+    } else if (targetPriceMultiplier > 50) {
+      updateTargetPriceWarning =
+          "*Target price can't be greater than 50 times the initial buy price";
+    } else {
+      updateTargetPriceWarning = "";
+    }
     updateCurrentStockValues(
       valueType: StockValueType.targetPrice,
       value: (targetPriceMultiplier * initialBuyPrice).toString(),
@@ -242,7 +262,6 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   void _calculateTargetPriceMultiplier() {
-    print('test $targetPrice, $initialBuyPrice, ');
     updateCurrentStockValues(
       valueType: StockValueType.targetPriceMultiplier,
       value: (targetPrice / initialBuyPrice).toStringAsFixed(2),
@@ -419,6 +438,26 @@ class CreateLadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  set updateStepsizeWarning(String warningMessage) {
+    _targetPriceWarning = warningMessage;
+    notifyListeners();
+  }
+
+  set updateCashAllocatedWarning(String warningMessage) {
+    _targetPriceWarning = warningMessage;
+    notifyListeners();
+  }
+
+  set updateInitialBuyQtyWarning(String warningMessage) {
+    _targetPriceWarning = warningMessage;
+    notifyListeners();
+  }
+
+  set updateBuySellQtyWarning(String warningMessage) {
+    _targetPriceWarning = warningMessage;
+    notifyListeners();
+  }
+
   set updateMinimumPriceWarning(String warningMessage) {
     _minimumPriceWarning = warningMessage;
     notifyListeners();
@@ -443,13 +482,15 @@ class CreateLadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void listenLtpOfStock() {
-    final IO.Socket socket = SocketManager().socket;
-    socket.emit(
-      "tick",
-    );
-    socket.on('tick', (socketData) {
+  void listenLtpOfStock(BuildContext context) {
+    socket = Provider.of<StockPriceListener>(context, listen: false).socket!;
+    tickListener = (socketData) {
       int parsedId = int.parse(jsonDecode(socketData['sym_security_code']));
+      if (parsedId == stockSubscribedId) {
+        updateSubscribedStockPrice = amountToInrFormat(
+            int.parse(socketData['stock_current_price']) / 100,
+            decimalDigit: 2);
+      }
       for (int i = 0; i < _stockAndLadderList.length; i++) {
         if (_stockAndLadderList[i].symSecurityCode == parsedId) {
           _stockAndLadderList[i].clpInitialPurchasePrice!.text =
@@ -460,6 +501,12 @@ class CreateLadderProvider extends ChangeNotifier {
         }
       }
       notifyListeners();
-    });
+    };
+
+    socket.on('tick', tickListener!);
+  }
+
+  void stopListenLtpOfStocks() {
+    socket.off('tick', tickListener!);
   }
 }
