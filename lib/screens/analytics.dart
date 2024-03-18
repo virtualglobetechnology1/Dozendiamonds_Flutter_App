@@ -2689,7 +2689,7 @@ class _AnalyticsState extends State<Analytics> {
   Widget _mainHeaderLg() {
     return Container(
       margin: EdgeInsets.only(bottom: 20),
-      height: AppBar().preferredSize.height,
+      height: AppBar().preferredSize.height * 1.1,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -2756,7 +2756,7 @@ class _AnalyticsState extends State<Analytics> {
           children: [
             _mainHeaderLg(),
             Container(
-                height: MediaQuery.of(context).size.height * 1,
+                height: MediaQuery.of(context).size.height * 0.82,
                 child: Column(
                   children: [
                     if (_mainSelectedTypeOfAnalytic.itemId == 0)
