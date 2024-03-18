@@ -143,29 +143,34 @@ class _MainPageState extends State<MainPage>
 // Get the SingleActiveLadderStatus for an stock ladder in the user's ladders tab. Get Method.
 // Delete the stock from selection stock List, Active ladders
   Future<void> getSingleActiveLadderStatus() async {
-    final startTradingResponse = await TradeMainRestApiService().startTrading(
-      StartTradingRequest(
-        actTradingStatus: true,
-      ),
-    );
-
-    if (startTradingResponse != null) {
-      if (mounted) {
-        setState(() {
-          singleActiveLadderStatus = startTradingResponse.status ?? false;
+    await TradeMainRestApiService().isAnyLadderActive().then((res) => {
+          singleActiveLadderStatus = res?.data?.anyLadderActive ?? false,
         });
-      }
-      // if (mounted) {
-
-      //   // setState(() {
-      //   //   singleActiveLadder = startTradingResponse.status!;
-      //   //   print("StatusLadder: $singleActiveLadder");
-      //   // });
-      // }
-    } else {
-      singleActiveLadderStatus = false;
-    }
   }
+  // Future<void> getSingleActiveLadderStatus() async {
+  //   final startTradingResponse = await TradeMainRestApiService().startTrading(
+  //     StartTradingRequest(
+  //       actTradingStatus: true,
+  //     ),
+  //   );
+
+  //   if (startTradingResponse != null) {
+  //     if (mounted) {
+  //       setState(() {
+  //         singleActiveLadderStatus = startTradingResponse.status ?? false;
+  //       });
+  //     }
+  //     // if (mounted) {
+
+  //     //   // setState(() {
+  //     //   //   singleActiveLadder = startTradingResponse.status!;
+  //     //   //   print("StatusLadder: $singleActiveLadder");
+  //     //   // });
+  //     // }
+  //   } else {
+  //     singleActiveLadderStatus = false;
+  //   }
+  // }
 
   Future<void> tradingStatusDialog(
     String? msg,
