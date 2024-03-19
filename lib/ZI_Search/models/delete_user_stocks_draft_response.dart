@@ -1,4 +1,4 @@
-import '../../global/models/api_request_response.dart';
+import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class DeleteUserStocksDraftResponse implements ApiRequestResponse {
   bool? status;
@@ -11,15 +11,15 @@ class DeleteUserStocksDraftResponse implements ApiRequestResponse {
   DeleteUserStocksDraftResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    data = json['data'] != null ? Data().fromJson(json['data']) : null;
+    data = json['data'] != null ? new Data().fromJson(json['data']) : null;
     return this;
   }
 
   @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['status'] = status;
-    data['message'] = message;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['message'] = this.message;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -29,19 +29,21 @@ class DeleteUserStocksDraftResponse implements ApiRequestResponse {
 
 class Data implements ApiRequestResponse {
   List<String>? ladders;
+  bool? anyLadderActive;
 
-  Data({this.ladders});
+  Data({this.ladders, this.anyLadderActive});
 
   @override
   Data fromJson(Map<String, dynamic> json) {
     ladders = json['Ladders'].cast<String>();
+    anyLadderActive = json['anyLadderActive'];
     return this;
   }
 
-  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['Ladders'] = ladders;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['Ladders'] = this.ladders;
+    data['anyLadderActive'] = this.anyLadderActive;
     return data;
   }
 }
