@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ThemeProvider extends ChangeNotifier {
-  bool _defaultTheme = true;
+  bool _defaultTheme = false;
   final String _themeKey = 'defaultTheme';
 
   ThemeProvider() {
@@ -23,7 +23,7 @@ class ThemeProvider extends ChangeNotifier {
 
   Future<void> _loadTheme() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    _defaultTheme = prefs.getBool(_themeKey) ?? true;
+    _defaultTheme = prefs.getBool(_themeKey) ?? false;
     notifyListeners();
   }
 }

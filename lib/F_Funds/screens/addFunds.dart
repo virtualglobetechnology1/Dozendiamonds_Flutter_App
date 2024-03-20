@@ -267,7 +267,7 @@ class _AddFundsState extends State<AddFunds> {
     });
   }
 
-  InputDecoration textFormFieldDecoration(String hintText) {
+  InputDecoration textFormFieldDecoration(String hintText, bool defaultTheme) {
     return InputDecoration(
       errorMaxLines: 8,
       errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),
@@ -278,7 +278,7 @@ class _AddFundsState extends State<AddFunds> {
           color: Colors.grey,
         ),
       ),
-      hintStyle: TextStyle(color: Colors.grey),
+      hintStyle: TextStyle(color: defaultTheme ? Colors.black : Colors.grey),
       contentPadding: EdgeInsets.symmetric(
         horizontal: 10,
         vertical: 5,
@@ -408,7 +408,9 @@ class _AddFundsState extends State<AddFunds> {
                                           style: TextStyle(
                                             fontSize: 18,
                                             fontWeight: FontWeight.bold,
-                                            color: Color(0Xff98d6e9),
+                                            color: value.defaultTheme
+                                                ? Colors.black
+                                                : Color(0Xff98d6e9),
                                           ),
                                         ),
                                 ],
@@ -456,27 +458,30 @@ class _AddFundsState extends State<AddFunds> {
                               color: Colors.transparent.withOpacity(0.2),
                               borderRadius: BorderRadius.circular(16),
                             ),
-                            child: Form(
-                              key: _paperAmount,
-                              child: TextFormField(
-                                focusNode: _paperAmountFocus,
-                                maxLength: 10,
-                                inputFormatters: <TextInputFormatter>[
-                                  FilteringTextInputFormatter.allow(
-                                    RegExp(r'^[0-9,\.]+$'),
-                                  ),
-                                  NumberToCurrencyFormatter()
-                                ],
-                                keyboardType: TextInputType.number,
-                                autovalidateMode:
-                                    AutovalidateMode.onUserInteraction,
-                                controller: paperFundsAmount,
-                                validator: enterAmountValid,
-                                decoration:
-                                    textFormFieldDecoration("Enter amount"),
-                                style: kBodyText,
-                              ),
-                            ),
+                            child: Consumer<ThemeProvider>(
+                                builder: (context, value, child) {
+                              return Form(
+                                key: _paperAmount,
+                                child: TextFormField(
+                                  focusNode: _paperAmountFocus,
+                                  maxLength: 10,
+                                  inputFormatters: <TextInputFormatter>[
+                                    FilteringTextInputFormatter.allow(
+                                      RegExp(r'^[0-9,\.]+$'),
+                                    ),
+                                    NumberToCurrencyFormatter()
+                                  ],
+                                  keyboardType: TextInputType.number,
+                                  autovalidateMode:
+                                      AutovalidateMode.onUserInteraction,
+                                  controller: paperFundsAmount,
+                                  validator: enterAmountValid,
+                                  decoration: textFormFieldDecoration(
+                                      "Enter amount", value.defaultTheme),
+                                  style: kBodyText,
+                                ),
+                              );
+                            }),
                           ),
                         ),
                         SizedBox(
