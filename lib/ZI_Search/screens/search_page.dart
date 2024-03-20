@@ -504,7 +504,8 @@ class _SearchPageState extends State<SearchPage> {
     });
   }
 
-  Future<void> _deleteStockDraftList(int index) async {
+  Future<void> _deleteStockDraftList(
+      int symId, String symSecurityId, int index) async {
     // List<int> stockIdList = [];
 
     // setState(() {
@@ -516,6 +517,7 @@ class _SearchPageState extends State<SearchPage> {
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
       regId: pref.getInt("reg_id").toString(),
       stockList: [_socketProvider!.stockList[index].symId],
+      forceDelete: false,
     ))
         .then((value) {
       if (value!.status!) {
@@ -523,12 +525,17 @@ class _SearchPageState extends State<SearchPage> {
         appBarProvider!.fetchUserAccountDetails();
         _socketProviderWithoutListener!.updateSelectedStock(index, false);
       } else {
+        print("here comes the data ${value.data!.anyLadderActive}");
+
         showDialog(
             context: context,
             builder: (context) {
               return SelectedStockWarningDialog(
-                warningMessage: value.message!,
-              );
+                  warningMessage: value.message!,
+                  ladderName: value.data?.ladders,
+                  stockName: symSecurityId,
+                  isForWarning: value.data?.anyLadderActive,
+                  symId: symId);
             });
       }
     });
@@ -632,7 +639,7 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
-  Future<void> _removeSelectedStock(int symId) async {
+  Future<void> _removeSelectedStock(int symId, String symSecurityId) async {
     final pref = await SharedPreferences.getInstance();
     await SearchRestApiService()
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
@@ -644,14 +651,31 @@ class _SearchPageState extends State<SearchPage> {
         getSelectedStockList();
         appBarProvider!.fetchUserAccountDetails();
       } else {
-        showDialog(
-            context: context,
-            builder: (context) {
-              return SelectedStockWarningDialog(
-                warningMessage: value.message!,
-                ladderName: value.data?.ladders,
-              );
-            });
+        print("here comes the data ${value.data}");
+        if (value.data?.anyLadderActive ?? false) {
+          showDialog(
+              context: context,
+              builder: (context) {
+                return SelectedStockWarningDialog(
+                    warningMessage: value.message!,
+                    ladderName: value.data?.ladders,
+                    stockName: symSecurityId,
+                    isForWarning: true,
+                    symId: symId);
+              });
+        } else {
+          showDialog(
+              context: context,
+              builder: (context) {
+                return SelectedStockWarningDialog(
+                  warningMessage: value.message!,
+                  ladderName: value.data?.ladders,
+                  stockName: symSecurityId,
+                  isForWarning: false,
+                  symId: symId,
+                );
+              });
+        }
       }
     });
   }
@@ -690,9 +714,15 @@ class _SearchPageState extends State<SearchPage> {
                     }
                   }
                   if (_stockInListExist) {
-                    await _deleteStockDraftList(indexIfExist!);
+                    await _deleteStockDraftList(
+                        selectedStock.symId!,
+                        selectedStock.symSecurityId!,
+                        indexIfExist!); // why call _deleteStockDraftList
                   } else {
-                    _removeSelectedStock(selectedStock.symId!);
+                    _removeSelectedStock(
+                        selectedStock.symId!,
+                        selectedStock
+                            .symSecurityId!); // why call _removeSelectedStock
                   }
                 },
                 icon: Icon(
