@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+
 import '../../AB_ladder/services/ladder_rest_api_service.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
@@ -142,9 +144,18 @@ class _MainPageState extends State<MainPage>
 // deactive all the ladders write an api for that Request body stockId, response Status and Message.
 // Get the SingleActiveLadderStatus for an stock ladder in the user's ladders tab. Get Method.
 // Delete the stock from selection stock List, Active ladders
+
+  // Future<void> _deActiveAllLadders() async {
+  //   await TradeMainRestApiService().deactiveAllLadder().then((res) => {});
+  // }
+
   Future<void> getSingleActiveLadderStatus() async {
     await TradeMainRestApiService().isAnyLadderActive().then((res) => {
-          singleActiveLadderStatus = res?.data?.anyLadderActive ?? false,
+          print(
+              "these is your singleActiveLadderStatus ${res?.data?.anyLadderActive}"),
+          setState(() {
+            singleActiveLadderStatus = res?.data?.anyLadderActive ?? false;
+          })
         });
   }
   // Future<void> getSingleActiveLadderStatus() async {
@@ -173,8 +184,7 @@ class _MainPageState extends State<MainPage>
   // }
 
   Future<void> tradingStatusDialog(
-    String? msg,
-  ) async {
+      String? msg, String? buttonMsg, bool? forDeactivating) async {
     return showDialog(
       barrierDismissible: false,
       context: context,
@@ -218,10 +228,10 @@ class _MainPageState extends State<MainPage>
                       child: TextButton(
                         onPressed: () {
                           Navigator.of(context).pop();
-                          activateAllLadderDialog(context);
+                          activateAllLadderDialog(context, forDeactivating);
                         },
-                        child: const Text(
-                          "Activate all ladder",
+                        child: Text(
+                          buttonMsg!,
                           style: TextStyle(color: Colors.cyan, fontSize: 16),
                         ),
                       ),
@@ -247,7 +257,8 @@ class _MainPageState extends State<MainPage>
     );
   }
 
-  Future<void> activateAllLadderDialog(BuildContext context) async {
+  Future<void> activateAllLadderDialog(
+      BuildContext context, bool? forDeactivating) async {
     return showDialog(
       barrierDismissible: false,
       context: context,
@@ -275,7 +286,9 @@ class _MainPageState extends State<MainPage>
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  "Are you sure you want to activate all ladder ?",
+                  forDeactivating!
+                      ? "Are you sure you want to Deactivate all ladder ?"
+                      : "Are you sure you want to Active all ladder ?",
                   style: const TextStyle(
                     color: Colors.white,
                   ),
@@ -289,23 +302,41 @@ class _MainPageState extends State<MainPage>
                     Expanded(
                       flex: 2,
                       child: TextButton(
-                        onPressed: () {
-                          TradeMainRestApiService()
-                              .activateAllLadder()
-                              .then((value) {
-                            Navigator.pop(context);
-                            Fluttertoast.showToast(msg: value!.msg!);
-                            Navigator.of(context).pushReplacement(
-                                MaterialPageRoute(builder: (context) {
-                              return BottomNavigationbar(
-                                enableBackButton: false,
-                                enableMenuButton: true,
-                                switchIndex: 3,
-                                goToIndex: _tabController.index,
-                              );
-                            }));
-                          });
-                        },
+                        onPressed: forDeactivating
+                            ? () {
+                                TradeMainRestApiService()
+                                    .deactiveAllLadder()
+                                    .then((value) {
+                                  Navigator.pop(context);
+                                  Fluttertoast.showToast(msg: value.msg!);
+                                  Navigator.of(context).pushReplacement(
+                                      MaterialPageRoute(builder: (context) {
+                                    return BottomNavigationbar(
+                                      enableBackButton: false,
+                                      enableMenuButton: true,
+                                      switchIndex: 3,
+                                      goToIndex: _tabController.index,
+                                    );
+                                  }));
+                                });
+                              }
+                            : () {
+                                TradeMainRestApiService()
+                                    .activateAllLadder()
+                                    .then((value) {
+                                  Navigator.pop(context);
+                                  Fluttertoast.showToast(msg: value!.msg!);
+                                  Navigator.of(context).pushReplacement(
+                                      MaterialPageRoute(builder: (context) {
+                                    return BottomNavigationbar(
+                                      enableBackButton: false,
+                                      enableMenuButton: true,
+                                      switchIndex: 3,
+                                      goToIndex: _tabController.index,
+                                    );
+                                  }));
+                                });
+                              },
                         child: const Text(
                           "Proceed",
                           style: TextStyle(color: Colors.cyan, fontSize: 16),
@@ -423,23 +454,43 @@ class _MainPageState extends State<MainPage>
   }
 
   List mainPageList = [];
-
+  ThemeProvider themeProvider = new ThemeProvider();
   final List<Tab> _tabs = [
-    Tab(
-        child: Container(
-            margin: const EdgeInsets.all(10), child: const Text("Positions"))),
-    Tab(
-        child: Container(
-            margin: const EdgeInsets.all(10), child: const Text("Ladders"))),
-    Tab(
-        child: Container(
-            margin: const EdgeInsets.all(10), child: const Text("Trades"))),
-    Tab(
-        child: Container(
-            margin: const EdgeInsets.all(10), child: const Text("Orders"))),
-    Tab(
-        child: Container(
-            margin: const EdgeInsets.all(10), child: const Text("Activities"))),
+    Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+      return Container(
+          margin: const EdgeInsets.all(10),
+          child: Text("Positions",
+              style: TextStyle(
+                  color: value.defaultTheme ? Colors.black : Colors.white)));
+    })),
+    Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+      return Container(
+          margin: const EdgeInsets.all(10),
+          child: Text("Ladders",
+              style: TextStyle(
+                  color: value.defaultTheme ? Colors.black : Colors.white)));
+    })),
+    Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+      return Container(
+          margin: const EdgeInsets.all(10),
+          child: Text("Trades",
+              style: TextStyle(
+                  color: value.defaultTheme ? Colors.black : Colors.white)));
+    })),
+    Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+      return Container(
+          margin: const EdgeInsets.all(10),
+          child: Text("Orders",
+              style: TextStyle(
+                  color: value.defaultTheme ? Colors.black : Colors.white)));
+    })),
+    Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+      return Container(
+          margin: const EdgeInsets.all(10),
+          child: Text("Activity",
+              style: TextStyle(
+                  color: value.defaultTheme ? Colors.black : Colors.white)));
+    })),
   ];
 
   late TabController _tabController;
@@ -1042,58 +1093,41 @@ class _MainPageState extends State<MainPage>
                                           : !singleLadderExist
                                               ? const SizedBox()
                                               : singleActiveLadderStatus
-                                                  ? ElevatedButton(
-                                                      onPressed: () {
-                                                        // setState(() {
-                                                        //   globalStateProvider
-                                                        //       ?.updateTradingStatus(
-                                                        //           null);
-                                                        // });
-                                                        // TradeMainRestApiService()
-                                                        //     .startTrading(
-                                                        //   StartTradingRequest(
-                                                        //     actTradingStatus:
-                                                        //         true,
-                                                        //   ),
-                                                        // )
-                                                        //     .then((res) {
-                                                        //   print(
-                                                        //       "these is your response when clicking on start trading ${res!.data}");
-                                                        //   Navigator.of(context)
-                                                        //       .pushReplacement(
-                                                        //           MaterialPageRoute(
-                                                        //     builder: (context) {
-                                                        //       return BottomNavigationbar(
-                                                        //         enableBackButton:
-                                                        //             false,
-                                                        //         enableMenuButton:
-                                                        //             true,
-                                                        //         switchIndex: 3,
-                                                        //         goToIndex:
-                                                        //             _tabController
-                                                        //                 .index,
-                                                        //       );
-                                                        //     },
-                                                        //   ));
-                                                        //   setState(() {
-                                                        //     // _tabController.index = 3;
-                                                        //     globalStateProvider
-                                                        //         ?.updateSimulationVisibility(
-                                                        //             true);
-                                                        //   });
-                                                        //   if (res?.status ==
-                                                        //       false) {
-                                                        //     // locking the botton here.
-                                                        //   } else {
-                                                        //     getTradingStatus();
-                                                        //   }
-                                                        // });
-                                                      },
-                                                      child: const Text(
-                                                        "Start Trading",
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                      ),
+                                                  ? Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        ElevatedButton(
+                                                            style: ButtonStyle(
+                                                                backgroundColor:
+                                                                    MaterialStatePropertyAll(
+                                                                        Colors
+                                                                            .purple)),
+                                                            onPressed: () {
+                                                              tradingStatusDialog(
+                                                                  "Do You want to Deactive all the ladders",
+                                                                  "Deactive all Ladders",
+                                                                  true);
+                                                            },
+                                                            child: Text(
+                                                                "Deactivate All the Ladders",
+                                                                style: TextStyle(
+                                                                    fontSize:
+                                                                        12))),
+                                                        ElevatedButton(
+                                                          onPressed: () {
+                                                            Fluttertoast.showToast(
+                                                                msg:
+                                                                    "Active any ladder to start trading");
+                                                          },
+                                                          child: Text(
+                                                              "Start Trading",
+                                                              textAlign:
+                                                                  TextAlign
+                                                                      .center),
+                                                        ),
+                                                      ],
                                                     )
                                                   : Column(
                                                       crossAxisAlignment:
@@ -1108,7 +1142,9 @@ class _MainPageState extends State<MainPage>
                                                                             .purple)),
                                                             onPressed: () {
                                                               tradingStatusDialog(
-                                                                  "Atleast one ladder must be active.");
+                                                                  "Do You want to Activate all the ladders",
+                                                                  "Activate all Ladders",
+                                                                  false);
                                                               getTradingStatus();
                                                             },
                                                             child: Text(
