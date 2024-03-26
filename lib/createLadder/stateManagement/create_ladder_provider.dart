@@ -113,9 +113,10 @@ class CreateLadderProvider extends ChangeNotifier {
   void updateTargetPrice(
       String stringTargetPrice, String stringAfterDecimal, int cursorOffset) {
     double? parsedTargetPrice = double.tryParse(stringTargetPrice);
-    if (parsedTargetPrice != null && parsedTargetPrice < initialBuyPrice) {
+    if (parsedTargetPrice != null &&
+        parsedTargetPrice < initialBuyPrice * 1.2) {
       updateTargetPriceWarning =
-          "*Target price can't be smaller than initial buy Price";
+          "*Target price can't be smaller than 1.2 times initial buy Price";
     } else if (parsedTargetPrice != null &&
         parsedTargetPrice > initialBuyPrice * 50) {
       updateTargetPriceWarning =
@@ -201,7 +202,16 @@ class CreateLadderProvider extends ChangeNotifier {
         cursorOffset: cursorOffset,
       );
       _calculateInitialBuyQty();
-    } else {}
+      if (cashAllocated >= initialBuyPrice && initialBuyQty >= 1) {
+        updateCashAllocatedWarning = "";
+      } else {
+        updateCashAllocatedWarning =
+            "Please enter valid cash amount for ladder creation";
+      }
+    } else {
+      updateCashAllocatedWarning =
+          "Please enter valid cash amount for ladder creation";
+    }
 
     notifyListeners();
   }
@@ -216,13 +226,33 @@ class CreateLadderProvider extends ChangeNotifier {
           valueAfterDecimal: stringAfterDecimal,
           cursorOffset: cursorOffset);
       _calculateBuySellQty();
-    } else {}
+      if (buySellQty > initialBuyQty) {
+        updateBuySellQtyWarning =
+            "Buy/Sell quantity exceeding Initial buy quantity";
+      } else {
+        updateBuySellQtyWarning = "";
+      }
+      if ((targetPrice - initialBuyPrice) < stepSize) {
+        updateStepsizeWarning =
+            "Step size is exceeding difference between target price and intial buy price";
+      } else {
+        updateStepsizeWarning = "";
+      }
+    } else {
+      updateStepsizeWarning = "Please enter valid step size";
+    }
     notifyListeners();
   }
 
   void updateBuySellQty(String? stringBuySellQty, int cursorOffset) {
     int parsedBuySellQty = int.tryParse(stringBuySellQty ?? "0") ?? 0;
     String? processedBuySellQty = stringBuySellQty;
+    if (parsedBuySellQty > initialBuyQty) {
+      updateBuySellQtyWarning =
+          "Buy/Sell quantity exceeding Initial buy quantity";
+    } else {
+      updateBuySellQtyWarning = "";
+    }
     if (parsedBuySellQty <= 0) {
       processedBuySellQty = "1";
     }
@@ -232,6 +262,13 @@ class CreateLadderProvider extends ChangeNotifier {
       cursorOffset: cursorOffset,
     );
     _calculateStepSize();
+    if ((targetPrice - initialBuyPrice) < stepSize) {
+      updateStepsizeWarning =
+          "Step size is exceeding difference between target price and intial buy price";
+    } else {
+      updateStepsizeWarning = "";
+    }
+    notifyListeners();
   }
 
   void _calculateInitialBuyQty() {
@@ -245,9 +282,9 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   void _calculateTargetPrice() {
-    if (targetPriceMultiplier < 1) {
+    if (targetPriceMultiplier < 1.2) {
       updateTargetPriceWarning =
-          "*Target price can't be smaller than initial buy Price";
+          "*Target price can't be smaller than 1.2 times initial buy Price";
     } else if (targetPriceMultiplier > 50) {
       updateTargetPriceWarning =
           "*Target price can't be greater than 50 times the initial buy price";
@@ -439,22 +476,22 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   set updateStepsizeWarning(String warningMessage) {
-    _targetPriceWarning = warningMessage;
+    _stepSizeWarning = warningMessage;
     notifyListeners();
   }
 
   set updateCashAllocatedWarning(String warningMessage) {
-    _targetPriceWarning = warningMessage;
+    _cashAllocatedWarning = warningMessage;
     notifyListeners();
   }
 
   set updateInitialBuyQtyWarning(String warningMessage) {
-    _targetPriceWarning = warningMessage;
+    _initialBuyQtyWarning = warningMessage;
     notifyListeners();
   }
 
   set updateBuySellQtyWarning(String warningMessage) {
-    _targetPriceWarning = warningMessage;
+    _buySellQtyWarning = warningMessage;
     notifyListeners();
   }
 

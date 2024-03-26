@@ -45,7 +45,7 @@ class _LadderTabState extends State<LadderTab> {
         builder: (context) => BottomNavigationbar(
           enableBackButton: false,
           enableMenuButton: true,
-          switchIndex: 3,
+          switchIndex: 2,
           goToIndex: 1,
         ),
       ));
@@ -71,7 +71,7 @@ class _LadderTabState extends State<LadderTab> {
         builder: (context) => BottomNavigationbar(
           enableBackButton: false,
           enableMenuButton: true,
-          switchIndex: 3,
+          switchIndex: 2,
           goToIndex: 1,
         ),
       ));
@@ -1084,7 +1084,7 @@ class _LadderTabState extends State<LadderTab> {
                                                                               return BottomNavigationbar(
                                                                                 enableBackButton: false,
                                                                                 enableMenuButton: true,
-                                                                                switchIndex: 3,
+                                                                                switchIndex: 2,
                                                                                 goToIndex: 1,
                                                                               );
                                                                             },
@@ -1230,7 +1230,7 @@ class _LadderTabState extends State<LadderTab> {
                                                                 false,
                                                             enableMenuButton:
                                                                 true,
-                                                            switchIndex: 3,
+                                                            switchIndex: 2,
                                                             goToIndex: 1,
                                                           );
                                                         },

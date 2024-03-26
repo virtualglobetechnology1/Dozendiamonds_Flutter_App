@@ -281,7 +281,7 @@ class _MainPageState extends State<MainPage>
                               return BottomNavigationbar(
                                 enableBackButton: false,
                                 enableMenuButton: true,
-                                switchIndex: 3,
+                                switchIndex: 2,
                                 goToIndex: _tabController.index,
                               );
                             }));
@@ -764,7 +764,7 @@ class _MainPageState extends State<MainPage>
                 enableBackButton: false,
                 enableMenuButton: true,
                 updateIndex: widget.updateIndex,
-                switchIndex: 3,
+                switchIndex: 2,
                 goToIndex: _tabController.index,
                 initiallyExpanded: !widget.initiallyExpanded,
               ),
@@ -839,7 +839,7 @@ class _MainPageState extends State<MainPage>
                         return BottomNavigationbar(
                           enableBackButton: false,
                           enableMenuButton: true,
-                          switchIndex: 3,
+                          switchIndex: 2,
                           goToIndex: _tabController.index,
                           selectedTicker: selectedTickerSimulation!,
                         );
@@ -868,7 +868,7 @@ class _MainPageState extends State<MainPage>
                           return BottomNavigationbar(
                             enableBackButton: false,
                             enableMenuButton: true,
-                            switchIndex: 3,
+                            switchIndex: 2,
                             goToIndex: _tabController.index,
                             selectedTicker: selectedTickerSimulation!,
                           );
@@ -1045,7 +1045,7 @@ class _MainPageState extends State<MainPage>
                                                                 false,
                                                             enableMenuButton:
                                                                 true,
-                                                            switchIndex: 3,
+                                                            switchIndex: 2,
                                                             goToIndex:
                                                                 _tabController
                                                                     .index,

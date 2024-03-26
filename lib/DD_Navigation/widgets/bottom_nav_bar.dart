@@ -111,7 +111,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                   Icons.search,
                 ),
                 label: 'Search',
-                backgroundColor: kSecondaryTextColor,
+                backgroundColor: Colors.white,
               ),
               BottomNavigationBarItem(
                 icon: Image.asset("lib/global/assets/icons/suitcase.png",

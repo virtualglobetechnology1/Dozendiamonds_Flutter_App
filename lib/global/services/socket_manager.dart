@@ -33,15 +33,21 @@ class SocketManager {
     );
     _socket.on('reconnect', (data) {
       print('Reconnect');
-      socket.emit('tick', () {});
+      socket.emit(
+        'tick',
+      );
     });
     _socket.onReconnect((data) {
       print('On Reconnect');
-      socket.emit('tick', () {});
+      socket.emit(
+        'tick',
+      );
     });
     _socket.onReconnectAttempt((data) {
       print('On Reconnect Attempt');
-      socket.emit('tick', () {});
+      socket.emit(
+        'tick',
+      );
     });
     _socket.onReconnecting((data) {
       print('On Reconnecting');

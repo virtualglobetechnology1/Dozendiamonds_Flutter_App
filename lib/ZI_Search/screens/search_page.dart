@@ -41,6 +41,7 @@ class SearchPage extends StatefulWidget {
 
 class _SearchPageState extends State<SearchPage> {
   CustomHomeAppBarProvider? appBarProvider;
+  ScrollController _selectedStockScrollController = ScrollController();
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   int currentPage = 0;
   bool isLoading = false;
@@ -664,17 +665,20 @@ class _SearchPageState extends State<SearchPage> {
     return _selectedStockList.map((selectedStock) {
       return Container(
         margin: EdgeInsets.symmetric(vertical: 3, horizontal: 3),
-        padding: EdgeInsets.only(right: 7, left: 7, top: 10),
+        padding: EdgeInsets.only(
+          right: 5,
+          left: 5,
+        ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(7),
           border: Border.all(color: Colors.white),
         ),
-        child: Column(
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(selectedStock.symSecurityId!),
             SizedBox(
-              width: 5,
+              width: 2,
             ),
             IconButton(
                 constraints: BoxConstraints(
@@ -702,6 +706,7 @@ class _SearchPageState extends State<SearchPage> {
                 icon: Icon(
                   Icons.remove_circle_outline,
                   color: Colors.red,
+                  size: 22,
                 ))
           ],
         ),
@@ -1020,9 +1025,13 @@ class _SearchPageState extends State<SearchPage> {
                     constraints: BoxConstraints(
                         maxHeight: MediaQuery.of(context).size.height * 0.25),
                     width: MediaQuery.of(context).size.width * 0.97,
-                    child: Scrollbar(
+                    child: RawScrollbar(
+                      thumbColor: Colors.blue,
+                      controller: _selectedStockScrollController,
+                      radius: Radius.circular(10),
                       thumbVisibility: true,
                       child: SingleChildScrollView(
+                        controller: _selectedStockScrollController,
                         padding: EdgeInsets.zero,
                         scrollDirection: Axis.vertical,
                         child: Wrap(children: _selectedStockTag()),
@@ -1033,7 +1042,7 @@ class _SearchPageState extends State<SearchPage> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Container(
-                        margin: EdgeInsets.only(right: 20, top: 10, bottom: 5),
+                        margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
                         alignment: Alignment.centerLeft,
                         child: ElevatedButton(
                             onPressed: () async {

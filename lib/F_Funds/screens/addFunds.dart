@@ -2,7 +2,6 @@ import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../global/services/num_formatting.dart';
@@ -204,34 +203,35 @@ class _AddFundsState extends State<AddFunds> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(10.0),
-            margin: EdgeInsets.symmetric(
-                horizontal: MediaQuery.of(context).size.width * 0.2),
-            child: OutlinedButton(
-              onPressed: () {
-                showDialog(
-                  context: context,
-                  builder: (context) => const WithdrawalOptionDialogBox(),
-                );
-              },
-              style: OutlinedButton.styleFrom(
-                side: const BorderSide(width: 1.5, color: Colors.blue),
-                backgroundColor: Colors.white,
-              ),
-              child: Padding(
-                padding: EdgeInsets.all(8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.repeat),
-                    Text(
-                      "Withdraw",
-                      style: TextStyle(fontSize: 15),
-                    )
-                  ],
-                ),
+        Container(
+          padding: const EdgeInsets.all(10.0),
+          margin: EdgeInsets.symmetric(
+              horizontal: MediaQuery.of(context).size.width * 0.2),
+          child: OutlinedButton(
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (context) => const WithdrawalOptionDialogBox(),
+              );
+            },
+            style: OutlinedButton.styleFrom(
+              side: const BorderSide(width: 1.5, color: Colors.blue),
+              backgroundColor: Colors.blue,
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(8.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.repeat,
+                    color: Colors.white,
+                  ),
+                  Text(
+                    "Withdraw",
+                    style: TextStyle(fontSize: 15, color: Colors.white),
+                  )
+                ],
               ),
             ),
           ),

@@ -22,6 +22,7 @@ class CreateLadder3 extends StatefulWidget {
 }
 
 class _CreateLadder3State extends State<CreateLadder3> {
+  CreateLadderProvider? _stateProvider;
   GetUserAccountDetailsResponse?
       getUserAccountDetails; // put these class file in global floder or in these components floder
   bool cashLessWarning = false;
@@ -30,7 +31,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
   @override
   void initState() {
     super.initState();
-
+    _stateProvider = Provider.of<CreateLadderProvider>(context, listen: false);
     RestApiService().getUserAccountDetails().then((res) {
       setState(() {
         getUserAccountDetails = res;
@@ -126,6 +127,18 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                 ),
                                               ],
                                             ),
+                                            if (value.initialBuyQtyWarning
+                                                    .length !=
+                                                0)
+                                              Container(
+                                                margin: EdgeInsets.symmetric(
+                                                    vertical: 5),
+                                                child: Text(
+                                                  value.initialBuyQtyWarning,
+                                                  style: TextStyle(
+                                                      color: Colors.yellow),
+                                                ),
+                                              ),
                                             SizedBox(height: 10),
                                             Row(
                                               mainAxisAlignment:
@@ -203,32 +216,18 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                 ),
                                               ],
                                             ),
-                                            Column(
-                                              children: [
-                                                SizedBox(
-                                                  height: 10,
+                                            if (value.cashAllocatedWarning
+                                                    .length !=
+                                                0)
+                                              Container(
+                                                margin: EdgeInsets.symmetric(
+                                                    vertical: 5),
+                                                child: Text(
+                                                  value.cashAllocatedWarning,
+                                                  style: TextStyle(
+                                                      color: Colors.yellow),
                                                 ),
-                                                if (value.targetPriceWarning
-                                                        .length !=
-                                                    0)
-                                                  Text(
-                                                    value.targetPriceWarning,
-                                                    style: TextStyle(
-                                                        color: Colors.yellow),
-                                                  ),
-                                                SizedBox(
-                                                  height: 10,
-                                                ),
-                                                if (value.minimumPriceWarning
-                                                        .length !=
-                                                    0)
-                                                  Text(
-                                                    value.minimumPriceWarning,
-                                                    style: TextStyle(
-                                                        color: Colors.yellow),
-                                                  ),
-                                              ],
-                                            )
+                                              ),
                                           ],
                                         );
                                       });
@@ -254,13 +253,12 @@ class _CreateLadder3State extends State<CreateLadder3> {
                           ),
                           ElevatedButton(
                               onPressed: () {
-                                if (cashLessWarning) {
-                                  showAlert(context, {
-                                    "title": "Alert",
-                                    "Content":
-                                        "Your Cash Allocated for these Stock is more than the cash you have, please make changes to proceed further "
-                                  });
-                                } else {
+                                if (_stateProvider!
+                                            .cashAllocatedWarning.length ==
+                                        0 &&
+                                    _stateProvider!
+                                            .initialBuyQtyWarning.length ==
+                                        0) {
                                   Navigator.of(context).push(MaterialPageRoute(
                                       builder: ((context) => CreateLadder4(
                                           widget.stockName,

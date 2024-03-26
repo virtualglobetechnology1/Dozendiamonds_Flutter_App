@@ -304,7 +304,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     child: ListTile(
                       leading: Icon(
                         Icons.settings_rounded,
-                        color: value.defaultTheme ? Colors.black : Colors.white,
+                        color:
+                            value.defaultTheme ? Colors.black : Colors.white70,
                       ),
                       title: Text(
                         "Settings",

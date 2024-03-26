@@ -36,7 +36,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   void initState() {
     super.initState();
     stateProvider ??= Provider.of<CreateLadderProvider>(context, listen: false);
-
+    stateProvider!.index = 0;
     _getUserStockAndLadder();
     // _getLadderDetails();
   }
@@ -165,7 +165,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           Text("${ladderDetails.ladStockName} - ${ladderDetails.ladLadderName}",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
           Text(
-              "Current Price: ${numToCurrency(double.parse(ladderDetails.ladInitialPurchasePrice ?? "0"))}, real ${Provider.of<CreateLadderProvider>(context, listen: true).subscribedStockPrice}",
+              "Current Price: ${numToCurrency(double.parse(ladderDetails.ladInitialPurchasePrice ?? "0"))}",
+              // "Current Price: ${numToCurrency(double.parse(ladderDetails.ladInitialPurchasePrice ?? "0"))}, real ${Provider.of<CreateLadderProvider>(context, listen: true).subscribedStockPrice}",
               style:
                   TextStyle(fontWeight: FontWeight.bold, color: Colors.blue)),
           SizedBox(height: 20),
@@ -326,7 +327,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             ],
           ),
           Container(
-            margin: EdgeInsets.only(left: 60),
+            margin: EdgeInsets.only(left: 10),
             child:
                 Consumer<ThemeProvider>(builder: (context, themeValue, child) {
               return Column(
@@ -342,6 +343,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                           style: TextStyle(fontSize: 15),
                         ),
                         Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
                             ElevatedButton(
                               onPressed: () {
@@ -365,55 +367,55 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                             SizedBox(
                               width: 10,
                             ),
-                            Text('      Copy ladder parameters'),
-                            Checkbox(
-                              shape: CircleBorder(),
-                              side: MaterialStateBorderSide.resolveWith(
-                                (states) => BorderSide(
-                                    width: 2.0,
-                                    color: themeValue.defaultTheme
-                                        ? Colors.black54
-                                        : Colors.grey),
-                              ),
-                              value: stockLadderProvData
-                                      .stockLadders?[i].copyCheckbox ??
-                                  false,
-                              onChanged: (bool? value) {
-                                print(
-                                    "these is the value in the onChanged Parameter $value");
-                                // Update the state variable when the checkbox is changed
-                                for (int j = 0;
-                                    j <
-                                        stockLadderProvData
-                                            .stockLadders!.length;
-                                    j++) {
-                                  if (i == j) {
-                                    valueIndex = stockListIndex;
+                            // Text('      Copy ladder parameters'),
+                            // Checkbox(
+                            //   shape: CircleBorder(),
+                            //   side: MaterialStateBorderSide.resolveWith(
+                            //     (states) => BorderSide(
+                            //         width: 2.0,
+                            //         color: themeValue.defaultTheme
+                            //             ? Colors.black54
+                            //             : Colors.grey),
+                            //   ),
+                            //   value: stockLadderProvData
+                            //           .stockLadders?[i].copyCheckbox ??
+                            //       false,
+                            //   onChanged: (bool? value) {
+                            //     print(
+                            //         "these is the value in the onChanged Parameter $value");
+                            //     // Update the state variable when the checkbox is changed
+                            //     for (int j = 0;
+                            //         j <
+                            //             stockLadderProvData
+                            //                 .stockLadders!.length;
+                            //         j++) {
+                            //       if (i == j) {
+                            //         valueIndex = stockListIndex;
 
-                                    stockLadderProvData
-                                        .stockLadders?[i].copyCheckbox = value;
+                            //         stockLadderProvData
+                            //             .stockLadders?[i].copyCheckbox = value;
 
-                                    if (stockLadderProvData
-                                            .stockLadders?[i].copyCheckbox ??
-                                        false) {
-                                      _copyLadderParameter(CopyLadderRequest(
-                                          clpId: stockLadderProvData.clpId,
-                                          ladId: stockLadderProvData
-                                              .stockLadders?[i].ladId));
-                                    } else {
-                                      _copyLadderParameter(CopyLadderRequest(
-                                          clpId: stockLadderProvData.clpId,
-                                          ladId: null));
-                                    }
-                                    _getUserStockAndLadder();
-                                  } else {
-                                    stockLadderProvData
-                                        .stockLadders?[j].copyCheckbox = false;
-                                  }
-                                }
-                                setState(() {});
-                              },
-                            ),
+                            //         if (stockLadderProvData
+                            //                 .stockLadders?[i].copyCheckbox ??
+                            //             false) {
+                            //           _copyLadderParameter(CopyLadderRequest(
+                            //               clpId: stockLadderProvData.clpId,
+                            //               ladId: stockLadderProvData
+                            //                   .stockLadders?[i].ladId));
+                            //         } else {
+                            //           _copyLadderParameter(CopyLadderRequest(
+                            //               clpId: stockLadderProvData.clpId,
+                            //               ladId: null));
+                            //         }
+                            //         _getUserStockAndLadder();
+                            //       } else {
+                            //         stockLadderProvData
+                            //             .stockLadders?[j].copyCheckbox = false;
+                            //       }
+                            //     }
+                            //     setState(() {});
+                            //   },
+                            // ),
                           ],
                         ),
                       ],

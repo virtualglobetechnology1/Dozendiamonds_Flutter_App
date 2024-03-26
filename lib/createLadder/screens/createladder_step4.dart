@@ -10,6 +10,7 @@ import 'package:dozen_diamond/createLadder/models/stock_ladder_name_model.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import '../../AB_ladder/widgets/edit_recommended_dialog1.dart';
+import '../../DD_Navigation/widgets/bottom_nav_bar.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../global/functions/num_formatting.dart';
 import '../models/ladder_creation_stock_list_update_values_request.dart';
@@ -135,34 +136,58 @@ class _CreateLadder4State extends State<CreateLadder4> {
                         updateLadder: true,
                         editLadder: false,
                         newLadder: true,
+                        symSecurityCode: providerValue
+                            .currentStockParameters.symSecurityCode,
                       );
                     },
                   ).then((dialogBoxResponse) {
                     if (dialogBoxResponse == "ladderCreated") {
-                      providerValue.index = providerValue.index + 1;
-                      Navigator.of(context).pushReplacement(
-                        MaterialPageRoute(
-                          builder: (context) => CreateLadder2(
-                            providerValue
-                                .stockAndLadderList[providerValue.index].clpId,
-                            providerValue
-                                .stockAndLadderList[providerValue.index]
-                                .clpStockName,
-                            providerValue
-                                        .stockAndLadderList[providerValue.index]
-                                        .stockLadders
-                                        ?.isNotEmpty ??
-                                    false
-                                ? providerValue
-                                        .stockAndLadderList[providerValue.index]
-                                        .stockLadders![0]
-                                        .ladderName ??
-                                    ""
-                                : "",
-                            providerValue.index,
+                      if (providerValue.index ==
+                          providerValue.stockAndLadderList.length - 1) {
+                        Navigator.pop(context);
+                        Navigator.pop(context);
+                        Navigator.pop(context);
+                        Navigator.of(context).pushReplacement(MaterialPageRoute(
+                          builder: (context) => BottomNavigationbar(
+                            enableBackButton: false,
+                            enableMenuButton: true,
+                            switchIndex: 2,
+                            goToIndex: 1,
                           ),
-                        ),
-                      );
+                        ));
+                      } else {
+                        providerValue.index = providerValue.index + 1;
+                        Navigator.pop(context);
+                        Navigator.pop(context);
+                        Navigator.pop(context);
+                        Navigator.pop(context);
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(
+                            builder: (context) => CreateLadder2(
+                              providerValue
+                                  .stockAndLadderList[providerValue.index]
+                                  .clpId,
+                              providerValue
+                                  .stockAndLadderList[providerValue.index]
+                                  .clpStockName,
+                              providerValue
+                                          .stockAndLadderList[
+                                              providerValue.index]
+                                          .stockLadders
+                                          ?.isNotEmpty ??
+                                      false
+                                  ? providerValue
+                                          .stockAndLadderList[
+                                              providerValue.index]
+                                          .stockLadders![0]
+                                          .ladderName ??
+                                      ""
+                                  : "",
+                              providerValue.index,
+                            ),
+                          ),
+                        );
+                      }
                     }
                   });
                 },
@@ -295,6 +320,18 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                   ),
                                                 ],
                                               ),
+                                              if (value
+                                                      .stepSizeWarning.length !=
+                                                  0)
+                                                Container(
+                                                  margin: EdgeInsets.symmetric(
+                                                      vertical: 5),
+                                                  child: Text(
+                                                    value.stepSizeWarning,
+                                                    style: TextStyle(
+                                                        color: Colors.yellow),
+                                                  ),
+                                                ),
                                               SizedBox(height: 10),
                                               Row(
                                                 mainAxisAlignment:
@@ -339,32 +376,18 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                   ),
                                                 ],
                                               ),
-                                              Column(
-                                                children: [
-                                                  SizedBox(
-                                                    height: 10,
+                                              if (value.buySellQtyWarning
+                                                      .length !=
+                                                  0)
+                                                Container(
+                                                  margin: EdgeInsets.symmetric(
+                                                      vertical: 5),
+                                                  child: Text(
+                                                    value.buySellQtyWarning,
+                                                    style: TextStyle(
+                                                        color: Colors.yellow),
                                                   ),
-                                                  if (value.targetPriceWarning
-                                                          .length !=
-                                                      0)
-                                                    Text(
-                                                      value.targetPriceWarning,
-                                                      style: TextStyle(
-                                                          color: Colors.yellow),
-                                                    ),
-                                                  SizedBox(
-                                                    height: 10,
-                                                  ),
-                                                  if (value.minimumPriceWarning
-                                                          .length !=
-                                                      0)
-                                                    Text(
-                                                      value.minimumPriceWarning,
-                                                      style: TextStyle(
-                                                          color: Colors.yellow),
-                                                    ),
-                                                ],
-                                              )
+                                                )
                                             ],
                                           );
                                         }),
@@ -401,23 +424,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                   value,
                                                 );
                                               },
-                                              style: value.index ==
-                                                      value.stockAndLadderList
-                                                              .length -
-                                                          1
-                                                  ? ButtonStyle(
-                                                      backgroundColor:
-                                                          MaterialStateProperty
-                                                              .all<Color>(
-                                                                  Colors.red))
-                                                  : null,
-                                              child: value.index ==
-                                                      value.stockAndLadderList
-                                                              .length -
-                                                          1
-                                                  ? Text("Start trading")
-                                                  : Text(
-                                                      "Select next ladder Parameters")),
+                                              child: Text("Create ladder")),
                                         ],
                                       );
                                     });

@@ -40,26 +40,28 @@ class EditRecommendedDialog extends StatefulWidget {
   final bool? isMarketOrder;
   final int? setDefaultBuySellQty;
   final bool? newLadder;
+  final int? symSecurityCode;
 
-  EditRecommendedDialog({
-    Key? key,
-    required this.tE,
-    this.initialPurchasePrice,
-    required this.currentStockPrice,
-    required this.allocatedCash,
-    required this.stockName,
-    this.updateLadder = false,
-    this.minimumPriceForUpdateLadder = 0.0,
-    this.updateLadderList,
-    this.ladderId,
-    this.ladStatus,
-    this.ladderName,
-    required this.symSecurityId,
-    required this.editLadder,
-    this.isMarketOrder = false,
-    this.setDefaultBuySellQty,
-    this.newLadder = true,
-  }) : super(key: key);
+  EditRecommendedDialog(
+      {Key? key,
+      required this.tE,
+      this.initialPurchasePrice,
+      required this.currentStockPrice,
+      required this.allocatedCash,
+      required this.stockName,
+      this.updateLadder = false,
+      this.minimumPriceForUpdateLadder = 0.0,
+      this.updateLadderList,
+      this.ladderId,
+      this.ladStatus,
+      this.ladderName,
+      required this.symSecurityId,
+      required this.editLadder,
+      this.isMarketOrder = false,
+      this.setDefaultBuySellQty,
+      this.newLadder = true,
+      this.symSecurityCode})
+      : super(key: key);
 
   @override
   State<EditRecommendedDialog> createState() => _EditRecommendedDialogState();
@@ -456,28 +458,28 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                           await LadderRestApiService()
                               .createLadder(
                             CreateLadderRequest(
-                              ladDefaultBuySellQuantity: defaultBuySellQty,
-                              ladInitialBuyQuantity: _initialBuyQty,
-                              ladInitialPurchasePrice: _firstPurchasePrice,
-                              ladMinimumPrice: minimumPrice,
-                              ladTargetPrice:
-                                  (double.tryParse(widget.tE) ?? 0.0),
-                              ladStockName: widget.symSecurityId,
-                              ladAvailableCash: widget.allocatedCash,
-                              ladMaxPurchaseCashGain: _maxPurchaseCost,
-                              ladStocksBoughtAfterInitalPurchase:
-                                  _noOfStocksAfterFirstPurchase,
-                              ladCashNeeded: _cashForLadder,
-                              ladCashGainForNewStock: double.tryParse(
-                                      _cashForLadder.toStringAsFixed(2)) ??
-                                  0.0,
-                              ladCashGainForAllStock:
-                                  _maxPurchaseCost + _maxPurchaseCost,
-                              ladCashGainForInitialPurchase:
-                                  _initialPurchaseCost,
-                              ladStepSize: _stepSize,
-                              ladMarketOrder: marketOrder,
-                            ),
+                                ladDefaultBuySellQuantity: defaultBuySellQty,
+                                ladInitialBuyQuantity: _initialBuyQty,
+                                ladInitialPurchasePrice: _firstPurchasePrice,
+                                ladMinimumPrice: minimumPrice,
+                                ladTargetPrice:
+                                    (double.tryParse(widget.tE) ?? 0.0),
+                                ladStockName: widget.symSecurityId,
+                                ladAvailableCash: widget.allocatedCash,
+                                ladMaxPurchaseCashGain: _maxPurchaseCost,
+                                ladStocksBoughtAfterInitalPurchase:
+                                    _noOfStocksAfterFirstPurchase,
+                                ladCashNeeded: _cashForLadder,
+                                ladCashGainForNewStock: double.tryParse(
+                                        _cashForLadder.toStringAsFixed(2)) ??
+                                    0.0,
+                                ladCashGainForAllStock:
+                                    _maxPurchaseCost + _maxPurchaseCost,
+                                ladCashGainForInitialPurchase:
+                                    _initialPurchaseCost,
+                                ladStepSize: _stepSize,
+                                ladMarketOrder: marketOrder,
+                                securityCode: widget.symSecurityCode),
                           )
                               .then((res) {
                             if (res?.status == true) {

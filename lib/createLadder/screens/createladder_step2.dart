@@ -24,7 +24,7 @@ class CreateLadder2 extends StatefulWidget {
 }
 
 class _CreateLadder2State extends State<CreateLadder2> {
-  CreateLadderProvider? stateProvider;
+  CreateLadderProvider? _stateProvider;
   RestApiService restApiService = RestApiService();
   bool properPricingCheck = false;
   String warningMessage = "";
@@ -36,47 +36,10 @@ class _CreateLadder2State extends State<CreateLadder2> {
 
   void initState() {
     super.initState();
-    stateProvider ??= Provider.of<CreateLadderProvider>(context, listen: false);
-    stateProvider!.listenLtpOfStock(context);
+    _stateProvider ??=
+        Provider.of<CreateLadderProvider>(context, listen: false);
+    _stateProvider!.listenLtpOfStock(context);
   }
-
-  // Future<void> _getLadderPrices() async {
-  //   try {
-  //     LadderCreationParameterValues value =
-  //         await restApiService.getLadderPrices(
-  //       LadderCreationParameterValuesRequest(clpId: widget.clpId),
-  //     );
-
-  //     if (value.status!) {
-  //       ladderCreationParametersValues = value.data;
-
-  //       if (value.data != null) {
-  //         StockLadderParameterValues stockLadderParameterValues =
-  //             StockLadderParameterValues(
-  //           clpId: value.data!.clpId,
-  //           clpUserId: value.data!.clpUserId,
-  //           clpStockId: value.data!.clpStockId,
-  //           isLadderCreated: value.data!.isLadderCreated,
-  //           clpTargetPrice: value.data!.clpTargetPrice,
-  //           clpMinimumPrice: value.data!.clpMinimumPrice,
-  //           clpInitialPurchasePrice: value.data!.clpInitialPurchasePrice,
-  //           clpDefaultBuySellQuantity: value.data!.clpDefaultBuySellQuantity,
-  //           clpInitialBuyQuantity: value.data!.clpInitialBuyQuantity,
-  //           clpCashAllocated: value.data!.clpCashAllocated,
-  //           clpStockName: value.data!.clpStockName,
-  //         );
-
-  //         Provider.of<createLadderProvider>(context, listen: false)
-  //             .addStockLadderParameterValues([stockLadderParameterValues]);
-  //       }
-  //       print(" your initial purchase price is ");
-  //     } else {
-  //       print("your initial purchase price is none");
-  //     }
-  //   } catch (e) {
-  //     print("something went wrong: $e");
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -186,6 +149,16 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                         ),
                                       ],
                                     ),
+                                    if (value.targetPriceWarning.length != 0)
+                                      Container(
+                                        margin:
+                                            EdgeInsets.symmetric(vertical: 5),
+                                        child: Text(
+                                          value.targetPriceWarning,
+                                          style:
+                                              TextStyle(color: Colors.yellow),
+                                        ),
+                                      ),
                                     SizedBox(height: 10),
                                     Row(
                                       crossAxisAlignment:
@@ -196,9 +169,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                           child: Text("Target Price Multiplier",
                                               style: TextStyle(fontSize: 16)),
                                         ),
-                                        // SizedBox(
-                                        //   width: 30,
-                                        // ),
                                         Expanded(
                                           flex: 1,
                                           child: TextFormField(
@@ -340,28 +310,24 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                         ),
                                       ],
                                     ),
+                                    if (value.minimumPriceWarning.length != 0)
+                                      Container(
+                                        margin:
+                                            EdgeInsets.symmetric(vertical: 5),
+                                        child: Text(
+                                          value.minimumPriceWarning,
+                                          style:
+                                              TextStyle(color: Colors.yellow),
+                                        ),
+                                      ),
                                     Column(
                                       children: [
                                         SizedBox(
                                           height: 10,
                                         ),
-                                        if (value.targetPriceWarning.length !=
-                                            0)
-                                          Text(
-                                            value.targetPriceWarning,
-                                            style:
-                                                TextStyle(color: Colors.yellow),
-                                          ),
                                         SizedBox(
                                           height: 10,
                                         ),
-                                        if (value.minimumPriceWarning.length !=
-                                            0)
-                                          Text(
-                                            value.minimumPriceWarning,
-                                            style:
-                                                TextStyle(color: Colors.yellow),
-                                          ),
                                       ],
                                     )
                                   ],
@@ -390,17 +356,14 @@ class _CreateLadder2State extends State<CreateLadder2> {
                             onPressed: () {
                               // If the form is valid, display a snackbar. In the real world,
                               // you'd often call a server or save the information in a database.
-                              if (!properPricingCheck) {
+                              if (_stateProvider!.minimumPriceWarning.length ==
+                                      0 &&
+                                  _stateProvider!.targetPriceWarning.length ==
+                                      0) {
                                 Navigator.of(context).push(MaterialPageRoute(
                                     builder: (context) => CreateLadder3(
                                         widget.stockName,
                                         widget.ladStockName)));
-                              } else {
-                                showAlert(context, {
-                                  "title": "Alert",
-                                  "content":
-                                      "You have not Entered a valid price"
-                                });
                               }
                             },
                             child: Text("Select ladder Initial Buy"),
