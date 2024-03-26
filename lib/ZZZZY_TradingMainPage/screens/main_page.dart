@@ -1112,8 +1112,8 @@ class _MainPageState extends State<MainPage>
                                                       });
                                                       if (res?.status ==
                                                           false) {
-                                                        tradingStatusDialog(
-                                                            res?.msg ?? "");
+                                                        // tradingStatusDialog(
+                                                        //     res?.msg ?? "");
                                                         getTradingStatus();
                                                       } else {
                                                         getTradingStatus();

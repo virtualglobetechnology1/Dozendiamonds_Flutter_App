@@ -1144,221 +1144,215 @@ class _LadderTabState extends State<LadderTab> {
                                                                           // Navigator.of(context)
                                                                           //     .pop();
 
-                                                                        await LadderRestApiService()
-                                                                            .getUpdatedLadderStatus(
-                                                                          GetUpdatedLadderStatusRequest(
-                                                                            ladLadderName:
-                                                                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladName,
-                                                                            ladId:
-                                                                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId,
-                                                                            ladStatus:
-                                                                                "ACTIVE",
-                                                                            ladReinvestProfit:
-                                                                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).reinvestProfit,
-                                                                            ladStockName:
-                                                                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladStockName,
-                                                                          ),
-                                                                        )
-                                                                            .then((res) {
-                                                                          Navigator.of(context)
-                                                                              .pushReplacement(MaterialPageRoute(
-                                                                            builder:
-                                                                                (context) {
-                                                                              return BottomNavigationbar(
-                                                                                enableBackButton: false,
-                                                                                enableMenuButton: true,
-                                                                                switchIndex: 2,
-                                                                                goToIndex: 1,
-                                                                              );
-                                                                            },
-                                                                          ));
-                                                                          if (res?.status ==
-                                                                              true) {
-                                                                            updateLadderData();
-                                                                          } else {
-                                                                            if (res?.msg !=
-                                                                                null) {
-                                                                              showDialog(
-                                                                                context: context,
-                                                                                builder: (context) {
-                                                                                  return AlertDialog(
-                                                                                    backgroundColor: Colors.transparent,
-                                                                                    content: Column(
-                                                                                      mainAxisAlignment: MainAxisAlignment.center,
-                                                                                      children: [
-                                                                                        Container(
-                                                                                          padding: const EdgeInsets.only(
-                                                                                            top: 20,
-                                                                                            bottom: 10,
-                                                                                            left: 20,
-                                                                                            right: 20,
-                                                                                          ),
-                                                                                          width: double.infinity,
-                                                                                          decoration: BoxDecoration(
-                                                                                            color: Colors.black,
-                                                                                            borderRadius: BorderRadius.circular(
-                                                                                              20,
-                                                                                            ),
-                                                                                            border: Border.all(
-                                                                                              color: Colors.white,
-                                                                                            ),
-                                                                                          ),
-                                                                                          child: Column(
-                                                                                            mainAxisSize: MainAxisSize.min,
-                                                                                            children: [
-                                                                                              Text(
-                                                                                                "${res?.msg}",
-                                                                                                style: const TextStyle(
-                                                                                                  color: Colors.white,
-                                                                                                ),
-                                                                                              ),
-                                                                                              const SizedBox(
-                                                                                                height: 10,
-                                                                                              ),
-                                                                                              TextButton(
-                                                                                                onPressed: () {
-                                                                                                  Navigator.of(context).pop();
-                                                                                                },
-                                                                                                child: const Text(
-                                                                                                  "Ok",
-                                                                                                  style: TextStyle(color: Colors.cyanAccent),
-                                                                                                ),
-                                                                                              )
-                                                                                            ],
-                                                                                          ),
-                                                                                        ),
-                                                                                      ],
-                                                                                    ),
-                                                                                  );
-                                                                                },
-                                                                              );
+                                                                          await LadderRestApiService()
+                                                                              .getUpdatedLadderStatus(
+                                                                            GetUpdatedLadderStatusRequest(
+                                                                              ladLadderName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladName,
+                                                                              ladId: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladderId,
+                                                                              ladStatus: "ACTIVE",
+                                                                              ladReinvestProfit: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).reinvestProfit,
+                                                                              ladStockName: ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).ladStockName,
+                                                                            ),
+                                                                          )
+                                                                              .then((res) {
+                                                                            Navigator.of(context).pushReplacement(MaterialPageRoute(
+                                                                              builder: (context) {
+                                                                                return BottomNavigationbar(
+                                                                                  enableBackButton: false,
+                                                                                  enableMenuButton: true,
+                                                                                  switchIndex: 2,
+                                                                                  goToIndex: 1,
+                                                                                );
+                                                                              },
+                                                                            ));
+                                                                            if (res?.status ==
+                                                                                true) {
+                                                                              updateLadderData();
                                                                             } else {
-                                                                              showCustomAlertDialogFromHelper(context, res?.msg ?? "");
+                                                                              if (res?.msg != null) {
+                                                                                showDialog(
+                                                                                  context: context,
+                                                                                  builder: (context) {
+                                                                                    return AlertDialog(
+                                                                                      backgroundColor: Colors.transparent,
+                                                                                      content: Column(
+                                                                                        mainAxisAlignment: MainAxisAlignment.center,
+                                                                                        children: [
+                                                                                          Container(
+                                                                                            padding: const EdgeInsets.only(
+                                                                                              top: 20,
+                                                                                              bottom: 10,
+                                                                                              left: 20,
+                                                                                              right: 20,
+                                                                                            ),
+                                                                                            width: double.infinity,
+                                                                                            decoration: BoxDecoration(
+                                                                                              color: Colors.black,
+                                                                                              borderRadius: BorderRadius.circular(
+                                                                                                20,
+                                                                                              ),
+                                                                                              border: Border.all(
+                                                                                                color: Colors.white,
+                                                                                              ),
+                                                                                            ),
+                                                                                            child: Column(
+                                                                                              mainAxisSize: MainAxisSize.min,
+                                                                                              children: [
+                                                                                                Text(
+                                                                                                  "${res?.msg}",
+                                                                                                  style: const TextStyle(
+                                                                                                    color: Colors.white,
+                                                                                                  ),
+                                                                                                ),
+                                                                                                const SizedBox(
+                                                                                                  height: 10,
+                                                                                                ),
+                                                                                                TextButton(
+                                                                                                  onPressed: () {
+                                                                                                    Navigator.of(context).pop();
+                                                                                                  },
+                                                                                                  child: const Text(
+                                                                                                    "Ok",
+                                                                                                    style: TextStyle(color: Colors.cyanAccent),
+                                                                                                  ),
+                                                                                                )
+                                                                                              ],
+                                                                                            ),
+                                                                                          ),
+                                                                                        ],
+                                                                                      ),
+                                                                                    );
+                                                                                  },
+                                                                                );
+                                                                              } else {
+                                                                                showCustomAlertDialogFromHelper(context, res?.msg ?? "");
+                                                                              }
                                                                             }
-                                                                          }
-                                                                        });
-                                                                      },
-                                                                      child:
-                                                                          const Text(
-                                                                        "Ok",
-                                                                        style: TextStyle(
-                                                                            color:
-                                                                                Colors.cyanAccent),
+                                                                          });
+                                                                        },
+                                                                        child:
+                                                                            const Text(
+                                                                          "Ok",
+                                                                          style:
+                                                                              TextStyle(color: Colors.cyanAccent),
+                                                                        ),
                                                                       ),
-                                                                    ),
-                                                                  ],
-                                                                )
-                                                              ],
+                                                                    ],
+                                                                  )
+                                                                ],
+                                                              ),
                                                             ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    );
-                                                  },
-                                                );
-                                              },
-                                              child: const Text(
-                                                "Activate Ladder",
-                                                textAlign: TextAlign.center,
+                                                          ],
+                                                        ),
+                                                      );
+                                                    },
+                                                  );
+                                                },
+                                                child: const Text(
+                                                  "Activate Ladder",
+                                                  textAlign: TextAlign.center,
+                                                ),
                                               ),
-                                            ),
-                                          )
-                                        else
-                                          Expanded(
-                                            child: ElevatedButton(
-                                              style: ElevatedButton.styleFrom(
-                                                  backgroundColor: Colors.red),
-                                              onPressed: () async {
-                                                await LadderRestApiService()
-                                                    .getPositionById(
-                                                        ((widget.ladderlist[index]
-                                                                        ["Data"]
-                                                                    as List)[i]
-                                                                as LadderListModel)
-                                                            .ladderId)
-                                                    .then((response) {
-                                                  String dialogMessage =
-                                                      "Are you sure you want to deactivate the ladder ?";
-                                                  showCustomAlertDialogFromHelper(
-                                                      context, dialogMessage,
-                                                      () async {
-                                                    await LadderRestApiService()
-                                                        .getUpdatedLadderStatus(
-                                                      GetUpdatedLadderStatusRequest(
-                                                          ladLadderName:
-                                                              ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
-                                                                  .ladName,
-                                                          ladId: ((widget.ladderlist[index]["Data"]
-                                                                      as List)[i]
-                                                                  as LadderListModel)
-                                                              .ladderId,
-                                                          ladStatus: "INACTIVE",
-                                                          ladStockName: ((widget.ladderlist[index]
-                                                                          ["Data"]
-                                                                      as List)[i]
-                                                                  as LadderListModel)
-                                                              .ladStockName,
-                                                          ladReinvestProfit:
-                                                              ((widget.ladderlist[index]["Data"] as List)[i]
-                                                                      as LadderListModel)
-                                                                  .reinvestProfit),
-                                                    )
-                                                        .then((res) {
-                                                      Navigator.of(context)
-                                                          .pushReplacement(
-                                                              MaterialPageRoute(
-                                                        builder: (context) {
-                                                          return BottomNavigationbar(
-                                                            enableBackButton:
-                                                                false,
-                                                            enableMenuButton:
-                                                                true,
-                                                            switchIndex: 2,
-                                                            goToIndex: 1,
-                                                          );
-                                                        },
-                                                      ));
-                                                      updateLadderData();
+                                            )
+                                          else
+                                            Expanded(
+                                              child: ElevatedButton(
+                                                style: ElevatedButton.styleFrom(
+                                                    backgroundColor:
+                                                        Colors.red),
+                                                onPressed: () async {
+                                                  await LadderRestApiService()
+                                                      .getPositionById(((widget
+                                                                          .ladderlist[
+                                                                      index]["Data"]
+                                                                  as List)[i]
+                                                              as LadderListModel)
+                                                          .ladderId)
+                                                      .then((response) {
+                                                    String dialogMessage =
+                                                        "Are you sure you want to deactivate the ladder ?";
+                                                    showCustomAlertDialogFromHelper(
+                                                        context, dialogMessage,
+                                                        () async {
+                                                      await LadderRestApiService()
+                                                          .getUpdatedLadderStatus(
+                                                        GetUpdatedLadderStatusRequest(
+                                                            ladLadderName:
+                                                                ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
+                                                                    .ladName,
+                                                            ladId: ((widget.ladderlist[index]["Data"]
+                                                                        as List)[i]
+                                                                    as LadderListModel)
+                                                                .ladderId,
+                                                            ladStatus:
+                                                                "INACTIVE",
+                                                            ladStockName: ((widget.ladderlist[index]
+                                                                            ["Data"]
+                                                                        as List)[i]
+                                                                    as LadderListModel)
+                                                                .ladStockName,
+                                                            ladReinvestProfit:
+                                                                ((widget.ladderlist[index]["Data"] as List)[i]
+                                                                        as LadderListModel)
+                                                                    .reinvestProfit),
+                                                      )
+                                                          .then((res) {
+                                                        Navigator.of(context)
+                                                            .pushReplacement(
+                                                                MaterialPageRoute(
+                                                          builder: (context) {
+                                                            return BottomNavigationbar(
+                                                              enableBackButton:
+                                                                  false,
+                                                              enableMenuButton:
+                                                                  true,
+                                                              switchIndex: 2,
+                                                              goToIndex: 1,
+                                                            );
+                                                          },
+                                                        ));
+                                                        updateLadderData();
+                                                      });
                                                     });
                                                   });
-                                                });
-                                              },
-                                              child: const Text(
-                                                "Deactivate Ladder",
-                                                textAlign: TextAlign.center,
+                                                },
+                                                child: const Text(
+                                                  "Deactivate Ladder",
+                                                  textAlign: TextAlign.center,
+                                                ),
                                               ),
                                             ),
+                                          const SizedBox(
+                                            width: 5,
                                           ),
-                                        const SizedBox(
-                                          width: 5,
-                                        ),
-                                      ],
-                                    ),
-                                  const Divider(
-                                    height: 20,
-                                    thickness: 1,
-                                    color: Colors.white54,
-                                    indent: 15,
-                                    endIndent: 15,
-                                  )
-                                ],
-                              ),
-                          // const Divider(
-                          //   height: 20,
-                          //   thickness: 1,
-                          //   color: Colors.white54,
-                          //   indent: 15,
-                          //   endIndent: 15,
-                          // )
-                        ],
-                      ),
-                    )
-                  : Container();
-            },
-            // separatorBuilder: (context, index) => const Divider(
-            //   color: Colors.white70,
-            // ),
-            itemCount: widget.ladderlist.length,
-          );
+                                        ],
+                                      ),
+                                    const Divider(
+                                      height: 20,
+                                      thickness: 1,
+                                      color: Colors.white54,
+                                      indent: 15,
+                                      endIndent: 15,
+                                    )
+                                  ],
+                                ),
+                            // const Divider(
+                            //   height: 20,
+                            //   thickness: 1,
+                            //   color: Colors.white54,
+                            //   indent: 15,
+                            //   endIndent: 15,
+                            // )
+                          ],
+                        ),
+                      )
+                    : Container();
+              },
+              // separatorBuilder: (context, index) => const Divider(
+              //   color: Colors.white70,
+              // ),
+              itemCount: widget.ladderlist.length,
+            );
+          });
   }
 }
