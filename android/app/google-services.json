@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "837991657477",
+    "project_id": "pushnotification-dad24",
+    "storage_bucket": "pushnotification-dad24.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:837991657477:android:9cdce78d61b8cd6146ec6c",
+        "android_client_info": {
+          "package_name": "com.example.city_discount"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATnac1qYFzHNTwb5-aE-gv-Lct6bwfaYw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:837991657477:android:8c0e663567f430e246ec6c",
+        "android_client_info": {
+          "package_name": "com.example.dozen_diamonds"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATnac1qYFzHNTwb5-aE-gv-Lct6bwfaYw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

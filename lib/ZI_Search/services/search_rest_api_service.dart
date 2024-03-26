@@ -99,7 +99,8 @@ class SearchRestApiService {
         var url = Uri.parse("${baseUrl}deleteUserStocksDraft/");
         var payload = json.encode({
           "reg_id": deleteUserStocksDraftRequest.regId,
-          "stockList": deleteUserStocksDraftRequest.stockList
+          "stockList": deleteUserStocksDraftRequest.stockList,
+          "forceDelete": deleteUserStocksDraftRequest.forceDelete
         });
         var response = await http.post(
           url,
@@ -109,7 +110,7 @@ class SearchRestApiService {
             ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
-
+        print("deleteUserStockDraftList response ${response.body}");
         if (response.statusCode == 200) {
           final apiResponse = json.decode(response.body);
           return DeleteUserStocksDraftResponse().fromJson(apiResponse);

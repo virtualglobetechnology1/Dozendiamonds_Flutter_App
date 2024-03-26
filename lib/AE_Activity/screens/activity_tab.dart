@@ -1,5 +1,7 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 import '../models/get_new_user_activity_response.dart';
 import '../services/activity_rest_api_service.dart';
@@ -77,7 +79,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -86,7 +88,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -94,7 +96,7 @@ class _ActivityTabState extends State<ActivityTab> {
               "Created at: $formattedDateTime".trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -111,7 +113,7 @@ class _ActivityTabState extends State<ActivityTab> {
               "${getUserNewActivityResponse?.data?[index].actMessageTitle?.trim()}",
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -119,7 +121,7 @@ class _ActivityTabState extends State<ActivityTab> {
               "Deleted At: ${formattedDateTime?.trim()}".trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -137,7 +139,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -146,7 +148,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -155,7 +157,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -173,7 +175,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -182,7 +184,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -191,7 +193,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -208,7 +210,7 @@ class _ActivityTabState extends State<ActivityTab> {
               "Following Ladder Executed".trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -217,7 +219,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -226,7 +228,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -243,7 +245,7 @@ class _ActivityTabState extends State<ActivityTab> {
               "Position closed".trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -252,7 +254,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -260,7 +262,7 @@ class _ActivityTabState extends State<ActivityTab> {
               "Ladder Closed At: ${formattedDateTime!.trim()}".trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -278,7 +280,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -287,7 +289,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -305,7 +307,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -314,7 +316,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -323,7 +325,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -341,7 +343,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -350,7 +352,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -359,7 +361,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -377,7 +379,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -386,7 +388,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -404,7 +406,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -413,7 +415,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -431,7 +433,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -440,7 +442,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -458,7 +460,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -467,7 +469,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -485,7 +487,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -494,7 +496,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -503,7 +505,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -512,7 +514,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -521,7 +523,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -539,7 +541,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -548,7 +550,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -557,7 +559,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     text: "Profit:".trim(),
                     style: const TextStyle(
                       fontSize: 16,
-                      color: Colors.white,
+                      // // color: Colors.white,
                       fontWeight: FontWeight.normal,
                     ),
                     children: [
@@ -565,8 +567,8 @@ class _ActivityTabState extends State<ActivityTab> {
                     text:
                         " +${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.profit}",
                     style: TextStyle(
-                      color: Colors.green,
-                    ),
+                        // // color: Colors.green,
+                        ),
                   )
                 ])),
             Text(
@@ -574,7 +576,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -583,7 +585,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -601,7 +603,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -610,7 +612,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -619,7 +621,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                // // color: Colors.white,
                 fontWeight: FontWeight.normal,
               ),
             ),
@@ -649,13 +651,16 @@ class _ActivityTabState extends State<ActivityTab> {
                   return activityUI(index);
                 },
                 separatorBuilder: (context, index) {
-                  return const Divider(
-                    height: 0,
-                    thickness: 1,
-                    color: Colors.white54,
-                    indent: 15,
-                    endIndent: 15,
-                  );
+                  return Consumer<ThemeProvider>(
+                      builder: (context, value, child) {
+                    return Divider(
+                      height: 0,
+                      thickness: 1,
+                      color: value.defaultTheme ? Colors.black : Colors.white54,
+                      indent: 15,
+                      endIndent: 15,
+                    );
+                  });
                 },
                 itemCount: getUserNewActivityResponse?.data?.length ?? 0,
               );

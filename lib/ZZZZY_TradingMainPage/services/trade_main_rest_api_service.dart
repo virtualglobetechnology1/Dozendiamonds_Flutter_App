@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/inactive_all_ladder_response.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/is_any_ladder_active_response.dart';
+
 import '../../Reusableconstantservices/notknown/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
@@ -140,6 +143,56 @@ class TradeMainRestApiService {
       }
     } catch (e) {
       rethrow;
+    }
+  }
+
+  Future<IsAnyLadderActiveResponse?> isAnyLadderActive() async {
+    try {
+      var accessToken = await _generateToken;
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        var userId = await _getUserID;
+        var url = Uri.parse('$baseUrl2$userId/ladders/is-any-ladder-active');
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        });
+        print("isAnyLadderActive response: ${response.body}");
+        if (response.statusCode == 200) {
+          return IsAnyLadderActiveResponse()
+              .fromJson(jsonDecode(response.body));
+        } else {
+          throw "isAnyLadderActive status code is wrong ${response.statusCode}";
+        }
+      }
+    } catch (e) {
+      throw "isAnyLadderActive $e";
+    }
+  }
+
+  Future<InActiveAllLadderResponse> deactiveAllLadder() async {
+    try {
+      var accessToken = await _generateToken;
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        var userId = await _getUserID;
+        var url = Uri.parse('$baseUrl2$userId/ladders/inactive-all');
+        var response = await http.put(url, headers: {
+          "content-type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken
+        });
+        print("deActiveAllLadder response is ${response.body}");
+        if (response.statusCode == 200) {
+          return InActiveAllLadderResponse()
+              .fromJson(jsonDecode(response.body));
+        } else {
+          throw "deActiveAllLadders error is status Code ${response.statusCode}";
+        }
+      }
+    } catch (e) {
+      throw ("deactiveAllLadder error in catch block $e");
     }
   }
 }

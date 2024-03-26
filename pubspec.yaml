@@ -34,6 +34,8 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
   intl: ^0.18.0
+  firebase_core: 
+  firebase_messaging: 
   # intl: ^0.15.2
   font_awesome_flutter: ^10.1.0
   fl_chart: ^0.61.0

@@ -1,11 +1,22 @@
+import 'package:dozen_diamond/ZI_Search/models/delete_user_stocks_draft_request.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:dozen_diamond/ZI_Search/services/search_rest_api_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SelectedStockWarningDialog extends StatefulWidget {
   final String? warningMessage;
   final List<String>? ladderName;
+  final String? stockName;
+  final bool? isForWarning;
+  final int? symId;
   const SelectedStockWarningDialog(
-      {super.key, this.warningMessage, this.ladderName});
+      {super.key,
+      this.warningMessage,
+      this.ladderName,
+      this.stockName,
+      this.isForWarning,
+      this.symId});
 
   @override
   State<SelectedStockWarningDialog> createState() =>
@@ -14,6 +25,20 @@ class SelectedStockWarningDialog extends StatefulWidget {
 
 class _SelectedStockWarningDialogState
     extends State<SelectedStockWarningDialog> {
+  Future<void> _deleteLaddersAndStock() async {
+    final pref = await SharedPreferences.getInstance();
+
+    await SearchRestApiService()
+        .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
+          forceDelete: true,
+          regId: pref.getInt("reg_id").toString(),
+          stockList: [widget.symId!],
+        ))
+        .then((value) => {
+              print("deleteLaddersAndStock message ${value!.message}"),
+            });
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -60,19 +85,59 @@ class _SelectedStockWarningDialogState
           ),
 
           SizedBox(height: 10),
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 8.0),
-              child: ElevatedButton.icon(
-                  onPressed: () {
-                    Fluttertoast.showToast(
-                        msg: "These feature will be unlocked soon");
-                  },
-                  style: ButtonStyle(
-                      backgroundColor: MaterialStateProperty.all(Colors.red)),
-                  icon: Icon(Icons.delete),
-                  label: Text("Delete Stock Name")),
-            ),
+
+          Row(
+            mainAxisAlignment: widget.isForWarning ?? false
+                ? MainAxisAlignment.spaceBetween
+                : MainAxisAlignment.center,
+            children: widget.isForWarning ?? false
+                ? [
+                    Padding(
+                      padding: EdgeInsets.only(left: 15.0, bottom: 10.0),
+                      child: Row(
+                        children: [
+                          ElevatedButton(
+                              style: ButtonStyle(
+                                  backgroundColor:
+                                      MaterialStatePropertyAll(Colors.red)),
+                              onPressed: () {
+                                // Navigator.pop(context);
+                              },
+                              child: Text("De-Active all the ladders")),
+                          SizedBox(
+                            width: 40,
+                          ),
+                          ElevatedButton(
+                              onPressed: () {
+                                Navigator.pop(context);
+                              },
+                              child: Text("Back"))
+                        ],
+                      ),
+                    ),
+                  ]
+                : [
+                    Center(
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 8.0),
+                        child: ElevatedButton.icon(
+                            onPressed: () {
+                              _deleteLaddersAndStock();
+
+                              Fluttertoast.showToast(
+                                  msg: "Stock Deleted Successfully");
+                              setState(() {
+                                Navigator.pop(context);
+                              });
+                            },
+                            style: ButtonStyle(
+                                backgroundColor:
+                                    MaterialStateProperty.all(Colors.red)),
+                            icon: Icon(Icons.delete),
+                            label: Text("Delete ${widget.stockName}")),
+                      ),
+                    ),
+                  ],
           )
         ],
       ),

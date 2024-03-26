@@ -1,6 +1,9 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/Splash_Screen/Screen/splashScreen.dart';
+import 'package:dozen_diamond/ZZZZ_main/services/main_file_services.dart';
+import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -12,8 +15,10 @@ import '../../ZI_search/stateManagement/socketProvider.dart';
 import '../../ZZZZY_tradingMainPage/stateManagement/global_state_provider.dart';
 import '../../createLadder/stateManagement/create_ladder_provider.dart';
 import '../../global/services/stock_price_listener.dart';
-import '../../login/screens/login_page.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
+
+import '../services/push_notification.dart';
 
 ThemeManager themeManager = new ThemeManager();
 
@@ -26,8 +31,26 @@ class MyHttpOverrides extends HttpOverrides {
   }
 }
 
+Future _firebaseBackgroundMessage(RemoteMessage message) async {
+  if (message.notification != null) {
+    print("Some notification received");
+  }
+}
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  //<--------starts here ------->
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  String userNotificationToken = await PushNotification.init();
+  //listening to background notification
+  print("here is the token $userNotificationToken");
+  FirebaseMessaging.onBackgroundMessage(_firebaseBackgroundMessage);
+  MainFileService().pushNotificationResponse(userNotificationToken);
+  //<-------ends here----------->
+
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);

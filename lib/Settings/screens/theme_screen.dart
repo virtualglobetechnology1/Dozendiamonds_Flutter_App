@@ -43,6 +43,23 @@ class _ThemeScreenState extends State<ThemeScreen> {
                         children: [
                           Text("Default", style: checkerFont),
                           Checkbox(
+                              activeColor: Colors.white,
+                              checkColor: Colors.blue,
+                              shape: const CircleBorder(),
+                              value: !value.defaultTheme,
+                              onChanged: (bool? newValue) {
+                                value.defaultTheme = !newValue!;
+                              })
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 20.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Light", style: TextStyle(fontSize: 20)),
+                          Checkbox(
                               side: MaterialStateBorderSide.resolveWith(
                                 (states) => BorderSide(
                                     width: 2.0,
@@ -56,23 +73,6 @@ class _ThemeScreenState extends State<ThemeScreen> {
                               value: value.defaultTheme,
                               onChanged: (bool? newValue) {
                                 value.defaultTheme = newValue!;
-                              })
-                        ],
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 20.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text("Dark", style: TextStyle(fontSize: 20)),
-                          Checkbox(
-                              activeColor: Colors.white,
-                              checkColor: Colors.blue,
-                              shape: const CircleBorder(),
-                              value: !value.defaultTheme,
-                              onChanged: (bool? newValue) {
-                                value.defaultTheme = !newValue!;
                               })
                         ],
                       ),
