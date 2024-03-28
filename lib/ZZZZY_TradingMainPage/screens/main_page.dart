@@ -302,23 +302,41 @@ class _MainPageState extends State<MainPage>
                     Expanded(
                       flex: 2,
                       child: TextButton(
-                        onPressed: () {
-                          TradeMainRestApiService()
-                              .activateAllLadder()
-                              .then((value) {
-                            Navigator.pop(context);
-                            Fluttertoast.showToast(msg: value!.msg!);
-                            Navigator.of(context).pushReplacement(
-                                MaterialPageRoute(builder: (context) {
-                              return BottomNavigationbar(
-                                enableBackButton: false,
-                                enableMenuButton: true,
-                                switchIndex: 2,
-                                goToIndex: _tabController.index,
-                              );
-                            }));
-                          });
-                        },
+                        onPressed: forDeactivating
+                            ? () {
+                                TradeMainRestApiService()
+                                    .deactiveAllLadder()
+                                    .then((value) {
+                                  Navigator.pop(context);
+                                  Fluttertoast.showToast(msg: value.msg!);
+                                  Navigator.of(context).pushReplacement(
+                                      MaterialPageRoute(builder: (context) {
+                                    return BottomNavigationbar(
+                                      enableBackButton: false,
+                                      enableMenuButton: true,
+                                      switchIndex: 3,
+                                      goToIndex: _tabController.index,
+                                    );
+                                  }));
+                                });
+                              }
+                            : () {
+                                TradeMainRestApiService()
+                                    .activateAllLadder()
+                                    .then((value) {
+                                  Navigator.pop(context);
+                                  Fluttertoast.showToast(msg: value!.msg!);
+                                  Navigator.of(context).pushReplacement(
+                                      MaterialPageRoute(builder: (context) {
+                                    return BottomNavigationbar(
+                                      enableBackButton: false,
+                                      enableMenuButton: true,
+                                      switchIndex: 3,
+                                      goToIndex: _tabController.index,
+                                    );
+                                  }));
+                                });
+                              },
                         child: const Text(
                           "Proceed",
                           style: TextStyle(color: Colors.cyan, fontSize: 16),
@@ -920,7 +938,7 @@ class _MainPageState extends State<MainPage>
                           return BottomNavigationbar(
                             enableBackButton: false,
                             enableMenuButton: true,
-                            switchIndex: 2,
+                            switchIndex: 3,
                             goToIndex: _tabController.index,
                             selectedTicker: selectedTickerSimulation!,
                           );
@@ -948,22 +966,22 @@ class _MainPageState extends State<MainPage>
     switch (_tabController.index) {
       case 0:
         {
-          downloadCsv = ladderCsvDialog();
+          downloadCsv = positionCsvDialog();
           break;
         }
       case 1:
         {
-          downloadCsv = tradeCsvDialog();
+          downloadCsv = ladderCsvDialog();
           break;
         }
       case 2:
         {
-          downloadCsv = orderCsvDialog();
+          downloadCsv = tradeCsvDialog();
           break;
         }
       case 3:
         {
-          downloadCsv = positionCsvDialog();
+          downloadCsv = orderCsvDialog();
           break;
         }
       case 4:
@@ -1074,57 +1092,136 @@ class _MainPageState extends State<MainPage>
                                             )
                                           : !singleLadderExist
                                               ? const SizedBox()
-                                              : ElevatedButton(
-                                                  onPressed: () {
-                                                    setState(() {
-                                                      globalStateProvider
-                                                          ?.updateTradingStatus(
-                                                              null);
-                                                    });
-                                                    TradeMainRestApiService()
-                                                        .startTrading(
-                                                      StartTradingRequest(
-                                                        actTradingStatus: true,
-                                                      ),
+                                              : singleActiveLadderStatus
+                                                  ? Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        ElevatedButton(
+                                                            style: ButtonStyle(
+                                                                backgroundColor:
+                                                                    MaterialStatePropertyAll(
+                                                                        Colors
+                                                                            .purple)),
+                                                            onPressed: () {
+                                                              tradingStatusDialog(
+                                                                  "Do You want to Deactive all the ladders",
+                                                                  "Deactive all Ladders",
+                                                                  true);
+                                                            },
+                                                            child: Text(
+                                                                "Deactivate All the Ladders",
+                                                                style: TextStyle(
+                                                                    fontSize:
+                                                                        12))),
+                                                        ElevatedButton(
+                                                          onPressed: () {
+                                                            setState(() {
+                                                              globalStateProvider
+                                                                  ?.updateTradingStatus(
+                                                                      null);
+                                                            });
+                                                            TradeMainRestApiService()
+                                                                .startTrading(
+                                                              StartTradingRequest(
+                                                                actTradingStatus:
+                                                                    true,
+                                                              ),
+                                                            )
+                                                                .then((res) {
+                                                              Navigator.of(
+                                                                      context)
+                                                                  .pushReplacement(
+                                                                      MaterialPageRoute(
+                                                                builder:
+                                                                    (context) {
+                                                                  return BottomNavigationbar(
+                                                                    enableBackButton:
+                                                                        false,
+                                                                    enableMenuButton:
+                                                                        true,
+                                                                    switchIndex:
+                                                                        2,
+                                                                    goToIndex:
+                                                                        _tabController
+                                                                            .index,
+                                                                  );
+                                                                },
+                                                              ));
+                                                              setState(() {
+                                                                // _tabController.index = 3;
+                                                                globalStateProvider
+                                                                    ?.updateSimulationVisibility(
+                                                                        true);
+                                                              });
+                                                              if (res?.status ==
+                                                                  false) {
+                                                                // tradingStatusDialog(
+                                                                //     res?.msg ?? "");
+                                                                getTradingStatus();
+                                                              } else {
+                                                                getTradingStatus();
+                                                              }
+                                                            });
+                                                          },
+                                                          child: Text(
+                                                              "Start Trading",
+                                                              textAlign:
+                                                                  TextAlign
+                                                                      .center),
+                                                        ),
+                                                      ],
                                                     )
-                                                        .then((res) {
-                                                      Navigator.of(context)
-                                                          .pushReplacement(
-                                                              MaterialPageRoute(
-                                                        builder: (context) {
-                                                          return BottomNavigationbar(
-                                                            enableBackButton:
-                                                                false,
-                                                            enableMenuButton:
-                                                                true,
-                                                            switchIndex: 2,
-                                                            goToIndex:
-                                                                _tabController
-                                                                    .index,
-                                                          );
-                                                        },
-                                                      ));
-                                                      setState(() {
-                                                        // _tabController.index = 3;
-                                                        globalStateProvider
-                                                            ?.updateSimulationVisibility(
-                                                                true);
-                                                      });
-                                                      if (res?.status ==
-                                                          false) {
-                                                        // tradingStatusDialog(
-                                                        //     res?.msg ?? "");
-                                                        getTradingStatus();
-                                                      } else {
-                                                        getTradingStatus();
-                                                      }
-                                                    });
-                                                  },
-                                                  child: const Text(
-                                                    "Start Trading",
-                                                    textAlign: TextAlign.center,
-                                                  ),
-                                                ),
+                                                  : Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        ElevatedButton(
+                                                            style: ButtonStyle(
+                                                                backgroundColor:
+                                                                    MaterialStatePropertyAll(
+                                                                        Colors
+                                                                            .purple)),
+                                                            onPressed: () {
+                                                              tradingStatusDialog(
+                                                                  "Do You want to Activate all the ladders",
+                                                                  "Activate all Ladders",
+                                                                  false);
+                                                              getTradingStatus();
+                                                            },
+                                                            child: Text(
+                                                                "Activate All the Ladders",
+                                                                style: TextStyle(
+                                                                    fontSize:
+                                                                        12))),
+                                                        ElevatedButton(
+                                                          onPressed: () {
+                                                            Fluttertoast.showToast(
+                                                                msg:
+                                                                    "Active any ladder to start trading");
+                                                          },
+                                                          child: Row(
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .spaceBetween,
+                                                            children: [
+                                                              const Text(
+                                                                  "Start Trading",
+                                                                  textAlign:
+                                                                      TextAlign
+                                                                          .center),
+                                                              SizedBox(
+                                                                width: 20,
+                                                              ),
+                                                              Icon(Icons.lock,
+                                                                  size: 20),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
                                 ),
                               ),
                               if (_tabController.index == 2)
@@ -1243,7 +1340,7 @@ class _MainPageState extends State<MainPage>
                                       MaterialPageRoute(
                                         builder: (context) =>
                                             const BottomNavigationbar(
-                                          switchIndex: 1,
+                                          switchIndex: 3,
                                         ),
                                       ),
                                     );
