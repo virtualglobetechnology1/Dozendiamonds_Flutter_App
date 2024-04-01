@@ -117,80 +117,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 child: Text("Cancel"),
               ),
               TextButton(
-                onPressed: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) {
-                      return EditRecommendedDialog(
-                        symSecurityId: providerValue.stockSymSecurityId,
-                        stockName: providerValue.stockSymSecurityId,
-                        tE: providerValue.targetPrice.toString(),
-                        initialPurchasePrice:
-                            providerValue.initialBuyPrice.toString(),
-                        currentStockPrice:
-                            providerValue.initialBuyPrice.toString(),
-                        allocatedCash: double.parse(
-                            providerValue.cashAllocated.toString()),
-                        isMarketOrder: true,
-                        minimumPriceForUpdateLadder: providerValue.minimumPrice,
-                        updateLadder: true,
-                        editLadder: false,
-                        newLadder: true,
-                        symSecurityCode: providerValue
-                            .currentStockParameters.symSecurityCode,
-                      );
-                    },
-                  ).then((dialogBoxResponse) {
-                    if (dialogBoxResponse == "ladderCreated") {
-                      if (providerValue.index ==
-                          providerValue.stockAndLadderList.length - 1) {
-                        Navigator.pop(context);
-                        Navigator.pop(context);
-                        Navigator.pop(context);
-                        Navigator.of(context).pushReplacement(MaterialPageRoute(
-                          builder: (context) => BottomNavigationbar(
-                            enableBackButton: false,
-                            enableMenuButton: true,
-                            switchIndex: 2,
-                            goToIndex: 1,
-                          ),
-                        ));
-                      } else {
-                        providerValue.index = providerValue.index + 1;
-                        Navigator.pop(context);
-                        Navigator.pop(context);
-                        Navigator.pop(context);
-                        Navigator.pop(context);
-                        Navigator.of(context).pushReplacement(
-                          MaterialPageRoute(
-                            builder: (context) => CreateLadder2(
-                              providerValue
-                                  .stockAndLadderList[providerValue.index]
-                                  .clpId,
-                              providerValue
-                                  .stockAndLadderList[providerValue.index]
-                                  .clpStockName,
-                              providerValue
-                                          .stockAndLadderList[
-                                              providerValue.index]
-                                          .stockLadders
-                                          ?.isNotEmpty ??
-                                      false
-                                  ? providerValue
-                                          .stockAndLadderList[
-                                              providerValue.index]
-                                          .stockLadders![0]
-                                          .ladderName ??
-                                      ""
-                                  : "",
-                              providerValue.index,
-                            ),
-                          ),
-                        );
-                      }
-                    }
-                  });
-                },
+                onPressed: () {},
                 child: Text("Yes"),
               ),
             ],
@@ -416,13 +343,109 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                           ),
                                           ElevatedButton(
                                               onPressed: () {
-                                                readyForUpdatingTheLadder(
-                                                  themeValue.defaultTheme,
-                                                  context,
-                                                  value.stockAndLadderList[
-                                                      value.index],
-                                                  value,
-                                                );
+                                                // readyForUpdatingTheLadder(
+                                                //   themeValue.defaultTheme,
+                                                //   context,
+                                                //   value.stockAndLadderList[
+                                                //       value.index],
+                                                //   value,
+                                                // );
+
+                                                showDialog(
+                                                  context: context,
+                                                  builder: (context) {
+                                                    return EditRecommendedDialog(
+                                                      symSecurityId: value
+                                                          .stockSymSecurityId,
+                                                      stockName: value
+                                                          .stockSymSecurityId,
+                                                      tE: value.targetPrice
+                                                          .toString(),
+                                                      initialPurchasePrice:
+                                                          value.initialBuyPrice
+                                                              .toString(),
+                                                      currentStockPrice: value
+                                                          .initialBuyPrice
+                                                          .toString(),
+                                                      allocatedCash:
+                                                          double.parse(value
+                                                              .cashAllocated
+                                                              .toString()),
+                                                      isMarketOrder: true,
+                                                      minimumPriceForUpdateLadder:
+                                                          value.minimumPrice,
+                                                      updateLadder: true,
+                                                      editLadder: false,
+                                                      newLadder: true,
+                                                      symSecurityCode: value
+                                                          .currentStockParameters
+                                                          .symSecurityCode,
+                                                    );
+                                                  },
+                                                ).then((dialogBoxResponse) {
+                                                  if (dialogBoxResponse ==
+                                                      "ladderCreated") {
+                                                    if (value.index ==
+                                                        value.stockAndLadderList
+                                                                .length -
+                                                            1) {
+                                                      Navigator.pop(context);
+                                                      Navigator.pop(context);
+                                                      Navigator.pop(context);
+                                                      Navigator.of(context)
+                                                          .pushReplacement(
+                                                              MaterialPageRoute(
+                                                        builder: (context) =>
+                                                            BottomNavigationbar(
+                                                          enableBackButton:
+                                                              false,
+                                                          enableMenuButton:
+                                                              true,
+                                                          switchIndex: 2,
+                                                          goToIndex: 1,
+                                                        ),
+                                                      ));
+                                                    } else {
+                                                      value.index =
+                                                          value.index + 1;
+                                                      Navigator.pop(context);
+                                                      Navigator.pop(context);
+                                                      Navigator.pop(context);
+                                                      Navigator.pop(context);
+                                                      Navigator.of(context)
+                                                          .pushReplacement(
+                                                        MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              CreateLadder2(
+                                                            value
+                                                                .stockAndLadderList[
+                                                                    value.index]
+                                                                .clpId,
+                                                            value
+                                                                .stockAndLadderList[
+                                                                    value.index]
+                                                                .clpStockName,
+                                                            value
+                                                                        .stockAndLadderList[value
+                                                                            .index]
+                                                                        .stockLadders
+                                                                        ?.isNotEmpty ??
+                                                                    false
+                                                                ? value
+                                                                        .stockAndLadderList[value
+                                                                            .index]
+                                                                        .stockLadders![
+                                                                            0]
+                                                                        .ladderName ??
+                                                                    ""
+                                                                : "",
+                                                            value.index,
+                                                          ),
+                                                        ),
+                                                      );
+                                                    }
+                                                  }
+                                                });
                                               },
                                               child: Text("Create ladder")),
                                         ],

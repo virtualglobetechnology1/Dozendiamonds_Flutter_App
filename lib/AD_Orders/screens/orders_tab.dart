@@ -239,9 +239,9 @@ class _OrdersTabState extends State<OrdersTab> {
                             Text(
                               "${getAllStockOrderListResponse?.data?[index].opoBuyStockName?.trim()} ${getAllStockOrderListResponse?.data?[index].opoBuyLadderName?.trim()} : ${getAllStockOrderListResponse?.data?[index].opoBuyUnit}UNITS",
                               style: const TextStyle(
-                                fontSize: 20,
+                                fontSize: 16,
                                 color: Colors.white,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.normal,
                               ),
                             ),
                           if (getAllStockOrderListResponse
@@ -250,9 +250,9 @@ class _OrdersTabState extends State<OrdersTab> {
                             Text(
                               "${getAllStockOrderListResponse?.data?[index].opoSellStockName?.trim()} ${getAllStockOrderListResponse?.data?[index].opoSellLadName?.trim()} : ${getAllStockOrderListResponse?.data?[index].opoSellUnit}UNITS",
                               style: const TextStyle(
-                                fontSize: 20,
+                                fontSize: 16,
                                 color: Colors.white,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.normal,
                               ),
                             ),
                         ],
@@ -308,7 +308,7 @@ class _OrdersTabState extends State<OrdersTab> {
                       top: 10,
                     ),
                     child: Text(
-                      "0.0\nCurrent price",
+                      "${numToCurrency(double.parse(getAllStockOrderListResponse?.data?[index].currentPrice ?? "0.0"))}\nCurrent price",
                       style: const TextStyle(
                         fontSize: 16,
                         color: Colors.white,

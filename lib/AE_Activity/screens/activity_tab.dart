@@ -80,7 +80,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -114,7 +114,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -140,7 +140,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -176,7 +176,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -211,7 +211,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -246,7 +246,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -281,7 +281,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -308,7 +308,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -344,7 +344,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -380,7 +380,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -407,7 +407,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -434,7 +434,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -461,7 +461,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -488,7 +488,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(
@@ -542,7 +542,7 @@ class _ActivityTabState extends State<ActivityTab> {
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
             Text(

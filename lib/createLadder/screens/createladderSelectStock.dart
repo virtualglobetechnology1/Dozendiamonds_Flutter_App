@@ -128,7 +128,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       stockAndLadderData.clpStepSize),
                 ),
                 targetPriceMultiplier: TextEditingController(
-                  text: "2",
+                  text: "2.00",
                 ),
                 symSecurityCode: stockAndLadderData.symSecurityCode);
           }).toList();
@@ -163,7 +163,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text("${ladderDetails.ladStockName} - ${ladderDetails.ladLadderName}",
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+              style: TextStyle(fontSize: 16)),
           Text(
               "Current Price: ${numToCurrency(double.parse(ladderDetails.ladInitialPurchasePrice ?? "0"))}",
               // "Current Price: ${numToCurrency(double.parse(ladderDetails.ladInitialPurchasePrice ?? "0"))}, real ${Provider.of<CreateLadderProvider>(context, listen: true).subscribedStockPrice}",

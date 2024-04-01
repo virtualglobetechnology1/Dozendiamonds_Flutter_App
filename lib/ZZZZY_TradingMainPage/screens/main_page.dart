@@ -948,22 +948,22 @@ class _MainPageState extends State<MainPage>
     switch (_tabController.index) {
       case 0:
         {
-          downloadCsv = ladderCsvDialog();
+          downloadCsv = positionCsvDialog();
           break;
         }
       case 1:
         {
-          downloadCsv = tradeCsvDialog();
+          downloadCsv = ladderCsvDialog();
           break;
         }
       case 2:
         {
-          downloadCsv = orderCsvDialog();
+          downloadCsv = tradeCsvDialog();
           break;
         }
       case 3:
         {
-          downloadCsv = positionCsvDialog();
+          downloadCsv = orderCsvDialog();
           break;
         }
       case 4:

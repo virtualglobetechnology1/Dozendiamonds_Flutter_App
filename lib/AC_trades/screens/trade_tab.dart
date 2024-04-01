@@ -272,7 +272,7 @@ class _TradesTabState extends State<TradesTab> {
                           });
                         }
                       },
-                      child: Text('Proceed', style: TextStyle(fontSize: 18)),
+                      child: Text('Proceed', style: TextStyle(fontSize: 16)),
                     ),
                   ),
                   SizedBox(
@@ -283,7 +283,7 @@ class _TradesTabState extends State<TradesTab> {
                       onPressed: () {
                         Navigator.pop(context);
                       },
-                      child: Text('Cancel', style: TextStyle(fontSize: 18)),
+                      child: Text('Cancel', style: TextStyle(fontSize: 16)),
                       style: OutlinedButton.styleFrom(
                         side: BorderSide(color: Colors.blue),
                       ),
@@ -311,7 +311,7 @@ class _TradesTabState extends State<TradesTab> {
   InputDecoration textFormFieldDecoration() {
     return InputDecoration(
       errorMaxLines: 8,
-      errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),
+      errorStyle: TextStyle(color: Colors.yellow, fontSize: 16),
       contentPadding: EdgeInsets.symmetric(
         horizontal: 10,
         vertical: 5,
@@ -409,9 +409,9 @@ class _TradesTabState extends State<TradesTab> {
                                           Text(
                                             "${getAllExecutedTradeListResponse?.data?[index].tradeStockName} ${getAllExecutedTradeListResponse?.data?[index].tradeLadderName}: ${getAllExecutedTradeListResponse?.data?[index].tradeUnit} UNITS",
                                             style: const TextStyle(
-                                              fontSize: 20,
+                                              fontSize: 16,
                                               color: Colors.white,
-                                              fontWeight: FontWeight.bold,
+                                              // fontWeight: FontWeight.bold,
                                             ),
                                           ),
                                           Container(
@@ -575,7 +575,7 @@ class _TradesTabState extends State<TradesTab> {
                                               child: Text(
                                                 "${numToCurrency(double.parse(getAllExecutedTradeListResponse?.data?[index].stockCurrentPrice ?? "0.0"))}\nCurrent price",
                                                 style: const TextStyle(
-                                                  fontSize: 18,
+                                                  fontSize: 16,
                                                   color: Colors.white,
                                                   fontWeight: FontWeight.normal,
                                                 ),

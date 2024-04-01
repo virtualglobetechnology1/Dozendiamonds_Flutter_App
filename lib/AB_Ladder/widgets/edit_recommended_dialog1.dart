@@ -340,20 +340,8 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                   height: 10,
                 ),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    TextButton(
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                        debugPrint("horse");
-                      },
-                      child: const Text(
-                        "Cancel",
-                        style: TextStyle(
-                          color: Colors.red,
-                        ),
-                      ),
-                    ),
                     TextButton(
                       onPressed: () async {
                         print(":flvadb ifvbasdm");
@@ -551,6 +539,18 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                         "Save",
                         style: TextStyle(
                           color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        debugPrint("horse");
+                      },
+                      child: const Text(
+                        "Cancel",
+                        style: TextStyle(
+                          color: Colors.red,
                         ),
                       ),
                     ),
@@ -1003,8 +1003,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                           showDialog(
                             context: context,
                             builder: (context) {
-                              return saveLadderAlertDialog(
-                                  "Are you Sure you want to save the ladder");
+                              return saveLadderAlertDialog("Save the ladder?");
                             },
                           );
                         },

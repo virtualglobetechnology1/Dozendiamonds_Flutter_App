@@ -171,9 +171,9 @@ class _PositionsTabState extends State<PositionsTab> {
                             Text(
                               "${getAllPositionResponse?.data?[index].posStockName}",
                               style: const TextStyle(
-                                fontSize: 20,
+                                fontSize: 16,
                                 color: Colors.white,
-                                fontWeight: FontWeight.bold,
+                                // fontWeight: FontWeight.bold,
                               ),
                             ),
                           ]

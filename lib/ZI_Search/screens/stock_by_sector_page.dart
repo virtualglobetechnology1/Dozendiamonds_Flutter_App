@@ -287,8 +287,8 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   List<Widget> _selectedStockTag() {
     return _selectedStockList.map((selectedStock) {
       return Container(
-        margin: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-        padding: EdgeInsets.symmetric(horizontal: 10),
+        margin: EdgeInsets.symmetric(vertical: 3, horizontal: 3),
+        padding: EdgeInsets.symmetric(horizontal: 5),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(7),
           color: Colors.black,
@@ -629,8 +629,11 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                 height: 5,
                               ),
                               Container(
-                                constraints: BoxConstraints(maxHeight: 90),
-                                width: MediaQuery.of(context).size.width * 0.9,
+                                constraints: BoxConstraints(
+                                    maxHeight:
+                                        MediaQuery.of(context).size.height *
+                                            0.11),
+                                width: MediaQuery.of(context).size.width * 0.97,
                                 child: SingleChildScrollView(
                                   padding: EdgeInsets.zero,
                                   scrollDirection: Axis.vertical,
