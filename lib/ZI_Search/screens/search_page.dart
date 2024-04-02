@@ -3,6 +3,7 @@ import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../ZI_search/screens/stock_by_sector_page.dart';
@@ -1074,7 +1075,7 @@ class _SearchPageState extends State<SearchPage> {
                   ),
                   Container(
                     constraints: BoxConstraints(
-                        maxHeight: MediaQuery.of(context).size.height * 0.25),
+                        maxHeight: MediaQuery.of(context).size.height * 0.11),
                     width: MediaQuery.of(context).size.width * 0.97,
                     child: RawScrollbar(
                       thumbColor: Colors.blue,
@@ -1119,7 +1120,7 @@ class _SearchPageState extends State<SearchPage> {
                 ],
               ],
             ),
-            CustomHomePageAppBar(
+            CustomHomeAppBarWithProvider(
               leadingAction:
                   _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
             ),

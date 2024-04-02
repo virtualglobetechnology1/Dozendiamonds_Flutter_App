@@ -239,7 +239,7 @@ class _OrdersTabState extends State<OrdersTab> {
                             Text(
                               "${getAllStockOrderListResponse?.data?[index].opoBuyStockName?.trim()} ${getAllStockOrderListResponse?.data?[index].opoBuyLadderName?.trim()} : ${getAllStockOrderListResponse?.data?[index].opoBuyUnit}UNITS",
                               style: const TextStyle(
-                                fontSize: 20,
+                                fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -305,7 +305,7 @@ class _OrdersTabState extends State<OrdersTab> {
                       top: 10,
                     ),
                     child: Text(
-                      "0.0\nCurrent price",
+                      "${numToCurrency(double.parse(getAllStockOrderListResponse?.data?[index].currentPrice ?? "0.0"))}\nCurrent price",
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.normal,

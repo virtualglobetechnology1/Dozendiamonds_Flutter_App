@@ -22,18 +22,14 @@ class CustomHomeAppBarWithProvider extends StatefulWidget {
 
 class _CustomHomeAppBarWithProviderState
     extends State<CustomHomeAppBarWithProvider> {
-  CustomHomeAppBarProvider? _appBarProvider;
-  PackageInfo _packageInfo = PackageInfo(
-    appName: 'Dozen Diamonds',
-    packageName: 'Unknown',
-    version: '',
-    buildNumber: 'Unknown',
-    buildSignature: 'Unknown',
-    installerStore: 'Unknown',
-  );
+  CustomHomeAppBarProvider? _stateProvider;
   @override
   void initState() {
     super.initState();
+    _stateProvider =
+        Provider.of<CustomHomeAppBarProvider>(context, listen: false);
+    _stateProvider!.fetchUserAccountDetails();
+    _stateProvider!.getAppPackageInfo();
   }
 
   Widget _rowElement(String title, String value, bool formatToCurrency) {

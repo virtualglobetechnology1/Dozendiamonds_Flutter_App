@@ -44,6 +44,7 @@ class Data implements ApiRequestResponse {
   String? opoBuyStepSize;
   String? opoBuyTicketNum;
   int? opoDefBuyQty;
+  String? currentPrice;
   bool? isReplicatedOpo;
   int? isDeleted;
   int? ladId;
@@ -89,6 +90,7 @@ class Data implements ApiRequestResponse {
     this.opoSellStepSize,
     this.opoSellTicketNum,
     this.opoDefSellQty,
+    this.currentPrice,
   });
 
   @override
@@ -120,6 +122,7 @@ class Data implements ApiRequestResponse {
     opoSellStepSize = json['opo_sell_step_size'];
     opoSellTicketNum = json['opo_sell_ticket_num'];
     opoDefSellQty = json['opo_def_sell_qty'];
+    currentPrice = json['current_price'];
     return this;
   }
 
@@ -142,6 +145,7 @@ class Data implements ApiRequestResponse {
     data['lad_id'] = this.ladId;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
+    data['current_price'] = this.currentPrice;
     data['order_type'] = this.orderType;
     data['time'] = this.time;
     data['opo_sell_id'] = this.opoSellId;

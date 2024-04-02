@@ -522,15 +522,15 @@ class _LadderTabState extends State<LadderTab> {
                                                       Text(
                                                         "${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).title} ${((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel).subTitle}",
                                                         style: TextStyle(
-                                                          fontSize: 20,
+                                                          fontSize: 16,
                                                           color:
                                                               !value.defaultTheme ??
                                                                       false
                                                                   ? Colors.white
                                                                   : Colors
                                                                       .black,
-                                                          fontWeight:
-                                                              FontWeight.bold,
+                                                          // fontWeight:
+                                                          //     FontWeight.bold,
                                                         ),
                                                       ),
                                                       const SizedBox(
@@ -559,9 +559,9 @@ class _LadderTabState extends State<LadderTab> {
                                                                   ? Colors.blue
                                                                   : Colors
                                                                       .green,
-                                                          fontSize: 20,
-                                                          fontWeight:
-                                                              FontWeight.bold,
+                                                          fontSize: 16,
+                                                          // fontWeight:
+                                                          // FontWeight.bold,
                                                         ),
                                                       ),
                                                     ],
