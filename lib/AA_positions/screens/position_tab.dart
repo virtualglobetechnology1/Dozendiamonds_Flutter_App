@@ -162,39 +162,39 @@ class _PositionsTabState extends State<PositionsTab> {
               children: [
                 Expanded(
                   flex: 2,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          if (getAllPositionResponse?.status == true &&
-                              getAllPositionResponse?.data != []) ...[
-                            Text(
-                              "${getAllPositionResponse?.data?[index].posStockName}",
-                              style: const TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
+                  child:
+                      Consumer<ThemeProvider>(builder: (context, value, child) {
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            if (getAllPositionResponse?.status == true &&
+                                getAllPositionResponse?.data != []) ...[
+                              Text(
+                                "${getAllPositionResponse?.data?[index].posStockName}",
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
-                            ),
-                          ]
-                        ],
-                      ),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      Text(
-                        "Quantity: ${getAllPositionResponse?.data?[index].posTotalBuyQty} UNITS",
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
+                            ]
+                          ],
                         ),
-                      ),
-                      totalPL >= 0
-                          ? Consumer<ThemeProvider>(
-                              builder: (context, value, child) {
-                              return RichText(
+                        SizedBox(
+                          height: 10,
+                        ),
+                        Text(
+                          "Quantity: ${getAllPositionResponse?.data?[index].posTotalBuyQty} UNITS",
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                        totalPL >= 0
+                            ? RichText(
                                 text: TextSpan(
                                   children: [
                                     TextSpan(
@@ -221,39 +221,42 @@ class _PositionsTabState extends State<PositionsTab> {
                                     fontWeight: FontWeight.normal,
                                   ),
                                 ),
-                              );
-                            })
-                          : RichText(
-                              text: TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: "Total P&L:",
-                                  ),
-                                  TextSpan(
-                                    text:
-                                        " { ${numToCurrency(totalPL ?? 0.0)} }",
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      color: Colors.red,
-                                      fontWeight: FontWeight.normal,
+                              )
+                            : RichText(
+                                text: TextSpan(
+                                  children: [
+                                    TextSpan(
+                                        text: "Total P&L:",
+                                        style: TextStyle(
+                                            color: value.defaultTheme
+                                                ? Colors.black
+                                                : Colors.white)),
+                                    TextSpan(
+                                      text:
+                                          " { ${numToCurrency(totalPL ?? 0.0)} }",
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.red,
+                                        fontWeight: FontWeight.normal,
+                                      ),
                                     ),
+                                  ],
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.normal,
                                   ),
-                                ],
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.normal,
                                 ),
                               ),
-                            ),
-                      Text(
-                        "Average purchase cost: ${getAllPositionResponse?.data?[index].averagePurchaseCost}",
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
+                        Text(
+                          "Average purchase cost: ${getAllPositionResponse?.data?[index].averagePurchaseCost}",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    );
+                  }),
                 ),
                 Expanded(
                   flex: 1,
