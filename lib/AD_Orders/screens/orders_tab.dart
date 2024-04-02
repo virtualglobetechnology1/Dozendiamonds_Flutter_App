@@ -240,7 +240,6 @@ class _OrdersTabState extends State<OrdersTab> {
                               "${getAllStockOrderListResponse?.data?[index].opoBuyStockName?.trim()} ${getAllStockOrderListResponse?.data?[index].opoBuyLadderName?.trim()} : ${getAllStockOrderListResponse?.data?[index].opoBuyUnit}UNITS",
                               style: const TextStyle(
                                 fontSize: 20,
-                                color: Colors.white,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -251,7 +250,6 @@ class _OrdersTabState extends State<OrdersTab> {
                               "${getAllStockOrderListResponse?.data?[index].opoSellStockName?.trim()} ${getAllStockOrderListResponse?.data?[index].opoSellLadName?.trim()} : ${getAllStockOrderListResponse?.data?[index].opoSellUnit}UNITS",
                               style: const TextStyle(
                                 fontSize: 20,
-                                color: Colors.white,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -270,7 +268,6 @@ class _OrdersTabState extends State<OrdersTab> {
                                 ? "Buy Entry@ : ${numToCurrency(double.parse(getAllStockOrderListResponse?.data?[index].opoBuyEntry ?? "0.0"))}"
                                 : "Sell Entry@ : ${numToCurrency(double.parse(getAllStockOrderListResponse?.data?[index].opoSellEntry ?? "0.0"))}",
                             style: const TextStyle(
-                              color: Colors.white,
                               fontWeight: FontWeight.normal,
                               fontSize: 16,
                             ),
@@ -311,7 +308,6 @@ class _OrdersTabState extends State<OrdersTab> {
                       "0.0\nCurrent price",
                       style: const TextStyle(
                         fontSize: 16,
-                        color: Colors.white,
                         fontWeight: FontWeight.normal,
                       ),
                       textAlign: TextAlign.end,

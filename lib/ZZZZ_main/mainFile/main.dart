@@ -50,8 +50,8 @@ void main() async {
     print("here is the token $userNotificationToken");
     FirebaseMessaging.onBackgroundMessage(_firebaseBackgroundMessage);
     MainFileService().pushNotificationResponse(userNotificationToken);
-    //<-------ends here----------->
   }
+  //<-------ends here----------->
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,

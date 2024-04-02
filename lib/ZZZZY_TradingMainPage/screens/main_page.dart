@@ -607,12 +607,12 @@ class _MainPageState extends State<MainPage>
 
   bool ladderDataNotLoaded = true;
 
-  Widget activityDownloadCsvDialog() {
+  Widget activityDownloadCsvDialog(defaultTheme) {
     return TextButton.icon(
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: Colors.cyan,
+        color: defaultTheme ? Colors.blue : Colors.cyan,
       ),
       onPressed: () {
         showDialog(
@@ -712,22 +712,22 @@ class _MainPageState extends State<MainPage>
             // }
             );
       },
-      label: const Text(
+      label: Text(
         "Activity CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
         ),
       ),
     );
   }
 
-  Widget tradeCsvDialog() {
+  Widget tradeCsvDialog(defaultTheme) {
     return TextButton.icon(
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: Colors.cyan,
+        color: defaultTheme ? Colors.blue : Colors.cyan,
       ),
       onPressed: () {
         showDialog(
@@ -736,22 +736,22 @@ class _MainPageState extends State<MainPage>
               return TradeCsvConfirmDialog();
             });
       },
-      label: const Text(
+      label: Text(
         "Trade CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
         ),
       ),
     );
   }
 
-  Widget orderCsvDialog() {
+  Widget orderCsvDialog(defaultTheme) {
     return TextButton.icon(
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: Colors.cyan,
+        color: defaultTheme ? Colors.blue : Colors.cyan,
       ),
       onPressed: () {
         showDialog(
@@ -760,22 +760,22 @@ class _MainPageState extends State<MainPage>
               return OrderCsvConfirmDialog();
             });
       },
-      label: const Text(
+      label: Text(
         "Order CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
         ),
       ),
     );
   }
 
-  Widget positionCsvDialog() {
+  Widget positionCsvDialog(defaultTheme) {
     return TextButton.icon(
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: Colors.cyan,
+        color: defaultTheme ? Colors.blue : Colors.cyan,
       ),
       onPressed: () {
         showDialog(
@@ -784,22 +784,22 @@ class _MainPageState extends State<MainPage>
               return PositionCsvConfirmDialog();
             });
       },
-      label: const Text(
+      label: Text(
         "Position CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
         ),
       ),
     );
   }
 
-  Widget ladderCsvDialog() {
+  Widget ladderCsvDialog(defaultTheme) {
     return TextButton.icon(
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: Colors.cyan,
+        color: defaultTheme ? Colors.blue : Colors.cyan,
       ),
       onPressed: () {
         showDialog(
@@ -808,21 +808,21 @@ class _MainPageState extends State<MainPage>
               return LadderCsvConfirmDialog();
             });
       },
-      label: const Text(
+      label: Text(
         "Ladder CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
         ),
       ),
     );
   }
 
-  Widget expandCollapseLadderButton() {
+  Widget expandCollapseLadderButton(defaultTheme) {
     return TextButton.icon(
-      icon: const Icon(
+      icon: Icon(
         Icons.expand,
-        color: Colors.cyan,
+        color: defaultTheme ? Colors.blue : Colors.cyan,
         size: 21,
       ),
       onPressed: () {
@@ -845,8 +845,8 @@ class _MainPageState extends State<MainPage>
       label: Text(
         widget.initiallyExpanded ? "Collapse All" : "Expand All",
         textAlign: TextAlign.center,
-        style: const TextStyle(
-          color: Colors.cyanAccent,
+        style: TextStyle(
+          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
         ),
       ),
     );
@@ -864,36 +864,41 @@ class _MainPageState extends State<MainPage>
         ),
         Row(
           children: [
-            Container(
-              child: activeLadderListLoading
-                  ? Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                      margin: EdgeInsets.symmetric(
-                        horizontal: 10,
-                      ),
-                      child: CircularProgressIndicator())
-                  : DropdownButtonHideUnderline(
-                      child: DropdownButton<String>(
-                      onChanged: (String? value) {
-                        selectedTickerSimulation = value;
-                        _updateState();
-                      },
-                      dropdownColor: Colors.black,
-                      value: selectedTickerSimulation,
-                      items: activeLadderTickers
-                          .map((tickerName) => DropdownMenuItem<String>(
-                                child: Text(tickerName),
-                                value: tickerName,
-                              ))
-                          .toList(),
-                    )),
-              decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white),
-                  borderRadius: BorderRadius.circular(5)),
-              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
-              height: 45,
-            ),
+            Consumer<ThemeProvider>(builder: (context, value, child) {
+              return Container(
+                child: activeLadderListLoading
+                    ? Container(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                        margin: EdgeInsets.symmetric(
+                          horizontal: 10,
+                        ),
+                        child: CircularProgressIndicator())
+                    : DropdownButtonHideUnderline(
+                        child: DropdownButton<String>(
+                        onChanged: (String? value) {
+                          selectedTickerSimulation = value;
+                          _updateState();
+                        },
+                        dropdownColor:
+                            value.defaultTheme ? Colors.white : Colors.black,
+                        value: selectedTickerSimulation,
+                        items: activeLadderTickers
+                            .map((tickerName) => DropdownMenuItem<String>(
+                                  child: Text(tickerName),
+                                  value: tickerName,
+                                ))
+                            .toList(),
+                      )),
+                decoration: BoxDecoration(
+                    border: Border.all(
+                        color:
+                            value.defaultTheme ? Colors.black : Colors.white),
+                    borderRadius: BorderRadius.circular(5)),
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+                height: 45,
+              );
+            }),
             SizedBox(
               width: 5,
             ),
@@ -961,32 +966,50 @@ class _MainPageState extends State<MainPage>
 
   @override
   Widget build(BuildContext context) {
-    Widget downloadCsv = ladderCsvDialog();
+    Widget downloadCsv =
+        Consumer<ThemeProvider>(builder: (context, value, child) {
+      return ladderCsvDialog(value.defaultTheme);
+    });
 
     switch (_tabController.index) {
       case 0:
         {
-          downloadCsv = positionCsvDialog();
+          downloadCsv =
+              Consumer<ThemeProvider>(builder: (context, value, child) {
+            return positionCsvDialog(value.defaultTheme);
+          });
           break;
         }
       case 1:
         {
-          downloadCsv = ladderCsvDialog();
+          downloadCsv =
+              Consumer<ThemeProvider>(builder: (context, value, child) {
+            return ladderCsvDialog(value.defaultTheme);
+          });
           break;
         }
       case 2:
         {
-          downloadCsv = tradeCsvDialog();
+          downloadCsv =
+              Consumer<ThemeProvider>(builder: (context, value, child) {
+            return tradeCsvDialog(value.defaultTheme);
+          });
           break;
         }
       case 3:
         {
-          downloadCsv = orderCsvDialog();
+          downloadCsv =
+              Consumer<ThemeProvider>(builder: (context, value, child) {
+            return orderCsvDialog(value.defaultTheme);
+          });
           break;
         }
       case 4:
         {
-          downloadCsv = activityDownloadCsvDialog();
+          downloadCsv =
+              Consumer<ThemeProvider>(builder: (context, value, child) {
+            return activityDownloadCsvDialog(value.defaultTheme);
+          });
           break;
         }
     }
@@ -1034,7 +1057,11 @@ class _MainPageState extends State<MainPage>
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           downloadCsv,
-                          expandCollapseLadderButton(),
+                          Consumer<ThemeProvider>(
+                              builder: (context, value, child) {
+                            return expandCollapseLadderButton(
+                                value.defaultTheme);
+                          }),
                         ],
                       ),
                     ),
@@ -1094,9 +1121,6 @@ class _MainPageState extends State<MainPage>
                                               ? const SizedBox()
                                               : singleActiveLadderStatus
                                                   ? Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
                                                       children: [
                                                         ElevatedButton(
                                                             style: ButtonStyle(
@@ -1115,61 +1139,63 @@ class _MainPageState extends State<MainPage>
                                                                 style: TextStyle(
                                                                     fontSize:
                                                                         12))),
-                                                        ElevatedButton(
-                                                          onPressed: () {
-                                                            setState(() {
-                                                              globalStateProvider
-                                                                  ?.updateTradingStatus(
-                                                                      null);
-                                                            });
-                                                            TradeMainRestApiService()
-                                                                .startTrading(
-                                                              StartTradingRequest(
-                                                                actTradingStatus:
-                                                                    true,
-                                                              ),
-                                                            )
-                                                                .then((res) {
-                                                              Navigator.of(
-                                                                      context)
-                                                                  .pushReplacement(
-                                                                      MaterialPageRoute(
-                                                                builder:
-                                                                    (context) {
-                                                                  return BottomNavigationbar(
-                                                                    enableBackButton:
-                                                                        false,
-                                                                    enableMenuButton:
-                                                                        true,
-                                                                    switchIndex:
-                                                                        2,
-                                                                    goToIndex:
-                                                                        _tabController
-                                                                            .index,
-                                                                  );
-                                                                },
-                                                              ));
+                                                        Center(
+                                                          child: ElevatedButton(
+                                                            onPressed: () {
                                                               setState(() {
-                                                                // _tabController.index = 3;
                                                                 globalStateProvider
-                                                                    ?.updateSimulationVisibility(
-                                                                        true);
+                                                                    ?.updateTradingStatus(
+                                                                        null);
                                                               });
-                                                              if (res?.status ==
-                                                                  false) {
-                                                                // tradingStatusDialog(
-                                                                //     res?.msg ?? "");
-                                                                getTradingStatus();
-                                                              } else {
-                                                                getTradingStatus();
-                                                              }
-                                                            });
-                                                          },
-                                                          child: Text(
-                                                              "Start Trading",
-                                                              textAlign:
-                                                                  TextAlign
-                                                                      .center),
+                                                              TradeMainRestApiService()
+                                                                  .startTrading(
+                                                                StartTradingRequest(
+                                                                  actTradingStatus:
+                                                                      true,
+                                                                ),
+                                                              )
+                                                                  .then((res) {
+                                                                Navigator.of(
+                                                                        context)
+                                                                    .pushReplacement(
+                                                                        MaterialPageRoute(
+                                                                  builder:
+                                                                      (context) {
+                                                                    return BottomNavigationbar(
+                                                                      enableBackButton:
+                                                                          false,
+                                                                      enableMenuButton:
+                                                                          true,
+                                                                      switchIndex:
+                                                                          2,
+                                                                      goToIndex:
+                                                                          _tabController
+                                                                              .index,
+                                                                    );
+                                                                  },
+                                                                ));
+                                                                setState(() {
+                                                                  // _tabController.index = 3;
+                                                                  globalStateProvider
+                                                                      ?.updateSimulationVisibility(
+                                                                          true);
+                                                                });
+                                                                if (res?.status ==
+                                                                    false) {
+                                                                  // tradingStatusDialog(
+                                                                  //     res?.msg ?? "");
+                                                                  getTradingStatus();
+                                                                } else {
+                                                                  getTradingStatus();
+                                                                }
+                                                              });
+                                                            },
+                                                            child: Text(
+                                                                "Start Trading",
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .center),
+                                                          ),
                                                         ),
                                                       ],
                                                     )
@@ -1225,42 +1251,54 @@ class _MainPageState extends State<MainPage>
                                 ),
                               ),
                               if (_tabController.index == 2)
-                                Container(
-                                  margin: const EdgeInsets.only(right: 20),
-                                  child: Align(
-                                    alignment: Alignment.centerRight,
-                                    child: AdvancedSwitch(
-                                      controller: _toggleController,
-                                      activeColor: const Color(0xFF15181F),
-                                      inactiveColor: const Color(0xFF15181F),
-                                      activeChild: FittedBox(
-                                        child: Text(
-                                          "Price above",
-                                          style: TextStyle(
-                                            fontSize: 14,
+                                Consumer<ThemeProvider>(
+                                    builder: (context, value, child) {
+                                  return Container(
+                                    margin: const EdgeInsets.only(right: 20),
+                                    child: Align(
+                                      alignment: Alignment.centerRight,
+                                      child: AdvancedSwitch(
+                                        controller: _toggleController,
+                                        activeColor: value.defaultTheme
+                                            ? Color(0xFFF6F1EE)
+                                            : Color(0xFF15181F),
+                                        inactiveColor: value.defaultTheme
+                                            ? Color(0xFFF6F1EE)
+                                            : const Color(0xFF15181F),
+                                        activeChild: FittedBox(
+                                          child: Text(
+                                            "Price above",
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                            ),
+                                            softWrap: true,
                                           ),
-                                          softWrap: true,
                                         ),
-                                      ),
-                                      inactiveChild: FittedBox(
-                                        child: Text(
-                                          "Trade return",
-                                          style: TextStyle(
-                                            fontSize: 14,
+                                        inactiveChild: FittedBox(
+                                          child: Text(
+                                            "Trade return",
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              color: value.defaultTheme
+                                                  ? Colors.black
+                                                  : Colors.white,
+                                            ),
+                                            softWrap: true,
                                           ),
-                                          softWrap: true,
                                         ),
+                                        thumb: Icon(
+                                          Icons.sync,
+                                          color: value.defaultTheme
+                                              ? Colors.blue
+                                              : Colors.cyan,
+                                        ),
+                                        borderRadius: BorderRadius.circular(5),
+                                        height: 35,
+                                        width: 110,
                                       ),
-                                      thumb: Icon(
-                                        Icons.sync,
-                                        color: Colors.cyan,
-                                      ),
-                                      borderRadius: BorderRadius.circular(5),
-                                      height: 35,
-                                      width: 110,
                                     ),
-                                  ),
-                                )
+                                  );
+                                })
                             ],
                           ),
                         ],

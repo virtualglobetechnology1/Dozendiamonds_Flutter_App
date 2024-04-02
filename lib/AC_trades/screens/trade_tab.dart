@@ -1,3 +1,6 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:provider/provider.dart';
+
 import '../../AC_trades/models/total_position_trade_action_request.dart';
 import '../../AC_trades/widgets/close_trade_dialog.dart';
 
@@ -349,7 +352,6 @@ class _TradesTabState extends State<TradesTab> {
                 child: isError
                     ? const Text(
                         "No open trade",
-                        style: TextStyle(color: Colors.white),
                       )
                     : const CircularProgressIndicator(),
               )
@@ -410,7 +412,6 @@ class _TradesTabState extends State<TradesTab> {
                                             "${getAllExecutedTradeListResponse?.data?[index].tradeStockName} ${getAllExecutedTradeListResponse?.data?[index].tradeLadderName}: ${getAllExecutedTradeListResponse?.data?[index].tradeUnit} UNITS",
                                             style: const TextStyle(
                                               fontSize: 20,
-                                              color: Colors.white,
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
@@ -423,7 +424,6 @@ class _TradesTabState extends State<TradesTab> {
                                             child: Text(
                                               "LONG@ ${numToCurrency(double.parse(getAllExecutedTradeListResponse?.data?[index].tradeExePrice ?? "0.0"))}",
                                               style: const TextStyle(
-                                                color: Colors.white,
                                                 fontWeight: FontWeight.normal,
                                                 fontSize: 16,
                                               ),
@@ -437,7 +437,6 @@ class _TradesTabState extends State<TradesTab> {
                                             child: Text(
                                               "Buy cost: ${numToCurrency(double.parse(getAllExecutedTradeListResponse!.data![index].tradeExePrice!) * (getAllExecutedTradeListResponse?.data?[index].tradeUnit ?? 0.0))}",
                                               style: const TextStyle(
-                                                color: Colors.white,
                                                 fontWeight: FontWeight.normal,
                                                 fontSize: 16,
                                               ),
@@ -451,7 +450,6 @@ class _TradesTabState extends State<TradesTab> {
                                             child: Text(
                                               "Profit from trade: N/A",
                                               style: const TextStyle(
-                                                color: Colors.white,
                                                 fontWeight: FontWeight.normal,
                                                 fontSize: 16,
                                               ),
@@ -519,51 +517,64 @@ class _TradesTabState extends State<TradesTab> {
                                                           TextSpan(
                                                               text:
                                                                   "\nPrice above",
-                                                              style: TextStyle(
-                                                                  color: Colors
-                                                                      .white))
+                                                              style:
+                                                                  TextStyle())
                                                         ]),
                                                   ),
                                                 )
                                               : FittedBox(
-                                                  child: RichText(
-                                                    textAlign: TextAlign.end,
-                                                    text: TextSpan(
-                                                        text:
-                                                            "${numToCurrency(double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway ?? "0.0") * (getAllExecutedTradeListResponse!.data![index].tradeUnit ?? 0))}",
+                                                  child:
+                                                      Consumer<ThemeProvider>(
+                                                          builder: (context,
+                                                              value, child) {
+                                                    return RichText(
+                                                      textAlign: TextAlign.end,
+                                                      text: TextSpan(
+                                                          text:
+                                                              "${numToCurrency(double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway ?? "0.0") * (getAllExecutedTradeListResponse!.data![index].tradeUnit ?? 0))}",
 // <<<<<<< HEAD
 
-                                                        // "${(double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway!) * (getAllExecutedTradeListResponse!.data![index].tradeUnit!).toDouble()).toStringAsFixed(2)}",
+                                                          // "${(double.parse(getAllExecutedTradeListResponse!.data![index].tradeRupeeAway!) * (getAllExecutedTradeListResponse!.data![index].tradeUnit!).toDouble()).toStringAsFixed(2)}",
 
 // >>>>>>> main
-                                                        style: TextStyle(
-                                                          color: double.parse(getAllExecutedTradeListResponse!
-                                                                      .data![
-                                                                          index]
-                                                                      .tradeRupeeAway!) ==
-                                                                  0
-                                                              ? Colors.white
-                                                              : double.parse(getAllExecutedTradeListResponse!
-                                                                          .data![
-                                                                              index]
-                                                                          .tradeRupeeAway!) <
-                                                                      0
-                                                                  ? Colors.red
-                                                                  : Colors
-                                                                      .green,
-                                                          fontWeight:
-                                                              FontWeight.normal,
-                                                        ),
-                                                        children: [
-                                                          TextSpan(
-                                                            text:
-                                                                "\nTrade return",
-                                                            style: TextStyle(
-                                                                color: Colors
-                                                                    .white),
-                                                          )
-                                                        ]),
-                                                  ),
+                                                          style: TextStyle(
+                                                            color: double.parse(getAllExecutedTradeListResponse!
+                                                                        .data![
+                                                                            index]
+                                                                        .tradeRupeeAway!) ==
+                                                                    0
+                                                                ? value
+                                                                        .defaultTheme
+                                                                    ? Colors
+                                                                        .black
+                                                                    : Colors
+                                                                        .white
+                                                                : double.parse(getAllExecutedTradeListResponse!
+                                                                            .data![
+                                                                                index]
+                                                                            .tradeRupeeAway!) <
+                                                                        0
+                                                                    ? Colors.red
+                                                                    : Colors
+                                                                        .green,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                          ),
+                                                          children: [
+                                                            TextSpan(
+                                                              text:
+                                                                  "\nTrade return",
+                                                              style: TextStyle(
+                                                                  color: value.defaultTheme
+                                                                      ? Colors
+                                                                          .black
+                                                                      : Colors
+                                                                          .white),
+                                                            )
+                                                          ]),
+                                                    );
+                                                  }),
                                                 ),
                                           Container(
                                             margin: const EdgeInsets.only(
@@ -576,7 +587,6 @@ class _TradesTabState extends State<TradesTab> {
                                                 "${numToCurrency(double.parse(getAllExecutedTradeListResponse?.data?[index].stockCurrentPrice ?? "0.0"))}\nCurrent price",
                                                 style: const TextStyle(
                                                   fontSize: 18,
-                                                  color: Colors.white,
                                                   fontWeight: FontWeight.normal,
                                                 ),
                                                 textAlign: TextAlign.end,

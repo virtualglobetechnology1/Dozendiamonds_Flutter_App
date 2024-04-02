@@ -1,3 +1,6 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:provider/provider.dart';
+
 import '../../AA_positions/models/close_position_request.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
@@ -172,7 +175,6 @@ class _PositionsTabState extends State<PositionsTab> {
                               "${getAllPositionResponse?.data?[index].posStockName}",
                               style: const TextStyle(
                                 fontSize: 20,
-                                color: Colors.white,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -186,35 +188,41 @@ class _PositionsTabState extends State<PositionsTab> {
                         "Quantity: ${getAllPositionResponse?.data?[index].posTotalBuyQty} UNITS",
                         style: const TextStyle(
                           fontSize: 16,
-                          color: Colors.white,
                           fontWeight: FontWeight.normal,
                         ),
                       ),
                       totalPL >= 0
-                          ? RichText(
-                              text: TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: "Total P&L:",
-                                  ),
-                                  TextSpan(
-                                    text: " ${numToCurrency(totalPL ?? 0.0)}",
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      color: totalPL == 0
-                                          ? Colors.white
-                                          : Colors.green,
-                                      fontWeight: FontWeight.normal,
+                          ? Consumer<ThemeProvider>(
+                              builder: (context, value, child) {
+                              return RichText(
+                                text: TextSpan(
+                                  children: [
+                                    TextSpan(
+                                        text: "Total P&L:",
+                                        style: TextStyle(
+                                            color: value.defaultTheme
+                                                ? Colors.black
+                                                : Colors.white)),
+                                    TextSpan(
+                                      text: " ${numToCurrency(totalPL ?? 0.0)}",
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        color: totalPL == 0
+                                            ? value.defaultTheme
+                                                ? Colors.black
+                                                : Colors.white
+                                            : Colors.green,
+                                        fontWeight: FontWeight.normal,
+                                      ),
                                     ),
+                                  ],
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.normal,
                                   ),
-                                ],
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.normal,
                                 ),
-                              ),
-                            )
+                              );
+                            })
                           : RichText(
                               text: TextSpan(
                                 children: [
@@ -233,7 +241,6 @@ class _PositionsTabState extends State<PositionsTab> {
                                 ],
                                 style: TextStyle(
                                   fontSize: 16,
-                                  color: Colors.white,
                                   fontWeight: FontWeight.normal,
                                 ),
                               ),
@@ -242,7 +249,6 @@ class _PositionsTabState extends State<PositionsTab> {
                         "Average purchase cost: ${getAllPositionResponse?.data?[index].averagePurchaseCost}",
                         style: TextStyle(
                           fontSize: 16,
-                          color: Colors.white,
                           fontWeight: FontWeight.normal,
                         ),
                       ),
@@ -261,7 +267,6 @@ class _PositionsTabState extends State<PositionsTab> {
                       "${getAllPositionResponse?.data?[index].currentPrice}\nCurrent price",
                       style: const TextStyle(
                         fontSize: 18,
-                        color: Colors.white,
                         fontWeight: FontWeight.normal,
                       ),
                       textAlign: TextAlign.end,

@@ -47,7 +47,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
         elevation: 10,
         child: Consumer<ThemeProvider>(builder: (context, value, child) {
           return Container(
-            color: value.defaultTheme ? Colors.white : Color(0xFF15181F),
+            color: value.defaultTheme ? Color(0xFFF6F1EE) : Color(0xFF15181F),
             child: ListView(
               padding: EdgeInsets.zero,
               children: [

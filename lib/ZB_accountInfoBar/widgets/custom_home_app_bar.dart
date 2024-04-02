@@ -172,7 +172,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
         decoration: BoxDecoration(
           color: value.defaultTheme
               ? _isExpanded
-                  ? const Color(0xFF50C4ED)
+                  ? const Color(0xFFB8D8D8)
                   : const Color(0xFFE5E1DA)
               : _isExpanded
                   ? const Color(0xFF0066C0)

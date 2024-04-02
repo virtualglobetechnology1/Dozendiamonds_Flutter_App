@@ -207,34 +207,40 @@ class _AddFundsState extends State<AddFunds> {
           padding: const EdgeInsets.all(10.0),
           margin: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.width * 0.2),
-          child: OutlinedButton(
-            onPressed: () {
-              showDialog(
-                context: context,
-                builder: (context) => const WithdrawalOptionDialogBox(),
-              );
-            },
-            style: OutlinedButton.styleFrom(
-              side: const BorderSide(width: 1.5, color: Colors.blue),
-              backgroundColor: Colors.blue,
-            ),
-            child: Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.repeat,
-                    color: Colors.white,
-                  ),
-                  Text(
-                    "Withdraw",
-                    style: TextStyle(fontSize: 15, color: Colors.white),
-                  )
-                ],
+          child: Consumer<ThemeProvider>(builder: (context, value, child) {
+            return OutlinedButton(
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => const WithdrawalOptionDialogBox(),
+                );
+              },
+              style: OutlinedButton.styleFrom(
+                side: BorderSide(
+                    width: 1.5,
+                    color:
+                        value.defaultTheme ? Color(0XFF07A9e9f) : Colors.blue),
+                backgroundColor:
+                    value.defaultTheme ? Color(0XFF07A9e9f) : Colors.blue,
               ),
-            ),
-          ),
+              child: Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.repeat,
+                      color: Colors.white,
+                    ),
+                    Text(
+                      "Withdraw",
+                      style: TextStyle(fontSize: 15, color: Colors.white),
+                    )
+                  ],
+                ),
+              ),
+            );
+          }),
         ),
       ],
     );
@@ -308,7 +314,7 @@ class _AddFundsState extends State<AddFunds> {
         child: Icon(
           Icons.currency_rupee_rounded,
           size: 20,
-          color: Colors.white,
+          color: defaultTheme ? Colors.black : Colors.white,
         ),
       ),
     );
@@ -377,7 +383,7 @@ class _AddFundsState extends State<AddFunds> {
                       return Card(
                         elevation: 20,
                         color: value.defaultTheme
-                            ? Color(0XFFB5C0D0)
+                            ? Color(0XFF2c3e50)
                             : Colors.black,
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
@@ -392,7 +398,8 @@ class _AddFundsState extends State<AddFunds> {
                                 children: [
                                   Text(
                                     "Total Cash Available ",
-                                    style: TextStyle(fontSize: 18),
+                                    style: TextStyle(
+                                        color: Colors.white, fontSize: 18),
                                   ),
                                   _accountDetailLoading || accountDetail == null
                                       ? CircularProgressIndicator(
@@ -408,9 +415,7 @@ class _AddFundsState extends State<AddFunds> {
                                           style: TextStyle(
                                             fontSize: 18,
                                             fontWeight: FontWeight.bold,
-                                            color: value.defaultTheme
-                                                ? Colors.black
-                                                : Color(0Xff98d6e9),
+                                            color: Color(0Xff98d6e9),
                                           ),
                                         ),
                                 ],
