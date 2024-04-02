@@ -411,8 +411,8 @@ class _TradesTabState extends State<TradesTab> {
                                           Text(
                                             "${getAllExecutedTradeListResponse?.data?[index].tradeStockName} ${getAllExecutedTradeListResponse?.data?[index].tradeLadderName}: ${getAllExecutedTradeListResponse?.data?[index].tradeUnit} UNITS",
                                             style: const TextStyle(
-                                              fontSize: 20,
-                                              fontWeight: FontWeight.bold,
+                                              fontSize: 16,
+                                              //fontWeight: FontWeight.bold,
                                             ),
                                           ),
                                           Container(
@@ -586,7 +586,7 @@ class _TradesTabState extends State<TradesTab> {
                                               child: Text(
                                                 "${numToCurrency(double.parse(getAllExecutedTradeListResponse?.data?[index].stockCurrentPrice ?? "0.0"))}\nCurrent price",
                                                 style: const TextStyle(
-                                                  fontSize: 18,
+                                                  fontSize: 16,
                                                   fontWeight: FontWeight.normal,
                                                 ),
                                                 textAlign: TextAlign.end,
