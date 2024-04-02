@@ -1121,6 +1121,7 @@ class _SearchPageState extends State<SearchPage> {
               ],
             ),
             CustomHomeAppBarWithProvider(
+              backButton: false,
               leadingAction:
                   _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
             ),
