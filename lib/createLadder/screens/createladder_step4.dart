@@ -2,8 +2,10 @@ import 'dart:convert';
 
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/screens/main_page.dart';
+import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list_update_values_request.dart';
 import 'package:dozen_diamond/createLadder/screens/createladder_step2.dart';
+import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/createLadder/models/stock_ladder_name_model.dart';
@@ -29,7 +31,7 @@ class CreateLadder4 extends StatefulWidget {
 
 class _CreateLadder4State extends State<CreateLadder4> {
   RestApiService restApiService = RestApiService();
-
+  TermsInfoConstant termsInfoConstant = TermsInfoConstant();
   Future<void> _updateLadderValuesForCreationStock(
       bool themeValue,
       LadderCreationStockListUpdateValuesRequest
@@ -182,9 +184,20 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                 children: [
                                                   Expanded(
                                                     flex: 2,
-                                                    child: Text("Step Size",
-                                                        style: TextStyle(
-                                                            fontSize: 16)),
+                                                    child: Row(
+                                                      children: [
+                                                        Text("Step Size",
+                                                            style: TextStyle(
+                                                                fontSize: 16)),
+                                                        InfoIconDisplay()
+                                                            .infoIconDisplay(
+                                                                context,
+                                                                termsInfoConstant
+                                                                    .titleStepSize,
+                                                                termsInfoConstant
+                                                                    .messageStepSize)
+                                                      ],
+                                                    ),
                                                   ),
                                                   SizedBox(
                                                     width: 30,
@@ -265,12 +278,18 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  Expanded(
-                                                    flex: 2,
-                                                    child: Text(
-                                                        "Def. buy/sell Qty",
-                                                        style: TextStyle(
-                                                            fontSize: 16)),
+                                                  Row(
+                                                    children: [
+                                                      Text("Def. buy/sell Qty",
+                                                          style: TextStyle(
+                                                              fontSize: 16)),
+                                                      InfoIconDisplay().infoIconDisplay(
+                                                          context,
+                                                          termsInfoConstant
+                                                              .titleDefaultBuySellQty,
+                                                          termsInfoConstant
+                                                              .messageDefaultBuySellQty)
+                                                    ],
                                                   ),
                                                   SizedBox(
                                                     width: 30,

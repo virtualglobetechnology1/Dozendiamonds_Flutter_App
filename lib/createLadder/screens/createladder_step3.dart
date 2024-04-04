@@ -1,5 +1,7 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/models/get_account_details_response.dart';
+import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
+import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
 import 'package:dozen_diamond/createLadder/widgets/warning_dialog.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
@@ -27,6 +29,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
       getUserAccountDetails; // put these class file in global floder or in these components floder
   bool cashLessWarning = false;
   final FocusNode _focusNode = FocusNode();
+  TermsInfoConstant termsInfoConstant = TermsInfoConstant();
 
   @override
   void initState() {
@@ -91,9 +94,20 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                               children: [
                                                 Expanded(
                                                   flex: 2,
-                                                  child: Text("Buy Qty",
-                                                      style: TextStyle(
-                                                          fontSize: 16)),
+                                                  child: Row(
+                                                    children: [
+                                                      Text("Buy Qty",
+                                                          style: TextStyle(
+                                                              fontSize: 16)),
+                                                      InfoIconDisplay()
+                                                          .infoIconDisplay(
+                                                              context,
+                                                              termsInfoConstant
+                                                                  .titleBuyQty,
+                                                              termsInfoConstant
+                                                                  .messageBuyQty)
+                                                    ],
+                                                  ),
                                                 ),
                                                 SizedBox(
                                                   width: 30,
@@ -145,11 +159,18 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                   MainAxisAlignment
                                                       .spaceBetween,
                                               children: [
-                                                Expanded(
-                                                  flex: 2,
-                                                  child: Text("Cash Allocated",
-                                                      style: TextStyle(
-                                                          fontSize: 16)),
+                                                Row(
+                                                  children: [
+                                                    Text("Cash Allocated",
+                                                        style: TextStyle(
+                                                            fontSize: 16)),
+                                                    InfoIconDisplay().infoIconDisplay(
+                                                        context,
+                                                        termsInfoConstant
+                                                            .titleCashAllocated,
+                                                        termsInfoConstant
+                                                            .messageCashAllocated)
+                                                  ],
                                                 ),
                                                 SizedBox(
                                                   width: 30,
