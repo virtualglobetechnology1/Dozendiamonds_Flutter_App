@@ -82,6 +82,9 @@ class _CreateLadder2State extends State<CreateLadder2> {
                           margin: EdgeInsets.only(left: 30.0, right: 20.0),
                           child: Consumer<CreateLadderProvider>(
                               builder: (context, value, child) {
+                            if (value.stockAndLadderList.isEmpty) {
+                              return Center(child: CircularProgressIndicator());
+                            }
                             return Consumer<ThemeProvider>(
                                 builder: (context, themeValue, child) {
                               return Column(
