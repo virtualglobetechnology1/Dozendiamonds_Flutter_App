@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dozen_diamond/ZI_Search/models/get_bse_stock_name_by_sector_request.dart';
 import 'package:dozen_diamond/createLadder/models/reset_creation_stock_list.dart';
 
 import '../../Reusableconstantservices/notknown/app_modules.dart';
@@ -243,6 +244,29 @@ class SearchRestApiService {
       }
     } catch (e) {
       rethrow;
+    }
+  }
+
+  //searching stocks in a sector page
+  Future<GetSearchingStocksByNameResponse?> getBseStockNameBySector(
+      GetBseStockNameBySectorRequest getBseStockNameBySectorRequest) async {
+    try {
+      var accessToken = await _generateToken;
+      if (accessToken.isEmpty) {
+        throw "Empty Token";
+      } else {
+        var url = Uri.parse('$baseUrl1/getbsestocksnamebysector');
+        var payload = json.encode(getBseStockNameBySectorRequest);
+        var response = await http.post(url, body: payload, headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        });
+        print("Response of the getBseStockNameBySector : ${response.body}");
+        return GetSearchingStocksByNameResponse()
+            .fromJson(jsonDecode(response.body));
+      }
+    } catch (e) {
+      throw "Error in getBseStockNameBySector $e";
     }
   }
 }
