@@ -1,6 +1,10 @@
+import 'package:dozen_diamond/Reusableconstantservices/notknown/helper.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/ZI_Search/models/get_bse_stock_name_by_sector_request.dart';
+import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
+import 'package:dozen_diamond/login/constants/loginStyleConstants.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../models/get_stock_name_list_request.dart';
@@ -9,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/get_searching_stocks_by_name_request.dart';
 import '../models/get_user_stock_draft_request.dart';
 import '../models/get_user_stock_draft_response.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
@@ -42,6 +47,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     return Provider.of<SocketProvider>(context, listen: false);
   }
 
+  final textEditingController = TextEditingController();
   bool isLoading = true;
   int currentPage = 1;
   int currentPage1 = 0;
@@ -70,6 +76,62 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     }
   }
 
+  Future<void> searchingStocKByName(int pageNumber, {String query = ""}) async {
+    try {
+      setState(() {
+        // isLoading = true;
+      });
+      final res = await SearchRestApiService().getBseStockNameBySector(
+          GetBseStockNameBySectorRequest(
+              pageNumber: pageNumber,
+              stockName: query,
+              sector: widget.selectedSector));
+      print("Here is your search response ${res?.data?[0].symId}");
+      if (res?.status == true) {
+        final List<SectorStockSelectedModel> searchByName = [];
+        for (var i = 0; i < res!.data!.length; i++) {
+          bool _isSelected = false;
+          if (_selectedStockList.isNotEmpty) {
+            for (int j = 0; j < _selectedStockList.length; j++) {
+              if (_selectedStockList[j].symId == res.data![i].symId) {
+                _isSelected = true;
+              }
+            }
+          }
+          searchByName.add(SectorStockSelectedModel(
+            changeInValue: "",
+            currentValue: "",
+            percentVariation: "",
+            stockName: res.data![i].symIssuerName!,
+            subStockDetail: res.data![i].symSecurityName!,
+            symSymbol: res.data![i].symSecurityId!,
+            isInProfit: false,
+            isSelected: _isSelected,
+            symId: int.tryParse(res.data![i].symId.toString()) ?? 0,
+            symExchange: res.data![i].symExchange ?? "",
+            symGroup: res.data![i].symGroup ?? "",
+            symIssuerName: res.data![i].symIssuerName ?? "",
+            symSecurityId: res.data![i].symSecurityId ?? "",
+          ));
+        }
+        _socketProvider(listen: false).updateSectorList(searchByName);
+        if (mounted) {
+          setState(() {
+            isLoading = false;
+          });
+        }
+        // _socketProviderWithoutListener?.initSocket();
+        // Future.delayed(const Duration(microseconds: 300)).then(
+        //   (value) {
+        //     _socketProviderWithoutListener?.emitStock();
+        //   },
+        // );
+      }
+    } catch (e) {
+      showCustomAlertDialogFromHelper(context, e.toString());
+    }
+  }
+
   Future<void> _removeSelectedStock(int symId, String symSecurityId) async {
     final pref = await SharedPreferences.getInstance();
     await SearchRestApiService()
@@ -82,7 +144,6 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
         getSelectedStockList();
         appBarProvider!.fetchUserAccountDetails();
       } else {
-        print("here comes the data ${value.data}");
         if (value.data?.anyLadderActive ?? false) {
           showDialog(
               context: context,
@@ -233,36 +294,37 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       });
     }
     SearchRestApiService()
-        .getStockNameList(GetStockNameListRequest(
+        .getBseStockNameBySector(GetBseStockNameBySectorRequest(
+      stockName: "",
       sector: widget.selectedSector,
       pageNumber: pageNumber,
     ))
         .then((res) {
-      print("truck${res?.length}");
       try {
         final List<SectorStockSelectedModel> stockListTemp = [];
-        for (var i = 0; i < res!.length; i++) {
+        for (var i = 0; i < res!.data!.length; i++) {
           bool _isSelected = false;
           if (_selectedStockList.isNotEmpty) {
             for (int j = 0; j < _selectedStockList.length; j++) {
-              if (_selectedStockList[j].symId == res[i].symId) {
+              if (_selectedStockList[j].symId == res.data![i].symId) {
                 _isSelected = true;
               }
             }
           }
           stockListTemp.add(
             SectorStockSelectedModel(
-                symExchange: res[i].symExchange!,
-                symGroup: res[i].symGroup!,
-                symSecurityId: res[i].symSecurityId!,
-                symId: res[i].symId!,
-                currentValue: "",
-                changeInValue: "",
-                percentVariation: "",
-                symSymbol: res[i].symSymbol!,
-                stockName: res[i].symIssuerName!,
-                subStockDetail: res[i].symSecurityName!,
-                isSelected: _isSelected),
+              symExchange: res.data![i].symExchange!,
+              symGroup: res.data![i].symGroup!,
+              symSecurityId: res.data![i].symSecurityId!,
+              symId: res.data![i].symId!,
+              currentValue: "",
+              changeInValue: "",
+              percentVariation: "",
+              symSymbol: res.data![i].symSecurityId!,
+              stockName: res.data![i].symIssuerName!,
+              subStockDetail: res.data![i].symSecurityName!,
+              isSelected: _isSelected,
+            ),
           );
         }
         _socketProvider(listen: false).updateSectorList(stockListTemp);
@@ -336,7 +398,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     getSelectedStockList();
     final res =
         await SearchRestApiService().getStockNameList(GetStockNameListRequest(
-      sector: "",
+      sector: widget.selectedSector,
       pageNumber: pageNunmber,
     ));
     print("truck${res?.length}");
@@ -390,7 +452,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
           padding: EdgeInsets.symmetric(horizontal: 5),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(7),
-            color: value.defaultTheme ? Colors.white : Colors.black,
+            color: value.defaultTheme ? Colors.white : Color(0xFF15181F),
             border: Border.all(
               color: value.defaultTheme ? Colors.black : Colors.white,
             ),
@@ -478,6 +540,57 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                         const SizedBox(
                           height: 10,
                         ),
+                        Padding(
+                          padding: const EdgeInsets.only(
+                              left: 16.0, right: 16, bottom: 8.0),
+                          child: Consumer<ThemeProvider>(
+                              builder: (context, value, child) {
+                            return TextField(
+                              // inputFormatters: [
+                              //   FilteringTextInputFormatter.deny(RegExp(r'\s')),
+                              // ],
+                              onChanged: (value) {
+                                currentPage = 0;
+                                searchingStocKByName(currentPage,
+                                    query: textEditingController.text);
+                              },
+                              textInputAction: TextInputAction.search,
+                              controller: textEditingController,
+                              decoration: InputDecoration(
+                                enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    width: 1,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    width: 0.7,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                hintText: 'Search Stocks',
+                                hintStyle: TextStyle(
+                                    color: value.defaultTheme
+                                        ? Colors.black54
+                                        : Colors.white),
+                                contentPadding:
+                                    EdgeInsets.symmetric(vertical: 10),
+                                border: InputBorder.none,
+                                prefixIcon: Padding(
+                                  padding: EdgeInsets.all(5.0),
+                                  child: Icon(
+                                    Icons.search,
+                                    color: value.defaultTheme
+                                        ? Colors.black
+                                        : Colors.white,
+                                  ),
+                                ),
+                              ),
+                              style: kBodyText,
+                            );
+                          }),
+                        ),
                         _socketProvider(listen: false).stockList.isEmpty
                             ? Container(
                                 margin: EdgeInsets.only(
@@ -502,132 +615,144 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                             color: Colors.white,
                                           ),
                                         )
-                                      : ListView.separated(
-                                          itemBuilder: (context, index) {
-                                            final pV = double.tryParse(
-                                                _socketProvider()
-                                                    .stockList[index]
-                                                    .percentVariation);
-                                            return Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Expanded(
-                                                  flex: 3,
-                                                  child: Row(
-                                                    children: [
-                                                      Container(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                    .symmetric(
-                                                                horizontal: 10,
-                                                                vertical: 5),
-                                                        decoration: BoxDecoration(
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        20),
-                                                            color: index % 2 ==
-                                                                    0
-                                                                ? Colors.green
-                                                                : Colors.green),
-                                                        child: Text(
-                                                          _socketProvider()
-                                                              .stockList[index]
-                                                              .symExchange,
-                                                          style:
-                                                              const TextStyle(),
-                                                        ),
-                                                      ),
-                                                      const SizedBox(
-                                                        width: 20,
-                                                      ),
-                                                      Expanded(
-                                                        child: Column(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
-                                                          children: [
-                                                            Text(
+                                      : _socketProvider().stockList.isEmpty
+                                          ? Center(
+                                              child: Text("No Stocks as such"))
+                                          : ListView.separated(
+                                              itemBuilder: (context, index) {
+                                                final pV = double.tryParse(
+                                                    _socketProvider()
+                                                        .stockList[index]
+                                                        .percentVariation);
+                                                return Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    Expanded(
+                                                      flex: 3,
+                                                      child: Row(
+                                                        children: [
+                                                          Container(
+                                                            padding:
+                                                                const EdgeInsets
+                                                                        .symmetric(
+                                                                    horizontal:
+                                                                        10,
+                                                                    vertical:
+                                                                        5),
+                                                            decoration: BoxDecoration(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            20),
+                                                                color: index %
+                                                                            2 ==
+                                                                        0
+                                                                    ? Colors
+                                                                        .green
+                                                                    : Colors
+                                                                        .green),
+                                                            child: Text(
                                                               _socketProvider()
                                                                   .stockList[
                                                                       index]
-                                                                  .symSecurityId,
+                                                                  .symExchange,
                                                               style:
-                                                                  const TextStyle(
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .bold,
-                                                                fontSize: 18,
-                                                              ),
+                                                                  const TextStyle(),
                                                             ),
-                                                            const SizedBox(
-                                                              height: 5,
-                                                            ),
-                                                            Text(
-                                                                _socketProvider()
+                                                          ),
+                                                          const SizedBox(
+                                                            width: 20,
+                                                          ),
+                                                          Expanded(
+                                                            child: Column(
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .start,
+                                                              children: [
+                                                                Text(
+                                                                  _socketProvider()
+                                                                      .stockList[
+                                                                          index]
+                                                                      .symSecurityId,
+                                                                  style:
+                                                                      const TextStyle(
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .bold,
+                                                                    fontSize:
+                                                                        18,
+                                                                  ),
+                                                                ),
+                                                                const SizedBox(
+                                                                  height: 5,
+                                                                ),
+                                                                Text(_socketProvider()
                                                                     .stockList[
                                                                         index]
                                                                     .stockName),
-                                                            // Text(
-                                                            //   " (${_socketProvider().stockList[index].percentVariation}%)",
-                                                            //   style:
-                                                            //       TextStyle(
-                                                            //     fontSize: 14,
-                                                            //     color: pV !=
-                                                            //             null
-                                                            //         ? pV < 0
-                                                            //             ? Colors
-                                                            //                 .red
-                                                            //             : pV == 0
-                                                            //                 ? Colors.white
-                                                            //                 : Colors.green
-                                                            //         : Colors.transparent,
-                                                            //   ),
-                                                            // ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                Flexible(
-                                                  child: Theme(
-                                                    data: ThemeData(
-                                                        unselectedWidgetColor:
-                                                            Colors.white),
-                                                    child: _socketProvider()
-                                                            .stockList[index]
-                                                            .isSelected
-                                                        ? SizedBox()
-                                                        : IconButton(
-                                                            onPressed:
-                                                                () async {
-                                                              await updateSelectedStockList(
-                                                                  index);
-                                                              getSelectedStockList();
-                                                            },
-                                                            icon: Icon(
-                                                              Icons.add,
-                                                              color:
-                                                                  Colors.green,
+                                                                // Text(
+                                                                //   " (${_socketProvider().stockList[index].percentVariation}%)",
+                                                                //   style:
+                                                                //       TextStyle(
+                                                                //     fontSize: 14,
+                                                                //     color: pV !=
+                                                                //             null
+                                                                //         ? pV < 0
+                                                                //             ? Colors
+                                                                //                 .red
+                                                                //             : pV == 0
+                                                                //                 ? Colors.white
+                                                                //                 : Colors.green
+                                                                //         : Colors.transparent,
+                                                                //   ),
+                                                                // ),
+                                                              ],
                                                             ),
                                                           ),
-                                                  ),
-                                                ),
-                                              ],
-                                            );
-                                          },
-                                          itemCount: _socketProvider()
-                                              .stockList
-                                              .length,
-                                          separatorBuilder: (context, index) =>
-                                              const Divider(
-                                            color: Colors.white24,
-                                          ),
-                                        ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                    Flexible(
+                                                      child: Theme(
+                                                        data: ThemeData(
+                                                            unselectedWidgetColor:
+                                                                Colors.white),
+                                                        child: _socketProvider()
+                                                                .stockList[
+                                                                    index]
+                                                                .isSelected
+                                                            ? SizedBox()
+                                                            : IconButton(
+                                                                onPressed:
+                                                                    () async {
+                                                                  await updateSelectedStockList(
+                                                                      index);
+                                                                  getSelectedStockList();
+                                                                },
+                                                                icon: Icon(
+                                                                  Icons.add,
+                                                                  color: Colors
+                                                                      .green,
+                                                                ),
+                                                              ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                );
+                                              },
+                                              itemCount: _socketProvider()
+                                                  .stockList
+                                                  .length,
+                                              separatorBuilder:
+                                                  (context, index) =>
+                                                      const Divider(
+                                                color: Colors.white24,
+                                              ),
+                                            ),
                                 ),
+                                //expanded
                               )
                       ]),
                     ),
