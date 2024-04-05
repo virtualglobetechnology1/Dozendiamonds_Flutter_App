@@ -1,6 +1,19 @@
 import 'package:flutter/material.dart';
 
+enum FilterOption { both, active, inactive }
+
 class LadderListModel {
+  String? stockName;
+  List<Ladder> ladders;
+  FilterOption selectedFilter;
+  LadderListModel({
+    this.stockName = "",
+    this.selectedFilter = FilterOption.both,
+    required this.ladders,
+  });
+}
+
+class Ladder {
   double currentPrice;
   double targetPrice;
   double minimumPrice;
@@ -13,7 +26,7 @@ class LadderListModel {
   double ladCostForAllStock;
   final String ladName;
   final String ladStockName;
-  final String status;
+  final FilterOption status;
   final String subTitle;
   double ladMaxPurchaseCashGain;
   final Color trailingcolor;
@@ -30,7 +43,7 @@ class LadderListModel {
   String? ladCashAvailable;
   int? ladCurrentQuantiy;
 
-  LadderListModel({
+  Ladder({
     required this.currentPrice,
     required this.targetPrice,
     required this.minimumPrice,

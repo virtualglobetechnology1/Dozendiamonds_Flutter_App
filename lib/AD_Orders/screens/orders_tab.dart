@@ -1,4 +1,6 @@
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
+import 'package:dozen_diamond/AD_Orders/models/get_all_stock_order_list_reponse.dart';
+import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
+import 'package:provider/provider.dart';
 import '../../AD_orders/screens/modify_orders.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +8,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../global/services/num_formatting.dart';
 import '../models/close_order_request.dart';
-import '../models/get_all_stock_order_list_reponse.dart';
 import '../services/orders_rest_api_service.dart';
 
 class OrdersTab extends StatefulWidget {
@@ -21,28 +22,12 @@ class _OrdersTabState extends State<OrdersTab> {
   List<bool> orderActionVisible = [];
   bool isError = false;
   GetAllStockOrderListResponse? getAllStockOrderListResponse;
-
+  OrderProvider? _orderProvider;
   @override
   void initState() {
     super.initState();
-    getAll();
-  }
-
-  void getAll() async {
-    await OrdersRestApiService().getAllStockOrderList().then((res) {
-      if (res?.status == true && res?.data != null) {
-        if (res!.data!.isEmpty) {
-          if (mounted) {
-            setState(() {
-              isError = true;
-            });
-          }
-          return;
-        }
-      }
-      getAllStockOrderListResponse = res;
-      setState(() {});
-    });
+    _orderProvider ??= Provider.of(context, listen: false);
+    _orderProvider!.fetchOrders();
   }
 
   Future<void> modifyOrderDialog(String? stockName, String? orderType1,
@@ -200,17 +185,14 @@ class _OrdersTabState extends State<OrdersTab> {
         });
   }
 
-  Widget orderUI(int index) {
+  Widget orderUI({
+    required Data orderData,
+    required int i,
+    required OrderProvider orderState,
+  }) {
     return InkWell(
       onTap: () {
-        setState(() {
-          orderActionVisible[index] = !orderActionVisible[index];
-          for (var i = 0; i < orderActionVisible.length; i++) {
-            if (i != index) {
-              orderActionVisible[i] = false;
-            }
-          }
-        });
+        orderState.toggleOrderActionBtnVisibilityAtIndex = i;
       },
       child: Container(
         padding: const EdgeInsets.only(left: 0, right: 0, bottom: 10, top: 0),
@@ -233,22 +215,18 @@ class _OrdersTabState extends State<OrdersTab> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          if (getAllStockOrderListResponse
-                                  ?.data?[index].orderType ==
-                              "BUY")
+                          if (orderData.orderType == "BUY")
                             Text(
-                              "${getAllStockOrderListResponse?.data?[index].opoBuyStockName?.trim()} ${getAllStockOrderListResponse?.data?[index].opoBuyLadderName?.trim()} : ${getAllStockOrderListResponse?.data?[index].opoBuyUnit}UNITS",
+                              "${orderData.opoBuyStockName?.trim()} ${orderData.opoBuyLadderName?.trim()} : ${orderData.opoBuyUnit}UNITS",
                               style: const TextStyle(
                                 fontSize: 16,
                                 color: Colors.white,
                                 fontWeight: FontWeight.normal,
                               ),
                             ),
-                          if (getAllStockOrderListResponse
-                                  ?.data?[index].orderType ==
-                              "SELL")
+                          if (orderData.orderType == "SELL")
                             Text(
-                              "${getAllStockOrderListResponse?.data?[index].opoSellStockName?.trim()} ${getAllStockOrderListResponse?.data?[index].opoSellLadName?.trim()} : ${getAllStockOrderListResponse?.data?[index].opoSellUnit}UNITS",
+                              "${orderData.opoSellStockName?.trim()} ${orderData.opoSellLadName?.trim()} : ${orderData.opoSellUnit}UNITS",
                               style: const TextStyle(
                                 fontSize: 16,
                                 color: Colors.white,
@@ -264,11 +242,9 @@ class _OrdersTabState extends State<OrdersTab> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            getAllStockOrderListResponse
-                                        ?.data?[index].orderType ==
-                                    "BUY"
-                                ? "Buy Entry@ : ${numToCurrency(double.parse(getAllStockOrderListResponse?.data?[index].opoBuyEntry ?? "0.0"))}"
-                                : "Sell Entry@ : ${numToCurrency(double.parse(getAllStockOrderListResponse?.data?[index].opoSellEntry ?? "0.0"))}",
+                            orderData.orderType == "BUY"
+                                ? "Buy Entry@ : ${numToCurrency(double.parse(orderData.opoBuyEntry ?? "0.0"))}"
+                                : "Sell Entry@ : ${numToCurrency(double.parse(orderData.opoSellEntry ?? "0.0"))}",
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.normal,
@@ -279,18 +255,16 @@ class _OrdersTabState extends State<OrdersTab> {
                       ),
                       Row(
                         children: [
-                          if (getAllStockOrderListResponse
-                                  ?.data?[index].orderType ==
-                              "BUY")
+                          if (orderData.orderType == "BUY")
                             Text(
-                              "Order cost: ${numToCurrency(double.parse(getAllStockOrderListResponse?.data?[index].opoCashGainAfterOrder ?? "0.0"))}\nProfit after order: N/A\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoBuyTicketNum}",
+                              "Order cost: ${numToCurrency(double.parse(orderData.opoCashGainAfterOrder ?? "0.0"))}\nProfit after order: N/A\nTicket# : ${orderData.opoBuyTicketNum}",
                               style: TextStyle(
                                 fontSize: 16,
                               ),
                             )
                           else
                             Text(
-                              "Order return: ${getAllStockOrderListResponse?.data?[index].opoCashGainAfterOrder}\nProfit after order: N/A\nTicket# : ${getAllStockOrderListResponse?.data?[index].opoSellTicketNum}",
+                              "Order return: ${orderData.opoCashGainAfterOrder}\nProfit after order: N/A\nTicket# : ${orderData.opoSellTicketNum}",
                               style: TextStyle(
                                 fontSize: 16,
                               ),
@@ -308,7 +282,7 @@ class _OrdersTabState extends State<OrdersTab> {
                       top: 10,
                     ),
                     child: Text(
-                      "${numToCurrency(double.parse(getAllStockOrderListResponse?.data?[index].currentPrice ?? "0.0"))}\nCurrent price",
+                      "${numToCurrency(double.parse(orderData.currentPrice ?? "0.0"))}\nCurrent price",
                       style: const TextStyle(
                         fontSize: 16,
                         color: Colors.white,
@@ -321,7 +295,7 @@ class _OrdersTabState extends State<OrdersTab> {
               ],
             ),
             Visibility(
-              visible: orderActionVisible[index],
+              visible: orderState.orderActionVisible[i],
               child: Row(
                 children: [
                   Expanded(
@@ -380,9 +354,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                 msg: "This feature will unlock soon!");
                           },
                           child: Text(
-                            getAllStockOrderListResponse
-                                        ?.data?[index].orderType ==
-                                    'BUY'
+                            orderData.orderType == 'BUY'
                                 ? 'Partial buy'
                                 : 'Partial sell',
                             style: TextStyle(color: Colors.white),
@@ -396,48 +368,29 @@ class _OrdersTabState extends State<OrdersTab> {
                           backgroundColor: Colors.red,
                         ),
                         onPressed: () {
-                          setState(() {
-                            orderActionVisible[index] = false;
-                          });
+                          orderState.toggleOrderActionBtnVisibilityAtIndex = i;
 
                           int? quantity;
                           String? stockName;
                           String? entryPrice;
                           CloseOrderRequest? closeOrderReq;
-                          if (getAllStockOrderListResponse
-                                  ?.data?[index].orderType ==
-                              'BUY') {
-                            quantity = getAllStockOrderListResponse!
-                                .data![index].opoDefBuyQty;
-                            stockName = getAllStockOrderListResponse!
-                                .data![index].opoBuyStockName;
-                            entryPrice = getAllStockOrderListResponse
-                                ?.data?[index].opoBuyEntry;
+                          if (orderData.orderType == 'BUY') {
+                            quantity = orderData.opoDefBuyQty;
+                            stockName = orderData.opoBuyStockName;
+                            entryPrice = orderData.opoBuyEntry;
                             closeOrderReq = CloseOrderRequest(
-                                orderId: getAllStockOrderListResponse
-                                    ?.data?[index].opoBuyId
-                                    .toString(),
+                                orderId: orderData.opoBuyId.toString(),
                                 orderType: 'BUY');
                           } else {
-                            quantity = getAllStockOrderListResponse
-                                ?.data?[index].opoDefSellQty;
-                            stockName = getAllStockOrderListResponse
-                                ?.data?[index].opoSellStockName;
-                            entryPrice = getAllStockOrderListResponse
-                                ?.data?[index].opoSellEntry;
+                            quantity = orderData.opoDefSellQty;
+                            stockName = orderData.opoSellStockName;
+                            entryPrice = orderData.opoSellEntry;
                             closeOrderReq = CloseOrderRequest(
-                                orderId: getAllStockOrderListResponse
-                                    ?.data?[index].opoSellId
-                                    .toString(),
+                                orderId: orderData.opoSellId.toString(),
                                 orderType: 'SELL');
                           }
-                          closeOrderDialog(
-                              stockName,
-                              getAllStockOrderListResponse
-                                  ?.data?[index].orderType,
-                              quantity,
-                              entryPrice,
-                              closeOrderReq);
+                          closeOrderDialog(stockName, orderData.orderType,
+                              quantity, entryPrice, closeOrderReq);
                         },
                         child: Text('Cancel order')),
                   )
@@ -453,42 +406,41 @@ class _OrdersTabState extends State<OrdersTab> {
 
   @override
   Widget build(BuildContext context) {
-    return getAllStockOrderListResponse?.data?.isEmpty ?? true
-        ? Center(
-            child: isError
-                ? const Text("No open order")
-                : const CircularProgressIndicator(),
-          )
-        : ListView.builder(
-            itemBuilder: (context, index) {
-              if (orderActionVisible.length <
-                  getAllStockOrderListResponse!.data!.length) {
-                orderActionVisible.add(false);
-              }
+    return Consumer<OrderProvider>(builder: (_, state, __) {
+      return state.isLoading
+          ? Center(
+              child: const CircularProgressIndicator(),
+            )
+          : state.orders!.data!.isEmpty
+              ? Center(
+                  child: Text(
+                    "No open orders",
+                    style: TextStyle(fontSize: 18, color: Colors.white),
+                  ),
+                )
+              : ListView.builder(
+                  itemBuilder: (context, index) {
+                    return
+                        // widget.selectedTicker == null ||
+                        //         (orderData.orderType ==
+                        //                 "BUY" &&
+                        //             getAllStockOrderListResponse
+                        //                     ?.data?[index].opoBuyStockName ==
+                        //                 widget.selectedTicker) ||
+                        //         (orderData.orderType ==
+                        //                 "SELL" &&
+                        //             getAllStockOrderListResponse
+                        //                     ?.data?[index].opoSellStockName ==
+                        //                 widget.selectedTicker)
 
-              return widget.selectedTicker == null ||
-                      (getAllStockOrderListResponse?.data?[index].orderType ==
-                              "BUY" &&
-                          getAllStockOrderListResponse
-                                  ?.data?[index].opoBuyStockName ==
-                              widget.selectedTicker) ||
-                      (getAllStockOrderListResponse?.data?[index].orderType ==
-                              "SELL" &&
-                          getAllStockOrderListResponse
-                                  ?.data?[index].opoSellStockName ==
-                              widget.selectedTicker)
-                  ? orderUI(index)
-                  : Container();
-            },
-            // separatorBuilder: (context, index) {
-            //   return const Divider(
-            //     thickness: 1,
-            //     color: Colors.white54,
-            //     indent: 15,
-            //     endIndent: 15,
-            //   );
-            // },
-            itemCount: getAllStockOrderListResponse?.data?.length ?? 0,
-          );
+                        orderUI(
+                      orderData: state.orders!.data![index],
+                      i: index,
+                      orderState: state,
+                    );
+                  },
+                  itemCount: state.orders!.data!.length,
+                );
+    });
   }
 }

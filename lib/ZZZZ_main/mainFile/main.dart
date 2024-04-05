@@ -1,5 +1,10 @@
+import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
+import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
+import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
+import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/Splash_Screen/Screen/splashScreen.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/ZZZZ_main/services/main_file_services.dart';
 import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
@@ -7,6 +12,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../AB_Ladder/stateManagement/ladder_provider.dart';
 import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
 import '../../ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import '../../ZI_search/stateManagement/dataProvider.dart';
@@ -86,6 +92,12 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: GLobalStateProvider()),
         ChangeNotifierProvider.value(value: CreateLadderProvider()),
         ChangeNotifierProvider.value(value: StockPriceListener()),
+        ChangeNotifierProvider.value(value: PositionProvider()),
+        ChangeNotifierProvider.value(value: LadderProvider()),
+        ChangeNotifierProvider.value(value: TradesProvider()),
+        ChangeNotifierProvider.value(value: OrderProvider()),
+        ChangeNotifierProvider.value(value: ActivityProvider()),
+        ChangeNotifierProvider.value(value: TradeMainProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

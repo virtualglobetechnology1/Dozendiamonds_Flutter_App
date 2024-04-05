@@ -1,10 +1,10 @@
+import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../models/get_new_user_activity_response.dart';
-import '../services/activity_rest_api_service.dart';
 
 class ActivityTab extends StatefulWidget {
   const ActivityTab({super.key});
@@ -16,34 +16,14 @@ class ActivityTab extends StatefulWidget {
 class _ActivityTabState extends State<ActivityTab> {
   // GetUserActivityResponse? getUserActivityResponse;
   GetNewUserActivityResponse? getUserNewActivityResponse;
-
+  ActivityProvider? _activityProvider;
   bool isError = false;
 
   @override
   void initState() {
     super.initState();
-    // ApiDataProvider().getUserActivity().then((res) {
-    //   setState(() {
-    //     getUserActivityResponse = res;
-    //   });
-    // });
-    ActivityRestApiService().getNewUserActivity().then((res) {
-      if (res?.status == true && res?.data != null) {
-        if (res!.data!.isEmpty) {
-          if (mounted) {
-            setState(() {
-              isError = true;
-            });
-          }
-          return;
-        }
-      }
-      if (mounted) {
-        setState(() {
-          getUserNewActivityResponse = res;
-        });
-      }
-    });
+    _activityProvider = Provider.of<ActivityProvider>(context, listen: false);
+    _activityProvider!.fetchActivities();
   }
 
   @override
@@ -61,22 +41,20 @@ class _ActivityTabState extends State<ActivityTab> {
     return localTime;
   }
 
-  Widget activityUI(int index) {
-    String createdAt = getUserNewActivityResponse?.data?[index].createdAt ?? "";
+  Widget activityUI(Data activity) {
+    String createdAt = activity.createdAt ?? "";
     String? formattedDateTime = formatUtcToLocal(createdAt);
     return Container(
       padding: const EdgeInsets.only(left: 20, right: 20, bottom: 0, top: 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "Create Ladder") ...[
+          if (activity.actType == "Create Ladder") ...[
             const SizedBox(
               height: 5,
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle?.trim()}"
-                  .trim(),
+              "${activity.actMessageTitle?.trim()}".trim(),
               style: const TextStyle(
                 fontSize: 16,
                 // color: Colors.white,
@@ -84,7 +62,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Target Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.targetPrice} \nInitial Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.initialPurchasePrice} \nMinimum Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.minimumPrice} \nStep Size: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.stepSize}"
+              "Target Price: ${activity.actMessageSubtitle?.targetPrice} \nInitial Purchase Price: ${activity.actMessageSubtitle?.initialPurchasePrice} \nMinimum Purchase Price: ${activity.actMessageSubtitle?.minimumPrice} \nStep Size: ${activity.actMessageSubtitle?.stepSize}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -104,13 +82,12 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             )
           ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "Delete Ladder") ...[
+          if (activity.actType == "Delete Ladder") ...[
             const SizedBox(
               height: 5,
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle?.trim()}",
+              "${activity.actMessageTitle?.trim()}",
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
@@ -129,13 +106,20 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             )
           ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "Ladder Active") ...[
+          if (activity.actType == "Ladder Active") ...[
             const SizedBox(
               height: 5,
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
+              "${activity.actMessageTitle}".trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Target Price: ${activity.actMessageSubtitle?.targetPrice}\nMinimum Purchase Price: ${activity.actMessageSubtitle?.minimumPrice}\nStep Size: ${activity.actMessageSubtitle?.stepSize}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -144,16 +128,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Target Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.targetPrice}\nMinimum Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.minimumPrice}\nStep Size: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.stepSize}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              "Ladder activated at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+              "Ladder activated at: ${formatUtcToLocal(activity.createdAt)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -165,13 +140,20 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             )
           ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "Ladder Inactive") ...[
+          if (activity.actType == "Ladder Inactive") ...[
             const SizedBox(
               height: 5,
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
+              "${activity.actMessageTitle}".trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Target Price: ${activity.actMessageSubtitle?.targetPrice} \nMinimum Purchase Price: ${activity.actMessageSubtitle?.minimumPrice} \nStep Size: ${activity.actMessageSubtitle?.stepSize}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -180,16 +162,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Target Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.targetPrice} \nMinimum Purchase Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.minimumPrice} \nStep Size: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.stepSize}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              "Ladder inactivated at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+              "Ladder inactivated at: ${formatUtcToLocal(activity.createdAt)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -201,8 +174,7 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             ),
           ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "Execute") ...[
+          if (activity.actType == "Execute") ...[
             const SizedBox(
               height: 5,
             ),
@@ -215,7 +187,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}\nTrade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice} \nBuy Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}"
+              "${activity.actMessageTitle}\nTrade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice} \nBuy Quantity: ${activity.actMessageSubtitle?.buyQuantity}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -224,7 +196,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Trading Started At: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+              "Trading Started At: ${formatUtcToLocal(activity.createdAt)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -236,8 +208,7 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             ),
           ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "sellAllTrade") ...[
+          if (activity.actType == "sellAllTrade") ...[
             const SizedBox(
               height: 5,
             ),
@@ -250,7 +221,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}\nClosing Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.currentPrice} \nTotal Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalQuantity}\nTotal Return: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.totalReturn}"
+              "${activity.actMessageTitle}\nClosing Price: ${activity.actMessageSubtitle?.currentPrice} \nTotal Quantity: ${activity.actMessageSubtitle?.totalQuantity}\nTotal Return: ${activity.actMessageSubtitle?.totalReturn}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -270,14 +241,12 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             ),
           ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "closedOrder") ...[
+          if (activity.actType == "closedOrder") ...[
             const SizedBox(
               height: 5,
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
-                  .trim(),
+              "${activity.actMessageTitle}".trim(),
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
@@ -285,43 +254,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Orders closed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-          ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "Open Order") ...[
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              "Current Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.currentPrice} \nSell Entry: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.sellEntry}\nBuy Entry: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyEntry}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              "Open order placed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+              "Orders closed at: ${formatUtcToLocal(activity.createdAt)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -333,13 +266,20 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             ),
           ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "BUY Trade Execute") ...[
+          if (activity.actType == "Open Order") ...[
             const SizedBox(
               height: 5,
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
+              "${activity.actMessageTitle}".trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Current Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -348,43 +288,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Trade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice}\nBuy Quantity: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}\nTicket# : ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              "Buy order executed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-          ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "buyOrderClosed") ...[
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              "Buy order closed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+              "Open order placed at: ${formatUtcToLocal(activity.createdAt)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -396,13 +300,20 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             ),
           ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "sellOrderClosed") ...[
+          if (activity.actType == "BUY Trade Execute") ...[
             const SizedBox(
               height: 5,
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
+              "${activity.actMessageTitle}".trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Trade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice}\nBuy Quantity: ${activity.actMessageSubtitle?.buyQuantity}\nTicket# : ${activity.actMessageSubtitle?.ticketNumber}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -411,34 +322,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Sell order closed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-          ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "replicateOrder") ...[
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              "Open order place at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+              "Buy order executed at: ${formatUtcToLocal(activity.createdAt)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -450,14 +334,12 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             ),
           ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "reduceLimitOrder") ...[
+          if (activity.actType == "buyOrderClosed") ...[
             const SizedBox(
               height: 5,
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
-                  .trim(),
+              "${activity.actMessageTitle}".trim(),
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
@@ -465,61 +347,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Sell order place at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-          ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "reduceMarketOrderSold") ...[
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              "Quantity sold: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle!.totalQuantity} units"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              "Sell execution price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle!.currentPrice}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              "Ticket# : ${getUserNewActivityResponse?.data?[index].actMessageSubtitle!.ticketNumber}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              "Sell order executed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+              "Buy order closed at: ${formatUtcToLocal(activity.createdAt)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -531,13 +359,95 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             ),
           ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "SELL Trade Execute") ...[
+          if (activity.actType == "sellOrderClosed") ...[
             const SizedBox(
               height: 5,
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
+              "${activity.actMessageTitle}".trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Sell order closed at: ${formatUtcToLocal(activity.createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+          ],
+          if (activity.actType == "replicateOrder") ...[
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "${activity.actMessageTitle}".trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Open order place at: ${formatUtcToLocal(activity.createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+          ],
+          if (activity.actType == "reduceLimitOrder") ...[
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "${activity.actMessageTitle}".trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Sell order place at: ${formatUtcToLocal(activity.createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+          ],
+          if (activity.actType == "reduceMarketOrderSold") ...[
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "${activity.actMessageTitle}".trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Quantity sold: ${activity.actMessageSubtitle!.totalQuantity} units"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -546,7 +456,49 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Trade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice}\nSell Qty: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.sellQuantity}"
+              "Sell execution price: ${activity.actMessageSubtitle!.currentPrice}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Ticket# : ${activity.actMessageSubtitle!.ticketNumber}".trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Sell order executed at: ${formatUtcToLocal(activity.createdAt)}"
+                  .trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+          ],
+          if (activity.actType == "SELL Trade Execute") ...[
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+              "${activity.actMessageTitle}".trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Trade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice}\nSell Qty: ${activity.actMessageSubtitle?.sellQuantity}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -564,16 +516,14 @@ class _ActivityTabState extends State<ActivityTab> {
                     ),
                     children: [
                   TextSpan(
-                    text:
-                        " +${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.profit}",
+                    text: " +${activity.actMessageSubtitle?.profit}",
                     style: TextStyle(
                         // // color: Colors.green,
                         ),
                   )
                 ])),
             Text(
-              "Ticket# : ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
-                  .trim(),
+              "Ticket# : ${activity.actMessageSubtitle?.ticketNumber}".trim(),
               style: const TextStyle(
                 fontSize: 16,
                 // // color: Colors.white,
@@ -581,7 +531,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Sell order executed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+              "Sell order executed at: ${formatUtcToLocal(activity.createdAt)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -593,13 +543,20 @@ class _ActivityTabState extends State<ActivityTab> {
               height: 5,
             ),
           ],
-          if (getUserNewActivityResponse?.data?[index].actType ==
-              "Buy Trade") ...[
+          if (activity.actType == "Buy Trade") ...[
             const SizedBox(
               height: 5,
             ),
             Text(
-              "${getUserNewActivityResponse?.data?[index].actMessageTitle}"
+              "${activity.actMessageTitle}".trim(),
+              style: const TextStyle(
+                fontSize: 16,
+                // // color: Colors.white,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+            Text(
+              "Trade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice}\nSell Qty: ${activity.actMessageSubtitle?.buyQuantity}\nTicket#:${activity.actMessageSubtitle?.ticketNumber}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -608,16 +565,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             ),
             Text(
-              "Trade Execution Price: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.tradeExePrice}\nSell Qty: ${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.buyQuantity}\nTicket#:${getUserNewActivityResponse?.data?[index].actMessageSubtitle?.ticketNumber}"
-                  .trim(),
-              style: const TextStyle(
-                fontSize: 16,
-                // // color: Colors.white,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            Text(
-              "Buy trade closed at: ${formatUtcToLocal(getUserNewActivityResponse?.data?[index].createdAt)}"
+              "Buy trade closed at: ${formatUtcToLocal(activity.createdAt)}"
                   .trim(),
               style: const TextStyle(
                 fontSize: 16,
@@ -636,33 +584,37 @@ class _ActivityTabState extends State<ActivityTab> {
 
   @override
   Widget build(BuildContext context) {
-    return
-        // getUserNewActivityResponse?.data?.length == 0 ||
-        //         getUserNewActivityResponse?.data == null
-
-        getUserNewActivityResponse?.data?.isEmpty ?? true
-            ? Center(
-                child: isError
-                    ? const Text("No activities")
-                    : const CircularProgressIndicator(),
-              )
-            : ListView.separated(
-                itemBuilder: (context, index) {
-                  return activityUI(index);
-                },
-                separatorBuilder: (context, index) {
-                  return Consumer<ThemeProvider>(
-                      builder: (context, value, child) {
-                    return Divider(
-                      height: 0,
-                      thickness: 1,
-                      color: value.defaultTheme ? Colors.black : Colors.white54,
-                      indent: 15,
-                      endIndent: 15,
-                    );
-                  });
-                },
-                itemCount: getUserNewActivityResponse?.data?.length ?? 0,
-              );
+    return Consumer<ActivityProvider>(builder: (_, state, __) {
+      return state.isLoading
+          ? Center(
+              child: const CircularProgressIndicator(),
+            )
+          : state.activities!.data!.isEmpty
+              ? Center(
+                  child: Text(
+                    "No open orders",
+                    style: TextStyle(fontSize: 18, color: Colors.white),
+                  ),
+                )
+              : ListView.separated(
+                  itemBuilder: (context, index) {
+                    return activityUI(state.activities!.data![index]);
+                  },
+                  separatorBuilder: (context, index) {
+                    return Consumer<ThemeProvider>(
+                        builder: (context, value, child) {
+                      return Divider(
+                        height: 0,
+                        thickness: 1,
+                        color:
+                            value.defaultTheme ? Colors.black : Colors.white54,
+                        indent: 15,
+                        endIndent: 15,
+                      );
+                    });
+                  },
+                  itemCount: state.activities!.data!.length,
+                );
+    });
   }
 }

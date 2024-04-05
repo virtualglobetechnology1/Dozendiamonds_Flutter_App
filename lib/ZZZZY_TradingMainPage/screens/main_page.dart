@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 
 import '../../AB_ladder/services/ladder_rest_api_service.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
@@ -15,14 +17,13 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../../ZZZZY_tradingMainPage/stateManagement/global_state_provider.dart';
 import '../../ZS_simulate/models/simulate_stock_request.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 // import '../../widgets/custom_alert_dialog1.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
-import '../../AB_ladder/widgets/ladder_tab.dart';
+import '../../AB_ladder/screens/ladder_tab.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 // import '../../widgets/replicate_trade_custom_dialog.dart';
 import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
@@ -95,6 +96,9 @@ class _MainPageState extends State<MainPage>
   bool activeLadderListLoading = true;
 
   Timer? simulationTimmer;
+
+  TradeMainProvider? _tradeMainProvider;
+  LadderProvider? _ladderProvider;
   // bool? tradingStatus;
   void _updateState() {
     if (mounted) {
@@ -103,7 +107,6 @@ class _MainPageState extends State<MainPage>
   }
 
   void _triggerDrawer() {
-    print("object786");
     _key.currentState!.openDrawer();
   }
 
@@ -112,9 +115,9 @@ class _MainPageState extends State<MainPage>
   }
 
   void initState() {
-    print("khauf");
-    // print("StatusLadder: $singleActiveLadder");
     super.initState();
+    _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+    _ladderProvider = Provider.of<LadderProvider>(context, listen: false);
     _tabController =
         TabController(length: 5, vsync: this, initialIndex: widget.goToIndex);
     selectedTickerSimulation = activeLadderTickers[0];
@@ -151,37 +154,11 @@ class _MainPageState extends State<MainPage>
 
   Future<void> getSingleActiveLadderStatus() async {
     await TradeMainRestApiService().isAnyLadderActive().then((res) => {
-          print(
-              "these is your singleActiveLadderStatus ${res?.data?.anyLadderActive}"),
           setState(() {
             singleActiveLadderStatus = res?.data?.anyLadderActive ?? false;
           })
         });
   }
-  // Future<void> getSingleActiveLadderStatus() async {
-  //   final startTradingResponse = await TradeMainRestApiService().startTrading(
-  //     StartTradingRequest(
-  //       actTradingStatus: true,
-  //     ),
-  //   );
-
-  //   if (startTradingResponse != null) {
-  //     if (mounted) {
-  //       setState(() {
-  //         singleActiveLadderStatus = startTradingResponse.status ?? false;
-  //       });
-  //     }
-  //     // if (mounted) {
-
-  //     //   // setState(() {
-  //     //   //   singleActiveLadder = startTradingResponse.status!;
-  //     //   //   print("StatusLadder: $singleActiveLadder");
-  //     //   // });
-  //     // }
-  //   } else {
-  //     singleActiveLadderStatus = false;
-  //   }
-  // }
 
   Future<void> tradingStatusDialog(
       String? msg, String? buttonMsg, bool? forDeactivating) async {
@@ -541,12 +518,6 @@ class _MainPageState extends State<MainPage>
     print("count");
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    print("nitship is");
-  }
-
   Future<void> customInitState() async {
     await getTradingStatus();
     bool ladderLoaded = await initialGetLadderData();
@@ -616,101 +587,99 @@ class _MainPageState extends State<MainPage>
       ),
       onPressed: () {
         showDialog(
-            context: context,
-            builder: (context) {
-              return StatefulBuilder(
-                builder: (context, localSetState) {
-                  return AlertDialog(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(7),
-                      side: const BorderSide(
-                        color: Colors.white,
-                        width: 1,
+          context: context,
+          builder: (context) {
+            return StatefulBuilder(
+              builder: (context, localSetState) {
+                return AlertDialog(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(7),
+                    side: const BorderSide(
+                      color: Colors.white,
+                      width: 1,
+                    ),
+                  ),
+                  actionsAlignment: MainAxisAlignment.center,
+                  backgroundColor: const Color(0xFF15181F),
+                  title: const Text(
+                    "Download As CSV",
+                    style: TextStyle(color: Colors.white),
+                  ),
+                  content: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text(
+                        "Dear user you will recieve a CSV file in your email with detailed information of the Activity",
+                        style: TextStyle(color: Colors.white),
                       ),
-                    ),
-                    actionsAlignment: MainAxisAlignment.center,
-                    backgroundColor: const Color(0xFF15181F),
-                    title: const Text(
-                      "Download As CSV",
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    content: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
+                      const SizedBox(height: 5),
+                    ],
+                  ),
+                  actions: [
+                    Row(
                       children: [
-                        const Text(
-                          "Dear user you will recieve a CSV file in your email with detailed information of the Activity",
-                          style: TextStyle(color: Colors.white),
-                        ),
-                        const SizedBox(height: 5),
-                      ],
-                    ),
-                    actions: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Container(
-                              margin: const EdgeInsets.all(5),
-                              child: ElevatedButton(
-                                style: OutlinedButton.styleFrom(
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(5),
-                                  ),
-                                  side: const BorderSide(
-                                    color: Color(0xFF0099CC),
-                                  ),
+                        Expanded(
+                          child: Container(
+                            margin: const EdgeInsets.all(5),
+                            child: ElevatedButton(
+                              style: OutlinedButton.styleFrom(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(5),
                                 ),
-                                onPressed: () async {
-                                  await TradeMainRestApiService()
-                                      .activityDownloadCsv()
-                                      .then((res) {
-                                    if (res?.status == true) {
-                                      Navigator.of(context).pop();
-                                      Fluttertoast.showToast(
-                                          msg: "${res?.msg}",
-                                          toastLength: Toast.LENGTH_SHORT,
-                                          backgroundColor: Colors.green,
-                                          textColor: Colors.white,
-                                          fontSize: 16.0);
-                                    }
-                                  });
-                                },
-                                child: const Text('Ok'),
+                                side: const BorderSide(
+                                  color: Color(0xFF0099CC),
+                                ),
+                              ),
+                              onPressed: () async {
+                                await TradeMainRestApiService()
+                                    .activityDownloadCsv()
+                                    .then((res) {
+                                  if (res?.status == true) {
+                                    Navigator.of(context).pop();
+                                    Fluttertoast.showToast(
+                                        msg: "${res?.msg}",
+                                        toastLength: Toast.LENGTH_SHORT,
+                                        backgroundColor: Colors.green,
+                                        textColor: Colors.white,
+                                        fontSize: 16.0);
+                                  }
+                                });
+                              },
+                              child: const Text('Ok'),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Container(
+                            margin: const EdgeInsets.all(5),
+                            child: OutlinedButton(
+                              style: OutlinedButton.styleFrom(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                                side: const BorderSide(
+                                  color: Color(0xFF0099CC),
+                                ),
+                              ),
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: const Text(
+                                'Cancel',
+                                style: TextStyle(color: Color(0xFF0099CC)),
                               ),
                             ),
                           ),
-                          Expanded(
-                            child: Container(
-                              margin: const EdgeInsets.all(5),
-                              child: OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(5),
-                                  ),
-                                  side: const BorderSide(
-                                    color: Color(0xFF0099CC),
-                                  ),
-                                ),
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                },
-                                child: const Text(
-                                  'Cancel',
-                                  style: TextStyle(color: Color(0xFF0099CC)),
-                                ),
-                              ),
-                            ),
-                          )
-                        ],
-                      )
-                    ],
-                  );
-                },
-              );
-            }
-
-            // }
+                        )
+                      ],
+                    )
+                  ],
+                );
+              },
             );
+          },
+        );
       },
       label: const Text(
         "Activity CSV",
@@ -766,6 +735,146 @@ class _MainPageState extends State<MainPage>
         style: TextStyle(
           color: Colors.cyanAccent,
         ),
+      ),
+    );
+  }
+
+  Widget startStopTradingBtn() {
+    return Container(
+      margin: const EdgeInsets.only(right: 20),
+      child: Align(
+        alignment: Alignment.topRight,
+        child: globalStateProvider?.tradingStatus == null
+            ? const SizedBox(
+                height: 15,
+                width: 15,
+                child: CircularProgressIndicator(),
+              )
+            : globalStateProvider?.tradingStatus == true
+                ? ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.red,
+                      textStyle: const TextStyle(
+                        color: Colors.white,
+                      ),
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        globalStateProvider?.updateTradingStatus(null);
+                      });
+                      TradeMainRestApiService()
+                          .startTrading(
+                        StartTradingRequest(
+                          actTradingStatus: false,
+                        ),
+                      )
+                          .then((res) {
+                        globalStateProvider?.updateSimulationVisibility(false);
+                        getTradingStatus();
+                      });
+                    },
+                    child: const Text(
+                      "Stop Trading",
+                    ),
+                  )
+                : !singleLadderExist
+                    ? const SizedBox()
+                    : singleActiveLadderStatus
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              ElevatedButton(
+                                  style: ButtonStyle(
+                                      backgroundColor: MaterialStatePropertyAll(
+                                          Colors.purple)),
+                                  onPressed: () {
+                                    tradingStatusDialog(
+                                        "Do You want to Deactive all the ladders",
+                                        "Deactive all Ladders",
+                                        true);
+                                  },
+                                  child: Text("Deactivate All the Ladders",
+                                      style: TextStyle(fontSize: 12))),
+                              ElevatedButton(
+                                onPressed: () {
+                                  setState(() {
+                                    globalStateProvider
+                                        ?.updateTradingStatus(null);
+                                  });
+                                  TradeMainRestApiService()
+                                      .startTrading(
+                                    StartTradingRequest(
+                                      actTradingStatus: true,
+                                    ),
+                                  )
+                                      .then((res) {
+                                    Navigator.of(context)
+                                        .pushReplacement(MaterialPageRoute(
+                                      builder: (context) {
+                                        return BottomNavigationbar(
+                                          enableBackButton: false,
+                                          enableMenuButton: true,
+                                          switchIndex: 2,
+                                          goToIndex: _tabController.index,
+                                        );
+                                      },
+                                    ));
+                                    setState(() {
+                                      // _tabController.index = 3;
+                                      globalStateProvider
+                                          ?.updateSimulationVisibility(true);
+                                    });
+                                    if (res?.status == false) {
+                                      // tradingStatusDialog(
+                                      //     res?.msg ?? "");
+                                      getTradingStatus();
+                                    } else {
+                                      getTradingStatus();
+                                    }
+                                  });
+                                },
+                                child: Text("Start Trading",
+                                    textAlign: TextAlign.center),
+                              ),
+                            ],
+                          )
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              ElevatedButton(
+                                  style: ButtonStyle(
+                                      backgroundColor: MaterialStatePropertyAll(
+                                          Colors.purple)),
+                                  onPressed: () {
+                                    tradingStatusDialog(
+                                        "Do You want to Activate all the ladders",
+                                        "Activate all Ladders",
+                                        false);
+                                    getTradingStatus();
+                                  },
+                                  child: Text("Activate All the Ladders",
+                                      style: TextStyle(fontSize: 12))),
+                              ElevatedButton(
+                                onPressed: () {
+                                  Fluttertoast.showToast(
+                                      msg:
+                                          "Active any ladder to start trading");
+                                },
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    const Text("Start Trading",
+                                        textAlign: TextAlign.center),
+                                    SizedBox(
+                                      width: 20,
+                                    ),
+                                    Icon(Icons.lock, size: 20),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
       ),
     );
   }
@@ -826,24 +935,11 @@ class _MainPageState extends State<MainPage>
         size: 21,
       ),
       onPressed: () {
-        Navigator.of(context).pop();
-        Future.delayed(Duration.zero).then((value) {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => BottomNavigationbar(
-                enableBackButton: false,
-                enableMenuButton: true,
-                updateIndex: widget.updateIndex,
-                switchIndex: 2,
-                goToIndex: _tabController.index,
-                initiallyExpanded: !widget.initiallyExpanded,
-              ),
-            ),
-          );
-        });
+        _tradeMainProvider!.toggleExpandWidget();
+        _ladderProvider!.toggleExpandLadderExpansionTile();
       },
       label: Text(
-        widget.initiallyExpanded ? "Collapse All" : "Expand All",
+        _tradeMainProvider!.expandWidget ? "Collapse All" : "Expand All",
         textAlign: TextAlign.center,
         style: const TextStyle(
           color: Colors.cyanAccent,
@@ -959,411 +1055,229 @@ class _MainPageState extends State<MainPage>
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    Widget downloadCsv = ladderCsvDialog();
-
-    switch (_tabController.index) {
-      case 0:
-        {
-          downloadCsv = positionCsvDialog();
-          break;
-        }
-      case 1:
-        {
-          downloadCsv = ladderCsvDialog();
-          break;
-        }
-      case 2:
-        {
-          downloadCsv = tradeCsvDialog();
-          break;
-        }
-      case 3:
-        {
-          downloadCsv = orderCsvDialog();
-          break;
-        }
-      case 4:
-        {
-          downloadCsv = activityDownloadCsvDialog();
-          break;
-        }
-    }
-    globalStateProvider ??= Provider.of<GLobalStateProvider>(context);
-    return DefaultTabController(
-      length: 5,
-      child: Scaffold(
-        key: _key,
-        drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-        floatingActionButtonLocation: FloatingActionButtonLocation.miniEndFloat,
-        // floatingActionButton: _tabController.index == 4
-        //     ? FloatingActionButton.extended(
-        //         backgroundColor: const Color(0xff2596be),
-        //         elevation: 20,
-        //         onPressed: () {
-        //           if (widget.enableBackButton == false &&
-        //               widget.enableMenuButton == true) {
-        //             Navigator.pushReplacement(
-        //                 context,
-        //                 MaterialPageRoute(
-        //                   builder: (context) => const BottomNavigationbar(
-        //                     switchIndex: 1,
-        //                   ),
-        //                 ));
-        //           }
-        //           if (widget.enableBackButton == true &&
-        //               widget.enableMenuButton == false) {
-        //             Navigator.of(context).pop("Home");
-        //           }
-        //         },
-        //         label: const Text("Add New Ladder"),
-        //       )
-        //     : null,
-        body: SafeArea(
-          child: Stack(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 60.0),
-                child: Column(
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(
-                          left: 20, right: 20, top: 0, bottom: 0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          downloadCsv,
-                          expandCollapseLadderButton(),
-                        ],
+  Widget floatingActionBtnWidget() {
+    return Container(
+        margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+        alignment: Alignment.bottomRight,
+        child: _tabController.index == 4
+            ? FloatingActionButton.extended(
+                label: const Text("Add New Ladder"),
+                backgroundColor: const Color(0xff2596be),
+                elevation: 20,
+                onPressed: () {
+                  if (widget.enableBackButton == false &&
+                      widget.enableMenuButton == true) {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const BottomNavigationbar(
+                          switchIndex: 3,
+                        ),
                       ),
-                    ),
-                    Container(
-                      margin: const EdgeInsets.only(
-                          left: 20, right: 10, top: 0, bottom: 0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          increDecreStockPriceBtn(),
-                          Column(
-                            children: [
-                              Container(
-                                margin: const EdgeInsets.only(right: 20),
-                                child: Align(
-                                  alignment: Alignment.topRight,
-                                  child: globalStateProvider?.tradingStatus ==
-                                          null
-                                      ? const SizedBox(
-                                          height: 15,
-                                          width: 15,
-                                          child: CircularProgressIndicator(),
-                                        )
-                                      : globalStateProvider?.tradingStatus ==
-                                              true
-                                          ? ElevatedButton(
-                                              style: ElevatedButton.styleFrom(
-                                                backgroundColor: Colors.red,
-                                                textStyle: const TextStyle(
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                              onPressed: () {
-                                                setState(() {
-                                                  globalStateProvider
-                                                      ?.updateTradingStatus(
-                                                          null);
-                                                });
-                                                TradeMainRestApiService()
-                                                    .startTrading(
-                                                  StartTradingRequest(
-                                                    actTradingStatus: false,
-                                                  ),
-                                                )
-                                                    .then((res) {
-                                                  globalStateProvider
-                                                      ?.updateSimulationVisibility(
-                                                          false);
-                                                  getTradingStatus();
-                                                });
-                                              },
-                                              child: const Text(
-                                                "Stop Trading",
-                                              ),
-                                            )
-                                          : !singleLadderExist
-                                              ? const SizedBox()
-                                              : singleActiveLadderStatus
-                                                  ? Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        ElevatedButton(
-                                                            style: ButtonStyle(
-                                                                backgroundColor:
-                                                                    MaterialStatePropertyAll(
-                                                                        Colors
-                                                                            .purple)),
-                                                            onPressed: () {
-                                                              tradingStatusDialog(
-                                                                  "Do You want to Deactive all the ladders",
-                                                                  "Deactive all Ladders",
-                                                                  true);
-                                                            },
-                                                            child: Text(
-                                                                "Deactivate All the Ladders",
-                                                                style: TextStyle(
-                                                                    fontSize:
-                                                                        12))),
-                                                        ElevatedButton(
-                                                          onPressed: () {
-                                                            setState(() {
-                                                              globalStateProvider
-                                                                  ?.updateTradingStatus(
-                                                                      null);
-                                                            });
-                                                            TradeMainRestApiService()
-                                                                .startTrading(
-                                                              StartTradingRequest(
-                                                                actTradingStatus:
-                                                                    true,
-                                                              ),
-                                                            )
-                                                                .then((res) {
-                                                              Navigator.of(
-                                                                      context)
-                                                                  .pushReplacement(
-                                                                      MaterialPageRoute(
-                                                                builder:
-                                                                    (context) {
-                                                                  return BottomNavigationbar(
-                                                                    enableBackButton:
-                                                                        false,
-                                                                    enableMenuButton:
-                                                                        true,
-                                                                    switchIndex:
-                                                                        2,
-                                                                    goToIndex:
-                                                                        _tabController
-                                                                            .index,
-                                                                  );
-                                                                },
-                                                              ));
-                                                              setState(() {
-                                                                // _tabController.index = 3;
-                                                                globalStateProvider
-                                                                    ?.updateSimulationVisibility(
-                                                                        true);
-                                                              });
-                                                              if (res?.status ==
-                                                                  false) {
-                                                                // tradingStatusDialog(
-                                                                //     res?.msg ?? "");
-                                                                getTradingStatus();
-                                                              } else {
-                                                                getTradingStatus();
-                                                              }
-                                                            });
-                                                          },
-                                                          child: Text(
-                                                              "Start Trading",
-                                                              textAlign:
-                                                                  TextAlign
-                                                                      .center),
-                                                        ),
-                                                      ],
-                                                    )
-                                                  : Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        ElevatedButton(
-                                                            style: ButtonStyle(
-                                                                backgroundColor:
-                                                                    MaterialStatePropertyAll(
-                                                                        Colors
-                                                                            .purple)),
-                                                            onPressed: () {
-                                                              tradingStatusDialog(
-                                                                  "Do You want to Activate all the ladders",
-                                                                  "Activate all Ladders",
-                                                                  false);
-                                                              getTradingStatus();
-                                                            },
-                                                            child: Text(
-                                                                "Activate All the Ladders",
-                                                                style: TextStyle(
-                                                                    fontSize:
-                                                                        12))),
-                                                        ElevatedButton(
-                                                          onPressed: () {
-                                                            Fluttertoast.showToast(
-                                                                msg:
-                                                                    "Active any ladder to start trading");
-                                                          },
-                                                          child: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .spaceBetween,
-                                                            children: [
-                                                              const Text(
-                                                                  "Start Trading",
-                                                                  textAlign:
-                                                                      TextAlign
-                                                                          .center),
-                                                              SizedBox(
-                                                                width: 20,
-                                                              ),
-                                                              Icon(Icons.lock,
-                                                                  size: 20),
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                ),
-                              ),
-                              if (_tabController.index == 2)
-                                Container(
-                                  margin: const EdgeInsets.only(right: 20),
-                                  child: Align(
-                                    alignment: Alignment.centerRight,
-                                    child: AdvancedSwitch(
-                                      controller: _toggleController,
-                                      activeColor: const Color(0xFF15181F),
-                                      inactiveColor: const Color(0xFF15181F),
-                                      activeChild: FittedBox(
-                                        child: Text(
-                                          "Price above",
-                                          style: TextStyle(
-                                            fontSize: 14,
-                                          ),
-                                          softWrap: true,
-                                        ),
-                                      ),
-                                      inactiveChild: FittedBox(
-                                        child: Text(
-                                          "Trade return",
-                                          style: TextStyle(
-                                            fontSize: 14,
-                                          ),
-                                          softWrap: true,
-                                        ),
-                                      ),
-                                      thumb: Icon(
-                                        Icons.sync,
-                                        color: Colors.cyan,
-                                      ),
-                                      borderRadius: BorderRadius.circular(5),
-                                      height: 35,
-                                      width: 110,
-                                    ),
-                                  ),
-                                )
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    TabBar(
-                      isScrollable: true,
-                      indicatorPadding: EdgeInsets.zero,
-                      labelPadding: const EdgeInsets.symmetric(horizontal: 0),
-                      padding: const EdgeInsets.symmetric(horizontal: 5),
-                      onTap: (value) {
-                        setState(() {
-                          _tabController.index = value;
-                          if (value == 4) {
-                            print('Value: $value');
-                            if (_getLadderDataRequest != null) {
-                              print("get ladder data");
-                              _getLadderDataRequest!();
-                            }
-                          }
-                        });
-                      },
-                      // isScrollable: true,
-                      controller: _tabController,
-                      tabs: _tabs,
-                    ),
-                    Expanded(
-                      child: TabBarView(
-                        controller: _tabController,
-                        physics: NeverScrollableScrollPhysics(),
-                        dragStartBehavior: DragStartBehavior.down,
-                        children: [
-                          PositionsTab(
-                              selectedTicker:
-                                  selectedTickerSimulation != "Select ticker"
-                                      ? selectedTickerSimulation
-                                      : null),
-                          LadderTab(
-                              initiallyExpanded: widget.initiallyExpanded,
-                              ladderlist: ladderlist1,
-                              ladderDataRequest: getLadderDataRequest,
-                              selectedTicker:
-                                  selectedTickerSimulation != "Select ticker"
-                                      ? selectedTickerSimulation
-                                      : null),
-                          TradesTab(
-                              toggleReturnPrice: _toggledOption,
-                              selectedTicker:
-                                  selectedTickerSimulation != "Select ticker"
-                                      ? selectedTickerSimulation
-                                      : null),
-                          OrdersTab(
-                              selectedTicker:
-                                  selectedTickerSimulation != "Select ticker"
-                                      ? selectedTickerSimulation
-                                      : null),
+                    );
+                  }
+                  if (widget.enableBackButton == true &&
+                      widget.enableMenuButton == false) {
+                    Navigator.of(context).pop("Home");
+                  }
+                },
+              )
+            : null);
+  }
 
-                          const ActivityTab(),
-
-                          // const FavoriteTab()
-                        ],
-                      ),
-                    ),
-                    Container(
-                        margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
-                        alignment: Alignment.bottomRight,
-                        child: _tabController.index == 4
-                            ? FloatingActionButton.extended(
-                                label: const Text("Add New Ladder"),
-                                backgroundColor: const Color(0xff2596be),
-                                elevation: 20,
-                                onPressed: () {
-                                  if (widget.enableBackButton == false &&
-                                      widget.enableMenuButton == true) {
-                                    Navigator.pushReplacement(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            const BottomNavigationbar(
-                                          switchIndex: 3,
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                  if (widget.enableBackButton == true &&
-                                      widget.enableMenuButton == false) {
-                                    Navigator.of(context).pop("Home");
-                                  }
-                                },
-                              )
-                            : null),
-                  ],
-                ),
+  Widget togglePriceAboveTradeReturnBtn() {
+    return Container(
+      margin: const EdgeInsets.only(right: 20),
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: AdvancedSwitch(
+          controller: _toggleController,
+          activeColor: const Color(0xFF15181F),
+          inactiveColor: const Color(0xFF15181F),
+          activeChild: FittedBox(
+            child: Text(
+              "Price above",
+              style: TextStyle(
+                fontSize: 14,
               ),
-              if (widget.enableBackButton == false &&
-                  widget.enableMenuButton == true)
-                CustomHomePageAppBar(
-                  leadingAction: _triggerDrawer,
-                ),
-            ],
+              softWrap: true,
+            ),
           ),
+          inactiveChild: FittedBox(
+            child: Text(
+              "Trade return",
+              style: TextStyle(
+                fontSize: 14,
+              ),
+              softWrap: true,
+            ),
+          ),
+          thumb: Icon(
+            Icons.sync,
+            color: Colors.cyan,
+          ),
+          borderRadius: BorderRadius.circular(5),
+          height: 35,
+          width: 110,
         ),
       ),
     );
+  }
+
+  Widget setDownloadCsvDialog() {
+    switch (_tabController.index) {
+      case 0:
+        {
+          return positionCsvDialog();
+        }
+      case 1:
+        {
+          return ladderCsvDialog();
+        }
+      case 2:
+        {
+          return tradeCsvDialog();
+        }
+      case 3:
+        {
+          return orderCsvDialog();
+        }
+      case 4:
+        {
+          return activityDownloadCsvDialog();
+        }
+      default:
+        {
+          return ladderCsvDialog();
+        }
+    }
+  }
+
+  Widget tradeTabBarBtnWidget() {
+    return TabBar(
+      isScrollable: true,
+      indicatorPadding: EdgeInsets.zero,
+      labelPadding: const EdgeInsets.symmetric(horizontal: 0),
+      padding: const EdgeInsets.symmetric(horizontal: 5),
+      onTap: (value) {
+        setState(() {
+          _tabController.index = value;
+          if (value == 4) {
+            print('Value: $value');
+            if (_getLadderDataRequest != null) {
+              print("get ladder data");
+              _getLadderDataRequest!();
+            }
+          }
+        });
+      },
+      // isScrollable: true,
+      controller: _tabController,
+      tabs: _tabs,
+    );
+  }
+
+  Widget tradeTabBarChildrenWidget(
+      {required TradeMainProvider tradeMainState}) {
+    return Expanded(
+      child: TabBarView(
+        controller: _tabController,
+        physics: NeverScrollableScrollPhysics(),
+        dragStartBehavior: DragStartBehavior.down,
+        children: [
+          PositionsTab(
+              selectedTicker: selectedTickerSimulation != "Select ticker"
+                  ? selectedTickerSimulation
+                  : null),
+          LadderTab(
+              initiallyExpanded: tradeMainState.expandWidget,
+              ladderlist: ladderlist1,
+              ladderDataRequest: getLadderDataRequest,
+              selectedTicker: selectedTickerSimulation != "Select ticker"
+                  ? selectedTickerSimulation
+                  : null),
+          TradesTab(
+              toggleReturnPrice: _toggledOption,
+              selectedTicker: selectedTickerSimulation != "Select ticker"
+                  ? selectedTickerSimulation
+                  : null),
+          OrdersTab(
+              selectedTicker: selectedTickerSimulation != "Select ticker"
+                  ? selectedTickerSimulation
+                  : null),
+
+          const ActivityTab(),
+
+          // const FavoriteTab()
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    globalStateProvider ??= Provider.of<GLobalStateProvider>(context);
+    return Consumer<TradeMainProvider>(builder: (_, state, __) {
+      Widget downloadCsv = setDownloadCsvDialog();
+
+      return DefaultTabController(
+        length: 5,
+        child: Scaffold(
+          key: _key,
+          drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+          floatingActionButtonLocation:
+              FloatingActionButtonLocation.miniEndFloat,
+          body: SafeArea(
+            child: Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 60.0),
+                  child: Column(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(
+                            left: 20, right: 20, top: 0, bottom: 0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            downloadCsv,
+                            expandCollapseLadderButton(),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.only(
+                            left: 20, right: 10, top: 0, bottom: 0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            increDecreStockPriceBtn(),
+                            Column(
+                              children: [
+                                startStopTradingBtn(),
+                                if (_tabController.index == 2)
+                                  togglePriceAboveTradeReturnBtn(),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      tradeTabBarBtnWidget(),
+                      tradeTabBarChildrenWidget(tradeMainState: state),
+                      floatingActionBtnWidget(),
+                    ],
+                  ),
+                ),
+                if (widget.enableBackButton == false &&
+                    widget.enableMenuButton == true)
+                  CustomHomePageAppBar(
+                    leadingAction: _triggerDrawer,
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+    });
   }
 }
