@@ -45,15 +45,14 @@ class _LadderTabState extends State<LadderTab> {
   void initState() {
     super.initState();
     _ladderProvider ??= Provider.of<LadderProvider>(context, listen: false);
-
+    _tradeMainProvider ??=
+        Provider.of<TradeMainProvider>(context, listen: false);
     _ladderProvider!.fetchAllLadder();
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _tradeMainProvider ??=
-        Provider.of<TradeMainProvider>(context, listen: true);
   }
 
   void toggleLadderStatus(Ladder ladderInfo, FilterOption laddderStatus) async {
@@ -496,387 +495,412 @@ class _LadderTabState extends State<LadderTab> {
     required LadderProvider ladderState,
     required int stockIndex,
   }) {
-    return Theme(
-      data: ThemeData(unselectedWidgetColor: Colors.white),
-      child: ExpansionTile(
-        initiallyExpanded: _tradeMainProvider!.expandWidget,
-        controller: ladderState.ladderExpansionControllers[stockIndex],
-        tilePadding: EdgeInsets.symmetric(horizontal: 7),
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                Text(
-                  ladderData.stockName ?? "N/A",
-                  style: TextStyle(
-                      color: !value.defaultTheme ? Colors.white : Colors.black),
-                ),
-                SizedBox(width: 5),
-                Text(
-                  "${numToCurrency(ladderData.ladders[0].currentPrice)}",
-                  style: TextStyle(
-                      color: !value.defaultTheme ? Colors.white : Colors.black),
-                ),
-              ],
-            ),
-            InkWell(
-              onTap: () {
-                ladderState.updateStockFilterAtIndex = stockIndex;
-              },
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-                decoration: BoxDecoration(
-                    border: Border.all(
-                      color: ladderData.selectedFilter == FilterOption.both
-                          ? Colors.green
-                          : ladderData.selectedFilter == FilterOption.active
-                              ? Colors.orange
-                              : Colors.blue,
-                    ),
-                    borderRadius: const BorderRadius.all(Radius.circular(20))),
-                child: Text(
-                  ladderData.selectedFilter == FilterOption.both
-                      ? "Both"
-                      : ladderData.selectedFilter == FilterOption.active
-                          ? "Active"
-                          : "Inactive",
-                  style: TextStyle(
-                    color: ladderData.selectedFilter == FilterOption.both
-                        ? Colors.green
-                        : ladderData.selectedFilter == FilterOption.active
-                            ? Colors.orange
-                            : Colors.blue,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-        children: [
-          for (var i = 0; i < ladderData.ladders.length; i++)
-            if (ladderData.selectedFilter == FilterOption.both ||
-                ladderData.selectedFilter == ladderData.ladders[i].status)
-              Column(
+    return _tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
+            _tradeMainProvider!.selectedTickerForSimulation ==
+                ladderData.stockName
+        ? Theme(
+            data: ThemeData(unselectedWidgetColor: Colors.white),
+            child: ExpansionTile(
+              initiallyExpanded: _tradeMainProvider!.expandWidget,
+              controller: ladderState.ladderExpansionControllers[stockIndex],
+              tilePadding: EdgeInsets.symmetric(horizontal: 7),
+              title: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  Row(
+                    children: [
+                      Text(
+                        ladderData.stockName ?? "N/A",
+                        style: TextStyle(
+                            color: !value.defaultTheme
+                                ? Colors.white
+                                : Colors.black),
+                      ),
+                      SizedBox(width: 5),
+                      Text(
+                        "${numToCurrency(ladderData.ladders[0].currentPrice)}",
+                        style: TextStyle(
+                            color: !value.defaultTheme
+                                ? Colors.white
+                                : Colors.black),
+                      ),
+                    ],
+                  ),
                   InkWell(
-                    splashColor: Colors.transparent,
                     onTap: () {
-                      if (mounted) {
-                        ladderState.toggleVisibilityOfLadderBtns(stockIndex, i);
-                      }
+                      ladderState.updateStockFilterAtIndex = stockIndex;
                     },
                     child: Container(
-                      margin: const EdgeInsets.only(left: 7, right: 7),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                alignment: Alignment.topLeft,
-                                child: Row(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 5, horizontal: 10),
+                      decoration: BoxDecoration(
+                          border: Border.all(
+                            color:
+                                ladderData.selectedFilter == FilterOption.both
+                                    ? Colors.green
+                                    : ladderData.selectedFilter ==
+                                            FilterOption.active
+                                        ? Colors.orange
+                                        : Colors.blue,
+                          ),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(20))),
+                      child: Text(
+                        ladderData.selectedFilter == FilterOption.both
+                            ? "Both"
+                            : ladderData.selectedFilter == FilterOption.active
+                                ? "Active"
+                                : "Inactive",
+                        style: TextStyle(
+                          color: ladderData.selectedFilter == FilterOption.both
+                              ? Colors.green
+                              : ladderData.selectedFilter == FilterOption.active
+                                  ? Colors.orange
+                                  : Colors.blue,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              children: [
+                for (var i = 0; i < ladderData.ladders.length; i++)
+                  if (ladderData.selectedFilter == FilterOption.both ||
+                      ladderData.selectedFilter == ladderData.ladders[i].status)
+                    Column(
+                      children: [
+                        InkWell(
+                          splashColor: Colors.transparent,
+                          onTap: () {
+                            if (mounted) {
+                              ladderState.toggleVisibilityOfLadderBtns(
+                                  stockIndex, i);
+                            }
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.only(left: 7, right: 7),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      "${ladderData.ladders[i].title} ${ladderData.ladders[i].subTitle}",
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        color: !value.defaultTheme
-                                            ? Colors.white
-                                            : Colors.black,
-                                      ),
-                                    ),
-                                    const SizedBox(
-                                      width: 5,
-                                    ),
-                                    Text(
-                                      ladderData.ladders[i].status ==
-                                              FilterOption.active
-                                          ? "(Active)"
-                                          : "(Inactive)",
-                                      style: TextStyle(
-                                        color: ladderData.selectedFilter ==
-                                                FilterOption.active
-                                            ? Colors.orange
-                                            : ladderData.selectedFilter ==
-                                                    FilterOption.inactive
-                                                ? Colors.blue
-                                                : Colors.green,
-                                        fontSize: 16,
+                                    Container(
+                                      alignment: Alignment.topLeft,
+                                      child: Row(
+                                        children: [
+                                          Text(
+                                            "${ladderData.ladders[i].title} ${ladderData.ladders[i].subTitle}",
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                              color: !value.defaultTheme
+                                                  ? Colors.white
+                                                  : Colors.black,
+                                            ),
+                                          ),
+                                          const SizedBox(
+                                            width: 5,
+                                          ),
+                                          Text(
+                                            ladderData.ladders[i].status ==
+                                                    FilterOption.active
+                                                ? "(Active)"
+                                                : "(Inactive)",
+                                            style: TextStyle(
+                                              color: ladderData
+                                                          .selectedFilter ==
+                                                      FilterOption.active
+                                                  ? Colors.orange
+                                                  : ladderData.selectedFilter ==
+                                                          FilterOption.inactive
+                                                      ? Colors.blue
+                                                      : Colors.green,
+                                              fontSize: 16,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ],
                                 ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                Container(
+                                  alignment: Alignment.topLeft,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "Min./Initial/Target price: ",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: !value.defaultTheme
+                                              ? Colors.yellow[200]
+                                              : Colors.purple[400],
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                      Text(
+                                        "${numToCurrency(ladderData.ladders[i].minimumPrice)}/${numToCurrency(ladderData.ladders[i].initialPurchasePrice)}/${numToCurrency(ladderData.ladders[i].targetPrice)}",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: !value.defaultTheme
+                                              ? Colors.yellow[200]
+                                              : Colors.purple[400],
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Container(
+                                  alignment: Alignment.topLeft,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "Cash gain/Needed: ",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: !value.defaultTheme
+                                              ? Colors.green
+                                              : Colors.green[800],
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                      Text(
+                                        "${numToCurrency(double.parse(ladderData.ladders[i].ladCashGain ?? "0.0"))}/${numToCurrency(double.parse(ladderData.ladders[i].ladCashNeeded ?? "0.0"))}",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: !value.defaultTheme
+                                              ? Colors.green
+                                              : Colors.green[800],
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Container(
+                                  alignment: Alignment.topLeft,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "Cash Available/Extra:",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: !value.defaultTheme
+                                              ? Colors.green
+                                              : Colors.green[800],
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                      Text(
+                                        "${numToCurrency(double.parse(ladderData.ladders[i].ladCashAvailable ?? "0.0"))}/${numToCurrency(double.parse(ladderData.ladders[i].ladExtraCash ?? "0.0"))}",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: !value.defaultTheme
+                                              ? Colors.green
+                                              : Colors.green[800],
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Container(
+                                  alignment: Alignment.topLeft,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "Ladder number: ",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: !value.defaultTheme
+                                              ? Colors.indigo[200]
+                                              : Colors.indigo[800],
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                      Text(
+                                        "${ladderData.ladders[i].ladderId} ",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: !value.defaultTheme
+                                              ? Colors.indigo[200]
+                                              : Colors.indigo[800],
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Container(
+                                  alignment: Alignment.topLeft,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "Step Size: ",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: !value.defaultTheme
+                                              ? Colors.white
+                                              : Colors.black,
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                      Text(
+                                        "${ladderData.ladders[i].stepSize}",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: !value.defaultTheme
+                                              ? Colors.white
+                                              : Colors.black,
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Container(
+                                  alignment: Alignment.topLeft,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "Qty init/buysell/current",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: !value.defaultTheme
+                                              ? Colors.white
+                                              : Colors.black,
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                      Text(
+                                        "${ladderData.ladders[i].iBq}/ ${ladderData.ladders[i].defaultBuySellQty}/ ${ladderData.ladders[i].ladCurrentQuantiy}",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: !value.defaultTheme
+                                              ? Colors.white
+                                              : Colors.black,
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                if (ladderData.ladders[i].status ==
+                                    FilterOption.active) ...[
+                                  if (ladderData.ladders[i].reinvestProfit ==
+                                      true)
+                                    const Text(
+                                      "(ReinvestProfit)",
+                                      style:
+                                          TextStyle(color: Colors.blueAccent),
+                                    )
+                                  else if (ladderData
+                                          .ladders[i].reinvestProfit ==
+                                      false)
+                                    const Text(
+                                      "(Does not ReinvestProfit)",
+                                      style:
+                                          TextStyle(color: Colors.blueAccent),
+                                    ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 7,
+                        ),
+                        if (ladderData.ladders[i].isVisible)
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              SizedBox(
+                                width: 7,
+                              ),
+                              Expanded(
+                                child: OutlinedButton(
+                                  style: OutlinedButton.styleFrom(
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(5),
+                                    ),
+                                    side: const BorderSide(
+                                      color: Color(0xFF0099CC),
+                                    ),
+                                  ),
+                                  onPressed: () {
+                                    if (!modifyBtnClick) {
+                                      modifyBtnClick = true;
+                                      modifyLadder(ladderData.ladders[i]);
+                                    }
+                                  },
+                                  child: const Text(
+                                    "Modify",
+                                    style: TextStyle(color: Color(0xFF0099CC)),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(
+                                width: 15,
+                              ),
+                              Expanded(
+                                child: ElevatedButton(
+                                  onPressed: () async {
+                                    if (!modifyBtnClick) {
+                                      modifyBtnClick = true;
+                                      toggleLadderStatus(ladderData.ladders[i],
+                                          ladderData.ladders[i].status);
+                                    }
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                      backgroundColor:
+                                          ladderData.ladders[i].status ==
+                                                  FilterOption.inactive
+                                              ? Colors.blue
+                                              : Colors.red),
+                                  child: Text(
+                                    ladderData.ladders[i].status ==
+                                            FilterOption.inactive
+                                        ? "Activate Ladder"
+                                        : "Deactivate Ladder",
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(
+                                width: 7,
                               ),
                             ],
                           ),
-                          SizedBox(
-                            height: 10,
-                          ),
-                          Container(
-                            alignment: Alignment.topLeft,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Min./Initial/Target price: ",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: !value.defaultTheme
-                                        ? Colors.yellow[200]
-                                        : Colors.purple[400],
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                                Text(
-                                  "${numToCurrency(ladderData.ladders[i].minimumPrice)}/${numToCurrency(ladderData.ladders[i].initialPurchasePrice)}/${numToCurrency(ladderData.ladders[i].targetPrice)}",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: !value.defaultTheme
-                                        ? Colors.yellow[200]
-                                        : Colors.purple[400],
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            alignment: Alignment.topLeft,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Cash gain/Needed: ",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: !value.defaultTheme
-                                        ? Colors.green
-                                        : Colors.green[800],
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                                Text(
-                                  "${numToCurrency(double.parse(ladderData.ladders[i].ladCashGain ?? "0.0"))}/${numToCurrency(double.parse(ladderData.ladders[i].ladCashNeeded ?? "0.0"))}",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: !value.defaultTheme
-                                        ? Colors.green
-                                        : Colors.green[800],
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            alignment: Alignment.topLeft,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Cash Available/Extra:",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: !value.defaultTheme
-                                        ? Colors.green
-                                        : Colors.green[800],
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                                Text(
-                                  "${numToCurrency(double.parse(ladderData.ladders[i].ladCashAvailable ?? "0.0"))}/${numToCurrency(double.parse(ladderData.ladders[i].ladExtraCash ?? "0.0"))}",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: !value.defaultTheme
-                                        ? Colors.green
-                                        : Colors.green[800],
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            alignment: Alignment.topLeft,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Ladder number: ",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: !value.defaultTheme
-                                        ? Colors.indigo[200]
-                                        : Colors.indigo[800],
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                                Text(
-                                  "${ladderData.ladders[i].ladderId} ",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: !value.defaultTheme
-                                        ? Colors.indigo[200]
-                                        : Colors.indigo[800],
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            alignment: Alignment.topLeft,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Step Size: ",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: !value.defaultTheme
-                                        ? Colors.white
-                                        : Colors.black,
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                                Text(
-                                  "${ladderData.ladders[i].stepSize}",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: !value.defaultTheme
-                                        ? Colors.white
-                                        : Colors.black,
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            alignment: Alignment.topLeft,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Qty init/buysell/current",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: !value.defaultTheme
-                                        ? Colors.white
-                                        : Colors.black,
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                                Text(
-                                  "${ladderData.ladders[i].iBq}/ ${ladderData.ladders[i].defaultBuySellQty}/ ${ladderData.ladders[i].ladCurrentQuantiy}",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: !value.defaultTheme
-                                        ? Colors.white
-                                        : Colors.black,
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          if (ladderData.ladders[i].status ==
-                              FilterOption.active) ...[
-                            if (ladderData.ladders[i].reinvestProfit == true)
-                              const Text(
-                                "(ReinvestProfit)",
-                                style: TextStyle(color: Colors.blueAccent),
-                              )
-                            else if (ladderData.ladders[i].reinvestProfit ==
-                                false)
-                              const Text(
-                                "(Does not ReinvestProfit)",
-                                style: TextStyle(color: Colors.blueAccent),
-                              ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 7,
-                  ),
-                  if (ladderData.ladders[i].isVisible)
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SizedBox(
-                          width: 7,
-                        ),
-                        Expanded(
-                          child: OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5),
-                              ),
-                              side: const BorderSide(
-                                color: Color(0xFF0099CC),
-                              ),
-                            ),
-                            onPressed: () {
-                              if (!modifyBtnClick) {
-                                modifyBtnClick = true;
-                                modifyLadder(ladderData.ladders[i]);
-                              }
-                            },
-                            child: const Text(
-                              "Modify",
-                              style: TextStyle(color: Color(0xFF0099CC)),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 15,
-                        ),
-                        Expanded(
-                          child: ElevatedButton(
-                            onPressed: () async {
-                              if (!modifyBtnClick) {
-                                modifyBtnClick = true;
-                                toggleLadderStatus(ladderData.ladders[i],
-                                    ladderData.ladders[i].status);
-                              }
-                            },
-                            style: ElevatedButton.styleFrom(
-                                backgroundColor: ladderData.ladders[i].status ==
-                                        FilterOption.inactive
-                                    ? Colors.blue
-                                    : Colors.red),
-                            child: Text(
-                              ladderData.ladders[i].status ==
-                                      FilterOption.inactive
-                                  ? "Activate Ladder"
-                                  : "Deactivate Ladder",
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 7,
-                        ),
+                        const Divider(
+                          height: 20,
+                          thickness: 1,
+                          color: Colors.white54,
+                          indent: 15,
+                          endIndent: 15,
+                        )
                       ],
                     ),
-                  const Divider(
-                    height: 20,
-                    thickness: 1,
-                    color: Colors.white54,
-                    indent: 15,
-                    endIndent: 15,
-                  )
-                ],
-              ),
-        ],
-      ),
-    );
+              ],
+            ),
+          )
+        : Container();
   }
 
   @override
@@ -901,10 +925,6 @@ class _LadderTabState extends State<LadderTab> {
                           value: value,
                           ladderState: state,
                           stockIndex: index);
-                      //  widget.selectedTicker == null ||
-                      //         widget.selectedTicker == widget.ladderlist[index]["Title"]
-                      //     ?
-                      // : Container();
                     },
                     itemCount: state.ladders.length,
                   );

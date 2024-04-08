@@ -1,6 +1,10 @@
 import 'dart:async';
 
+import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
+import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
+import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
+import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 
@@ -73,7 +77,7 @@ class _MainPageState extends State<MainPage>
   bool isError = false;
   bool isColor = false;
   bool singleActiveLadder = false;
-  final _toggleController = ValueNotifier<bool>(false);
+  ValueNotifier<bool> _toggleController = ValueNotifier<bool>(false);
   bool _toggledOption = false;
 
   VoidCallback? _getLadderDataRequest;
@@ -99,6 +103,10 @@ class _MainPageState extends State<MainPage>
 
   TradeMainProvider? _tradeMainProvider;
   LadderProvider? _ladderProvider;
+  OrderProvider? _orderProvider;
+  ActivityProvider? _activityProvider;
+  PositionProvider? _positionProvider;
+  TradesProvider? _tradesProvider;
   // bool? tradingStatus;
   void _updateState() {
     if (mounted) {
@@ -118,10 +126,15 @@ class _MainPageState extends State<MainPage>
     super.initState();
     _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
     _ladderProvider = Provider.of<LadderProvider>(context, listen: false);
+    _orderProvider = Provider.of<OrderProvider>(context, listen: false);
+    _positionProvider = Provider.of<PositionProvider>(context, listen: false);
+    _activityProvider = Provider.of<ActivityProvider>(context, listen: false);
+    _tradesProvider = Provider.of<TradesProvider>(context, listen: false);
+
+    _tradeMainProvider!.getActiveLadderTickers();
     _tabController =
         TabController(length: 5, vsync: this, initialIndex: widget.goToIndex);
     selectedTickerSimulation = activeLadderTickers[0];
-    getActiveLadderTickers();
 
     _toggleController.addListener(
       () {
@@ -151,6 +164,13 @@ class _MainPageState extends State<MainPage>
   // Future<void> _deActiveAllLadders() async {
   //   await TradeMainRestApiService().deactiveAllLadder().then((res) => {});
   // }
+  void refreshDataAtSimulation() {
+    _ladderProvider!.fetchAllLadder();
+    _tradesProvider!.fetchTrades();
+    _orderProvider!.fetchOrders();
+    _positionProvider!.fetchPositions();
+    _activityProvider!.fetchActivities();
+  }
 
   Future<void> getSingleActiveLadderStatus() async {
     await TradeMainRestApiService().isAnyLadderActive().then((res) => {
@@ -339,16 +359,6 @@ class _MainPageState extends State<MainPage>
         );
       },
     );
-  }
-
-  Future<void> getActiveLadderTickers() async {
-    TradeMainRestApiService().activeLadderList().then((value) {
-      activeLadderTickers += value!.data!;
-      selectedTickerSimulation = activeLadderTickers[
-          activeLadderTickers.indexOf(widget.selectedTicker)];
-      activeLadderListLoading = false;
-      _updateState();
-    });
   }
 
   Future<void> simulation(
@@ -948,7 +958,7 @@ class _MainPageState extends State<MainPage>
     );
   }
 
-  Widget increDecreStockPriceBtn() {
+  Widget increDecreStockPriceBtn({required TradeMainProvider tradeMainState}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -961,7 +971,7 @@ class _MainPageState extends State<MainPage>
         Row(
           children: [
             Container(
-              child: activeLadderListLoading
+              child: tradeMainState.isLoading
                   ? Container(
                       padding:
                           EdgeInsets.symmetric(horizontal: 10, vertical: 5),
@@ -972,12 +982,12 @@ class _MainPageState extends State<MainPage>
                   : DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
                       onChanged: (String? value) {
-                        selectedTickerSimulation = value;
-                        _updateState();
+                        tradeMainState.updateSelectedTickerForSimulation =
+                            value;
                       },
                       dropdownColor: Colors.black,
-                      value: selectedTickerSimulation,
-                      items: activeLadderTickers
+                      value: tradeMainState.selectedTickerForSimulation,
+                      items: tradeMainState.activeLadderTickers
                           .map((tickerName) => DropdownMenuItem<String>(
                                 child: Text(tickerName),
                                 value: tickerName,
@@ -997,20 +1007,14 @@ class _MainPageState extends State<MainPage>
               InkWell(
                 splashColor: Colors.amber,
                 onTap: () async {
-                  if (selectedTickerSimulation != "Select ticker" &&
+                  if (_tradeMainProvider!.selectedTickerForSimulation !=
+                          "Select ticker" &&
                       globalStateProvider?.simulationVisibility == true) {
-                    await simulation(true, selectedTickerSimulation!, context);
-                    Navigator.of(context).pushReplacement(MaterialPageRoute(
-                      builder: (context) {
-                        return BottomNavigationbar(
-                          enableBackButton: false,
-                          enableMenuButton: true,
-                          switchIndex: 2,
-                          goToIndex: _tabController.index,
-                          selectedTicker: selectedTickerSimulation!,
-                        );
-                      },
-                    ));
+                    await simulation(
+                        true,
+                        _tradeMainProvider!.selectedTickerForSimulation,
+                        context);
+                    refreshDataAtSimulation();
                   } else {
                     Fluttertoast.showToast(
                         msg:
@@ -1026,21 +1030,13 @@ class _MainPageState extends State<MainPage>
               InkWell(
                 splashColor: Colors.amber,
                 onTap: () async {
-                  if (selectedTickerSimulation != "Select ticker") {
-                    await simulation(false, selectedTickerSimulation!, context);
-                    Navigator.of(context).pushReplacement(
-                      MaterialPageRoute(
-                        builder: (context) {
-                          return BottomNavigationbar(
-                            enableBackButton: false,
-                            enableMenuButton: true,
-                            switchIndex: 3,
-                            goToIndex: _tabController.index,
-                            selectedTicker: selectedTickerSimulation!,
-                          );
-                        },
-                      ),
-                    );
+                  if (_tradeMainProvider!.selectedTickerForSimulation !=
+                      "Select ticker") {
+                    await simulation(
+                        false,
+                        _tradeMainProvider!.selectedTickerForSimulation,
+                        context);
+                    refreshDataAtSimulation();
                   } else {
                     Fluttertoast.showToast(
                         msg:
@@ -1251,7 +1247,7 @@ class _MainPageState extends State<MainPage>
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            increDecreStockPriceBtn(),
+                            increDecreStockPriceBtn(tradeMainState: state),
                             Column(
                               children: [
                                 startStopTradingBtn(),
