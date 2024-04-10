@@ -3,6 +3,7 @@ import 'package:dozen_diamond/Splash_Screen/Screen/splashScreen.dart';
 import 'package:dozen_diamond/ZZZZ_main/services/main_file_services.dart';
 import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
+import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -86,6 +87,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: GLobalStateProvider()),
         ChangeNotifierProvider.value(value: CreateLadderProvider()),
         ChangeNotifierProvider.value(value: StockPriceListener()),
+        ChangeNotifierProvider.value(value: TradingStatusProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
