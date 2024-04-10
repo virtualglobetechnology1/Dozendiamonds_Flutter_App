@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/Settings/screens/switch_trade_options.dart';
 import 'package:dozen_diamond/Settings/screens/theme_screen.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:provider/provider.dart';
@@ -36,6 +37,15 @@ class _SettingPageState extends State<SettingPage> {
       routes: const ThemeScreen(),
       subtitle: "Change the theme of the App",
       title: "Theme",
+    ),
+    SettingsContentModel(
+      icons: const Icon(
+        Icons.arrow_forward_ios_rounded,
+        color: Colors.white,
+      ),
+      routes: const SwitchTradesOptions(),
+      subtitle: "Select your Trading Options",
+      title: "Trading Options",
     ),
     SettingsContentModel(
       icons: const Icon(
@@ -154,7 +164,11 @@ class _SettingPageState extends State<SettingPage> {
                         style: const TextStyle(fontSize: 16),
                       ),
                       onTap: () async {
-                        if (e.routes == settingscontentlist[1].routes) {
+                        print(
+                            "Here is your route before ${settingscontentlist[2].routes}");
+                        if (e.routes == settingscontentlist[1].routes ||
+                            e.routes == settingscontentlist[2].routes) {
+                          print("Here is your route ${e.routes}");
                           await Navigator.push(
                             context,
                             MaterialPageRoute(
