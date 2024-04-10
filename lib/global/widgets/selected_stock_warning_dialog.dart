@@ -105,6 +105,7 @@ class _SelectedStockWarningDialogState
                                     backgroundColor:
                                         MaterialStatePropertyAll(Colors.red)),
                                 onPressed: () {
+                                  Fluttertoast.showToast(msg: "Locked Feature");
                                   // Navigator.pop(context);
                                 },
                                 child: Text("De-Active all the ladders")),
