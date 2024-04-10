@@ -1,4 +1,8 @@
 import 'dart:convert';
+import 'package:dozen_diamond/Settings/models/get_trading_mode_status_response.dart';
+import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
+import 'package:dozen_diamond/Settings/models/switching_trading_mode_response.dart';
+
 import '../../Reusableconstantservices/notknown/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
@@ -63,6 +67,58 @@ class SettingRestApiService {
       }
     } catch (e) {
       rethrow;
+    }
+  }
+
+  Future<GetTradingModeStatusResponse> getTradingModeStatus() async {
+    try {
+      var accessToken = await _generateToken;
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        final userId = await _getUserID;
+        var url =
+            Uri.parse("$baseUrl/$userId/settings/get-trading-mode-status");
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        });
+        print("GetTradingModeStatus response is: ${response.body}");
+        if (response.statusCode == 200) {
+          return GetTradingModeStatusResponse()
+              .fromJson(jsonDecode(response.body));
+        } else {
+          throw "GetTradingModeStatus status code error: ${response.statusCode}";
+        }
+      }
+    } catch (e) {
+      throw "GetTradingStatusMode: Error in the catch block: $e";
+    }
+  }
+
+  Future<SwitchingTradingModeResponse> switchingTradeMode(
+      SwitchingTradingModeRequest switchingTradingModeRequest) async {
+    try {
+      var accessToken = await _generateToken;
+      if (accessToken.isEmpty) {
+        throw Exception(appModule.dataStrings.genericError);
+      } else {
+        var userId = await _getUserID;
+        var url = Uri.parse("$baseUrl/$userId/settings/switch-trading-mode");
+        var payload = json.encode(switchingTradingModeRequest.toJson());
+        var response = await http.put(body: payload, url, headers: {
+          'Content-Type': 'application/json',
+          ApiConstant.authorizationHeaderKeyName: accessToken
+        });
+        if (response.statusCode == 200) {
+          return (SwitchingTradingModeResponse()
+              .fromJson(jsonDecode(response.body)));
+        } else {
+          throw "switchingTradingMode error in status code: ${response.statusCode}";
+        }
+      }
+    } catch (e) {
+      throw "switchinTradeMode error: $e";
     }
   }
 }
