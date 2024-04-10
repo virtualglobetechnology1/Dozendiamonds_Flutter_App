@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 
 import '../../AB_ladder/services/ladder_rest_api_service.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
@@ -68,6 +69,7 @@ class _MainPageState extends State<MainPage>
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
   GLobalStateProvider? globalStateProvider;
+  TradingStatusProvider? _tradingStatusProvider;
   bool singleLadderExist = true;
   bool isError = false;
   bool isColor = false;
@@ -119,6 +121,8 @@ class _MainPageState extends State<MainPage>
         TabController(length: 5, vsync: this, initialIndex: widget.goToIndex);
     selectedTickerSimulation = activeLadderTickers[0];
     getActiveLadderTickers();
+    _tradingStatusProvider =
+        Provider.of<TradingStatusProvider>(context, listen: false);
 
     _toggleController.addListener(
       () {
@@ -1071,7 +1075,10 @@ class _MainPageState extends State<MainPage>
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          increDecreStockPriceBtn(),
+                          _tradingStatusProvider?.simulationTradingValue ??
+                                  false
+                              ? increDecreStockPriceBtn()
+                              : SizedBox(),
                           Column(
                             children: [
                               Container(
