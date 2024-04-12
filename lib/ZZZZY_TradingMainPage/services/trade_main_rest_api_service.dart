@@ -53,7 +53,7 @@ class TradeMainRestApiService {
     return null;
   }
 
-  Future<GetStartTradingResponse?> getStartTrading() async {
+  Future<GetStartTradingResponse?> getTradingStatus() async {
     try {
       var accessToken = await _generateToken;
       if (accessToken.isEmpty) {

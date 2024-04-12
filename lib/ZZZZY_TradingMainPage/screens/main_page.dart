@@ -11,8 +11,6 @@ import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_p
 import '../../AB_ladder/services/ladder_rest_api_service.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
-// import 'package:dozen_diamond/screens/new_screens/modify_trades.dart';
-// import 'package:dozen_diamond/widgets/custom_alert_dialog.dart';
 import '../../AB_ladder/widgets/ladder_csv_confirm_dialog.dart';
 import '../../AD_orders/widgets/order_csv_confirm_dialog.dart';
 import '../../AA_positions/widgets/position_csv_confirm_dialog.dart';
@@ -22,14 +20,11 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import '../../ZZZZY_tradingMainPage/stateManagement/global_state_provider.dart';
 import '../../ZS_simulate/models/simulate_stock_request.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
-// import '../../widgets/custom_alert_dialog1.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../AB_ladder/screens/ladder_tab.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
-// import '../../widgets/replicate_trade_custom_dialog.dart';
 import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
 
 import '../../AE_Activity/screens/activity_tab.dart';
@@ -71,8 +66,6 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage>
     with SingleTickerProviderStateMixin {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
-
-  GLobalStateProvider? globalStateProvider;
   bool singleLadderExist = true;
   bool isError = false;
   bool isColor = false;
@@ -107,12 +100,6 @@ class _MainPageState extends State<MainPage>
   ActivityProvider? _activityProvider;
   PositionProvider? _positionProvider;
   TradesProvider? _tradesProvider;
-  // bool? tradingStatus;
-  void _updateState() {
-    if (mounted) {
-      setState(() {});
-    }
-  }
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -156,7 +143,6 @@ class _MainPageState extends State<MainPage>
     customInitState();
     getSingleActiveLadderStatus();
   }
-
 // deactive all the ladders write an api for that Request body stockId, response Status and Message.
 // Get the SingleActiveLadderStatus for an stock ladder in the user's ladders tab. Get Method.
 // Delete the stock from selection stock List, Active ladders
@@ -504,32 +490,8 @@ class _MainPageState extends State<MainPage>
     return false;
   }
 
-  Future<void> getTradingStatus() async {
-    setState(() {
-      globalStateProvider?.updateTradingStatus(null);
-    });
-    final res = await TradeMainRestApiService().getStartTrading();
-    if (res?.status == true) {
-      if (mounted) {
-        setState(() {
-          globalStateProvider?.updateTradingStatus(res?.data?.regTradingStatus);
-          globalStateProvider
-              ?.updateSimulationVisibility(res!.data!.regTradingStatus!);
-        });
-      }
-      globalStateProvider
-          ?.updateSimulationVisibility(res!.data!.regTradingStatus!);
-    }
-    final tempIndex = _tabController.index;
-    setState(() {
-      // _tabController.index = 0;
-      _tabController.index = tempIndex;
-    });
-    print("count");
-  }
-
   Future<void> customInitState() async {
-    await getTradingStatus();
+    _tradeMainProvider!.fetchTradingStatus();
     bool ladderLoaded = await initialGetLadderData();
     if (ladderLoaded) {
       setState(() {
@@ -750,17 +712,18 @@ class _MainPageState extends State<MainPage>
   }
 
   Widget startStopTradingBtn() {
+    print('jigar ${_tradeMainProvider?.tradingStatus}');
     return Container(
       margin: const EdgeInsets.only(right: 20),
       child: Align(
         alignment: Alignment.topRight,
-        child: globalStateProvider?.tradingStatus == null
+        child: _tradeMainProvider?.tradingStatus == null
             ? const SizedBox(
                 height: 15,
                 width: 15,
                 child: CircularProgressIndicator(),
               )
-            : globalStateProvider?.tradingStatus == true
+            : _tradeMainProvider?.tradingStatus == true
                 ? ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.red,
@@ -769,9 +732,8 @@ class _MainPageState extends State<MainPage>
                       ),
                     ),
                     onPressed: () {
-                      setState(() {
-                        globalStateProvider?.updateTradingStatus(null);
-                      });
+                      _tradeMainProvider?.updateTradingStatus = null;
+
                       TradeMainRestApiService()
                           .startTrading(
                         StartTradingRequest(
@@ -779,8 +741,8 @@ class _MainPageState extends State<MainPage>
                         ),
                       )
                           .then((res) {
-                        globalStateProvider?.updateSimulationVisibility(false);
-                        getTradingStatus();
+                        _tradeMainProvider!.fetchTradingStatus();
+                        refreshDataAtSimulation();
                       });
                     },
                     child: const Text(
@@ -807,10 +769,9 @@ class _MainPageState extends State<MainPage>
                                       style: TextStyle(fontSize: 12))),
                               ElevatedButton(
                                 onPressed: () {
-                                  setState(() {
-                                    globalStateProvider
-                                        ?.updateTradingStatus(null);
-                                  });
+                                  _tradeMainProvider?.updateTradingStatus =
+                                      null;
+
                                   TradeMainRestApiService()
                                       .startTrading(
                                     StartTradingRequest(
@@ -818,29 +779,8 @@ class _MainPageState extends State<MainPage>
                                     ),
                                   )
                                       .then((res) {
-                                    Navigator.of(context)
-                                        .pushReplacement(MaterialPageRoute(
-                                      builder: (context) {
-                                        return BottomNavigationbar(
-                                          enableBackButton: false,
-                                          enableMenuButton: true,
-                                          switchIndex: 2,
-                                          goToIndex: _tabController.index,
-                                        );
-                                      },
-                                    ));
-                                    setState(() {
-                                      // _tabController.index = 3;
-                                      globalStateProvider
-                                          ?.updateSimulationVisibility(true);
-                                    });
-                                    if (res?.status == false) {
-                                      // tradingStatusDialog(
-                                      //     res?.msg ?? "");
-                                      getTradingStatus();
-                                    } else {
-                                      getTradingStatus();
-                                    }
+                                    _tradeMainProvider!.fetchTradingStatus();
+                                    refreshDataAtSimulation();
                                   });
                                 },
                                 child: Text("Start Trading",
@@ -860,7 +800,7 @@ class _MainPageState extends State<MainPage>
                                         "Do You want to Activate all the ladders",
                                         "Activate all Ladders",
                                         false);
-                                    getTradingStatus();
+                                    _tradeMainProvider!.fetchTradingStatus();
                                   },
                                   child: Text("Activate All the Ladders",
                                       style: TextStyle(fontSize: 12))),
@@ -946,7 +886,8 @@ class _MainPageState extends State<MainPage>
       ),
       onPressed: () {
         _tradeMainProvider!.toggleExpandWidget();
-        _ladderProvider!.toggleExpandLadderExpansionTile();
+        _ladderProvider!.toggleExpandLadderExpansionTile =
+            _tradeMainProvider!.expandWidget;
       },
       label: Text(
         _tradeMainProvider!.expandWidget ? "Collapse All" : "Expand All",
@@ -1003,13 +944,13 @@ class _MainPageState extends State<MainPage>
             SizedBox(
               width: 5,
             ),
-            if (globalStateProvider?.simulationVisibility == true)
+            if (_tradeMainProvider?.simulationVisibility == true)
               InkWell(
                 splashColor: Colors.amber,
                 onTap: () async {
                   if (_tradeMainProvider!.selectedTickerForSimulation !=
                           "Select ticker" &&
-                      globalStateProvider?.simulationVisibility == true) {
+                      _tradeMainProvider?.simulationVisibility == true) {
                     await simulation(
                         true,
                         _tradeMainProvider!.selectedTickerForSimulation,
@@ -1026,7 +967,7 @@ class _MainPageState extends State<MainPage>
                   color: isColor == true ? Colors.cyan : Colors.cyan,
                 ),
               ),
-            if (globalStateProvider?.simulationVisibility == true)
+            if (_tradeMainProvider?.simulationVisibility == true)
               InkWell(
                 splashColor: Colors.amber,
                 onTap: () async {
@@ -1212,7 +1153,6 @@ class _MainPageState extends State<MainPage>
 
   @override
   Widget build(BuildContext context) {
-    globalStateProvider ??= Provider.of<GLobalStateProvider>(context);
     return Consumer<TradeMainProvider>(builder: (_, state, __) {
       Widget downloadCsv = setDownloadCsvDialog();
 
@@ -1237,7 +1177,8 @@ class _MainPageState extends State<MainPage>
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             downloadCsv,
-                            expandCollapseLadderButton(),
+                            if (_tabController.index == 1)
+                              expandCollapseLadderButton(),
                           ],
                         ),
                       ),

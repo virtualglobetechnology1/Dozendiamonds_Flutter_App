@@ -1,3 +1,5 @@
+import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
+
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../models/get_stock_name_list_request.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
@@ -12,7 +14,6 @@ import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../models/add_user_stocks_draft_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
 import '../services/search_rest_api_service.dart';
-import '../stateManagement/socketProvider.dart';
 
 class StockBySectorPage extends StatefulWidget {
   final String selectedSector;

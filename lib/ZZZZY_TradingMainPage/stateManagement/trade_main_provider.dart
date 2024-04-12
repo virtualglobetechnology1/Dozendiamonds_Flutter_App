@@ -9,6 +9,10 @@ class TradeMainProvider extends ChangeNotifier {
   bool _expandWidget = true;
   List<String> _activeLadderTickers = [];
   String _selectedTickerForSimulation = "";
+  bool simulationVisibility = false;
+  bool startTradingVisibility = false;
+  bool? tradingStatus;
+
   // TabController _tradeMainTabController =
   //     TabController(length: 5, vsync: AnimatedListState(), initialIndex: 0);
 
@@ -57,5 +61,37 @@ class TradeMainProvider extends ChangeNotifier {
   void updatePriceAboveTradeReturn() {
     _togglePriceAboveTradeReturn = !_togglePriceAboveTradeReturn;
     notifyListeners();
+  }
+
+  set updateSimulationVisibility(bool visibility) {
+    simulationVisibility = visibility;
+    notifyListeners();
+  }
+
+  set updateStartTradingVisibility(bool visibility) {
+    simulationVisibility = visibility;
+    notifyListeners();
+  }
+
+  set updateTradingStatus(bool? status) {
+    tradingStatus = status;
+    notifyListeners();
+  }
+
+  void fetchTradingStatus() {
+    try {
+      TradeMainRestApiService().getTradingStatus().then((res) {
+        if (res?.status == true) {
+          updateTradingStatus = res?.data?.regTradingStatus;
+          updateSimulationVisibility = res?.data?.regTradingStatus ?? true;
+        } else {
+          updateTradingStatus = res?.data?.regTradingStatus;
+          updateSimulationVisibility = res?.data?.regTradingStatus ?? false;
+        }
+        notifyListeners();
+      });
+    } catch (e) {
+      print(e);
+    }
   }
 }

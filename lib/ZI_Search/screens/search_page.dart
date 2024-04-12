@@ -1,5 +1,7 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/ZI_Search/stateManagement/dataProvider.dart';
+import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 
@@ -19,13 +21,10 @@ import '../models/get_stock_name_list_request.dart';
 import '../models/get_user_stock_draft_request.dart';
 import '../models/get_user_stock_draft_response.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import '../models/add_user_stocks_draft_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
 import '../services/search_rest_api_service.dart';
-import '../stateManagement/dataProvider.dart';
-import '../stateManagement/socketProvider.dart';
 
 class SearchPage extends StatefulWidget {
   final Function updateIndex;
@@ -65,13 +64,10 @@ class _SearchPageState extends State<SearchPage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_dataProvider == null) {
-      _dataProvider ??= Provider.of<DataProvider>(context);
-      _socketProvider ??= Provider.of<SocketProvider>(context);
-      _socketProviderWithoutListener ??=
-          Provider.of<SocketProvider>(context, listen: false);
-      // searchingStocKByName(currentPage);
-    }
+    _dataProvider ??= Provider.of<DataProvider>(context, listen: false);
+    _socketProvider ??= Provider.of<SocketProvider>(context, listen: false);
+    _socketProviderWithoutListener ??=
+        Provider.of<SocketProvider>(context, listen: false);
   }
 
   SocketProvider socketProvider1({bool listen = true}) {

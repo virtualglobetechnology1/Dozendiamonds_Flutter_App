@@ -6,27 +6,27 @@ import '../services/ladder_rest_api_service.dart';
 class LadderProvider extends ChangeNotifier {
   List<LadderListModel> _ladders = [];
   bool _isLoading = true;
-  List<ExpansionTileController> _ladderExpansionControllers = [];
+  List<bool> _ladderExpansionControllers = [];
 
   bool get isLoading => _isLoading;
   List<LadderListModel> get ladders => _ladders;
-  List<ExpansionTileController> get ladderExpansionControllers =>
-      _ladderExpansionControllers;
+  List<bool> get ladderExpansionControllers => _ladderExpansionControllers;
 
   set initializeExpansionTileControllers(int i) {
     _ladderExpansionControllers.clear();
     for (int j = 0; j < i; j++) {
-      _ladderExpansionControllers.add(ExpansionTileController());
+      _ladderExpansionControllers.add(true);
     }
   }
 
-  void toggleExpandLadderExpansionTile() {
+  set toggleExpandLadderTileAtIndex(int i) {
+    _ladderExpansionControllers[i] = !_ladderExpansionControllers[i];
+    notifyListeners();
+  }
+
+  set toggleExpandLadderExpansionTile(bool expand) {
     for (int i = 0; i < _ladderExpansionControllers.length; i++) {
-      if (_ladderExpansionControllers[i].isExpanded) {
-        _ladderExpansionControllers[i].collapse();
-      } else {
-        _ladderExpansionControllers[i].expand();
-      }
+      _ladderExpansionControllers[i] = expand;
     }
     notifyListeners();
   }
@@ -134,6 +134,8 @@ class LadderProvider extends ChangeNotifier {
           notifyListeners();
         }
       });
-    } catch (e) {}
+    } catch (e) {
+      print(e);
+    }
   }
 }

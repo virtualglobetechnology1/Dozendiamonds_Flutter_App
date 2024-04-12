@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:provider/provider.dart';
 
@@ -26,8 +27,24 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
   SocketManager socketManager = SocketManager();
   FocusNode pinFocusNode = FocusNode();
   final textEditingController = TextEditingController();
-
+  TradeMainProvider? _tradeMainProvider;
   bool _isObscure = true;
+
+  @override
+  void initState() {
+    super.initState();
+
+    socketManager.initializeSocket().then((value) {
+      Provider.of<StockPriceListener>(context, listen: false)
+          .updateSocketConnection = socketManager.socket;
+    });
+    _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+    _tradeMainProvider!.fetchTradingStatus();
+    _tradeMainProvider!.getActiveLadderTickers();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FocusScope.of(context).requestFocus(pinFocusNode);
+    });
+  }
 
   Future<void> _submitUserMpin() async {
     if (textEditingController.text.length < 6) return;
@@ -83,19 +100,6 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
           ),
         );
       }
-    });
-  }
-
-  @override
-  void initState() {
-    super.initState();
-
-    socketManager.initializeSocket().then((value) {
-      Provider.of<StockPriceListener>(context, listen: false)
-          .updateSocketConnection = socketManager.socket;
-    });
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      FocusScope.of(context).requestFocus(pinFocusNode);
     });
   }
 
