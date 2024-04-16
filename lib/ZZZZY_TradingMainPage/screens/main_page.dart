@@ -318,7 +318,7 @@ class _MainPageState extends State<MainPage>
                                     return BottomNavigationbar(
                                       enableBackButton: false,
                                       enableMenuButton: true,
-                                      switchIndex: 3,
+                                      switchIndex: 2,
                                       goToIndex: _tabController.index,
                                     );
                                   }));
@@ -335,7 +335,7 @@ class _MainPageState extends State<MainPage>
                                     return BottomNavigationbar(
                                       enableBackButton: false,
                                       enableMenuButton: true,
-                                      switchIndex: 3,
+                                      switchIndex: 2,
                                       goToIndex: _tabController.index,
                                     );
                                   }));
@@ -1078,7 +1078,34 @@ class _MainPageState extends State<MainPage>
                           _tradingStatusProvider?.simulationTradingValue ??
                                   false
                               ? increDecreStockPriceBtn()
-                              : SizedBox(),
+                              : singleActiveLadderStatus
+                                  ? ElevatedButton(
+                                      style: ButtonStyle(
+                                          backgroundColor:
+                                              MaterialStatePropertyAll(
+                                                  Colors.red)),
+                                      onPressed: () {
+                                        tradingStatusDialog(
+                                            "Do You want to Deactive all the ladders",
+                                            "Deactive all Ladders",
+                                            true);
+                                      },
+                                      child: Text("Deactivate All the Ladders",
+                                          style: TextStyle(fontSize: 12)))
+                                  : ElevatedButton(
+                                      style: ButtonStyle(
+                                          backgroundColor:
+                                              MaterialStatePropertyAll(
+                                                  Colors.green)),
+                                      onPressed: () {
+                                        tradingStatusDialog(
+                                            "Do You want to Activate all the ladders",
+                                            "Activate all Ladders",
+                                            false);
+                                        getTradingStatus();
+                                      },
+                                      child: Text("Activate All the Ladders",
+                                          style: TextStyle(fontSize: 12))),
                           Column(
                             children: [
                               Container(
@@ -1129,23 +1156,26 @@ class _MainPageState extends State<MainPage>
                                               : singleActiveLadderStatus
                                                   ? Column(
                                                       children: [
-                                                        ElevatedButton(
-                                                            style: ButtonStyle(
-                                                                backgroundColor:
-                                                                    MaterialStatePropertyAll(
-                                                                        Colors
-                                                                            .purple)),
-                                                            onPressed: () {
-                                                              tradingStatusDialog(
-                                                                  "Do You want to Deactive all the ladders",
-                                                                  "Deactive all Ladders",
-                                                                  true);
-                                                            },
-                                                            child: Text(
-                                                                "Deactivate All the Ladders",
-                                                                style: TextStyle(
-                                                                    fontSize:
-                                                                        12))),
+                                                        _tradingStatusProvider
+                                                                    ?.simulationTradingValue ??
+                                                                false
+                                                            ? ElevatedButton(
+                                                                style: ButtonStyle(
+                                                                    backgroundColor:
+                                                                        MaterialStatePropertyAll(Colors
+                                                                            .red)),
+                                                                onPressed: () {
+                                                                  tradingStatusDialog(
+                                                                      "Do You want to Deactive all the ladders",
+                                                                      "Deactive all Ladders",
+                                                                      true);
+                                                                },
+                                                                child: Text(
+                                                                    "Deactivate All the Ladders",
+                                                                    style: TextStyle(
+                                                                        fontSize:
+                                                                            12)))
+                                                            : SizedBox(),
                                                         Center(
                                                           child: ElevatedButton(
                                                             onPressed: () {
@@ -1211,24 +1241,27 @@ class _MainPageState extends State<MainPage>
                                                           CrossAxisAlignment
                                                               .start,
                                                       children: [
-                                                        ElevatedButton(
-                                                            style: ButtonStyle(
-                                                                backgroundColor:
-                                                                    MaterialStatePropertyAll(
-                                                                        Colors
-                                                                            .purple)),
-                                                            onPressed: () {
-                                                              tradingStatusDialog(
-                                                                  "Do You want to Activate all the ladders",
-                                                                  "Activate all Ladders",
-                                                                  false);
-                                                              getTradingStatus();
-                                                            },
-                                                            child: Text(
-                                                                "Activate All the Ladders",
-                                                                style: TextStyle(
-                                                                    fontSize:
-                                                                        12))),
+                                                        _tradingStatusProvider
+                                                                    ?.simulationTradingValue ??
+                                                                false
+                                                            ? ElevatedButton(
+                                                                style: ButtonStyle(
+                                                                    backgroundColor:
+                                                                        MaterialStatePropertyAll(Colors
+                                                                            .green)),
+                                                                onPressed: () {
+                                                                  tradingStatusDialog(
+                                                                      "Do You want to Activate all the ladders",
+                                                                      "Activate all Ladders",
+                                                                      false);
+                                                                  getTradingStatus();
+                                                                },
+                                                                child: Text(
+                                                                    "Activate All the Ladders",
+                                                                    style: TextStyle(
+                                                                        fontSize:
+                                                                            12)))
+                                                            : SizedBox(),
                                                         ElevatedButton(
                                                           onPressed: () {
                                                             Fluttertoast.showToast(
