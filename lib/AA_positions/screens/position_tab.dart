@@ -30,7 +30,9 @@ class _PositionsTabState extends State<PositionsTab> {
     _positionProvider ??= Provider.of<PositionProvider>(context, listen: false);
     _tradeMainProvider ??=
         Provider.of<TradeMainProvider>(context, listen: false);
-    _positionProvider!.fetchPositions();
+    _positionProvider!.fetchPositions().catchError((err) {
+      return true;
+    });
   }
 
   Future<void> closePositionDialog(String? stockName, int? quantity,

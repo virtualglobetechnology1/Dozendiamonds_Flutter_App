@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
 import '../models/get_all_position_response.dart';
@@ -12,17 +13,23 @@ class PositionProvider extends ChangeNotifier {
   List<bool> get positionVisible => _positionVisible;
   bool get isLoading => _isLoading;
 
-  void fetchPositions() {
+  Future<bool> fetchPositions() async {
     try {
-      PositionRestApiService().getAllPosition().then((res) {
-        if (res?.status == true && res?.data != null) {
-          _isLoading = false;
-          _positions = res!;
-          defaultVisibilitySOfPositionBtns = res.data!.length;
-          notifyListeners();
-        }
-      });
-    } catch (e) {}
+      GetAllPositionResponse? res =
+          await PositionRestApiService().getAllPosition();
+
+      if (res?.status == true && res?.data != null) {
+        _isLoading = false;
+        _positions = res!;
+        defaultVisibilitySOfPositionBtns = res.data!.length;
+        notifyListeners();
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
   }
 
   set defaultVisibilitySOfPositionBtns(int i) {
