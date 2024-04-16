@@ -557,8 +557,13 @@ class _LadderTabState extends State<LadderTab> {
                                                                           "SelectedFilterOption"] ==
                                                                       "Inactive Ladder"
                                                                   ? Colors.blue
-                                                                  : Colors
-                                                                      .green,
+                                                                  : ((widget.ladderlist[index]["Data"] as List)[i] as LadderListModel)
+                                                                              .status ==
+                                                                          "Active Ladder"
+                                                                      ? Colors
+                                                                          .green
+                                                                      : Colors
+                                                                          .red,
                                                           fontSize: 16,
                                                           // fontWeight:
                                                           // FontWeight.bold,
