@@ -534,12 +534,11 @@ class _SearchPageState extends State<SearchPage> {
         appBarProvider!.fetchUserAccountDetails();
         _socketProviderWithoutListener!.updateSelectedStock(index, false);
       } else {
-        print("here comes the data ${value.data!.anyLadderActive}");
-
         showDialog(
             context: context,
             builder: (context) {
               return SelectedStockWarningDialog(
+                  index: index,
                   warningMessage: value.message!,
                   ladderName: value.data?.ladders,
                   stockName: symSecurityId,

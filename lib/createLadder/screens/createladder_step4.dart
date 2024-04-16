@@ -399,6 +399,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                       symSecurityCode: value
                                                           .currentStockParameters
                                                           .symSecurityCode,
+                                                      stepSize: value.stepSize,
                                                     );
                                                   },
                                                 ).then((dialogBoxResponse) {

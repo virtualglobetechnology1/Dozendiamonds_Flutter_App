@@ -24,6 +24,7 @@ class CreateLadderProvider extends ChangeNotifier {
   dynamic Function(dynamic)? tickListener;
   int _index = 0;
   late IO.Socket socket;
+  // IO.Socket socketNullSafety = IO.Socket(, , );
 
   List<StockLadderNameModel> get stockAndLadderList => _stockAndLadderList;
 
@@ -503,6 +504,7 @@ class CreateLadderProvider extends ChangeNotifier {
   void addListOfStocksAndLadders(
       List<StockLadderNameModel> stockAndLaddersBunch) {
     _stockAndLadderList = stockAndLaddersBunch;
+    print('test ${_stockAndLadderList.isEmpty}');
     notifyListeners();
   }
 

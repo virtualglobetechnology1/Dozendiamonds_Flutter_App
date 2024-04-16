@@ -125,7 +125,9 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                 icon: Image.asset(
                     "lib/global/assets/icons/data-analytics-icon.png",
                     width: 25,
-                    color: value.defaultTheme ? kSecondaryColor : Colors.white),
+                    color: value.defaultTheme
+                        ? kSecondaryTextColor
+                        : Colors.white),
                 // ),
                 label: 'Analytics',
                 backgroundColor: kSecondaryTextColor,

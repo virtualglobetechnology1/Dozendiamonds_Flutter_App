@@ -1,5 +1,9 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZI_Search/models/delete_user_stocks_draft_request.dart';
+import 'package:dozen_diamond/ZI_Search/models/get_user_stock_draft_request.dart';
+import 'package:dozen_diamond/ZI_Search/models/get_user_stock_draft_response.dart';
+import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:dozen_diamond/ZI_Search/services/search_rest_api_service.dart';
@@ -7,6 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SelectedStockWarningDialog extends StatefulWidget {
+  final int? index;
   final String? warningMessage;
   final List<String>? ladderName;
   final String? stockName;
@@ -14,6 +19,7 @@ class SelectedStockWarningDialog extends StatefulWidget {
   final int? symId;
   const SelectedStockWarningDialog(
       {super.key,
+      this.index,
       this.warningMessage,
       this.ladderName,
       this.stockName,
@@ -27,6 +33,27 @@ class SelectedStockWarningDialog extends StatefulWidget {
 
 class _SelectedStockWarningDialogState
     extends State<SelectedStockWarningDialog> {
+  CustomHomeAppBarProvider? appBarProvider;
+  SocketProvider? _socketProviderWithoutListener;
+  List<GetUserStockDraftResponse> _selectedStockList = [];
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    appBarProvider =
+        Provider.of<CustomHomeAppBarProvider>(context, listen: false);
+    _socketProviderWithoutListener ??=
+        Provider.of<SocketProvider>(context, listen: false);
+  }
+
+  void _updateState() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+//deleteLaddersAndStock
   Future<void> _deleteLaddersAndStock() async {
     final pref = await SharedPreferences.getInstance();
 
@@ -39,6 +66,24 @@ class _SelectedStockWarningDialogState
         .then((value) => {
               print("deleteLaddersAndStock message ${value!.message}"),
             });
+    // getSelectedStockList();
+    print("Not Executing"); // remove from selectedStockList
+    appBarProvider!.fetchUserAccountDetails();
+    _socketProviderWithoutListener!
+        .updateSelectedStock(widget.index!, false); // remove from SearchList
+  }
+
+  Future<void> getSelectedStockList() async {
+    SharedPreferences.getInstance().then((pref) {
+      SearchRestApiService()
+          .getUserStocksDraftList(GetUserStockDraftRequest(
+        regId: pref.getInt("reg_id").toString(),
+      ))
+          .then((value) {
+        _selectedStockList = value!;
+        _updateState();
+      });
+    });
   }
 
   @override
@@ -131,9 +176,9 @@ class _SelectedStockWarningDialogState
 
                                 Fluttertoast.showToast(
                                     msg: "Stock Deleted Successfully");
-                                setState(() {
-                                  Navigator.pop(context);
-                                });
+
+                                Navigator.pop(context);
+                                setState(() {});
                               },
                               style: ButtonStyle(
                                   backgroundColor:
