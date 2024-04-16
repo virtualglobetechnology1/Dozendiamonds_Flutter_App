@@ -6,10 +6,12 @@ import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 
 import '../../AB_ladder/services/ladder_rest_api_service.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../AB_ladder/widgets/ladder_csv_confirm_dialog.dart';
@@ -87,7 +89,6 @@ class _MainPageState extends State<MainPage>
     Colors.white,
     Colors.black38,
   ];
-
   List<String> activeLadderTickers = ["Select ticker"];
   String? selectedTickerSimulation;
 
@@ -159,16 +160,25 @@ class _MainPageState extends State<MainPage>
     try {
       if (await _ladderProvider!.fetchAllLadder()) {
         print("ladder ${DateTime.now()}");
-        if (await _tradesProvider!.fetchTrades()) {
-          print("Trades ${DateTime.now()}");
-          if (await _orderProvider!.fetchOrders()) {
-            print("Orders ${DateTime.now()}");
-            if (await _positionProvider!.fetchPositions()) {
-              print("Positions ${DateTime.now()}");
-              await _activityProvider!.fetchActivities();
-            }
+        Future.delayed(Duration(seconds: 1), () async {
+          if (await _tradesProvider!.fetchTrades()) {
+            Future.delayed(Duration(seconds: 1), () async {
+              print("Trades ${DateTime.now()}");
+              if (await _orderProvider!.fetchOrders()) {
+                print("Orders ${DateTime.now()}");
+                Future.delayed(Duration(seconds: 1), () async {
+                  if (await _positionProvider!.fetchPositions()) {
+                    print("Positions ${DateTime.now()}");
+                    await _activityProvider!.fetchActivities();
+                    Provider.of<CustomHomeAppBarProvider>(context,
+                            listen: false)
+                        .fetchUserAccountDetails();
+                  }
+                });
+              }
+            });
           }
-        }
+        });
       }
 
       ;
@@ -1240,8 +1250,10 @@ class _MainPageState extends State<MainPage>
                 ),
                 if (widget.enableBackButton == false &&
                     widget.enableMenuButton == true)
-                  CustomHomePageAppBar(
+                  CustomHomeAppBarWithProvider(
                     leadingAction: _triggerDrawer,
+                    backButton:
+                        false, //these leadingAction button is not working, I have tired making it work, but it isn't.
                   ),
               ],
             ),

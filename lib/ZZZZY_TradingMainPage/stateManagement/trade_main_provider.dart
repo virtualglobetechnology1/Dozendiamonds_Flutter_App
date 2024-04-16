@@ -12,7 +12,6 @@ class TradeMainProvider extends ChangeNotifier {
   bool simulationVisibility = false;
   bool startTradingVisibility = false;
   bool? tradingStatus;
-
   // TabController _tradeMainTabController =
   //     TabController(length: 5, vsync: AnimatedListState(), initialIndex: 0);
 
