@@ -8,6 +8,7 @@ import 'package:dozen_diamond/ZH_analysisUnsettledClosestBuy/screens/analysis_un
 import 'package:dozen_diamond/ZH_analysisUnsettledRecentBuy/screens/analysis_unsettled_recent_buy.dart';
 import 'package:provider/provider.dart';
 
+import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +25,7 @@ class SelectAnalysisType extends StatefulWidget {
 }
 
 class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
   List<AnalysisType> _analysisTypes = [
     AnalysisType(
       itemId: 1,
@@ -55,6 +57,10 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
     if (mounted) {
       setState(() {});
     }
+  }
+
+  void _triggerDrawer() {
+    _key.currentState!.openDrawer();
   }
 
   Future<void> getSelectedStockList() async {
@@ -224,6 +230,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
 
     return Scaffold(
       key: _key,
+      drawer: NavigationDrawerWidget(),
       resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: Stack(

@@ -12,7 +12,6 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/services/num_formatting.dart';
 import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import '../models/add_funds_to_user_account_request.dart';
 import '../services/funds_rest_api_service.dart';

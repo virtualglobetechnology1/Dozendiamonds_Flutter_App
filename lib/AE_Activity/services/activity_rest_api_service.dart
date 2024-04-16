@@ -29,8 +29,6 @@ class ActivityRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        print("dusktiol: ${response.statusCode}");
-        print("dawnm: ${response.body}");
         if (response.statusCode == 200) {
           return GetNewUserActivityResponse()
               .fromJson(jsonDecode(response.body));

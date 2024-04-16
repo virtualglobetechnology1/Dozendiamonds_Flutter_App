@@ -828,7 +828,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Container(
-                                      margin: EdgeInsets.only(left: 20, top: 1),
+                                      margin: EdgeInsets.only(left: 7, top: 1),
                                       alignment: Alignment.centerLeft,
                                       child: Text(
                                         'Selected stocks',
