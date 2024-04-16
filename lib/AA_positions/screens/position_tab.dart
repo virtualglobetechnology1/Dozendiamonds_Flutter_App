@@ -1,8 +1,10 @@
-import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:provider/provider.dart';
 
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+
 import '../../AA_positions/models/close_position_request.dart';
-import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
 
 import '../../global/services/num_formatting.dart';
@@ -21,28 +23,17 @@ class _PositionsTabState extends State<PositionsTab> {
   List<bool> activePositionVisible = [];
   bool isError = false;
   GetAllPositionResponse? getAllPositionResponse;
+  PositionProvider? _positionProvider;
 
+  TradeMainProvider? _tradeMainProvider;
   @override
   void initState() {
     super.initState();
-    getAll();
-  }
-
-  void getAll() async {
-    await PositionRestApiService().getAllPosition().then((res) {
-      if (res?.status == true && res?.data != null) {
-        if (res!.data!.isEmpty) {
-          if (mounted) {
-            setState(() {
-              isError = true;
-            });
-          }
-          return;
-        }
-      }
-      setState(() {
-        getAllPositionResponse = res;
-      });
+    _positionProvider ??= Provider.of<PositionProvider>(context, listen: false);
+    _tradeMainProvider ??=
+        Provider.of<TradeMainProvider>(context, listen: false);
+    _positionProvider!.fetchPositions().catchError((err) {
+      return true;
     });
   }
 
@@ -85,15 +76,7 @@ class _PositionsTabState extends State<PositionsTab> {
                               Navigator.pop(context);
                             }
                           });
-                          Navigator.of(context)
-                              .pushReplacement(MaterialPageRoute(
-                            builder: (context) => BottomNavigationbar(
-                              enableBackButton: false,
-                              enableMenuButton: true,
-                              switchIndex: 3,
-                              goToIndex: 0,
-                            ),
-                          ));
+                          _positionProvider!.fetchPositions();
                         },
                         child: Text('Proceed')),
                   ),
@@ -131,40 +114,35 @@ class _PositionsTabState extends State<PositionsTab> {
         });
   }
 
-  Widget positionUI(int index) {
-    double? totalPL =
-        double.parse(getAllPositionResponse?.data?[index].posTtlPL ?? "0.0");
-    return InkWell(
-      onTap: () {
-        setState(() {
-          activePositionVisible[index] = !activePositionVisible[index];
-          for (var i = 0; i < activePositionVisible.length; i++) {
-            if (i != index) {
-              activePositionVisible[i] = false;
-            }
-          }
-        });
-      },
-      child: Container(
-        padding: const EdgeInsets.only(left: 0, right: 0, bottom: 10, top: 10),
-        margin: const EdgeInsets.only(left: 20, right: 20, bottom: 10, top: 0),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(
-              width: 1,
-              color: Colors.white54,
+  Widget positionUI({required Data position, required int index}) {
+    double? totalPL = double.parse(position.posTtlPL ?? "0.0");
+    if (_tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
+        _tradeMainProvider!.selectedTickerForSimulation ==
+            position.posStockName) {
+      return InkWell(
+        onTap: () {
+          _positionProvider!.updatePositionBtnVisibilityAtIndex = index;
+        },
+        child: Container(
+          padding:
+              const EdgeInsets.only(left: 0, right: 0, bottom: 10, top: 10),
+          margin:
+              const EdgeInsets.only(left: 20, right: 20, bottom: 10, top: 0),
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(
+                width: 1,
+                color: Colors.white54,
+              ),
             ),
           ),
-        ),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  flex: 2,
-                  child:
-                      Consumer<ThemeProvider>(builder: (context, value, child) {
-                    return Column(
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -174,10 +152,11 @@ class _PositionsTabState extends State<PositionsTab> {
                             if (getAllPositionResponse?.status == true &&
                                 getAllPositionResponse?.data != []) ...[
                               Text(
-                                "${getAllPositionResponse?.data?[index].posStockName}",
+                                "${position.posStockName}",
                                 style: const TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                  color: Colors.white,
+                                  // fontWeight: FontWeight.bold,
                                 ),
                               ),
                             ]
@@ -187,193 +166,156 @@ class _PositionsTabState extends State<PositionsTab> {
                           height: 10,
                         ),
                         Text(
-                          "Quantity: ${getAllPositionResponse?.data?[index].posTotalBuyQty} UNITS",
+                          "Quantity: ${position.posTotalBuyQty} UNITS",
                           style: const TextStyle(
                             fontSize: 16,
+                            color: Colors.white,
                             fontWeight: FontWeight.normal,
                           ),
                         ),
-                        totalPL >= 0
-                            ? RichText(
-                                text: TextSpan(
-                                  children: [
-                                    TextSpan(
-                                        text: "Total P&L:",
-                                        style: TextStyle(
-                                            color: value.defaultTheme
-                                                ? Colors.black
-                                                : Colors.white)),
-                                    TextSpan(
-                                      text: " ${numToCurrency(totalPL ?? 0.0)}",
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        color: totalPL == 0
-                                            ? value.defaultTheme
-                                                ? Colors.black
-                                                : Colors.white
-                                            : Colors.green,
-                                        fontWeight: FontWeight.normal,
-                                      ),
-                                    ),
-                                  ],
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                                ),
-                              )
-                            : RichText(
-                                text: TextSpan(
-                                  children: [
-                                    TextSpan(
-                                        text: "Total P&L:",
-                                        style: TextStyle(
-                                            color: value.defaultTheme
-                                                ? Colors.black
-                                                : Colors.white)),
-                                    TextSpan(
-                                      text:
-                                          " { ${numToCurrency(totalPL ?? 0.0)} }",
-                                      style: const TextStyle(
-                                        fontSize: 16,
-                                        color: Colors.red,
-                                        fontWeight: FontWeight.normal,
-                                      ),
-                                    ),
-                                  ],
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.normal,
-                                  ),
+                        RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text: "Total P&L:",
+                              ),
+                              TextSpan(
+                                text: " ${numToCurrency(totalPL)}",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: totalPL == 0
+                                      ? Colors.white
+                                      : totalPL > 0
+                                          ? Colors.green
+                                          : Colors.red,
+                                  fontWeight: FontWeight.normal,
                                 ),
                               ),
+                            ],
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: Colors.white,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ),
                         Text(
-                          "Average purchase cost: ${getAllPositionResponse?.data?[index].averagePurchaseCost}",
+                          "Average purchase cost: ${position.averagePurchaseCost}",
                           style: TextStyle(
                             fontSize: 16,
+                            color: Colors.white,
                             fontWeight: FontWeight.normal,
                           ),
                         ),
                       ],
-                    );
-                  }),
-                ),
-                Expanded(
-                  flex: 1,
-                  child: Container(
-                    margin: const EdgeInsets.only(
-                      left: 0,
-                      bottom: 5,
-                      top: 10,
-                    ),
-                    child: Text(
-                      "${getAllPositionResponse?.data?[index].currentPrice}\nCurrent price",
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.normal,
-                      ),
-                      textAlign: TextAlign.end,
                     ),
                   ),
-                ),
-              ],
-            ),
-            Visibility(
-                visible: activePositionVisible[index],
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () {
-                          setState(() {
-                            activePositionVisible[index] = false;
-                          });
-                          String? positionId = getAllPositionResponse
-                              ?.data?[index].posId
-                              .toString();
-                          String? ladderName =
-                              getAllPositionResponse?.data?[index].posLadName;
-                          String? stockName =
-                              getAllPositionResponse?.data?[index].posStockName;
-                          ClosePositionRequest closePositionReq =
-                              ClosePositionRequest(
-                                  posId: positionId,
-                                  posLadName: ladderName,
-                                  posStockName: stockName);
-                          closePositionDialog(
-                              getAllPositionResponse?.data?[index].posStockName,
-                              getAllPositionResponse
-                                  ?.data?[index].posTotalBuyQty,
-                              getAllPositionResponse?.data?[index].totalReturn,
-                              closePositionReq);
-                        },
-                        child: Text(
-                          'Close position',
-                          // style: TextStyle(color: Colors.red),
+                  Expanded(
+                    flex: 1,
+                    child: Container(
+                      margin: const EdgeInsets.only(
+                        left: 0,
+                        bottom: 5,
+                        top: 10,
+                      ),
+                      child: Text(
+                        "${position.currentPrice}\nCurrent price",
+                        style: const TextStyle(
+                          fontSize: 18,
+                          color: Colors.white,
+                          fontWeight: FontWeight.normal,
                         ),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.red,
-                        ),
+                        textAlign: TextAlign.end,
                       ),
                     ),
-                    SizedBox(
-                      width: 10,
-                    ),
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () {
-                          setState(() {
-                            activePositionVisible[index] = false;
-                          });
-                        },
-                        child: Text(
-                          'Cancel',
-                          style: TextStyle(color: Colors.blue),
+                  ),
+                ],
+              ),
+              Visibility(
+                  visible: _positionProvider!.positionVisible[index],
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            _positionProvider!
+                                .updatePositionBtnVisibilityAtIndex = index;
+                            ClosePositionRequest closePositionReq =
+                                ClosePositionRequest(
+                                    posId: position.posId.toString(),
+                                    posLadName: position.posLadName,
+                                    posStockName: position.posStockName);
+                            closePositionDialog(
+                              position.posStockName,
+                              position.posTotalBuyQty,
+                              position.totalReturn,
+                              closePositionReq,
+                            );
+                          },
+                          child: Text(
+                            'Close position',
+                            // style: TextStyle(color: Colors.red),
+                          ),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.red,
+                          ),
                         ),
-                        style: OutlinedButton.styleFrom(
-                            side: BorderSide(
-                          color: Colors.blue,
-                        )),
                       ),
-                    ),
-                  ],
-                )),
-          ],
+                      SizedBox(
+                        width: 10,
+                      ),
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () {
+                            setState(() {
+                              activePositionVisible[index] = false;
+                            });
+                          },
+                          child: Text(
+                            'Cancel',
+                            style: TextStyle(color: Colors.blue),
+                          ),
+                          style: OutlinedButton.styleFrom(
+                              side: BorderSide(
+                            color: Colors.blue,
+                          )),
+                        ),
+                      ),
+                    ],
+                  )),
+            ],
+          ),
         ),
-      ),
-      splashColor: Colors.transparent,
-    );
+        splashColor: Colors.transparent,
+      );
+    } else {
+      return Container();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return getAllPositionResponse?.data?.isEmpty ?? true
-        ? Center(
-            child: isError
-                ? const Text("No open position")
-                : const CircularProgressIndicator(),
-          )
-        : ListView.builder(
-            itemBuilder: (context, index) {
-              if (activePositionVisible.length <
-                  getAllPositionResponse!.data!.length) {
-                activePositionVisible.add(false);
-              }
-              return widget.selectedTicker == null ||
-                      getAllPositionResponse?.data?[index].posStockName ==
-                          widget.selectedTicker
-                  ? positionUI(index)
-                  : Container();
-            },
-            // separatorBuilder: (context, index) {
-            //   return const Divider(
-            //     thickness: 1,
-            //     color: Colors.white54,
-            //     indent: 15,
-            //     endIndent: 15,
-            //   );
-            // },
-            itemCount: getAllPositionResponse?.data?.length ?? 0,
-          );
+    return Consumer<PositionProvider>(builder: (_, state, __) {
+      return state.isLoading
+          ? Center(
+              child: const CircularProgressIndicator(),
+            )
+          : state.positions!.data!.isEmpty
+              ? Center(
+                  child: Text(
+                    "No positions",
+                    style: TextStyle(fontSize: 18, color: Colors.white),
+                  ),
+                )
+              : ListView.builder(
+                  itemBuilder: (context, index) {
+                    return positionUI(
+                      position: state.positions!.data![index],
+                      index: index,
+                    );
+                  },
+                  itemCount: state.positions?.data?.length ?? 0,
+                );
+    });
   }
 }

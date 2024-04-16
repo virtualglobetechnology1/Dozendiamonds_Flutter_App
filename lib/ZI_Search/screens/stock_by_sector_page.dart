@@ -2,7 +2,6 @@ import 'package:dozen_diamond/Reusableconstantservices/notknown/helper.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZI_Search/models/get_bse_stock_name_by_sector_request.dart';
-import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
 import 'package:dozen_diamond/login/constants/loginStyleConstants.dart';
 
@@ -21,7 +20,6 @@ import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../models/add_user_stocks_draft_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
 import '../services/search_rest_api_service.dart';
-import '../stateManagement/socketProvider.dart';
 
 class StockBySectorPage extends StatefulWidget {
   final String selectedSector;

@@ -1,4 +1,7 @@
+import 'package:dozen_diamond/F_Funds/models/account_detail_response.dart';
+import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/global/widgets/info_alert_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,7 +13,6 @@ import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
-import '../models/account_detail_response.dart';
 import '../models/add_funds_to_user_account_request.dart';
 import '../services/funds_rest_api_service.dart';
 import '../widgets/withdrawal_option.dart';
@@ -31,27 +33,17 @@ class _AddFundsState extends State<AddFunds> {
   String totalCashAvailable = "0.0";
   TextEditingController paperFundsAmount = TextEditingController();
   bool showFloatingActionBtn = false;
-  AccountDetailResponse? accountDetail;
-  FundsRestApiService fundsRestApiService = FundsRestApiService();
-  bool _accountDetailLoading = false;
+  FundsProvider? _fundsProvider;
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
-    // Scaffold.of(context).openDrawer();
-    // if (Scaffold.of(context).isDrawerOpen) {
-    //   print("object786687");
-    //   Scaffold.of(context).closeDrawer();
-    // } else {
-    //   print("object123");
-    //   Scaffold.of(context).openDrawer();
-    // }
   }
 
   @override
   void initState() {
     super.initState();
-    getTotalCashAvailable();
-
-    getAccountDetail();
+    // getTotalCashAvailable();
+    _fundsProvider = Provider.of<FundsProvider>(context, listen: false);
+    _fundsProvider!.getAccountDetail();
     _paperAmountFocus.addListener(_handlePaperAmountFocus);
   }
 
@@ -66,23 +58,9 @@ class _AddFundsState extends State<AddFunds> {
     }
   }
 
-  void getAccountDetail() {
-    _accountDetailLoading = true;
-    _updateState();
-    fundsRestApiService.accountDetails().then((value) {
-      _accountDetailLoading = false;
-      if (value!.status!) {
-        accountDetail = value;
-      } else {
-        accountDetail = null;
-        Fluttertoast.showToast(msg: value.msg!);
-      }
-      _updateState();
-    });
-  }
-
-  Widget accountDetailsWidget() {
-    return _accountDetailLoading
+  Widget accountDetailsWidget(
+      {required FundsProvider value, required Data accountData}) {
+    return value.isLoading
         ? Container(
             child: Center(
               child: CircularProgressIndicator(),
@@ -94,30 +72,6 @@ class _AddFundsState extends State<AddFunds> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // SizedBox(
-                    //   width: 15,
-                    // ),
-                    // Expanded(
-                    //   child: const Text(
-                    //     "Total cash",
-                    //     style: TextStyle(
-                    //       fontSize: 16,
-                    //       fontWeight: FontWeight.w500,
-                    //     ),
-                    //   ),
-                    // ),
-                    // Expanded(
-                    //   child: Text(
-                    //     accountDetail != null
-                    //         ? amountToInrFormat(double.parse(
-                    //             accountDetail?.data?.totalCash ?? "0.0"))
-                    //         : "NA",
-                    //     textAlign: TextAlign.end,
-                    //     style: TextStyle(
-                    //       fontSize: 16,
-                    //     ),
-                    //   ),
-                    // ),
                     SizedBox(
                       width: 15,
                     ),
@@ -145,10 +99,8 @@ class _AddFundsState extends State<AddFunds> {
                     Expanded(
                       flex: 2,
                       child: Text(
-                        accountDetail != null
-                            ? amountToInrFormat(double.parse(accountDetail!
-                                .data!.totalCashNeededForActiveLadders!))
-                            : "NA",
+                        amountToInrFormat(double.parse(
+                            accountData.totalCashNeededForActiveLadders!)),
                         textAlign: TextAlign.end,
                         style: TextStyle(
                           fontSize: 16,
@@ -180,10 +132,8 @@ class _AddFundsState extends State<AddFunds> {
                     ),
                     Expanded(
                       child: Text(
-                        accountDetail != null
-                            ? amountToInrFormat(double.parse(accountDetail!
-                                .data!.totalAvailableCashForNewLadder!))
-                            : "NA",
+                        amountToInrFormat(double.parse(
+                            accountData.totalAvailableCashForNewLadder!)),
                         textAlign: TextAlign.end,
                         style: TextStyle(
                           fontSize: 16,
@@ -247,30 +197,27 @@ class _AddFundsState extends State<AddFunds> {
     );
   }
 
-  Future<void> getTotalCashAvailable() async {
-    FundsRestApiService().totalCashAvailable().then((value) {
-      totalCashAvailable = value.data!.usrAccuntCashAvailable!;
-      _updateState();
-    });
-  }
+  // Future<void> getTotalCashAvailable() async {
+  //   FundsRestApiService().totalCashAvailable().then((value) {
+  //     totalCashAvailable = value.data!.usrAccuntCashAvailable!;
+  //     _updateState();
+  //   });
+  // }
 
   Future<void> addPaperFunds() async {
     FundsRestApiService()
         .addFundsToUserPaperAccount(AddFundsToUserAccountRequest(
             amount: paperFundsAmount.text.replaceAll(',', '')))
         .then((value) {
-      Fluttertoast.showToast(msg: value!.msg!);
+      Provider.of<CustomHomeAppBarProvider>(context, listen: false)
+          .fetchUserAccountDetails()
+          .then((e) {
+        Fluttertoast.showToast(msg: value!.msg!);
+        _fundsProvider!.getAccountDetail();
+      });
       _paperAmountError = true;
       _paperAmountFocus.unfocus();
       paperFundsAmount.clear();
-      // getTotalCashAvailable();
-      Navigator.of(context).pushReplacement(MaterialPageRoute(
-        builder: (context) => BottomNavigationbar(
-          enableBackButton: false,
-          enableMenuButton: true,
-          switchIndex: 0,
-        ),
-      ));
     });
   }
 
@@ -370,8 +317,8 @@ class _AddFundsState extends State<AddFunds> {
         ),
       ),
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-      body: SafeArea(
-        child: Stack(
+      body: SafeArea(child: Consumer<FundsProvider>(builder: (_, state, __) {
+        return Stack(
           children: [
             Padding(
               padding: const EdgeInsets.only(top: 60.0),
@@ -425,17 +372,16 @@ class _AddFundsState extends State<AddFunds> {
                                           ))
                                     ],
                                   ),
-                                  _accountDetailLoading || accountDetail == null
+                                  state.isLoading
                                       ? CircularProgressIndicator(
                                           strokeWidth: 2,
                                         )
                                       : Text(
-                                          accountDetail != null
-                                              ? amountToInrFormat(double.parse(
-                                                  accountDetail
-                                                          ?.data?.totalCash ??
-                                                      "0.0"))
-                                              : "NA",
+                                          amountToInrFormat(double.parse(state
+                                                  .accountDetails
+                                                  ?.data
+                                                  ?.totalCash ??
+                                              "0.0")),
                                           style: TextStyle(
                                             fontSize: 18,
                                             fontWeight: FontWeight.bold,
@@ -444,36 +390,11 @@ class _AddFundsState extends State<AddFunds> {
                                         ),
                                 ],
                               ),
-                              // SizedBox(
-                              //   height: 13,
-                              // ),
-                              // Row(
-                              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              //   children: [
-                              //     Text(
-                              //       "Value Of Account ",
-                              //       style: TextStyle(
-                              //         fontSize: 18,
-                              //       ),
-                              //     ),
-                              //     Text(
-                              //       "₹50,249.00",
-                              //       style: TextStyle(
-                              //         fontSize: 18,
-                              //         fontWeight: FontWeight.bold,
-                              //         color: Color(0xffd6e998),
-                              //       ),
-                              //     ),
-                              //   ],
-                              // )
                             ],
                           ),
                         ),
                       );
                     }),
-                    // const SizedBox(
-                    //   width: 10,
-                    // ),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -541,168 +462,17 @@ class _AddFundsState extends State<AddFunds> {
                         ),
                       ],
                     ),
-                    // const SizedBox(
-                    //   height: 0,
-                    // ),
-                    accountDetailsWidget(),
+                    state.isLoading
+                        ? Center(
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : accountDetailsWidget(
+                            value: state,
+                            accountData: state.accountDetails!.data!),
+                    SizedBox(height: 15),
                     addWithdrawFundsBtn(),
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(20, 20, 0, 0),
-                      child: const Text(
-                        "Pay With",
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    const Divider(
-                      color: Colors.white60,
-                      height: 0.1,
-                    ),
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(20, 15, 10, 10),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: [
-                              Image.asset(
-                                'lib/global/assets/images/bhim_upi_icon.png',
-                                height: 24,
-                              ),
-                              const SizedBox(
-                                width: 35,
-                              ),
-                              const Text(
-                                "UPI",
-                                style: TextStyle(
-                                  fontSize: 20,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const Icon(
-                            Icons.arrow_forward_ios_sharp,
-                            color: Colors.blue,
-                          )
-                        ],
-                      ),
-                    ),
-                    const Divider(
-                      color: Colors.white60,
-                      height: 10,
-                    ),
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(20, 15, 10, 10),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: [
-                              Image.asset(
-                                'lib/global/assets/images/gp_logo.png',
-                                height: 24,
-                              ),
-                              const SizedBox(
-                                width: 45,
-                              ),
-                              const Text(
-                                "GPAY",
-                                style: TextStyle(
-                                  fontSize: 20,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const Icon(
-                            Icons.arrow_forward_ios_sharp,
-                            color: Colors.blue,
-                          )
-                        ],
-                      ),
-                    ),
-                    const Divider(
-                      color: Colors.white60,
-                      height: 10,
-                    ),
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(20, 10, 10, 10),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: [
-                              const SizedBox(
-                                width: 5,
-                              ),
-                              Image.asset(
-                                'lib/global/assets/images/wallet_image.png',
-                                height: 24,
-                              ),
-                              const SizedBox(
-                                width: 55,
-                              ),
-                              const Text(
-                                "WALLETS",
-                                style: TextStyle(
-                                  fontSize: 20,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const Icon(
-                            Icons.arrow_forward_ios_sharp,
-                            color: Colors.blue,
-                          )
-                        ],
-                      ),
-                    ),
-                    const Divider(
-                      color: Colors.white60,
-                      height: 10,
-                    ),
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(20, 15, 10, 10),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: const [
-                              SizedBox(
-                                width: 5,
-                              ),
-                              Icon(
-                                Icons.add_card_outlined,
-                              ),
-                              SizedBox(
-                                width: 55,
-                              ),
-                              Text(
-                                "Others",
-                                style: TextStyle(
-                                  fontSize: 20,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const Icon(
-                            Icons.arrow_forward_ios_sharp,
-                            color: Colors.blue,
-                          )
-                        ],
-                      ),
-                    ),
-                    const Divider(
-                      color: Colors.white60,
-                      height: 10,
-                    ),
-                    SizedBox(
-                      height: 50,
-                    )
                   ],
                 ),
               ),
@@ -711,8 +481,165 @@ class _AddFundsState extends State<AddFunds> {
               leadingAction: _triggerDrawer,
             ),
           ],
-        ),
-      ),
+        );
+      })),
     );
   }
 }
+                  //  Container(
+                  //     margin: const EdgeInsets.fromLTRB(20, 20, 0, 0),
+                  //     child: const Text(
+                  //       "Pay With",
+                  //       style: TextStyle(
+                  //         fontSize: 20,
+                  //         fontWeight: FontWeight.bold,
+                  //       ),
+                  //     ),
+                  //   ),
+                  //   const SizedBox(
+                  //     height: 20,
+                  //   ),
+                  //   const Divider(
+                  //     color: Colors.white60,
+                  //     height: 0.1,
+                  //   ),
+                  //   Container(
+                  //     margin: const EdgeInsets.fromLTRB(20, 15, 10, 10),
+                  //     child: Row(
+                  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //       children: [
+                  //         Row(
+                  //           children: [
+                  //             Image.asset(
+                  //               'lib/global/assets/images/bhim_upi_icon.png',
+                  //               height: 24,
+                  //             ),
+                  //             const SizedBox(
+                  //               width: 35,
+                  //             ),
+                  //             const Text(
+                  //               "UPI",
+                  //               style: TextStyle(
+                  //                 fontSize: 20,
+                  //               ),
+                  //             ),
+                  //           ],
+                  //         ),
+                  //         const Icon(
+                  //           Icons.arrow_forward_ios_sharp,
+                  //           color: Colors.blue,
+                  //         )
+                  //       ],
+                  //     ),
+                  //   ),
+                  //   const Divider(
+                  //     color: Colors.white60,
+                  //     height: 10,
+                  //   ),
+                  //   Container(
+                  //     margin: const EdgeInsets.fromLTRB(20, 15, 10, 10),
+                  //     child: Row(
+                  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //       children: [
+                  //         Row(
+                  //           children: [
+                  //             Image.asset(
+                  //               'lib/global/assets/images/gp_logo.png',
+                  //               height: 24,
+                  //             ),
+                  //             const SizedBox(
+                  //               width: 45,
+                  //             ),
+                  //             const Text(
+                  //               "GPAY",
+                  //               style: TextStyle(
+                  //                 fontSize: 20,
+                  //               ),
+                  //             ),
+                  //           ],
+                  //         ),
+                  //         const Icon(
+                  //           Icons.arrow_forward_ios_sharp,
+                  //           color: Colors.blue,
+                  //         )
+                  //       ],
+                  //     ),
+                  //   ),
+                  //   const Divider(
+                  //     color: Colors.white60,
+                  //     height: 10,
+                  //   ),
+                  //   Container(
+                  //     margin: const EdgeInsets.fromLTRB(20, 10, 10, 10),
+                  //     child: Row(
+                  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //       children: [
+                  //         Row(
+                  //           children: [
+                  //             const SizedBox(
+                  //               width: 5,
+                  //             ),
+                  //             Image.asset(
+                  //               'lib/global/assets/images/wallet_image.png',
+                  //               height: 24,
+                  //             ),
+                  //             const SizedBox(
+                  //               width: 55,
+                  //             ),
+                  //             const Text(
+                  //               "WALLETS",
+                  //               style: TextStyle(
+                  //                 fontSize: 20,
+                  //               ),
+                  //             ),
+                  //           ],
+                  //         ),
+                  //         const Icon(
+                  //           Icons.arrow_forward_ios_sharp,
+                  //           color: Colors.blue,
+                  //         )
+                  //       ],
+                  //     ),
+                  //   ),
+                  //   const Divider(
+                  //     color: Colors.white60,
+                  //     height: 10,
+                  //   ),
+                  //   Container(
+                  //     margin: const EdgeInsets.fromLTRB(20, 15, 10, 10),
+                  //     child: Row(
+                  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //       children: [
+                  //         Row(
+                  //           children: const [
+                  //             SizedBox(
+                  //               width: 5,
+                  //             ),
+                  //             Icon(
+                  //               Icons.add_card_outlined,
+                  //             ),
+                  //             SizedBox(
+                  //               width: 55,
+                  //             ),
+                  //             Text(
+                  //               "Others",
+                  //               style: TextStyle(
+                  //                 fontSize: 20,
+                  //               ),
+                  //             ),
+                  //           ],
+                  //         ),
+                  //         const Icon(
+                  //           Icons.arrow_forward_ios_sharp,
+                  //           color: Colors.blue,
+                  //         )
+                  //       ],
+                  //     ),
+                  //   ),
+                  //   const Divider(
+                  //     color: Colors.white60,
+                  //     height: 10,
+                  //   ),
+                  //   SizedBox(
+                  //     height: 50,
+                  //   )

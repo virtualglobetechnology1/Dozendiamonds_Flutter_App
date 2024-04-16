@@ -7,8 +7,6 @@ import '../../ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dar
 import '../../ZI_search/stateManagement/dataProvider.dart';
 import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
 import '../../ZI_search/stateManagement/socketProvider.dart';
-import '../../ZZZZY_tradingMainPage/stateManagement/global_state_provider.dart';
-import '../../login/screens/login_page.dart';
 import 'dart:io';
 
 const appTextStyle =
@@ -54,7 +52,6 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: SocketProvider()),
         ChangeNotifierProvider.value(value: CustomHomeAppBarProvider()),
         ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
-        ChangeNotifierProvider.value(value: GLobalStateProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

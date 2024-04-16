@@ -37,11 +37,19 @@ class CustomHomeAppBarProvider extends ChangeNotifier {
   GetUserAccountDetailsResponse? get getUserAccountDetails =>
       _getUserAccountDetails;
 
-  void fetchUserAccountDetails() {
-    _accountInfoBarRestApiService.getUserAccountDetails().then((value) {
-      _getUserAccountDetails = value;
+  Future<bool> fetchUserAccountDetails() async {
+    try {
+      _getUserAccountDetails =
+          await _accountInfoBarRestApiService.getUserAccountDetails();
       notifyListeners();
-    });
+      if (_getUserAccountDetails!.status!) {
+        return true;
+      } else {
+        throw ArgumentError();
+      }
+    } catch (e) {
+      rethrow;
+    }
   }
 
   void getAppDetails() {}

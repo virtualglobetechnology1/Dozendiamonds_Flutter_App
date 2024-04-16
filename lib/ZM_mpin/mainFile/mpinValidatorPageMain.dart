@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/AA_positions/screens/position_tab.dart';
 import 'package:dozen_diamond/ZM_mpin/screens/mpin_validator_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -9,7 +8,6 @@ import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
 import '../../ZI_search/stateManagement/dataProvider.dart';
 import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
 import '../../ZI_search/stateManagement/socketProvider.dart';
-import '../../ZZZZY_tradingMainPage/stateManagement/global_state_provider.dart';
 
 const appTextStyle =
     TextStyle(color: Colors.white, fontFamily: "Roboto_Condensed");
@@ -53,7 +51,6 @@ class _LoginMainState extends State<LoginMain> {
         ChangeNotifierProvider.value(value: BuySellProvider()),
         ChangeNotifierProvider.value(value: SocketProvider()),
         ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
-        ChangeNotifierProvider.value(value: GLobalStateProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
