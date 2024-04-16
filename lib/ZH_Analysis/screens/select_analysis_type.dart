@@ -258,7 +258,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
             ),
             CustomHomePageAppBar(
               leadingAction: _triggerDrawer,
-              backButton: true,
+              backButton: false,
             ),
           ],
         ),

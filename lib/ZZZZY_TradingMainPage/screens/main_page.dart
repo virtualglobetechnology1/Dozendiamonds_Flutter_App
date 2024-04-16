@@ -68,7 +68,6 @@ class _MainPageState extends State<MainPage>
     with SingleTickerProviderStateMixin {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
-  GLobalStateProvider? globalStateProvider;
   TradingStatusProvider? _tradingStatusProvider;
   bool singleLadderExist = true;
   bool isError = false;
@@ -126,7 +125,6 @@ class _MainPageState extends State<MainPage>
     _tabController =
         TabController(length: 5, vsync: this, initialIndex: widget.goToIndex);
     selectedTickerSimulation = activeLadderTickers[0];
-    getActiveLadderTickers();
     _tradingStatusProvider =
         Provider.of<TradingStatusProvider>(context, listen: false);
 
@@ -157,12 +155,26 @@ class _MainPageState extends State<MainPage>
   // Future<void> _deActiveAllLadders() async {
   //   await TradeMainRestApiService().deactiveAllLadder().then((res) => {});
   // }
-  void refreshDataAtSimulation() {
-    _ladderProvider!.fetchAllLadder();
-    _tradesProvider!.fetchTrades();
-    _orderProvider!.fetchOrders();
-    _positionProvider!.fetchPositions();
-    _activityProvider!.fetchActivities();
+  Future<void> refreshDataAtSimulation() async {
+    try {
+      if (await _ladderProvider!.fetchAllLadder()) {
+        print("ladder ${DateTime.now()}");
+        if (await _tradesProvider!.fetchTrades()) {
+          print("Trades ${DateTime.now()}");
+          if (await _orderProvider!.fetchOrders()) {
+            print("Orders ${DateTime.now()}");
+            if (await _positionProvider!.fetchPositions()) {
+              print("Positions ${DateTime.now()}");
+              await _activityProvider!.fetchActivities();
+            }
+          }
+        }
+      }
+
+      ;
+    } catch (e) {
+      print("err $e");
+    }
   }
 
   Future<void> getSingleActiveLadderStatus() async {
@@ -1072,27 +1084,39 @@ class _MainPageState extends State<MainPage>
     switch (_tabController.index) {
       case 0:
         {
-          return positionCsvDialog();
+          return Consumer<ThemeProvider>(builder: (context, value, child) {
+            return positionCsvDialog(value.defaultTheme);
+          });
         }
       case 1:
         {
-          return ladderCsvDialog();
+          return Consumer<ThemeProvider>(builder: (context, value, child) {
+            return ladderCsvDialog(value.defaultTheme);
+          });
         }
       case 2:
         {
-          return tradeCsvDialog();
+          return Consumer<ThemeProvider>(builder: (context, value, child) {
+            return tradeCsvDialog(value.defaultTheme);
+          });
         }
       case 3:
         {
-          return orderCsvDialog();
+          return Consumer<ThemeProvider>(builder: (context, value, child) {
+            return orderCsvDialog(value.defaultTheme);
+          });
         }
       case 4:
         {
-          return activityDownloadCsvDialog();
+          return Consumer<ThemeProvider>(builder: (context, value, child) {
+            return activityDownloadCsvDialog(value.defaultTheme);
+          });
         }
       default:
         {
-          return ladderCsvDialog();
+          return Consumer<ThemeProvider>(builder: (context, value, child) {
+            return ladderCsvDialog(value.defaultTheme);
+          });
         }
     }
   }
@@ -1107,9 +1131,7 @@ class _MainPageState extends State<MainPage>
         setState(() {
           _tabController.index = value;
           if (value == 4) {
-            print('Value: $value');
             if (_getLadderDataRequest != null) {
-              print("get ladder data");
               _getLadderDataRequest!();
             }
           }
@@ -1185,7 +1207,11 @@ class _MainPageState extends State<MainPage>
                           children: [
                             downloadCsv,
                             if (_tabController.index == 1)
-                              expandCollapseLadderButton(),
+                              Consumer<ThemeProvider>(
+                                  builder: (context, value, child) {
+                                return expandCollapseLadderButton(
+                                    value.defaultTheme);
+                              }),
                           ],
                         ),
                       ),

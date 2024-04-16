@@ -43,7 +43,6 @@ class CreateLadderProvider extends ChangeNotifier {
 
   set index(int indexBunch) {
     _index = indexBunch;
-    notifyListeners();
   }
 
   StockLadderNameModel get currentStockParameters => _stockAndLadderList[index];

@@ -1052,7 +1052,7 @@ class _SearchPageState extends State<SearchPage> {
                     children: [
                       Consumer<ThemeProvider>(builder: (context, value, child) {
                         return Container(
-                          margin: EdgeInsets.only(left: 20, top: 10),
+                          margin: EdgeInsets.only(left: 7, top: 10),
                           alignment: Alignment.centerLeft,
                           child: Text(
                             'Selected stocks',

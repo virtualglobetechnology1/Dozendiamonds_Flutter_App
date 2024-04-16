@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/services/num_formatting.dart';
 import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
@@ -477,8 +478,10 @@ class _AddFundsState extends State<AddFunds> {
                 ),
               ),
             ),
-            CustomHomePageAppBar(
-              leadingAction: _triggerDrawer,
+            CustomHomeAppBarWithProvider(
+              backButton: false,
+              leadingAction:
+                  _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
             ),
           ],
         );
