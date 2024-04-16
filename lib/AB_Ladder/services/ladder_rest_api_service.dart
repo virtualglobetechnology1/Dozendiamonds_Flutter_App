@@ -5,6 +5,7 @@ import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/functions/http_api_helpers.dart';
 import '../models/create_ladder_request.dart';
 import '../models/create_ladder_response.dart';
 import '../models/delete_ladder_request.dart';
@@ -39,7 +40,6 @@ class LadderRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        print("justiceleagjue${response.body}");
         if (response.statusCode != 204) {
           throw Exception(appModule.dataStrings.genericError);
         }
@@ -66,7 +66,7 @@ class LadderRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        if (response.statusCode == 200) {
+        if (httpStatusChecker(response.statusCode)) {
           return UpdateLadderResponse().fromJson(jsonDecode(response.body));
         } else if (response.statusCode == 400) {
           return UpdateLadderResponse().fromJson(jsonDecode(response.body));
@@ -123,7 +123,7 @@ class LadderRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        if (response.statusCode == 200) {
+        if (httpStatusChecker(response.statusCode)) {
           return UserLadderDownloadCsvResponse()
               .fromJson(jsonDecode(response.body));
         }
@@ -168,7 +168,7 @@ class LadderRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        if (response.statusCode == 200) {
+        if (httpStatusChecker(response.statusCode)) {
           return GetLadderResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
@@ -190,9 +190,6 @@ class LadderRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        print(response.statusCode);
-        print("get position by id: ${response.statusCode}");
-        print("get position by id: ${response.body}");
         if (response.statusCode == 200) {
           return GetPositionByIdResponse().fromJson(jsonDecode(response.body));
         } else if (response.statusCode == 400) {

@@ -1,14 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
 import 'dart:io';
 
-import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
-import '../../ZI_search/stateManagement/dataProvider.dart';
-import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
-import '../../ZI_search/stateManagement/socketProvider.dart';
-import '../../ZZZZY_tradingMainPage/screens/main_page.dart';
-import '../../ZZZZY_tradingMainPage/stateManagement/global_state_provider.dart';
 import '../screens/signup_page.dart';
 
 const appTextStyle =

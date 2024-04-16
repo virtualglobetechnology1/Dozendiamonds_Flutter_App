@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart';
@@ -31,14 +33,21 @@ class PositionRestApiService {
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (response.statusCode == 200) {
+        }).timeout(
+          ApiConstant.timeoutDuration,
+          onTimeout: () {
+            throw HttpApiException(
+              errorCode: 408,
+            );
+          },
+        );
+        if (httpStatusChecker(response.statusCode)) {
           return GetAllPositionResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
@@ -55,14 +64,22 @@ class PositionRestApiService {
         var response = await http.post(url, body: payload, headers: {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (response.statusCode == 200) {
+        }).timeout(
+          ApiConstant.timeoutDuration,
+          onTimeout: () {
+            throw HttpApiException(
+              errorCode: 408,
+            );
+          },
+        );
+        ;
+        if (httpStatusChecker(response.statusCode)) {
           return ClosePositionResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
@@ -77,17 +94,23 @@ class PositionRestApiService {
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        print("user position download csv: ${response.statusCode}");
-        print("user position download csv: ${response.body}");
-        if (response.statusCode == 200) {
+        }).timeout(
+          ApiConstant.timeoutDuration,
+          onTimeout: () {
+            throw HttpApiException(
+              errorCode: 408,
+            );
+          },
+        );
+        ;
+        if (httpStatusChecker(response.statusCode)) {
           return UserPositionDownloadCsvResponse()
               .fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 }

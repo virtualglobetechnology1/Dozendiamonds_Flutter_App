@@ -1,6 +1,19 @@
+import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
+import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
+import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
+import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
+import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
+import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
+import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/Splash_Screen/Screen/splashScreen.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/ZI_Search/stateManagement/dataProvider.dart';
+import 'package:dozen_diamond/ZI_Search/stateManagement/selected_stock_socket_provider.dart';
+import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/ZZZZ_main/services/main_file_services.dart';
+import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
 import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
@@ -8,13 +21,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
-import '../../ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
-import '../../ZI_search/stateManagement/dataProvider.dart';
-import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
-import '../../ZI_search/stateManagement/socketProvider.dart';
-import '../../ZZZZY_tradingMainPage/stateManagement/global_state_provider.dart';
-import '../../createLadder/stateManagement/create_ladder_provider.dart';
 import '../../global/services/stock_price_listener.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
@@ -84,9 +90,15 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: SocketProvider()),
         ChangeNotifierProvider.value(value: CustomHomeAppBarProvider()),
         ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
-        ChangeNotifierProvider.value(value: GLobalStateProvider()),
         ChangeNotifierProvider.value(value: CreateLadderProvider()),
         ChangeNotifierProvider.value(value: StockPriceListener()),
+        ChangeNotifierProvider.value(value: PositionProvider()),
+        ChangeNotifierProvider.value(value: LadderProvider()),
+        ChangeNotifierProvider.value(value: TradesProvider()),
+        ChangeNotifierProvider.value(value: OrderProvider()),
+        ChangeNotifierProvider.value(value: ActivityProvider()),
+        ChangeNotifierProvider.value(value: TradeMainProvider()),
+        ChangeNotifierProvider.value(value: FundsProvider()),
         ChangeNotifierProvider.value(value: TradingStatusProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {

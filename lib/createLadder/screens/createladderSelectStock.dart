@@ -327,6 +327,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 child: TextField(
                   controller: stockLadderProvData.clpInitialPurchasePrice,
                   style: normalHead,
+                  decoration: InputDecoration(border: InputBorder.none),
                   // overflow: TextOverflow.ellipsis,
                 ),
               ),

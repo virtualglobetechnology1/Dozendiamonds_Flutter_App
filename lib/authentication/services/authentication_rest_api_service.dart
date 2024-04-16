@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../global/constants/api_constants.dart';
@@ -23,7 +24,7 @@ class AuthenticationRestApiService {
           "Content-Type": "application/json",
         },
       );
-      if (response.statusCode == 200) {
+      if (httpStatusChecker(response.statusCode)) {
         dynamic apiResponse = jsonDecode(response.body);
         if (apiResponse["status"] == true) {
           accessToken = apiResponse["token"];
@@ -31,7 +32,7 @@ class AuthenticationRestApiService {
       }
       return accessToken;
     } catch (e) {
-      return "";
+      throw e;
     }
   }
 

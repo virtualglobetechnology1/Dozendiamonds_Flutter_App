@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/ZB_accountInfoBar/services/account_info_bar_rest_api_service.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -37,11 +38,19 @@ class CustomHomeAppBarProvider extends ChangeNotifier {
   GetUserAccountDetailsResponse? get getUserAccountDetails =>
       _getUserAccountDetails;
 
-  void fetchUserAccountDetails() {
-    _accountInfoBarRestApiService.getUserAccountDetails().then((value) {
-      _getUserAccountDetails = value;
+  Future<bool> fetchUserAccountDetails() async {
+    try {
+      _getUserAccountDetails =
+          await _accountInfoBarRestApiService.getUserAccountDetails();
       notifyListeners();
-    });
+      if (_getUserAccountDetails!.status!) {
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      rethrow;
+    }
   }
 
   void getAppDetails() {}
