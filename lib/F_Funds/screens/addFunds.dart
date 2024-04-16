@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/global/widgets/info_alert_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -267,7 +268,7 @@ class _AddFundsState extends State<AddFunds> {
         builder: (context) => BottomNavigationbar(
           enableBackButton: false,
           enableMenuButton: true,
-          switchIndex: 2,
+          switchIndex: 0,
         ),
       ));
     });
@@ -393,13 +394,36 @@ class _AddFundsState extends State<AddFunds> {
                           child: Column(
                             children: [
                               Row(
+                                // mainAxisSize: MainAxisSize.min,
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    "Total Cash Available ",
-                                    style: TextStyle(
-                                        color: Colors.white, fontSize: 18),
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        "Total Paper Cash Available ",
+                                        style: TextStyle(
+                                            color: Colors.white, fontSize: 18),
+                                      ),
+                                      IconButton(
+                                          onPressed: () {
+                                            showDialog(
+                                              context: context,
+                                              builder: (context) {
+                                                return InfoAlertDialog()
+                                                    .infoAlertDialog(
+                                                        context,
+                                                        "About Paper Cash",
+                                                        "Paper Cash is not a real cash that you can withdraw to your bank account. Rather it is a demo cash for you to understand the trading process.");
+                                              },
+                                            );
+                                          },
+                                          icon: Icon(
+                                            Icons.info_outline,
+                                            size: 15,
+                                          ))
+                                    ],
                                   ),
                                   _accountDetailLoading || accountDetail == null
                                       ? CircularProgressIndicator(
