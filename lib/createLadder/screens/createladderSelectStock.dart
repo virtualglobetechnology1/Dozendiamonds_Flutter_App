@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:dozen_diamond/createLadder/models/copy_ladder_request.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_model.dart';
@@ -132,10 +133,14 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 ),
                 symSecurityCode: stockAndLadderData.symSecurityCode);
           }).toList();
+
+          stateProvider!.addListOfStocksAndLadders(stocksLaddersList);
+          stateProvider!.listenLtpOfStock(context);
+        } else {
+          // navigateToSearchPage(context);
+          Navigator.pop(context);
         }
 
-        stateProvider!.addListOfStocksAndLadders(stocksLaddersList);
-        stateProvider!.listenLtpOfStock(context);
         // updateState();
       } else {
         print("Error: ${value.msg}");
@@ -248,6 +253,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               side: BorderSide(color: Colors.white),
               borderRadius: BorderRadius.circular(16.0),
             ),
+            titlePadding: EdgeInsets.only(top: 0.5),
             title: Row(
               children: [
                 IconButton(
@@ -267,8 +273,23 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     );
   }
 
-  Widget stockAndLadderBuilder(StockLadderNameModel stockLadderProvData,
-      int valueIndex, int stockListIndex) {
+//these function navigates to the SearchPage, it is used and called when there are no StockAndLadderList data available.
+  void navigateToSearchPage(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (context) {
+        return SearchPage(
+          updateIndex: () {},
+          refreshProviderState: true,
+        );
+      },
+    ));
+  }
+
+  Widget stockAndLadderBuilder(
+      List<StockLadderNameModel> listofData,
+      StockLadderNameModel stockLadderProvData,
+      int valueIndex,
+      int stockListIndex) {
     // if (stockLadderProvData.stockLadders!.length > 0) {
     //   stockLadderProvData.stockLadders?[0].copyCheckbox = true;
     // }
@@ -314,9 +335,11 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               // ),
               Expanded(
                 child: IconButton(
-                  onPressed: () {
-                    _deleteUserStockFromCreationStockList(
+                  onPressed: () async {
+                    await _deleteUserStockFromCreationStockList(
                         stockLadderProvData.clpId);
+
+                    // After the deletion is complete, check if the list is empty
                   },
                   icon: Icon(
                     Icons.remove_circle_outline,
@@ -484,6 +507,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                                           value.stockAndLadderList.length;
                                       stockListIndex++)
                                     stockAndLadderBuilder(
+                                        value.stockAndLadderList,
                                         value
                                             .stockAndLadderList[stockListIndex],
                                         value.index,
