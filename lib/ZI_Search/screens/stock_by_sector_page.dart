@@ -2,6 +2,7 @@ import 'package:dozen_diamond/Reusableconstantservices/notknown/helper.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZI_Search/models/get_bse_stock_name_by_sector_request.dart';
+import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
 import 'package:dozen_diamond/login/constants/loginStyleConstants.dart';
 
