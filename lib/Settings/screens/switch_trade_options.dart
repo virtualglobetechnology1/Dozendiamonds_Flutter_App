@@ -3,6 +3,7 @@ import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 class SwitchTradesOptions extends StatefulWidget {
@@ -131,25 +132,28 @@ class _SwitchTradesOptionsState extends State<SwitchTradesOptions> {
                                   Switch(
                                     value: value.realMarketValue ?? false,
                                     onChanged: (value1) => {
-                                      if (value1)
-                                        {
-                                          showDialog(
-                                            context: context,
-                                            builder: (context) {
-                                              return showConfirmationDialog(
-                                                  0, "Real Time Trading");
-                                            },
-                                          ),
-                                        }
-                                      else
-                                        {
-                                          showDialog(
-                                              context: context,
-                                              builder: (context) {
-                                                return showWarningDialog(
-                                                    "Real Time Trading");
-                                              })
-                                        },
+                                      Fluttertoast.showToast(
+                                          msg:
+                                              "Real Market trading is currently locked")
+                                      // if (value1)
+                                      //   {
+                                      //     showDialog(
+                                      //       context: context,
+                                      //       builder: (context) {
+                                      //         return showConfirmationDialog(
+                                      //             0, "Real Time Trading");
+                                      //       },
+                                      //     ),
+                                      //   }
+                                      // else
+                                      //   {
+                                      //     showDialog(
+                                      //         context: context,
+                                      //         builder: (context) {
+                                      //           return showWarningDialog(
+                                      //               "Real Time Trading");
+                                      //         })
+                                      //   },
                                     },
                                     activeColor: Colors.blue,
                                   ),
