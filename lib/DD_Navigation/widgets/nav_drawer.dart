@@ -8,7 +8,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../settings/screens/settings_page.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 
@@ -140,10 +139,10 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                 ),
                 if (showAccountOption) ...[
-                  Divider(
-                    color: Colors.white70,
-                    height: 1,
-                  ),
+                  // Divider(
+                  //   color: Colors.white70,
+                  //   height: 1,
+                  // ),
                   Container(
                     decoration: BoxDecoration(
                       color: value.defaultTheme
@@ -198,10 +197,10 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       ),
                     ),
                   ),
-                  Divider(
-                    color: Colors.white70,
-                    height: 1,
-                  ),
+                  // Divider(
+                  //   color: Colors.white70,
+                  //   height: 1,
+                  // ),
                   Container(
                     decoration: BoxDecoration(
                       color: value.defaultTheme

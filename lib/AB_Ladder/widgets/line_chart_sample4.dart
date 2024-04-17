@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
+import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -142,7 +142,6 @@ class _LineChartSample4State extends State<LineChartSample4> {
       _historicalData.add(temp1);
       yAxisLabels[i + 1] = widget.historicalData[i]["date"].toString();
     }
-    print("musaibrah:$yAxisLabels");
 
     final maximumHistoricalValue = _historicalData.reduce(max);
     final manimumHistoricalValue = _historicalData.reduce(min);
