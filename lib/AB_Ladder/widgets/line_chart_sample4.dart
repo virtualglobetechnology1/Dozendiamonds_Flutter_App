@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
+import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
