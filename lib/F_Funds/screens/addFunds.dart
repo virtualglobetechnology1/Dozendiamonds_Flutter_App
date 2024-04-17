@@ -45,6 +45,13 @@ class _AddFundsState extends State<AddFunds> {
     _fundsProvider = Provider.of<FundsProvider>(context, listen: false);
     _fundsProvider!.getAccountDetail();
     _paperAmountFocus.addListener(_handlePaperAmountFocus);
+    paperFundsAmount.addListener(_updateButtonState);
+  }
+
+  void _updateButtonState() {
+    setState(() {
+      // Update button state based on the text field value
+    });
   }
 
   void _handlePaperAmountFocus() {
@@ -446,15 +453,28 @@ class _AddFundsState extends State<AddFunds> {
                               style: TextStyle(
                                   fontSize: 17, fontWeight: FontWeight.w500),
                             ),
-                            onPressed: () {
-                              if (paperFundsAmount.text != "" &&
-                                  paperFundsAmount.text.isNotEmpty &&
-                                  _paperAmount.currentState!.validate()) {
-                                addPaperFunds();
-                              }
-                            },
-                            style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.green),
+                            onPressed: paperFundsAmount.text == "" &&
+                                    paperFundsAmount.text.isEmpty
+                                ? null
+                                : () {
+                                    if (paperFundsAmount.text != "" &&
+                                        paperFundsAmount.text.isNotEmpty &&
+                                        _paperAmount.currentState!.validate()) {
+                                      addPaperFunds();
+                                    }
+                                  },
+                            style: ButtonStyle(
+                              backgroundColor:
+                                  MaterialStateProperty.resolveWith<Color>(
+                                (Set<MaterialState> states) {
+                                  if (states.contains(MaterialState.disabled)) {
+                                    return Colors
+                                        .grey; // Color for disabled state
+                                  }
+                                  return Colors.green; // Default color
+                                },
+                              ),
+                            ),
                           ),
                         )),
                         const SizedBox(
