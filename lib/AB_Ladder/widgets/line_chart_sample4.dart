@@ -142,7 +142,6 @@ class _LineChartSample4State extends State<LineChartSample4> {
       _historicalData.add(temp1);
       yAxisLabels[i + 1] = widget.historicalData[i]["date"].toString();
     }
-    print("musaibrah:$yAxisLabels");
 
     final maximumHistoricalValue = _historicalData.reduce(max);
     final manimumHistoricalValue = _historicalData.reduce(min);
