@@ -254,7 +254,7 @@ class _MainPageState extends State<MainPage>
                           Navigator.of(context).pop();
                         },
                         child: const Text(
-                          "Ok",
+                          "Go Back",
                           style: TextStyle(color: Colors.white, fontSize: 16),
                         ),
                       ),
@@ -789,12 +789,9 @@ class _MainPageState extends State<MainPage>
                                       style: ButtonStyle(
                                           backgroundColor:
                                               MaterialStatePropertyAll(
-                                                  Colors.red)),
+                                                  Colors.purple)),
                                       onPressed: () {
-                                        tradingStatusDialog(
-                                            "Do You want to Deactive all the ladders",
-                                            "Deactive all Ladders",
-                                            true);
+                                        activateAllLadderDialog(context, true);
                                       },
                                       child: Text("Deactivate All the Ladders",
                                           style: TextStyle(fontSize: 12)))
@@ -833,10 +830,7 @@ class _MainPageState extends State<MainPage>
                                               MaterialStatePropertyAll(
                                                   Colors.purple)),
                                       onPressed: () {
-                                        tradingStatusDialog(
-                                            "Do You want to Activate all the ladders",
-                                            "Activate all Ladders",
-                                            false);
+                                        activateAllLadderDialog(context, false);
                                         _tradeMainProvider!
                                             .fetchTradingStatus();
                                       },
@@ -1249,12 +1243,10 @@ class _MainPageState extends State<MainPage>
                                         style: ButtonStyle(
                                             backgroundColor:
                                                 MaterialStatePropertyAll(
-                                                    Colors.red)),
+                                                    Colors.purple)),
                                         onPressed: () {
-                                          tradingStatusDialog(
-                                              "Do You want to Deactive all the ladders",
-                                              "Deactive all Ladders",
-                                              true);
+                                          activateAllLadderDialog(
+                                              context, true);
                                         },
                                         child: Text(
                                             "Deactivate All the Ladders",
@@ -1265,10 +1257,8 @@ class _MainPageState extends State<MainPage>
                                                 MaterialStatePropertyAll(
                                                     Colors.green)),
                                         onPressed: () {
-                                          tradingStatusDialog(
-                                              "Do You want to Activate all the ladders",
-                                              "Activate all Ladders",
-                                              false);
+                                          activateAllLadderDialog(
+                                              context, false);
                                           _tradeMainProvider!
                                               .fetchTradingStatus();
                                         },
