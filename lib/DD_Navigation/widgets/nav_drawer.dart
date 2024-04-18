@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:dozen_diamond/About/screens/about_page.dart';
+import 'package:dozen_diamond/ZZZZ_about/screens/about_page.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
