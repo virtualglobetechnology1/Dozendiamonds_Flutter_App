@@ -115,6 +115,7 @@ class _PositionsTabState extends State<PositionsTab> {
   }
 
   Widget positionUI({required Data position, required int index}) {
+    int newIndex = index + 1;
     double? totalPL = double.parse(position.posTtlPL ?? "0.0");
     if (_tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
         _tradeMainProvider!.selectedTickerForSimulation ==
@@ -140,6 +141,8 @@ class _PositionsTabState extends State<PositionsTab> {
             children: [
               Row(
                 children: [
+                  Text("$newIndex"),
+                  const SizedBox(width: 5),
                   Expanded(
                     flex: 2,
                     child: Column(

@@ -205,7 +205,7 @@ class _OrdersTabState extends State<OrdersTab> {
                 orderData.opoSellStockName)) {
       return InkWell(
         onTap: () {
-          orderState.toggleOrderActionBtnVisibilityAtIndex = i;
+          orderState.toggleOrderActionBtnVisibilityAtIndex = i - 1;
         },
         child: Container(
           padding: const EdgeInsets.only(left: 0, right: 0, bottom: 10, top: 0),
@@ -221,6 +221,8 @@ class _OrdersTabState extends State<OrdersTab> {
             children: [
               Row(
                 children: [
+                  Text("$i"),
+                  SizedBox(width: 5),
                   Expanded(
                     flex: 2,
                     child: Column(
@@ -308,7 +310,7 @@ class _OrdersTabState extends State<OrdersTab> {
                 ],
               ),
               Visibility(
-                visible: orderState.orderActionVisible[i],
+                visible: orderState.orderActionVisible[i - 1],
                 child: Row(
                   children: [
                     Expanded(
@@ -382,7 +384,7 @@ class _OrdersTabState extends State<OrdersTab> {
                           ),
                           onPressed: () {
                             orderState.toggleOrderActionBtnVisibilityAtIndex =
-                                i;
+                                i - 1;
 
                             int? quantity;
                             String? stockName;
@@ -439,7 +441,7 @@ class _OrdersTabState extends State<OrdersTab> {
                   itemBuilder: (context, index) {
                     return orderUI(
                       orderData: state.orders!.data![index],
-                      i: index,
+                      i: index + 1,
                       orderState: state,
                     );
                   },

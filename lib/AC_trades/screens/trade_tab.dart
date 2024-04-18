@@ -331,7 +331,7 @@ class _TradesTabState extends State<TradesTab> {
       return InkWell(
         splashColor: Colors.transparent,
         onTap: () {
-          tradeState.toggleTradeActionBtnVisibilityAtIndex = i;
+          tradeState.toggleTradeActionBtnVisibilityAtIndex = i - 1;
         },
         child: Container(
           margin: const EdgeInsets.only(left: 20, bottom: 0, top: 5, right: 20),
@@ -348,9 +348,13 @@ class _TradesTabState extends State<TradesTab> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
+                // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                // crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Center(child: Text("$i")),
+                  SizedBox(
+                    width: 5,
+                  ),
                   Expanded(
                     flex: 3,
                     child: Column(
@@ -519,7 +523,7 @@ class _TradesTabState extends State<TradesTab> {
               //   height: 5,
               // ),
               Visibility(
-                visible: tradeState.tradeActionVisible[i],
+                visible: tradeState.tradeActionVisible[i - 1],
                 child: Row(
                   children: [
                     // Expanded(
@@ -645,7 +649,7 @@ class _TradesTabState extends State<TradesTab> {
                   itemBuilder: (context, index) {
                     return tradesUi(
                       tradeData: state.trades!.data![index],
-                      i: index,
+                      i: index + 1,
                       tradeState: state,
                     );
                   },

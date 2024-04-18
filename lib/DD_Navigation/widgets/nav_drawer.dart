@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:dozen_diamond/ZZZZ_about/screens/about_page.dart';
+import 'package:dozen_diamond/ZZZZ_installApp/screens/install_app_page.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
@@ -385,16 +385,9 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                   child: ListTile(
                     onTap: () {
-                      if (kIsWeb) {
-                        Navigator.of(context).push(MaterialPageRoute(
-                          builder: (context) {
-                            return AboutPage();
-                          },
-                        ));
-                      } else {
-                        Fluttertoast.showToast(
-                            msg: "This feature will unlock soon");
-                      }
+                      Fluttertoast.showToast(
+                          msg: "This feature will unlock soon");
+
                       // Fluttertoast.showToast(
                       //     msg: "This feature will unlock soon");
                     },
@@ -409,6 +402,42 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     ),
                   ),
                 ),
+                kIsWeb
+                    ? Container(
+                        decoration: BoxDecoration(
+                          color: value.defaultTheme
+                              ? Colors.white54
+                              : Color(0xFF15181F),
+                        ),
+                        child: ListTile(
+                          onTap: () {
+                            if (kIsWeb) {
+                              Navigator.of(context).push(MaterialPageRoute(
+                                builder: (context) {
+                                  return InstallAppPage();
+                                },
+                              ));
+                            } else {
+                              Fluttertoast.showToast(
+                                  msg: "This feature will unlock soon");
+                            }
+                            // Fluttertoast.showToast(
+                            //     msg: "This feature will unlock soon");
+                          },
+                          leading: Icon(
+                            Icons.install_mobile,
+                            size: 25,
+                            color: value.defaultTheme
+                                ? Colors.black
+                                : Colors.white70,
+                          ),
+                          title: const Text(
+                            'Install the App',
+                            style: TextStyle(fontSize: 15),
+                          ),
+                        ),
+                      )
+                    : SizedBox(),
                 Container(
                   decoration: BoxDecoration(
                     color:

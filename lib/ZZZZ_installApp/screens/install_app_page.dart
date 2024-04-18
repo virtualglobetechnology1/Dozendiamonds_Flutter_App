@@ -2,16 +2,17 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class AboutPage extends StatefulWidget {
-  const AboutPage({super.key});
+class InstallAppPage extends StatefulWidget {
+  const InstallAppPage({super.key});
 
   @override
-  State<AboutPage> createState() => _AboutPageState();
+  State<InstallAppPage> createState() => _InstallAppPageState();
 }
 
-class _AboutPageState extends State<AboutPage> {
+class _InstallAppPageState extends State<InstallAppPage> {
   _launchURL() async {
-    const url = '/build/app_release.apk'; // Replace with your URL
+    const url =
+        'https://uatddweb.virtualglobetechnology.com/build/app-release.apk'; // Replace with your URL
     if (await canLaunchUrl(Uri.parse(url))) {
       await launchUrl(Uri.parse(url));
     } else {
@@ -33,8 +34,8 @@ class _AboutPageState extends State<AboutPage> {
                 Column(
                   children: [
                     Center(
-                        child:
-                            Text("About Page", style: TextStyle(fontSize: 20))),
+                        child: Text("Install the App",
+                            style: TextStyle(fontSize: 20))),
                     SizedBox(
                       height: 20,
                     ),
@@ -43,19 +44,7 @@ class _AboutPageState extends State<AboutPage> {
                         children: [
                           TextSpan(
                             text:
-                                "About page is a temporary page made by the developers. The idea behind creating this page was for users who are running the app on web can ",
-                          ),
-                          TextSpan(
-                            text: "Install the App Via Below link ",
-                            style: TextStyle(
-                              color: Colors
-                                  .blue.shade300, // Color for the specific part
-                              fontWeight: FontWeight
-                                  .bold, // You can apply other styles as well
-                            ),
-                          ),
-                          TextSpan(
-                            text: "or",
+                                "These page is a temporary page made by the developers. The idea behind creating this page was for users who are running the app on web can Install the App Via Below button or ",
                           ),
                           TextSpan(
                             children: [
