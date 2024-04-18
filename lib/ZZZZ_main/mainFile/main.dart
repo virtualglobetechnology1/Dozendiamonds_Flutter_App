@@ -18,6 +18,7 @@ import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
 import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -48,7 +49,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   //<--------starts here ------->
-  if (Platform.isAndroid) {
+  if (!kIsWeb) {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
