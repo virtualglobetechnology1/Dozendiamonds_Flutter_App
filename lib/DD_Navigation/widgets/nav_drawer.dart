@@ -1,4 +1,8 @@
+import 'dart:io';
+
+import 'package:dozen_diamond/About/screens/about_page.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 
 import '../../reusableConstantServices/notknown/helper.dart';
@@ -381,17 +385,18 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                   child: ListTile(
                     onTap: () {
-                      // Navigator.of(context).pop();
-                      // Navigator.of(context).push(MaterialPageRoute(
-                      //   builder: (context) {
-                      //     return SupportAppPage(
-                      //       updateIndex: widget.updateIndex,
-                      //       title: 'About',
-                      //     );
-                      //   },
-                      // ));
-                      Fluttertoast.showToast(
-                          msg: "This feature will unlock soon");
+                      if (kIsWeb) {
+                        Navigator.of(context).push(MaterialPageRoute(
+                          builder: (context) {
+                            return AboutPage();
+                          },
+                        ));
+                      } else {
+                        Fluttertoast.showToast(
+                            msg: "This feature will unlock soon");
+                      }
+                      // Fluttertoast.showToast(
+                      //     msg: "This feature will unlock soon");
                     },
                     leading: Image.asset(
                       "lib/global/assets/icons/ic_about.png",
