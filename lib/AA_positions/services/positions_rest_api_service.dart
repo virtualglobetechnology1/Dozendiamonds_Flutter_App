@@ -41,7 +41,8 @@ class PositionRestApiService {
             );
           },
         );
-        if (httpStatusChecker(response.statusCode)) {
+        // http.Response response = http.Response('', 502);
+        if (httpStatusChecker(response)) {
           return GetAllPositionResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
@@ -73,7 +74,7 @@ class PositionRestApiService {
           },
         );
         ;
-        if (httpStatusChecker(response.statusCode)) {
+        if (httpStatusChecker(response)) {
           return ClosePositionResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
@@ -103,7 +104,7 @@ class PositionRestApiService {
           },
         );
         ;
-        if (httpStatusChecker(response.statusCode)) {
+        if (httpStatusChecker(response)) {
           return UserPositionDownloadCsvResponse()
               .fromJson(jsonDecode(response.body));
         }

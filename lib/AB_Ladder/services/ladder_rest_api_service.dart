@@ -66,7 +66,7 @@ class LadderRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        if (httpStatusChecker(response.statusCode)) {
+        if (httpStatusChecker(response)) {
           return UpdateLadderResponse().fromJson(jsonDecode(response.body));
         } else if (response.statusCode == 400) {
           return UpdateLadderResponse().fromJson(jsonDecode(response.body));
@@ -123,7 +123,7 @@ class LadderRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        if (httpStatusChecker(response.statusCode)) {
+        if (httpStatusChecker(response)) {
           return UserLadderDownloadCsvResponse()
               .fromJson(jsonDecode(response.body));
         }
@@ -168,7 +168,7 @@ class LadderRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        if (httpStatusChecker(response.statusCode)) {
+        if (httpStatusChecker(response)) {
           return GetLadderResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);

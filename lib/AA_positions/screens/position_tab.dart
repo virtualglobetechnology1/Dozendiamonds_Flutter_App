@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 
 import '../../AA_positions/models/close_position_request.dart';
@@ -22,7 +23,7 @@ class _PositionsTabState extends State<PositionsTab> {
   bool isError = false;
   GetAllPositionResponse? getAllPositionResponse;
   PositionProvider? _positionProvider;
-
+  ApiStateProvider? _apiStateProvider;
   TradeMainProvider? _tradeMainProvider;
   @override
   void initState() {
@@ -30,8 +31,28 @@ class _PositionsTabState extends State<PositionsTab> {
     _positionProvider ??= Provider.of<PositionProvider>(context, listen: false);
     _tradeMainProvider ??=
         Provider.of<TradeMainProvider>(context, listen: false);
-    _positionProvider!.fetchPositions().catchError((err) {
-      return true;
+    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
+
+    getPosition();
+  }
+
+  void getPosition() {
+    print("In getposition ${_apiStateProvider!.apiCallRetry}");
+    _positionProvider!.fetchPositions().then((value) {
+      if (value) {
+        _apiStateProvider!.resetApiRetry();
+      }
+    }).catchError((err) {
+      Future.delayed(
+          Duration(seconds: _apiStateProvider!.apiCallRetry != 5 ? 5 : 0), () {
+        restApiErrorDialog(
+          context,
+          error: err,
+          // errorAction: ErrorAction.retry,
+          action: getPosition,
+          apiState: _apiStateProvider!,
+        );
+      });
     });
   }
 
