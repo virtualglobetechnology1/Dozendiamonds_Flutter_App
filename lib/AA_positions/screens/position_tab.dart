@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 import 'package:provider/provider.dart';
 
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
@@ -221,15 +222,25 @@ class _PositionsTabState extends State<PositionsTab> {
                         bottom: 5,
                         top: 10,
                       ),
-                      child: Text(
-                        "${position.currentPrice}\nCurrent price",
-                        style: const TextStyle(
-                          fontSize: 18,
-                          color: Colors.white,
-                          fontWeight: FontWeight.normal,
-                        ),
-                        textAlign: TextAlign.end,
-                      ),
+                      child: Provider.of<TradingStatusProvider>(context,
+                                  listen: false)
+                              .simulationTradingValue
+                          ? Text(
+                              "${position.currentPrice}\nSimulated price",
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.normal,
+                              ),
+                              textAlign: TextAlign.end,
+                            )
+                          : Text(
+                              "${position.currentPrice}\nCurrent price",
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.normal,
+                              ),
+                              textAlign: TextAlign.end,
+                            ),
                     ),
                   ),
                 ],

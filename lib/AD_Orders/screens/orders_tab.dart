@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/AD_Orders/models/get_all_stock_order_list_reponse.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 import 'package:provider/provider.dart';
 import '../../AD_orders/screens/modify_orders.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
@@ -291,21 +292,30 @@ class _OrdersTabState extends State<OrdersTab> {
                   ),
                   Expanded(
                     child: Container(
-                      margin: const EdgeInsets.only(
-                        left: 0,
-                        bottom: 5,
-                        top: 10,
-                      ),
-                      child: Text(
-                        "${numToCurrency(double.parse(orderData.currentPrice ?? "0.0"))}\nCurrent price",
-                        style: const TextStyle(
-                          fontSize: 16,
-                          color: Colors.white,
-                          fontWeight: FontWeight.normal,
+                        margin: const EdgeInsets.only(
+                          left: 0,
+                          bottom: 5,
+                          top: 10,
                         ),
-                        textAlign: TextAlign.end,
-                      ),
-                    ),
+                        child: Provider.of<TradingStatusProvider>(context,
+                                    listen: false)
+                                .simulationTradingValue
+                            ? Text(
+                                "${numToCurrency(double.parse(orderData.currentPrice ?? "0.0"))}\nSimulated price",
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                                textAlign: TextAlign.end,
+                              )
+                            : Text(
+                                "${numToCurrency(double.parse(orderData.currentPrice ?? "0.0"))}\nCurrent price",
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                                textAlign: TextAlign.end,
+                              )),
                   )
                 ],
               ),

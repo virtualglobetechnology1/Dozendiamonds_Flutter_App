@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 import 'package:provider/provider.dart';
 
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
@@ -503,16 +504,25 @@ class _TradesTabState extends State<TradesTab> {
                             top: 10,
                           ),
                           child: FittedBox(
-                            child: Text(
-                              "${numToCurrency(double.parse(tradeData.stockCurrentPrice ?? "0.0"))}\nCurrent price",
-                              style: const TextStyle(
-                                fontSize: 16,
-                                color: Colors.white,
-                                fontWeight: FontWeight.normal,
-                              ),
-                              textAlign: TextAlign.end,
-                            ),
-                          ),
+                              child: Provider.of<TradingStatusProvider>(context,
+                                          listen: false)
+                                      .simulationTradingValue
+                                  ? Text(
+                                      "${numToCurrency(double.parse(tradeData.stockCurrentPrice ?? "0.0"))}\n Simulated price",
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.normal,
+                                      ),
+                                      textAlign: TextAlign.end,
+                                    )
+                                  : Text(
+                                      "${numToCurrency(double.parse(tradeData.stockCurrentPrice ?? "0.0"))}\n Current price",
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.normal,
+                                      ),
+                                      textAlign: TextAlign.end,
+                                    )),
                         ),
                       ],
                     ),
