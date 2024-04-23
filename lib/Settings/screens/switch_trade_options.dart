@@ -1,7 +1,7 @@
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
-import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
@@ -18,7 +18,7 @@ class _SwitchTradesOptionsState extends State<SwitchTradesOptions> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    Provider.of<TradingStatusProvider>(context, listen: false)
+    Provider.of<TradeMainProvider>(context, listen: false)
         .fetchTradingStatus();
   }
 
@@ -50,7 +50,7 @@ class _SwitchTradesOptionsState extends State<SwitchTradesOptions> {
       title: const Text("Are you sure"),
       content: Text("Are You sure, you want to switch to $message"),
       actions: [
-        Consumer<TradingStatusProvider>(builder: (context, value, child) {
+        Consumer<TradeMainProvider>(builder: (context, value, child) {
           return ElevatedButton(
             child: const Text("Confirm"),
             onPressed: () {
@@ -67,7 +67,7 @@ class _SwitchTradesOptionsState extends State<SwitchTradesOptions> {
                 value.simulationTradingValueWithRealValue = true;
                 value.realMarketValue = false;
               }
-              Provider.of<TradingStatusProvider>(context, listen: false)
+              Provider.of<TradeMainProvider>(context, listen: false)
                   .switchingTradeMode(indexValue);
               Navigator.pop(context);
             },
@@ -105,7 +105,7 @@ class _SwitchTradesOptionsState extends State<SwitchTradesOptions> {
       body: SafeArea(
         child: Stack(
           children: [
-            Consumer<TradingStatusProvider>(builder: (context, value, child) {
+            Consumer<TradeMainProvider>(builder: (context, value, child) {
               if (value.realMarketValue == false &&
                   value.simulationTradingValue &&
                   value.simulationTradingValueWithRealValue) {
@@ -119,7 +119,7 @@ class _SwitchTradesOptionsState extends State<SwitchTradesOptions> {
                         // decoration: BoxDecoration(color: Colors.amber),
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
-                          child: Consumer<TradingStatusProvider>(
+                          child: Consumer<TradeMainProvider>(
                               builder: (context, value, child) {
                             return Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
