@@ -248,7 +248,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                           return BottomNavigationbar(
                             enableBackButton: false,
                             enableMenuButton: true,
-                            switchIndex: 3,
+                            switchIndex: 2,
                             goToIndex: 1,
                           );
                         },
