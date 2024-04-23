@@ -222,7 +222,7 @@ class _PositionsTabState extends State<PositionsTab> {
                         bottom: 5,
                         top: 10,
                       ),
-                      child: Provider.of<TradingStatusProvider>(context,
+                      child: Provider.of<TradeMainProvider>(context,
                                   listen: false)
                               .simulationTradingValue
                           ? Text(

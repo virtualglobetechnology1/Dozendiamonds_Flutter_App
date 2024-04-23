@@ -504,7 +504,7 @@ class _TradesTabState extends State<TradesTab> {
                             top: 10,
                           ),
                           child: FittedBox(
-                              child: Provider.of<TradingStatusProvider>(context,
+                              child: Provider.of<TradeMainProvider>(context,
                                           listen: false)
                                       .simulationTradingValue
                                   ? Text(
