@@ -121,11 +121,13 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset(
-              "lib/global/assets/logos/dozendiamond_logo.jpeg",
-              fit: BoxFit.contain,
-              height: MediaQuery.of(context).size.height * 0.04,
-              width: MediaQuery.of(context).size.width * 0.3,
+            Expanded(
+              child: Image.asset(
+                "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                fit: BoxFit.contain,
+                height: MediaQuery.of(context).size.height * 0.04,
+                width: MediaQuery.of(context).size.width * 0.3,
+              ),
             ),
             SizedBox(
               height: 2,
