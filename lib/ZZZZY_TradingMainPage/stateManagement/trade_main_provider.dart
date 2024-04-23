@@ -79,7 +79,7 @@ class TradeMainProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void fetchTradingStatus() async {
+  Future<void> fetchTradingStatus() async {
     try {
       GetStartTradingResponse? res =
           await TradeMainRestApiService().getTradingStatus();
@@ -92,7 +92,6 @@ class TradeMainProvider extends ChangeNotifier {
       }
       notifyListeners();
     } catch (e) {
-      print("pannn ${e.runtimeType}");
       throw e;
     }
   }

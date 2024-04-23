@@ -63,11 +63,10 @@ class TradeMainRestApiService {
       } else {
         final userId = await _getUserID;
         var url = Uri.parse("$baseUrl$userId/activity/status");
-        // var response = await http.get(url, headers: {
-        //   "Content-Type": "application/json",
-        //   ApiConstant.authorizationHeaderKeyName: accessToken,
-        // });
-        http.Response response = http.Response('', 408);
+        var response = await http.get(url, headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        });
         if (httpStatusChecker(response)) {
           return GetStartTradingResponse().fromJson(json.decode(response.body));
         } else {

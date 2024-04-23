@@ -154,11 +154,11 @@ class _MainPageState extends State<MainPage>
   // Future<void> _deActiveAllLadders() async {
   //   await TradeMainRestApiService().deactiveAllLadder().then((res) => {});
   // }
-  void refreshDataAtSimulation() {
+  Future<void> refreshDataAtSimulation() async {
     _ladderProvider!.fetchAllLadder();
     _tradesProvider!.fetchTrades();
     _orderProvider!.fetchOrders();
-    _positionProvider!.fetchPositions();
+    await _positionProvider!.fetchPositions();
     _activityProvider!.fetchActivities();
   }
 
@@ -496,7 +496,7 @@ class _MainPageState extends State<MainPage>
 
   Future<void> customInitState() async {
     try {
-      _tradeMainProvider!.fetchTradingStatus();
+      await _tradeMainProvider!.fetchTradingStatus();
       bool ladderLoaded = await initialGetLadderData();
       if (ladderLoaded) {
         setState(() {
@@ -507,13 +507,13 @@ class _MainPageState extends State<MainPage>
       if (widget.goT0LadderTab) {
         _onItemTapped(4);
       }
-    } catch (err) {
-      // restApiErrorDialog(
-      //   context,
-      //   error: err,
-      //   errorAction: ErrorAction.closeDialog,
-      //   apiState: _apiStateProvider!,
-      // );
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
     }
   }
 
@@ -760,9 +760,9 @@ class _MainPageState extends State<MainPage>
                           actTradingStatus: false,
                         ),
                       )
-                          .then((res) {
-                        _tradeMainProvider!.fetchTradingStatus();
-                        refreshDataAtSimulation();
+                          .then((res) async {
+                        await _tradeMainProvider!.fetchTradingStatus();
+                        await refreshDataAtSimulation();
                       }).catchError((err) {
                         restApiErrorDialog(
                           context,
