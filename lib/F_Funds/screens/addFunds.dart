@@ -355,8 +355,9 @@ class _AddFundsState extends State<AddFunds> {
                                   Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
+                                      
                                       Text(
-                                        "Total Paper Cash Available ",
+                                        "Paper Cash Available ",
                                         style: TextStyle(
                                             color: Colors.white, fontSize: 18),
                                       ),
@@ -402,85 +403,89 @@ class _AddFundsState extends State<AddFunds> {
                         ),
                       );
                     }),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(
-                          width: 15,
-                        ),
-                        Expanded(
-                          child: Container(
-                            margin: const EdgeInsets.fromLTRB(0, 20, 0, 20),
-                            decoration: BoxDecoration(
-                              color: Colors.transparent.withOpacity(0.2),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Consumer<ThemeProvider>(
-                                builder: (context, value, child) {
-                              return Form(
-                                key: _paperAmount,
-                                child: TextFormField(
-                                  focusNode: _paperAmountFocus,
-                                  maxLength: 10,
-                                  inputFormatters: <TextInputFormatter>[
-                                    FilteringTextInputFormatter.allow(
-                                      RegExp(r'^[0-9,\.]+$'),
-                                    ),
-                                    NumberToCurrencyFormatter()
-                                  ],
-                                  keyboardType: TextInputType.number,
-                                  autovalidateMode:
-                                      AutovalidateMode.onUserInteraction,
-                                  controller: paperFundsAmount,
-                                  validator: enterAmountValid,
-                                  decoration: textFormFieldDecoration(
-                                      "Enter amount", value.defaultTheme),
-                                  style: kBodyText,
-                                ),
-                              );
-                            }),
+                    Container(
+                      margin: EdgeInsets.only(left: 5,right: 5,top: 2),
+                      decoration: BoxDecoration(color: Color.fromARGB(255, 23, 21, 13),border: Border.all(width: 1.5,color: const Color.fromARGB(255, 224, 206, 206)), borderRadius: BorderRadius.circular(10.0)),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(
+                            width: 15,
                           ),
-                        ),
-                        SizedBox(
-                          width: 20,
-                        ),
-                        Expanded(
+                          Expanded(
                             child: Container(
-                          margin: EdgeInsets.symmetric(vertical: 20),
-                          child: ElevatedButton(
-                            child: Text(
-                              "Add paper cash",
-                              style: TextStyle(
-                                  fontSize: 17, fontWeight: FontWeight.w500),
+                              margin: const EdgeInsets.fromLTRB(0, 20, 0, 20),
+                              decoration: BoxDecoration(
+                                color: Colors.transparent.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Consumer<ThemeProvider>(
+                                  builder: (context, value, child) {
+                                return Form(
+                                  key: _paperAmount,
+                                  child: TextFormField(
+                                    focusNode: _paperAmountFocus,
+                                    maxLength: 10,
+                                    inputFormatters: <TextInputFormatter>[
+                                      FilteringTextInputFormatter.allow(
+                                        RegExp(r'^[0-9,\.]+$'),
+                                      ),
+                                      NumberToCurrencyFormatter()
+                                    ],
+                                    keyboardType: TextInputType.number,
+                                    autovalidateMode:
+                                        AutovalidateMode.onUserInteraction,
+                                    controller: paperFundsAmount,
+                                    validator: enterAmountValid,
+                                    decoration: textFormFieldDecoration(
+                                        "Enter amount", value.defaultTheme),
+                                    style: kBodyText,
+                                  ),
+                                );
+                              }),
                             ),
-                            onPressed: paperFundsAmount.text == "" &&
-                                    paperFundsAmount.text.isEmpty
-                                ? null
-                                : () {
-                                    if (paperFundsAmount.text != "" &&
-                                        paperFundsAmount.text.isNotEmpty &&
-                                        _paperAmount.currentState!.validate()) {
-                                      addPaperFunds();
+                          ),
+                          SizedBox(
+                            width: 20,
+                          ),
+                          Expanded(
+                              child: Container(
+                            margin: EdgeInsets.symmetric(vertical: 20),
+                            child: ElevatedButton(
+                              child: Text(
+                                "Add paper cash",
+                                style: TextStyle(
+                                    fontSize: 17, fontWeight: FontWeight.w500),
+                              ),
+                              onPressed: paperFundsAmount.text == "" &&
+                                      paperFundsAmount.text.isEmpty
+                                  ? null
+                                  : () {
+                                      if (paperFundsAmount.text != "" &&
+                                          paperFundsAmount.text.isNotEmpty &&
+                                          _paperAmount.currentState!.validate()) {
+                                        addPaperFunds();
+                                      }
+                                    },
+                              style: ButtonStyle(
+                                backgroundColor:
+                                    MaterialStateProperty.resolveWith<Color>(
+                                  (Set<MaterialState> states) {
+                                    if (states.contains(MaterialState.disabled)) {
+                                      return Colors
+                                          .grey; // Color for disabled state
                                     }
+                                    return Colors.green; // Default color
                                   },
-                            style: ButtonStyle(
-                              backgroundColor:
-                                  MaterialStateProperty.resolveWith<Color>(
-                                (Set<MaterialState> states) {
-                                  if (states.contains(MaterialState.disabled)) {
-                                    return Colors
-                                        .grey; // Color for disabled state
-                                  }
-                                  return Colors.green; // Default color
-                                },
+                                ),
                               ),
                             ),
+                          )),
+                          const SizedBox(
+                            width: 10,
                           ),
-                        )),
-                        const SizedBox(
-                          width: 10,
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     state.isLoading
                         ? Center(
