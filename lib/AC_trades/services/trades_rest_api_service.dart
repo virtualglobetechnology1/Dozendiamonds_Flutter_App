@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart';
@@ -182,14 +183,14 @@ class TradesRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        if (response.statusCode == 200) {
+        if (httpStatusChecker(response)) {
           return UserTradeDownloadCsvResponse()
               .fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 }

@@ -25,6 +25,9 @@ class _PositionsTabState extends State<PositionsTab> {
   PositionProvider? _positionProvider;
   ApiStateProvider? _apiStateProvider;
   TradeMainProvider? _tradeMainProvider;
+  ClosePositionRequest? closePositionReq;
+  String? stockName;
+
   @override
   void initState() {
     super.initState();
@@ -37,27 +40,46 @@ class _PositionsTabState extends State<PositionsTab> {
   }
 
   void getPosition() {
-    print("In getposition ${_apiStateProvider!.apiCallRetry}");
     _positionProvider!.fetchPositions().then((value) {
       if (value) {
         _apiStateProvider!.resetApiRetry();
       }
     }).catchError((err) {
-      Future.delayed(
-          Duration(seconds: _apiStateProvider!.apiCallRetry != 5 ? 5 : 0), () {
-        restApiErrorDialog(
-          context,
-          error: err,
-          // errorAction: ErrorAction.retry,
-          action: getPosition,
-          apiState: _apiStateProvider!,
-        );
-      });
+      restApiErrorDialog(
+        context,
+        error: err,
+        action: getPosition,
+        apiState: _apiStateProvider!,
+      );
     });
   }
 
-  Future<void> closePositionDialog(String? stockName, int? quantity,
-      String? totalReturn, ClosePositionRequest closePositionReq) {
+  void closePositionRequest() async {
+    await PositionRestApiService().closePosition(closePositionReq!).then((res) {
+      if (res.status!) {
+        _apiStateProvider!.resetApiRetry();
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text("$stockName position closed successfully"),
+            ),
+          );
+        }
+        Navigator.pop(context);
+      }
+    }).catchError((err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        action: closePositionRequest,
+        apiState: _apiStateProvider!,
+      );
+    });
+    _positionProvider!.fetchPositions();
+  }
+
+  Future<void> closePositionDialog(String? stock, int? quantity,
+      String? totalReturn, ClosePositionRequest closePositnRequest) {
     return showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -80,22 +102,10 @@ class _PositionsTabState extends State<PositionsTab> {
                   Expanded(
                     child: ElevatedButton(
                         onPressed: () async {
-                          await PositionRestApiService()
-                              .closePosition(closePositionReq)
-                              .then((res) {
-                            if (res.status!) {
-                              if (mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                        "$stockName position closed successfully"),
-                                  ),
-                                );
-                              }
-                              Navigator.pop(context);
-                            }
-                          });
-                          _positionProvider!.fetchPositions();
+                          closePositionReq = closePositnRequest;
+                          stockName = stock;
+                          Navigator.pop(context);
+                          closePositionRequest();
                         },
                         child: Text('Proceed')),
                   ),

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart';
@@ -56,9 +57,7 @@ class OrdersRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        print(
-            "close order status: ${response.statusCode} \n body: ${response.body}");
-        if (response.statusCode == 200) {
+        if (httpStatusChecker(response)) {
           return CloseOrderResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
@@ -80,9 +79,8 @@ class OrdersRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        print("user order download csv: ${response.statusCode}");
-        print("user order download csv: ${response.body}");
-        if (response.statusCode == 200) {
+
+        if (httpStatusChecker(response)) {
           return UserOrderDownloadCsvResponse()
               .fromJson(jsonDecode(response.body));
         }

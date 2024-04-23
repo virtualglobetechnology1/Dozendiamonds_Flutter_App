@@ -7,9 +7,11 @@ import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
 import '../../AB_ladder/services/ladder_rest_api_service.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../AB_ladder/widgets/ladder_csv_confirm_dialog.dart';
 import '../../AD_orders/widgets/order_csv_confirm_dialog.dart';
@@ -73,6 +75,7 @@ class _MainPageState extends State<MainPage>
   ValueNotifier<bool> _toggleController = ValueNotifier<bool>(false);
   bool _toggledOption = false;
 
+  ApiStateProvider? _apiStateProvider;
   VoidCallback? _getLadderDataRequest;
 
   String dropdownvalue = 'Sort by Date';
@@ -117,6 +120,7 @@ class _MainPageState extends State<MainPage>
     _positionProvider = Provider.of<PositionProvider>(context, listen: false);
     _activityProvider = Provider.of<ActivityProvider>(context, listen: false);
     _tradesProvider = Provider.of<TradesProvider>(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
 
     _tradeMainProvider!.getActiveLadderTickers();
     _tabController =
@@ -491,16 +495,25 @@ class _MainPageState extends State<MainPage>
   }
 
   Future<void> customInitState() async {
-    _tradeMainProvider!.fetchTradingStatus();
-    bool ladderLoaded = await initialGetLadderData();
-    if (ladderLoaded) {
-      setState(() {
-        ladderDataNotLoaded = false;
-      });
-    }
-    _onItemTapped(widget.goToIndex);
-    if (widget.goT0LadderTab) {
-      _onItemTapped(4);
+    try {
+      _tradeMainProvider!.fetchTradingStatus();
+      bool ladderLoaded = await initialGetLadderData();
+      if (ladderLoaded) {
+        setState(() {
+          ladderDataNotLoaded = false;
+        });
+      }
+      _onItemTapped(widget.goToIndex);
+      if (widget.goT0LadderTab) {
+        _onItemTapped(4);
+      }
+    } catch (err) {
+      // restApiErrorDialog(
+      //   context,
+      //   error: err,
+      //   errorAction: ErrorAction.closeDialog,
+      //   apiState: _apiStateProvider!,
+      // );
     }
   }
 
@@ -616,6 +629,14 @@ class _MainPageState extends State<MainPage>
                                         textColor: Colors.white,
                                         fontSize: 16.0);
                                   }
+                                }).catchError((err) {
+                                  Navigator.of(context).pop();
+                                  restApiErrorDialog(
+                                    context,
+                                    error: err,
+                                    errorAction: ErrorAction.closeDialog,
+                                    apiState: _apiStateProvider!,
+                                  );
                                 });
                               },
                               child: const Text('Ok'),
@@ -712,7 +733,6 @@ class _MainPageState extends State<MainPage>
   }
 
   Widget startStopTradingBtn() {
-    print('jigar ${_tradeMainProvider?.tradingStatus}');
     return Container(
       margin: const EdgeInsets.only(right: 20),
       child: Align(
@@ -743,6 +763,13 @@ class _MainPageState extends State<MainPage>
                           .then((res) {
                         _tradeMainProvider!.fetchTradingStatus();
                         refreshDataAtSimulation();
+                      }).catchError((err) {
+                        restApiErrorDialog(
+                          context,
+                          error: err,
+                          errorAction: ErrorAction.closeDialog,
+                          apiState: _apiStateProvider!,
+                        );
                       });
                     },
                     child: const Text(
@@ -768,20 +795,26 @@ class _MainPageState extends State<MainPage>
                                   child: Text("Deactivate All the Ladders",
                                       style: TextStyle(fontSize: 12))),
                               ElevatedButton(
-                                onPressed: () {
-                                  _tradeMainProvider?.updateTradingStatus =
-                                      null;
-
-                                  TradeMainRestApiService()
-                                      .startTrading(
-                                    StartTradingRequest(
-                                      actTradingStatus: true,
-                                    ),
-                                  )
-                                      .then((res) {
+                                onPressed: () async {
+                                  try {
+                                    _tradeMainProvider?.updateTradingStatus =
+                                        null;
+                                    await TradeMainRestApiService()
+                                        .startTrading(
+                                      StartTradingRequest(
+                                        actTradingStatus: true,
+                                      ),
+                                    );
                                     _tradeMainProvider!.fetchTradingStatus();
                                     refreshDataAtSimulation();
-                                  });
+                                  } on HttpApiException catch (err) {
+                                    restApiErrorDialog(
+                                      context,
+                                      error: err,
+                                      errorAction: ErrorAction.closeDialog,
+                                      apiState: _apiStateProvider!,
+                                    );
+                                  }
                                 },
                                 child: Text("Start Trading",
                                     textAlign: TextAlign.center),
@@ -839,7 +872,7 @@ class _MainPageState extends State<MainPage>
       onPressed: () {
         showDialog(
             context: context,
-            builder: (context) {
+            builder: (ctx) {
               return PositionCsvConfirmDialog();
             });
       },
@@ -1100,9 +1133,7 @@ class _MainPageState extends State<MainPage>
         setState(() {
           _tabController.index = value;
           if (value == 4) {
-            print('Value: $value');
             if (_getLadderDataRequest != null) {
-              print("get ladder data");
               _getLadderDataRequest!();
             }
           }

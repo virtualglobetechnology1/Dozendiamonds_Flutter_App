@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/inactive_all_ladder_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/is_any_ladder_active_response.dart';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
 import '../../Reusableconstantservices/notknown/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
@@ -61,17 +63,19 @@ class TradeMainRestApiService {
       } else {
         final userId = await _getUserID;
         var url = Uri.parse("$baseUrl$userId/activity/status");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (response.statusCode == 200) {
+        // var response = await http.get(url, headers: {
+        //   "Content-Type": "application/json",
+        //   ApiConstant.authorizationHeaderKeyName: accessToken,
+        // });
+        http.Response response = http.Response('', 408);
+        if (httpStatusChecker(response)) {
           return GetStartTradingResponse().fromJson(json.decode(response.body));
+        } else {
+          throw HttpApiException(errorCode: 404);
         }
-        throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
@@ -114,7 +118,7 @@ class TradeMainRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        if (response.statusCode == 200) {
+        if (httpStatusChecker(response)) {
           return ActivityCsvResponse().fromJson(jsonDecode(response.body));
         }
         throw Exception(appModule.dataStrings.genericError);
@@ -138,8 +142,11 @@ class TradeMainRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        print("tukhomseshhar: ${response.body}");
-        return StartTradingResponse().fromJson(jsonDecode(response.body));
+        if (httpStatusChecker(response)) {
+          return StartTradingResponse().fromJson(jsonDecode(response.body));
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
       }
     } catch (e) {
       rethrow;

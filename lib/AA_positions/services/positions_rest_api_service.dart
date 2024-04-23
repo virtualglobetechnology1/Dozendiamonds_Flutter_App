@@ -41,7 +41,7 @@ class PositionRestApiService {
             );
           },
         );
-        // http.Response response = http.Response('', 502);
+
         if (httpStatusChecker(response)) {
           return GetAllPositionResponse().fromJson(jsonDecode(response.body));
         }
@@ -73,7 +73,6 @@ class PositionRestApiService {
             );
           },
         );
-        ;
         if (httpStatusChecker(response)) {
           return ClosePositionResponse().fromJson(jsonDecode(response.body));
         }
@@ -103,7 +102,7 @@ class PositionRestApiService {
             );
           },
         );
-        ;
+
         if (httpStatusChecker(response)) {
           return UserPositionDownloadCsvResponse()
               .fromJson(jsonDecode(response.body));

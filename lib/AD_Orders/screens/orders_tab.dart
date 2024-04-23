@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../global/services/num_formatting.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../models/close_order_request.dart';
 import '../services/orders_rest_api_service.dart';
 
@@ -24,15 +25,16 @@ class _OrdersTabState extends State<OrdersTab> {
   bool isError = false;
   GetAllStockOrderListResponse? getAllStockOrderListResponse;
   OrderProvider? _orderProvider;
+  ApiStateProvider? _apiStateProvider;
 
   TradeMainProvider? _tradeMainProvider;
   @override
   void initState() {
     super.initState();
 
-    _tradeMainProvider ??=
-        Provider.of<TradeMainProvider>(context, listen: false);
-    _orderProvider ??= Provider.of(context, listen: false);
+    _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+    _orderProvider = Provider.of<OrderProvider>(context, listen: false);
+    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     _orderProvider!.fetchOrders();
   }
 
@@ -129,8 +131,8 @@ class _OrdersTabState extends State<OrdersTab> {
                   ),
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: () async {
-                        await OrdersRestApiService()
+                      onPressed: () {
+                        OrdersRestApiService()
                             .closeOrder(closeOrderReq!)
                             .then((res) {
                           if (res.status!) {
@@ -141,15 +143,16 @@ class _OrdersTabState extends State<OrdersTab> {
                             }
                           }
                           Navigator.pop(context);
+                          _orderProvider!.fetchOrders();
+                        }).catchError((err) {
+                          Navigator.pop(context);
+                          restApiErrorDialog(
+                            context,
+                            error: err,
+                            errorAction: ErrorAction.closeDialog,
+                            apiState: _apiStateProvider!,
+                          );
                         });
-                        Navigator.of(context).pushReplacement(MaterialPageRoute(
-                          builder: (context) => BottomNavigationbar(
-                            enableBackButton: false,
-                            enableMenuButton: true,
-                            switchIndex: 3,
-                            goToIndex: 2,
-                          ),
-                        ));
                       },
                       child: Text('Cancel order'),
                       style: ElevatedButton.styleFrom(

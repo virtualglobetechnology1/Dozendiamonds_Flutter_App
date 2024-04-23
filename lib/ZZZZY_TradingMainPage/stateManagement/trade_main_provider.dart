@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_start_trading_response.dart';
 import 'package:flutter/material.dart';
 
 import '../services/trade_main_rest_api_service.dart';
@@ -78,20 +79,21 @@ class TradeMainProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void fetchTradingStatus() {
+  void fetchTradingStatus() async {
     try {
-      TradeMainRestApiService().getTradingStatus().then((res) {
-        if (res?.status == true) {
-          updateTradingStatus = res?.data?.regTradingStatus;
-          updateSimulationVisibility = res?.data?.regTradingStatus ?? true;
-        } else {
-          updateTradingStatus = res?.data?.regTradingStatus;
-          updateSimulationVisibility = res?.data?.regTradingStatus ?? false;
-        }
-        notifyListeners();
-      });
+      GetStartTradingResponse? res =
+          await TradeMainRestApiService().getTradingStatus();
+      if (res?.status == true) {
+        updateTradingStatus = res?.data?.regTradingStatus;
+        updateSimulationVisibility = res?.data?.regTradingStatus ?? true;
+      } else {
+        updateTradingStatus = res?.data?.regTradingStatus;
+        updateSimulationVisibility = res?.data?.regTradingStatus ?? false;
+      }
+      notifyListeners();
     } catch (e) {
-      print(e);
+      print("pannn ${e.runtimeType}");
+      throw e;
     }
   }
 }

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart';
@@ -123,6 +124,7 @@ class LadderRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
+
         if (httpStatusChecker(response)) {
           return UserLadderDownloadCsvResponse()
               .fromJson(jsonDecode(response.body));
@@ -148,11 +150,16 @@ class LadderRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        return GetUpdatedLadderStatusResponse()
-            .fromJson(jsonDecode(response.body));
+        // http.Response response = http.Response('', 408);
+        if (httpStatusChecker(response)) {
+          return GetUpdatedLadderStatusResponse()
+              .fromJson(jsonDecode(response.body));
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 

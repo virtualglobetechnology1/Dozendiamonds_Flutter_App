@@ -4,6 +4,7 @@ import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:provider/provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../models/get_updated_laddder_status_request.dart';
 // import 'package:dozen_diamond/screens/addFunds.dart';
@@ -39,14 +40,15 @@ class _LadderTabState extends State<LadderTab> {
   bool isError = false;
   LadderProvider? _ladderProvider;
   TradeMainProvider? _tradeMainProvider;
+  ApiStateProvider? _apiStateProvider;
   bool modifyBtnClick = false;
 
   @override
   void initState() {
     super.initState();
-    _ladderProvider ??= Provider.of<LadderProvider>(context, listen: false);
-    _tradeMainProvider ??=
-        Provider.of<TradeMainProvider>(context, listen: false);
+    _ladderProvider = Provider.of<LadderProvider>(context, listen: false);
+    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
+    _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
     _ladderProvider!.fetchAllLadder();
   }
 
@@ -128,8 +130,8 @@ class _LadderTabState extends State<LadderTab> {
                             ),
                           ),
                           TextButton(
-                            onPressed: () async {
-                              await LadderRestApiService()
+                            onPressed: () {
+                              LadderRestApiService()
                                   .getUpdatedLadderStatus(
                                 GetUpdatedLadderStatusRequest(
                                   ladLadderName: ladderInfo.ladName,
@@ -140,19 +142,9 @@ class _LadderTabState extends State<LadderTab> {
                                 ),
                               )
                                   .then((res) {
-                                Navigator.of(context)
-                                    .pushReplacement(MaterialPageRoute(
-                                  builder: (context) {
-                                    return BottomNavigationbar(
-                                      enableBackButton: false,
-                                      enableMenuButton: true,
-                                      switchIndex: 2,
-                                      goToIndex: 1,
-                                    );
-                                  },
-                                ));
                                 if (res?.status == true) {
-                                  // updateLadderData();
+                                  Navigator.pop(context);
+                                  _ladderProvider!.fetchAllLadder();
                                 } else {
                                   if (res?.msg != null) {
                                     showDialog(
@@ -220,6 +212,14 @@ class _LadderTabState extends State<LadderTab> {
                                         context, res?.msg ?? "");
                                   }
                                 }
+                              }).catchError((err) {
+                                Navigator.pop(context);
+                                restApiErrorDialog(
+                                  context,
+                                  error: err,
+                                  errorAction: ErrorAction.closeDialog,
+                                  apiState: _apiStateProvider!,
+                                );
                               });
                             },
                             child: const Text(
@@ -238,14 +238,14 @@ class _LadderTabState extends State<LadderTab> {
         },
       );
     } else {
-      await LadderRestApiService()
+      LadderRestApiService()
           .getPositionById(ladderInfo.ladderId)
           .then((response) {
         modifyBtnClick = false;
         String dialogMessage =
             "Are you sure you want to deactivate the ladder ?";
         showCustomAlertDialogFromHelper(context, dialogMessage, () async {
-          await LadderRestApiService()
+          LadderRestApiService()
               .getUpdatedLadderStatus(
             GetUpdatedLadderStatusRequest(
                 ladLadderName: ladderInfo.ladName,
@@ -255,17 +255,14 @@ class _LadderTabState extends State<LadderTab> {
                 ladReinvestProfit: ladderInfo.reinvestProfit),
           )
               .then((res) {
-            Navigator.of(context).pushReplacement(MaterialPageRoute(
-              builder: (context) {
-                return BottomNavigationbar(
-                  enableBackButton: false,
-                  enableMenuButton: true,
-                  switchIndex: 2,
-                  goToIndex: 1,
-                );
-              },
-            ));
-            // updateLadderData();
+            _ladderProvider!.fetchAllLadder();
+          }).catchError((err) {
+            restApiErrorDialog(
+              context,
+              error: err,
+              errorAction: ErrorAction.closeDialog,
+              apiState: _apiStateProvider!,
+            );
           });
         });
       });
