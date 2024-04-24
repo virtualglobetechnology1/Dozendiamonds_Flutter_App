@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/AD_Orders/models/get_all_stock_order_list_reponse.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../AD_orders/screens/modify_orders.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
@@ -35,7 +36,20 @@ class _OrdersTabState extends State<OrdersTab> {
     _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
     _orderProvider = Provider.of<OrderProvider>(context, listen: false);
     _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
-    _orderProvider!.fetchOrders();
+    callInitialApi();
+  }
+
+  Future<void> callInitialApi() async {
+    try {
+      await _orderProvider!.fetchOrders();
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    }
   }
 
   Future<void> modifyOrderDialog(String? stockName, String? orderType1,

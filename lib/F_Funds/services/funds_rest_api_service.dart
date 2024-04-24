@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart';
@@ -32,22 +34,15 @@ class FundsRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        print(
-            "Total cash available: ${response.statusCode} \n body: ${response.body}");
-        if (response.statusCode == 200) {
+        if (httpStatusChecker(response)) {
           return TotalCashAvailableResponse()
               .fromJson(jsonDecode(response.body));
-        } else if (response.statusCode == 400) {
-          dynamic apiResponse = jsonDecode(response.body);
-          return TotalCashAvailableResponse(
-            data: null,
-            status: apiResponse['status'],
-          );
+        } else {
+          throw HttpApiException(errorCode: 404);
         }
-        throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
@@ -69,21 +64,17 @@ class FundsRestApiService {
             ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
-        print("Add paper funds ${response.body}");
 
-        if (response.statusCode == 200) {
+        if (httpStatusChecker(response)) {
           final apiResponse = json.decode(response.body);
           return AddFundsToUserAccountResponse().fromJson(apiResponse);
-        } else if (response.statusCode == 400) {
-          final apiResponse = json.decode(response.body);
-          return AddFundsToUserAccountResponse(
-              status: false, msg: apiResponse["msg"]);
+        } else {
+          throw HttpApiException(errorCode: 404);
         }
       }
     } catch (e) {
-      return null;
+      throw e;
     }
-    return null;
   }
 
   Future<AccountDetailResponse?> accountDetails() async {
@@ -104,15 +95,15 @@ class FundsRestApiService {
           },
         );
 
-        if (response.statusCode == 200) {
+        if (httpStatusChecker(response)) {
           dynamic apiResponse = jsonDecode(response.body);
-          print("Account details: $apiResponse");
           return AccountDetailResponse().fromJson(apiResponse);
+        } else {
+          throw HttpApiException(errorCode: 404);
         }
       }
     } catch (e) {
-      return AccountDetailResponse(msg: e.toString(), status: false);
+      throw e;
     }
-    return null;
   }
 }

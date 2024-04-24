@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/AD_Orders/models/get_all_stock_order_list_reponse.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
 import '../services/orders_rest_api_service.dart';
@@ -14,18 +15,22 @@ class OrderProvider extends ChangeNotifier {
 
   List<bool> get orderActionVisible => _orderActionVisible;
 
-  void fetchOrders() {
+  Future<bool> fetchOrders() async {
     try {
-      OrdersRestApiService().getAllStockOrderList().then((res) {
-        if (res?.status == true && res?.data != null) {
-          _isLoading = false;
-          _orders = res;
-          defaultVisibilitySOfOrderBtns = res!.data!.length;
-          notifyListeners();
-        }
-      });
+      GetAllStockOrderListResponse? res =
+          await OrdersRestApiService().getAllStockOrderList();
+
+      if (res?.status == true && res?.data != null) {
+        _isLoading = false;
+        _orders = res;
+        defaultVisibilitySOfOrderBtns = res!.data!.length;
+        notifyListeners();
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
     } catch (e) {
-      print(e);
+      throw e;
     }
   }
 

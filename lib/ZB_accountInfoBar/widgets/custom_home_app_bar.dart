@@ -1,7 +1,6 @@
 import 'package:dozen_diamond/DD_Navigation/widgets/bottom_nav_bar.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/models/get_account_details_response.dart';
-import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 
 import 'package:flutter/material.dart';

@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/AC_trades/models/get_all_executed_trade_list_response.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
 import '../services/trades_rest_api_service.dart';
@@ -30,18 +31,22 @@ class TradesProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void fetchTrades() {
+  Future<bool> fetchTrades() async {
     try {
-      TradesRestApiService().getAllExecutedTradeList().then((res) {
-        if (res?.status == true && res?.data != null) {
-          _isLoading = false;
-          _trades = res;
-          defaultVisibilitySOfTradesBtns = res!.data!.length;
-          notifyListeners();
-        }
-      });
+      GetAllExecutedTradeListResponse? res =
+          await TradesRestApiService().getAllExecutedTradeList();
+
+      if (res?.status == true && res?.data != null) {
+        _isLoading = false;
+        _trades = res;
+        defaultVisibilitySOfTradesBtns = res!.data!.length;
+        notifyListeners();
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
     } catch (e) {
-      print(e);
+      throw e;
     }
   }
 }

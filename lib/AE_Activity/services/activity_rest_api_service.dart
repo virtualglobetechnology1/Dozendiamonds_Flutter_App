@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart';
@@ -29,16 +31,15 @@ class ActivityRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        print("dusktiol: ${response.statusCode}");
-        print("dawnm: ${response.body}");
-        if (response.statusCode == 200) {
+        if (httpStatusChecker(response)) {
           return GetNewUserActivityResponse()
               .fromJson(jsonDecode(response.body));
+        } else {
+          throw HttpApiException(errorCode: 404);
         }
-        throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 }

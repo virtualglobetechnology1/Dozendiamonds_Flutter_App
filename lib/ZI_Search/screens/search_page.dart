@@ -609,7 +609,6 @@ class _SearchPageState extends State<SearchPage> {
       sector: "",
       pageNumber: pageNunmber,
     ));
-    print("truck${res?.length}");
     try {
       if (mounted) {
         setState(() {
@@ -1104,18 +1103,6 @@ class _SearchPageState extends State<SearchPage> {
           ],
         ),
       ),
-      // floatingActionButton: check.isNotEmpty
-      //     ? FloatingActionButton.extended(
-      //         backgroundColor: const Color(0xff2596be),
-      //         elevation: 20,
-      //         onPressed: () async {
-      //           await updateSelectedStockList();
-      //           Navigator.of(context).pop();
-      //           widget.updateIndex(1);
-      //         },
-      //         label: const Text("Continue"),
-      //       )
-      //     : const SizedBox(),
     );
   }
 }

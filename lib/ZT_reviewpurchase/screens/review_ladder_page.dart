@@ -1,4 +1,5 @@
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../global/services/num_formatting.dart';
@@ -1153,10 +1154,8 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
               ),
             ),
             // ),
-            CustomHomePageAppBar(
-              backButton: true,
-              leadingAction: () {},
-            )
+
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../models/get_stock_name_list_request.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
 import 'package:flutter/material.dart';
@@ -692,10 +693,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                   ],
                 ),
               ),
-              CustomHomePageAppBar(
-                backButton: true,
-                leadingAction: () {},
-              )
+              CustomHomeAppBarWithProvider(backButton: true),
             ],
           ),
         ),

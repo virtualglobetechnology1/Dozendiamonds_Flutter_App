@@ -2,15 +2,17 @@ import 'package:dozen_diamond/F_Funds/models/account_detail_response.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/services/num_formatting.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import '../models/add_funds_to_user_account_request.dart';
 import '../services/funds_rest_api_service.dart';
@@ -33,6 +35,7 @@ class _AddFundsState extends State<AddFunds> {
   TextEditingController paperFundsAmount = TextEditingController();
   bool showFloatingActionBtn = false;
   FundsProvider? _fundsProvider;
+  ApiStateProvider? _apiStateProvider;
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
   }
@@ -40,10 +43,23 @@ class _AddFundsState extends State<AddFunds> {
   @override
   void initState() {
     super.initState();
-    // getTotalCashAvailable();
-    _fundsProvider = Provider.of<FundsProvider>(context, listen: false);
-    _fundsProvider!.getAccountDetail();
+    _fundsProvider = Provider.of(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
     _paperAmountFocus.addListener(_handlePaperAmountFocus);
+    callInitialApi();
+  }
+
+  Future<void> callInitialApi() async {
+    try {
+      await _fundsProvider!.getAccountDetail();
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    }
   }
 
   void _handlePaperAmountFocus() {
@@ -190,13 +206,6 @@ class _AddFundsState extends State<AddFunds> {
     );
   }
 
-  // Future<void> getTotalCashAvailable() async {
-  //   FundsRestApiService().totalCashAvailable().then((value) {
-  //     totalCashAvailable = value.data!.usrAccuntCashAvailable!;
-  //     _updateState();
-  //   });
-  // }
-
   Future<void> addPaperFunds() async {
     FundsRestApiService()
         .addFundsToUserPaperAccount(AddFundsToUserAccountRequest(
@@ -211,6 +220,13 @@ class _AddFundsState extends State<AddFunds> {
       _paperAmountError = true;
       _paperAmountFocus.unfocus();
       paperFundsAmount.clear();
+    }).catchError((err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
     });
   }
 
@@ -448,9 +464,8 @@ class _AddFundsState extends State<AddFunds> {
                 ),
               ),
             ),
-            CustomHomePageAppBar(
-              leadingAction: _triggerDrawer,
-            ),
+            CustomHomeAppBarWithProvider(
+                backButton: false, leadingAction: _triggerDrawer),
           ],
         );
       })),

@@ -44,8 +44,9 @@ class PositionRestApiService {
 
         if (httpStatusChecker(response)) {
           return GetAllPositionResponse().fromJson(jsonDecode(response.body));
+        } else {
+          throw HttpApiException(errorCode: 404);
         }
-        throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
       throw e;
@@ -75,8 +76,9 @@ class PositionRestApiService {
         );
         if (httpStatusChecker(response)) {
           return ClosePositionResponse().fromJson(jsonDecode(response.body));
+        } else {
+          throw HttpApiException(errorCode: 404);
         }
-        throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
       throw e;
@@ -106,8 +108,9 @@ class PositionRestApiService {
         if (httpStatusChecker(response)) {
           return UserPositionDownloadCsvResponse()
               .fromJson(jsonDecode(response.body));
+        } else {
+          throw HttpApiException(errorCode: 404);
         }
-        throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
       throw e;

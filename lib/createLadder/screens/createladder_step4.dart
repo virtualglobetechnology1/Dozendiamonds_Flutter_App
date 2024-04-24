@@ -12,6 +12,7 @@ import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.da
 import '../../AB_ladder/widgets/edit_recommended_dialog1.dart';
 import '../../DD_Navigation/widgets/bottom_nav_bar.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/functions/num_formatting.dart';
 import '../models/ladder_creation_stock_list_update_values_request.dart';
 import '../stateManagement/create_ladder_provider.dart';
@@ -460,10 +461,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 ],
               ),
             ),
-            CustomHomePageAppBar(
-              leadingAction: () {},
-              backButton: true,
-            ),
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

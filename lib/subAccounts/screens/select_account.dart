@@ -1,3 +1,4 @@
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../subAccounts/widgets/add_account_dialog.dart';
 import '../../subAccounts/widgets/select_account_confirm_dialog.dart';
 import 'package:flutter/material.dart';
@@ -221,10 +222,8 @@ class _SelectAccountState extends State<SelectAccount> {
                 ],
               ),
             ),
-            CustomHomePageAppBar(
-              leadingAction: _triggerDrawer,
-              backButton: true,
-            ),
+            CustomHomeAppBarWithProvider(
+                backButton: false, leadingAction: _triggerDrawer),
           ],
         ),
       ),

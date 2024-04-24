@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+
 import '../../Reusableconstantservices/notknown/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
@@ -31,7 +34,11 @@ class SimulateRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        return SimulateStockReponse().fromJson(jsonDecode(response.body));
+        if (httpStatusChecker(response)) {
+          return SimulateStockReponse().fromJson(jsonDecode(response.body));
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
       }
     } catch (e) {
       rethrow;

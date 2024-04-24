@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import '../models/actual_vs_computed_alpha_request.dart';
 import '../models/actual_vs_computed_alpha_response.dart';
@@ -622,10 +623,7 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                 ],
               ),
             ),
-            CustomHomePageAppBar(
-              leadingAction: () {},
-              backButton: true,
-            ),
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

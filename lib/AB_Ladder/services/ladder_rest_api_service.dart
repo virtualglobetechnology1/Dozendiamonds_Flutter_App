@@ -150,7 +150,6 @@ class LadderRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        // http.Response response = http.Response('', 408);
         if (httpStatusChecker(response)) {
           return GetUpdatedLadderStatusResponse()
               .fromJson(jsonDecode(response.body));
@@ -175,13 +174,15 @@ class LadderRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
+
         if (httpStatusChecker(response)) {
           return GetLadderResponse().fromJson(jsonDecode(response.body));
+        } else {
+          throw Exception(appModule.dataStrings.genericError);
         }
-        throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 

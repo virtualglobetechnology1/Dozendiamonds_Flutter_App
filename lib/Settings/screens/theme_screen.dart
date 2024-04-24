@@ -3,6 +3,8 @@ import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+
 class ThemeScreen extends StatefulWidget {
   const ThemeScreen({super.key});
 
@@ -80,10 +82,7 @@ class _ThemeScreenState extends State<ThemeScreen> {
                   ],
                 ),
               ),
-              CustomHomePageAppBar(
-                backButton: true,
-                leadingAction: () {},
-              )
+              CustomHomeAppBarWithProvider(backButton: true),
             ],
           ),
         ),

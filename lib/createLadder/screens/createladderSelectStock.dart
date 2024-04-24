@@ -4,6 +4,7 @@ import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_model.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import './createladder_step2.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -578,11 +579,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 // ),
               ],
             ),
-            CustomHomePageAppBar(
-              leadingAction: () {},
-              backButton: true,
-              // reset: true,
-            ),
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

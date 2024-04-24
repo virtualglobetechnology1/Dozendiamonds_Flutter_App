@@ -6,6 +6,7 @@ import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.da
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../stateManagement/create_ladder_provider.dart';
 import './createladder_step4.dart';
 import 'package:flutter/material.dart';
@@ -274,10 +275,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
               ],
             ),
           ),
-          CustomHomePageAppBar(
-            leadingAction: () {},
-            backButton: true,
-          ),
+          CustomHomeAppBarWithProvider(backButton: true),
         ],
       ),
     ));

@@ -49,12 +49,23 @@ class _LadderTabState extends State<LadderTab> {
     _ladderProvider = Provider.of<LadderProvider>(context, listen: false);
     _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
-    _ladderProvider!.fetchAllLadder();
+    callInitialApi();
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+  }
+
+  void callInitialApi() {
+    _ladderProvider!.fetchAllLadder().then((value) {}).catchError((err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    });
   }
 
   void toggleLadderStatus(Ladder ladderInfo, FilterOption laddderStatus) async {

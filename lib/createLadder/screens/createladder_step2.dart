@@ -2,10 +2,10 @@ import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
-import 'package:dozen_diamond/createLadder/widgets/warning_dialog.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import 'package:provider/provider.dart';
 
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/functions/num_formatting.dart';
 import './createladder_step3.dart';
 import 'package:flutter/material.dart';
@@ -376,8 +376,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
               ],
             ),
           ),
-          CustomHomePageAppBar(
-            leadingAction: () {},
+          CustomHomeAppBarWithProvider(
             backButton: true,
           ),
         ],

@@ -1,4 +1,6 @@
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/active_ladder_list_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_start_trading_response.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
 import '../services/trade_main_rest_api_service.dart';
@@ -25,22 +27,26 @@ class TradeMainProvider extends ChangeNotifier {
   bool get isStartTrading => _isStartTrading;
   bool get togglePriceAboveTradeReturn => _togglePriceAboveTradeReturn;
 
-  void getActiveLadderTickers() {
+  Future<bool> getActiveLadderTickers() async {
     try {
-      TradeMainRestApiService().activeLadderList().then((value) {
-        if (value!.status!) {
-          int i = 0;
-          _isLoading = false;
-          _activeLadderTickers.clear();
-          _activeLadderTickers = ["Select ticker"];
-          _activeLadderTickers += value.data!;
-          i = activeLadderTickers.indexOf(_selectedTickerForSimulation);
-          _selectedTickerForSimulation = activeLadderTickers[i == -1 ? 0 : i];
-          notifyListeners();
-        }
-      });
+      ActiveLadderListResponse? value =
+          await TradeMainRestApiService().activeLadderList();
+
+      if (value!.status!) {
+        int i = 0;
+        _isLoading = false;
+        _activeLadderTickers.clear();
+        _activeLadderTickers = ["Select ticker"];
+        _activeLadderTickers += value.data!;
+        i = activeLadderTickers.indexOf(_selectedTickerForSimulation);
+        _selectedTickerForSimulation = activeLadderTickers[i == -1 ? 0 : i];
+        notifyListeners();
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
     } catch (e) {
-      print(e);
+      throw e;
     }
   }
 

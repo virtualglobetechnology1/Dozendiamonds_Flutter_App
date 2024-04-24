@@ -164,16 +164,16 @@ class TradeMainRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        print("isAnyLadderActive response: ${response.body}");
-        if (response.statusCode == 200) {
+
+        if (httpStatusChecker(response)) {
           return IsAnyLadderActiveResponse()
               .fromJson(jsonDecode(response.body));
         } else {
-          throw "isAnyLadderActive status code is wrong ${response.statusCode}";
+          throw HttpApiException(errorCode: 404);
         }
       }
     } catch (e) {
-      throw "isAnyLadderActive $e";
+      throw e;
     }
   }
 

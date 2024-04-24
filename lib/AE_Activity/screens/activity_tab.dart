@@ -1,9 +1,11 @@
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../global/widgets/error_dialog.dart';
 import '../models/get_new_user_activity_response.dart';
 
 class ActivityTab extends StatefulWidget {
@@ -17,13 +19,28 @@ class _ActivityTabState extends State<ActivityTab> {
   // GetUserActivityResponse? getUserActivityResponse;
   GetNewUserActivityResponse? getUserNewActivityResponse;
   ActivityProvider? _activityProvider;
+  ApiStateProvider? _apiStateProvider;
   bool isError = false;
 
   @override
   void initState() {
     super.initState();
-    _activityProvider = Provider.of<ActivityProvider>(context, listen: false);
-    _activityProvider!.fetchActivities();
+    _activityProvider = Provider.of(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
+    callInitialApi();
+  }
+
+  Future<void> callInitialApi() async {
+    try {
+      await _activityProvider!.fetchActivities();
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    }
   }
 
   @override

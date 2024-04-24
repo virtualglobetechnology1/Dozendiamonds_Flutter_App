@@ -6,13 +6,14 @@ import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
 import '../../AB_ladder/services/ladder_rest_api_service.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
 import '../../global/widgets/error_dialog.dart';
-import '../../reusableConstantServices/notknown/helper.dart';
 import '../../AB_ladder/widgets/ladder_csv_confirm_dialog.dart';
 import '../../AD_orders/widgets/order_csv_confirm_dialog.dart';
 import '../../AA_positions/widgets/position_csv_confirm_dialog.dart';
@@ -103,6 +104,7 @@ class _MainPageState extends State<MainPage>
   ActivityProvider? _activityProvider;
   PositionProvider? _positionProvider;
   TradesProvider? _tradesProvider;
+  CustomHomeAppBarProvider? _customHomeAppBarProvider;
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -114,15 +116,15 @@ class _MainPageState extends State<MainPage>
 
   void initState() {
     super.initState();
-    _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
-    _ladderProvider = Provider.of<LadderProvider>(context, listen: false);
-    _orderProvider = Provider.of<OrderProvider>(context, listen: false);
-    _positionProvider = Provider.of<PositionProvider>(context, listen: false);
-    _activityProvider = Provider.of<ActivityProvider>(context, listen: false);
-    _tradesProvider = Provider.of<TradesProvider>(context, listen: false);
+    _tradeMainProvider = Provider.of(context, listen: false);
+    _ladderProvider = Provider.of(context, listen: false);
+    _orderProvider = Provider.of(context, listen: false);
+    _positionProvider = Provider.of(context, listen: false);
+    _activityProvider = Provider.of(context, listen: false);
+    _tradesProvider = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
+    _customHomeAppBarProvider = Provider.of(context, listen: false);
 
-    _tradeMainProvider!.getActiveLadderTickers();
     _tabController =
         TabController(length: 5, vsync: this, initialIndex: widget.goToIndex);
     selectedTickerSimulation = activeLadderTickers[0];
@@ -155,19 +157,36 @@ class _MainPageState extends State<MainPage>
   //   await TradeMainRestApiService().deactiveAllLadder().then((res) => {});
   // }
   Future<void> refreshDataAtSimulation() async {
-    _ladderProvider!.fetchAllLadder();
-    _tradesProvider!.fetchTrades();
-    _orderProvider!.fetchOrders();
-    await _positionProvider!.fetchPositions();
-    _activityProvider!.fetchActivities();
+    try {
+      await _ladderProvider!.fetchAllLadder();
+      await _tradesProvider!.fetchTrades();
+      await _orderProvider!.fetchOrders();
+      await _positionProvider!.fetchPositions();
+      await _activityProvider!.fetchActivities();
+      await _customHomeAppBarProvider!.fetchUserAccountDetails();
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    }
   }
 
-  Future<void> getSingleActiveLadderStatus() async {
-    await TradeMainRestApiService().isAnyLadderActive().then((res) => {
-          setState(() {
-            singleActiveLadderStatus = res?.data?.anyLadderActive ?? false;
-          })
-        });
+  void getSingleActiveLadderStatus() {
+    TradeMainRestApiService().isAnyLadderActive().then((res) {
+      setState(() {
+        singleActiveLadderStatus = res?.data?.anyLadderActive ?? false;
+      });
+    }).catchError((err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    });
   }
 
   Future<void> tradingStatusDialog(
@@ -353,22 +372,25 @@ class _MainPageState extends State<MainPage>
 
   Future<void> simulation(
       bool increment, String stockId, BuildContext context) async {
-    try {
-      await SimulateRestApiService()
-          .simulateStock(SimulateStockRequest(
-        increment: increment,
-        stockId: stockId,
-      ))
-          .then((res) {
-        if (res?.status == false) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content:
-                  Text("Target price reached all stocks sold successfully")));
-        }
-      });
-    } catch (e) {
-      showCustomAlertDialogFromHelper(context, e.toString());
-    }
+    await SimulateRestApiService()
+        .simulateStock(SimulateStockRequest(
+      increment: increment,
+      stockId: stockId,
+    ))
+        .then((res) {
+      if (res?.status == false) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content:
+                Text("Target price reached all stocks sold successfully")));
+      }
+    }).catchError((err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    });
   }
 
   Widget rebalanceFrequency() {
@@ -489,6 +511,13 @@ class _MainPageState extends State<MainPage>
             return false;
           }
         }
+      }).catchError((err) {
+        restApiErrorDialog(
+          context,
+          error: err,
+          errorAction: ErrorAction.closeDialog,
+          apiState: _apiStateProvider!,
+        );
       });
     }
     return false;
@@ -496,6 +525,7 @@ class _MainPageState extends State<MainPage>
 
   Future<void> customInitState() async {
     try {
+      _tradeMainProvider!.getActiveLadderTickers();
       await _tradeMainProvider!.fetchTradingStatus();
       bool ladderLoaded = await initialGetLadderData();
       if (ladderLoaded) {
@@ -1238,8 +1268,10 @@ class _MainPageState extends State<MainPage>
                 ),
                 if (widget.enableBackButton == false &&
                     widget.enableMenuButton == true)
-                  CustomHomePageAppBar(
-                    leadingAction: _triggerDrawer,
+                  CustomHomeAppBarWithProvider(
+                    backButton: false,
+                    leadingAction:
+                        _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
                   ),
               ],
             ),

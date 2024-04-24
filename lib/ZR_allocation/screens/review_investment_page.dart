@@ -1,5 +1,6 @@
 import '../../F_funds/services/funds_rest_api_service.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/services/num_formatting.dart';
 import '../../ZR_allocation/models/get_stocks_allocated_amount_request.dart';
 import '../../ZR_allocation/models/get_user_remaining_amount_request.dart';
@@ -577,10 +578,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                       ),
                     ),
                   ),
-            CustomHomePageAppBar(
-              backButton: true,
-              leadingAction: () {},
-            )
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

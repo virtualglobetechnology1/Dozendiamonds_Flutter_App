@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../reusableConstantServices/constants/custom_colors_light.dart';
 
 class WithdrawFunds extends StatelessWidget {
@@ -211,10 +212,7 @@ class WithdrawFunds extends StatelessWidget {
                 ),
               ]),
             ),
-            CustomHomePageAppBar(
-              backButton: true,
-              leadingAction: () {},
-            )
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

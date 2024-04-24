@@ -39,16 +39,16 @@ class TradesRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        print("dusktiol: ${response.statusCode}");
-        print("dawnm: ${response.body}");
-        if (response.statusCode == 200) {
+
+        if (httpStatusChecker(response)) {
           return GetAllExecutedTradeListResponse()
               .fromJson(jsonDecode(response.body));
+        } else {
+          throw Exception(appModule.dataStrings.genericError);
         }
-        throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
@@ -66,8 +66,6 @@ class TradesRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: accessToken,
         });
-        print(
-            "Total position after trade action: ${response.statusCode} \n body: ${response.body}");
         if (response.statusCode == 200) {
           return TotalPositionTradeActionResponse()
               .fromJson(jsonDecode(response.body));
