@@ -119,9 +119,7 @@ class _SwitchTradesOptionsState extends State<SwitchTradesOptions> {
                         // decoration: BoxDecoration(color: Colors.amber),
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
-                          child: Consumer<TradeMainProvider>(
-                              builder: (context, value, child) {
-                            return Column(
+                          child:  Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text("Select your Trading option",
@@ -245,8 +243,8 @@ class _SwitchTradesOptionsState extends State<SwitchTradesOptions> {
                                       ),
                                     ],
                                   ),
-                                ]);
-                          }),
+                                ]),
+                          
                         ),
                       ),
                     ),
