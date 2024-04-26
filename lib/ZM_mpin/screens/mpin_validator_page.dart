@@ -60,7 +60,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
     )
         .then((value) {
       Navigator.of(context).pop();
-      if (value!.error == false) {
+      if (value!.status == true) {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(

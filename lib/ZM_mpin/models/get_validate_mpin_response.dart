@@ -1,86 +1,48 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
-class GetValidateMpinResponse implements ApiRequestResponse {
-  bool? error;
-  List<Data>? data;
+class GetValidateMpinResponse implements ApiRequestResponse{
+  bool? status;
   String? message;
+  Success? success;
 
-  GetValidateMpinResponse({this.error, this.data, this.message});
+  GetValidateMpinResponse({this.status, this.message, this.success});
 
   @override
   GetValidateMpinResponse fromJson(Map<String, dynamic> json) {
-    error = json['error'];
-    if (json['data'] != null) {
-      data = <Data>[];
-      json['data'].forEach((v) {
-        data!.add(Data().fromJson(v));
-      });
-    }
+    status = json['status'];
     message = json['message'];
-    return this;
+    success =
+        json['success'] != null ? new Success().fromJson(json['success']) : null;
+        return this;
   }
 
-  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['error'] = error;
-    if (this.data != null) {
-      data['data'] = this.data!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['message'] = this.message;
+    if (this.success != null) {
+      data['success'] = this.success!.toJson();
     }
-    data['message'] = message;
     return data;
   }
 }
 
-class Data implements ApiRequestResponse {
-  int? regId;
-  String? regUsername;
-  String? regEmail;
-  String? regPassword;
-  String? regMobile;
-  String? regMpin;
-  String? regStatus;
-  String? regDatetime;
-  String? regToken;
+class Success implements ApiRequestResponse{
+  String? description;
+  String? suggestion;
 
-  Data({
-    this.regId,
-    this.regUsername,
-    this.regEmail,
-    this.regPassword,
-    this.regMobile,
-    this.regMpin,
-    this.regStatus,
-    this.regDatetime,
-    this.regToken,
-  });
+  Success({this.description, this.suggestion});
 
-  @override
-  Data fromJson(Map<String, dynamic> json) {
-    regId = json['reg_id'];
-    regUsername = json['reg_username'];
-    regEmail = json['reg_email'];
-    regPassword = json['reg_password'];
-    regMobile = json['reg_mobile'];
-    regMpin = json['reg_mpin'];
-    regStatus = json['reg_status'];
-    regDatetime = json['reg_datetime'];
-    regToken = json['reg_token'];
+  Success fromJson(Map<String, dynamic> json) {
+    description = json['description'];
+    suggestion = json['suggestion'];
     return this;
   }
 
-  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['reg_id'] = regId;
-    data['reg_username'] = regUsername;
-    data['reg_email'] = regEmail;
-    data['reg_password'] = regPassword;
-    data['reg_mobile'] = regMobile;
-    data['reg_mpin'] = regMpin;
-    data['reg_status'] = regStatus;
-    data['reg_datetime'] = regDatetime;
-    data['reg_token'] = regToken;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['description'] = this.description;
+    data['suggestion'] = this.suggestion;
     return data;
   }
 }
