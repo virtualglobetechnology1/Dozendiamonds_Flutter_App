@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/F_Funds/models/account_detail_response.dart';
+import 'package:dozen_diamond/F_Funds/screens/aboutPaperCash.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
@@ -355,29 +356,45 @@ class _AddFundsState extends State<AddFunds> {
                                   Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      
                                       Text(
                                         "Paper Cash Available ",
                                         style: TextStyle(
                                             color: Colors.white, fontSize: 18),
                                       ),
                                       IconButton(
-                                          onPressed: () {
-                                            showDialog(
-                                              context: context,
-                                              builder: (context) {
-                                                return InfoAlertDialog()
-                                                    .infoAlertDialog(
-                                                        context,
-                                                        "About Paper Cash",
-                                                        "Paper Cash is not a real cash that you can withdraw to your bank account. Rather it is a demo cash for you to understand the trading process.");
-                                              },
-                                            );
-                                          },
-                                          icon: Icon(
-                                            Icons.info_outline,
-                                            size: 15,
-                                          ))
+                                        onPressed: () {
+                                          Navigator.push(context, MaterialPageRoute(builder: (context) => AboutPaperCash(),));
+                                          // showDialog(
+                                          //   context: context,
+                                          //   builder: (context) {
+                                          //     return InfoAlertDialog()
+                                          //         .infoAlertDialog(
+                                          //             context,
+                                          //             "About Paper Cash",
+                                          //             "Paper Cash is not a real cash that you can withdraw to your bank account. Rather it is a demo cash for you to understand the trading process.");
+                                          //   },
+                                          // );
+                                        },
+                                        icon: Container(
+                                          width: 25,
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            border: Border.all(
+                                              color:
+                                                  Colors.white, // Border color
+                                              width: 0.75, // Border width
+                                            ),
+                                          ),
+                                          child: CircleAvatar(
+                                            backgroundColor: Colors.white,
+                                            child: Icon(
+                                              Icons.question_mark,
+                                              size: 15,
+                                              color: Colors.black, // Icon color
+                                            ),
+                                          ),
+                                        ),
+                                      ),
                                     ],
                                   ),
                                   state.isLoading
@@ -404,8 +421,13 @@ class _AddFundsState extends State<AddFunds> {
                       );
                     }),
                     Container(
-                      margin: EdgeInsets.only(left: 5,right: 5,top: 2),
-                      decoration: BoxDecoration(color: Color.fromARGB(255, 23, 21, 13),border: Border.all(width: 1.5,color: const Color.fromARGB(255, 224, 206, 206)), borderRadius: BorderRadius.circular(10.0)),
+                      margin: EdgeInsets.only(left: 5, right: 5, top: 2),
+                      decoration: BoxDecoration(
+                          color: Color.fromARGB(255, 23, 21, 13),
+                          border: Border.all(
+                              width: 1.5,
+                              color: const Color.fromARGB(255, 224, 206, 206)),
+                          borderRadius: BorderRadius.circular(10.0)),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -463,7 +485,8 @@ class _AddFundsState extends State<AddFunds> {
                                   : () {
                                       if (paperFundsAmount.text != "" &&
                                           paperFundsAmount.text.isNotEmpty &&
-                                          _paperAmount.currentState!.validate()) {
+                                          _paperAmount.currentState!
+                                              .validate()) {
                                         addPaperFunds();
                                       }
                                     },
@@ -471,7 +494,8 @@ class _AddFundsState extends State<AddFunds> {
                                 backgroundColor:
                                     MaterialStateProperty.resolveWith<Color>(
                                   (Set<MaterialState> states) {
-                                    if (states.contains(MaterialState.disabled)) {
+                                    if (states
+                                        .contains(MaterialState.disabled)) {
                                       return Colors
                                           .grey; // Color for disabled state
                                     }
