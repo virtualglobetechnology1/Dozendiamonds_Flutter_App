@@ -1,10 +1,13 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:dozen_diamond/createLadder/models/copy_ladder_request.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_model.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../global/widgets/error_dialog.dart';
 import './createladder_step2.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -13,7 +16,6 @@ import 'package:provider/provider.dart';
 import '../models/ladder_creation_stock_list_with_parameters.dart';
 import '../models/stock_ladder_name_model.dart';
 import '../services/rest_api_service.dart';
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../models/ladder_details_response.dart';
 
 class CreateLadderSelectStock extends StatefulWidget {
@@ -26,7 +28,7 @@ class CreateLadderSelectStock extends StatefulWidget {
 
 class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   CreateLadderProvider? stateProvider;
-
+  ApiStateProvider? _apiStateProvider;
   RestApiService restApiService = RestApiService();
   TextStyle normalHead = TextStyle(
     fontSize: 20,
@@ -36,10 +38,10 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   void initState() {
     super.initState();
-    stateProvider ??= Provider.of<CreateLadderProvider>(context, listen: false);
+    stateProvider = Provider.of(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
     stateProvider!.index = 0;
     _getUserStockAndLadder();
-    // _getLadderDetails();
   }
 
   void updateState() {
@@ -50,40 +52,39 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   Future<void> _getLadderDetails(
       LadderDetailsRequest ladderDetailsRequest) async {
-    await RestApiService().getLadderDetails(ladderDetailsRequest).then((value) {
-      print(
-          "here is the value ${value.laddersDetail!.ladCashInitialAllocated}");
-      if (value.status ?? false) {
-        print("here is your ladder Details ${value.laddersDetail}");
-        if (value.laddersDetail == null) {
-          print("something is wrong");
-        } else {
-          ladderDetails = value.laddersDetail;
-        }
-      } else {
-        print("Error in the getladderDetails api as ${value.msg}");
-      }
+    RestApiService().getLadderDetails(ladderDetailsRequest).then((value) {
+      ladderDetails = value.laddersDetail;
+    }).catchError((err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
     });
   }
 
   Future<void> _deleteUserStockFromCreationStockList(int? userClipID) async {
-    await restApiService
+    restApiService
         .deleteUserStockFromCreationStockList(userClipID)
         .then((value) {
-      if (value!.status!) {
-        Fluttertoast.showToast(
-            msg: "Stock excluded from ladder creation process");
-        _getUserStockAndLadder();
-      } else {
-        Fluttertoast.showToast(msg: "Error while deleting the stock");
-      }
+      Fluttertoast.showToast(
+          msg: "Stock excluded from ladder creation process");
+      _getUserStockAndLadder();
+    }).catchError((err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
     });
   }
 
   Future<void> _getUserStockAndLadder() async {
-    await restApiService.getUserStockAndLadderWithParameters().then((value) {
-      if (value!.status!) {
-        stockNameAndLadder = value.data;
+    try {
+      await restApiService.getUserStockAndLadderWithParameters().then((value) {
+        stockNameAndLadder = value!.data;
         List<StockLadderNameModel> stocksLaddersList = [];
         if (value.data != null && value.data!.isNotEmpty) {
           stocksLaddersList = value.data!.map((stockAndLadderData) {
@@ -133,15 +134,21 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 ),
                 symSecurityCode: stockAndLadderData.symSecurityCode);
           }).toList();
-        }
 
-        stateProvider!.addListOfStocksAndLadders(stocksLaddersList);
-        stateProvider!.listenLtpOfStock(context);
-        // updateState();
-      } else {
-        print("Error: ${value.msg}");
-      }
-    });
+          stateProvider!.addListOfStocksAndLadders(stocksLaddersList);
+          stateProvider!.listenLtpOfStock(context);
+        } else {
+          Navigator.pop(context);
+        }
+      });
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    }
   }
 
   Future<void> _copyLadderParameter(CopyLadderRequest copyLadderRequest) async {
@@ -167,7 +174,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               style: TextStyle(fontSize: 16)),
           Text(
               "Current Price: ${numToCurrency(double.parse(ladderDetails.ladInitialPurchasePrice ?? "0"))}",
-              // "Current Price: ${numToCurrency(double.parse(ladderDetails.ladInitialPurchasePrice ?? "0"))}, real ${Provider.of<CreateLadderProvider>(context, listen: true).subscribedStockPrice}",
               style:
                   TextStyle(fontWeight: FontWeight.bold, color: Colors.blue)),
           SizedBox(height: 20),
@@ -177,16 +183,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               Text("Target Price: "),
               Text(
                   "${numToCurrency(double.parse(ladderDetails.ladTargetPrice ?? "0"))}"),
-              // TextFormField(
-              //   initialValue: '200',
-              //   decoration: allocatedAmountFieldDecoration(
-              //       Icon(Icons.currency_rupee_sharp,
-              //           size: 18,
-              //           color: themeValue ? Colors.black : Colors.white),
-              //       themeValue),
-              //   keyboardType: TextInputType.number,
-              //   enabled: false,
-              // ),
             ],
           ),
           Row(
@@ -249,6 +245,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               side: BorderSide(color: Colors.white),
               borderRadius: BorderRadius.circular(16.0),
             ),
+            titlePadding: EdgeInsets.only(top: 0.5),
             title: Row(
               children: [
                 IconButton(
@@ -268,22 +265,31 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     );
   }
 
-  Widget stockAndLadderBuilder(StockLadderNameModel stockLadderProvData,
-      int valueIndex, int stockListIndex) {
-    // if (stockLadderProvData.stockLadders!.length > 0) {
-    //   stockLadderProvData.stockLadders?[0].copyCheckbox = true;
-    // }
+//these function navigates to the SearchPage, it is used and called when there are no StockAndLadderList data available.
+  void navigateToSearchPage(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (context) {
+        return SearchPage(
+          updateIndex: () {},
+          refreshProviderState: true,
+        );
+      },
+    ));
+  }
 
+  Widget stockAndLadderBuilder(
+      List<StockLadderNameModel> listofData,
+      StockLadderNameModel stockLadderProvData,
+      int valueIndex,
+      int stockListIndex) {
     return Container(
       margin: EdgeInsets.only(top: 7, bottom: 7),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          // Specify the border color
           color: Colors.white,
           width: 2.0, // Specify the border width
         ),
-        // color: Colors.purple,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,16 +313,13 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 child: TextField(
                   controller: stockLadderProvData.clpInitialPurchasePrice,
                   style: normalHead,
-                  // overflow: TextOverflow.ellipsis,
+                  decoration: InputDecoration(border: InputBorder.none),
                 ),
               ),
-              // SizedBox(
-              //   width: 150,
-              // ),
               Expanded(
                 child: IconButton(
-                  onPressed: () {
-                    _deleteUserStockFromCreationStockList(
+                  onPressed: () async {
+                    await _deleteUserStockFromCreationStockList(
                         stockLadderProvData.clpId);
                   },
                   icon: Icon(
@@ -355,8 +358,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                                           .stockLadders?[i].ladId),
                                   stockLadderProvData.symSecurityCode,
                                 );
-                                // Navigator.of(context).push(MaterialPageRoute(
-                                //     builder: (context) => DisplayDialog()));
                               },
                               style: ElevatedButton.styleFrom(
                                 minimumSize: Size(0, 0),
@@ -437,10 +438,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child:
-            // Expanded(
-            //   child:
-            Stack(
+        child: Stack(
           children: [
             Column(
               mainAxisAlignment: MainAxisAlignment.start,
@@ -463,11 +461,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Expanded(
-                        // child:
                         Consumer<CreateLadderProvider>(
                           builder: (context, value, child) {
-                            // value.index = 0;
                             if (value.stockAndLadderList.isEmpty) {
                               return Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -485,6 +480,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                                           value.stockAndLadderList.length;
                                       stockListIndex++)
                                     stockAndLadderBuilder(
+                                        value.stockAndLadderList,
                                         value
                                             .stockAndLadderList[stockListIndex],
                                         value.index,
@@ -494,21 +490,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                             );
                           },
                         ),
-                        // stockNameAndLadder == null
-                        //     ? CircularProgressIndicator()
-                        //     : Container(
-                        //         margin: EdgeInsets.all(18),
-                        //         child: Column(
-                        //           children: [
-                        //             for (int k = value.index; k <= 10; k++)
-                        //               for (int j = value.index;
-                        //                   j < stockNameAndLadder!.length;
-                        //                   j++)
-                        //                 stockAndLadderBuilder(j)
-                        //           ],
-                        //         )),
-
-                        // ),
                       ],
                     ),
                   ),
@@ -523,37 +504,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       return Center(
                         child: ElevatedButton(
                           onPressed: () {
-                            // if (value.stockAndLadderList[value.index].ladId !=
-                            //     null) {
-
-                            //   // _getLadderDetails(LadderDetailsRequest(
-                            //   //     ladId: value
-                            //   //         .stockAndLadderList[value.index].ladId));
-                            //   // value.stockAndLadderList[value.index]
-                            //   //         .clpTargetPrice =
-                            //   //     ladderDetails?.ladTargetPrice ?? "0.0";
-                            //   // value.stockAndLadderList[value.index]
-                            //   //         .clpInitialPurchasePrice =
-                            //   //     ladderDetails?.ladInitialPurchasePrice;
-                            //   // value.stockAndLadderList[value.index]
-                            //   //         .clpMinimumPrice =
-                            //   //     ladderDetails?.ladMinimumPrice;
-                            //   // value.stockAndLadderList[value.index]
-                            //   //         .clpCashAllocated =
-                            //   //     ladderDetails?.ladCashInitialAllocated;
-                            //   // value.stockAndLadderList[value.index]
-                            //   //         .clpInitialBuyQuantity =
-                            //   //     ladderDetails?.ladDefaultBuySellQuantity;
-                            //   // value.stockAndLadderList[value.index]
-                            //   //     .clpStepSize = ladderDetails?.ladStepSize;
-                            //   // value.stockAndLadderList[value.index]
-                            //   //         .clpDefaultBuySellQuantity =
-                            //   //     ladderDetails?.ladDefaultBuySellQuantity;
-                            // } else {
-                            //   print("the else statement is executing now");
-                            //   _resetCreationStockList();
-                            //   _getUserStockAndLadder();
-                            // }
                             Navigator.of(context).push(MaterialPageRoute(
                                 builder: (context) => CreateLadder2(
                                     value.stockAndLadderList[value.index].clpId,
@@ -575,8 +525,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                     },
                   ),
                 )
-                //   child:
-                // ),
               ],
             ),
             CustomHomeAppBarWithProvider(backButton: true),

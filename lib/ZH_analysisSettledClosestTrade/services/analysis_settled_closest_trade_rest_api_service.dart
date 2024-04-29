@@ -5,6 +5,8 @@ import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/functions/http_api_helpers.dart';
+import '../../global/models/http_api_exception.dart';
 import '../models/settled_closest_trade_csv_request.dart';
 import '../models/settled_closest_trade_csv_response.dart';
 import '../models/settled_closest_trade_table_request.dart';
@@ -24,36 +26,30 @@ class AnalysisSettledClosestTradeRestApiService {
       SettledClosestTradeTableRequest stockData, bool recentSorting) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return SettledClosestTradeTableResponse(
-            msg: appModule.dataStrings.genericError, status: false);
+
+      final userId = await _getUserID;
+
+      var url = Uri.parse(
+          "$baseUrl$userId/stock/analytic-table/settled/trade?sort=closest");
+
+      var payload = jsonEncode(stockData.toJson());
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+        return SettledClosestTradeTableResponse().fromJson(apiResponse);
       } else {
-        final userId = await _getUserID;
-
-        var url = Uri.parse(
-            "$baseUrl$userId/stock/analytic-table/settled/trade?sort=closest");
-
-        var payload = jsonEncode(stockData.toJson());
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-
-        if (response.statusCode == 200) {
-          dynamic apiResponse = jsonDecode(response.body);
-          return SettledClosestTradeTableResponse().fromJson(apiResponse);
-        } else {
-          return SettledClosestTradeTableResponse(
-              msg: "Something went wrong", status: false, data: []);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return SettledClosestTradeTableResponse(
-          msg: e.toString(), status: false, data: []);
+      throw e;
     }
   }
 
@@ -61,30 +57,24 @@ class AnalysisSettledClosestTradeRestApiService {
       SettledClosestTradeCsvRequest stockName) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var payload = json.encode(stockName.toJson());
+      var url = Uri.parse(
+          "$baseUrl$userId/stock/analytic-table/settled-trade/downloadCSV?sort=closest");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      if (httpStatusChecker(response)) {
+        return SettledClosestTradeCsvResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var payload = json.encode(stockName.toJson());
-        var url = Uri.parse(
-            "$baseUrl$userId/stock/analytic-table/settled-trade/downloadCSV?sort=closest");
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        print(
-            "Closest settled trade : ${response.statusCode} \n body: ${response.body}");
-        if (response.statusCode == 200) {
-          return SettledClosestTradeCsvResponse()
-              .fromJson(jsonDecode(response.body));
-        } else if (response.statusCode == 400) {
-          return SettledClosestTradeCsvResponse()
-              .fromJson(jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 }

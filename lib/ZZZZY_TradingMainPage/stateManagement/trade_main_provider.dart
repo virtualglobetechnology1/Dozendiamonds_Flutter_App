@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/active_ladder_list_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_start_trading_response.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/is_any_ladder_active_response.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
@@ -15,17 +16,22 @@ class TradeMainProvider extends ChangeNotifier {
   bool simulationVisibility = false;
   bool startTradingVisibility = false;
   bool? tradingStatus;
+  bool? _singleActiveLadderStatus = false;
+  int _tabBarIndex = 0;
 
-  // TabController _tradeMainTabController =
-  //     TabController(length: 5, vsync: AnimatedListState(), initialIndex: 0);
-
-  // TabController get tradeMainTabController => _tradeMainTabController;
+  int get tabBarIndex => _tabBarIndex;
   List<String> get activeLadderTickers => _activeLadderTickers;
   String get selectedTickerForSimulation => _selectedTickerForSimulation;
   bool get isLoading => _isLoading;
   bool get expandWidget => _expandWidget;
   bool get isStartTrading => _isStartTrading;
   bool get togglePriceAboveTradeReturn => _togglePriceAboveTradeReturn;
+  bool? get singleActiveLadderStatus => _singleActiveLadderStatus;
+
+  set tabBarIndex(int i) {
+    _tabBarIndex = i;
+    notifyListeners();
+  }
 
   Future<bool> getActiveLadderTickers() async {
     try {
@@ -45,6 +51,18 @@ class TradeMainProvider extends ChangeNotifier {
       } else {
         throw HttpApiException(errorCode: 404);
       }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<bool> getSingleActiveLadderStatus() async {
+    try {
+      IsAnyLadderActiveResponse? res =
+          await TradeMainRestApiService().isAnyLadderActive();
+      _singleActiveLadderStatus = res?.data?.anyLadderActive ?? false;
+      notifyListeners();
+      return true;
     } catch (e) {
       throw e;
     }
@@ -85,7 +103,7 @@ class TradeMainProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> fetchTradingStatus() async {
+  Future<bool> fetchTradingStatus() async {
     try {
       GetStartTradingResponse? res =
           await TradeMainRestApiService().getTradingStatus();
@@ -97,6 +115,7 @@ class TradeMainProvider extends ChangeNotifier {
         updateSimulationVisibility = res?.data?.regTradingStatus ?? false;
       }
       notifyListeners();
+      return true;
     } catch (e) {
       throw e;
     }

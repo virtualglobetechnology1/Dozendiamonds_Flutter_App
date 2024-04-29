@@ -27,7 +27,6 @@ class TradesTab extends StatefulWidget {
 }
 
 class _TradesTabState extends State<TradesTab> {
-  // GetUserActivityResponse? getUserActivityResponse;
   GetAllExecutedTradeListResponse? getAllExecutedTradeListResponse;
   bool isError = false;
   List<bool> tradeActionVisible = [];

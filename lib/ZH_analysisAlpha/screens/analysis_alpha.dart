@@ -1,8 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import '../models/actual_vs_computed_alpha_request.dart';
@@ -35,17 +33,6 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
   AlphaGainAnalysisResponse? alphaGain;
   List<FlSpot> hiddenAlphaGainGraphData = [];
   final formatter = NumberFormat.compact(locale: "en_US", explicitSign: false);
-
-  List<AnalysisType> _analysisTypes = [
-    AnalysisType(itemId: 0, itemString: 'Analysis'),
-    AnalysisType(itemId: 1, itemString: 'Profit vs Price\n(Chart)'),
-    AnalysisType(itemId: 2, itemString: 'Unsettled (Table)\nClosest buys'),
-    AnalysisType(itemId: 3, itemString: 'Settled (Table)\n Closest buys'),
-    AnalysisType(itemId: 4, itemString: 'Unsettled (Table)\n Recent buys'),
-    AnalysisType(itemId: 5, itemString: 'Settled (Table)\n Recent buys'),
-    AnalysisType(itemId: 6, itemString: 'All trade (Table)'),
-    AnalysisType(itemId: 7, itemString: 'Alpha (Chart)'),
-  ];
 
   @override
   void initState() {

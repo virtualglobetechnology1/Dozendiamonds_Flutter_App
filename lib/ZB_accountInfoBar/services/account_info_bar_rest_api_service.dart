@@ -4,6 +4,8 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 
+import '../../global/functions/http_api_helpers.dart';
+import '../../global/models/http_api_exception.dart';
 import '../models/get_account_details_response.dart';
 
 class AccountInfoBarRestApiService {
@@ -19,23 +21,21 @@ class AccountInfoBarRestApiService {
   Future<GetUserAccountDetailsResponse?> getUserAccountDetails() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/account");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return GetUserAccountDetailsResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/account");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (response.statusCode == 200) {
-          return GetUserAccountDetailsResponse()
-              .fromJson(jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 }

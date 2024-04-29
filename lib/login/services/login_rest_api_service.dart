@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+
 import '../../Reusableconstantservices/notknown/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
@@ -24,19 +27,16 @@ class LoginRestApiService {
       ForgotPasswordRequest forgotPasswordRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
-      } else {
-        var url = Uri.parse("$baseUrl/forgetpassword");
-        var payload = json.encode(forgotPasswordRequest.toJson());
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        return ForgotPasswordResponse().fromJson(jsonDecode(response.body));
-      }
+
+      var url = Uri.parse("$baseUrl/forgetpassword");
+      var payload = json.encode(forgotPasswordRequest.toJson());
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      return ForgotPasswordResponse().fromJson(jsonDecode(response.body));
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
@@ -45,20 +45,17 @@ class LoginRestApiService {
     print("zumba${resetPasswordLinkRequest.otp}");
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
-      } else {
-        var url =
-            Uri.parse("$baseUrl/resetpassword/${resetPasswordLinkRequest.otp}");
-        var payload = json.encode(resetPasswordLinkRequest.toJson());
-        var response = await http.patch(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        return ResetPasswordLinkResponse().fromJson(jsonDecode(response.body));
-      }
+
+      var url =
+          Uri.parse("$baseUrl/resetpassword/${resetPasswordLinkRequest.otp}");
+      var payload = json.encode(resetPasswordLinkRequest.toJson());
+      var response = await http.patch(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      return ResetPasswordLinkResponse().fromJson(jsonDecode(response.body));
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
@@ -66,35 +63,30 @@ class LoginRestApiService {
       LoginUserRequest getLoginUserRequest) async {
     try {
       var accessToken = await _generateToken;
-      print("accessToken$accessToken");
-      if (accessToken.isEmpty) {
-        return LoginUserResponse(
-          message: appModule.dataStrings.genericError,
-        );
-      } else {
-        var url = Uri.parse("${baseUrl}login/");
-        var payload = json.encode(
-          {
-            "useremail": getLoginUserRequest.useremail,
-            "password": getLoginUserRequest.password,
-          },
-        );
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
+
+      var url = Uri.parse("${baseUrl}login/");
+      var payload = json.encode(
+        {
+          "useremail": getLoginUserRequest.useremail,
+          "password": getLoginUserRequest.password,
+        },
+      );
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      if (httpStatusChecker(response)) {
         dynamic apiResponse = jsonDecode(response.body);
         return LoginUserResponse().fromJson(apiResponse);
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return LoginUserResponse(
-        data: null,
-        message: e.toString(),
-      );
+      throw e;
     }
   }
 }

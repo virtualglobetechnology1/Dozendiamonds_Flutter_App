@@ -8,6 +8,7 @@ import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
 import '../../AB_ladder/services/ladder_rest_api_service.dart';
@@ -25,7 +26,6 @@ import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../../ZS_simulate/models/simulate_stock_request.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../AB_ladder/screens/ladder_tab.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
@@ -69,6 +69,8 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage>
     with SingleTickerProviderStateMixin {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
+
+  TradingStatusProvider? _tradingStatusProvider;
   bool singleLadderExist = true;
   bool isError = false;
   bool isColor = false;
@@ -88,11 +90,8 @@ class _MainPageState extends State<MainPage>
     Colors.white,
     Colors.black38,
   ];
-
   List<String> activeLadderTickers = ["Select ticker"];
   String? selectedTickerSimulation;
-
-  bool singleActiveLadderStatus = false;
 
   bool activeLadderListLoading = true;
 
@@ -125,9 +124,10 @@ class _MainPageState extends State<MainPage>
     _apiStateProvider = Provider.of(context, listen: false);
     _customHomeAppBarProvider = Provider.of(context, listen: false);
 
-    _tabController =
-        TabController(length: 5, vsync: this, initialIndex: widget.goToIndex);
+    _tabController = TabController(
+        length: 5, vsync: this, initialIndex: _tradeMainProvider!.tabBarIndex);
     selectedTickerSimulation = activeLadderTickers[0];
+    _tradingStatusProvider = Provider.of(context, listen: false);
 
     _toggleController.addListener(
       () {
@@ -146,8 +146,31 @@ class _MainPageState extends State<MainPage>
         }
       },
     );
-    customInitState();
-    getSingleActiveLadderStatus();
+    callInitialApi();
+  }
+
+  Future<void> callInitialApi() async {
+    try {
+      await _tradeMainProvider!.getSingleActiveLadderStatus();
+      await _tradeMainProvider!.getActiveLadderTickers();
+      await _tradeMainProvider!.fetchTradingStatus();
+      bool ladderLoaded = await initialGetLadderData().then((value) {
+        _apiStateProvider!.resetApiRetry();
+        return value;
+      });
+      if (ladderLoaded) {
+        setState(() {
+          ladderDataNotLoaded = false;
+        });
+      }
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    }
   }
 // deactive all the ladders write an api for that Request body stockId, response Status and Message.
 // Get the SingleActiveLadderStatus for an stock ladder in the user's ladders tab. Get Method.
@@ -172,21 +195,6 @@ class _MainPageState extends State<MainPage>
         apiState: _apiStateProvider!,
       );
     }
-  }
-
-  void getSingleActiveLadderStatus() {
-    TradeMainRestApiService().isAnyLadderActive().then((res) {
-      setState(() {
-        singleActiveLadderStatus = res?.data?.anyLadderActive ?? false;
-      });
-    }).catchError((err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
-    });
   }
 
   Future<void> tradingStatusDialog(
@@ -248,7 +256,7 @@ class _MainPageState extends State<MainPage>
                           Navigator.of(context).pop();
                         },
                         child: const Text(
-                          "Ok",
+                          "Go Back",
                           style: TextStyle(color: Colors.white, fontSize: 16),
                         ),
                       ),
@@ -320,7 +328,7 @@ class _MainPageState extends State<MainPage>
                                     return BottomNavigationbar(
                                       enableBackButton: false,
                                       enableMenuButton: true,
-                                      switchIndex: 3,
+                                      switchIndex: 2,
                                       goToIndex: _tabController.index,
                                     );
                                   }));
@@ -337,7 +345,7 @@ class _MainPageState extends State<MainPage>
                                     return BottomNavigationbar(
                                       enableBackButton: false,
                                       enableMenuButton: true,
-                                      switchIndex: 3,
+                                      switchIndex: 2,
                                       goToIndex: _tabController.index,
                                     );
                                   }));
@@ -500,16 +508,12 @@ class _MainPageState extends State<MainPage>
     if (mounted) {
       LadderRestApiService().getLadder().then((res) {
         if (mounted) {
-          if (res?.status == true && res?.data != null) {
-            if (res!.data!.isNotEmpty) {
-              singleLadderExist = true;
-            } else {
-              singleLadderExist = false;
-            }
-            return true;
+          if (res!.data!.isNotEmpty) {
+            singleLadderExist = true;
           } else {
-            return false;
+            singleLadderExist = false;
           }
+          return true;
         }
       }).catchError((err) {
         restApiErrorDialog(
@@ -523,41 +527,11 @@ class _MainPageState extends State<MainPage>
     return false;
   }
 
-  Future<void> customInitState() async {
-    try {
-      _tradeMainProvider!.getActiveLadderTickers();
-      await _tradeMainProvider!.fetchTradingStatus();
-      bool ladderLoaded = await initialGetLadderData();
-      if (ladderLoaded) {
-        setState(() {
-          ladderDataNotLoaded = false;
-        });
-      }
-      _onItemTapped(widget.goToIndex);
-      if (widget.goT0LadderTab) {
-        _onItemTapped(4);
-      }
-    } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
-    }
-  }
-
   @override
   void dispose() {
     _tabController.dispose();
     simulationTimmer?.cancel();
     super.dispose();
-  }
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _tabController.index = index;
-    });
   }
 
   Widget sellBuyContainer(String info, String text) {
@@ -593,12 +567,12 @@ class _MainPageState extends State<MainPage>
 
   bool ladderDataNotLoaded = true;
 
-  Widget activityDownloadCsvDialog() {
+  Widget activityDownloadCsvDialog(defaultTheme) {
     return TextButton.icon(
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: Colors.cyan,
+        color: defaultTheme ? Colors.blue : Colors.cyan,
       ),
       onPressed: () {
         showDialog(
@@ -704,22 +678,22 @@ class _MainPageState extends State<MainPage>
           },
         );
       },
-      label: const Text(
+      label: Text(
         "Activity CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
         ),
       ),
     );
   }
 
-  Widget tradeCsvDialog() {
+  Widget tradeCsvDialog(defaultTheme) {
     return TextButton.icon(
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: Colors.cyan,
+        color: defaultTheme ? Colors.blue : Colors.cyan,
       ),
       onPressed: () {
         showDialog(
@@ -728,22 +702,22 @@ class _MainPageState extends State<MainPage>
               return TradeCsvConfirmDialog();
             });
       },
-      label: const Text(
+      label: Text(
         "Trade CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
         ),
       ),
     );
   }
 
-  Widget orderCsvDialog() {
+  Widget orderCsvDialog(defaultTheme) {
     return TextButton.icon(
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: Colors.cyan,
+        color: defaultTheme ? Colors.blue : Colors.cyan,
       ),
       onPressed: () {
         showDialog(
@@ -752,11 +726,11 @@ class _MainPageState extends State<MainPage>
               return OrderCsvConfirmDialog();
             });
       },
-      label: const Text(
+      label: Text(
         "Order CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
         ),
       ),
     );
@@ -808,96 +782,110 @@ class _MainPageState extends State<MainPage>
                   )
                 : !singleLadderExist
                     ? const SizedBox()
-                    : singleActiveLadderStatus
-                        ? Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              ElevatedButton(
-                                  style: ButtonStyle(
-                                      backgroundColor: MaterialStatePropertyAll(
-                                          Colors.purple)),
-                                  onPressed: () {
-                                    tradingStatusDialog(
-                                        "Do You want to Deactive all the ladders",
-                                        "Deactive all Ladders",
-                                        true);
-                                  },
-                                  child: Text("Deactivate All the Ladders",
-                                      style: TextStyle(fontSize: 12))),
-                              ElevatedButton(
-                                onPressed: () async {
-                                  try {
-                                    _tradeMainProvider?.updateTradingStatus =
-                                        null;
-                                    await TradeMainRestApiService()
-                                        .startTrading(
-                                      StartTradingRequest(
-                                        actTradingStatus: true,
-                                      ),
-                                    );
-                                    _tradeMainProvider!.fetchTradingStatus();
-                                    refreshDataAtSimulation();
-                                  } on HttpApiException catch (err) {
-                                    restApiErrorDialog(
-                                      context,
-                                      error: err,
-                                      errorAction: ErrorAction.closeDialog,
-                                      apiState: _apiStateProvider!,
-                                    );
-                                  }
-                                },
-                                child: Text("Start Trading",
-                                    textAlign: TextAlign.center),
-                              ),
-                            ],
-                          )
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              ElevatedButton(
-                                  style: ButtonStyle(
-                                      backgroundColor: MaterialStatePropertyAll(
-                                          Colors.purple)),
-                                  onPressed: () {
-                                    tradingStatusDialog(
-                                        "Do You want to Activate all the ladders",
-                                        "Activate all Ladders",
-                                        false);
-                                    _tradeMainProvider!.fetchTradingStatus();
-                                  },
-                                  child: Text("Activate All the Ladders",
-                                      style: TextStyle(fontSize: 12))),
-                              ElevatedButton(
-                                onPressed: () {
-                                  Fluttertoast.showToast(
-                                      msg:
-                                          "Active any ladder to start trading");
-                                },
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text("Start Trading",
-                                        textAlign: TextAlign.center),
-                                    SizedBox(
-                                      width: 20,
+                    : _tradeMainProvider!.singleActiveLadderStatus == null
+                        ? CircularProgressIndicator()
+                        : _tradeMainProvider!.singleActiveLadderStatus!
+                            ? Column(
+                                children: [
+                                  _tradingStatusProvider
+                                              ?.simulationTradingValue ??
+                                          false
+                                      ? ElevatedButton(
+                                          style: ButtonStyle(
+                                              backgroundColor:
+                                                  MaterialStatePropertyAll(
+                                                      Colors.purple)),
+                                          onPressed: () {
+                                            activateAllLadderDialog(
+                                                context, true);
+                                          },
+                                          child: Text(
+                                              "Deactivate All the Ladders",
+                                              style: TextStyle(fontSize: 12)))
+                                      : SizedBox(),
+                                  Center(
+                                    child: ElevatedButton(
+                                      onPressed: () async {
+                                        try {
+                                          _tradeMainProvider
+                                              ?.updateTradingStatus = null;
+                                          await TradeMainRestApiService()
+                                              .startTrading(
+                                            StartTradingRequest(
+                                              actTradingStatus: true,
+                                            ),
+                                          );
+                                          await _tradeMainProvider!
+                                              .fetchTradingStatus();
+                                          refreshDataAtSimulation();
+                                        } on HttpApiException catch (err) {
+                                          restApiErrorDialog(
+                                            context,
+                                            error: err,
+                                            errorAction:
+                                                ErrorAction.closeDialog,
+                                            apiState: _apiStateProvider!,
+                                          );
+                                        }
+                                      },
+                                      child: Text("Start Trading",
+                                          textAlign: TextAlign.center),
                                     ),
-                                    Icon(Icons.lock, size: 20),
-                                  ],
-                                ),
+                                  ),
+                                ],
+                              )
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _tradingStatusProvider
+                                              ?.simulationTradingValue ??
+                                          false
+                                      ? ElevatedButton(
+                                          style: ButtonStyle(
+                                              backgroundColor:
+                                                  MaterialStatePropertyAll(
+                                                      Colors.purple)),
+                                          onPressed: () {
+                                            activateAllLadderDialog(
+                                                context, false);
+                                            _tradeMainProvider!
+                                                .fetchTradingStatus();
+                                          },
+                                          child: Text(
+                                              "Activate All the Ladders",
+                                              style: TextStyle(fontSize: 12)))
+                                      : SizedBox(),
+                                  ElevatedButton(
+                                    onPressed: () {
+                                      Fluttertoast.showToast(
+                                          msg:
+                                              "Active any ladder to start trading");
+                                    },
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        const Text("Start Trading",
+                                            textAlign: TextAlign.center),
+                                        SizedBox(
+                                          width: 20,
+                                        ),
+                                        Icon(Icons.lock, size: 20),
+                                      ],
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
       ),
     );
   }
 
-  Widget positionCsvDialog() {
+  Widget positionCsvDialog(defaultTheme) {
     return TextButton.icon(
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: Colors.cyan,
+        color: defaultTheme ? Colors.blue : Colors.cyan,
       ),
       onPressed: () {
         showDialog(
@@ -906,22 +894,22 @@ class _MainPageState extends State<MainPage>
               return PositionCsvConfirmDialog();
             });
       },
-      label: const Text(
+      label: Text(
         "Position CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
         ),
       ),
     );
   }
 
-  Widget ladderCsvDialog() {
+  Widget ladderCsvDialog(defaultTheme) {
     return TextButton.icon(
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: Colors.cyan,
+        color: defaultTheme ? Colors.blue : Colors.cyan,
       ),
       onPressed: () {
         showDialog(
@@ -930,21 +918,21 @@ class _MainPageState extends State<MainPage>
               return LadderCsvConfirmDialog();
             });
       },
-      label: const Text(
+      label: Text(
         "Ladder CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
         ),
       ),
     );
   }
 
-  Widget expandCollapseLadderButton() {
+  Widget expandCollapseLadderButton(defaultTheme) {
     return TextButton.icon(
-      icon: const Icon(
+      icon: Icon(
         Icons.expand,
-        color: Colors.cyan,
+        color: defaultTheme ? Colors.blue : Colors.cyan,
         size: 21,
       ),
       onPressed: () {
@@ -955,8 +943,8 @@ class _MainPageState extends State<MainPage>
       label: Text(
         _tradeMainProvider!.expandWidget ? "Collapse All" : "Expand All",
         textAlign: TextAlign.center,
-        style: const TextStyle(
-          color: Colors.cyanAccent,
+        style: TextStyle(
+          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
         ),
       ),
     );
@@ -1071,7 +1059,7 @@ class _MainPageState extends State<MainPage>
                       context,
                       MaterialPageRoute(
                         builder: (context) => const BottomNavigationbar(
-                          switchIndex: 3,
+                          switchIndex: 1,
                         ),
                       ),
                     );
@@ -1128,27 +1116,39 @@ class _MainPageState extends State<MainPage>
     switch (_tabController.index) {
       case 0:
         {
-          return positionCsvDialog();
+          return Consumer<ThemeProvider>(builder: (context, value, child) {
+            return positionCsvDialog(value.defaultTheme);
+          });
         }
       case 1:
         {
-          return ladderCsvDialog();
+          return Consumer<ThemeProvider>(builder: (context, value, child) {
+            return ladderCsvDialog(value.defaultTheme);
+          });
         }
       case 2:
         {
-          return tradeCsvDialog();
+          return Consumer<ThemeProvider>(builder: (context, value, child) {
+            return tradeCsvDialog(value.defaultTheme);
+          });
         }
       case 3:
         {
-          return orderCsvDialog();
+          return Consumer<ThemeProvider>(builder: (context, value, child) {
+            return orderCsvDialog(value.defaultTheme);
+          });
         }
       case 4:
         {
-          return activityDownloadCsvDialog();
+          return Consumer<ThemeProvider>(builder: (context, value, child) {
+            return activityDownloadCsvDialog(value.defaultTheme);
+          });
         }
       default:
         {
-          return ladderCsvDialog();
+          return Consumer<ThemeProvider>(builder: (context, value, child) {
+            return ladderCsvDialog(value.defaultTheme);
+          });
         }
     }
   }
@@ -1160,19 +1160,35 @@ class _MainPageState extends State<MainPage>
       labelPadding: const EdgeInsets.symmetric(horizontal: 0),
       padding: const EdgeInsets.symmetric(horizontal: 5),
       onTap: (value) {
-        setState(() {
-          _tabController.index = value;
-          if (value == 4) {
-            if (_getLadderDataRequest != null) {
-              _getLadderDataRequest!();
-            }
-          }
-        });
+        _tradeMainProvider!.tabBarIndex = value;
       },
       // isScrollable: true,
       controller: _tabController,
       tabs: _tabs,
     );
+  }
+
+  Widget ladderActiveDeactiveBtn({TradeMainProvider? tradeMainState}) {
+    return tradeMainState!.singleActiveLadderStatus == null
+        ? CircularProgressIndicator()
+        : tradeMainState.singleActiveLadderStatus!
+            ? ElevatedButton(
+                style: ButtonStyle(
+                    backgroundColor: MaterialStatePropertyAll(Colors.purple)),
+                onPressed: () {
+                  activateAllLadderDialog(context, true);
+                },
+                child: Text("Deactivate All the Ladders",
+                    style: TextStyle(fontSize: 12)))
+            : ElevatedButton(
+                style: ButtonStyle(
+                    backgroundColor: MaterialStatePropertyAll(Colors.green)),
+                onPressed: () {
+                  activateAllLadderDialog(context, false);
+                  _tradeMainProvider!.fetchTradingStatus().catchError((err) {});
+                },
+                child: Text("Activate All the Ladders",
+                    style: TextStyle(fontSize: 12)));
   }
 
   Widget tradeTabBarChildrenWidget(
@@ -1239,7 +1255,11 @@ class _MainPageState extends State<MainPage>
                           children: [
                             downloadCsv,
                             if (_tabController.index == 1)
-                              expandCollapseLadderButton(),
+                              Consumer<ThemeProvider>(
+                                  builder: (context, value, child) {
+                                return expandCollapseLadderButton(
+                                    value.defaultTheme);
+                              }),
                           ],
                         ),
                       ),
@@ -1249,7 +1269,10 @@ class _MainPageState extends State<MainPage>
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            increDecreStockPriceBtn(tradeMainState: state),
+                            _tradingStatusProvider!.simulationTradingValue!
+                                ? increDecreStockPriceBtn(tradeMainState: state)
+                                : ladderActiveDeactiveBtn(
+                                    tradeMainState: state),
                             Column(
                               children: [
                                 startStopTradingBtn(),

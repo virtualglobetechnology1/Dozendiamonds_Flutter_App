@@ -5,6 +5,8 @@ import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/functions/http_api_helpers.dart';
+import '../../global/models/http_api_exception.dart';
 import '../models/trade_analytics_stocks_response.dart';
 
 class AnalyticsRestApiService {
@@ -21,7 +23,7 @@ class AnalyticsRestApiService {
     try {
       var _accessToken = await _generateToken;
       if (_accessToken.isEmpty) {
-        return null;
+        throw HttpApiException(errorCode: 404);
       } else {
         var userId = await _getUserID;
         var url = Uri.parse("$baseUrl$userId/analytics");
@@ -29,14 +31,15 @@ class AnalyticsRestApiService {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: _accessToken
         });
-        if (response.statusCode == 200) {
+        if (httpStatusChecker(response)) {
           final apiResponse = json.decode(response.body);
           return TradeAnalyticsStocksResponse().fromJson(apiResponse);
+        } else {
+          throw HttpApiException(errorCode: 404);
         }
       }
     } catch (e) {
-      return null;
+      throw e;
     }
-    return null;
   }
 }

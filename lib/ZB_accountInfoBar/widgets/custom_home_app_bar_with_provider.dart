@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -61,16 +62,13 @@ class _CustomHomeAppBarWithProviderState
         children: [
           Text(
             title,
-            style: const TextStyle(color: Colors.white),
           ),
           formatToCurrency
               ? Text(
                   amountToInrFormat(double.tryParse(value) ?? 0.0),
-                  style: const TextStyle(color: Colors.white),
                 )
               : Text(
                   value,
-                  style: const TextStyle(color: Colors.white),
                 ),
         ],
       ),
@@ -89,7 +87,6 @@ class _CustomHomeAppBarWithProviderState
                 },
                 icon: const Icon(
                   Icons.arrow_back_ios,
-                  color: Colors.white,
                 ),
               )
             : IconButton(
@@ -98,7 +95,6 @@ class _CustomHomeAppBarWithProviderState
                 },
                 icon: const Icon(
                   Icons.menu,
-                  color: Colors.white,
                 ),
               ),
         SizedBox(
@@ -113,14 +109,10 @@ class _CustomHomeAppBarWithProviderState
             children: [
               Text(
                 "NAV ${amountToInrFormat(double.tryParse(accountDetails?.data?.usrAccuntNva ?? "0.0") ?? 0.0)}",
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.normal),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
               ),
               Text(
                 "Primary (INR)",
-                style: TextStyle(color: Colors.white70),
               ),
             ],
           ),
@@ -141,9 +133,6 @@ class _CustomHomeAppBarWithProviderState
             ),
             Text(
               "v${packageInfo.version}",
-              style: TextStyle(
-                color: Colors.white,
-              ),
             )
           ],
         ),
@@ -158,92 +147,102 @@ class _CustomHomeAppBarWithProviderState
         GetUserAccountDetailsResponse? getUserAccountDetails =
             value.getUserAccountDetails;
 
-        return AnimatedContainer(
-          height: value.isExpanded! ? 400 : AppBar().preferredSize.height,
-          decoration: BoxDecoration(
-            color: value.isExpanded!
-                ? const Color(0xFF0066C0)
-                : const Color(0xFF15181F),
-            borderRadius: const BorderRadius.only(
-              bottomLeft: Radius.circular(20),
-              bottomRight: Radius.circular(20),
+        return Consumer<ThemeProvider>(builder: (context, themeValue, child) {
+          return AnimatedContainer(
+            height: value.isExpanded! ? 400 : AppBar().preferredSize.height,
+            decoration: BoxDecoration(
+              color: themeValue.defaultTheme
+                  ? value.isExpanded!
+                      ? const Color(0xFFB8D8D8)
+                      : const Color(0xFFE5E1DA)
+                  : value.isExpanded!
+                      ? const Color(0xFF0066C0)
+                      : const Color(0xFF15181F),
+              borderRadius: const BorderRadius.only(
+                bottomLeft: Radius.circular(20),
+                bottomRight: Radius.circular(20),
+              ),
             ),
-          ),
-          duration: const Duration(milliseconds: 200),
-          child: ListView(
-            physics: const NeverScrollableScrollPhysics(),
-            children: [
-              SizedBox(
-                height: AppBar().preferredSize.height,
-                child: _mainAppBarContent(getUserAccountDetails,
-                    value.onTapOfAppBar, value.packageInfo),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              _rowElement("NAV",
-                  getUserAccountDetails?.data?.usrAccuntNva ?? "0.0", true),
-              _rowElement(
-                  "Unrealized P/L",
-                  getUserAccountDetails?.data?.usrAccuntUnrealizedPOrL ?? "",
-                  true),
-              _rowElement("Balance",
-                  getUserAccountDetails?.data?.usrAccuntBalance ?? "0.0", true
-                  // "${double.parse("50249.00") - double.parse("-1282.50")}"
-                  ),
-              _rowElement(
-                  "Cash Available",
-                  getUserAccountDetails?.data?.usrAccuntCashAvailable ?? "0.0",
-                  true),
-              _rowElement(
-                  "Realized P/L",
-                  getUserAccountDetails?.data?.usrAccuntRealizedPOrL ?? "0.0",
-                  true),
-              _rowElement(
-                  "Position Value",
-                  getUserAccountDetails?.data?.usrAccuntPositionValue ?? "0.0",
-                  true),
-              _rowElement(
-                  "Open trades cost",
-                  getUserAccountDetails?.data?.userAccntOpenTradeGain ?? "0.0",
-                  true),
-              Divider(
-                color: Colors.white,
-                thickness: 2,
-                height: 13,
-                endIndent: 5,
-                indent: 5,
-              ),
-              _rowElement(
-                  "Number of tickers",
-                  getUserAccountDetails?.data?.userAccntNumOfTickers
-                          .toString() ??
-                      "0",
-                  false),
-              _rowElement(
-                  "Active ladders",
-                  getUserAccountDetails?.data?.userAccntActiveLadders
-                          .toString() ??
-                      "0",
-                  false),
-              _rowElement(
-                  "Inactive ladders",
-                  getUserAccountDetails?.data?.userAccntInactiveLadders
-                          .toString() ??
-                      "0",
-                  false),
-              _rowElement(
-                  "Trades",
-                  getUserAccountDetails?.data?.usrAccuntTrade.toString() ?? "0",
-                  false),
-              _rowElement(
-                  "Orders",
-                  getUserAccountDetails?.data?.usrAccuntOrders.toString() ??
-                      "0",
-                  false),
-            ],
-          ),
-        );
+            duration: const Duration(milliseconds: 200),
+            child: ListView(
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                SizedBox(
+                  height: AppBar().preferredSize.height,
+                  child: _mainAppBarContent(getUserAccountDetails,
+                      value.onTapOfAppBar, value.packageInfo),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                _rowElement("NAV",
+                    getUserAccountDetails?.data?.usrAccuntNva ?? "0.0", true),
+                _rowElement(
+                    "Unrealized P/L",
+                    getUserAccountDetails?.data?.usrAccuntUnrealizedPOrL ?? "",
+                    true),
+                _rowElement("Balance",
+                    getUserAccountDetails?.data?.usrAccuntBalance ?? "0.0", true
+                    // "${double.parse("50249.00") - double.parse("-1282.50")}"
+                    ),
+                _rowElement(
+                    "Cash Available",
+                    getUserAccountDetails?.data?.usrAccuntCashAvailable ??
+                        "0.0",
+                    true),
+                _rowElement(
+                    "Realized P/L",
+                    getUserAccountDetails?.data?.usrAccuntRealizedPOrL ?? "0.0",
+                    true),
+                _rowElement(
+                    "Position Value",
+                    getUserAccountDetails?.data?.usrAccuntPositionValue ??
+                        "0.0",
+                    true),
+                _rowElement(
+                    "Open trades cost",
+                    getUserAccountDetails?.data?.userAccntOpenTradeGain ??
+                        "0.0",
+                    true),
+                Divider(
+                  color: Colors.white,
+                  thickness: 2,
+                  height: 13,
+                  endIndent: 5,
+                  indent: 5,
+                ),
+                _rowElement(
+                    "Number of tickers",
+                    getUserAccountDetails?.data?.userAccntNumOfTickers
+                            .toString() ??
+                        "0",
+                    false),
+                _rowElement(
+                    "Active ladders",
+                    getUserAccountDetails?.data?.userAccntActiveLadders
+                            .toString() ??
+                        "0",
+                    false),
+                _rowElement(
+                    "Inactive ladders",
+                    getUserAccountDetails?.data?.userAccntInactiveLadders
+                            .toString() ??
+                        "0",
+                    false),
+                _rowElement(
+                    "Trades",
+                    getUserAccountDetails?.data?.usrAccuntTrade.toString() ??
+                        "0",
+                    false),
+                _rowElement(
+                    "Orders",
+                    getUserAccountDetails?.data?.usrAccuntOrders.toString() ??
+                        "0",
+                    false),
+              ],
+            ),
+          );
+        });
       },
     );
   }

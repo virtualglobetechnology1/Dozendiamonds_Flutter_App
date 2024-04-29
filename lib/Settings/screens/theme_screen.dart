@@ -1,5 +1,4 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
-import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -45,8 +44,16 @@ class _ThemeScreenState extends State<ThemeScreen> {
                         children: [
                           Text("Default", style: checkerFont),
                           Checkbox(
-                              activeColor: Colors.white,
-                              checkColor: Colors.blue,
+                              side: MaterialStateBorderSide.resolveWith(
+                                (states) => BorderSide(
+                                    width: 2.0,
+                                    color: value.defaultTheme
+                                        ? Colors.black54
+                                        : Colors.white),
+                              ),
+                              activeColor: Color(0xFF15181F),
+                              fillColor:
+                                  MaterialStateProperty.all(Colors.white),
                               shape: const CircleBorder(),
                               value: !value.defaultTheme,
                               onChanged: (bool? newValue) {
@@ -70,7 +77,9 @@ class _ThemeScreenState extends State<ThemeScreen> {
                                         : Colors.white),
                               ),
                               activeColor: Colors.white,
-                              checkColor: Colors.amber,
+                              checkColor: Colors.black,
+                              fillColor:
+                                  MaterialStateProperty.all(Colors.black),
                               shape: const CircleBorder(),
                               value: value.defaultTheme,
                               onChanged: (bool? newValue) {

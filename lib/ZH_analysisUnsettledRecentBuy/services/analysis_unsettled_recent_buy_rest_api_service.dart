@@ -5,6 +5,8 @@ import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/functions/http_api_helpers.dart';
+import '../../global/models/http_api_exception.dart';
 import '../models/analytics_unsettled_recent_buy_table_request.dart';
 import '../models/analytics_unsettled_recent_buy_table_response.dart';
 import '../models/unsettled_recent_buy_csv_request.dart';
@@ -26,36 +28,29 @@ class AnalysisUnsettledRecentBuyRestApiService {
           bool recentSorting) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return AnalyticsUnsettledRecentBuyTableResponse(
-            msg: appModule.dataStrings.genericError, status: false);
+
+      final userId = await _getUserID;
+
+      var url = Uri.parse("$baseUrl$userId/stock/unsettled-buy?sort=closest");
+
+      var payload = jsonEncode(stockData.toJson());
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+        return AnalyticsUnsettledRecentBuyTableResponse().fromJson(apiResponse);
       } else {
-        final userId = await _getUserID;
-
-        var url = Uri.parse("$baseUrl$userId/stock/unsettled-buy?sort=closest");
-
-        var payload = jsonEncode(stockData.toJson());
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-
-        if (response.statusCode == 200) {
-          dynamic apiResponse = jsonDecode(response.body);
-          return AnalyticsUnsettledRecentBuyTableResponse()
-              .fromJson(apiResponse);
-        } else {
-          return AnalyticsUnsettledRecentBuyTableResponse(
-              data: [], msg: "No data found", status: false);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return AnalyticsUnsettledRecentBuyTableResponse(
-          msg: e.toString(), status: false);
+      throw e;
     }
   }
 
@@ -63,29 +58,24 @@ class AnalysisUnsettledRecentBuyRestApiService {
       UnsettledRecentBuyCsvRequest stockName) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
-      } else {
-        final userId = await _getUserID;
-        var payload = json.encode(stockName.toJson());
-        var url = Uri.parse(
-            "$baseUrl$userId/stock/analytic-table/unsettled-buy/downloadCSV");
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
 
-        if (response.statusCode == 200) {
-          return UnsettledRecentBuyCsvResponse()
-              .fromJson(jsonDecode(response.body));
-        } else if (response.statusCode == 400) {
-          return UnsettledRecentBuyCsvResponse()
-              .fromJson(jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
+      final userId = await _getUserID;
+      var payload = json.encode(stockName.toJson());
+      var url = Uri.parse(
+          "$baseUrl$userId/stock/analytic-table/unsettled-buy/downloadCSV");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      if (httpStatusChecker(response)) {
+        return UnsettledRecentBuyCsvResponse()
+            .fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 }

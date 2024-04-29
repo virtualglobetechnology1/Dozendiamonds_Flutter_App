@@ -32,7 +32,7 @@ class AuthenticationRestApiService {
       }
       return accessToken;
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 

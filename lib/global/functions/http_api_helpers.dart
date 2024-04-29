@@ -14,12 +14,17 @@ bool httpStatusChecker(Response response) {
         {
           return true;
         }
+      case 204:
+        {
+          return true;
+        }
       case 400:
         {
           try {
             Map<String, dynamic> apiResponse = jsonDecode(response.body);
-            String errTitle = "";
-            String errSuggestion = "";
+            String errTitle = "Oops! Something went wrong.";
+            String errSuggestion =
+                "We encountered a problem processing your request. It seems there's an issue with the information you provided.";
             if (apiResponse.containsKey('error')) {
               if ((apiResponse['error'] as Map<String, dynamic>)
                   .containsKey('description')) {
@@ -29,23 +34,22 @@ bool httpStatusChecker(Response response) {
                   .containsKey('suggestion')) {
                 errSuggestion = apiResponse['error']['suggestion'];
               }
-            } else {
-              throw HttpApiException(errorCode: 500);
             }
             throw HttpApiException(
-                errorCode: 500,
+                errorCode: 400,
                 errorTitle: errTitle,
                 errorSuggestion: errSuggestion);
           } catch (e) {
-            throw HttpApiException(errorCode: 500);
+            throw e;
           }
         }
       case 404:
         {
           try {
             Map<String, dynamic> apiResponse = jsonDecode(response.body);
-            String errTitle = "";
-            String errSuggestion = "";
+            String errTitle = "We couldn't find what you're looking for.";
+            String errSuggestion =
+                "The resource you're trying to access doesn't seem to exist.";
             if (apiResponse.containsKey('error')) {
               if ((apiResponse['error'] as Map<String, dynamic>)
                   .containsKey('description')) {
@@ -55,23 +59,22 @@ bool httpStatusChecker(Response response) {
                   .containsKey('suggestion')) {
                 errSuggestion = apiResponse['error']['suggestion'];
               }
-            } else {
-              throw HttpApiException(errorCode: 404);
             }
             throw HttpApiException(
                 errorCode: 404,
                 errorTitle: errTitle,
                 errorSuggestion: errSuggestion);
           } catch (e) {
-            throw HttpApiException(errorCode: 404);
+            throw e;
           }
         }
       case 408:
         {
           try {
             Map<String, dynamic> apiResponse = jsonDecode(response.body);
-            String errTitle = "";
-            String errSuggestion = "";
+            String errTitle = "Oops! Your request took too long to process.";
+            String errSuggestion =
+                "It seems your request exceeded the time limit.";
             if (apiResponse.containsKey('error')) {
               if ((apiResponse['error'] as Map<String, dynamic>)
                   .containsKey('description')) {
@@ -81,15 +84,13 @@ bool httpStatusChecker(Response response) {
                   .containsKey('suggestion')) {
                 errSuggestion = apiResponse['error']['suggestion'];
               }
-            } else {
-              throw HttpApiException(errorCode: 408);
             }
             throw HttpApiException(
                 errorCode: 408,
                 errorTitle: errTitle,
                 errorSuggestion: errSuggestion);
           } catch (e) {
-            throw HttpApiException(errorCode: 408);
+            throw e;
           }
         }
       case 502:
@@ -104,8 +105,9 @@ bool httpStatusChecker(Response response) {
         {
           try {
             Map<String, dynamic> apiResponse = jsonDecode(response.body);
-            String errTitle = "Internal server error.";
-            String errSuggestion = "Please try again later!";
+            String errTitle = "Something unexpected happened on our end.";
+            String errSuggestion =
+                "We're experiencing technical difficulties that prevent us from fulfilling your request.";
             if (apiResponse.containsKey('error')) {
               if ((apiResponse['error'] as Map<String, dynamic>)
                   .containsKey('description')) {
@@ -115,24 +117,42 @@ bool httpStatusChecker(Response response) {
                   .containsKey('suggestion')) {
                 errSuggestion = apiResponse['error']['suggestion'];
               }
-            } else {
-              throw HttpApiException(errorCode: 500);
             }
             throw HttpApiException(
                 errorCode: 500,
                 errorTitle: errTitle,
                 errorSuggestion: errSuggestion);
           } catch (e) {
-            throw HttpApiException(errorCode: 500);
+            throw e;
           }
         }
       default:
         {
-          return true;
+          try {
+            Map<String, dynamic> apiResponse = jsonDecode(response.body);
+            String errTitle = "Something unexpected happened on our end.";
+            String errSuggestion =
+                "We're experiencing technical difficulties that prevent us from fulfilling your request.";
+            if (apiResponse.containsKey('error')) {
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('description')) {
+                errTitle = apiResponse['error']['description'];
+              }
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('suggestion')) {
+                errSuggestion = apiResponse['error']['suggestion'];
+              }
+            }
+            throw HttpApiException(
+                errorCode: 500,
+                errorTitle: errTitle,
+                errorSuggestion: errSuggestion);
+          } catch (e) {
+            throw e;
+          }
         }
     }
   } on HttpApiException catch (e) {
-    print("err ${e.errorTitle}");
     throw e;
   }
 }

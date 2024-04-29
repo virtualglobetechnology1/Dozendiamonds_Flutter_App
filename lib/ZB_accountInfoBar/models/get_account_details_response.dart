@@ -27,7 +27,7 @@ class GetUserAccountDetailsResponse implements ApiRequestResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   int? usrAccuntId;
   String? usrAccuntNva;
   String? usrAccuntTca;

@@ -5,6 +5,8 @@ import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/functions/http_api_helpers.dart';
+import '../../global/models/http_api_exception.dart';
 import '../models/analytics_profit_vs_price_graph_request.dart';
 import '../models/analytics_profit_vs_price_graph_response.dart';
 import '../models/profit_vs_price_analytics_csv_request.dart';
@@ -24,65 +26,54 @@ class AnalysisProfitVsPriceRestApiService {
       AnalyticsProfitVsPriceGraphRequest stockData) async {
     try {
       var _accessToken = await _generateToken;
-      if (_accessToken.isNotEmpty) {
-        var userId = await _getUserID;
-        var payload = json.encode(stockData.toJson());
-        Uri url = Uri.parse("$baseUrl$userId/stock/analytics/profit-vs-price");
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: _accessToken
-        });
-        print("Analytics price vs stock value graph: ${response.body}");
-        if (response.statusCode == 200) {
-          var apiResponse = json.decode(response.body);
-          if (apiResponse['status']) {
-            return AnalyticsProfitVsPriceGraphResponse().fromJson(apiResponse);
-          } else {
-            return AnalyticsProfitVsPriceGraphResponse(
-                data: [],
-                msg: apiResponse['msg'],
-                status: apiResponse['status']);
-          }
-        }
+
+      var userId = await _getUserID;
+      var payload = json.encode(stockData.toJson());
+      Uri url = Uri.parse("$baseUrl$userId/stock/analytics/profit-vs-price");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: _accessToken
+      });
+
+      if (httpStatusChecker(response)) {
+        var apiResponse = json.decode(response.body);
+        return AnalyticsProfitVsPriceGraphResponse().fromJson(apiResponse);
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return null;
+      throw e;
     }
-    return null;
   }
 
   Future<ProfitVsPriceAnalyticsCsvResponse?> profitVsPriceAnalyticsCsv(
       ProfitVsPriceAnalyticsCsvRequest stockData) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return ProfitVsPriceAnalyticsCsvResponse(
-            msg: appModule.dataStrings.genericError, status: false);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/stock/analytics/downloadCsv");
+
+      var payload = jsonEncode(stockData.toJson());
+
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+
+        return ProfitVsPriceAnalyticsCsvResponse().fromJson(apiResponse);
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/stock/analytics/downloadCsv");
-
-        var payload = jsonEncode(stockData.toJson());
-        print("Profit vs price csv body: $payload");
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-
-        if (response.statusCode == 200) {
-          dynamic apiResponse = jsonDecode(response.body);
-          print("Profit vs price csv response: $apiResponse");
-          return ProfitVsPriceAnalyticsCsvResponse().fromJson(apiResponse);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return ProfitVsPriceAnalyticsCsvResponse(
-          msg: e.toString(), status: false);
+      throw e;
     }
-    return null;
   }
 }

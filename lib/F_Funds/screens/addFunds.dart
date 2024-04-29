@@ -2,6 +2,7 @@ import 'package:dozen_diamond/F_Funds/models/account_detail_response.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/global/widgets/info_alert_dialog.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -46,6 +47,7 @@ class _AddFundsState extends State<AddFunds> {
     _fundsProvider = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
     _paperAmountFocus.addListener(_handlePaperAmountFocus);
+    paperFundsAmount.addListener(_updateButtonState);
     callInitialApi();
   }
 
@@ -60,6 +62,12 @@ class _AddFundsState extends State<AddFunds> {
         apiState: _apiStateProvider!,
       );
     }
+  }
+
+  void _updateButtonState() {
+    setState(() {
+      // Update button state based on the text field value
+    });
   }
 
   void _handlePaperAmountFocus() {
@@ -173,34 +181,40 @@ class _AddFundsState extends State<AddFunds> {
           padding: const EdgeInsets.all(10.0),
           margin: EdgeInsets.symmetric(
               horizontal: MediaQuery.of(context).size.width * 0.2),
-          child: OutlinedButton(
-            onPressed: () {
-              showDialog(
-                context: context,
-                builder: (context) => const WithdrawalOptionDialogBox(),
-              );
-            },
-            style: OutlinedButton.styleFrom(
-              side: const BorderSide(width: 1.5, color: Colors.blue),
-              backgroundColor: Colors.blue,
-            ),
-            child: Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.repeat,
-                    color: Colors.white,
-                  ),
-                  Text(
-                    "Withdraw",
-                    style: TextStyle(fontSize: 15, color: Colors.white),
-                  )
-                ],
+          child: Consumer<ThemeProvider>(builder: (context, value, child) {
+            return OutlinedButton(
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => const WithdrawalOptionDialogBox(),
+                );
+              },
+              style: OutlinedButton.styleFrom(
+                side: BorderSide(
+                    width: 1.5,
+                    color:
+                        value.defaultTheme ? Color(0XFF07A9e9f) : Colors.blue),
+                backgroundColor:
+                    value.defaultTheme ? Color(0XFF07A9e9f) : Colors.blue,
               ),
-            ),
-          ),
+              child: Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.repeat,
+                      color: Colors.white,
+                    ),
+                    Text(
+                      "Withdraw",
+                      style: TextStyle(fontSize: 15, color: Colors.white),
+                    )
+                  ],
+                ),
+              ),
+            );
+          }),
         ),
       ],
     );
@@ -271,7 +285,7 @@ class _AddFundsState extends State<AddFunds> {
         child: Icon(
           Icons.currency_rupee_rounded,
           size: 20,
-          color: Colors.white,
+          color: defaultTheme ? Colors.black : Colors.white,
         ),
       ),
     );
@@ -307,6 +321,7 @@ class _AddFundsState extends State<AddFunds> {
       floatingActionButton: Visibility(
         visible: !showFloatingActionBtn,
         child: FloatingActionButton.extended(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
           onPressed: () async {
             final result = await Navigator.push(
                 context,
@@ -340,7 +355,7 @@ class _AddFundsState extends State<AddFunds> {
                       return Card(
                         elevation: 20,
                         color: value.defaultTheme
-                            ? Color(0XFFB5C0D0)
+                            ? Color(0XFF2c3e50)
                             : Colors.black,
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
@@ -350,12 +365,36 @@ class _AddFundsState extends State<AddFunds> {
                           child: Column(
                             children: [
                               Row(
+                                // mainAxisSize: MainAxisSize.min,
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    "Total Cash Available ",
-                                    style: TextStyle(fontSize: 18),
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        "Total Paper Cash Available ",
+                                        style: TextStyle(
+                                            color: Colors.white, fontSize: 18),
+                                      ),
+                                      IconButton(
+                                          onPressed: () {
+                                            showDialog(
+                                              context: context,
+                                              builder: (context) {
+                                                return InfoAlertDialog()
+                                                    .infoAlertDialog(
+                                                        context,
+                                                        "About Paper Cash",
+                                                        "Paper Cash is not a real cash that you can withdraw to your bank account. Rather it is a demo cash for you to understand the trading process.");
+                                              },
+                                            );
+                                          },
+                                          icon: Icon(
+                                            Icons.info_outline,
+                                            size: 15,
+                                          ))
+                                    ],
                                   ),
                                   state.isLoading
                                       ? CircularProgressIndicator(
@@ -370,9 +409,7 @@ class _AddFundsState extends State<AddFunds> {
                                           style: TextStyle(
                                             fontSize: 18,
                                             fontWeight: FontWeight.bold,
-                                            color: value.defaultTheme
-                                                ? Colors.black
-                                                : Color(0Xff98d6e9),
+                                            color: Color(0Xff98d6e9),
                                           ),
                                         ),
                                 ],
@@ -433,15 +470,28 @@ class _AddFundsState extends State<AddFunds> {
                               style: TextStyle(
                                   fontSize: 17, fontWeight: FontWeight.w500),
                             ),
-                            onPressed: () {
-                              if (paperFundsAmount.text != "" &&
-                                  paperFundsAmount.text.isNotEmpty &&
-                                  _paperAmount.currentState!.validate()) {
-                                addPaperFunds();
-                              }
-                            },
-                            style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.green),
+                            onPressed: paperFundsAmount.text == "" &&
+                                    paperFundsAmount.text.isEmpty
+                                ? null
+                                : () {
+                                    if (paperFundsAmount.text != "" &&
+                                        paperFundsAmount.text.isNotEmpty &&
+                                        _paperAmount.currentState!.validate()) {
+                                      addPaperFunds();
+                                    }
+                                  },
+                            style: ButtonStyle(
+                              backgroundColor:
+                                  MaterialStateProperty.resolveWith<Color>(
+                                (Set<MaterialState> states) {
+                                  if (states.contains(MaterialState.disabled)) {
+                                    return Colors
+                                        .grey; // Color for disabled state
+                                  }
+                                  return Colors.green; // Default color
+                                },
+                              ),
+                            ),
                           ),
                         )),
                         const SizedBox(

@@ -6,6 +6,7 @@ import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/models/http_api_exception.dart';
 import '../models/close_trade_request.dart';
 import '../models/close_trade_response.dart';
 import '../models/get_all_executed_trade_list_response.dart';
@@ -30,22 +31,19 @@ class TradesRestApiService {
   Future<GetAllExecutedTradeListResponse?> getAllExecutedTradeList() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
-      } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/activity/trading");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
 
-        if (httpStatusChecker(response)) {
-          return GetAllExecutedTradeListResponse()
-              .fromJson(jsonDecode(response.body));
-        } else {
-          throw Exception(appModule.dataStrings.genericError);
-        }
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/activity/trading");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      if (httpStatusChecker(response)) {
+        return GetAllExecutedTradeListResponse()
+            .fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
       throw e;
@@ -56,31 +54,22 @@ class TradesRestApiService {
       TotalPositionTradeActionRequest totalPositionTradeAction) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var payload = json.encode(totalPositionTradeAction.toJson());
+      var url = Uri.parse("$baseUrl$userId/trade/totalunit");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return TotalPositionTradeActionResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var payload = json.encode(totalPositionTradeAction.toJson());
-        var url = Uri.parse("$baseUrl$userId/trade/totalunit");
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (response.statusCode == 200) {
-          return TotalPositionTradeActionResponse()
-              .fromJson(jsonDecode(response.body));
-        } else if (response.statusCode == 400) {
-          dynamic apiResponse = jsonDecode(response.body);
-          return TotalPositionTradeActionResponse(
-            data: null,
-            msg: apiResponse['msg'],
-            status: apiResponse['status'],
-          );
-        }
-        throw Exception(appModule.dataStrings.genericError);
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
@@ -88,58 +77,49 @@ class TradesRestApiService {
       CloseTradeRequest requestBody) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return null;
-      } else {
-        var userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/trade/close-trade");
-        var payload = json.encode(requestBody);
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
 
-        if (response.statusCode == 200) {
-          final apiResponse = json.decode(response.body);
-          return CloseTradeResponse().fromJson(apiResponse);
-        } else if (response.statusCode == 400) {
-          final apiResponse = json.decode(response.body);
-          return CloseTradeResponse(status: false, msg: apiResponse["msg"]);
-        }
+      var userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/trade/close-trade");
+      var payload = json.encode(requestBody);
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        final apiResponse = json.decode(response.body);
+        return CloseTradeResponse().fromJson(apiResponse);
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return null;
+      throw e;
     }
-    return null;
   }
 
   Future<ReduceTradeResponse> reduceTrade(
       ReduceTradeRequest reduceTradeRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var payload = json.encode(reduceTradeRequest.toJson());
+      var url = Uri.parse("$baseUrl$userId/trade/reduce");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return ReduceTradeResponse().fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var payload = json.encode(reduceTradeRequest.toJson());
-        var url = Uri.parse("$baseUrl$userId/trade/reduce");
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (response.statusCode == 200) {
-          return ReduceTradeResponse().fromJson(jsonDecode(response.body));
-        } else if (response.statusCode == 400) {
-          return ReduceTradeResponse().fromJson(jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
@@ -147,45 +127,39 @@ class TradesRestApiService {
       ReplicateTradeRequest replicateTradeRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var payload = json.encode(replicateTradeRequest.toJson());
+      var url = Uri.parse("$baseUrl$userId/trade/replicate");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return ReplicateTradeResponse().fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var payload = json.encode(replicateTradeRequest.toJson());
-        var url = Uri.parse("$baseUrl$userId/trade/replicate");
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (response.statusCode == 200) {
-          return ReplicateTradeResponse().fromJson(jsonDecode(response.body));
-        } else if (response.statusCode == 400) {
-          return ReplicateTradeResponse().fromJson(jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
   Future<UserTradeDownloadCsvResponse?> userTradeDownloadCsv() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/activity/trading/downloadCsv");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return UserTradeDownloadCsvResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/activity/trading/downloadCsv");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (httpStatusChecker(response)) {
-          return UserTradeDownloadCsvResponse()
-              .fromJson(jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
       throw e;

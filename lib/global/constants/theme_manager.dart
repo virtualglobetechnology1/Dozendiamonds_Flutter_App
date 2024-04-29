@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+const darkbackGroundColor = Color(0xFF15181F);
+
 const appTextStyleDark =
     TextStyle(color: Colors.white, fontFamily: "Roboto_Condensed");
 
 const appTextStyleLight =
-    TextStyle(color: const Color(0xFF15181F), fontFamily: "Roboto_Condensed");
+    TextStyle(color: darkbackGroundColor, fontFamily: "Roboto_Condensed");
 
 class ThemeManager {
   ThemeData defaultThemeData = ThemeData(
@@ -49,7 +51,7 @@ class ThemeManager {
     visualDensity: VisualDensity.adaptivePlatformDensity,
   );
   ThemeData darkThemeData = ThemeData(
-    scaffoldBackgroundColor: const Color(0xFF15181F),
+    scaffoldBackgroundColor: darkbackGroundColor,
     inputDecorationTheme: InputDecorationTheme(
       border: OutlineInputBorder(
         borderSide: BorderSide(
@@ -77,7 +79,7 @@ class ThemeManager {
     dialogBackgroundColor: Colors.black,
     iconTheme: IconThemeData(color: Colors.white),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      backgroundColor: Color(0xFF15181F),
+      backgroundColor: darkbackGroundColor,
       selectedItemColor: Colors.white,
       unselectedItemColor: Colors.white.withOpacity(.60),
     ),

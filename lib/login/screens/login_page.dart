@@ -1,3 +1,6 @@
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
+import 'package:provider/provider.dart';
+
 import '../../ZG_signupEmail/services/signup_email_rest_api_service.dart';
 import '../../login/models/login_user_request.dart';
 import '../../ZM_mpin/screens/mpin_generation_page.dart';
@@ -34,7 +37,7 @@ class _LoginPageState extends State<LoginPage> {
   final bool _isObscure1 = false;
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
-
+  ApiStateProvider? _apiStateProvider;
   @override
   void initState() {
     super.initState();
@@ -48,6 +51,7 @@ class _LoginPageState extends State<LoginPage> {
         );
       }
     });
+    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   Future<void> verifyEmailShootOtp() async {
@@ -56,7 +60,6 @@ class _LoginPageState extends State<LoginPage> {
       email: textEditingController.text,
     ));
     if (mounted) {
-      print("shoot shoot: ${result?.status}");
       if (result?.status == true) {
         return showDialog(
           barrierDismissible: false,
@@ -78,13 +81,12 @@ class _LoginPageState extends State<LoginPage> {
       password: textEditingController1.text,
     ))
         .then((res) {
-      print("shoot asd: ${res?.message}");
       if (res?.message == "Please verify your email address") {
         Fluttertoast.showToast(
           msg: 'Email sent to registered email ID containing verification pin!',
         );
         verifyEmailShootOtp();
-      } else if (res != null && res.error == false) {
+      } else if (res != null && res.status == true) {
         SharedPreferences.getInstance().then((pref) {
           if (widget.forgotMpin || !res.data!.regMpinExist!) {
             Navigator.pushReplacement(
@@ -139,6 +141,8 @@ class _LoginPageState extends State<LoginPage> {
               );
             });
       }
+    }).catchError((err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     });
   }
 

@@ -1,4 +1,6 @@
+import 'package:dozen_diamond/About/screens/about_page.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 
 import '../../reusableConstantServices/notknown/helper.dart';
@@ -8,7 +10,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../settings/screens/settings_page.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 
@@ -47,7 +48,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
         elevation: 10,
         child: Consumer<ThemeProvider>(builder: (context, value, child) {
           return Container(
-            color: value.defaultTheme ? Colors.white : Color(0xFF15181F),
+            color: value.defaultTheme ? Color(0xFFF6F1EE) : Color(0xFF15181F),
             child: ListView(
               padding: EdgeInsets.zero,
               children: [
@@ -140,10 +141,10 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                 ),
                 if (showAccountOption) ...[
-                  Divider(
-                    color: Colors.white70,
-                    height: 1,
-                  ),
+                  // Divider(
+                  //   color: Colors.white70,
+                  //   height: 1,
+                  // ),
                   Container(
                     decoration: BoxDecoration(
                       color: value.defaultTheme
@@ -198,10 +199,10 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       ),
                     ),
                   ),
-                  Divider(
-                    color: Colors.white70,
-                    height: 1,
-                  ),
+                  // Divider(
+                  //   color: Colors.white70,
+                  //   height: 1,
+                  // ),
                   Container(
                     decoration: BoxDecoration(
                       color: value.defaultTheme
@@ -382,17 +383,18 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                   child: ListTile(
                     onTap: () {
-                      // Navigator.of(context).pop();
-                      // Navigator.of(context).push(MaterialPageRoute(
-                      //   builder: (context) {
-                      //     return SupportAppPage(
-                      //       updateIndex: widget.updateIndex,
-                      //       title: 'About',
-                      //     );
-                      //   },
-                      // ));
-                      Fluttertoast.showToast(
-                          msg: "This feature will unlock soon");
+                      if (kIsWeb) {
+                        Navigator.of(context).push(MaterialPageRoute(
+                          builder: (context) {
+                            return AboutPage();
+                          },
+                        ));
+                      } else {
+                        Fluttertoast.showToast(
+                            msg: "This feature will unlock soon");
+                      }
+                      // Fluttertoast.showToast(
+                      //     msg: "This feature will unlock soon");
                     },
                     leading: Image.asset(
                       "lib/global/assets/icons/ic_about.png",

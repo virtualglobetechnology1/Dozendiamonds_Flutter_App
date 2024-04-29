@@ -12,12 +12,13 @@ import 'package:dozen_diamond/ZI_Search/stateManagement/dataProvider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/selected_stock_socket_provider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/ZZZZ_main/services/main_file_services.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
+import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -48,7 +49,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   //<--------starts here ------->
-  if (Platform.isAndroid) {
+  if (!kIsWeb) {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
@@ -56,9 +57,9 @@ void main() async {
     //listening to background notification
     print("here is the token $userNotificationToken");
     FirebaseMessaging.onBackgroundMessage(_firebaseBackgroundMessage);
-    MainFileService().pushNotificationResponse(userNotificationToken);
-    //<-------ends here----------->
+    // MainFileService().pushNotificationResponse(userNotificationToken);
   }
+  //<-------ends here----------->
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -99,6 +100,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: ActivityProvider()),
         ChangeNotifierProvider.value(value: TradeMainProvider()),
         ChangeNotifierProvider.value(value: FundsProvider()),
+        ChangeNotifierProvider.value(value: TradingStatusProvider()),
         ChangeNotifierProvider.value(value: ApiStateProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {

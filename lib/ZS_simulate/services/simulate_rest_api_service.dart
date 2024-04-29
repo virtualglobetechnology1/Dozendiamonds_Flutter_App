@@ -24,24 +24,21 @@ class SimulateRestApiService {
       SimulateStockRequest simulateStockRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/simulateStockPrice");
+      var payload = json.encode(simulateStockRequest.toJson());
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return SimulateStockReponse().fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/simulateStockPrice");
-        var payload = json.encode(simulateStockRequest.toJson());
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (httpStatusChecker(response)) {
-          return SimulateStockReponse().fromJson(jsonDecode(response.body));
-        } else {
-          throw HttpApiException(errorCode: 404);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 }

@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZH_analysisAlpha/screens/analysis_alpha.dart';
 import 'package:dozen_diamond/ZH_analysisProfitVsPrice/screens/analysis_profit_vs_price.dart';
 import 'package:dozen_diamond/ZH_analysisSettledClosestTrade/screens/analysis_settled_closest_trade.dart';
@@ -5,6 +6,7 @@ import 'package:dozen_diamond/ZH_analysisSettledRecentTrade/screens/analysis_set
 import 'package:dozen_diamond/ZH_analysisTradeAnalytics/screens/analysis_trade_analytics.dart';
 import 'package:dozen_diamond/ZH_analysisUnsettledClosestBuy/screens/analysis_unsettled_closest_buy.dart';
 import 'package:dozen_diamond/ZH_analysisUnsettledRecentBuy/screens/analysis_unsettled_recent_buy.dart';
+import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
@@ -23,6 +25,7 @@ class SelectAnalysisType extends StatefulWidget {
 }
 
 class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
   List<AnalysisType> _analysisTypes = [
     AnalysisType(
       itemId: 1,
@@ -56,6 +59,10 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
     }
   }
 
+  void _triggerDrawer() {
+    _key.currentState!.openDrawer();
+  }
+
   Future<void> getSelectedStockList() async {
     SharedPreferences.getInstance().then((pref) {
       AnalyticsRestApiService().tradeAnalyticStockList().then((value) {
@@ -83,57 +90,55 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   }
 
   Widget stockListDropdownButton() {
-    return Container(
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          padding: EdgeInsets.zero,
-          iconSize: _stockListApiCall && selectedStockList.isEmpty ? 0.0 : 24.0,
-          hint: Text(
-            _selectedStockDropdownPlaceholder!,
-            style: TextStyle(color: Colors.white),
-          ),
-          value: _selectedStock,
-          onChanged: (value) {
-            _selectedStock = value;
-            if (value == "Tickers") {
-              warningMessage = "Please select ticker for analysis";
-            } else {
-              warningMessage = "Please select analysis type";
-            }
-            _updateState();
-          },
-          dropdownColor: Colors.black,
-          items: selectedStockList
-              .map(
-                (String? stock) => DropdownMenuItem<String>(
-                  child: Text(
-                    stock!,
+    return Consumer<ThemeProvider>(builder: (context, value, child) {
+      return Container(
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<String>(
+            padding: EdgeInsets.zero,
+            iconSize:
+                _stockListApiCall && selectedStockList.isEmpty ? 0.0 : 24.0,
+            hint: Text(
+              _selectedStockDropdownPlaceholder!,
+              style: TextStyle(color: Colors.white),
+            ),
+            value: _selectedStock,
+            onChanged: (value) {
+              _selectedStock = value;
+              if (value == "Tickers") {
+                warningMessage = "Please select ticker for analysis";
+              } else {
+                warningMessage = "Please select analysis type";
+              }
+              _updateState();
+            },
+            dropdownColor: value.defaultTheme ? Colors.white : Colors.black,
+            items: selectedStockList
+                .map(
+                  (String? stock) => DropdownMenuItem<String>(
+                    child: Text(
+                      stock!,
+                    ),
+                    value: stock,
                   ),
-                  value: stock,
-                ),
-              )
-              .toList(),
+                )
+                .toList(),
+          ),
         ),
-      ),
-      decoration: BoxDecoration(
-          border: Border.all(color: Colors.white),
-          borderRadius: BorderRadius.circular(5)),
-      padding: EdgeInsets.symmetric(horizontal: 10),
-      height: 45,
-      margin: EdgeInsets.symmetric(horizontal: 25, vertical: 10),
-    );
-  }
-
-  final GlobalKey<ScaffoldState> _key = GlobalKey();
-
-  void _triggerDrawer() {
-    _key.currentState!.openDrawer();
+        decoration: BoxDecoration(
+            border: Border.all(
+                color: value.defaultTheme ? Colors.black : Colors.white),
+            borderRadius: BorderRadius.circular(5)),
+        padding: EdgeInsets.symmetric(horizontal: 10),
+        height: 45,
+        margin: EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+      );
+    });
   }
 
   Widget analysisButton(AnalysisType analysisType) {
     return InkWell(
       onTap: () {
-        if (_selectedStock == "Tickers") {
+        if (_selectedStock == "Tickers" || !_stockListApiCall) {
           Fluttertoast.showToast(msg: "Please select ticker for analysis");
         } else if (_selectedStockDropdownPlaceholder == "No stocks available") {
           Fluttertoast.showToast(msg: "No stock available for analysis");
@@ -219,8 +224,8 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: _key,
-      resizeToAvoidBottomInset: false,
       drawer: NavigationDrawerWidget(),
+      resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: Stack(
           children: [

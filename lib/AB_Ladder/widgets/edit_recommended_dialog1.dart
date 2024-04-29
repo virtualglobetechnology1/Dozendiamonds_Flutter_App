@@ -1,3 +1,5 @@
+import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
+
 import '../../AB_ladder/constants/ladder_data.dart';
 import '../models/create_ladder_request.dart';
 import 'package:flutter/material.dart';
@@ -5,7 +7,6 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
-import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
 import '../models/delete_ladder_request.dart';
 import '../../AB_ladder/models/ladder_list_model.dart';
 import '../../AB_ladder/widgets/line_chart_sample4.dart';
@@ -41,27 +42,29 @@ class EditRecommendedDialog extends StatefulWidget {
   final int? setDefaultBuySellQty;
   final bool? newLadder;
   final int? symSecurityCode;
+  final double? stepSize;
 
-  EditRecommendedDialog(
-      {Key? key,
-      required this.tE,
-      this.initialPurchasePrice,
-      required this.currentStockPrice,
-      required this.allocatedCash,
-      required this.stockName,
-      this.updateLadder = false,
-      this.minimumPriceForUpdateLadder = 0.0,
-      this.updateLadderList,
-      this.ladderId,
-      this.ladStatus,
-      this.ladderName,
-      required this.symSecurityId,
-      required this.editLadder,
-      this.isMarketOrder = false,
-      this.setDefaultBuySellQty,
-      this.newLadder = true,
-      this.symSecurityCode})
-      : super(key: key);
+  EditRecommendedDialog({
+    Key? key,
+    required this.tE,
+    this.initialPurchasePrice,
+    required this.currentStockPrice,
+    required this.allocatedCash,
+    required this.stockName,
+    this.stepSize,
+    this.updateLadder = false,
+    this.minimumPriceForUpdateLadder = 0.0,
+    this.updateLadderList,
+    this.ladderId,
+    this.ladStatus,
+    this.ladderName,
+    required this.symSecurityId,
+    required this.editLadder,
+    this.isMarketOrder = false,
+    this.setDefaultBuySellQty,
+    this.newLadder = true,
+    this.symSecurityCode,
+  }) : super(key: key);
 
   @override
   State<EditRecommendedDialog> createState() => _EditRecommendedDialogState();
@@ -371,7 +374,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                                   _maxPurchaseCost + _maxPurchaseCost,
                               ladCashGainForInitialPurchase:
                                   _initialPurchaseCost,
-                              ladStepSize: _stepSize,
+                              ladStepSize: widget.stepSize,
                               ladId: widget.ladderId,
                               ladLadderName: widget.ladderName,
                               ladStatus: "",
@@ -465,7 +468,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                                     _maxPurchaseCost + _maxPurchaseCost,
                                 ladCashGainForInitialPurchase:
                                     _initialPurchaseCost,
-                                ladStepSize: _stepSize,
+                                ladStepSize: widget.stepSize,
                                 ladMarketOrder: marketOrder,
                                 securityCode: widget.symSecurityCode),
                           )
@@ -1226,7 +1229,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                                 double.tryParse(widget.currentStockPrice) ??
                                     0.0,
                             historicalData: historicalValues,
-                            stepSize: _stepSize,
+                            stepSize: widget.stepSize ?? 0.0,
                           ),
                         ),
                       ),
@@ -1516,7 +1519,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                                     color: Colors.white70,
                                     fontSize: 16,
                                   )),
-                              Text(_stepSize.toStringAsFixed(2),
+                              Text(widget.stepSize?.toStringAsFixed(2) ?? "0",
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
                                     fontWeight: FontWeight.bold,

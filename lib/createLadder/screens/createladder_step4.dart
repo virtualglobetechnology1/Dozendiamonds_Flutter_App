@@ -1,9 +1,9 @@
-import 'dart:convert';
-
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/screens/main_page.dart';
+import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list_update_values_request.dart';
 import 'package:dozen_diamond/createLadder/screens/createladder_step2.dart';
+import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/createLadder/models/stock_ladder_name_model.dart';
@@ -11,10 +11,8 @@ import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import '../../AB_ladder/widgets/edit_recommended_dialog1.dart';
 import '../../DD_Navigation/widgets/bottom_nav_bar.dart';
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/functions/num_formatting.dart';
-import '../models/ladder_creation_stock_list_update_values_request.dart';
 import '../stateManagement/create_ladder_provider.dart';
 
 class CreateLadder4 extends StatefulWidget {
@@ -30,12 +28,20 @@ class CreateLadder4 extends StatefulWidget {
 
 class _CreateLadder4State extends State<CreateLadder4> {
   RestApiService restApiService = RestApiService();
+  CreateLadderProvider? _stateProvider;
+  ThemeProvider? _themeProvider;
+  TermsInfoConstant termsInfoConstant = TermsInfoConstant();
+
+  void initState() {
+    super.initState();
+    _stateProvider = Provider.of(context, listen: false);
+    _themeProvider = Provider.of(context, listen: false);
+  }
 
   Future<void> _updateLadderValuesForCreationStock(
       bool themeValue,
       LadderCreationStockListUpdateValuesRequest
           ladderCreationStockListUpdateValuesRequest) async {
-    print(json.encode(ladderCreationStockListUpdateValuesRequest.toJson()));
     await restApiService
         .updateLadderValuesForCreationStock(
             ladderCreationStockListUpdateValuesRequest)
@@ -43,9 +49,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
       (value) {
         if (value.status!) {
           successfullyUpdated(context, themeValue);
-        } else {
-          print("here is the reason ${value.msg}");
-        }
+        } else {}
       },
     );
   }
@@ -66,10 +70,9 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   actions: [
                     TextButton(
                       onPressed: () {
-                        value.index++;
-                        print("these is the index of the ${value.index}");
-                        if (value.index <=
-                            value.stockAndLadderList.length - 1) {
+                        _stateProvider!.index++;
+                        if (_stateProvider!.index <=
+                            _stateProvider!.stockAndLadderList.length - 1) {
                         } else {
                           Navigator.of(context).pushReplacement(
                             MaterialPageRoute(
@@ -126,6 +129,229 @@ class _CreateLadder4State extends State<CreateLadder4> {
         });
   }
 
+  Widget stepsizeUi() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          flex: 2,
+          child: Row(
+            children: [
+              Text("Step Size", style: TextStyle(fontSize: 16)),
+              InfoIconDisplay().infoIconDisplay(
+                  context,
+                  termsInfoConstant.titleStepSize,
+                  termsInfoConstant.messageStepSize)
+            ],
+          ),
+        ),
+        SizedBox(
+          width: 30,
+        ),
+        Expanded(
+          flex: 3,
+          child: TextFormField(
+            controller: _stateProvider!.stepSizeController,
+            onTap: () {
+              List<String> splittedValues = doublValueSplitterBydot(
+                  _stateProvider!.currentStockParameters.clpStepSize!.text);
+              _stateProvider!.updateStepSize(
+                splittedValues[0],
+                splittedValues[1],
+                _stateProvider!.currentStockParameters.clpStepSize!.text.length,
+              );
+            },
+            onChanged: (inputStepSize) {
+              List<String> splittedValues =
+                  doublValueSplitterBydot(inputStepSize);
+              _stateProvider!.updateStepSize(
+                splittedValues[0],
+                splittedValues[1],
+                _stateProvider!.stepSizeController.selection.baseOffset,
+              );
+            },
+            decoration: allocatedAmountFieldDecoration(
+                Icon(
+                  Icons.currency_rupee_sharp,
+                  color: _themeProvider!.defaultTheme
+                      ? Colors.black
+                      : Colors.white,
+                  size: 18,
+                ),
+                _themeProvider!.defaultTheme),
+            keyboardType: TextInputType.number,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget stepsizeWarningUi() {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 5),
+      child: Text(
+        _stateProvider!.stepSizeWarning,
+        style: TextStyle(color: Colors.yellow),
+      ),
+    );
+  }
+
+  Widget buySellQtyUi() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            Text("Def. buy/sell Qty", style: TextStyle(fontSize: 16)),
+            InfoIconDisplay().infoIconDisplay(
+                context,
+                termsInfoConstant.titleDefaultBuySellQty,
+                termsInfoConstant.messageDefaultBuySellQty)
+          ],
+        ),
+        SizedBox(
+          width: 30,
+        ),
+        Expanded(
+          flex: 3,
+          child: TextFormField(
+            controller: _stateProvider!.buySellQtyController,
+            onChanged: (inputBuySellQty) {
+              _stateProvider!.updateBuySellQty(
+                inputBuySellQty.replaceAll(',', ''),
+                _stateProvider!.buySellQtyController.selection.baseOffset,
+              );
+            },
+            decoration: allocatedAmountFieldDecoration(
+                null, _themeProvider!.defaultTheme),
+            keyboardType: TextInputType.number,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget buySellQtyWarningUi() {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 5),
+      child: Text(
+        _stateProvider!.buySellQtyWarning,
+        style: TextStyle(color: Colors.yellow),
+      ),
+    );
+  }
+
+  Widget heading() {
+    return Container(
+      margin: EdgeInsets.all(20),
+      child: Column(
+        children: [
+          Text(
+            "For ${widget.stockName}",
+            style: TextStyle(fontSize: 20),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget subHeading() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 20.0, bottom: 20.0),
+      child: Text("Select Steps", style: TextStyle(fontSize: 18)),
+    );
+  }
+
+  Widget backBtn() {
+    return ElevatedButton(
+      onPressed: () {
+        Navigator.pop(context);
+      },
+      child: Text("Back"),
+    );
+  }
+
+  Widget nextCreateLadderBtn() {
+    return ElevatedButton(
+        onPressed: () {
+          // readyForUpdatingTheLadder(
+          //   _themeProvider!.defaultTheme,
+          //   context,
+          //   _stateProvider!.stockAndLadderList[
+          //       _stateProvider!.index],
+          //   value,
+          // );
+
+          showDialog(
+            context: context,
+            builder: (context) {
+              return EditRecommendedDialog(
+                symSecurityId: _stateProvider!.stockSymSecurityId,
+                stockName: _stateProvider!.stockSymSecurityId,
+                tE: _stateProvider!.targetPrice.toString(),
+                initialPurchasePrice:
+                    _stateProvider!.initialBuyPrice.toString(),
+                currentStockPrice: _stateProvider!.initialBuyPrice.toString(),
+                allocatedCash:
+                    double.parse(_stateProvider!.cashAllocated.toString()),
+                isMarketOrder: true,
+                minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
+                updateLadder: true,
+                editLadder: false,
+                newLadder: true,
+                symSecurityCode:
+                    _stateProvider!.currentStockParameters.symSecurityCode,
+                stepSize: _stateProvider!.stepSize,
+              );
+            },
+          ).then((dialogBoxResponse) {
+            if (dialogBoxResponse == "ladderCreated") {
+              if (_stateProvider!.index ==
+                  _stateProvider!.stockAndLadderList.length - 1) {
+                Navigator.pop(context);
+                Navigator.pop(context);
+                Navigator.pop(context);
+                Navigator.of(context).pushReplacement(MaterialPageRoute(
+                  builder: (context) => BottomNavigationbar(
+                    enableBackButton: false,
+                    enableMenuButton: true,
+                    switchIndex: 2,
+                    goToIndex: 1,
+                  ),
+                ));
+              } else {
+                _stateProvider!.index = _stateProvider!.index + 1;
+                Navigator.pop(context);
+                Navigator.pop(context);
+                Navigator.pop(context);
+                Navigator.pop(context);
+                Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(
+                    builder: (context) => CreateLadder2(
+                      _stateProvider!
+                          .stockAndLadderList[_stateProvider!.index].clpId,
+                      _stateProvider!.stockAndLadderList[_stateProvider!.index]
+                          .clpStockName,
+                      _stateProvider!.stockAndLadderList[_stateProvider!.index]
+                                  .stockLadders?.isNotEmpty ??
+                              false
+                          ? _stateProvider!
+                                  .stockAndLadderList[_stateProvider!.index]
+                                  .stockLadders![0]
+                                  .ladderName ??
+                              ""
+                          : "",
+                      _stateProvider!.index,
+                    ),
+                  ),
+                );
+              }
+            }
+          });
+        },
+        child: Text("Create ladder"));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -141,34 +367,18 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   ),
                   Consumer<CreateLadderProvider>(
                     builder: (context, value, child) {
-                      print("Step4 Index is ${value.index}");
-                      return value.stockAndLadderList.isEmpty
+                      return _stateProvider!.stockAndLadderList.isEmpty
                           ? Center(child: CircularProgressIndicator())
                           : Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Container(
-                                  margin: EdgeInsets.all(20),
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        "For ${widget.stockName}",
-                                        style: TextStyle(fontSize: 20),
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                                heading(),
                                 Container(
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                            left: 20.0, bottom: 20.0),
-                                        child: Text("Select Steps",
-                                            style: TextStyle(fontSize: 18)),
-                                      ),
+                                      subHeading(),
                                       Container(
                                         margin: EdgeInsets.only(
                                             left: 30.0, right: 20.0),
@@ -176,146 +386,18 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                             (context, themeValue, child) {
                                           return Column(
                                             children: [
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Expanded(
-                                                    flex: 2,
-                                                    child: Text("Step Size",
-                                                        style: TextStyle(
-                                                            fontSize: 16)),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 30,
-                                                  ),
-                                                  Expanded(
-                                                    flex: 3,
-                                                    child: TextFormField(
-                                                      controller: value
-                                                          .stepSizeController,
-                                                      onTap: () {
-                                                        List<String>
-                                                            splittedValues =
-                                                            doublValueSplitterBydot(value
-                                                                .currentStockParameters
-                                                                .clpStepSize!
-                                                                .text);
-                                                        value.updateStepSize(
-                                                          splittedValues[0],
-                                                          splittedValues[1],
-                                                          value
-                                                              .currentStockParameters
-                                                              .clpStepSize!
-                                                              .text
-                                                              .length,
-                                                        );
-                                                      },
-                                                      onChanged:
-                                                          (inputStepSize) {
-                                                        List<String>
-                                                            splittedValues =
-                                                            doublValueSplitterBydot(
-                                                                inputStepSize);
-                                                        value.updateStepSize(
-                                                          splittedValues[0],
-                                                          splittedValues[1],
-                                                          value
-                                                              .stepSizeController
-                                                              .selection
-                                                              .baseOffset,
-                                                        );
-                                                      },
-                                                      decoration:
-                                                          allocatedAmountFieldDecoration(
-                                                              Icon(
-                                                                Icons
-                                                                    .currency_rupee_sharp,
-                                                                color: themeValue
-                                                                        .defaultTheme
-                                                                    ? Colors
-                                                                        .black
-                                                                    : Colors
-                                                                        .white,
-                                                                size: 18,
-                                                              ),
-                                                              themeValue
-                                                                  .defaultTheme),
-                                                      keyboardType:
-                                                          TextInputType.number,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
+                                              stepsizeUi(),
                                               if (value
                                                       .stepSizeWarning.length !=
                                                   0)
-                                                Container(
-                                                  margin: EdgeInsets.symmetric(
-                                                      vertical: 5),
-                                                  child: Text(
-                                                    value.stepSizeWarning,
-                                                    style: TextStyle(
-                                                        color: Colors.yellow),
-                                                  ),
-                                                ),
+                                                stepsizeWarningUi(),
                                               SizedBox(height: 10),
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Expanded(
-                                                    flex: 2,
-                                                    child: Text(
-                                                        "Def. buy/sell Qty",
-                                                        style: TextStyle(
-                                                            fontSize: 16)),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 30,
-                                                  ),
-                                                  Expanded(
-                                                    flex: 3,
-                                                    child: TextFormField(
-                                                      controller: value
-                                                          .buySellQtyController,
-                                                      onChanged:
-                                                          (inputBuySellQty) {
-                                                        value.updateBuySellQty(
-                                                          inputBuySellQty
-                                                              .replaceAll(
-                                                                  ',', ''),
-                                                          value
-                                                              .buySellQtyController
-                                                              .selection
-                                                              .baseOffset,
-                                                        );
-                                                      },
-                                                      decoration:
-                                                          allocatedAmountFieldDecoration(
-                                                              null,
-                                                              themeValue
-                                                                  .defaultTheme),
-                                                      keyboardType:
-                                                          TextInputType.number,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              if (value.buySellQtyWarning
+                                              buySellQtyUi(),
+                                              if (_stateProvider!
+                                                      .buySellQtyWarning
                                                       .length !=
                                                   0)
-                                                Container(
-                                                  margin: EdgeInsets.symmetric(
-                                                      vertical: 5),
-                                                  child: Text(
-                                                    value.buySellQtyWarning,
-                                                    style: TextStyle(
-                                                        color: Colors.yellow),
-                                                  ),
-                                                )
+                                                buySellQtyWarningUi()
                                             ],
                                           );
                                         }),
@@ -336,119 +418,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceAround,
                                         children: [
-                                          ElevatedButton(
-                                            onPressed: () {
-                                              Navigator.pop(context);
-                                            },
-                                            child: Text("Back"),
-                                          ),
-                                          ElevatedButton(
-                                              onPressed: () {
-                                                // readyForUpdatingTheLadder(
-                                                //   themeValue.defaultTheme,
-                                                //   context,
-                                                //   value.stockAndLadderList[
-                                                //       value.index],
-                                                //   value,
-                                                // );
-
-                                                showDialog(
-                                                  context: context,
-                                                  builder: (context) {
-                                                    return EditRecommendedDialog(
-                                                      symSecurityId: value
-                                                          .stockSymSecurityId,
-                                                      stockName: value
-                                                          .stockSymSecurityId,
-                                                      tE: value.targetPrice
-                                                          .toString(),
-                                                      initialPurchasePrice:
-                                                          value.initialBuyPrice
-                                                              .toString(),
-                                                      currentStockPrice: value
-                                                          .initialBuyPrice
-                                                          .toString(),
-                                                      allocatedCash:
-                                                          double.parse(value
-                                                              .cashAllocated
-                                                              .toString()),
-                                                      isMarketOrder: true,
-                                                      minimumPriceForUpdateLadder:
-                                                          value.minimumPrice,
-                                                      updateLadder: true,
-                                                      editLadder: false,
-                                                      newLadder: true,
-                                                      symSecurityCode: value
-                                                          .currentStockParameters
-                                                          .symSecurityCode,
-                                                    );
-                                                  },
-                                                ).then((dialogBoxResponse) {
-                                                  if (dialogBoxResponse ==
-                                                      "ladderCreated") {
-                                                    if (value.index ==
-                                                        value.stockAndLadderList
-                                                                .length -
-                                                            1) {
-                                                      Navigator.pop(context);
-                                                      Navigator.pop(context);
-                                                      Navigator.pop(context);
-                                                      Navigator.of(context)
-                                                          .pushReplacement(
-                                                              MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            BottomNavigationbar(
-                                                          enableBackButton:
-                                                              false,
-                                                          enableMenuButton:
-                                                              true,
-                                                          switchIndex: 2,
-                                                          goToIndex: 1,
-                                                        ),
-                                                      ));
-                                                    } else {
-                                                      value.index =
-                                                          value.index + 1;
-                                                      Navigator.pop(context);
-                                                      Navigator.pop(context);
-                                                      Navigator.pop(context);
-                                                      Navigator.pop(context);
-                                                      Navigator.of(context)
-                                                          .pushReplacement(
-                                                        MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              CreateLadder2(
-                                                            value
-                                                                .stockAndLadderList[
-                                                                    value.index]
-                                                                .clpId,
-                                                            value
-                                                                .stockAndLadderList[
-                                                                    value.index]
-                                                                .clpStockName,
-                                                            value
-                                                                        .stockAndLadderList[value
-                                                                            .index]
-                                                                        .stockLadders
-                                                                        ?.isNotEmpty ??
-                                                                    false
-                                                                ? value
-                                                                        .stockAndLadderList[value
-                                                                            .index]
-                                                                        .stockLadders![
-                                                                            0]
-                                                                        .ladderName ??
-                                                                    ""
-                                                                : "",
-                                                            value.index,
-                                                          ),
-                                                        ),
-                                                      );
-                                                    }
-                                                  }
-                                                });
-                                              },
-                                              child: Text("Create ladder")),
+                                          backBtn(),
+                                          nextCreateLadderBtn()
                                         ],
                                       );
                                     });

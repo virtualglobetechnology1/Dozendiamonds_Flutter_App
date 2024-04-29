@@ -29,49 +29,43 @@ class TradeMainRestApiService {
   Future<ActiveLadderListResponse?> activeLadderList() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return ActiveLadderListResponse(
-            msg: appModule.dataStrings.genericError, status: false);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl2$userId/ladder/active-list");
+
+      var response = await http.get(
+        url,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+        return ActiveLadderListResponse().fromJson(apiResponse);
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl2$userId/ladder/active-list");
-
-        var response = await http.get(
-          url,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-
-        if (response.statusCode == 200) {
-          dynamic apiResponse = jsonDecode(response.body);
-          return ActiveLadderListResponse().fromJson(apiResponse);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return ActiveLadderListResponse(msg: e.toString(), status: false);
+      throw e;
     }
-    return null;
   }
 
   Future<GetStartTradingResponse?> getTradingStatus() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/activity/status");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return GetStartTradingResponse().fromJson(json.decode(response.body));
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/activity/status");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (httpStatusChecker(response)) {
-          return GetStartTradingResponse().fromJson(json.decode(response.body));
-        } else {
-          throw HttpApiException(errorCode: 404);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
       throw e;
@@ -81,49 +75,41 @@ class TradeMainRestApiService {
   Future<ActivateAllLadderResponse?> activateAllLadder() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
-      } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl2$userId/ladders/activate-all");
 
-        var response = await http.put(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (response.statusCode == 200) {
-          return ActivateAllLadderResponse()
-              .fromJson(jsonDecode(response.body));
-        } else {
-          return ActivateAllLadderResponse(
-              msg: "Something went wrong", status: false);
-        }
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl2$userId/ladders/activate-all");
+
+      var response = await http.put(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return ActivateAllLadderResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return ActivateAllLadderResponse(
-          msg: "Something went wrong", status: false);
+      throw e;
     }
   }
 
   Future<ActivityCsvResponse?> activityDownloadCsv() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/activity/csv");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return ActivityCsvResponse().fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/activity/csv");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (httpStatusChecker(response)) {
-          return ActivityCsvResponse().fromJson(jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
@@ -131,46 +117,39 @@ class TradeMainRestApiService {
       StartTradingRequest startTradingRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var payload = json.encode(startTradingRequest.toJson());
+      var url = Uri.parse("$baseUrl$userId/activity/trading");
+      var response = await http.put(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return StartTradingResponse().fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var payload = json.encode(startTradingRequest.toJson());
-        var url = Uri.parse("$baseUrl$userId/activity/trading");
-        var response = await http.put(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (httpStatusChecker(response)) {
-          return StartTradingResponse().fromJson(jsonDecode(response.body));
-        } else {
-          throw HttpApiException(errorCode: 404);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
   Future<IsAnyLadderActiveResponse?> isAnyLadderActive() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
-      } else {
-        var userId = await _getUserID;
-        var url = Uri.parse('$baseUrl2$userId/ladders/is-any-ladder-active');
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
 
-        if (httpStatusChecker(response)) {
-          return IsAnyLadderActiveResponse()
-              .fromJson(jsonDecode(response.body));
-        } else {
-          throw HttpApiException(errorCode: 404);
-        }
+      var userId = await _getUserID;
+      var url = Uri.parse('$baseUrl2$userId/ladders/is-any-ladder-active');
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      if (httpStatusChecker(response)) {
+        return IsAnyLadderActiveResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
       throw e;
@@ -180,25 +159,20 @@ class TradeMainRestApiService {
   Future<InActiveAllLadderResponse> deactiveAllLadder() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      var userId = await _getUserID;
+      var url = Uri.parse('$baseUrl2$userId/ladders/inactive-all');
+      var response = await http.put(url, headers: {
+        "content-type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken
+      });
+      if (httpStatusChecker(response)) {
+        return InActiveAllLadderResponse().fromJson(jsonDecode(response.body));
       } else {
-        var userId = await _getUserID;
-        var url = Uri.parse('$baseUrl2$userId/ladders/inactive-all');
-        var response = await http.put(url, headers: {
-          "content-type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken
-        });
-        print("deActiveAllLadder response is ${response.body}");
-        if (response.statusCode == 200) {
-          return InActiveAllLadderResponse()
-              .fromJson(jsonDecode(response.body));
-        } else {
-          throw "deActiveAllLadders error is status Code ${response.statusCode}";
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      throw ("deactiveAllLadder error in catch block $e");
+      throw e;
     }
   }
 }

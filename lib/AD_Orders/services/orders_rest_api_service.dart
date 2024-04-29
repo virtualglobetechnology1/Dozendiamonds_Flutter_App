@@ -25,22 +25,19 @@ class OrdersRestApiService {
   Future<GetAllStockOrderListResponse?> getAllStockOrderList() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
-      } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/ladder/openorder");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
 
-        if (httpStatusChecker(response)) {
-          return GetAllStockOrderListResponse()
-              .fromJson(jsonDecode(response.body));
-        } else {
-          throw Exception(appModule.dataStrings.genericError);
-        }
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/ladder/openorder");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      if (httpStatusChecker(response)) {
+        return GetAllStockOrderListResponse()
+            .fromJson(jsonDecode(response.body));
+      } else {
+        throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
       throw e;
@@ -50,21 +47,18 @@ class OrdersRestApiService {
   Future<CloseOrderResponse> closeOrder(CloseOrderRequest closeOrder) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var payload = json.encode(closeOrder.toJson());
+      var url = Uri.parse("$baseUrl$userId/ladder/openorder/close");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return CloseOrderResponse().fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var payload = json.encode(closeOrder.toJson());
-        var url = Uri.parse("$baseUrl$userId/ladder/openorder/close");
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (httpStatusChecker(response)) {
-          return CloseOrderResponse().fromJson(jsonDecode(response.body));
-        } else {
-          throw Exception(appModule.dataStrings.genericError);
-        }
+        throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
       throw e;
@@ -74,22 +68,19 @@ class OrdersRestApiService {
   Future<UserOrderDownloadCsvResponse?> userOrderDownloadCsv() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
-      } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/ladder/openorder/downloadCsv");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
 
-        if (httpStatusChecker(response)) {
-          return UserOrderDownloadCsvResponse()
-              .fromJson(jsonDecode(response.body));
-        } else {
-          throw HttpApiException(errorCode: 404);
-        }
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/ladder/openorder/downloadCsv");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      if (httpStatusChecker(response)) {
+        return UserOrderDownloadCsvResponse()
+            .fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
       throw e;
