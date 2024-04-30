@@ -1,0 +1,201 @@
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
+
+Widget showConfirmationDialog(
+    int indexValue, String message, BuildContext context) {
+  return AlertDialog(
+    backgroundColor: const Color(0xFF15181F),
+    title: const Text("Are you sure"),
+    content: Text("Are You sure, you want to switch to $message"),
+    actions: [
+      Consumer<TradeMainProvider>(builder: (context, value, child) {
+        return ElevatedButton(
+          child: const Text("Confirm"),
+          onPressed: () {
+            if (indexValue == 0) {
+              value.simulationTradingValue = false;
+              value.simulationTradingValueWithRealValue = false;
+              value.realMarketValue = true;
+            } else if (indexValue == 1) {
+              value.simulationTradingValue = true;
+              value.simulationTradingValueWithRealValue = false;
+              value.realMarketValue = false;
+            } else {
+              value.simulationTradingValue = false;
+              value.simulationTradingValueWithRealValue = true;
+              value.realMarketValue = false;
+            }
+            Provider.of<TradeMainProvider>(context, listen: false)
+                .switchingTradeMode(indexValue);
+            Navigator.pop(context);
+          },
+        );
+      }),
+      ElevatedButton(
+        child: const Text("Cancel"),
+        onPressed: () {
+          Navigator.pop(context);
+        },
+      )
+    ],
+  );
+}
+
+Widget showWarningDialog(String message, BuildContext context) {
+  return AlertDialog(
+    backgroundColor: const Color(0xFF15181F),
+    title: Text("Attention", style: TextStyle(color: Colors.red)),
+    content: Text(
+        "To Turn off $message, you need to activate any other Trading options"),
+    actions: [
+      ElevatedButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          child: Text("Back")),
+    ],
+  );
+}
+
+Widget switchTarding() {
+  return Consumer<TradeMainProvider>(builder: (context, value, child) {
+    if (value.realMarketValue == false &&
+        value.simulationTradingValue &&
+        value.simulationTradingValueWithRealValue) {
+      return Center(child: CircularProgressIndicator());
+    } else {
+      return Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 5.0),
+            child: Container(
+              // decoration: BoxDecoration(color: Colors.amber),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text("Real Time Trading",
+                              style: TextStyle(fontSize: 16)),
+                        ),
+                        Switch(
+                          value: value.realMarketValue ?? false,
+                          onChanged: (value1) => {
+                            Fluttertoast.showToast(
+                                msg: "Real Market trading is currently locked")
+                            // if (value1)
+                            //   {
+                            //     showDialog(
+                            //       context: context,
+                            //       builder: (context) {
+                            //         return showConfirmationDialog(
+                            //             0, "Real Time Trading");
+                            //       },
+                            //     ),
+                            //   }
+                            // else
+                            //   {
+                            //     showDialog(
+                            //         context: context,
+                            //         builder: (context) {
+                            //           return showWarningDialog(
+                            //               "Real Time Trading");
+                            //         })
+                            //   },
+                          },
+                          activeColor: Colors.blue,
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text(
+                              "Simulation Trading with Simulated values",
+                              style: TextStyle(fontSize: 16)),
+                        ),
+                        Switch(
+                          value: value.simulationTradingValue ?? false,
+                          onChanged: (value1) => {
+                            if (value1)
+                              {
+                                showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return showConfirmationDialog(
+                                        1,
+                                        "Simulation Trading with Simulated Values",
+                                        context);
+                                  },
+                                ),
+                              }
+                            else
+                              {
+                                showDialog(
+                                    context: context,
+                                    builder: (context) {
+                                      return showWarningDialog(
+                                          "Simulation Trading with Simulated Values",
+                                          context);
+                                    })
+                              },
+                          },
+                          activeColor: Colors.blue,
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 5,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text(
+                              "Simulation Trading with Real Time values",
+                              style: TextStyle(fontSize: 16)),
+                        ),
+                        Switch(
+                          value: value.simulationTradingValueWithRealValue ??
+                              false,
+                          onChanged: (value1) => {
+                            if (value1)
+                              {
+                                showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return showConfirmationDialog(
+                                        2,
+                                        "Simulation Trading with Real Values",
+                                        context);
+                                  },
+                                ),
+                              }
+                            else
+                              {
+                                showDialog(
+                                    context: context,
+                                    builder: (context) {
+                                      return showWarningDialog(
+                                          "Simulation Trading with Real Values",
+                                          context);
+                                    })
+                              },
+                          },
+                          activeColor: Colors.blue,
+                        ),
+                      ],
+                    ),
+                  ]),
+            ),
+          ),
+        ],
+      );
+    }
+  });
+}

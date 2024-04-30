@@ -1,0 +1,84 @@
+import 'package:flutter/material.dart';
+
+class TradingOptionsInfo extends StatelessWidget {
+  const TradingOptionsInfo({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        margin: EdgeInsets.only(left: 20.0, top: 40),
+        child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  IconButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    icon: Icon(Icons.close),
+                    iconSize: 35,
+                  ),
+                  Container(
+                      margin: EdgeInsets.only(left: 15, right: 20, top: 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text("About Trading Options",
+                              style: TextStyle(fontSize: 25)),
+                          SizedBox(
+                            height: 18,
+                          ),
+                          Text(
+                              "Our Trading options are divided into 3 categorys for proper and understandable trading mechanism.",
+                              style: TextStyle(fontSize: 15)),
+                          SizedBox(
+                            height: 40,
+                          ),
+                          Text("Real Time Trading",
+                              style: TextStyle(fontSize: 25)),
+                          SizedBox(
+                            height: 16,
+                          ),
+                          Text(
+                              "To add paper cash enter the amount in the Text Box, right next to the Add Paper Cash Button",
+                              style: TextStyle(fontSize: 14)),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Text(
+                              "Note: You can only add 10,00,000 Ruppees in one take",
+                              style: TextStyle(fontSize: 14))
+                        ],
+                      )),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.only(right: 20.0, bottom: 10),
+                child: SizedBox(
+                    width: double.infinity,
+                    height: 40,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      child: Text("OK"),
+                      style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.horizontal(
+                            left: Radius.circular(
+                                30), // Adjust the radius as needed
+                            right: Radius.circular(
+                                30), // Adjust the radius as needed
+                          ),
+                        ),
+                      ),
+                    )),
+              )
+            ]),
+      ),
+    );
+  }
+}

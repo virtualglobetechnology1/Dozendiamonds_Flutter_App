@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 
@@ -144,6 +145,7 @@ class _PositionsTabState extends State<PositionsTab> {
   }
 
   Widget positionUI({required Data position, required int index}) {
+    int newIndex = index + 1;
     double? totalPL = double.parse(position.posTtlPL ?? "0.0");
     if (_tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
         _tradeMainProvider!.selectedTickerForSimulation ==
@@ -169,6 +171,8 @@ class _PositionsTabState extends State<PositionsTab> {
             children: [
               Row(
                 children: [
+                  Text("$newIndex"),
+                  const SizedBox(width: 5),
                   Expanded(
                     flex: 2,
                     child: Column(
@@ -247,15 +251,25 @@ class _PositionsTabState extends State<PositionsTab> {
                         bottom: 5,
                         top: 10,
                       ),
-                      child: Text(
-                        "${position.currentPrice}\nCurrent price",
-                        style: const TextStyle(
-                          fontSize: 18,
-                          color: Colors.white,
-                          fontWeight: FontWeight.normal,
-                        ),
-                        textAlign: TextAlign.end,
-                      ),
+                      child:
+                          Provider.of<TradeMainProvider>(context, listen: false)
+                                  .simulationTradingValue
+                              ? Text(
+                                  "${position.currentPrice}\nSimulated price",
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                  textAlign: TextAlign.end,
+                                )
+                              : Text(
+                                  "${position.currentPrice}\nCurrent price",
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                  textAlign: TextAlign.end,
+                                ),
                     ),
                   ),
                 ],

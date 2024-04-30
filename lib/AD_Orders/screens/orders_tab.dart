@@ -221,7 +221,7 @@ class _OrdersTabState extends State<OrdersTab> {
                 orderData.opoSellStockName)) {
       return InkWell(
         onTap: () {
-          orderState.toggleOrderActionBtnVisibilityAtIndex = i;
+          orderState.toggleOrderActionBtnVisibilityAtIndex = i - 1;
         },
         child: Container(
           padding: const EdgeInsets.only(left: 0, right: 0, bottom: 10, top: 0),
@@ -237,6 +237,8 @@ class _OrdersTabState extends State<OrdersTab> {
             children: [
               Row(
                 children: [
+                  Text("$i"),
+                  SizedBox(width: 5),
                   Expanded(
                     flex: 2,
                     child: Column(
@@ -305,26 +307,35 @@ class _OrdersTabState extends State<OrdersTab> {
                   ),
                   Expanded(
                     child: Container(
-                      margin: const EdgeInsets.only(
-                        left: 0,
-                        bottom: 5,
-                        top: 10,
-                      ),
-                      child: Text(
-                        "${numToCurrency(double.parse(orderData.currentPrice ?? "0.0"))}\nCurrent price",
-                        style: const TextStyle(
-                          fontSize: 16,
-                          color: Colors.white,
-                          fontWeight: FontWeight.normal,
+                        margin: const EdgeInsets.only(
+                          left: 0,
+                          bottom: 5,
+                          top: 10,
                         ),
-                        textAlign: TextAlign.end,
-                      ),
-                    ),
+                        child: Provider.of<TradeMainProvider>(context,
+                                    listen: false)
+                                .simulationTradingValue
+                            ? Text(
+                                "${numToCurrency(double.parse(orderData.currentPrice ?? "0.0"))}\nSimulated price",
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                                textAlign: TextAlign.end,
+                              )
+                            : Text(
+                                "${numToCurrency(double.parse(orderData.currentPrice ?? "0.0"))}\nCurrent price",
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                                textAlign: TextAlign.end,
+                              )),
                   )
                 ],
               ),
               Visibility(
-                visible: orderState.orderActionVisible[i],
+                visible: orderState.orderActionVisible[i - 1],
                 child: Row(
                   children: [
                     Expanded(
@@ -398,7 +409,7 @@ class _OrdersTabState extends State<OrdersTab> {
                           ),
                           onPressed: () {
                             orderState.toggleOrderActionBtnVisibilityAtIndex =
-                                i;
+                                i - 1;
 
                             int? quantity;
                             String? stockName;
@@ -455,7 +466,7 @@ class _OrdersTabState extends State<OrdersTab> {
                   itemBuilder: (context, index) {
                     return orderUI(
                       orderData: state.orders!.data![index],
-                      i: index,
+                      i: index + 1,
                       orderState: state,
                     );
                   },

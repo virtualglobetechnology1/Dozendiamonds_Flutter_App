@@ -105,9 +105,8 @@ class _SelectedStockWarningDialogState
             //       color: Colors.red,
             //     )),
             Padding(
-              padding: const EdgeInsets.only(top: 15.0),
+              padding: const EdgeInsets.only(top: 15.0,left: 7.5, right: 7.5),
               child: Container(
-                // margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
                 child: Text(
                   widget.warningMessage ?? "Something went wrong",
                   textAlign: TextAlign.center,
@@ -124,9 +123,12 @@ class _SelectedStockWarningDialogState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (String ladder in widget.ladderName ?? [])
-                    Text(
-                      ladder,
-                      style: TextStyle(fontSize: 17),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 15.0),
+                      child: Text(
+                        ladder,
+                        style: TextStyle(fontSize: 17),
+                      ),
                     ),
                 ],
               ),
@@ -153,9 +155,7 @@ class _SelectedStockWarningDialogState
                                   // Navigator.pop(context);
                                 },
                                 child: Text("De-Active all the ladders")),
-                            SizedBox(
-                              width: 40,
-                            ),
+                            
                             ElevatedButton(
                                 onPressed: () {
                                   Navigator.pop(context);

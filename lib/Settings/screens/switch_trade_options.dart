@@ -1,6 +1,5 @@
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
@@ -16,8 +15,7 @@ class _SwitchTradesOptionsState extends State<SwitchTradesOptions> {
   @override
   void initState() {
     super.initState();
-    Provider.of<TradingStatusProvider>(context, listen: false)
-        .fetchTradingStatus();
+    Provider.of<TradeMainProvider>(context, listen: false).fetchTradingStatus();
   }
 
   Widget simulationSwitch(
@@ -47,7 +45,7 @@ class _SwitchTradesOptionsState extends State<SwitchTradesOptions> {
       title: const Text("Are you sure"),
       content: Text("Are You sure, you want to switch to $message"),
       actions: [
-        Consumer<TradingStatusProvider>(builder: (context, value, child) {
+        Consumer<TradeMainProvider>(builder: (context, value, child) {
           return ElevatedButton(
             child: const Text("Confirm"),
             onPressed: () async {
@@ -64,7 +62,7 @@ class _SwitchTradesOptionsState extends State<SwitchTradesOptions> {
                 value.simulationTradingValueWithRealValue = true;
                 value.realMarketValue = false;
               }
-              Provider.of<TradingStatusProvider>(context, listen: false)
+              Provider.of<TradeMainProvider>(context, listen: false)
                   .switchingTradeMode(indexValue);
               await Provider.of<TradeMainProvider>(context, listen: false)
                   .fetchTradingStatus();
@@ -104,7 +102,7 @@ class _SwitchTradesOptionsState extends State<SwitchTradesOptions> {
       body: SafeArea(
         child: Stack(
           children: [
-            Consumer<TradingStatusProvider>(builder: (context, value, child) {
+            Consumer<TradeMainProvider>(builder: (context, value, child) {
               if (value.realMarketValue == false &&
                   value.simulationTradingValue! &&
                   value.simulationTradingValueWithRealValue) {
@@ -118,134 +116,129 @@ class _SwitchTradesOptionsState extends State<SwitchTradesOptions> {
                         // decoration: BoxDecoration(color: Colors.amber),
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
-                          child: Consumer<TradingStatusProvider>(
-                              builder: (context, value, child) {
-                            return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text("Select your Trading option",
-                                      style: TextStyle(fontSize: 30)),
-                                  SizedBox(height: 20),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Expanded(
-                                        child: Text("Real Time Trading",
-                                            style: TextStyle(fontSize: 18)),
-                                      ),
-                                      Switch(
-                                        value: value.realMarketValue ?? false,
-                                        onChanged: (value1) => {
-                                          Fluttertoast.showToast(
-                                              msg:
-                                                  "Real Market trading is currently locked")
-                                          // if (value1)
-                                          //   {
-                                          //     showDialog(
-                                          //       context: context,
-                                          //       builder: (context) {
-                                          //         return showConfirmationDialog(
-                                          //             0, "Real Time Trading");
-                                          //       },
-                                          //     ),
-                                          //   }
-                                          // else
-                                          //   {
-                                          //     showDialog(
-                                          //         context: context,
-                                          //         builder: (context) {
-                                          //           return showWarningDialog(
-                                          //               "Real Time Trading");
-                                          //         })
-                                          //   },
-                                        },
-                                        activeColor: Colors.blue,
-                                      ),
-                                    ],
-                                  ),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Expanded(
-                                        child: Text(
-                                            "Simulation Trading with Simulated values",
-                                            style: TextStyle(fontSize: 18)),
-                                      ),
-                                      Switch(
-                                        value: value.simulationTradingValue ??
-                                            false,
-                                        onChanged: (value1) => {
-                                          if (value1)
-                                            {
-                                              showDialog(
+                          child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text("Select your Trading option",
+                                    style: TextStyle(fontSize: 30)),
+                                SizedBox(height: 20),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Text("Real Time Trading",
+                                          style: TextStyle(fontSize: 18)),
+                                    ),
+                                    Switch(
+                                      value: value.realMarketValue ?? false,
+                                      onChanged: (value1) => {
+                                        Fluttertoast.showToast(
+                                            msg:
+                                                "Real Market trading is currently locked")
+                                        // if (value1)
+                                        //   {
+                                        //     showDialog(
+                                        //       context: context,
+                                        //       builder: (context) {
+                                        //         return showConfirmationDialog(
+                                        //             0, "Real Time Trading");
+                                        //       },
+                                        //     ),
+                                        //   }
+                                        // else
+                                        //   {
+                                        //     showDialog(
+                                        //         context: context,
+                                        //         builder: (context) {
+                                        //           return showWarningDialog(
+                                        //               "Real Time Trading");
+                                        //         })
+                                        //   },
+                                      },
+                                      activeColor: Colors.blue,
+                                    ),
+                                  ],
+                                ),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                          "Simulation Trading with Simulated values",
+                                          style: TextStyle(fontSize: 18)),
+                                    ),
+                                    Switch(
+                                      value:
+                                          value.simulationTradingValue ?? false,
+                                      onChanged: (value1) => {
+                                        if (value1)
+                                          {
+                                            showDialog(
+                                              context: context,
+                                              builder: (context) {
+                                                return showConfirmationDialog(1,
+                                                    "Simulation Trading with Simulated Values");
+                                              },
+                                            ),
+                                          }
+                                        else
+                                          {
+                                            showDialog(
                                                 context: context,
                                                 builder: (context) {
-                                                  return showConfirmationDialog(
-                                                      1,
+                                                  return showWarningDialog(
                                                       "Simulation Trading with Simulated Values");
-                                                },
-                                              ),
-                                            }
-                                          else
-                                            {
-                                              showDialog(
-                                                  context: context,
-                                                  builder: (context) {
-                                                    return showWarningDialog(
-                                                        "Simulation Trading with Simulated Values");
-                                                  })
-                                            },
-                                        },
-                                        activeColor: Colors.blue,
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(
-                                    height: 5,
-                                  ),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Expanded(
-                                        child: Text(
-                                            "Simulation Trading with Real Time values",
-                                            style: TextStyle(fontSize: 18)),
-                                      ),
-                                      Switch(
-                                        value: value
-                                                .simulationTradingValueWithRealValue ??
-                                            false,
-                                        onChanged: (value1) => {
-                                          if (value1)
-                                            {
-                                              showDialog(
+                                                })
+                                          },
+                                      },
+                                      activeColor: Colors.blue,
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 5,
+                                ),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                          "Simulation Trading with Real Time values",
+                                          style: TextStyle(fontSize: 18)),
+                                    ),
+                                    Switch(
+                                      value: value
+                                              .simulationTradingValueWithRealValue ??
+                                          false,
+                                      onChanged: (value1) => {
+                                        if (value1)
+                                          {
+                                            showDialog(
+                                              context: context,
+                                              builder: (context) {
+                                                return showConfirmationDialog(2,
+                                                    "Simulation Trading with Real Values");
+                                              },
+                                            ),
+                                          }
+                                        else
+                                          {
+                                            showDialog(
                                                 context: context,
                                                 builder: (context) {
-                                                  return showConfirmationDialog(
-                                                      2,
+                                                  return showWarningDialog(
                                                       "Simulation Trading with Real Values");
-                                                },
-                                              ),
-                                            }
-                                          else
-                                            {
-                                              showDialog(
-                                                  context: context,
-                                                  builder: (context) {
-                                                    return showWarningDialog(
-                                                        "Simulation Trading with Real Values");
-                                                  })
-                                            },
-                                        },
-                                        activeColor: Colors.blue,
-                                      ),
-                                    ],
-                                  ),
-                                ]);
-                          }),
+                                                })
+                                          },
+                                      },
+                                      activeColor: Colors.blue,
+                                    ),
+                                  ],
+                                ),
+                              ]),
                         ),
                       ),
                     ),

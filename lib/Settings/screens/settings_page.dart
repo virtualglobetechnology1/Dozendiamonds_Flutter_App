@@ -1,11 +1,14 @@
 import 'package:dozen_diamond/Settings/screens/switch_trade_options.dart';
 import 'package:dozen_diamond/Settings/screens/theme_screen.dart';
+import 'package:dozen_diamond/Settings/screens/trading_options_info.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:provider/provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../settings/models/settings_content_model.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+
+import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
 
 import '../../settings/screens/multiple_ladder_creation_setting.dart';
 import '../../settings/screens/notification_page1.dart';
@@ -18,6 +21,15 @@ class SettingPage extends StatefulWidget {
 }
 
 class _SettingPageState extends State<SettingPage> {
+  ThemeProvider? _themeProvider;
+  TextStyle checkerFont = TextStyle(fontSize: 16);
+  //
+  void initState() {
+    super.initState();
+    _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+  }
+
+  //
   final List<SettingsContentModel> settingscontentlist = [
     SettingsContentModel(
       icons: const Icon(
@@ -200,6 +212,89 @@ class _SettingPageState extends State<SettingPage> {
     ));
   }
 
+  Widget themeChanger() {
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(
+        "Theme",
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+      Padding(
+        padding: const EdgeInsets.only(top: 5.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // header(),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text("Default", style: checkerFont),
+                Consumer<ThemeProvider>(builder: (context, value, child) {
+                  return Radio<ThemeController>(
+                      value: ThemeController.Dark,
+                      groupValue: value.themeController,
+                      onChanged: (value) {
+                        _themeProvider?.themeController = value!;
+
+                        _themeProvider?.defaultTheme = false;
+                      });
+                }),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text("Light", style: checkerFont),
+                Consumer<ThemeProvider>(builder: (context, value, child) {
+                  return Radio<ThemeController>(
+                      value: ThemeController.Light,
+                      groupValue: value.themeController,
+                      onChanged: (value) {
+                        _themeProvider?.themeController = value!;
+
+                        _themeProvider?.defaultTheme = true;
+                      });
+                }),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ]);
+  }
+
+  Widget displaySettings(Function targetfunction) {
+    return Container(
+        padding: EdgeInsets.only(left: 15), child: targetfunction());
+  }
+
+  Widget tradingOptions() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              "Trading Options",
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+            ),
+            IconButton(
+              onPressed: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => TradingOptionsInfo()));
+              },
+              icon: Icon(Icons.info_outline),
+              iconSize: 20,
+            )
+          ],
+        ),
+        switchTarding(),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -223,7 +318,12 @@ class _SettingPageState extends State<SettingPage> {
                       ),
                     ),
                   ),
-                  mainContent(),
+                  displaySettings(themeChanger),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  displaySettings(tradingOptions),
+                  // mainContent(),
                 ],
               ),
             ),

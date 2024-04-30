@@ -70,7 +70,6 @@ class _MainPageState extends State<MainPage>
     with SingleTickerProviderStateMixin {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
-  TradingStatusProvider? _tradingStatusProvider;
   bool singleLadderExist = true;
   bool isError = false;
   bool isColor = false;
@@ -127,7 +126,6 @@ class _MainPageState extends State<MainPage>
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _tradeMainProvider!.tabBarIndex);
     selectedTickerSimulation = activeLadderTickers[0];
-    _tradingStatusProvider = Provider.of(context, listen: false);
 
     _toggleController.addListener(
       () {
@@ -323,6 +321,7 @@ class _MainPageState extends State<MainPage>
                                     .then((value) {
                                   Navigator.pop(context);
                                   Fluttertoast.showToast(msg: value.msg!);
+                                  _tradeMainProvider!.getActiveLadderTickers();
                                   Navigator.of(context).pushReplacement(
                                       MaterialPageRoute(builder: (context) {
                                     return BottomNavigationbar(
@@ -787,8 +786,7 @@ class _MainPageState extends State<MainPage>
                         : _tradeMainProvider!.singleActiveLadderStatus!
                             ? Column(
                                 children: [
-                                  _tradingStatusProvider
-                                              ?.simulationTradingValue ??
+                                  _tradeMainProvider?.simulationTradingValue ??
                                           false
                                       ? ElevatedButton(
                                           style: ButtonStyle(
@@ -1269,7 +1267,7 @@ class _MainPageState extends State<MainPage>
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            _tradingStatusProvider!.simulationTradingValue!
+                            _tradeMainProvider?.simulationTradingValue
                                 ? increDecreStockPriceBtn(tradeMainState: state)
                                 : ladderActiveDeactiveBtn(
                                     tradeMainState: state),
