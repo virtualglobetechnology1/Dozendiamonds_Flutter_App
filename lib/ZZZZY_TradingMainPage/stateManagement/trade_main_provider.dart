@@ -48,6 +48,7 @@ class TradeMainProvider extends ChangeNotifier {
   bool get simulationTradingValueWithRealValue =>
       _simulationTradingValueWithRealValue ?? false;
   bool get realMarketValue => _realMarketValue ?? false;
+  bool? get singleActiveLadderStatus => _singleActiveLadderStatus;
 
   Future<void> _initPreferences() async {
     _prefs = await SharedPreferences.getInstance();
@@ -57,6 +58,10 @@ class TradeMainProvider extends ChangeNotifier {
         _prefs.getBool(_keySimulationTradingValueWithRealValue);
     _realMarketValue = _prefs.getBool(_keyRealMarketValue);
     notifyListeners();
+  }
+
+  set tabBarIndex(int i) {
+    _tabBarIndex = i;
   }
 
   Future<void> _savePreferences() async {
@@ -82,14 +87,6 @@ class TradeMainProvider extends ChangeNotifier {
     _realMarketValue = value;
     _savePreferences();
     notifyListeners();
-  }
-
-  Future<void> getSingleActiveLadderStatus() async {
-    await TradeMainRestApiService().isAnyLadderActive().then((res) => {
-          
-            singleActiveLadderStatus = res?.data?.anyLadderActive ?? false,
-          
-        });
   }
 
   Future<void> switchingTradeMode(int indexValue) async {
@@ -124,8 +121,8 @@ class TradeMainProvider extends ChangeNotifier {
     _savePreferences();
     notifyListeners();
   }
-  
-  void getActiveLadderTickers() {
+
+  Future<bool> getActiveLadderTickers() async {
     try {
       ActiveLadderListResponse? value =
           await TradeMainRestApiService().activeLadderList();

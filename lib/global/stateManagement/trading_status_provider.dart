@@ -2,7 +2,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
-import 'package:flutter/material.dart';
 
 class TradingStatusProvider extends ChangeNotifier {
   late SharedPreferences _prefs;
@@ -18,7 +17,6 @@ class TradingStatusProvider extends ChangeNotifier {
   bool _simulationTradingValue = true;
   bool? _simulationTradingValueWithRealValue;
   bool? _realMarketValue;
-  TradingMode test = TradingMode.simulationTradingValue;
   bool? get simulationTradingValue => _simulationTradingValue;
   bool get simulationTradingValueWithRealValue =>
       _simulationTradingValueWithRealValue ?? false;
@@ -42,7 +40,7 @@ class TradingStatusProvider extends ChangeNotifier {
   }
 
   set simulationTradingValue(bool? value) {
-    _simulationTradingValue = value;
+    _simulationTradingValue = value!;
     _savePreferences();
     notifyListeners();
   }

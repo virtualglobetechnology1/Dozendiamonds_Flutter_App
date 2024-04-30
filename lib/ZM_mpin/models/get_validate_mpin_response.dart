@@ -3,7 +3,7 @@ import 'package:dozen_diamond/global/models/api_request_response.dart';
 class GetValidateMpinResponse implements ApiRequestResponse {
   String? message;
   Success? success;
-
+  bool? status;
   GetValidateMpinResponse({this.status, this.message, this.success});
 
   @override

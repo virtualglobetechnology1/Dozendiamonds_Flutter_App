@@ -409,11 +409,11 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         child: ListTile(
                           onTap: () {
                             if (kIsWeb) {
-                              Navigator.of(context).push(MaterialPageRoute(
-                                builder: (context) {
-                                  return InstallAppPage();
-                                },
-                              ));
+                              // Navigator.of(context).push(MaterialPageRoute(
+                              //   builder: (context) {
+                              //     return InstallAppPage();
+                              //   },
+                              // ));
                             } else {
                               Fluttertoast.showToast(
                                   msg: "This feature will unlock soon");

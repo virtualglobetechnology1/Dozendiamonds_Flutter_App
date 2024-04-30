@@ -835,8 +835,7 @@ class _MainPageState extends State<MainPage>
                             : Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  _tradingStatusProvider
-                                              ?.simulationTradingValue ??
+                                  _tradeMainProvider?.simulationTradingValue ??
                                           false
                                       ? ElevatedButton(
                                           style: ButtonStyle(
@@ -1267,7 +1266,7 @@ class _MainPageState extends State<MainPage>
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            _tradeMainProvider?.simulationTradingValue
+                            _tradeMainProvider!.simulationTradingValue
                                 ? increDecreStockPriceBtn(tradeMainState: state)
                                 : ladderActiveDeactiveBtn(
                                     tradeMainState: state),
