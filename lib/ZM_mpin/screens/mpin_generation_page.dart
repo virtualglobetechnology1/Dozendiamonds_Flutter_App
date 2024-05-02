@@ -58,7 +58,7 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
-                if (value!.error == false) {
+                if (value!.status!) {
                   Fluttertoast.showToast(
                       msg:
                           'M-pin generated successfully. Enter M-pin to Login');

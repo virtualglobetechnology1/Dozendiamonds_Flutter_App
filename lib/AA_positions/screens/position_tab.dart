@@ -1,6 +1,5 @@
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 

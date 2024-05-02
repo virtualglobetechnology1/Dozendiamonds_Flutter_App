@@ -31,6 +31,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
   void initState() {
     super.initState();
     _stateProvider = Provider.of(context, listen: false);
+    _themeProvider = Provider.of(context, listen: false);
   }
 
   Widget initialBuyQtyUi() {

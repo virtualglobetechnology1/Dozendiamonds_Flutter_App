@@ -8,10 +8,8 @@ import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
-import '../../AB_ladder/services/ladder_rest_api_service.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
 import '../../global/widgets/error_dialog.dart';
@@ -70,7 +68,6 @@ class _MainPageState extends State<MainPage>
     with SingleTickerProviderStateMixin {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
-  bool singleLadderExist = true;
   bool isError = false;
   bool isColor = false;
   bool singleActiveLadder = false;
@@ -152,7 +149,8 @@ class _MainPageState extends State<MainPage>
       await _tradeMainProvider!.getSingleActiveLadderStatus();
       await _tradeMainProvider!.getActiveLadderTickers();
       await _tradeMainProvider!.fetchTradingStatus();
-      bool ladderLoaded = await initialGetLadderData().then((value) {
+      bool ladderLoaded =
+          await _tradeMainProvider!.initialGetLadderData().then((value) {
         _apiStateProvider!.resetApiRetry();
         return value;
       });
@@ -170,13 +168,7 @@ class _MainPageState extends State<MainPage>
       );
     }
   }
-// deactive all the ladders write an api for that Request body stockId, response Status and Message.
-// Get the SingleActiveLadderStatus for an stock ladder in the user's ladders tab. Get Method.
-// Delete the stock from selection stock List, Active ladders
 
-  // Future<void> _deActiveAllLadders() async {
-  //   await TradeMainRestApiService().deactiveAllLadder().then((res) => {});
-  // }
   Future<void> refreshDataAtSimulation() async {
     try {
       await _ladderProvider!.fetchAllLadder();
@@ -503,29 +495,6 @@ class _MainPageState extends State<MainPage>
 
   List ladderlist1 = [];
 
-  Future<bool> initialGetLadderData() async {
-    if (mounted) {
-      LadderRestApiService().getLadder().then((res) {
-        if (mounted) {
-          if (res!.data!.isNotEmpty) {
-            singleLadderExist = true;
-          } else {
-            singleLadderExist = false;
-          }
-          return true;
-        }
-      }).catchError((err) {
-        restApiErrorDialog(
-          context,
-          error: err,
-          errorAction: ErrorAction.closeDialog,
-          apiState: _apiStateProvider!,
-        );
-      });
-    }
-    return false;
-  }
-
   @override
   void dispose() {
     _tabController.dispose();
@@ -779,28 +748,28 @@ class _MainPageState extends State<MainPage>
                       "Stop Trading",
                     ),
                   )
-                : !singleLadderExist
+                : !_tradeMainProvider!.singleLadderExist
                     ? const SizedBox()
                     : _tradeMainProvider!.singleActiveLadderStatus == null
                         ? CircularProgressIndicator()
                         : _tradeMainProvider!.singleActiveLadderStatus!
                             ? Column(
                                 children: [
-                                  _tradeMainProvider?.simulationTradingValue ??
-                                          false
-                                      ? ElevatedButton(
-                                          style: ButtonStyle(
-                                              backgroundColor:
-                                                  MaterialStatePropertyAll(
-                                                      Colors.purple)),
-                                          onPressed: () {
-                                            activateAllLadderDialog(
-                                                context, true);
-                                          },
-                                          child: Text(
-                                              "Deactivate All the Ladders",
-                                              style: TextStyle(fontSize: 12)))
-                                      : SizedBox(),
+                                  if (_tradeMainProvider
+                                          ?.simulationTradingValue ??
+                                      false)
+                                    ElevatedButton(
+                                        style: ButtonStyle(
+                                            backgroundColor:
+                                                MaterialStatePropertyAll(
+                                                    Colors.purple)),
+                                        onPressed: () {
+                                          activateAllLadderDialog(
+                                              context, true);
+                                        },
+                                        child: Text(
+                                            "Deactivate All the Ladders",
+                                            style: TextStyle(fontSize: 12))),
                                   Center(
                                     child: ElevatedButton(
                                       onPressed: () async {
@@ -835,23 +804,22 @@ class _MainPageState extends State<MainPage>
                             : Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  _tradeMainProvider?.simulationTradingValue ??
-                                          false
-                                      ? ElevatedButton(
-                                          style: ButtonStyle(
-                                              backgroundColor:
-                                                  MaterialStatePropertyAll(
-                                                      Colors.purple)),
-                                          onPressed: () {
-                                            activateAllLadderDialog(
-                                                context, false);
-                                            _tradeMainProvider!
-                                                .fetchTradingStatus();
-                                          },
-                                          child: Text(
-                                              "Activate All the Ladders",
-                                              style: TextStyle(fontSize: 12)))
-                                      : SizedBox(),
+                                  if (_tradeMainProvider
+                                          ?.simulationTradingValue ??
+                                      false)
+                                    ElevatedButton(
+                                        style: ButtonStyle(
+                                            backgroundColor:
+                                                MaterialStatePropertyAll(
+                                                    Colors.purple)),
+                                        onPressed: () {
+                                          activateAllLadderDialog(
+                                              context, false);
+                                          _tradeMainProvider!
+                                              .fetchTradingStatus();
+                                        },
+                                        child: Text("Activate All the Ladders",
+                                            style: TextStyle(fontSize: 12))),
                                   ElevatedButton(
                                     onPressed: () {
                                       Fluttertoast.showToast(
@@ -1157,7 +1125,7 @@ class _MainPageState extends State<MainPage>
       labelPadding: const EdgeInsets.symmetric(horizontal: 0),
       padding: const EdgeInsets.symmetric(horizontal: 5),
       onTap: (value) {
-        _tradeMainProvider!.tabBarIndex = value;
+        _tradeMainProvider!.updateTabBarIndex = value;
       },
       // isScrollable: true,
       controller: _tabController,
@@ -1251,7 +1219,8 @@ class _MainPageState extends State<MainPage>
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             downloadCsv,
-                            if (_tabController.index == 1)
+                            if (_tabController.index == 1 &&
+                                state.singleLadderExist)
                               Consumer<ThemeProvider>(
                                   builder: (context, value, child) {
                                 return expandCollapseLadderButton(
@@ -1266,14 +1235,19 @@ class _MainPageState extends State<MainPage>
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            _tradeMainProvider!.simulationTradingValue
-                                ? increDecreStockPriceBtn(tradeMainState: state)
-                                : ladderActiveDeactiveBtn(
-                                    tradeMainState: state),
+                            if (state.singleLadderExist)
+                              _tradeMainProvider!.simulationTradingValue
+                                  ? increDecreStockPriceBtn(
+                                      tradeMainState: state)
+                                  : ladderActiveDeactiveBtn(
+                                      tradeMainState: state),
                             Column(
                               children: [
-                                startStopTradingBtn(),
-                                if (_tabController.index == 2)
+                                if (state.singleLadderExist)
+                                  startStopTradingBtn(),
+                                if (_tabController.index == 2 &&
+                                    state.singleLadderExist &&
+                                    _tradesProvider!.trades!.data!.isNotEmpty)
                                   togglePriceAboveTradeReturnBtn(),
                               ],
                             ),

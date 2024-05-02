@@ -3,8 +3,6 @@ import 'package:dozen_diamond/ZB_accountInfoBar/models/get_account_details_respo
 import 'package:dozen_diamond/createLadder/constants/message_constant.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
-import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list_update_values_request.dart';
-import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list_update_values_response.dart';
 import 'package:dozen_diamond/createLadder/models/reset_creation_stock_list.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
@@ -93,36 +91,6 @@ class RestApiService {
       });
       if (httpStatusChecker(response)) {
         return ResetCreationStockList.fromJson(jsonDecode(response.body));
-      } else {
-        throw HttpApiException(errorCode: 404);
-      }
-    } catch (e) {
-      throw e;
-    }
-  }
-
-  Future<LadderCreationStockListUpdateValuesResponse>
-      updateLadderValuesForCreationStock(
-          LadderCreationStockListUpdateValuesRequest
-              ladderCreationStockListUpdateValuesRequest) async {
-    try {
-      var accessToken = await _generateToken;
-
-      final userId = await getUserID();
-      var url = Uri.parse("$baseUrl$userId/ladder-creation-parameter/update");
-      var payload =
-          json.encode(ladderCreationStockListUpdateValuesRequest.toJson());
-      var response = await http.put(
-        url,
-        body: payload,
-        headers: {
-          'Content-Type': 'application/json',
-          HttpApiConstant.authorizationHeaderKeyName: accessToken
-        },
-      );
-      if (httpStatusChecker(response)) {
-        return LadderCreationStockListUpdateValuesResponse.fromJson(
-            jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

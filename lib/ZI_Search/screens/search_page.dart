@@ -370,15 +370,14 @@ class _SearchPageState extends State<SearchPage> {
           .addUserStocksDraftList(AddUserStocksDraftRequest(
         regId: pref.getInt("reg_id").toString(),
         stockList: [_socketProvider!.stockList[index].symId],
-      ))
-          .then((response) {
-        Provider.of<StockPriceListener>(context, listen: false)
-            .socket!
-            .emit('tick');
-        appBarProvider!.fetchUserAccountDetails();
-        _socketProviderWithoutListener!.updateSelectedStock(index, true);
-        getSelectedStockList();
-      });
+      ));
+
+      Provider.of<StockPriceListener>(context, listen: false)
+          .socket!
+          .emit('tick');
+      await appBarProvider!.fetchUserAccountDetails();
+      _socketProviderWithoutListener!.updateSelectedStock(index, true);
+      getSelectedStockList();
     } on HttpApiException catch (err) {
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
@@ -426,8 +425,8 @@ class _SearchPageState extends State<SearchPage> {
       final List<SectorStockSelectedModel> searchByName = [];
       for (var i = 0; i < res!.data!.length; i++) {
         bool _isSelected = false;
-        if (_selectedStockList!.data!.isNotEmpty) {
-          for (int j = 0; j < _selectedStockList!.data!.length; j++) {
+        if (_selectedStockList.data!.isNotEmpty) {
+          for (int j = 0; j < _selectedStockList.data!.length; j++) {
             if (_selectedStockList!.data![j].symId == res.data![i].symId) {
               _isSelected = true;
             }
@@ -461,43 +460,6 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
-  Future<void> getStockList(int pageNunmber) async {
-    setState(() {
-      isLoading = true;
-    });
-    final res =
-        await SearchRestApiService().getStockNameList(GetStockNameListRequest(
-      sector: "",
-      pageNumber: pageNunmber,
-    ));
-    try {
-      if (mounted) {
-        setState(() {
-          isLoading = false;
-        });
-      }
-      final List<SectorStockSelectedModel> stockListTemp = [];
-      for (var i = 0; i < res!.length; i++) {
-        stockListTemp.add(
-          SectorStockSelectedModel(
-              symExchange: res[i].symExchange!,
-              symGroup: res[i].symGroup!,
-              symSecurityId: res[i].symSecurityId!,
-              symId: res[i].symId!,
-              currentValue: "",
-              changeInValue: "",
-              percentVariation: "",
-              symSymbol: res[i].symSymbol!,
-              stockName: res[i].symIssuerName!,
-              subStockDetail: res[i].symSecurityName!),
-        );
-      }
-      _socketProvider?.updateSectorList(stockListTemp);
-    } catch (e) {
-      print(e.toString());
-    }
-  }
-
   Future<void> _removeSelectedStock(int symId, String symSecurityId) async {
     final pref = await SharedPreferences.getInstance();
     await SearchRestApiService()
@@ -510,7 +472,6 @@ class _SearchPageState extends State<SearchPage> {
         getSelectedStockList();
         appBarProvider!.fetchUserAccountDetails();
       } else {
-        print("here comes the data ${value.data}");
         if (value.data?.anyLadderActive ?? false) {
           showDialog(
               context: context,
@@ -607,18 +568,6 @@ class _SearchPageState extends State<SearchPage> {
       key: _key,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       resizeToAvoidBottomInset: false,
-      // appBar: AppBar(
-      //   elevation: 0,
-      //   backgroundColor: const Color(0xFF15181F),
-      //   centerTitle: true,
-      //   title: const Text("Search Stocks"),
-      //   leading: IconButton(
-      //     icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
-      //     onPressed: () {
-      //       Navigator.of(context).pop(true);
-      //     },
-      //   ),
-      // ),
       drawer: const NavigationDrawerWidget(),
       body: SafeArea(
         child: Stack(
@@ -641,9 +590,6 @@ class _SearchPageState extends State<SearchPage> {
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: TextField(
-                              // inputFormatters: [
-                              //   FilteringTextInputFormatter.deny(RegExp(r'\s')),
-                              // ],
                               onChanged: (value) {
                                 currentPage = 0;
                                 searchingStocKByName(currentPage,
@@ -813,17 +759,6 @@ class _SearchPageState extends State<SearchPage> {
                                             child: _socketProvider!
                                                     .stockList[index].isSelected
                                                 ? SizedBox()
-                                                // IconButton(
-                                                //     onPressed: () async {
-                                                //       await _deleteStockDraftList(
-                                                //           index);
-                                                //     },
-                                                //     icon: Icon(
-                                                //       Icons
-                                                //           .remove_circle_outline,
-                                                //       color: Colors.red,
-                                                //     ),
-                                                //   )
                                                 : IconButton(
                                                     onPressed: () async {
                                                       await updateSelectedStockList(

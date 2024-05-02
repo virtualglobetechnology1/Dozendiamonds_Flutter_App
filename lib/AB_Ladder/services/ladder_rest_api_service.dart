@@ -40,9 +40,10 @@ class LadderRestApiService {
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
       if (httpStatusChecker(response)) {
-        throw Exception(appModule.dataStrings.genericError);
+        return "Ladder deleted successfully";
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
-      return "Data has been deleted successfully";
     } catch (e) {
       throw e;
     }
@@ -64,10 +65,9 @@ class LadderRestApiService {
       });
       if (httpStatusChecker(response)) {
         return UpdateLadderResponse().fromJson(jsonDecode(response.body));
-      } else if (response.statusCode == 400) {
-        return UpdateLadderResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
-      throw Exception(appModule.dataStrings.genericError);
     } catch (e) {
       throw e;
     }
@@ -150,11 +150,11 @@ class LadderRestApiService {
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl2$userId/ladder");
-      var response = await http.get(url, headers: {
-        "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
-      });
-
+      // var response = await http.get(url, headers: {
+      //   "Content-Type": "application/json",
+      //   ApiConstant.authorizationHeaderKeyName: accessToken,
+      // });
+      http.Response response = http.Response("{}", 400);
       if (httpStatusChecker(response)) {
         return GetLadderResponse().fromJson(jsonDecode(response.body));
       } else {

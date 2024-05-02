@@ -1,3 +1,6 @@
+import 'package:provider/provider.dart';
+
+import '../../global/widgets/error_dialog.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../ZL_register/models/mobile_number_codes_model.dart';
 import '../../login/screens/login_page.dart';
@@ -19,6 +22,7 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SingUpPageState extends State<SignUpPage> {
+  ApiStateProvider? _apiStateProvider;
   TextEditingController firstNameController = TextEditingController();
   TextEditingController lastNameController = TextEditingController();
 
@@ -37,6 +41,11 @@ class _SingUpPageState extends State<SignUpPage> {
   // final _formfield = GlobalKey<FormState>();
 
   MobileNumberCodeModel? selectedMobileNumberCode;
+  @override
+  void initState() {
+    super.initState();
+    _apiStateProvider = Provider.of(context, listen: false);
+  }
 
   final List<MobileNumberCodeModel> mobileNumberCodes = [
     MobileNumberCodeModel(
@@ -662,14 +671,12 @@ class _SingUpPageState extends State<SignUpPage> {
       confirmPassword: confirmpasswordController.text,
     ))
         .then((res) {
-      if (res?.error == true) {
-        showCustomAlertDialogFromHelper(context, res!.message.toString());
-      } else {
-        showCustomAlertDialogFromHelper(context, res!.message.toString(), () {
-          Navigator.pushReplacement(
-              context, MaterialPageRoute(builder: (context) => LoginPage()));
-        });
-      }
+      showCustomAlertDialogFromHelper(context, res!.message.toString(), () {
+        Navigator.pushReplacement(
+            context, MaterialPageRoute(builder: (context) => LoginPage()));
+      });
+    }).catchError((err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     });
   }
 

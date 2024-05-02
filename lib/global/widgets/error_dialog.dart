@@ -87,6 +87,14 @@ Widget actionWidget(
         {
           return closeDialogBtn(context: context);
         }
+      case 401:
+        {
+          return closeDialogBtn(context: context);
+        }
+      case 404:
+        {
+          return closeDialogBtn(context: context);
+        }
       case 404:
         {
           return closeDialogBtn(context: context);

@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 
@@ -81,68 +82,39 @@ class _LoginPageState extends State<LoginPage> {
       password: textEditingController1.text,
     ))
         .then((res) {
-      if (res?.message == "Please verify your email address") {
+      SharedPreferences.getInstance().then((pref) {
+        if (widget.forgotMpin || !res!.data!.regMpinExist!) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => MpinGenerationPage(
+                regId: res!.data!.regId!,
+              ),
+            ),
+          );
+        } else {
+          pref.setString("reg_user", res.data?.regUsername ?? "");
+          pref.setInt("reg_id", res.data!.regId!);
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const MpinValidatorPage(),
+            ),
+          );
+        }
+      });
+    }).catchError((err) {
+      textEditingController1.clear();
+      if (err.runtimeType == HttpApiException &&
+          err.errorCode == 400 &&
+          err.errorTitle == "User's email address is not verified.") {
         Fluttertoast.showToast(
           msg: 'Email sent to registered email ID containing verification pin!',
         );
         verifyEmailShootOtp();
-      } else if (res != null && res.status == true) {
-        SharedPreferences.getInstance().then((pref) {
-          if (widget.forgotMpin || !res.data!.regMpinExist!) {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => MpinGenerationPage(
-                  regId: res.data!.regId!,
-                ),
-              ),
-            );
-          } else {
-            pref.setString("reg_user", res.data?.regUsername ?? "");
-            pref.setInt("reg_id", res.data!.regId!);
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const MpinValidatorPage(),
-              ),
-            );
-          }
-        });
       } else {
-        textEditingController1.clear();
-        showDialog(
-            context: context,
-            builder: (context) {
-              return AlertDialog(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(7),
-                  side: const BorderSide(
-                    color: Colors.white,
-                    width: 1,
-                  ),
-                ),
-                actionsAlignment: MainAxisAlignment.center,
-                backgroundColor: const Color(0xFF15181F),
-                content: Text(
-                  res?.message ?? "Something went wrong",
-                  style: const TextStyle(color: Colors.white),
-                ),
-                actions: [
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                    child: const Text(
-                      "Ok",
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  )
-                ],
-              );
-            });
+        restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
       }
-    }).catchError((err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     });
   }
 

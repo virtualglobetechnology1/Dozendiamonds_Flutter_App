@@ -17,6 +17,7 @@ import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import '../models/add_funds_to_user_account_request.dart';
+import '../models/add_funds_to_user_account_response.dart';
 import '../services/funds_rest_api_service.dart';
 import '../widgets/withdrawal_option.dart';
 
@@ -222,27 +223,27 @@ class _AddFundsState extends State<AddFunds> {
   }
 
   Future<void> addPaperFunds() async {
-    FundsRestApiService()
-        .addFundsToUserPaperAccount(AddFundsToUserAccountRequest(
-            amount: paperFundsAmount.text.replaceAll(',', '')))
-        .then((value) {
-      Provider.of<CustomHomeAppBarProvider>(context, listen: false)
-          .fetchUserAccountDetails()
-          .then((e) {
-        Fluttertoast.showToast(msg: value!.msg!);
-        _fundsProvider!.getAccountDetail();
-      });
+    try {
+      AddFundsToUserAccountResponse? value = await FundsRestApiService()
+          .addFundsToUserPaperAccount(AddFundsToUserAccountRequest(
+              amount: paperFundsAmount.text.replaceAll(',', '')));
+
+      await Provider.of<CustomHomeAppBarProvider>(context, listen: false)
+          .fetchUserAccountDetails();
+
+      await _fundsProvider!.getAccountDetail();
+      Fluttertoast.showToast(msg: "Paper cash added successfully");
       _paperAmountError = true;
       _paperAmountFocus.unfocus();
       paperFundsAmount.clear();
-    }).catchError((err) {
+    } on HttpApiException catch (err) {
       restApiErrorDialog(
         context,
         error: err,
         errorAction: ErrorAction.closeDialog,
         apiState: _apiStateProvider!,
       );
-    });
+    }
   }
 
   InputDecoration textFormFieldDecoration(String hintText, bool defaultTheme) {
@@ -330,8 +331,8 @@ class _AddFundsState extends State<AddFunds> {
                   builder: (context) => BottomNavigationbar(
                     enableBackButton: false,
                     enableMenuButton: true,
-                    switchIndex: 3,
-                    goToIndex: 4,
+                    switchIndex: 2,
+                    goToIndex: 1,
                   ),
                 ));
             if (result == "Home") {
@@ -380,7 +381,12 @@ class _AddFundsState extends State<AddFunds> {
                                       ),
                                       IconButton(
                                         onPressed: () {
-                                          Navigator.push(context, MaterialPageRoute(builder: (context) => AboutPaperCash(),));
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) =>
+                                                    AboutPaperCash(),
+                                              ));
                                           // showDialog(
                                           //   context: context,
                                           //   builder: (context) {

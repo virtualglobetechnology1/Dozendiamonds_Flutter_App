@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/active_ladder_list_response.dart';
@@ -7,6 +8,7 @@ import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../AB_Ladder/services/ladder_rest_api_service.dart';
 import '../services/trade_main_rest_api_service.dart';
 
 class TradeMainProvider extends ChangeNotifier {
@@ -21,6 +23,7 @@ class TradeMainProvider extends ChangeNotifier {
   bool? tradingStatus;
   bool? _singleActiveLadderStatus = false;
   int _tabBarIndex = 0;
+  bool _singleLadderExist = false;
 
   int get tabBarIndex => _tabBarIndex;
   List<String> get activeLadderTickers => _activeLadderTickers;
@@ -29,6 +32,7 @@ class TradeMainProvider extends ChangeNotifier {
   bool get expandWidget => _expandWidget;
   bool get isStartTrading => _isStartTrading;
   bool get togglePriceAboveTradeReturn => _togglePriceAboveTradeReturn;
+  bool get singleLadderExist => _singleLadderExist;
 
   late SharedPreferences _prefs;
   static const String _keySimulationTradingValue = 'simulationTradingValue';
@@ -60,8 +64,24 @@ class TradeMainProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  set tabBarIndex(int i) {
+  set updateTabBarIndex(int i) {
     _tabBarIndex = i;
+    notifyListeners();
+  }
+
+  Future<bool> initialGetLadderData() async {
+    try {
+      GetLadderResponse? res = await LadderRestApiService().getLadder();
+      if (res!.data!.isNotEmpty) {
+        _singleLadderExist = true;
+      } else {
+        _singleLadderExist = false;
+      }
+      notifyListeners();
+      return _singleLadderExist;
+    } catch (e) {
+      throw e;
+    }
   }
 
   Future<void> _savePreferences() async {

@@ -2,6 +2,7 @@ import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
 import '../../global/widgets/error_dialog.dart';
@@ -141,89 +142,23 @@ class _LadderTabState extends State<LadderTab> {
                             ),
                           ),
                           TextButton(
-                            onPressed: () {
-                              LadderRestApiService()
-                                  .getUpdatedLadderStatus(
-                                GetUpdatedLadderStatusRequest(
+                            onPressed: () async {
+                              try {
+                                await LadderRestApiService()
+                                    .getUpdatedLadderStatus(
+                                        GetUpdatedLadderStatusRequest(
                                   ladLadderName: ladderInfo.ladName,
                                   ladId: ladderInfo.ladderId,
                                   ladStatus: "ACTIVE",
                                   ladReinvestProfit: ladderInfo.reinvestProfit,
                                   ladStockName: ladderInfo.ladStockName,
-                                ),
-                              )
-                                  .then((res) {
-                                if (res?.status == true) {
-                                  Navigator.pop(context);
-                                  _ladderProvider!.fetchAllLadder();
-                                } else {
-                                  if (res?.msg != null) {
-                                    showDialog(
-                                      context: context,
-                                      builder: (context) {
-                                        return AlertDialog(
-                                          backgroundColor: Colors.transparent,
-                                          content: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                padding: const EdgeInsets.only(
-                                                  top: 20,
-                                                  bottom: 10,
-                                                  left: 20,
-                                                  right: 20,
-                                                ),
-                                                width: double.infinity,
-                                                decoration: BoxDecoration(
-                                                  color: Colors.black,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                    20,
-                                                  ),
-                                                  border: Border.all(
-                                                    color: Colors.white,
-                                                  ),
-                                                ),
-                                                child: Column(
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  children: [
-                                                    Text(
-                                                      "${res?.msg}",
-                                                      style: const TextStyle(
-                                                        color: Colors.white,
-                                                      ),
-                                                    ),
-                                                    const SizedBox(
-                                                      height: 10,
-                                                    ),
-                                                    TextButton(
-                                                      onPressed: () {
-                                                        Navigator.of(context)
-                                                            .pop();
-                                                      },
-                                                      child: const Text(
-                                                        "Ok",
-                                                        style: TextStyle(
-                                                            color: Colors
-                                                                .cyanAccent),
-                                                      ),
-                                                    )
-                                                  ],
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        );
-                                      },
-                                    );
-                                  } else {
-                                    showCustomAlertDialogFromHelper(
-                                        context, res?.msg ?? "");
-                                  }
-                                }
-                              }).catchError((err) {
+                                ));
+
+                                Navigator.pop(context);
+                                await _ladderProvider!.fetchAllLadder();
+                                await _tradeMainProvider!
+                                    .getSingleActiveLadderStatus();
+                              } on HttpApiException catch (err) {
                                 Navigator.pop(context);
                                 restApiErrorDialog(
                                   context,
@@ -231,7 +166,7 @@ class _LadderTabState extends State<LadderTab> {
                                   errorAction: ErrorAction.closeDialog,
                                   apiState: _apiStateProvider!,
                                 );
-                              });
+                              }
                             },
                             child: const Text(
                               "Ok",
@@ -256,25 +191,25 @@ class _LadderTabState extends State<LadderTab> {
         String dialogMessage =
             "Are you sure you want to deactivate the ladder ?";
         showCustomAlertDialogFromHelper(context, dialogMessage, () async {
-          LadderRestApiService()
-              .getUpdatedLadderStatus(
-            GetUpdatedLadderStatusRequest(
-                ladLadderName: ladderInfo.ladName,
-                ladId: ladderInfo.ladderId,
-                ladStatus: "INACTIVE",
-                ladStockName: ladderInfo.ladStockName,
-                ladReinvestProfit: ladderInfo.reinvestProfit),
-          )
-              .then((res) {
-            _ladderProvider!.fetchAllLadder();
-          }).catchError((err) {
+          try {
+            await LadderRestApiService().getUpdatedLadderStatus(
+              GetUpdatedLadderStatusRequest(
+                  ladLadderName: ladderInfo.ladName,
+                  ladId: ladderInfo.ladderId,
+                  ladStatus: "INACTIVE",
+                  ladStockName: ladderInfo.ladStockName,
+                  ladReinvestProfit: ladderInfo.reinvestProfit),
+            );
+            await _ladderProvider!.fetchAllLadder();
+            await _tradeMainProvider!.getSingleActiveLadderStatus();
+          } on HttpApiException catch (err) {
             restApiErrorDialog(
               context,
               error: err,
               errorAction: ErrorAction.closeDialog,
               apiState: _apiStateProvider!,
             );
-          });
+          }
         });
       });
     }

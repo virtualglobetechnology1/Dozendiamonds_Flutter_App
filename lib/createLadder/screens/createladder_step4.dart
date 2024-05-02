@@ -1,18 +1,21 @@
+import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
+import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
+import 'package:dozen_diamond/Reusableconstantservices/notknown/helper.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
-import 'package:dozen_diamond/ZZZZY_TradingMainPage/screens/main_page.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
-import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list_update_values_request.dart';
 import 'package:dozen_diamond/createLadder/screens/createladder_step2.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:dozen_diamond/createLadder/models/stock_ladder_name_model.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import '../../AB_ladder/widgets/edit_recommended_dialog1.dart';
 import '../../DD_Navigation/widgets/bottom_nav_bar.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/functions/num_formatting.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../stateManagement/create_ladder_provider.dart';
 
 class CreateLadder4 extends StatefulWidget {
@@ -30,103 +33,21 @@ class _CreateLadder4State extends State<CreateLadder4> {
   RestApiService restApiService = RestApiService();
   CreateLadderProvider? _stateProvider;
   ThemeProvider? _themeProvider;
+  TradeMainProvider? _tradeMainProvider;
+  ApiStateProvider? _apiStateProvider;
+  LadderProvider? _ladderProvider;
+  ActivityProvider? _activityProvider;
+
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
 
   void initState() {
     super.initState();
     _stateProvider = Provider.of(context, listen: false);
     _themeProvider = Provider.of(context, listen: false);
-  }
-
-  Future<void> _updateLadderValuesForCreationStock(
-      bool themeValue,
-      LadderCreationStockListUpdateValuesRequest
-          ladderCreationStockListUpdateValuesRequest) async {
-    await restApiService
-        .updateLadderValuesForCreationStock(
-            ladderCreationStockListUpdateValuesRequest)
-        .then(
-      (value) {
-        if (value.status!) {
-          successfullyUpdated(context, themeValue);
-        } else {}
-      },
-    );
-  }
-
-  Future<void> successfullyUpdated(
-      BuildContext context, bool themeValue) async {
-    return showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return Consumer<CreateLadderProvider>(
-            builder: (context, value, child) {
-              // return
-              return AlertDialog(
-                  backgroundColor: themeValue ? Colors.white : Colors.black,
-                  title: Text("Updated Successfully"),
-                  content: Text(
-                      "You have successfully updated the values of a ladder"),
-                  actions: [
-                    TextButton(
-                      onPressed: () {
-                        _stateProvider!.index++;
-                        if (_stateProvider!.index <=
-                            _stateProvider!.stockAndLadderList.length - 1) {
-                        } else {
-                          Navigator.of(context).pushReplacement(
-                            MaterialPageRoute(
-                              builder: (context) => MainPage(
-                                enableBackButton: false,
-                                enableMenuButton: true,
-                                updateIndex: () {},
-                                goToIndex: 1,
-                                initiallyExpanded: true,
-                                selectedTicker: "Select ticker",
-                              ),
-                            ),
-                          );
-                        }
-                      },
-                      child: Text("OK"),
-                    ),
-                  ]);
-            },
-          );
-        });
-  }
-
-  Future<void> readyForUpdatingTheLadder(
-    bool themeValue,
-    BuildContext context,
-    StockLadderNameModel stockLadderNameModel,
-    CreateLadderProvider providerValue,
-  ) async {
-    return showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            backgroundColor: themeValue ? Colors.white : Colors.black,
-            title: Text(
-              "Are you Sure?",
-              style: TextStyle(color: Colors.blue),
-            ),
-            content: Text(
-                "Do you want to make a ladder from the values you have saved"),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: Text("Cancel"),
-              ),
-              TextButton(
-                onPressed: () {},
-                child: Text("Yes"),
-              ),
-            ],
-          );
-        });
+    _apiStateProvider = Provider.of(context, listen: false);
+    _tradeMainProvider = Provider.of(context, listen: false);
+    _ladderProvider = Provider.of(context, listen: false);
+    _activityProvider = Provider.of(context, listen: false);
   }
 
   Widget stepsizeUi() {
@@ -271,17 +192,25 @@ class _CreateLadder4State extends State<CreateLadder4> {
     );
   }
 
+  Future<void> refreshLadderActivities() async {
+    try {
+      await _ladderProvider!.fetchAllLadder();
+      await _activityProvider!.fetchActivities();
+      await _tradeMainProvider!.initialGetLadderData();
+      await _tradeMainProvider!.getSingleActiveLadderStatus();
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    }
+  }
+
   Widget nextCreateLadderBtn() {
     return ElevatedButton(
         onPressed: () {
-          // readyForUpdatingTheLadder(
-          //   _themeProvider!.defaultTheme,
-          //   context,
-          //   _stateProvider!.stockAndLadderList[
-          //       _stateProvider!.index],
-          //   value,
-          // );
-
           showDialog(
             context: context,
             builder: (context) {
@@ -304,11 +233,17 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 stepSize: _stateProvider!.stepSize,
               );
             },
-          ).then((dialogBoxResponse) {
+          ).then((dialogBoxResponse) async {
+            await refreshLadderActivities();
+
             if (dialogBoxResponse == "ladderCreated") {
               if (_stateProvider!.index ==
                   _stateProvider!.stockAndLadderList.length - 1) {
-                Navigator.pop(context);
+                if (_stateProvider!.index == 0) {
+                  Navigator.pop(context);
+                }
+                _tradeMainProvider!.updateTabBarIndex = 1;
+
                 Navigator.pop(context);
                 Navigator.pop(context);
                 Navigator.of(context).pushReplacement(MaterialPageRoute(
@@ -320,9 +255,11 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   ),
                 ));
               } else {
+                if (_stateProvider!.index == 0) {
+                  Navigator.pop(context);
+                }
                 _stateProvider!.index = _stateProvider!.index + 1;
-                Navigator.pop(context);
-                Navigator.pop(context);
+
                 Navigator.pop(context);
                 Navigator.pop(context);
                 Navigator.of(context).pushReplacement(
@@ -347,6 +284,13 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 );
               }
             }
+          }).catchError((err) {
+            restApiErrorDialog(
+              context,
+              error: err,
+              errorAction: ErrorAction.closeDialog,
+              apiState: _apiStateProvider!,
+            );
           });
         },
         child: Text("Create ladder"));
