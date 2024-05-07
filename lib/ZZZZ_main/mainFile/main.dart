@@ -8,7 +8,6 @@ import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/Splash_Screen/Screen/splashScreen.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
-import 'package:dozen_diamond/ZI_Search/stateManagement/dataProvider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/selected_stock_socket_provider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
@@ -85,7 +84,6 @@ class _MyAppState extends State<MyApp> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: ThemeProvider()),
-        ChangeNotifierProvider.value(value: DataProvider()),
         ChangeNotifierProvider.value(value: BuySellProvider()),
         ChangeNotifierProvider.value(value: SocketProvider()),
         ChangeNotifierProvider.value(value: CustomHomeAppBarProvider()),

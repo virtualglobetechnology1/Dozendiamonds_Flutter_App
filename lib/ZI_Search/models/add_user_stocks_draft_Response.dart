@@ -1,38 +1,40 @@
 import '../../global/models/api_request_response.dart';
 
 class AddUserStocksDraftResponse implements ApiRequestResponse {
-  String? message;
   bool? status;
-  Error? error;
+  String? message;
+  Success? success;
 
-  AddUserStocksDraftResponse({this.message, this.status, this.error});
+  AddUserStocksDraftResponse({this.status, this.message, this.success});
   @override
   AddUserStocksDraftResponse fromJson(Map<String, dynamic> json) {
-    message = json['message'];
     status = json['status'];
-    error = json['error'] != null ? new Error().fromJson(json['error']) : null;
+    message = json['message'];
+    success = json['success'] != null
+        ? new Success().fromJson(json['success'])
+        : null;
     return this;
   }
 
   @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['message'] = this.message;
     data['status'] = this.status;
-    if (this.error != null) {
-      data['error'] = this.error!.toJson();
+    data['message'] = this.message;
+    if (this.success != null) {
+      data['success'] = this.success!.toJson();
     }
     return data;
   }
 }
 
-class Error implements ApiRequestResponse {
+class Success implements ApiRequestResponse {
   String? description;
   String? suggestion;
 
-  Error({this.description, this.suggestion});
+  Success({this.description, this.suggestion});
   @override
-  Error fromJson(Map<String, dynamic> json) {
+  Success fromJson(Map<String, dynamic> json) {
     description = json['description'];
     suggestion = json['suggestion'];
     return this;

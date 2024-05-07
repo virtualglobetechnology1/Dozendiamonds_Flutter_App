@@ -1,3 +1,7 @@
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:provider/provider.dart';
+
+import '../../global/widgets/error_dialog.dart';
 import '../../reusableConstantServices/notknown/helper.dart';
 import '../../login/screens/login_page.dart';
 import '../../ZL_register/screens/signup_page.dart';
@@ -17,44 +21,38 @@ class ForgotPasswordScreen extends StatefulWidget {
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
+  ApiStateProvider? _apiStateProvider;
   final emailController = TextEditingController();
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
 
   final bool _isObscure1 = false;
+  @override
+  void initState() {
+    super.initState();
+    _apiStateProvider = Provider.of(context, listen: false);
+  }
 
   Future<void> forgotPassword() async {
     try {
-      final result =
-          await LoginRestApiService().forgotPassword(ForgotPasswordRequest(
+      await LoginRestApiService().forgotPassword(ForgotPasswordRequest(
         email: emailController.text.toString(),
       ));
       if (mounted) {
-        if (result?.status == true) {
-          Fluttertoast.showToast(
-              msg:
-                  'Email sent successfully to registered email ID containing OTP to reset password.',
-              backgroundColor: Colors.black38);
-          // ScaffoldMessenger.of(context).showSnackBar(
-          //   SnackBar(
-          //     content: Text(
-          //         'Email sent successfully to registered email ID containing OTP to reset password.'),
-          //   ),
-          // );
-          showDialog(
-            context: context,
-            builder: (context) {
-              return const ForgotPasswordDialog();
-            },
-          );
-        } else {
-          showCustomAlertDialogFromHelper(context, result?.msg ?? "");
-        }
+        Fluttertoast.showToast(
+            msg:
+                'Email sent successfully to registered email ID containing OTP to reset password.',
+            backgroundColor: Colors.black38);
+        showDialog(
+          context: context,
+          builder: (context) {
+            return const ForgotPasswordDialog();
+          },
+        );
       }
-    } catch (e) {
-      showCustomAlertDialogFromHelper(
-          context, "Please Enter Valid Email Address $e");
+    } on HttpApiException catch (err) {
       emailController.clear();
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
   }
 

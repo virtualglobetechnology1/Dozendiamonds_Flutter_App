@@ -150,11 +150,11 @@ class LadderRestApiService {
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl2$userId/ladder");
-      // var response = await http.get(url, headers: {
-      //   "Content-Type": "application/json",
-      //   ApiConstant.authorizationHeaderKeyName: accessToken,
-      // });
-      http.Response response = http.Response("{}", 400);
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
       if (httpStatusChecker(response)) {
         return GetLadderResponse().fromJson(jsonDecode(response.body));
       } else {

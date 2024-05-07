@@ -199,12 +199,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
       await _tradeMainProvider!.initialGetLadderData();
       await _tradeMainProvider!.getSingleActiveLadderStatus();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
+      throw err;
     }
   }
 
@@ -234,7 +229,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
               );
             },
           ).then((dialogBoxResponse) async {
-            await refreshLadderActivities();
+            refreshLadderActivities();
 
             if (dialogBoxResponse == "ladderCreated") {
               if (_stateProvider!.index ==

@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'dart:io';
 
 import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
-import '../../ZI_search/stateManagement/dataProvider.dart';
 import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
 import '../../ZI_search/stateManagement/socketProvider.dart';
 
@@ -46,7 +45,6 @@ class _LoginMainState extends State<LoginMain> {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider.value(value: DataProvider()),
         ChangeNotifierProvider.value(value: BuySellProvider()),
         ChangeNotifierProvider.value(value: SocketProvider()),
         ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),

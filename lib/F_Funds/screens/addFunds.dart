@@ -3,7 +3,6 @@ import 'package:dozen_diamond/F_Funds/screens/aboutPaperCash.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
-import 'package:dozen_diamond/global/widgets/info_alert_dialog.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -224,8 +223,8 @@ class _AddFundsState extends State<AddFunds> {
 
   Future<void> addPaperFunds() async {
     try {
-      AddFundsToUserAccountResponse? value = await FundsRestApiService()
-          .addFundsToUserPaperAccount(AddFundsToUserAccountRequest(
+      await FundsRestApiService().addFundsToUserPaperAccount(
+          AddFundsToUserAccountRequest(
               amount: paperFundsAmount.text.replaceAll(',', '')));
 
       await Provider.of<CustomHomeAppBarProvider>(context, listen: false)
@@ -387,16 +386,6 @@ class _AddFundsState extends State<AddFunds> {
                                                 builder: (context) =>
                                                     AboutPaperCash(),
                                               ));
-                                          // showDialog(
-                                          //   context: context,
-                                          //   builder: (context) {
-                                          //     return InfoAlertDialog()
-                                          //         .infoAlertDialog(
-                                          //             context,
-                                          //             "About Paper Cash",
-                                          //             "Paper Cash is not a real cash that you can withdraw to your bank account. Rather it is a demo cash for you to understand the trading process.");
-                                          //   },
-                                          // );
                                         },
                                         icon: Container(
                                           width: 25,

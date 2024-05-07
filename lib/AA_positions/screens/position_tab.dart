@@ -31,10 +31,9 @@ class _PositionsTabState extends State<PositionsTab> {
   @override
   void initState() {
     super.initState();
-    _positionProvider ??= Provider.of<PositionProvider>(context, listen: false);
-    _tradeMainProvider ??=
-        Provider.of<TradeMainProvider>(context, listen: false);
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
+    _positionProvider = Provider.of(context, listen: false);
+    _tradeMainProvider = Provider.of(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
 
     getPosition();
   }
@@ -296,7 +295,6 @@ class _PositionsTabState extends State<PositionsTab> {
                           },
                           child: Text(
                             'Close position',
-                            // style: TextStyle(color: Colors.red),
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.red,
@@ -309,9 +307,8 @@ class _PositionsTabState extends State<PositionsTab> {
                       Expanded(
                         child: OutlinedButton(
                           onPressed: () {
-                            setState(() {
-                              activePositionVisible[index] = false;
-                            });
+                            _positionProvider!
+                                .disableVisibilityPositionBtnAtIndex = index;
                           },
                           child: Text(
                             'Cancel',

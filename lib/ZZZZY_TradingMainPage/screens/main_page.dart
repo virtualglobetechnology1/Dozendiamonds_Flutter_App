@@ -784,6 +784,8 @@ class _MainPageState extends State<MainPage>
                                           );
                                           await _tradeMainProvider!
                                               .fetchTradingStatus();
+                                          await _tradeMainProvider!
+                                              .getActiveLadderTickers();
                                           refreshDataAtSimulation();
                                         } on HttpApiException catch (err) {
                                           restApiErrorDialog(

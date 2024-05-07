@@ -1,6 +1,5 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
-import 'package:dozen_diamond/ZI_Search/stateManagement/dataProvider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
@@ -19,7 +18,6 @@ import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../ZI_search/models/add_sector_wise_stock_list.dart';
 import '../models/get_searching_stocks_by_name_request.dart';
 import '../models/get_sector_wise_stock_list_response.dart';
-import '../models/get_stock_name_list_request.dart';
 import '../models/get_user_stock_draft_request.dart';
 import '../models/get_user_stock_draft_response.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
@@ -44,6 +42,7 @@ class SearchPage extends StatefulWidget {
 class _SearchPageState extends State<SearchPage> {
   CustomHomeAppBarProvider? appBarProvider;
   ScrollController _selectedStockScrollController = ScrollController();
+  ThemeProvider? _themeProvider;
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   int currentPage = 0;
   bool isLoading = false;
@@ -53,7 +52,6 @@ class _SearchPageState extends State<SearchPage> {
   final textEditingController = TextEditingController();
   GetUserStockDraftResponse _selectedStockList =
       GetUserStockDraftResponse(data: []);
-  DataProvider? _dataProvider;
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
   }
@@ -68,7 +66,6 @@ class _SearchPageState extends State<SearchPage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _dataProvider ??= Provider.of<DataProvider>(context, listen: false);
     _socketProvider ??= Provider.of<SocketProvider>(context, listen: false);
     _socketProviderWithoutListener ??=
         Provider.of<SocketProvider>(context, listen: false);
@@ -86,6 +83,7 @@ class _SearchPageState extends State<SearchPage> {
     });
     appBarProvider = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
+    _themeProvider = Provider.of(context, listen: false);
     _sectorWiseStock();
     Future.delayed(Duration.zero).then((value) async {
       await showDialog(
@@ -398,24 +396,6 @@ class _SearchPageState extends State<SearchPage> {
     });
   }
 
-  Future<void> _deleteStockDraftList(
-      int symId, String symSecurityId, int index) async {
-    final pref = await SharedPreferences.getInstance();
-    await SearchRestApiService()
-        .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
-      regId: pref.getInt("reg_id").toString(),
-      stockList: [_socketProvider!.stockList[index].symId],
-      forceDelete: false,
-    ))
-        .then((value) {
-      getSelectedStockList();
-      appBarProvider!.fetchUserAccountDetails();
-      _socketProviderWithoutListener!.updateSelectedStock(index, false);
-    }).catchError((err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
-    });
-  }
-
   Future<void> searchingStocKByName(int pageNumber, {String query = ""}) async {
     try {
       final res = await SearchRestApiService().getSearchingStocksByName(
@@ -458,6 +438,24 @@ class _SearchPageState extends State<SearchPage> {
     } on HttpApiException catch (err) {
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
+  }
+
+  Future<void> _deleteStockDraftList(
+      int symId, String symSecurityId, int index) async {
+    final pref = await SharedPreferences.getInstance();
+    await SearchRestApiService()
+        .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
+      regId: pref.getInt("reg_id").toString(),
+      stockList: [_socketProvider!.stockList[index].symId],
+      forceDelete: false,
+    ))
+        .then((value) async {
+      getSelectedStockList();
+      await appBarProvider!.fetchUserAccountDetails();
+      _socketProviderWithoutListener!.updateSelectedStock(index, false);
+    }).catchError((err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+    });
   }
 
   Future<void> _removeSelectedStock(int symId, String symSecurityId) async {
@@ -552,7 +550,7 @@ class _SearchPageState extends State<SearchPage> {
                   },
                   icon: Icon(
                     Icons.remove_circle_outline,
-                    color: Colors.red,
+                    color: Color.fromARGB(255, 255, 0, 0),
                     size: 22,
                   ))
             ],
@@ -560,6 +558,295 @@ class _SearchPageState extends State<SearchPage> {
         );
       });
     }).toList();
+  }
+
+  Widget searchedStockPaginationBtns() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        if (currentPage > 0)
+          Container(
+            margin: const EdgeInsets.only(left: 40, bottom: 0),
+            child: InkWell(
+              child: const Icon(
+                Icons.keyboard_double_arrow_left_outlined,
+                textDirection: TextDirection.rtl,
+                color: Colors.blue,
+                size: 40,
+              ),
+              onTap: () async {
+                if (currentPage > 0) {
+                  isLoading = true;
+                  _updateState();
+                  currentPage -= 1;
+
+                  searchingStocKByName(currentPage,
+                      query: textEditingController.text);
+                }
+              },
+            ),
+          )
+        else
+          const SizedBox(),
+        if (_socketProvider!.stockList.length >= 10)
+          Container(
+            margin: const EdgeInsets.only(right: 40, bottom: 0),
+            child: InkWell(
+              child: const Icon(
+                Icons.keyboard_double_arrow_right_outlined,
+                color: Colors.blue,
+                size: 40,
+              ),
+              onTap: () async {
+                isLoading = true;
+                _updateState();
+                currentPage += 1;
+
+                searchingStocKByName(currentPage,
+                    query: textEditingController.text);
+              },
+            ),
+          )
+        else
+          const SizedBox()
+      ],
+    );
+  }
+
+  Widget searchBar() {
+    return Expanded(
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20),
+        alignment: Alignment.topLeft,
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.transparent.withOpacity(0.2),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: TextField(
+            onChanged: (value) {
+              currentPage = 0;
+              searchingStocKByName(currentPage,
+                  query: textEditingController.text);
+            },
+            textInputAction: TextInputAction.search,
+            controller: textEditingController,
+            decoration: InputDecoration(
+              enabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(
+                  width: 1,
+                  color: Colors.white,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderSide: BorderSide(
+                  width: 0.7,
+                  color: Colors.white,
+                ),
+              ),
+              hintText: 'Search Stocks',
+              hintStyle: TextStyle(
+                  color: _themeProvider!.defaultTheme
+                      ? Colors.black54
+                      : Colors.white),
+              contentPadding: EdgeInsets.symmetric(vertical: 10),
+              border: InputBorder.none,
+              prefixIcon: Padding(
+                padding: EdgeInsets.all(5.0),
+                child: Icon(
+                  Icons.search,
+                  color: _themeProvider!.defaultTheme
+                      ? Colors.black
+                      : Colors.white,
+                ),
+              ),
+            ),
+            style: kBodyText,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget stockFilterDialogBoxBtn() {
+    return InkWell(
+      onTap: () async {
+        await showDialog(context: context, builder: (ctx) => filterDialogbox());
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Image.asset(
+              "lib/global/assets/icons/filter.png",
+              height: 22,
+              width: 22,
+              color: _themeProvider!.defaultTheme ? Colors.black : Colors.white,
+            ),
+            const SizedBox(
+              width: 5,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget searchedStockListing() {
+    return Expanded(
+      child: _socketProvider!.stockList.isEmpty
+          ? Container(
+              margin: EdgeInsets.only(
+                  top: MediaQuery.of(context).size.height * 0.25),
+              child: Text(
+                "Does not match any result",
+              ),
+            )
+          : Padding(
+              padding: const EdgeInsets.only(
+                  left: 20.0, right: 20, top: 20, bottom: 5),
+              child: isLoading
+                  ? const Center(
+                      child: CircularProgressIndicator(
+                        color: Colors.white,
+                      ),
+                    )
+                  : ListView.separated(
+                      itemBuilder: (context, index) {
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              flex: 3,
+                              child: Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 5),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(2),
+                                      color: Color.fromARGB(90, 4, 7, 170),
+                                    ),
+                                    child: Text(
+                                      _socketProvider!
+                                          .stockList[index].symExchange,
+                                      style: const TextStyle(
+                                          color:
+                                              Color.fromARGB(255, 20, 24, 228)),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 20),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          _socketProvider!
+                                              .stockList[index].symSecurityId,
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 18,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 5),
+                                        Text(
+                                          _socketProvider!
+                                              .stockList[index].symIssuerName,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Flexible(
+                              child: Theme(
+                                data: ThemeData(
+                                    unselectedWidgetColor: Colors.white),
+                                child: _socketProvider!
+                                        .stockList[index].isSelected
+                                    ? SizedBox()
+                                    : IconButton(
+                                        onPressed: () async {
+                                          await updateSelectedStockList(index);
+                                        },
+                                        icon: Icon(
+                                          Icons.add,
+                                          color: Color.fromARGB(216, 0, 255, 8),
+                                        ),
+                                      ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                      itemCount: _socketProvider!.stockList.length,
+                      separatorBuilder: (context, index) => const Divider(
+                        color: Colors.white24,
+                      ),
+                    ),
+            ),
+    );
+  }
+
+  List<Widget> selectedStockListing() {
+    return [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Consumer<ThemeProvider>(builder: (context, value, child) {
+            return Container(
+              margin: EdgeInsets.only(left: 7, top: 10),
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Selected stocks',
+                style: TextStyle(
+                    color: value.defaultTheme ? Colors.blue : Colors.cyan,
+                    fontSize: 17),
+              ),
+            );
+          }),
+        ],
+      ),
+      SizedBox(
+        height: 5,
+      ),
+      Container(
+        constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.11),
+        width: MediaQuery.of(context).size.width * 0.97,
+        child: RawScrollbar(
+          thumbColor: Colors.blue,
+          controller: _selectedStockScrollController,
+          radius: Radius.circular(10),
+          thumbVisibility: true,
+          child: SingleChildScrollView(
+            controller: _selectedStockScrollController,
+            padding: EdgeInsets.zero,
+            scrollDirection: Axis.vertical,
+            child: Wrap(children: _selectedStockTag()),
+          ),
+        ),
+      ),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Container(
+            margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+            alignment: Alignment.centerLeft,
+            child: ElevatedButton(
+                onPressed: () async {
+                  _resetCreationStockList();
+                },
+                style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
+                child: Text('Next',
+                    style: TextStyle(color: Colors.white, fontSize: 17))),
+          ),
+        ],
+      ),
+    ];
   }
 
   @override
@@ -580,327 +867,15 @@ class _SearchPageState extends State<SearchPage> {
                 Consumer<ThemeProvider>(builder: (context, value, child) {
                   return Row(
                     children: [
-                      Expanded(
-                        child: Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 20),
-                          alignment: Alignment.topLeft,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Colors.transparent.withOpacity(0.2),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: TextField(
-                              onChanged: (value) {
-                                currentPage = 0;
-                                searchingStocKByName(currentPage,
-                                    query: textEditingController.text);
-                              },
-                              textInputAction: TextInputAction.search,
-                              controller: textEditingController,
-                              decoration: InputDecoration(
-                                enabledBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    width: 1,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    width: 0.7,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                hintText: 'Search Stocks',
-                                hintStyle: TextStyle(
-                                    color: value.defaultTheme
-                                        ? Colors.black54
-                                        : Colors.white),
-                                contentPadding:
-                                    EdgeInsets.symmetric(vertical: 10),
-                                border: InputBorder.none,
-                                prefixIcon: Padding(
-                                  padding: EdgeInsets.all(5.0),
-                                  child: Icon(
-                                    Icons.search,
-                                    color: value.defaultTheme
-                                        ? Colors.black
-                                        : Colors.white,
-                                  ),
-                                ),
-                              ),
-                              style: kBodyText,
-                            ),
-                          ),
-                        ),
-                      )
-                      //   // IconButton(
-                      //   //   onPressed: () {
-                      //   //     showSearch(
-                      //   //         context: context,
-                      //   //         delegate: CustomSearchDelegate());
-                      //   //   },
-                      //   //   icon: const Icon(
-                      //   //     Icons.search,
-                      //   //     color: Colors.white,
-                      //   //   ),
-                      //   // ),
-                      // ),
-                      ,
-                      InkWell(
-                        onTap: () async {
-                          await showDialog(
-                              context: context,
-                              builder: (ctx) => filterDialogbox());
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 20.0, vertical: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Image.asset(
-                                "lib/global/assets/icons/filter.png",
-                                height: 22,
-                                width: 22,
-                                color: value.defaultTheme
-                                    ? Colors.black
-                                    : Colors.white,
-                              ),
-                              const SizedBox(
-                                width: 5,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+                      searchBar(),
+                      stockFilterDialogBoxBtn(),
                     ],
                   );
                 }),
-                Expanded(
-                  child: _socketProvider!.stockList.isEmpty
-                      ? Container(
-                          margin: EdgeInsets.only(
-                              top: MediaQuery.of(context).size.height * 0.25),
-                          child: Text(
-                            "Does not match any result",
-                          ),
-                        )
-                      : Padding(
-                          padding: const EdgeInsets.only(
-                              left: 20.0, right: 20, top: 20, bottom: 5),
-                          child: isLoading
-                              ? const Center(
-                                  child: CircularProgressIndicator(
-                                    color: Colors.white,
-                                  ),
-                                )
-                              : ListView.separated(
-                                  itemBuilder: (context, index) {
-                                    return Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Expanded(
-                                          flex: 3,
-                                          child: Row(
-                                            children: [
-                                              Container(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 10,
-                                                        vertical: 5),
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(20),
-                                                  color: index % 2 == 0
-                                                      ? Colors.green
-                                                      : Colors.green,
-                                                ),
-                                                child: Text(
-                                                  _socketProvider!
-                                                      .stockList[index]
-                                                      .symExchange,
-                                                  style: const TextStyle(),
-                                                ),
-                                              ),
-                                              const SizedBox(width: 20),
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      _socketProvider!
-                                                          .stockList[index]
-                                                          .symSecurityId,
-                                                      style: const TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        fontSize: 18,
-                                                      ),
-                                                    ),
-                                                    const SizedBox(height: 5),
-                                                    Text(
-                                                      _socketProvider!
-                                                          .stockList[index]
-                                                          .symIssuerName,
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        Flexible(
-                                          child: Theme(
-                                            data: ThemeData(
-                                                unselectedWidgetColor:
-                                                    Colors.white),
-                                            child: _socketProvider!
-                                                    .stockList[index].isSelected
-                                                ? SizedBox()
-                                                : IconButton(
-                                                    onPressed: () async {
-                                                      await updateSelectedStockList(
-                                                          index);
-                                                    },
-                                                    icon: Icon(
-                                                      Icons.add,
-                                                      color: Colors.green,
-                                                    ),
-                                                  ),
-                                          ),
-                                        ),
-                                      ],
-                                    );
-                                  },
-                                  itemCount: _socketProvider!.stockList.length,
-                                  separatorBuilder: (context, index) =>
-                                      const Divider(
-                                    color: Colors.white24,
-                                  ),
-                                ),
-                        ),
-                ),
-                if (!isLoading)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      if (currentPage > 0)
-                        Container(
-                          margin: const EdgeInsets.only(left: 40, bottom: 0),
-                          child: InkWell(
-                            child: const Icon(
-                              Icons.keyboard_double_arrow_left_outlined,
-                              textDirection: TextDirection.rtl,
-                              color: Colors.blue,
-                              size: 40,
-                            ),
-                            onTap: () async {
-                              if (currentPage > 0) {
-                                isLoading = true;
-                                _updateState();
-                                currentPage -= 1;
-
-                                searchingStocKByName(currentPage,
-                                    query: textEditingController.text);
-                              }
-                            },
-                          ),
-                        )
-                      else
-                        const SizedBox(),
-                      if (_socketProvider!.stockList.length >= 10)
-                        Container(
-                          margin: const EdgeInsets.only(right: 40, bottom: 0),
-                          child: InkWell(
-                            child: const Icon(
-                              Icons.keyboard_double_arrow_right_outlined,
-                              color: Colors.blue,
-                              size: 40,
-                            ),
-                            onTap: () async {
-                              isLoading = true;
-                              _updateState();
-                              currentPage += 1;
-
-                              searchingStocKByName(currentPage,
-                                  query: textEditingController.text);
-                            },
-                          ),
-                        )
-                      else
-                        const SizedBox()
-                    ],
-                  ),
-                if (_selectedStockList!.data!.isNotEmpty) ...[
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Consumer<ThemeProvider>(builder: (context, value, child) {
-                        return Container(
-                          margin: EdgeInsets.only(left: 7, top: 10),
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'Selected stocks',
-                            style: TextStyle(
-                                color: value.defaultTheme
-                                    ? Colors.blue
-                                    : Colors.cyan,
-                                fontSize: 17),
-                          ),
-                        );
-                      }),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 5,
-                  ),
-                  Container(
-                    constraints: BoxConstraints(
-                        maxHeight: MediaQuery.of(context).size.height * 0.11),
-                    width: MediaQuery.of(context).size.width * 0.97,
-                    child: RawScrollbar(
-                      thumbColor: Colors.blue,
-                      controller: _selectedStockScrollController,
-                      radius: Radius.circular(10),
-                      thumbVisibility: true,
-                      child: SingleChildScrollView(
-                        controller: _selectedStockScrollController,
-                        padding: EdgeInsets.zero,
-                        scrollDirection: Axis.vertical,
-                        child: Wrap(children: _selectedStockTag()),
-                      ),
-                    ),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Container(
-                        margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
-                        alignment: Alignment.centerLeft,
-                        child: ElevatedButton(
-                            onPressed: () async {
-                              _resetCreationStockList();
-                              // Navigator.of(context).push(MaterialPageRoute(
-                              //   builder: (context) => CreateLadderSelectStock(),
-                              //   // BottomNavigationbar(
-                              //   //   enableBackButton: false,
-                              //   //   enableMenuButton: true,
-                              //   //   switchIndex: 1,
-                              //   // ),
-                              // ));
-                              // Navigator.of(context).pop();
-                            },
-                            style: ElevatedButton.styleFrom(
-                                padding: EdgeInsets.zero),
-                            child: Text('Next',
-                                style: TextStyle(
-                                    color: Colors.white, fontSize: 17))),
-                      ),
-                    ],
-                  ),
-                ],
+                searchedStockListing(),
+                if (!isLoading) searchedStockPaginationBtns(),
+                if (_selectedStockList.data!.isNotEmpty)
+                  ...selectedStockListing(),
               ],
             ),
             CustomHomeAppBarWithProvider(

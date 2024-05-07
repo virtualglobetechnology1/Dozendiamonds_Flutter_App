@@ -35,28 +35,25 @@ class SearchRestApiService {
       AddUserStocksDraftRequest addUserStocksDraftRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return null;
+
+      var url = Uri.parse("${baseUrl}addUserStocksDraft/");
+      var payload = json.encode({
+        "reg_id": addUserStocksDraftRequest.regId,
+        "stockList": addUserStocksDraftRequest.stockList,
+      });
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      if (httpStatusChecker(response)) {
+        final apiResponse = json.decode(response.body);
+        return AddUserStocksDraftResponse().fromJson(apiResponse);
       } else {
-        var url = Uri.parse("${baseUrl}addUserStocksDraft/");
-        var payload = json.encode({
-          "reg_id": addUserStocksDraftRequest.regId,
-          "stockList": addUserStocksDraftRequest.stockList,
-        });
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-        if (httpStatusChecker(response)) {
-          final apiResponse = json.decode(response.body);
-          return AddUserStocksDraftResponse().fromJson(apiResponse);
-        } else {
-          throw HttpApiException(errorCode: 404);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
       throw e;

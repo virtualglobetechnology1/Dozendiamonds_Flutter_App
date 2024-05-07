@@ -148,8 +148,7 @@ bool httpStatusChecker(Response response) {
           } on HttpApiException catch (e) {
             throw e;
           } on FormatException {
-            throw HttpApiException(
-                errorCode: 404, errorTitle: "", errorSuggestion: "");
+            throw HttpApiException(errorCode: 404);
           }
         }
       case 408:

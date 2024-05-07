@@ -1,15 +1,14 @@
 import '../../global/models/api_request_response.dart';
 
 class AccountDetailResponse implements ApiRequestResponse {
-  String? msg;
+  String? message;
   bool? status;
   Data? data;
 
-  AccountDetailResponse({this.msg, this.status, this.data});
-
+  AccountDetailResponse({this.message, this.status, this.data});
   @override
   AccountDetailResponse fromJson(Map<String, dynamic> json) {
-    msg = json['msg'];
+    message = json['message'];
     status = json['status'];
     data = json['data'] != null ? new Data().fromJson(json['data']) : null;
     return this;
@@ -18,7 +17,7 @@ class AccountDetailResponse implements ApiRequestResponse {
   @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['msg'] = this.msg;
+    data['message'] = this.message;
     data['status'] = this.status;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
@@ -32,12 +31,10 @@ class Data implements ApiRequestResponse {
   String? totalCashNeededForActiveLadders;
   String? totalAvailableCashForNewLadder;
 
-  Data({
-    this.totalCash = "0.0",
-    this.totalCashNeededForActiveLadders = "0.0",
-    this.totalAvailableCashForNewLadder = "0.0",
-  });
-
+  Data(
+      {this.totalCash,
+      this.totalCashNeededForActiveLadders,
+      this.totalAvailableCashForNewLadder});
   @override
   Data fromJson(Map<String, dynamic> json) {
     totalCash = json['total_cash'];

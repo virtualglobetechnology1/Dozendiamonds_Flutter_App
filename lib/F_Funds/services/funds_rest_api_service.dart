@@ -46,27 +46,24 @@ class FundsRestApiService {
       AddFundsToUserAccountRequest requestBody) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return null;
-      } else {
-        var userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/addfund/");
-        var payload = json.encode(requestBody);
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
 
-        if (httpStatusChecker(response)) {
-          final apiResponse = json.decode(response.body);
-          return AddFundsToUserAccountResponse().fromJson(apiResponse);
-        } else {
-          throw HttpApiException(errorCode: 404);
-        }
+      var userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/addfund/");
+      var payload = json.encode(requestBody);
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        final apiResponse = json.decode(response.body);
+        return AddFundsToUserAccountResponse().fromJson(apiResponse);
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
       throw e;
@@ -76,27 +73,23 @@ class FundsRestApiService {
   Future<AccountDetailResponse?> accountDetails() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return AccountDetailResponse(
-            msg: appModule.dataStrings.genericError, status: false);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/total-cash-active-ladders");
+
+      var response = await http.get(
+        url,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+        return AccountDetailResponse().fromJson(apiResponse);
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/total-cash-active-ladders");
-
-        var response = await http.get(
-          url,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-
-        if (httpStatusChecker(response)) {
-          dynamic apiResponse = jsonDecode(response.body);
-          return AccountDetailResponse().fromJson(apiResponse);
-        } else {
-          throw HttpApiException(errorCode: 404);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
       throw e;

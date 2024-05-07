@@ -1,6 +1,5 @@
+import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart';
 import 'package:flutter/material.dart';
-
-import '../models/mobile_number_codes_model.dart';
 
 class MobileNumberCodeDropDown extends StatelessWidget {
   final List<MobileNumberCodeModel> options;
