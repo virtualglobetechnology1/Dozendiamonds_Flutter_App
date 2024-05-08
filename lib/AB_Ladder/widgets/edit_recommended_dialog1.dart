@@ -277,9 +277,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     calculate(updateLadder);
     ladderLinesValue();
     graphicalModeEnable = false;
-    print("game");
     if (_updateSrollToCpCellFunction != null) {
-      print("game123");
       _updateSrollToCpCellFunction!();
       Future.delayed(const Duration(milliseconds: 100))
           .then((value) => setState(_updateSrollToCpCellFunction!));
@@ -347,8 +345,6 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                   children: [
                     TextButton(
                       onPressed: () async {
-                        print(":flvadb ifvbasdm");
-                        // Navigator.of(context).pop();
                         Navigator.of(context).pop();
                         if (!widget.newLadder!) {
                           await LadderRestApiService()

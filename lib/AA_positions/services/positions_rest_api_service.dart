@@ -3,7 +3,7 @@ import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart';
+import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
@@ -25,26 +25,25 @@ class PositionRestApiService {
   Future<GetAllPositionResponse?> getAllPosition() async {
     try {
       var accessToken = await authentication.generateToken();
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await authentication.getUserID();
+      Uri url = Uri.parse("$baseUrl$userId/position");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      }).timeout(
+        ApiConstant.timeoutDuration,
+        onTimeout: () {
+          throw HttpApiException(
+            errorCode: 408,
+          );
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        return GetAllPositionResponse().fromJson(jsonDecode(response.body));
       } else {
-        final userId = await authentication.getUserID();
-        Uri url = Uri.parse("$baseUrl$userId/position");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        }).timeout(
-          ApiConstant.timeoutDuration,
-          onTimeout: () {
-            throw HttpApiException(
-              errorCode: 408,
-            );
-          },
-        );
-        if (httpStatusChecker(response.statusCode)) {
-          return GetAllPositionResponse().fromJson(jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
       throw e;
@@ -55,28 +54,25 @@ class PositionRestApiService {
       ClosePositionRequest closePositon) async {
     try {
       var accessToken = await authentication.generateToken();
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await authentication.getUserID();
+      var payload = json.encode(closePositon.toJson());
+      var url = Uri.parse("$baseUrl$userId/position/close");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      }).timeout(
+        ApiConstant.timeoutDuration,
+        onTimeout: () {
+          throw HttpApiException(
+            errorCode: 408,
+          );
+        },
+      );
+      if (httpStatusChecker(response)) {
+        return ClosePositionResponse().fromJson(jsonDecode(response.body));
       } else {
-        final userId = await authentication.getUserID();
-        var payload = json.encode(closePositon.toJson());
-        var url = Uri.parse("$baseUrl$userId/position/close");
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        }).timeout(
-          ApiConstant.timeoutDuration,
-          onTimeout: () {
-            throw HttpApiException(
-              errorCode: 408,
-            );
-          },
-        );
-        ;
-        if (httpStatusChecker(response.statusCode)) {
-          return ClosePositionResponse().fromJson(jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
       throw e;
@@ -86,28 +82,26 @@ class PositionRestApiService {
   Future<UserPositionDownloadCsvResponse?> userPositonDownloadCsv() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/position/downloadCsv");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      }).timeout(
+        ApiConstant.timeoutDuration,
+        onTimeout: () {
+          throw HttpApiException(
+            errorCode: 408,
+          );
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        return UserPositionDownloadCsvResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/position/downloadCsv");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        }).timeout(
-          ApiConstant.timeoutDuration,
-          onTimeout: () {
-            throw HttpApiException(
-              errorCode: 408,
-            );
-          },
-        );
-        ;
-        if (httpStatusChecker(response.statusCode)) {
-          return UserPositionDownloadCsvResponse()
-              .fromJson(jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
       throw e;

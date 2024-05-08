@@ -1,19 +1,19 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
-class GetValidateMpinResponse implements ApiRequestResponse{
-  bool? status;
+class GetValidateMpinResponse implements ApiRequestResponse {
   String? message;
   Success? success;
-
+  bool? status;
   GetValidateMpinResponse({this.status, this.message, this.success});
 
   @override
   GetValidateMpinResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    success =
-        json['success'] != null ? new Success().fromJson(json['success']) : null;
-        return this;
+    success = json['success'] != null
+        ? new Success().fromJson(json['success'])
+        : null;
+    return this;
   }
 
   Map<String, dynamic> toJson() {
@@ -27,7 +27,7 @@ class GetValidateMpinResponse implements ApiRequestResponse{
   }
 }
 
-class Success implements ApiRequestResponse{
+class Success implements ApiRequestResponse {
   String? description;
   String? suggestion;
 
@@ -36,6 +36,7 @@ class Success implements ApiRequestResponse{
   Success fromJson(Map<String, dynamic> json) {
     description = json['description'];
     suggestion = json['suggestion'];
+
     return this;
   }
 

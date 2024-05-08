@@ -1,11 +1,9 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:provider/provider.dart';
 
-import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../../F_funds/models/withdrawal_option_model.dart';
-import '../../F_funds/screens/withdrawFunds.dart';
 
 class WithdrawalOptionDialogBox extends StatefulWidget {
   const WithdrawalOptionDialogBox({Key? key}) : super(key: key);

@@ -1,16 +1,15 @@
-import '../../global/models/api_request_response.dart';
+import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class GetUserAccountDetailsResponse implements ApiRequestResponse {
   bool? status;
-  String? msg;
+  String? message;
   Data? data;
 
-  GetUserAccountDetailsResponse({this.status, this.msg, this.data});
-
+  GetUserAccountDetailsResponse({this.status, this.message, this.data});
   @override
   GetUserAccountDetailsResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
-    msg = json['msg'];
+    message = json['message'];
     data = json['data'] != null ? new Data().fromJson(json['data']) : null;
     return this;
   }
@@ -19,7 +18,7 @@ class GetUserAccountDetailsResponse implements ApiRequestResponse {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['status'] = this.status;
-    data['msg'] = this.msg;
+    data['message'] = this.message;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -27,7 +26,7 @@ class GetUserAccountDetailsResponse implements ApiRequestResponse {
   }
 }
 
-class Data {
+class Data implements ApiRequestResponse {
   int? usrAccuntId;
   String? usrAccuntNva;
   String? usrAccuntTca;
@@ -40,32 +39,32 @@ class Data {
   int? userId;
   String? usrAccuntCashAvailable;
   String? userAccntOpenTradeGain;
+  String? userAccntDeposite;
   String? createdAt;
   String? updatedAt;
   int? userAccntNumOfTickers;
   int? userAccntActiveLadders;
   int? userAccntInactiveLadders;
 
-  Data({
-    this.usrAccuntId,
-    this.usrAccuntNva,
-    this.usrAccuntTca,
-    this.usrAccuntUnrealizedPOrL,
-    this.usrAccuntRealizedPOrL,
-    this.usrAccuntBalance,
-    this.usrAccuntPositionValue,
-    this.usrAccuntTrade,
-    this.usrAccuntOrders,
-    this.userId,
-    this.usrAccuntCashAvailable,
-    this.userAccntOpenTradeGain,
-    this.createdAt,
-    this.updatedAt,
-    this.userAccntNumOfTickers,
-    this.userAccntActiveLadders,
-    this.userAccntInactiveLadders,
-  });
-
+  Data(
+      {this.usrAccuntId,
+      this.usrAccuntNva,
+      this.usrAccuntTca,
+      this.usrAccuntUnrealizedPOrL,
+      this.usrAccuntRealizedPOrL,
+      this.usrAccuntBalance,
+      this.usrAccuntPositionValue,
+      this.usrAccuntTrade,
+      this.usrAccuntOrders,
+      this.userId,
+      this.usrAccuntCashAvailable,
+      this.userAccntOpenTradeGain,
+      this.userAccntDeposite,
+      this.createdAt,
+      this.updatedAt,
+      this.userAccntNumOfTickers,
+      this.userAccntActiveLadders,
+      this.userAccntInactiveLadders});
   @override
   Data fromJson(Map<String, dynamic> json) {
     usrAccuntId = json['usr_accunt_id'];
@@ -80,6 +79,7 @@ class Data {
     userId = json['user_id'];
     usrAccuntCashAvailable = json['usr_accunt_cash_available'];
     userAccntOpenTradeGain = json['user_accnt_open_trade_gain'];
+    userAccntDeposite = json['user_accnt_deposite'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     userAccntNumOfTickers = json['user_accnt_num_of_tickers'];
@@ -103,6 +103,7 @@ class Data {
     data['user_id'] = this.userId;
     data['usr_accunt_cash_available'] = this.usrAccuntCashAvailable;
     data['user_accnt_open_trade_gain'] = this.userAccntOpenTradeGain;
+    data['user_accnt_deposite'] = this.userAccntDeposite;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     data['user_accnt_num_of_tickers'] = this.userAccntNumOfTickers;

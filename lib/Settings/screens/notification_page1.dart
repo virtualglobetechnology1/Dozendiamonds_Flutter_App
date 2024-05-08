@@ -1,4 +1,4 @@
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../settings/models/settings_content_model.dart';
 import 'package:flutter/material.dart';
 
@@ -133,10 +133,7 @@ class _NotificationPage1State extends State<NotificationPage1> {
                 ],
               ),
             ),
-            CustomHomePageAppBar(
-              backButton: true,
-              leadingAction: () {},
-            )
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

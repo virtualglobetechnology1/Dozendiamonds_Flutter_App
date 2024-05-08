@@ -3,15 +3,16 @@ import 'package:dozen_diamond/F_Funds/screens/aboutPaperCash.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
-import 'package:dozen_diamond/global/widgets/info_alert_dialog.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../global/constants/custom_colors_light.dart';
 import '../../global/services/num_formatting.dart';
-import '../../reusableConstantServices/constants/custom_colors_light.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import '../models/add_funds_to_user_account_request.dart';
@@ -35,6 +36,7 @@ class _AddFundsState extends State<AddFunds> {
   TextEditingController paperFundsAmount = TextEditingController();
   bool showFloatingActionBtn = false;
   FundsProvider? _fundsProvider;
+  ApiStateProvider? _apiStateProvider;
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
   }
@@ -42,11 +44,24 @@ class _AddFundsState extends State<AddFunds> {
   @override
   void initState() {
     super.initState();
-    // getTotalCashAvailable();
-    _fundsProvider = Provider.of<FundsProvider>(context, listen: false);
-    _fundsProvider!.getAccountDetail();
+    _fundsProvider = Provider.of(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
     _paperAmountFocus.addListener(_handlePaperAmountFocus);
     paperFundsAmount.addListener(_updateButtonState);
+    callInitialApi();
+  }
+
+  Future<void> callInitialApi() async {
+    try {
+      await _fundsProvider!.getAccountDetail();
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    }
   }
 
   void _updateButtonState() {
@@ -205,28 +220,28 @@ class _AddFundsState extends State<AddFunds> {
     );
   }
 
-  // Future<void> getTotalCashAvailable() async {
-  //   FundsRestApiService().totalCashAvailable().then((value) {
-  //     totalCashAvailable = value.data!.usrAccuntCashAvailable!;
-  //     _updateState();
-  //   });
-  // }
-
   Future<void> addPaperFunds() async {
-    FundsRestApiService()
-        .addFundsToUserPaperAccount(AddFundsToUserAccountRequest(
-            amount: paperFundsAmount.text.replaceAll(',', '')))
-        .then((value) {
-      Provider.of<CustomHomeAppBarProvider>(context, listen: false)
-          .fetchUserAccountDetails()
-          .then((e) {
-        Fluttertoast.showToast(msg: value!.msg!);
-        _fundsProvider!.getAccountDetail();
-      });
+    try {
+      await FundsRestApiService().addFundsToUserPaperAccount(
+          AddFundsToUserAccountRequest(
+              amount: paperFundsAmount.text.replaceAll(',', '')));
+
+      await Provider.of<CustomHomeAppBarProvider>(context, listen: false)
+          .fetchUserAccountDetails();
+
+      await _fundsProvider!.getAccountDetail();
+      Fluttertoast.showToast(msg: "Paper cash added successfully");
       _paperAmountError = true;
       _paperAmountFocus.unfocus();
       paperFundsAmount.clear();
-    });
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    }
   }
 
   InputDecoration textFormFieldDecoration(String hintText, bool defaultTheme) {
@@ -306,6 +321,7 @@ class _AddFundsState extends State<AddFunds> {
       floatingActionButton: Visibility(
         visible: !showFloatingActionBtn,
         child: FloatingActionButton.extended(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
           onPressed: () async {
             final result = await Navigator.push(
                 context,
@@ -313,8 +329,8 @@ class _AddFundsState extends State<AddFunds> {
                   builder: (context) => BottomNavigationbar(
                     enableBackButton: false,
                     enableMenuButton: true,
-                    switchIndex: 3,
-                    goToIndex: 4,
+                    switchIndex: 2,
+                    goToIndex: 1,
                   ),
                 ));
             if (result == "Home") {
@@ -363,17 +379,12 @@ class _AddFundsState extends State<AddFunds> {
                                       ),
                                       IconButton(
                                         onPressed: () {
-                                          Navigator.push(context, MaterialPageRoute(builder: (context) => AboutPaperCash(),));
-                                          // showDialog(
-                                          //   context: context,
-                                          //   builder: (context) {
-                                          //     return InfoAlertDialog()
-                                          //         .infoAlertDialog(
-                                          //             context,
-                                          //             "About Paper Cash",
-                                          //             "Paper Cash is not a real cash that you can withdraw to your bank account. Rather it is a demo cash for you to understand the trading process.");
-                                          //   },
-                                          // );
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) =>
+                                                    AboutPaperCash(),
+                                              ));
                                         },
                                         icon: Container(
                                           width: 25,
@@ -527,10 +538,7 @@ class _AddFundsState extends State<AddFunds> {
               ),
             ),
             CustomHomeAppBarWithProvider(
-              backButton: false,
-              leadingAction:
-                  _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
-            ),
+                backButton: false, leadingAction: _triggerDrawer),
           ],
         );
       })),

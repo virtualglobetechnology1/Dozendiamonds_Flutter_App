@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import '../../ZH_analysis/models/sort_toggle_button.dart';
 import '../../global/services/num_formatting.dart';
@@ -416,10 +417,7 @@ class _AnalysisUnsettledClosestBuyState
                 ],
               ),
             ),
-            CustomHomePageAppBar(
-              leadingAction: () {},
-              backButton: true,
-            ),
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

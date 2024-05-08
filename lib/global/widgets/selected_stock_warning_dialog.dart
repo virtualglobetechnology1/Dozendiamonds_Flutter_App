@@ -35,11 +35,10 @@ class _SelectedStockWarningDialogState
     extends State<SelectedStockWarningDialog> {
   CustomHomeAppBarProvider? appBarProvider;
   SocketProvider? _socketProviderWithoutListener;
-  List<GetUserStockDraftResponse> _selectedStockList = [];
+  GetUserStockDraftResponse? _selectedStockList;
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     appBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: false);

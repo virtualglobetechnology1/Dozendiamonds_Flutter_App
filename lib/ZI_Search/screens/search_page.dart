@@ -1,23 +1,23 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
-import 'package:dozen_diamond/ZI_Search/stateManagement/dataProvider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../global/constants/custom_colors_light.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
-import '../../reusableConstantServices/notknown/helper.dart';
 import '../../ZI_search/screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../ZI_search/models/add_sector_wise_stock_list.dart';
 import '../models/get_searching_stocks_by_name_request.dart';
-import '../models/get_stock_name_list_request.dart';
+import '../models/get_sector_wise_stock_list_response.dart';
 import '../models/get_user_stock_draft_request.dart';
 import '../models/get_user_stock_draft_response.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
@@ -42,14 +42,17 @@ class SearchPage extends StatefulWidget {
 class _SearchPageState extends State<SearchPage> {
   CustomHomeAppBarProvider? appBarProvider;
   ScrollController _selectedStockScrollController = ScrollController();
+  ThemeProvider? _themeProvider;
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   int currentPage = 0;
   bool isLoading = false;
   SocketProvider? _socketProvider;
   SocketProvider? _socketProviderWithoutListener;
+  ApiStateProvider? _apiStateProvider;
+  FocusNode _searchBarFocus = FocusNode();
   final textEditingController = TextEditingController();
-  List<GetUserStockDraftResponse> _selectedStockList = [];
-  DataProvider? _dataProvider;
+  GetUserStockDraftResponse _selectedStockList =
+      GetUserStockDraftResponse(data: []);
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
   }
@@ -64,7 +67,6 @@ class _SearchPageState extends State<SearchPage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _dataProvider ??= Provider.of<DataProvider>(context, listen: false);
     _socketProvider ??= Provider.of<SocketProvider>(context, listen: false);
     _socketProviderWithoutListener ??=
         Provider.of<SocketProvider>(context, listen: false);
@@ -75,19 +77,14 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   @override
-  void dispose() {
-    super.dispose();
-    _socketProviderWithoutListener?.unsubscribeStock();
-  }
-
-  @override
   void initState() {
     super.initState();
     getSelectedStockList().then((value) {
       searchingStocKByName(currentPage);
     });
-    appBarProvider =
-        Provider.of<CustomHomeAppBarProvider>(context, listen: false);
+    appBarProvider = Provider.of(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
+    _themeProvider = Provider.of(context, listen: false);
     _sectorWiseStock();
     Future.delayed(Duration.zero).then((value) async {
       await showDialog(
@@ -95,7 +92,6 @@ class _SearchPageState extends State<SearchPage> {
         builder: (ctx) => filterDialogbox(),
       );
     });
-    // searchingStocKByName(currentPage);
   }
 
   void _updateState() {
@@ -104,68 +100,34 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
-  Future<void> _resetCreationStockList() async {
-    await SearchRestApiService().resetCreationStockList().then((value) {
-      if (value.status!) {
-        print(value.msg);
-        Navigator.of(context).push(
-            MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
-      } else {
-        print("Error: ${value.msg}");
-      }
+  void _resetCreationStockList() {
+    SearchRestApiService().resetCreationStockList().then((value) {
+      Navigator.of(context).push(
+          MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
+    }).catchError((err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     });
   }
 
   Future<void> _sectorWiseStock() async {
-    Future.delayed(Duration(seconds: 60), () {
-      SearchRestApiService().getSectorWiseStockList().then((res) {
-        try {
-          // if (mounted) {
-          //   setState(() {
-          //     isLoading = false;
-          //   });
-          // }
-          for (var i = 0; i < res!.length; i++) {
-            sectorWiseStockList.add(
-              SectorWiseStockListModel(
-                stockName: res[i].secName!,
-                route: StockBySectorPage(
-                    refreshProviderState: true,
-                    selectedSector: res[i].secName!,
-                    updateIndex: widget.updateIndex),
-                // BankingSectorStockSelectedPage(),
-              ),
-            );
-          }
-          _updateState();
-        } catch (e) {
-          print(e.toString());
-        }
-      });
-    });
-    SearchRestApiService().getSectorWiseStockList().then((res) {
-      try {
-        // if (mounted) {
-        //   setState(() {
-        //     isLoading = false;
-        //   });
-        // }
-        for (var i = 0; i < res!.length; i++) {
-          sectorWiseStockList.add(
-            SectorWiseStockListModel(
-              stockName: res[i].secName!,
-              route: StockBySectorPage(
-                  refreshProviderState: true,
-                  selectedSector: res[i].secName!,
-                  updateIndex: widget.updateIndex),
-              // BankingSectorStockSelectedPage(),
-            ),
-          );
-        }
-      } catch (e) {
-        print(e.toString());
+    try {
+      List<GetSectorWiseStockListResponse>? res =
+          await SearchRestApiService().getSectorWiseStockList();
+      for (var i = 0; i < res!.length; i++) {
+        sectorWiseStockList.add(
+          SectorWiseStockListModel(
+            stockName: res[i].secName!,
+            route: StockBySectorPage(
+                refreshProviderState: true,
+                selectedSector: res[i].secName!,
+                updateIndex: widget.updateIndex),
+          ),
+        );
       }
-    });
+      _updateState();
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+    }
   }
 
   Widget filterDialogbox() {
@@ -218,12 +180,6 @@ class _SearchPageState extends State<SearchPage> {
                         children: [
                           Container(
                             margin: EdgeInsets.zero,
-                            // shape: RoundedRectangleBorder(
-                            //   borderRadius: BorderRadius.circular(
-                            //     0,
-                            //   ),
-                            // ),
-                            // elevation: 20,
                             color: Colors.transparent,
                             child: ListTile(
                               dense: true,
@@ -252,7 +208,6 @@ class _SearchPageState extends State<SearchPage> {
                                 if (e != 'Select stocks by sector') {
                                   Fluttertoast.showToast(
                                       msg: 'This feature will unlock soon!');
-                                  // Navigator.of(context).pop();
                                 } else {
                                   Navigator.pop(context);
                                   if (sectorWiseStockList.isEmpty) {
@@ -266,27 +221,10 @@ class _SearchPageState extends State<SearchPage> {
                                         builder: (ctx) =>
                                             sectorListDialogBox());
                                   }
-
-                                  // var testpanda = await showDialog(
-                                  //   context: context,
-                                  //   builder: (ctx) => SectorWiseStockListDialog(
-                                  //       updateIndex: widget.updateIndex,
-                                  //       activityContext: widget.activityContext),
-                                  // );
-                                  // Navigator.of(context).pop(testpanda);
-                                  // print("testpanda$testpanda");
                                 }
                               },
                             ),
                           ),
-                          // const Padding(
-                          //   padding: EdgeInsets.symmetric(horizontal: 8.0),
-                          //   child: Divider(
-                          //     color: Colors.transparent,
-                          //     height: 3,
-                          //     thickness: 0.5,
-                          //   ),
-                          // ),
                           const SizedBox(
                             height: 0,
                           ),
@@ -375,15 +313,8 @@ class _SearchPageState extends State<SearchPage> {
                                       children: [
                                         Container(
                                           margin: EdgeInsets.zero,
-                                          // shape: RoundedRectangleBorder(
-                                          //   borderRadius: BorderRadius.circular(
-                                          //     0,
-                                          //   ),
-                                          // ),
-                                          // elevation: 20,
                                           color: Colors.transparent,
                                           child: ListTile(
-                                            // contentPadding: EdgeInsets.zero,
                                             dense: true,
                                             trailing: const Icon(
                                               Icons.arrow_forward_ios_rounded,
@@ -399,7 +330,6 @@ class _SearchPageState extends State<SearchPage> {
                                             onTap: () async {
                                               Navigator.pop(context);
                                               await Navigator.of(context).push(
-                                                // widget.activityContext,
                                                 MaterialPageRoute(
                                                   builder: (_) {
                                                     currentPage = 1;
@@ -413,23 +343,9 @@ class _SearchPageState extends State<SearchPage> {
                                                 searchingStocKByName(
                                                     currentPage);
                                               });
-                                              // Navigator.of(context).pop(test);
-                                              // print("test$test");
                                             },
                                           ),
                                         ),
-                                        // ElevatedButton(onPressed: _sectorWiseStock, child: Text("hi")),
-                                        // const SizedBox(
-                                        //   height: 0,
-                                        // ),
-                                        // const Padding(
-                                        //   padding: EdgeInsets.symmetric(horizontal: 8.0),
-                                        //   child: Divider(
-                                        //     color: Colors.transparent,
-                                        //     height: 0,
-                                        //     thickness: 0.5,
-                                        //   ),
-                                        // )
                                       ],
                                     ),
                                   )
@@ -448,56 +364,26 @@ class _SearchPageState extends State<SearchPage> {
 
   Future<void> updateSelectedStockList(int index) async {
     try {
-      // setState(() {
-      //   // isLoading = true;
-      // });
       final pref = await SharedPreferences.getInstance();
       await SearchRestApiService()
           .addUserStocksDraftList(AddUserStocksDraftRequest(
         regId: pref.getInt("reg_id").toString(),
         stockList: [_socketProvider!.stockList[index].symId],
-      ))
-          .then((response) {
-        if (response!.message == "only 12 stocks must be added") {
-          showDialog(
-              context: context,
-              builder: (context) {
-                return AlertDialog(
-                  content: Text(
-                      "Only 12 stocks can be added, To add new stock remove stock from selected stock"),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(7),
-                    side: const BorderSide(
-                      color: Colors.white,
-                      width: 1,
-                    ),
-                  ),
-                  actionsAlignment: MainAxisAlignment.center,
-                  backgroundColor: const Color(0xFF15181F),
-                );
-              });
-        } else {
-          Provider.of<StockPriceListener>(context, listen: false)
-              .socket!
-              .emit('tick');
-          appBarProvider!.fetchUserAccountDetails();
-          _socketProviderWithoutListener!.updateSelectedStock(index, true);
-          getSelectedStockList();
-        }
-      });
-      // setState(() {
-      // isLoading = false;
-      // });
-    } catch (e) {
-      // setState(() {
-      // isLoading = false;
-      // });
-      showCustomAlertDialogFromHelper(context, e.toString());
+      ));
+
+      Provider.of<StockPriceListener>(context, listen: false)
+          .socket!
+          .emit('tick');
+      await appBarProvider!.fetchUserAccountDetails();
+      _socketProviderWithoutListener!.updateSelectedStock(index, true);
+      getSelectedStockList();
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
   }
 
   Future<void> getSelectedStockList() async {
-    SharedPreferences.getInstance().then((pref) {
+    SharedPreferences.getInstance().then((pref) async {
       SearchRestApiService()
           .getUserStocksDraftList(GetUserStockDraftRequest(
         regId: pref.getInt("reg_id").toString(),
@@ -506,17 +392,57 @@ class _SearchPageState extends State<SearchPage> {
         _selectedStockList = value!;
         _updateState();
       });
+    }).catchError((err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     });
+  }
+
+  Future<void> searchingStocKByName(int pageNumber, {String query = ""}) async {
+    try {
+      final res = await SearchRestApiService().getSearchingStocksByName(
+          GetSearchingStocksByNameRequest(
+              pageNumber: pageNumber, stockName: query));
+
+      final List<SectorStockSelectedModel> searchByName = [];
+      for (var i = 0; i < res!.data!.length; i++) {
+        bool _isSelected = false;
+        if (_selectedStockList.data!.isNotEmpty) {
+          for (int j = 0; j < _selectedStockList.data!.length; j++) {
+            if (_selectedStockList!.data![j].symId == res.data![i].symId) {
+              _isSelected = true;
+            }
+          }
+        }
+        searchByName.add(SectorStockSelectedModel(
+          changeInValue: "",
+          currentValue: "",
+          percentVariation: "",
+          stockName: "",
+          subStockDetail: "",
+          symSymbol: "",
+          isInProfit: false,
+          isSelected: _isSelected,
+          symId: int.tryParse(res.data![i].symId.toString()) ?? 0,
+          symExchange: res.data![i].symExchange ?? "",
+          symGroup: res.data![i].symGroup ?? "",
+          symIssuerName: res.data![i].symIssuerName ?? "",
+          symSecurityId: res.data![i].symSecurityId ?? "",
+        ));
+
+        _socketProviderWithoutListener?.updateSectorList(searchByName);
+        if (mounted) {
+          setState(() {
+            isLoading = false;
+          });
+        }
+      }
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+    }
   }
 
   Future<void> _deleteStockDraftList(
       int symId, String symSecurityId, int index) async {
-    // List<int> stockIdList = [];
-
-    // setState(() {
-    //   isLoading = true;
-    // });
-
     final pref = await SharedPreferences.getInstance();
     await SearchRestApiService()
         .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
@@ -524,123 +450,13 @@ class _SearchPageState extends State<SearchPage> {
       stockList: [_socketProvider!.stockList[index].symId],
       forceDelete: false,
     ))
-        .then((value) {
-      if (value!.status!) {
-        getSelectedStockList();
-        appBarProvider!.fetchUserAccountDetails();
-        _socketProviderWithoutListener!.updateSelectedStock(index, false);
-      } else {
-        showDialog(
-            context: context,
-            builder: (context) {
-              return SelectedStockWarningDialog(
-                  index: index,
-                  warningMessage: value.message!,
-                  ladderName: value.data?.ladders,
-                  stockName: symSecurityId,
-                  isForWarning: value.data?.anyLadderActive,
-                  symId: symId);
-            });
-      }
+        .then((value) async {
+      getSelectedStockList();
+      await appBarProvider!.fetchUserAccountDetails();
+      _socketProviderWithoutListener!.updateSelectedStock(index, false);
+    }).catchError((err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     });
-    // setState(() {
-    //   isLoading = false;
-    // });
-  }
-
-  Future<void> searchingStocKByName(int pageNumber, {String query = ""}) async {
-    try {
-      setState(() {
-        // isLoading = true;
-      });
-      final res = await SearchRestApiService().getSearchingStocksByName(
-          GetSearchingStocksByNameRequest(
-              pageNumber: pageNumber, stockName: query));
-      if (res?.status == true) {
-        final List<SectorStockSelectedModel> searchByName = [];
-        for (var i = 0; i < res!.data!.length; i++) {
-          bool _isSelected = false;
-          if (_selectedStockList.isNotEmpty) {
-            for (int j = 0; j < _selectedStockList.length; j++) {
-              if (_selectedStockList[j].symId == res.data![i].symId) {
-                _isSelected = true;
-              }
-            }
-          }
-          searchByName.add(SectorStockSelectedModel(
-            changeInValue: "",
-            currentValue: "",
-            percentVariation: "",
-            stockName: "",
-            subStockDetail: "",
-            symSymbol: "",
-            isInProfit: false,
-            isSelected: _isSelected,
-            symId: int.tryParse(res.data![i].symId.toString()) ?? 0,
-            symExchange: res.data![i].symExchange ?? "",
-            symGroup: res.data![i].symGroup ?? "",
-            symIssuerName: res.data![i].symIssuerName ?? "",
-            symSecurityId: res.data![i].symSecurityId ?? "",
-          ));
-        }
-        _socketProviderWithoutListener?.updateSectorList(searchByName);
-        if (mounted) {
-          setState(() {
-            isLoading = false;
-          });
-        }
-        // _socketProviderWithoutListener?.initSocket();
-        // Future.delayed(const Duration(microseconds: 300)).then(
-        //   (value) {
-        //     _socketProviderWithoutListener?.emitStock();
-        //   },
-        // );
-      }
-    } catch (e) {
-      showCustomAlertDialogFromHelper(context, e.toString());
-    }
-  }
-
-  Future<void> getStockList(int pageNunmber) async {
-    setState(() {
-      isLoading = true;
-    });
-    final res =
-        await SearchRestApiService().getStockNameList(GetStockNameListRequest(
-      sector: "",
-      pageNumber: pageNunmber,
-    ));
-    print("truck${res?.length}");
-    try {
-      if (mounted) {
-        setState(() {
-          isLoading = false;
-        });
-      }
-      final List<SectorStockSelectedModel> stockListTemp = [];
-      for (var i = 0; i < res!.length; i++) {
-        stockListTemp.add(
-          SectorStockSelectedModel(
-              symExchange: res[i].symExchange!,
-              symGroup: res[i].symGroup!,
-              symSecurityId: res[i].symSecurityId!,
-              symId: res[i].symId!,
-              currentValue: "",
-              changeInValue: "",
-              percentVariation: "",
-              symSymbol: res[i].symSymbol!,
-              stockName: res[i].symIssuerName!,
-              subStockDetail: res[i].symSecurityName!),
-        );
-      }
-      _socketProvider?.updateSectorList(stockListTemp);
-      _socketProvider?.initSocket();
-      Future.delayed(const Duration(milliseconds: 300)).then((value) {
-        _socketProvider?.emitStock();
-      });
-    } catch (e) {
-      print(e.toString());
-    }
   }
 
   Future<void> _removeSelectedStock(int symId, String symSecurityId) async {
@@ -655,7 +471,6 @@ class _SearchPageState extends State<SearchPage> {
         getSelectedStockList();
         appBarProvider!.fetchUserAccountDetails();
       } else {
-        print("here comes the data ${value.data}");
         if (value.data?.anyLadderActive ?? false) {
           showDialog(
               context: context,
@@ -685,7 +500,7 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   List<Widget> _selectedStockTag() {
-    return _selectedStockList.map((selectedStock) {
+    return _selectedStockList.data!.map((selectedStock) {
       return Consumer<ThemeProvider>(builder: (context, value, child) {
         return Container(
           margin: EdgeInsets.symmetric(vertical: 3, horizontal: 3),
@@ -736,7 +551,7 @@ class _SearchPageState extends State<SearchPage> {
                   },
                   icon: Icon(
                     Icons.remove_circle_outline,
-                    color: Colors.red,
+                    color: Color.fromARGB(255, 255, 0, 0),
                     size: 22,
                   ))
             ],
@@ -746,24 +561,303 @@ class _SearchPageState extends State<SearchPage> {
     }).toList();
   }
 
+  Widget searchedStockPaginationBtns() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        if (currentPage > 0)
+          Container(
+            margin: const EdgeInsets.only(left: 40, bottom: 0),
+            child: InkWell(
+              child: const Icon(
+                Icons.keyboard_double_arrow_left_outlined,
+                textDirection: TextDirection.rtl,
+                color: Colors.blue,
+                size: 40,
+              ),
+              onTap: () async {
+                if (currentPage > 0) {
+                  isLoading = true;
+                  _updateState();
+                  currentPage -= 1;
+
+                  searchingStocKByName(currentPage,
+                      query: textEditingController.text);
+                }
+              },
+            ),
+          )
+        else
+          const SizedBox(),
+        if (_socketProvider!.stockList.length >= 10)
+          Container(
+            margin: const EdgeInsets.only(right: 40, bottom: 0),
+            child: InkWell(
+              child: const Icon(
+                Icons.keyboard_double_arrow_right_outlined,
+                color: Colors.blue,
+                size: 40,
+              ),
+              onTap: () async {
+                isLoading = true;
+                _updateState();
+                currentPage += 1;
+
+                searchingStocKByName(currentPage,
+                    query: textEditingController.text);
+              },
+            ),
+          )
+        else
+          const SizedBox()
+      ],
+    );
+  }
+
+  Widget searchBar() {
+    return Expanded(
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20),
+        alignment: Alignment.topLeft,
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.transparent.withOpacity(0.2),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: TextField(
+            onChanged: (value) {
+              currentPage = 0;
+              searchingStocKByName(currentPage,
+                  query: textEditingController.text);
+            },
+            focusNode: _searchBarFocus,
+            textInputAction: TextInputAction.search,
+            controller: textEditingController,
+            decoration: InputDecoration(
+              enabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(
+                  width: 1,
+                  color: Colors.white,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderSide: BorderSide(
+                  width: 0.7,
+                  color: Colors.white,
+                ),
+              ),
+              hintText: 'Search Stocks',
+              hintStyle: TextStyle(
+                  color: _themeProvider!.defaultTheme
+                      ? Colors.black54
+                      : Colors.white),
+              contentPadding: EdgeInsets.symmetric(vertical: 10),
+              border: InputBorder.none,
+              prefixIcon: Padding(
+                padding: EdgeInsets.all(5.0),
+                child: Icon(
+                  Icons.search,
+                  color: _themeProvider!.defaultTheme
+                      ? Colors.black
+                      : Colors.white,
+                ),
+              ),
+            ),
+            style: kBodyText,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget stockFilterDialogBoxBtn() {
+    return InkWell(
+      onTap: () async {
+        await showDialog(context: context, builder: (ctx) => filterDialogbox());
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Image.asset(
+              "lib/global/assets/icons/filter.png",
+              height: 22,
+              width: 22,
+              color: _themeProvider!.defaultTheme ? Colors.black : Colors.white,
+            ),
+            const SizedBox(
+              width: 5,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget searchedStockListing() {
+    return Expanded(
+      child: _socketProvider!.stockList.isEmpty
+          ? Container(
+              margin: EdgeInsets.only(
+                  top: MediaQuery.of(context).size.height * 0.25),
+              child: Text(
+                "Does not match any result",
+              ),
+            )
+          : Padding(
+              padding: const EdgeInsets.only(
+                  left: 20.0, right: 20, top: 20, bottom: 5),
+              child: isLoading
+                  ? const Center(
+                      child: CircularProgressIndicator(
+                        color: Colors.white,
+                      ),
+                    )
+                  : ListView.separated(
+                      itemBuilder: (context, index) {
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              flex: 3,
+                              child: Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 5),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(2),
+                                      color: Color.fromARGB(90, 4, 7, 170),
+                                    ),
+                                    child: Text(
+                                      _socketProvider!
+                                          .stockList[index].symExchange,
+                                      style: const TextStyle(
+                                          color:
+                                              Color.fromARGB(255, 20, 24, 228)),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 20),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          _socketProvider!
+                                              .stockList[index].symSecurityId,
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 18,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 5),
+                                        Text(
+                                          _socketProvider!
+                                              .stockList[index].symIssuerName,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Flexible(
+                              child: Theme(
+                                data: ThemeData(
+                                    unselectedWidgetColor: Colors.white),
+                                child: _socketProvider!
+                                        .stockList[index].isSelected
+                                    ? SizedBox()
+                                    : IconButton(
+                                        onPressed: () async {
+                                          await updateSelectedStockList(index);
+                                        },
+                                        icon: Icon(
+                                          Icons.add,
+                                          color: Color.fromARGB(216, 0, 255, 8),
+                                        ),
+                                      ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                      itemCount: _socketProvider!.stockList.length,
+                      separatorBuilder: (context, index) => const Divider(
+                        color: Colors.white24,
+                      ),
+                    ),
+            ),
+    );
+  }
+
+  List<Widget> selectedStockListing() {
+    return [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Consumer<ThemeProvider>(builder: (context, value, child) {
+            return Container(
+              margin: EdgeInsets.only(left: 7, top: 10),
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Selected stocks',
+                style: TextStyle(
+                    color: value.defaultTheme ? Colors.blue : Colors.cyan,
+                    fontSize: 17),
+              ),
+            );
+          }),
+        ],
+      ),
+      SizedBox(
+        height: 5,
+      ),
+      Container(
+        constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.11),
+        width: MediaQuery.of(context).size.width * 0.97,
+        child: RawScrollbar(
+          thumbColor: Colors.blue,
+          controller: _selectedStockScrollController,
+          radius: Radius.circular(10),
+          thumbVisibility: true,
+          child: SingleChildScrollView(
+            controller: _selectedStockScrollController,
+            padding: EdgeInsets.zero,
+            scrollDirection: Axis.vertical,
+            child: Wrap(children: _selectedStockTag()),
+          ),
+        ),
+      ),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Container(
+            margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+            alignment: Alignment.centerLeft,
+            child: ElevatedButton(
+                onPressed: () async {
+                  _searchBarFocus.unfocus();
+                  _resetCreationStockList();
+                },
+                style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
+                child: Text('Next',
+                    style: TextStyle(color: Colors.white, fontSize: 17))),
+          ),
+        ],
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       key: _key,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       resizeToAvoidBottomInset: false,
-      // appBar: AppBar(
-      //   elevation: 0,
-      //   backgroundColor: const Color(0xFF15181F),
-      //   centerTitle: true,
-      //   title: const Text("Search Stocks"),
-      //   leading: IconButton(
-      //     icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
-      //     onPressed: () {
-      //       Navigator.of(context).pop(true);
-      //     },
-      //   ),
-      // ),
       drawer: const NavigationDrawerWidget(),
       body: SafeArea(
         child: Stack(
@@ -776,343 +870,15 @@ class _SearchPageState extends State<SearchPage> {
                 Consumer<ThemeProvider>(builder: (context, value, child) {
                   return Row(
                     children: [
-                      Expanded(
-                        child: Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 20),
-                          alignment: Alignment.topLeft,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Colors.transparent.withOpacity(0.2),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: TextField(
-                              // inputFormatters: [
-                              //   FilteringTextInputFormatter.deny(RegExp(r'\s')),
-                              // ],
-                              onChanged: (value) {
-                                currentPage = 0;
-                                searchingStocKByName(currentPage,
-                                    query: textEditingController.text);
-                              },
-                              textInputAction: TextInputAction.search,
-                              controller: textEditingController,
-                              decoration: InputDecoration(
-                                enabledBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    width: 1,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    width: 0.7,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                hintText: 'Search Stocks',
-                                hintStyle: TextStyle(
-                                    color: value.defaultTheme
-                                        ? Colors.black54
-                                        : Colors.white),
-                                contentPadding:
-                                    EdgeInsets.symmetric(vertical: 10),
-                                border: InputBorder.none,
-                                prefixIcon: Padding(
-                                  padding: EdgeInsets.all(5.0),
-                                  child: Icon(
-                                    Icons.search,
-                                    color: value.defaultTheme
-                                        ? Colors.black
-                                        : Colors.white,
-                                  ),
-                                ),
-                              ),
-                              style: kBodyText,
-                            ),
-                          ),
-                        ),
-                      )
-                      //   // IconButton(
-                      //   //   onPressed: () {
-                      //   //     showSearch(
-                      //   //         context: context,
-                      //   //         delegate: CustomSearchDelegate());
-                      //   //   },
-                      //   //   icon: const Icon(
-                      //   //     Icons.search,
-                      //   //     color: Colors.white,
-                      //   //   ),
-                      //   // ),
-                      // ),
-                      ,
-                      InkWell(
-                        onTap: () async {
-                          await showDialog(
-                              context: context,
-                              builder: (ctx) => filterDialogbox());
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 20.0, vertical: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Image.asset(
-                                "lib/global/assets/icons/filter.png",
-                                height: 22,
-                                width: 22,
-                                color: value.defaultTheme
-                                    ? Colors.black
-                                    : Colors.white,
-                              ),
-                              const SizedBox(
-                                width: 5,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+                      searchBar(),
+                      stockFilterDialogBoxBtn(),
                     ],
                   );
                 }),
-                Expanded(
-                  child: _socketProvider!.stockList.isEmpty
-                      ? Container(
-                          margin: EdgeInsets.only(
-                              top: MediaQuery.of(context).size.height * 0.25),
-                          child: Text(
-                            "Does not match any result",
-                          ),
-                        )
-                      : Padding(
-                          padding: const EdgeInsets.only(
-                              left: 20.0, right: 20, top: 20, bottom: 5),
-                          child: isLoading
-                              ? const Center(
-                                  child: CircularProgressIndicator(
-                                    color: Colors.white,
-                                  ),
-                                )
-                              : ListView.separated(
-                                  itemBuilder: (context, index) {
-                                    return Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Expanded(
-                                          flex: 3,
-                                          child: Row(
-                                            children: [
-                                              Container(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 10,
-                                                        vertical: 5),
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(20),
-                                                  color: index % 2 == 0
-                                                      ? Colors.green
-                                                      : Colors.green,
-                                                ),
-                                                child: Text(
-                                                  _socketProvider!
-                                                      .stockList[index]
-                                                      .symExchange,
-                                                  style: const TextStyle(),
-                                                ),
-                                              ),
-                                              const SizedBox(width: 20),
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      _socketProvider!
-                                                          .stockList[index]
-                                                          .symSecurityId,
-                                                      style: const TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        fontSize: 18,
-                                                      ),
-                                                    ),
-                                                    const SizedBox(height: 5),
-                                                    Text(
-                                                      _socketProvider!
-                                                          .stockList[index]
-                                                          .symIssuerName,
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        Flexible(
-                                          child: Theme(
-                                            data: ThemeData(
-                                                unselectedWidgetColor:
-                                                    Colors.white),
-                                            child: _socketProvider!
-                                                    .stockList[index].isSelected
-                                                ? SizedBox()
-                                                // IconButton(
-                                                //     onPressed: () async {
-                                                //       await _deleteStockDraftList(
-                                                //           index);
-                                                //     },
-                                                //     icon: Icon(
-                                                //       Icons
-                                                //           .remove_circle_outline,
-                                                //       color: Colors.red,
-                                                //     ),
-                                                //   )
-                                                : IconButton(
-                                                    onPressed: () async {
-                                                      await updateSelectedStockList(
-                                                          index);
-                                                    },
-                                                    icon: Icon(
-                                                      Icons.add,
-                                                      color: Colors.green,
-                                                    ),
-                                                  ),
-                                          ),
-                                        ),
-                                      ],
-                                    );
-                                  },
-                                  itemCount: _socketProvider!.stockList.length,
-                                  separatorBuilder: (context, index) =>
-                                      const Divider(
-                                    color: Colors.white24,
-                                  ),
-                                ),
-                        ),
-                ),
-                if (!isLoading)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      if (currentPage > 0)
-                        Container(
-                          margin: const EdgeInsets.only(left: 40, bottom: 0),
-                          child: InkWell(
-                            child: const Icon(
-                              Icons.keyboard_double_arrow_left_outlined,
-                              textDirection: TextDirection.rtl,
-                              color: Colors.blue,
-                              size: 40,
-                            ),
-                            onTap: () async {
-                              if (currentPage > 0) {
-                                isLoading = true;
-                                _updateState();
-                                currentPage -= 1;
-                                await _socketProviderWithoutListener
-                                    ?.unsubscribeStock();
-                                searchingStocKByName(currentPage,
-                                    query: textEditingController.text);
-                              }
-                            },
-                          ),
-                        )
-                      else
-                        const SizedBox(),
-                      if (_socketProvider!.stockList.length >= 10)
-                        Container(
-                          margin: const EdgeInsets.only(right: 40, bottom: 0),
-                          child: InkWell(
-                            child: const Icon(
-                              Icons.keyboard_double_arrow_right_outlined,
-                              color: Colors.blue,
-                              size: 40,
-                            ),
-                            onTap: () async {
-                              isLoading = true;
-                              _updateState();
-                              currentPage += 1;
-                              await _socketProviderWithoutListener
-                                  ?.unsubscribeStock();
-                              searchingStocKByName(currentPage,
-                                  query: textEditingController.text);
-                            },
-                          ),
-                        )
-                      else
-                        const SizedBox()
-                    ],
-                  ),
-                if (_selectedStockList.isNotEmpty) ...[
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Consumer<ThemeProvider>(builder: (context, value, child) {
-                        return Container(
-                          margin: EdgeInsets.only(left: 7, top: 10),
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'Selected stocks',
-                            style: TextStyle(
-                                color: value.defaultTheme
-                                    ? Colors.blue
-                                    : Colors.cyan,
-                                fontSize: 17),
-                          ),
-                        );
-                      }),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 5,
-                  ),
-                  Container(
-                    constraints: BoxConstraints(
-                        maxHeight: MediaQuery.of(context).size.height * 0.11),
-                    width: MediaQuery.of(context).size.width * 0.97,
-                    child: RawScrollbar(
-                      thumbColor: Colors.blue,
-                      controller: _selectedStockScrollController,
-                      radius: Radius.circular(10),
-                      thumbVisibility: true,
-                      child: SingleChildScrollView(
-                        controller: _selectedStockScrollController,
-                        padding: EdgeInsets.zero,
-                        scrollDirection: Axis.vertical,
-                        child: Wrap(children: _selectedStockTag()),
-                      ),
-                    ),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Container(
-                        margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
-                        alignment: Alignment.centerLeft,
-                        child: ElevatedButton(
-                            onPressed: () async {
-                              _resetCreationStockList();
-                              // Navigator.of(context).push(MaterialPageRoute(
-                              //   builder: (context) => CreateLadderSelectStock(),
-                              //   // BottomNavigationbar(
-                              //   //   enableBackButton: false,
-                              //   //   enableMenuButton: true,
-                              //   //   switchIndex: 1,
-                              //   // ),
-                              // ));
-                              // Navigator.of(context).pop();
-                            },
-                            style: ElevatedButton.styleFrom(
-                                padding: EdgeInsets.zero),
-                            child: Text('Next',
-                                style: TextStyle(
-                                    color: Colors.white, fontSize: 17))),
-                      ),
-                    ],
-                  ),
-                ],
+                searchedStockListing(),
+                if (!isLoading) searchedStockPaginationBtns(),
+                if (_selectedStockList.data!.isNotEmpty)
+                  ...selectedStockListing(),
               ],
             ),
             CustomHomeAppBarWithProvider(
@@ -1123,18 +889,6 @@ class _SearchPageState extends State<SearchPage> {
           ],
         ),
       ),
-      // floatingActionButton: check.isNotEmpty
-      //     ? FloatingActionButton.extended(
-      //         backgroundColor: const Color(0xff2596be),
-      //         elevation: 20,
-      //         onPressed: () async {
-      //           await updateSelectedStockList();
-      //           Navigator.of(context).pop();
-      //           widget.updateIndex(1);
-      //         },
-      //         label: const Text("Continue"),
-      //       )
-      //     : const SizedBox(),
     );
   }
 }

@@ -1,27 +1,54 @@
 import '../../global/models/api_request_response.dart';
 
 class GetUpdatedLadderStatusResponse implements ApiRequestResponse {
-  List<int>? data;
   bool? status;
-  String? msg;
+  String? message;
+  Success? success;
+  List<int>? data;
 
-  GetUpdatedLadderStatusResponse({this.data, this.status, this.msg});
-
+  GetUpdatedLadderStatusResponse(
+      {this.status, this.message, this.success, this.data});
   @override
   GetUpdatedLadderStatusResponse fromJson(Map<String, dynamic> json) {
-    return GetUpdatedLadderStatusResponse(
-      data: json['data'] is List ? json['data'].cast<int>() : null,
-      status: json['status'],
-      msg: json['msg'],
-    );
+    status = json['status'];
+    message = json['message'];
+    success = json['success'] != null
+        ? new Success().fromJson(json['success'])
+        : null;
+    data = json['data'].cast<int>();
+    return this;
   }
 
   @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['message'] = this.message;
+    if (this.success != null) {
+      data['success'] = this.success!.toJson();
+    }
     data['data'] = this.data;
-    data['status'] = status;
-    data['msg'] = msg;
+    return data;
+  }
+}
+
+class Success implements ApiRequestResponse {
+  String? description;
+  String? suggestion;
+
+  Success({this.description, this.suggestion});
+  @override
+  Success fromJson(Map<String, dynamic> json) {
+    description = json['description'];
+    suggestion = json['suggestion'];
+    return this;
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['description'] = this.description;
+    data['suggestion'] = this.suggestion;
     return data;
   }
 }

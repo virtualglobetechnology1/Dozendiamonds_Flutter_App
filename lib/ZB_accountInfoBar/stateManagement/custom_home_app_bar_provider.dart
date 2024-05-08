@@ -49,7 +49,7 @@ class CustomHomeAppBarProvider extends ChangeNotifier {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 

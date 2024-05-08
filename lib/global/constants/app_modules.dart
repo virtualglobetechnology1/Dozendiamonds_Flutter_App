@@ -1,6 +1,6 @@
-import '../../reusableConstantServices/constants/assets_string.dart';
-import '../../reusableConstantServices/constants/custom_colors_light.dart';
-import '../../reusableConstantServices/constants/data_string.dart';
+import 'package:dozen_diamond/global/constants/assets_string.dart';
+import 'package:dozen_diamond/global/constants/custom_colors_light.dart';
+import 'package:dozen_diamond/global/constants/data_string.dart';
 
 class AppModule {
   DataStrings get dataStrings => DataStrings();

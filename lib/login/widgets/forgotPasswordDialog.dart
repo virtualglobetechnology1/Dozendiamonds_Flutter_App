@@ -1,8 +1,12 @@
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:provider/provider.dart';
 
-import '../../reusableConstantServices/notknown/helper.dart';
+import '../../global/functions/helper.dart';
+import '../../global/widgets/error_dialog.dart';
+
 import '../../login/models/reset_password_link_request.dart';
 import '../services/login_rest_api_service.dart';
 
@@ -17,11 +21,16 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
   final otpController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
-
+  ApiStateProvider? _apiStateProvider;
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
 
   bool _isObscure = true;
   bool _isObscure2 = true;
+  @override
+  void initState() {
+    super.initState();
+    _apiStateProvider = Provider.of(context, listen: false);
+  }
 
   @override
   void dispose() {
@@ -32,20 +41,20 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
   }
 
   Future<void> resetPassword() async {
-    progressbar(context);
-    final result =
-        await LoginRestApiService().resetPasswordLink(ResetPasswordLinkRequest(
-      newpassword: passwordController.text,
-      confirmPassword: confirmPasswordController.text,
-      otp: otpController.text,
-    ));
-    Navigator.of(context).pop();
-    if (result?.error == false) {
+    try {
+      progressbar(context);
+      final result = await LoginRestApiService()
+          .resetPasswordLink(ResetPasswordLinkRequest(
+        newpassword: passwordController.text,
+        confirmPassword: confirmPasswordController.text,
+        otp: otpController.text,
+      ));
       Navigator.of(context).pop();
       Navigator.of(context).pop();
-      await showCustomAlertDialogFromHelper(context, result?.msg ?? "");
-    } else {
-      await showCustomAlertDialogFromHelper(context, result?.msg ?? "");
+      Navigator.of(context).pop();
+      await showCustomAlertDialogFromHelper(context, result?.message ?? "");
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
   }
 
@@ -179,7 +188,6 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
                 });
               },
               beforeTextPaste: (text) {
-                print("Allowing to paste $text");
                 return true;
               },
               appContext: context,

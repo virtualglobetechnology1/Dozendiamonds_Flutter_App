@@ -4,7 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:tab_indicator_styler/tab_indicator_styler.dart';
 
-import '../../reusableConstantServices/constants/constants.dart';
+import '../../global/constants/constants.dart';
 
 class AllStockDetailPage extends StatefulWidget {
   const AllStockDetailPage({Key? key}) : super(key: key);

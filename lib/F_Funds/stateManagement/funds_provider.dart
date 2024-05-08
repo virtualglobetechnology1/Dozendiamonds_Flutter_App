@@ -15,18 +15,17 @@ class FundsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void getAccountDetail() {
+  Future<void> getAccountDetail() async {
     try {
-      FundsRestApiService().accountDetails().then((value) {
-        if (value!.status!) {
-          print('maccc ${value!.status!}');
-          _accountDetails = value;
-          updateApiStatus = false;
-          notifyListeners();
-        }
-      });
+      AccountDetailResponse? value =
+          await FundsRestApiService().accountDetails();
+      if (value!.status!) {
+        _accountDetails = value;
+        updateApiStatus = false;
+        notifyListeners();
+      }
     } catch (e) {
-      print(e);
+      throw e;
     }
   }
 }

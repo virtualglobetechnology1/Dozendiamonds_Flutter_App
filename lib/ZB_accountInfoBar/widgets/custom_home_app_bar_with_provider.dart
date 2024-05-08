@@ -1,9 +1,11 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
 import '../../global/services/num_formatting.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../models/get_account_details_response.dart';
 import '../stateManagement/custom_home_app_bar_provider.dart';
 
@@ -24,13 +26,32 @@ class CustomHomeAppBarWithProvider extends StatefulWidget {
 class _CustomHomeAppBarWithProviderState
     extends State<CustomHomeAppBarWithProvider> {
   CustomHomeAppBarProvider? _stateProvider;
+  ApiStateProvider? _apiStateProvider;
   @override
   void initState() {
     super.initState();
-    _stateProvider =
-        Provider.of<CustomHomeAppBarProvider>(context, listen: false);
-    _stateProvider!.fetchUserAccountDetails();
-    _stateProvider!.getAppPackageInfo();
+    _stateProvider = Provider.of(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
+    callInitialApi();
+  }
+
+  Future<void> callInitialApi() async {
+    try {
+      await _stateProvider!.fetchUserAccountDetails();
+      await _stateProvider!.getAppPackageInfo();
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
   }
 
   Widget _rowElement(String title, String value, bool formatToCurrency) {

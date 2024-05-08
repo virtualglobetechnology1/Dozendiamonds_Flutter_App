@@ -1,9 +1,11 @@
 import 'dart:convert';
-import '../../Reusableconstantservices/notknown/app_modules.dart';
+import '../../global/constants/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 
+import '../../global/functions/http_api_helpers.dart';
+import '../../global/models/http_api_exception.dart';
 import '../models/add_rebalance_stock_request.dart';
 import '../models/add_rebalance_stock_response.dart';
 import '../models/get_rebalance_stock_draft.dart';
@@ -22,59 +24,55 @@ class RebalanceRestApiService {
       GetRebalanceStockDraftRequest getRebalanceStockDraftRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return null;
+
+      var url = Uri.parse("${baseUrl}getRebalanceStockDraft/");
+      var payload =
+          json.encode({"reg_id": getRebalanceStockDraftRequest.regId});
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      if (httpStatusChecker(response)) {
+        final apiResponse = json.decode(response.body);
+        return GetRebalanceStockDraftResponse().fromJson(apiResponse);
       } else {
-        var url = Uri.parse("${baseUrl}getRebalanceStockDraft/");
-        var payload =
-            json.encode({"reg_id": getRebalanceStockDraftRequest.regId});
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-        if (response.statusCode == 200) {
-          final apiResponse = json.decode(response.body);
-          return GetRebalanceStockDraftResponse().fromJson(apiResponse);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return null;
+      throw e;
     }
-    return null;
   }
 
   Future<AddRebalanceStockResponse?> addRebalanceStockList(
       AddRebalanceStockRequest addRebalanceStockRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return null;
+
+      var url = Uri.parse("${baseUrl}addRebalanceStockDraft/");
+      var payload = json.encode({
+        "reg_id": addRebalanceStockRequest.regId,
+        "rebalanceFrequency": addRebalanceStockRequest.rebalanceFrequency,
+      });
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      if (httpStatusChecker(response)) {
+        final apiResponse = json.decode(response.body);
+        return AddRebalanceStockResponse().fromJson(apiResponse);
       } else {
-        var url = Uri.parse("${baseUrl}addRebalanceStockDraft/");
-        var payload = json.encode({
-          "reg_id": addRebalanceStockRequest.regId,
-          "rebalanceFrequency": addRebalanceStockRequest.rebalanceFrequency,
-        });
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-        if (response.statusCode == 200) {
-          final apiResponse = json.decode(response.body);
-          return AddRebalanceStockResponse().fromJson(apiResponse);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return null;
+      throw HttpApiException(errorCode: 404);
     }
-    return null;
   }
 }

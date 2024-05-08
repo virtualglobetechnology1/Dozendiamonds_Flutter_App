@@ -76,6 +76,7 @@ class LadderProvider extends ChangeNotifier {
   Future<bool> fetchAllLadder() async {
     try {
       GetLadderResponse? res = await LadderRestApiService().getLadder();
+
       if (res?.status == true && res?.data != null) {
         initializeExpansionTileControllers = res!.data!.length;
         _isLoading = false;

@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart';
+import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
@@ -23,73 +25,65 @@ class OrdersRestApiService {
   Future<GetAllStockOrderListResponse?> getAllStockOrderList() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/ladder/openorder");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      if (httpStatusChecker(response)) {
+        return GetAllStockOrderListResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/ladder/openorder");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (response.statusCode == 200) {
-          return GetAllStockOrderListResponse()
-              .fromJson(jsonDecode(response.body));
-        }
         throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
   Future<CloseOrderResponse> closeOrder(CloseOrderRequest closeOrder) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var payload = json.encode(closeOrder.toJson());
+      var url = Uri.parse("$baseUrl$userId/ladder/openorder/close");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return CloseOrderResponse().fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var payload = json.encode(closeOrder.toJson());
-        var url = Uri.parse("$baseUrl$userId/ladder/openorder/close");
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        print(
-            "close order status: ${response.statusCode} \n body: ${response.body}");
-        if (response.statusCode == 200) {
-          return CloseOrderResponse().fromJson(jsonDecode(response.body));
-        }
         throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
   Future<UserOrderDownloadCsvResponse?> userOrderDownloadCsv() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/ladder/openorder/downloadCsv");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      if (httpStatusChecker(response)) {
+        return UserOrderDownloadCsvResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/ladder/openorder/downloadCsv");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        print("user order download csv: ${response.statusCode}");
-        print("user order download csv: ${response.body}");
-        if (response.statusCode == 200) {
-          return UserOrderDownloadCsvResponse()
-              .fromJson(jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 }

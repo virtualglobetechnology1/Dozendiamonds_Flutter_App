@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
+import '../../global/constants/custom_colors_light.dart';
 
 class LoginButton extends StatelessWidget {
   final int? switchIndex;

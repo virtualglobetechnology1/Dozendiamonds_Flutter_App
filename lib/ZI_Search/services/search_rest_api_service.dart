@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'package:dozen_diamond/ZI_Search/models/get_bse_stock_name_by_sector_request.dart';
 import 'package:dozen_diamond/createLadder/models/reset_creation_stock_list.dart';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
-import '../../Reusableconstantservices/notknown/app_modules.dart';
+import '../../global/constants/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
@@ -33,121 +35,109 @@ class SearchRestApiService {
       AddUserStocksDraftRequest addUserStocksDraftRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return null;
-      } else {
-        var url = Uri.parse("${baseUrl}addUserStocksDraft/");
-        var payload = json.encode({
-          "reg_id": addUserStocksDraftRequest.regId,
-          "stockList": addUserStocksDraftRequest.stockList,
-        });
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
+
+      var url = Uri.parse("${baseUrl}addUserStocksDraft/");
+      var payload = json.encode({
+        "reg_id": addUserStocksDraftRequest.regId,
+        "stockList": addUserStocksDraftRequest.stockList,
+      });
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      if (httpStatusChecker(response)) {
         final apiResponse = json.decode(response.body);
         return AddUserStocksDraftResponse().fromJson(apiResponse);
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return null;
+      throw e;
     }
   }
 
-  Future<List<GetUserStockDraftResponse>?> getUserStocksDraftList(
+  Future<GetUserStockDraftResponse?> getUserStocksDraftList(
       GetUserStockDraftRequest getUserStockDraftRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return [];
+
+      var url = Uri.parse("${baseUrl}getUserStocksDraft/");
+      var payload = json.encode({"reg_id": getUserStockDraftRequest.regId});
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = json.decode(response.body);
+
+        return GetUserStockDraftResponse.fromJson(apiResponse);
       } else {
-        var url = Uri.parse("${baseUrl}getUserStocksDraft/");
-        var payload = json.encode({"reg_id": getUserStockDraftRequest.regId});
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-        if (response.statusCode == 200) {
-          final List<GetUserStockDraftResponse> userStocksDraftList = [];
-          List apiResponse = json.decode(response.body);
-          for (var i = 0; i < apiResponse.length; i++) {
-            userStocksDraftList
-                .add(GetUserStockDraftResponse().fromJson(apiResponse[i]));
-          }
-          return userStocksDraftList;
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return [];
+      throw e;
     }
-    return null;
   }
 
   Future<DeleteUserStocksDraftResponse?> deleteUserStocksDraftList(
       DeleteUserStocksDraftRequest deleteUserStocksDraftRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return null;
+
+      var url = Uri.parse("${baseUrl}deleteUserStocksDraft/");
+      var payload = json.encode({
+        "reg_id": deleteUserStocksDraftRequest.regId,
+        "stockList": deleteUserStocksDraftRequest.stockList,
+        "forceDelete": deleteUserStocksDraftRequest.forceDelete
+      });
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      if (httpStatusChecker(response)) {
+        final apiResponse = json.decode(response.body);
+        return DeleteUserStocksDraftResponse().fromJson(apiResponse);
       } else {
-        var url = Uri.parse("${baseUrl}deleteUserStocksDraft/");
-        var payload = json.encode({
-          "reg_id": deleteUserStocksDraftRequest.regId,
-          "stockList": deleteUserStocksDraftRequest.stockList,
-          "forceDelete": deleteUserStocksDraftRequest.forceDelete
-        });
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-        print("deleteUserStockDraftList response ${response.body}");
-        if (response.statusCode == 200) {
-          final apiResponse = json.decode(response.body);
-          return DeleteUserStocksDraftResponse().fromJson(apiResponse);
-        } else if (response.statusCode == 400) {
-          final apiResponse = json.decode(response.body);
-          return DeleteUserStocksDraftResponse().fromJson(apiResponse);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return null;
+      throw e;
     }
-    return null;
   }
 
   Future<GetSearchingStocksByNameResponse?> getSearchingStocksByName(
       GetSearchingStocksByNameRequest getSearchingStocksByNameRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
-      } else {
-        final String test =
-            "${baseUrl1}name?stockName=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&pageNumber=${getSearchingStocksByNameRequest.pageNumber}";
-        var url = Uri.parse(test);
-        print('paneer: $url');
 
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
+      final String urlString =
+          "${baseUrl1}name?stockName=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&pageNumber=${getSearchingStocksByNameRequest.pageNumber}";
+      var url = Uri.parse(urlString);
 
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
         return GetSearchingStocksByNameResponse()
             .fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
@@ -155,118 +145,111 @@ class SearchRestApiService {
       GetStockNameListRequest getStockNameListRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return [];
-      } else {
-        var url = Uri.parse("${baseUrl1}getbsestocksnamebysector/");
-        var payload = json.encode({
-          "sector": getStockNameListRequest.sector,
-          "page_number": getStockNameListRequest.pageNumber,
-        });
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-        if (response.statusCode == 200) {
-          final List<GetStockNameListResponse> sectorList = [];
-          List apiResponse = json.decode(response.body);
-          for (var i = 0; i < apiResponse.length; i++) {
-            sectorList.add(GetStockNameListResponse(
-              symExchange: apiResponse[i]["sym_exchange"],
-              symGroup: apiResponse[i]["sym_group"],
-              symId: apiResponse[i]["sym_id"],
-              symIssuerName: apiResponse[i]["sym_issuer_name"],
-              symSectorName: apiResponse[i]["sym_sector_name"],
-              symSecurityId: apiResponse[i]["sym_security_id"],
-              symSecurityName: apiResponse[i]["sym_security_name"],
-              symSymbol: apiResponse[i]["sym_symbol"],
-            ));
-          }
-          return sectorList;
+
+      var url = Uri.parse("${baseUrl1}getbsestocksnamebysector/");
+      var payload = json.encode({
+        "sector": getStockNameListRequest.sector,
+        "page_number": getStockNameListRequest.pageNumber,
+      });
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      if (httpStatusChecker(response)) {
+        final List<GetStockNameListResponse> sectorList = [];
+        List apiResponse = json.decode(response.body);
+        for (var i = 0; i < apiResponse.length; i++) {
+          sectorList.add(GetStockNameListResponse(
+            symExchange: apiResponse[i]["sym_exchange"],
+            symGroup: apiResponse[i]["sym_group"],
+            symId: apiResponse[i]["sym_id"],
+            symIssuerName: apiResponse[i]["sym_issuer_name"],
+            symSectorName: apiResponse[i]["sym_sector_name"],
+            symSecurityId: apiResponse[i]["sym_security_id"],
+            symSecurityName: apiResponse[i]["sym_security_name"],
+            symSymbol: apiResponse[i]["sym_symbol"],
+          ));
         }
+        return sectorList;
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return [];
+      throw e;
     }
-    return null;
   }
 
   Future<List<GetSectorWiseStockListResponse>?> getSectorWiseStockList() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return [];
-      } else {
-        var url = Uri.parse("${baseUrl1}getbsesectorlist/");
-        var response = await http.get(
-          url,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-        if (response.statusCode == 200) {
-          final List<GetSectorWiseStockListResponse> sectorList = [];
-          List apiResponse = json.decode(response.body);
-          for (var i = 0; i < apiResponse.length; i++) {
-            sectorList
-                .add(GetSectorWiseStockListResponse().fromJson(apiResponse[i]));
-          }
-          return sectorList;
+
+      var url = Uri.parse("${baseUrl1}getbsesectorlist/");
+      var response = await http.get(
+        url,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      if (httpStatusChecker(response)) {
+        final List<GetSectorWiseStockListResponse> sectorList = [];
+        List apiResponse = json.decode(response.body);
+        for (var i = 0; i < apiResponse.length; i++) {
+          sectorList
+              .add(GetSectorWiseStockListResponse().fromJson(apiResponse[i]));
         }
+        return sectorList;
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return [];
+      throw e;
     }
-    return null;
   }
 
   Future<ResetCreationStockList> resetCreationStockList() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return ResetCreationStockList();
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/ladder-creation-all-stock/reset");
+      var response = await http.put(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return ResetCreationStockList().fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/ladder-creation-all-stock/reset");
-        var response = await http.put(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (response.statusCode == 200) {
-          return ResetCreationStockList.fromJson(jsonDecode(response.body));
-        }
-        return ResetCreationStockList();
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
-  //searching stocks in a sector page
   Future<GetSearchingStocksByNameResponse?> getBseStockNameBySector(
       GetBseStockNameBySectorRequest getBseStockNameBySectorRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw "Empty Token";
-      } else {
-        var url = Uri.parse('$baseUrl1/getbsestocksnamebysector');
-        var payload = json.encode(getBseStockNameBySectorRequest);
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        print("Response of the getBseStockNameBySector : ${response.body}");
+
+      var url = Uri.parse('$baseUrl1/getbsestocksnamebysector');
+      var payload = json.encode(getBseStockNameBySectorRequest);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
         return GetSearchingStocksByNameResponse()
             .fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      throw "Error in getBseStockNameBySector $e";
+      throw e;
     }
   }
 }

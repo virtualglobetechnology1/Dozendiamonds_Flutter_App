@@ -3,8 +3,7 @@ import 'package:dozen_diamond/Settings/screens/theme_screen.dart';
 import 'package:dozen_diamond/Settings/screens/trading_options_info.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:provider/provider.dart';
-
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../settings/models/settings_content_model.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -328,10 +327,7 @@ class _SettingPageState extends State<SettingPage> {
                 ],
               ),
             ),
-            CustomHomePageAppBar(
-              backButton: true,
-              leadingAction: () {},
-            )
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

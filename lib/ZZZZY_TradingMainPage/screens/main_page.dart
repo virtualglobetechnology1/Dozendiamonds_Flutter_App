@@ -8,11 +8,11 @@ import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
-import '../../AB_ladder/services/ladder_rest_api_service.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
-import '../../reusableConstantServices/notknown/helper.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../../AB_ladder/widgets/ladder_csv_confirm_dialog.dart';
 import '../../AD_orders/widgets/order_csv_confirm_dialog.dart';
 import '../../AA_positions/widgets/position_csv_confirm_dialog.dart';
@@ -24,7 +24,6 @@ import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../../ZS_simulate/models/simulate_stock_request.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../AB_ladder/screens/ladder_tab.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
@@ -69,13 +68,13 @@ class _MainPageState extends State<MainPage>
     with SingleTickerProviderStateMixin {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
-  bool singleLadderExist = true;
   bool isError = false;
   bool isColor = false;
   bool singleActiveLadder = false;
   ValueNotifier<bool> _toggleController = ValueNotifier<bool>(false);
   bool _toggledOption = false;
 
+  ApiStateProvider? _apiStateProvider;
   VoidCallback? _getLadderDataRequest;
 
   String dropdownvalue = 'Sort by Date';
@@ -100,6 +99,7 @@ class _MainPageState extends State<MainPage>
   ActivityProvider? _activityProvider;
   PositionProvider? _positionProvider;
   TradesProvider? _tradesProvider;
+  CustomHomeAppBarProvider? _customHomeAppBarProvider;
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -111,17 +111,17 @@ class _MainPageState extends State<MainPage>
 
   void initState() {
     super.initState();
-    _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
-    _ladderProvider = Provider.of<LadderProvider>(context, listen: false);
-    _orderProvider = Provider.of<OrderProvider>(context, listen: false);
-    _positionProvider = Provider.of<PositionProvider>(context, listen: false);
-    _activityProvider = Provider.of<ActivityProvider>(context, listen: false);
-    _tradesProvider = Provider.of<TradesProvider>(context, listen: false);
+    _tradeMainProvider = Provider.of(context, listen: false);
+    _ladderProvider = Provider.of(context, listen: false);
+    _orderProvider = Provider.of(context, listen: false);
+    _positionProvider = Provider.of(context, listen: false);
+    _activityProvider = Provider.of(context, listen: false);
+    _tradesProvider = Provider.of(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
+    _customHomeAppBarProvider = Provider.of(context, listen: false);
 
-    _tradeMainProvider!.getActiveLadderTickers();
-    _tradeMainProvider!.getSingleActiveLadderStatus();
-    _tabController =
-        TabController(length: 5, vsync: this, initialIndex: widget.goToIndex);
+    _tabController = TabController(
+        length: 5, vsync: this, initialIndex: _tradeMainProvider!.tabBarIndex);
     selectedTickerSimulation = activeLadderTickers[0];
     _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
 
@@ -142,43 +142,49 @@ class _MainPageState extends State<MainPage>
         }
       },
     );
-    customInitState();
+    callInitialApi();
   }
-// deactive all the ladders write an api for that Request body stockId, response Status and Message.
-// Get the SingleActiveLadderStatus for an stock ladder in the user's ladders tab. Get Method.
-// Delete the stock from selection stock List, Active ladders
 
-  // Future<void> _deActiveAllLadders() async {
-  //   await TradeMainRestApiService().deactiveAllLadder().then((res) => {});
-  // }
-  Future<void> refreshDataAtSimulation() async {
+  Future<void> callInitialApi() async {
     try {
-      if (await _ladderProvider!.fetchAllLadder()) {
-        print("ladder ${DateTime.now()}");
-        Future.delayed(Duration(seconds: 1), () async {
-          if (await _tradesProvider!.fetchTrades()) {
-            Future.delayed(Duration(seconds: 1), () async {
-              print("Trades ${DateTime.now()}");
-              if (await _orderProvider!.fetchOrders()) {
-                print("Orders ${DateTime.now()}");
-                Future.delayed(Duration(seconds: 1), () async {
-                  if (await _positionProvider!.fetchPositions()) {
-                    print("Positions ${DateTime.now()}");
-                    await _activityProvider!.fetchActivities();
-                    Provider.of<CustomHomeAppBarProvider>(context,
-                            listen: false)
-                        .fetchUserAccountDetails();
-                  }
-                });
-              }
-            });
-          }
+      await _tradeMainProvider!.getSingleActiveLadderStatus();
+      await _tradeMainProvider!.getActiveLadderTickers();
+      await _tradeMainProvider!.fetchTradingStatus();
+      bool ladderLoaded =
+          await _tradeMainProvider!.initialGetLadderData().then((value) {
+        _apiStateProvider!.resetApiRetry();
+        return value;
+      });
+      if (ladderLoaded) {
+        setState(() {
+          ladderDataNotLoaded = false;
         });
       }
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    }
+  }
 
-      ;
-    } catch (e) {
-      print("err $e");
+  Future<void> refreshDataAtSimulation() async {
+    try {
+      await _ladderProvider!.fetchAllLadder();
+      await _tradesProvider!.fetchTrades();
+      await _orderProvider!.fetchOrders();
+      await _positionProvider!.fetchPositions();
+      await _activityProvider!.fetchActivities();
+      await _customHomeAppBarProvider!.fetchUserAccountDetails();
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
     }
   }
 
@@ -307,7 +313,7 @@ class _MainPageState extends State<MainPage>
                                     .deactiveAllLadder()
                                     .then((value) {
                                   Navigator.pop(context);
-                                  Fluttertoast.showToast(msg: value.msg!);
+                                  Fluttertoast.showToast(msg: value.message!);
                                   _tradeMainProvider!.getActiveLadderTickers();
                                   Navigator.of(context).pushReplacement(
                                       MaterialPageRoute(builder: (context) {
@@ -325,7 +331,7 @@ class _MainPageState extends State<MainPage>
                                     .activateAllLadder()
                                     .then((value) {
                                   Navigator.pop(context);
-                                  Fluttertoast.showToast(msg: value!.msg!);
+                                  Fluttertoast.showToast(msg: value!.message!);
                                   Navigator.of(context).pushReplacement(
                                       MaterialPageRoute(builder: (context) {
                                     return BottomNavigationbar(
@@ -366,22 +372,25 @@ class _MainPageState extends State<MainPage>
 
   Future<void> simulation(
       bool increment, String stockId, BuildContext context) async {
-    try {
-      await SimulateRestApiService()
-          .simulateStock(SimulateStockRequest(
-        increment: increment,
-        stockId: stockId,
-      ))
-          .then((res) {
-        if (res?.status == false) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content:
-                  Text("Target price reached all stocks sold successfully")));
-        }
-      });
-    } catch (e) {
-      showCustomAlertDialogFromHelper(context, e.toString());
-    }
+    await SimulateRestApiService()
+        .simulateStock(SimulateStockRequest(
+      increment: increment,
+      stockId: stockId,
+    ))
+        .then((res) {
+      if (res?.status == false) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content:
+                Text("Target price reached all stocks sold successfully")));
+      }
+    }).catchError((err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    });
   }
 
   Widget rebalanceFrequency() {
@@ -487,51 +496,11 @@ class _MainPageState extends State<MainPage>
 
   List ladderlist1 = [];
 
-  Future<bool> initialGetLadderData() async {
-    if (mounted) {
-      LadderRestApiService().getLadder().then((res) {
-        if (mounted) {
-          if (res?.status == true && res?.data != null) {
-            if (res!.data!.isNotEmpty) {
-              singleLadderExist = true;
-            } else {
-              singleLadderExist = false;
-            }
-            return true;
-          } else {
-            return false;
-          }
-        }
-      });
-    }
-    return false;
-  }
-
-  Future<void> customInitState() async {
-    _tradeMainProvider!.fetchTradingStatus();
-    bool ladderLoaded = await initialGetLadderData();
-    if (ladderLoaded) {
-      setState(() {
-        ladderDataNotLoaded = false;
-      });
-    }
-    _onItemTapped(widget.goToIndex);
-    if (widget.goT0LadderTab) {
-      _onItemTapped(4);
-    }
-  }
-
   @override
   void dispose() {
     _tabController.dispose();
     simulationTimmer?.cancel();
     super.dispose();
-  }
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _tabController.index = index;
-    });
   }
 
   Widget sellBuyContainer(String info, String text) {
@@ -627,12 +596,20 @@ class _MainPageState extends State<MainPage>
                                   if (res?.status == true) {
                                     Navigator.of(context).pop();
                                     Fluttertoast.showToast(
-                                        msg: "${res?.msg}",
+                                        msg: "${res?.message}",
                                         toastLength: Toast.LENGTH_SHORT,
                                         backgroundColor: Colors.green,
                                         textColor: Colors.white,
                                         fontSize: 16.0);
                                   }
+                                }).catchError((err) {
+                                  Navigator.of(context).pop();
+                                  restApiErrorDialog(
+                                    context,
+                                    error: err,
+                                    errorAction: ErrorAction.closeDialog,
+                                    apiState: _apiStateProvider!,
+                                  );
                                 });
                               },
                               child: const Text('Ok'),
@@ -729,7 +706,6 @@ class _MainPageState extends State<MainPage>
   }
 
   Widget startStopTradingBtn() {
-    print('jigar ${_tradeMainProvider?.tradingStatus}');
     return Container(
       margin: const EdgeInsets.only(right: 20),
       child: Align(
@@ -757,16 +733,23 @@ class _MainPageState extends State<MainPage>
                           actTradingStatus: false,
                         ),
                       )
-                          .then((res) {
-                        _tradeMainProvider!.fetchTradingStatus();
-                        refreshDataAtSimulation();
+                          .then((res) async {
+                        await _tradeMainProvider!.fetchTradingStatus();
+                        await refreshDataAtSimulation();
+                      }).catchError((err) {
+                        restApiErrorDialog(
+                          context,
+                          error: err,
+                          errorAction: ErrorAction.closeDialog,
+                          apiState: _apiStateProvider!,
+                        );
                       });
                     },
                     child: const Text(
                       "Stop Trading",
                     ),
                   )
-                : !singleLadderExist
+                : !_tradeMainProvider!.singleLadderExist
                     ? const SizedBox()
                     : _tradeMainProvider?.singleActiveLadderStatus ?? false
                         ? Column(
@@ -866,7 +849,7 @@ class _MainPageState extends State<MainPage>
       onPressed: () {
         showDialog(
             context: context,
-            builder: (context) {
+            builder: (ctx) {
               return PositionCsvConfirmDialog();
             });
       },
@@ -1035,7 +1018,7 @@ class _MainPageState extends State<MainPage>
                       context,
                       MaterialPageRoute(
                         builder: (context) => const BottomNavigationbar(
-                          switchIndex: 3,
+                          switchIndex: 1,
                         ),
                       ),
                     );
@@ -1136,19 +1119,35 @@ class _MainPageState extends State<MainPage>
       labelPadding: const EdgeInsets.symmetric(horizontal: 0),
       padding: const EdgeInsets.symmetric(horizontal: 5),
       onTap: (value) {
-        setState(() {
-          _tabController.index = value;
-          if (value == 4) {
-            if (_getLadderDataRequest != null) {
-              _getLadderDataRequest!();
-            }
-          }
-        });
+        _tradeMainProvider!.updateTabBarIndex = value;
       },
       // isScrollable: true,
       controller: _tabController,
       tabs: _tabs,
     );
+  }
+
+  Widget ladderActiveDeactiveBtn({TradeMainProvider? tradeMainState}) {
+    return tradeMainState!.singleActiveLadderStatus == null
+        ? CircularProgressIndicator()
+        : tradeMainState.singleActiveLadderStatus!
+            ? ElevatedButton(
+                style: ButtonStyle(
+                    backgroundColor: MaterialStatePropertyAll(Colors.purple)),
+                onPressed: () {
+                  activateAllLadderDialog(context, true);
+                },
+                child: Text("Deactivate All the Ladders",
+                    style: TextStyle(fontSize: 12)))
+            : ElevatedButton(
+                style: ButtonStyle(
+                    backgroundColor: MaterialStatePropertyAll(Colors.green)),
+                onPressed: () {
+                  activateAllLadderDialog(context, false);
+                  _tradeMainProvider!.fetchTradingStatus().catchError((err) {});
+                },
+                child: Text("Activate All the Ladders",
+                    style: TextStyle(fontSize: 12)));
   }
 
   Widget tradeTabBarChildrenWidget(
@@ -1214,7 +1213,8 @@ class _MainPageState extends State<MainPage>
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             downloadCsv,
-                            if (_tabController.index == 1)
+                            if (_tabController.index == 1 &&
+                                state.singleLadderExist)
                               Consumer<ThemeProvider>(
                                   builder: (context, value, child) {
                                 return expandCollapseLadderButton(
@@ -1267,8 +1267,11 @@ class _MainPageState extends State<MainPage>
                                             )),
                             Column(
                               children: [
-                                startStopTradingBtn(),
-                                if (_tabController.index == 2)
+                                if (state.singleLadderExist)
+                                  startStopTradingBtn(),
+                                if (_tabController.index == 2 &&
+                                    state.singleLadderExist &&
+                                    _tradesProvider!.trades!.data!.isNotEmpty)
                                   togglePriceAboveTradeReturnBtn(),
                               ],
                             ),
@@ -1284,9 +1287,9 @@ class _MainPageState extends State<MainPage>
                 if (widget.enableBackButton == false &&
                     widget.enableMenuButton == true)
                   CustomHomeAppBarWithProvider(
-                    leadingAction: _triggerDrawer,
-                    backButton:
-                        false, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                    backButton: false,
+                    leadingAction:
+                        _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
                   ),
               ],
             ),

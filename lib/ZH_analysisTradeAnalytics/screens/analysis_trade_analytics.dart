@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import '../../ZH_analysis/models/sort_toggle_button.dart';
@@ -558,10 +559,7 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                 ],
               ),
             ),
-            CustomHomePageAppBar(
-              leadingAction: () {},
-              backButton: true,
-            ),
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

@@ -1,77 +1,50 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class GetMpinResponse implements ApiRequestResponse {
-  bool? error;
-  Data? data;
+  bool? status;
   String? message;
+  Success? success;
 
-  GetMpinResponse({this.error, this.data, this.message});
-
+  GetMpinResponse({this.status, this.message, this.success});
   @override
   GetMpinResponse fromJson(Map<String, dynamic> json) {
-    error = json['error'];
-    data = json['data'] != null ? Data().fromJson(json['data']) : null;
+    status = json['status'];
     message = json['message'];
+    success = json['success'] != null
+        ? new Success().fromJson(json['success'])
+        : null;
     return this;
   }
 
   @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['error'] = error;
-    if (this.data != null) {
-      data['data'] = this.data!.toJson();
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['message'] = this.message;
+    if (this.success != null) {
+      data['success'] = this.success!.toJson();
     }
-    data['message'] = message;
     return data;
   }
 }
 
-class Data implements ApiRequestResponse {
-  int? fieldCount;
-  int? affectedRows;
-  int? insertId;
-  int? serverStatus;
-  int? warningCount;
-  String? message;
-  bool? protocol41;
-  int? changedRows;
+class Success implements ApiRequestResponse {
+  String? description;
+  String? suggestion;
 
-  Data({
-    this.fieldCount,
-    this.affectedRows,
-    this.insertId,
-    this.serverStatus,
-    this.warningCount,
-    this.message,
-    this.protocol41,
-    this.changedRows,
-  });
-
+  Success({this.description, this.suggestion});
   @override
-  Data fromJson(Map<String, dynamic> json) {
-    fieldCount = json['fieldCount'];
-    affectedRows = json['affectedRows'];
-    insertId = json['insertId'];
-    serverStatus = json['serverStatus'];
-    warningCount = json['warningCount'];
-    message = json['message'];
-    protocol41 = json['protocol41'];
-    changedRows = json['changedRows'];
+  Success fromJson(Map<String, dynamic> json) {
+    description = json['description'];
+    suggestion = json['suggestion'];
     return this;
   }
 
   @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['fieldCount'] = fieldCount;
-    data['affectedRows'] = affectedRows;
-    data['insertId'] = insertId;
-    data['serverStatus'] = serverStatus;
-    data['warningCount'] = warningCount;
-    data['message'] = message;
-    data['protocol41'] = protocol41;
-    data['changedRows'] = changedRows;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['description'] = this.description;
+    data['suggestion'] = this.suggestion;
     return data;
   }
 }

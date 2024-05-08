@@ -1,4 +1,5 @@
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZU_rebalance/models/add_rebalance_stock_request.dart';
 import '../../ZU_rebalance/models/get_rebalance_stock_draft_request.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
@@ -539,10 +540,7 @@ class _RebalancePageState extends State<RebalancePage> {
                 ],
               ),
             ),
-            CustomHomePageAppBar(
-              backButton: true,
-              leadingAction: () {},
-            )
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart';
+import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/functions/http_api_helpers.dart';
+import '../../global/models/http_api_exception.dart';
 import '../models/actual_vs_computed_alpha_csv_request.dart';
 import '../models/actual_vs_computed_alpha_csv_response.dart';
 import '../models/actual_vs_computed_alpha_request.dart';
@@ -28,39 +30,29 @@ class AnalysisAlphaRestApiService {
       AlphaGainAnalysisRequest stockData) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return AlphaGainAnalysisResponse(
-            msg: appModule.dataStrings.genericError, status: false, data: []);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/stock/analytics/alpha-gain");
+
+      var payload = jsonEncode(stockData.toJson());
+
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+        return AlphaGainAnalysisResponse().fromJson(apiResponse);
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/stock/analytics/alpha-gain");
-
-        var payload = jsonEncode(stockData.toJson());
-        print("alpha gain body: $payload");
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-
-        if (response.statusCode == 200) {
-          dynamic apiResponse = jsonDecode(response.body);
-          print("alpha gain response: $apiResponse");
-          return AlphaGainAnalysisResponse().fromJson(apiResponse);
-        } else {
-          dynamic apiResponse = jsonDecode(response.body);
-          return AlphaGainAnalysisResponse(
-              msg: apiResponse['msg'] ?? appModule.dataStrings.genericError,
-              status: false,
-              data: []);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return AlphaGainAnalysisResponse(
-          msg: e.toString(), status: false, data: []);
+      throw e;
     }
   }
 
@@ -68,40 +60,29 @@ class AnalysisAlphaRestApiService {
       ActualVscomputedAlphaRequest stockData) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return ActualVscomputedAlphaResponse(
-            msg: appModule.dataStrings.genericError, status: false, data: []);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/stock/analytics/actual-vs-compute");
+
+      var payload = jsonEncode(stockData.toJson());
+      print(" body: $payload");
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+        return ActualVscomputedAlphaResponse().fromJson(apiResponse);
       } else {
-        final userId = await _getUserID;
-        var url =
-            Uri.parse("$baseUrl$userId/stock/analytics/actual-vs-compute");
-
-        var payload = jsonEncode(stockData.toJson());
-        print(" body: $payload");
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-
-        if (response.statusCode == 200) {
-          dynamic apiResponse = jsonDecode(response.body);
-          print("Actual vs computed alpha response: $apiResponse");
-          return ActualVscomputedAlphaResponse().fromJson(apiResponse);
-        } else {
-          dynamic apiResponse = jsonDecode(response.body);
-          return ActualVscomputedAlphaResponse(
-              data: [],
-              status: false,
-              msg: apiResponse['msg'] ?? "Something went wrong");
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return ActualVscomputedAlphaResponse(
-          msg: e.toString(), status: false, data: []);
+      throw e;
     }
   }
 
@@ -109,68 +90,61 @@ class AnalysisAlphaRestApiService {
       ActualVsComputedAlphaCsvRequest stockData) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return ActualVsComputedAlphaCsvResponse(
-            msg: appModule.dataStrings.genericError, status: false);
+
+      final userId = await _getUserID;
+      var url = Uri.parse(
+          "$baseUrl$userId/stock/analytics/actual-vs-compute/downloadcsv");
+
+      var payload = jsonEncode(stockData.toJson());
+
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+        return ActualVsComputedAlphaCsvResponse().fromJson(apiResponse);
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse(
-            "$baseUrl$userId/stock/analytics/actual-vs-compute/downloadcsv");
-
-        var payload = jsonEncode(stockData.toJson());
-        print("Actual vs computed csv body: $payload");
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-
-        if (response.statusCode == 200) {
-          dynamic apiResponse = jsonDecode(response.body);
-          return ActualVsComputedAlphaCsvResponse().fromJson(apiResponse);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return ActualVsComputedAlphaCsvResponse(msg: e.toString(), status: false);
+      throw e;
     }
-    return null;
   }
 
   Future<AlphaGainCsvResponse?> alphaGainCsv(
       AlphaGainCsvRequest stockData) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return AlphaGainCsvResponse(
-            msg: appModule.dataStrings.genericError, status: false);
+
+      final userId = await _getUserID;
+      var url =
+          Uri.parse("$baseUrl$userId/stock/analytics/alpha-gain/downloadcsv");
+
+      var payload = jsonEncode(stockData.toJson());
+
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+        return AlphaGainCsvResponse().fromJson(apiResponse);
       } else {
-        final userId = await _getUserID;
-        var url =
-            Uri.parse("$baseUrl$userId/stock/analytics/alpha-gain/downloadcsv");
-
-        var payload = jsonEncode(stockData.toJson());
-        print("Alpha gain csv body: $payload");
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-
-        if (response.statusCode == 200) {
-          dynamic apiResponse = jsonDecode(response.body);
-          print("Alpha gain csv response: $apiResponse");
-          return AlphaGainCsvResponse().fromJson(apiResponse);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return AlphaGainCsvResponse(msg: e.toString(), status: false);
+      throw e;
     }
-    return null;
   }
 }

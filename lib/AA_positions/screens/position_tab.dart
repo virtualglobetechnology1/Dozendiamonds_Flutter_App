@@ -1,9 +1,7 @@
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
-
-import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 
 import '../../AA_positions/models/close_position_request.dart';
 import 'package:flutter/material.dart';
@@ -25,21 +23,62 @@ class _PositionsTabState extends State<PositionsTab> {
   bool isError = false;
   GetAllPositionResponse? getAllPositionResponse;
   PositionProvider? _positionProvider;
-
+  ApiStateProvider? _apiStateProvider;
   TradeMainProvider? _tradeMainProvider;
+  ClosePositionRequest? closePositionReq;
+  String? stockName;
+
   @override
   void initState() {
     super.initState();
-    _positionProvider ??= Provider.of<PositionProvider>(context, listen: false);
-    _tradeMainProvider ??=
-        Provider.of<TradeMainProvider>(context, listen: false);
-    _positionProvider!.fetchPositions().catchError((err) {
-      return true;
+    _positionProvider = Provider.of(context, listen: false);
+    _tradeMainProvider = Provider.of(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
+
+    getPosition();
+  }
+
+  void getPosition() {
+    _positionProvider!.fetchPositions().then((value) {
+      if (value) {
+        _apiStateProvider!.resetApiRetry();
+      }
+    }).catchError((err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        action: getPosition,
+        apiState: _apiStateProvider!,
+      );
     });
   }
 
-  Future<void> closePositionDialog(String? stockName, int? quantity,
-      String? totalReturn, ClosePositionRequest closePositionReq) {
+  void closePositionRequest() async {
+    await PositionRestApiService().closePosition(closePositionReq!).then((res) {
+      if (res.status!) {
+        _apiStateProvider!.resetApiRetry();
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text("$stockName position closed successfully"),
+            ),
+          );
+        }
+        Navigator.pop(context);
+      }
+    }).catchError((err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        action: closePositionRequest,
+        apiState: _apiStateProvider!,
+      );
+    });
+    _positionProvider!.fetchPositions();
+  }
+
+  Future<void> closePositionDialog(String? stock, int? quantity,
+      String? totalReturn, ClosePositionRequest closePositnRequest) {
     return showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -62,22 +101,10 @@ class _PositionsTabState extends State<PositionsTab> {
                   Expanded(
                     child: ElevatedButton(
                         onPressed: () async {
-                          await PositionRestApiService()
-                              .closePosition(closePositionReq)
-                              .then((res) {
-                            if (res.status!) {
-                              if (mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                        "$stockName position closed successfully"),
-                                  ),
-                                );
-                              }
-                              Navigator.pop(context);
-                            }
-                          });
-                          _positionProvider!.fetchPositions();
+                          closePositionReq = closePositnRequest;
+                          stockName = stock;
+                          Navigator.pop(context);
+                          closePositionRequest();
                         },
                         child: Text('Proceed')),
                   ),
@@ -270,7 +297,6 @@ class _PositionsTabState extends State<PositionsTab> {
                           },
                           child: Text(
                             'Close position',
-                            // style: TextStyle(color: Colors.red),
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.red,
@@ -283,9 +309,8 @@ class _PositionsTabState extends State<PositionsTab> {
                       Expanded(
                         child: OutlinedButton(
                           onPressed: () {
-                            setState(() {
-                              activePositionVisible[index] = false;
-                            });
+                            _positionProvider!
+                                .disableVisibilityPositionBtnAtIndex = index;
                           },
                           child: Text(
                             'Cancel',

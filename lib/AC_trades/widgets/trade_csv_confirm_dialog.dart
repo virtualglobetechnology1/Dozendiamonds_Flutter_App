@@ -1,5 +1,7 @@
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
 
 import '../services/trades_rest_api_service.dart';
 
@@ -11,6 +13,14 @@ class TradeCsvConfirmDialog extends StatefulWidget {
 }
 
 class _TradeCsvConfirmDialogState extends State<TradeCsvConfirmDialog> {
+  ApiStateProvider? _apiStateProvider;
+  @override
+  void initState() {
+    super.initState();
+
+    _apiStateProvider = Provider.of(context, listen: false);
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -41,9 +51,17 @@ class _TradeCsvConfirmDialogState extends State<TradeCsvConfirmDialog> {
             Expanded(
               child: ElevatedButton(
                 onPressed: () async {
-                  Navigator.pop(context);
                   TradesRestApiService().userTradeDownloadCsv().then((value) {
+                    Navigator.pop(context);
                     Fluttertoast.showToast(msg: value!.msg!);
+                  }).catchError((err) {
+                    Navigator.pop(context);
+                    restApiErrorDialog(
+                      context,
+                      error: err,
+                      errorAction: ErrorAction.closeDialog,
+                      apiState: _apiStateProvider!,
+                    );
                   });
                 },
                 child: Text('OK', style: TextStyle(fontSize: 18)),

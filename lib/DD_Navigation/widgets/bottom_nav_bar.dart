@@ -9,7 +9,7 @@ import '../../ZI_search/screens/search_page.dart';
 // import '../../ZZZZZ_notUsed/screens/selected_stocks.dart';
 import 'package:flutter/material.dart';
 
-import '../../reusableConstantServices/constants/constants.dart';
+import '../../global/constants/constants.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 
 class BottomNavigationbar extends StatefulWidget {

@@ -8,15 +8,13 @@ import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/Splash_Screen/Screen/splashScreen.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
-import 'package:dozen_diamond/ZI_Search/stateManagement/dataProvider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/selected_stock_socket_provider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/ZZZZ_main/services/main_file_services.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
-import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -57,7 +55,7 @@ void main() async {
     //listening to background notification
     print("here is the token $userNotificationToken");
     FirebaseMessaging.onBackgroundMessage(_firebaseBackgroundMessage);
-    MainFileService().pushNotificationResponse(userNotificationToken);
+    // MainFileService().pushNotificationResponse(userNotificationToken);
   }
   //<-------ends here----------->
 
@@ -86,7 +84,6 @@ class _MyAppState extends State<MyApp> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: ThemeProvider()),
-        ChangeNotifierProvider.value(value: DataProvider()),
         ChangeNotifierProvider.value(value: BuySellProvider()),
         ChangeNotifierProvider.value(value: SocketProvider()),
         ChangeNotifierProvider.value(value: CustomHomeAppBarProvider()),
@@ -100,7 +97,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: ActivityProvider()),
         ChangeNotifierProvider.value(value: TradeMainProvider()),
         ChangeNotifierProvider.value(value: FundsProvider()),
-        ChangeNotifierProvider.value(value: TradingStatusProvider()),
+        ChangeNotifierProvider.value(value: ApiStateProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

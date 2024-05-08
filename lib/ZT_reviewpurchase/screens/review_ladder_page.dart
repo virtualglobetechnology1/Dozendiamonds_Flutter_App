@@ -1,6 +1,6 @@
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
-import '../../ZY_backendConnection/stateManagement/api_data_provider.dart';
-import '../../reusableConstantServices/notknown/helper.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+
+import '../../global/functions/helper.dart';
 import '../../global/services/num_formatting.dart';
 // import '../../ZR_allocation/models/get_user_remaining_amount_request.dart';
 import 'package:flutter/material.dart';
@@ -272,7 +272,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
         "ladCashNeeded": _cashForLadder.toString()
       };
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
@@ -1153,10 +1153,8 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
               ),
             ),
             // ),
-            CustomHomePageAppBar(
-              backButton: true,
-              leadingAction: () {},
-            )
+
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

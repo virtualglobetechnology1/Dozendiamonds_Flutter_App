@@ -2,8 +2,10 @@ import 'dart:convert';
 import 'package:dozen_diamond/Settings/models/get_trading_mode_status_response.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_response.dart';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
-import '../../Reusableconstantservices/notknown/app_modules.dart';
+import '../../global/constants/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
@@ -26,73 +28,64 @@ class SettingRestApiService {
       MultipleLadderSupportRequest multipleLadderSupportRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/setting");
+      var payload = json.encode(multipleLadderSupportRequest.toJson());
+      var response = await http.put(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return MultipleLadderSupportResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/setting");
-        var payload = json.encode(multipleLadderSupportRequest.toJson());
-        var response = await http.put(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (response.statusCode == 200) {
-          return MultipleLadderSupportResponse()
-              .fromJson(jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
   Future<GetMultipleLadderSupportResponse?> getMultipleLadderSupport() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/setting");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return GetMultipleLadderSupportResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/setting");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        if (response.statusCode == 200) {
-          return GetMultipleLadderSupportResponse()
-              .fromJson(jsonDecode(response.body));
-        }
-        throw Exception(appModule.dataStrings.genericError);
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
   Future<GetTradingModeStatusResponse> getTradingModeStatus() async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl/$userId/settings/get-trading-mode-status");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return GetTradingModeStatusResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
-        final userId = await _getUserID;
-        var url =
-            Uri.parse("$baseUrl/$userId/settings/get-trading-mode-status");
-        var response = await http.get(url, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
-        print("GetTradingModeStatus response is: ${response.body}");
-        if (response.statusCode == 200) {
-          return GetTradingModeStatusResponse()
-              .fromJson(jsonDecode(response.body));
-        } else {
-          throw "GetTradingModeStatus status code error: ${response.statusCode}";
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      throw "GetTradingStatusMode: Error in the catch block: $e";
+      throw e;
     }
   }
 
@@ -100,25 +93,22 @@ class SettingRestApiService {
       SwitchingTradingModeRequest switchingTradingModeRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
+
+      var userId = await _getUserID;
+      var url = Uri.parse("$baseUrl/$userId/settings/switch-trading-mode");
+      var payload = json.encode(switchingTradingModeRequest.toJson());
+      var response = await http.put(body: payload, url, headers: {
+        'Content-Type': 'application/json',
+        ApiConstant.authorizationHeaderKeyName: accessToken
+      });
+      if (httpStatusChecker(response)) {
+        return (SwitchingTradingModeResponse()
+            .fromJson(jsonDecode(response.body)));
       } else {
-        var userId = await _getUserID;
-        var url = Uri.parse("$baseUrl/$userId/settings/switch-trading-mode");
-        var payload = json.encode(switchingTradingModeRequest.toJson());
-        var response = await http.put(body: payload, url, headers: {
-          'Content-Type': 'application/json',
-          ApiConstant.authorizationHeaderKeyName: accessToken
-        });
-        if (response.statusCode == 200) {
-          return (SwitchingTradingModeResponse()
-              .fromJson(jsonDecode(response.body)));
-        } else {
-          throw "switchingTradingMode error in status code: ${response.statusCode}";
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      throw "switchinTradeMode error: $e";
+      throw e;
     }
   }
 }

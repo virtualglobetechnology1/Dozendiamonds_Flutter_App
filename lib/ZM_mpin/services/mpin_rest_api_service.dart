@@ -1,5 +1,8 @@
 import 'dart:convert';
-import '../../Reusableconstantservices/notknown/app_modules.dart';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+
+import '../../global/constants/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
@@ -20,79 +23,63 @@ class MpinRestApiService {
 
   Future<GetMpinResponse?> getMpin(GetMpinRequest getMpinRequest) async {
     try {
-      print("object786");
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return GetMpinResponse(
-          message: appModule.dataStrings.genericError,
-        );
+
+      var url = Uri.parse("${baseUrl}generateMpin/");
+      var payload = json.encode(
+        {
+          "userId": getMpinRequest.userId,
+          "mPinNo": getMpinRequest.mPinNo,
+          "confirmMpinNo": getMpinRequest.confirmMpinNo,
+        },
+      );
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+        return GetMpinResponse().fromJson(apiResponse);
       } else {
-        print("object687");
-        var url = Uri.parse("${baseUrl}generateMpin/");
-        var payload = json.encode(
-          {
-            "userId": getMpinRequest.userId,
-            "mPinNo": getMpinRequest.mPinNo,
-            "confirmMpinNo": getMpinRequest.confirmMpinNo,
-          },
-        );
-        print("payload$payload");
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-        print("response.body${response.body}");
-        if (response.statusCode == 200) {
-          dynamic apiResponse = jsonDecode(response.body);
-          return GetMpinResponse().fromJson(apiResponse);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return GetMpinResponse(
-        message: e.toString(),
-      );
+      throw e;
     }
-    return null;
   }
 
   Future<GetValidateMpinResponse?> getValidateMpin(
       GetValidateMpinRequest getValidateMpinRequest) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return GetValidateMpinResponse(
-          message: appModule.dataStrings.genericError,
-        );
+
+      var url = Uri.parse("${baseUrl}validateMpin/");
+      var payload = json.encode(
+        {
+          "userId": getValidateMpinRequest.userId,
+          "mPinNo": getValidateMpinRequest.mPinNo,
+        },
+      );
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+        return GetValidateMpinResponse().fromJson(apiResponse);
       } else {
-        var url = Uri.parse("${baseUrl}validateMpin/");
-        var payload = json.encode(
-          {
-            "userId": getValidateMpinRequest.userId,
-            "mPinNo": getValidateMpinRequest.mPinNo,
-          },
-        );
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-        if (response.statusCode == 200) {
-          dynamic apiResponse = jsonDecode(response.body);
-          return GetValidateMpinResponse().fromJson(apiResponse);
-        }
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return GetValidateMpinResponse(
-        message: e.toString(),
-      );
+      throw e;
     }
-    return null;
   }
 }

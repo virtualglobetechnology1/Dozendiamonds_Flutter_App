@@ -3,10 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../reusableConstantServices/notknown/helper.dart';
 import '../../ZG_signupEmail/models/verify_email_otp_request.dart';
 import '../../ZM_mpin/screens/mpin_generation_page.dart';
 import '../../ZM_mpin/screens/mpin_validator_page.dart';
+import '../../global/functions/helper.dart';
 import '../services/signup_email_rest_api_service.dart';
 
 class VerifyEmailDialog extends StatefulWidget {

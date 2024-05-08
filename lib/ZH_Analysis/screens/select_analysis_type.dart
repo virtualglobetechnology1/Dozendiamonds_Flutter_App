@@ -9,8 +9,8 @@ import 'package:dozen_diamond/ZH_analysisUnsettledRecentBuy/screens/analysis_uns
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -135,99 +135,93 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
     });
   }
 
+  Widget analysisButton(AnalysisType analysisType) {
+    return InkWell(
+      onTap: () {
+        if (_selectedStock == "Tickers" || !_stockListApiCall) {
+          Fluttertoast.showToast(msg: "Please select ticker for analysis");
+        } else if (_selectedStockDropdownPlaceholder == "No stocks available") {
+          Fluttertoast.showToast(msg: "No stock available for analysis");
+        } else {
+          Navigator.push(context, MaterialPageRoute(builder: (context) {
+            switch (analysisType.itemId) {
+              case 1:
+                return AnalysisProfitVsPrice(
+                  userSelectedAnalysis: analysisType,
+                  userSelectedStock: _selectedStock!,
+                );
+              case 2:
+                return AnalysisUnsettledClosestBuy(
+                  userSelectedAnalysis: analysisType,
+                  userSelectedStock: _selectedStock!,
+                );
+              case 3:
+                return AnalysisSettledClosestTrade(
+                  userSelectedAnalysis: analysisType,
+                  userSelectedStock: _selectedStock!,
+                );
+              case 4:
+                return AnalysisUnsettledRecentBuy(
+                  userSelectedAnalysis: analysisType,
+                  userSelectedStock: _selectedStock!,
+                );
+              case 5:
+                return AnalysisSettledRecentTrade(
+                  userSelectedAnalysis: analysisType,
+                  userSelectedStock: _selectedStock!,
+                );
+              case 6:
+                return AnalysisTradeAnalytics(
+                  userSelectedAnalysis: analysisType,
+                  userSelectedStock: _selectedStock!,
+                );
+              case 7:
+                return AnalysisAlpha(
+                  userSelectedAnalysis: analysisType,
+                  userSelectedStock: _selectedStock!,
+                );
+              case 8:
+                return AnalysisAlpha(
+                  userSelectedAnalysis: analysisType,
+                  userSelectedStock: _selectedStock!,
+                );
+
+              default:
+                return AnalysisProfitVsPrice(
+                  userSelectedAnalysis: analysisType,
+                  userSelectedStock: _selectedStock!,
+                );
+            }
+          }));
+        }
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+        margin: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: Colors.grey)),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                analysisType.itemString!,
+                style: TextStyle(fontSize: 18),
+              ),
+            ),
+            Icon(
+              Icons.arrow_forward_ios,
+              color: Colors.blue,
+              size: 15,
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final GlobalKey<ScaffoldState> _key = GlobalKey();
-    void _triggerDrawer() {
-      _key.currentState!.openDrawer();
-    }
-
-    Widget analysisButton(AnalysisType analysisType) {
-      return InkWell(
-        onTap: () {
-          if (_selectedStock == "Tickers") {
-            Fluttertoast.showToast(msg: "Please select ticker for analysis");
-          } else if (_selectedStockDropdownPlaceholder ==
-              "No stocks available") {
-            Fluttertoast.showToast(msg: "No stock available for analysis");
-          } else {
-            Navigator.push(context, MaterialPageRoute(builder: (context) {
-              switch (analysisType.itemId) {
-                case 1:
-                  return AnalysisProfitVsPrice(
-                    userSelectedAnalysis: analysisType,
-                    userSelectedStock: _selectedStock!,
-                  );
-                case 2:
-                  return AnalysisUnsettledClosestBuy(
-                    userSelectedAnalysis: analysisType,
-                    userSelectedStock: _selectedStock!,
-                  );
-                case 3:
-                  return AnalysisSettledClosestTrade(
-                    userSelectedAnalysis: analysisType,
-                    userSelectedStock: _selectedStock!,
-                  );
-                case 4:
-                  return AnalysisUnsettledRecentBuy(
-                    userSelectedAnalysis: analysisType,
-                    userSelectedStock: _selectedStock!,
-                  );
-                case 5:
-                  return AnalysisSettledRecentTrade(
-                    userSelectedAnalysis: analysisType,
-                    userSelectedStock: _selectedStock!,
-                  );
-                case 6:
-                  return AnalysisTradeAnalytics(
-                    userSelectedAnalysis: analysisType,
-                    userSelectedStock: _selectedStock!,
-                  );
-                case 7:
-                  return AnalysisAlpha(
-                    userSelectedAnalysis: analysisType,
-                    userSelectedStock: _selectedStock!,
-                  );
-                case 8:
-                  return AnalysisAlpha(
-                    userSelectedAnalysis: analysisType,
-                    userSelectedStock: _selectedStock!,
-                  );
-
-                default:
-                  return AnalysisProfitVsPrice(
-                    userSelectedAnalysis: analysisType,
-                    userSelectedStock: _selectedStock!,
-                  );
-              }
-            }));
-          }
-        },
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-          margin: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
-          decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: Colors.grey)),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  analysisType.itemString!,
-                  style: TextStyle(fontSize: 18),
-                ),
-              ),
-              Icon(
-                Icons.arrow_forward_ios,
-                color: Colors.blue,
-                size: 15,
-              )
-            ],
-          ),
-        ),
-      );
-    }
-
     return Scaffold(
       key: _key,
       drawer: NavigationDrawerWidget(),
@@ -235,10 +229,6 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
       body: SafeArea(
         child: Stack(
           children: [
-            CustomHomePageAppBar(
-              leadingAction: _triggerDrawer,
-              backButton: true,
-            ),
             SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -263,9 +253,9 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                 ],
               ),
             ),
-            CustomHomePageAppBar(
-              leadingAction: _triggerDrawer,
+            CustomHomeAppBarWithProvider(
               backButton: false,
+              leadingAction: _triggerDrawer,
             ),
           ],
         ),

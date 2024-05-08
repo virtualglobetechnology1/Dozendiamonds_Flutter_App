@@ -1,7 +1,11 @@
 class HttpApiException {
-  String errorMessage;
+  String errorTitle;
+  String errorSuggestion;
   int errorCode;
 
-  HttpApiException(
-      {required this.errorCode, this.errorMessage = "Something went wrong!"});
+  HttpApiException({
+    required this.errorCode,
+    this.errorSuggestion = "Please try again later!",
+    this.errorTitle = "Unexpected error!",
+  });
 }

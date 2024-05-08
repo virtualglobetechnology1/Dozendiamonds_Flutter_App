@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-import 'package:dozen_diamond/Reusableconstantservices/notknown/app_modules.dart';
+import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/functions/http_api_helpers.dart';
+import '../../global/models/http_api_exception.dart';
 import '../models/all_trade_analytics_csv_request.dart';
 import '../models/all_trade_analytics_csv_response.dart';
 import '../models/all_trade_analytics_request.dart';
@@ -24,28 +26,22 @@ class AnalysisTradeAnalyticsRestApiService {
       AllTradeAnalyticsRequest stockData) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        throw Exception(appModule.dataStrings.genericError);
-      } else {
-        final userId = await _getUserID;
-        var payload = json.encode(stockData.toJson());
-        var url =
-            Uri.parse("$baseUrl$userId/stock/analytic-table/allTradeList");
-        var response = await http.post(url, body: payload, headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        });
 
-        if (response.statusCode == 200) {
-          return AllTradeAnalyticsResponse()
-              .fromJson(jsonDecode(response.body));
-        } else {
-          return AllTradeAnalyticsResponse(
-              data: [], msg: "Something went wrong", status: false);
-        }
+      final userId = await _getUserID;
+      var payload = json.encode(stockData.toJson());
+      var url = Uri.parse("$baseUrl$userId/stock/analytic-table/allTradeList");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      if (httpStatusChecker(response)) {
+        return AllTradeAnalyticsResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      rethrow;
+      throw e;
     }
   }
 
@@ -53,31 +49,28 @@ class AnalysisTradeAnalyticsRestApiService {
       AllTradeAnalyticsCsvRequest stockData) async {
     try {
       var accessToken = await _generateToken;
-      if (accessToken.isEmpty) {
-        return AllTradeAnalyticsCsvResponse(
-            msg: appModule.dataStrings.genericError, status: false);
-      } else {
-        final userId = await _getUserID;
-        var url = Uri.parse(
-            "$baseUrl$userId/stock/analytic-table/allTradeList/downloadcsv");
 
-        var payload = jsonEncode(stockData.toJson());
-        var response = await http.post(
-          url,
-          body: payload,
-          headers: {
-            "Content-Type": "application/json",
-            ApiConstant.authorizationHeaderKeyName: accessToken,
-          },
-        );
-        if (response.statusCode == 200) {
-          dynamic apiResponse = jsonDecode(response.body);
-          return AllTradeAnalyticsCsvResponse().fromJson(apiResponse);
-        }
+      final userId = await _getUserID;
+      var url = Uri.parse(
+          "$baseUrl$userId/stock/analytic-table/allTradeList/downloadcsv");
+
+      var payload = jsonEncode(stockData.toJson());
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+        return AllTradeAnalyticsCsvResponse().fromJson(apiResponse);
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      return AllTradeAnalyticsCsvResponse(msg: e.toString(), status: false);
+      throw e;
     }
-    return null;
   }
 }

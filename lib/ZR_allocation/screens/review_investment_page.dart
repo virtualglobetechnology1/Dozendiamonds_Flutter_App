@@ -1,5 +1,6 @@
 import '../../F_funds/services/funds_rest_api_service.dart';
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../global/constants/custom_colors_light.dart';
 import '../../global/services/num_formatting.dart';
 import '../../ZR_allocation/models/get_stocks_allocated_amount_request.dart';
 import '../../ZR_allocation/models/get_user_remaining_amount_request.dart';
@@ -11,8 +12,6 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../ZR_allocation/models/stocklister_model.dart';
 import '../services/allocation_rest_api_service.dart';
 
@@ -577,10 +576,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                       ),
                     ),
                   ),
-            CustomHomePageAppBar(
-              backButton: true,
-              leadingAction: () {},
-            )
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

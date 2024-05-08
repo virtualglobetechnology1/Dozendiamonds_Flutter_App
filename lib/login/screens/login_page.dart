@@ -1,3 +1,7 @@
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
+import 'package:provider/provider.dart';
+
 import '../../ZG_signupEmail/services/signup_email_rest_api_service.dart';
 import '../../login/models/login_user_request.dart';
 import '../../ZM_mpin/screens/mpin_generation_page.dart';
@@ -34,7 +38,7 @@ class _LoginPageState extends State<LoginPage> {
   final bool _isObscure1 = false;
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
-
+  ApiStateProvider? _apiStateProvider;
   @override
   void initState() {
     super.initState();
@@ -48,6 +52,7 @@ class _LoginPageState extends State<LoginPage> {
         );
       }
     });
+    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   Future<void> verifyEmailShootOtp() async {
@@ -56,7 +61,6 @@ class _LoginPageState extends State<LoginPage> {
       email: textEditingController.text,
     ));
     if (mounted) {
-      print("shoot shoot: ${result?.status}");
       if (result?.status == true) {
         return showDialog(
           barrierDismissible: false,
@@ -78,66 +82,38 @@ class _LoginPageState extends State<LoginPage> {
       password: textEditingController1.text,
     ))
         .then((res) {
-      print("shoot asd: ${res?.message}");
-      if (res?.message == "Please verify your email address") {
+      SharedPreferences.getInstance().then((pref) {
+        if (widget.forgotMpin || !res!.data!.regMpinExist!) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => MpinGenerationPage(
+                regId: res!.data!.regId!,
+              ),
+            ),
+          );
+        } else {
+          pref.setString("reg_user", res.data?.regUsername ?? "");
+          pref.setInt("reg_id", res.data!.regId!);
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const MpinValidatorPage(),
+            ),
+          );
+        }
+      });
+    }).catchError((err) {
+      textEditingController1.clear();
+      if (err.runtimeType == HttpApiException &&
+          err.errorCode == 400 &&
+          err.errorTitle == "User's email address is not verified.") {
         Fluttertoast.showToast(
           msg: 'Email sent to registered email ID containing verification pin!',
         );
         verifyEmailShootOtp();
-      } else if (res != null && res.error == false) {
-        SharedPreferences.getInstance().then((pref) {
-          if (widget.forgotMpin || !res.data!.regMpinExist!) {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => MpinGenerationPage(
-                  regId: res.data!.regId!,
-                ),
-              ),
-            );
-          } else {
-            pref.setString("reg_user", res.data?.regUsername ?? "");
-            pref.setInt("reg_id", res.data!.regId!);
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const MpinValidatorPage(),
-              ),
-            );
-          }
-        });
       } else {
-        textEditingController1.clear();
-        showDialog(
-            context: context,
-            builder: (context) {
-              return AlertDialog(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(7),
-                  side: const BorderSide(
-                    color: Colors.white,
-                    width: 1,
-                  ),
-                ),
-                actionsAlignment: MainAxisAlignment.center,
-                backgroundColor: const Color(0xFF15181F),
-                content: Text(
-                  res?.message ?? "Something went wrong",
-                  style: const TextStyle(color: Colors.white),
-                ),
-                actions: [
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                    child: const Text(
-                      "Ok",
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  )
-                ],
-              );
-            });
+        restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
       }
     });
   }

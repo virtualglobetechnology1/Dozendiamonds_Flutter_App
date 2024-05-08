@@ -1,15 +1,15 @@
 import '../../global/models/api_request_response.dart';
 
 class LoginUserResponse implements ApiRequestResponse {
-  bool? error;
+  bool? status;
   Data? data;
   String? message;
 
-  LoginUserResponse({this.error, this.data, this.message});
+  LoginUserResponse({this.status, this.data, this.message});
 
   @override
   LoginUserResponse fromJson(Map<String, dynamic> json) {
-    error = json['error'];
+    status = json['status'];
     data = json['data'] != null ? new Data().fromJson(json['data']) : null;
     message = json['message'];
     return this;
@@ -18,7 +18,7 @@ class LoginUserResponse implements ApiRequestResponse {
   @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['error'] = this.error;
+    data['status'] = this.status;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }

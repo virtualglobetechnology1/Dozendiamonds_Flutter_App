@@ -1,8 +1,14 @@
+import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/active_ladder_list_response.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_current_trading_status_response.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/is_any_ladder_active_response.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../AB_Ladder/services/ladder_rest_api_service.dart';
 import '../services/trade_main_rest_api_service.dart';
 
 enum TradingOptions {
@@ -22,17 +28,18 @@ class TradeMainProvider extends ChangeNotifier {
   bool simulationVisibility = false;
   bool startTradingVisibility = false;
   bool? tradingStatus;
-  bool? singleActiveLadderStatus;
-  // TabController _tradeMainTabController =
-  //     TabController(length: 5, vsync: AnimatedListState(), initialIndex: 0);
+  bool? _singleActiveLadderStatus = false;
+  int _tabBarIndex = 0;
+  bool _singleLadderExist = false;
 
-  // TabController get tradeMainTabController => _tradeMainTabController;
+  int get tabBarIndex => _tabBarIndex;
   List<String> get activeLadderTickers => _activeLadderTickers;
   String get selectedTickerForSimulation => _selectedTickerForSimulation;
   bool get isLoading => _isLoading;
   bool get expandWidget => _expandWidget;
   bool get isStartTrading => _isStartTrading;
   bool get togglePriceAboveTradeReturn => _togglePriceAboveTradeReturn;
+  bool get singleLadderExist => _singleLadderExist;
 
   late SharedPreferences _prefs;
   static const String _keyTradingOptions = 'tradingOptions';
@@ -53,10 +60,32 @@ class TradeMainProvider extends ChangeNotifier {
     _prefs = prefs;
   }
 
+  bool? get singleActiveLadderStatus => _singleActiveLadderStatus;
+
   Future<void> _initPreferences() async {
     _prefs = await SharedPreferences.getInstance();
     await _saveTradingOptions(); // Await saving trading options
     notifyListeners();
+  }
+
+  set updateTabBarIndex(int i) {
+    _tabBarIndex = i;
+    notifyListeners();
+  }
+
+  Future<bool> initialGetLadderData() async {
+    try {
+      GetLadderResponse? res = await LadderRestApiService().getLadder();
+      if (res!.data!.isNotEmpty) {
+        _singleLadderExist = true;
+      } else {
+        _singleLadderExist = false;
+      }
+      notifyListeners();
+      return _singleLadderExist;
+    } catch (e) {
+      throw e;
+    }
   }
 
   Future<void> _savePreferences() async {
@@ -67,12 +96,6 @@ class TradeMainProvider extends ChangeNotifier {
     _tradingOptions = value;
     _savePreferences();
     notifyListeners();
-  }
-
-  Future<void> getSingleActiveLadderStatus() async {
-    await TradeMainRestApiService().isAnyLadderActive().then((res) => {
-          singleActiveLadderStatus = res?.data?.anyLadderActive ?? false,
-        });
   }
 
   Future<void> switchingTradeMode(int indexValue) async {
@@ -102,22 +125,38 @@ class TradeMainProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void getActiveLadderTickers() {
+  Future<bool> getActiveLadderTickers() async {
     try {
-      TradeMainRestApiService().activeLadderList().then((value) {
-        if (value!.status!) {
-          int i = 0;
-          _isLoading = false;
-          _activeLadderTickers.clear();
-          _activeLadderTickers = ["Select ticker"];
-          _activeLadderTickers += value.data!;
-          i = activeLadderTickers.indexOf(_selectedTickerForSimulation);
-          _selectedTickerForSimulation = activeLadderTickers[i == -1 ? 0 : i];
-          notifyListeners();
-        }
-      });
+      ActiveLadderListResponse? value =
+          await TradeMainRestApiService().activeLadderList();
+
+      if (value!.status!) {
+        int i = 0;
+        _isLoading = false;
+        _activeLadderTickers.clear();
+        _activeLadderTickers = ["Select ticker"];
+        _activeLadderTickers += value.data!;
+        i = activeLadderTickers.indexOf(_selectedTickerForSimulation);
+        _selectedTickerForSimulation = activeLadderTickers[i == -1 ? 0 : i];
+        notifyListeners();
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
     } catch (e) {
-      print(e);
+      throw e;
+    }
+  }
+
+  Future<bool> getSingleActiveLadderStatus() async {
+    try {
+      IsAnyLadderActiveResponse? res =
+          await TradeMainRestApiService().isAnyLadderActive();
+      _singleActiveLadderStatus = res?.data?.anyLadderActive ?? false;
+      notifyListeners();
+      return true;
+    } catch (e) {
+      throw e;
     }
   }
 
@@ -156,20 +195,21 @@ class TradeMainProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void fetchTradingStatus() {
+  Future<bool> fetchTradingStatus() async {
     try {
-      TradeMainRestApiService().getTradingStatus().then((res) {
-        if (res?.status == true) {
-          updateTradingStatus = res?.data?.regTradingStatus;
-          updateSimulationVisibility = res?.data?.regTradingStatus ?? true;
-        } else {
-          updateTradingStatus = res?.data?.regTradingStatus;
-          updateSimulationVisibility = res?.data?.regTradingStatus ?? false;
-        }
-        notifyListeners();
-      });
+      GetCurrentTradingStatusResponse? res =
+          await TradeMainRestApiService().getTradingStatus();
+      if (res?.status == true) {
+        updateTradingStatus = res?.data?.regTradingStatus;
+        updateSimulationVisibility = res?.data?.regTradingStatus ?? true;
+      } else {
+        updateTradingStatus = res?.data?.regTradingStatus;
+        updateSimulationVisibility = res?.data?.regTradingStatus ?? false;
+      }
+      notifyListeners();
+      return true;
     } catch (e) {
-      print(e);
+      throw e;
     }
   }
 }

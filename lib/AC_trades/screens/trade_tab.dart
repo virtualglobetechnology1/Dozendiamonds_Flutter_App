@@ -1,9 +1,7 @@
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
-
-import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 
 import '../../AC_trades/models/total_position_trade_action_request.dart';
 import '../../AC_trades/widgets/close_trade_dialog.dart';
@@ -16,6 +14,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import '../../global/services/num_formatting.dart';
 import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../services/trades_rest_api_service.dart';
 
 class TradesTab extends StatefulWidget {
@@ -28,7 +27,6 @@ class TradesTab extends StatefulWidget {
 }
 
 class _TradesTabState extends State<TradesTab> {
-  // GetUserActivityResponse? getUserActivityResponse;
   GetAllExecutedTradeListResponse? getAllExecutedTradeListResponse;
   bool isError = false;
   List<bool> tradeActionVisible = [];
@@ -38,20 +36,34 @@ class _TradesTabState extends State<TradesTab> {
   final _tradeUnitController = TextEditingController();
 
   TradeMainProvider? _tradeMainProvider;
+  ApiStateProvider? _apiStateProvider;
   ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
-    _tradesProvider ??= Provider.of<TradesProvider>(context, listen: false);
-    _tradeMainProvider ??=
-        Provider.of<TradeMainProvider>(context, listen: false);
-    _tradesProvider!.fetchTrades();
+    _tradesProvider = Provider.of(context, listen: false);
+    _tradeMainProvider = Provider.of(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
+    callInitialApi();
   }
 
   @override
   void dispose() {
     super.dispose();
+  }
+
+  Future<void> callInitialApi() async {
+    try {
+      await _tradesProvider!.fetchTrades();
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    }
   }
 
   String? formatUtcToLocal(String? utcTime) {

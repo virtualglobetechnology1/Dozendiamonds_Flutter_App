@@ -1,7 +1,8 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
-import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 
 class ThemeScreen extends StatefulWidget {
   const ThemeScreen({super.key});
@@ -13,8 +14,8 @@ class ThemeScreen extends StatefulWidget {
 // List<int> ThemeChanger = [1,2];
 
 class _ThemeScreenState extends State<ThemeScreen> {
-  TextStyle checkerFont = TextStyle(fontSize: 20);
-  // int themeChanger = ThemeChanger[0];
+  TextStyle checkerFont =
+      TextStyle(fontSize: 20); // int themeChanger = ThemeChanger[0];
   ThemeProvider? _themeProvider;
 
   void initState() {
@@ -121,10 +122,7 @@ class _ThemeScreenState extends State<ThemeScreen> {
                 ],
               ),
             ),
-            CustomHomePageAppBar(
-              backButton: true,
-              leadingAction: () {},
-            )
+            CustomHomeAppBarWithProvider(backButton: true),
           ],
         ),
       ),

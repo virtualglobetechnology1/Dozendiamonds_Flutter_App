@@ -2,14 +2,13 @@ import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class InActiveAllLadderResponse implements ApiRequestResponse {
   bool? status;
-  String? msg;
+  String? message;
 
-  InActiveAllLadderResponse({this.status, this.msg});
-
+  InActiveAllLadderResponse({this.status, this.message});
   @override
   InActiveAllLadderResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
-    msg = json['msg'];
+    message = json['message'];
     return this;
   }
 
@@ -17,7 +16,7 @@ class InActiveAllLadderResponse implements ApiRequestResponse {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['status'] = this.status;
-    data['msg'] = this.msg;
+    data['message'] = this.message;
     return data;
   }
 }

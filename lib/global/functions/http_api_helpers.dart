@@ -1,8 +1,39 @@
-import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'dart:convert';
 
-bool httpStatusChecker(int httpStatusCode) {
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:http/http.dart';
+
+bool httpStatusChecker(Response response) {
+  //    400
+  String fourHundredTitle = "Oops! Something went wrong.";
+  String fourHundredSuggestion =
+      "We encountered a problem processing your request. It seems there's an issue with the information you provided.";
+  //    401
+  String fourNotOneTitle = "The token provided is invalid or has expired.";
+  String fourNotOneSuggestion =
+      "Please provide a valid token with your request or log in again to obtain a new token. Contact support if you continue to experience issues.";
+  //    403
+  String fourNotThreeTitle = "A token is required for authentication.";
+  String fourNotThreeSuggestion =
+      "Please provide a valid token with your request or log in again to obtain a new token. Contact support if you continue to experience issues.";
+  //    404
+  String fourNotFourTitle = "We couldn't find what you're looking for.";
+  String fourNotFourSuggestion =
+      "The resource you're trying to access doesn't seem to exist.";
+  //    408
+  String fourNotEightTitle = "Oops! Your request took too long to process.";
+  String fourNotEightSuggestion =
+      "It seems your request exceeded the time limit.";
+  //    500
+  String fiveHundredTitle = "Something unexpected happened on our end.";
+  String fiveHundredSuggestion =
+      "We're experiencing technical difficulties that prevent us from fulfilling your request.";
+  //    502
+  String fiveNotTwoTitle =
+      "Unable to process request:\n Our servers are currently unavailable.";
+  String fiveNotTwoSuggestion = "Please try again later!";
   try {
-    switch (httpStatusCode) {
+    switch (response.statusCode) {
       case 200:
         {
           return true;
@@ -11,40 +42,205 @@ bool httpStatusChecker(int httpStatusCode) {
         {
           return true;
         }
+      case 204:
+        {
+          return true;
+        }
       case 400:
         {
-          throw HttpApiException(
-              errorCode: 400,
-              errorMessage:
-                  "Oops! Something went wrong with your request. Please try again.");
+          try {
+            Map<String, dynamic> apiResponse = jsonDecode(response.body);
+            String errTitle = fourHundredTitle;
+            String errSuggestion = fourHundredSuggestion;
+            if (apiResponse.containsKey('error')) {
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('description')) {
+                errTitle = apiResponse['error']['description'];
+              }
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('suggestion')) {
+                errSuggestion = apiResponse['error']['suggestion'];
+              }
+            }
+            throw HttpApiException(
+                errorCode: 400,
+                errorTitle: errTitle,
+                errorSuggestion: errSuggestion);
+          } on HttpApiException catch (e) {
+            throw e;
+          } on FormatException {
+            throw HttpApiException(errorCode: 400);
+          }
+        }
+      case 401:
+        {
+          try {
+            Map<String, dynamic> apiResponse = jsonDecode(response.body);
+            String errTitle = fourNotOneTitle;
+            String errSuggestion = fourNotOneSuggestion;
+            if (apiResponse.containsKey('error')) {
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('description')) {
+                errTitle = apiResponse['error']['description'];
+              }
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('suggestion')) {
+                errSuggestion = apiResponse['error']['suggestion'];
+              }
+            }
+            throw HttpApiException(
+                errorCode: 401,
+                errorTitle: errTitle,
+                errorSuggestion: errSuggestion);
+          } on HttpApiException catch (e) {
+            throw e;
+          } on FormatException {
+            throw HttpApiException(errorCode: 401);
+          }
+        }
+      case 403:
+        {
+          try {
+            Map<String, dynamic> apiResponse = jsonDecode(response.body);
+            String errTitle = fourNotThreeTitle;
+            String errSuggestion = fourNotThreeSuggestion;
+            if (apiResponse.containsKey('error')) {
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('description')) {
+                errTitle = apiResponse['error']['description'];
+              }
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('suggestion')) {
+                errSuggestion = apiResponse['error']['suggestion'];
+              }
+            }
+            throw HttpApiException(
+                errorCode: 403,
+                errorTitle: errTitle,
+                errorSuggestion: errSuggestion);
+          } on HttpApiException catch (e) {
+            throw e;
+          } on FormatException {
+            throw HttpApiException(errorCode: 403);
+          }
+        }
+
+      case 404:
+        {
+          try {
+            Map<String, dynamic> apiResponse = jsonDecode(response.body);
+            String errTitle = fourNotFourTitle;
+            String errSuggestion = fourNotFourSuggestion;
+            if (apiResponse.containsKey('error')) {
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('description')) {
+                errTitle = apiResponse['error']['description'];
+              }
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('suggestion')) {
+                errSuggestion = apiResponse['error']['suggestion'];
+              }
+            }
+            throw HttpApiException(
+                errorCode: 404,
+                errorTitle: errTitle,
+                errorSuggestion: errSuggestion);
+          } on HttpApiException catch (e) {
+            throw e;
+          } on FormatException {
+            throw HttpApiException(errorCode: 404);
+          }
         }
       case 408:
         {
-          throw HttpApiException(
-              errorCode: 408,
-              errorMessage:
-                  "It seems that there was a delay in processing your request. Please try again later");
+          try {
+            Map<String, dynamic> apiResponse = jsonDecode(response.body);
+            String errTitle = fourNotEightTitle;
+            String errSuggestion = fourNotEightSuggestion;
+            if (apiResponse.containsKey('error')) {
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('description')) {
+                errTitle = apiResponse['error']['description'];
+              }
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('suggestion')) {
+                errSuggestion = apiResponse['error']['suggestion'];
+              }
+            }
+            throw HttpApiException(
+                errorCode: 408,
+                errorTitle: errTitle,
+                errorSuggestion: errSuggestion);
+          } on HttpApiException catch (e) {
+            throw e;
+          } on FormatException {
+            throw HttpApiException(errorCode: 408);
+          }
         }
       case 502:
         {
           throw HttpApiException(
               errorCode: 502,
-              errorMessage:
-                  "Unable to process request: Our servers are currently unavailable. Please try again later!");
+              errorTitle: fiveNotTwoTitle,
+              errorSuggestion: fiveNotTwoSuggestion);
         }
       case 500:
         {
-          throw HttpApiException(
-              errorCode: 500,
-              errorMessage:
-                  "Oops! Something went wrong with your request. Please try again.");
+          try {
+            Map<String, dynamic> apiResponse = jsonDecode(response.body);
+            String errTitle = fiveHundredTitle;
+            String errSuggestion = fiveHundredSuggestion;
+            if (apiResponse.containsKey('error')) {
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('description')) {
+                errTitle = apiResponse['error']['description'];
+              }
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('suggestion')) {
+                errSuggestion = apiResponse['error']['suggestion'];
+              }
+            }
+            throw HttpApiException(
+                errorCode: 500,
+                errorTitle: errTitle,
+                errorSuggestion: errSuggestion);
+          } on HttpApiException catch (e) {
+            throw e;
+          } on FormatException {
+            throw HttpApiException(errorCode: 500);
+          }
         }
       default:
         {
-          return true;
+          try {
+            Map<String, dynamic> apiResponse = jsonDecode(response.body);
+            String errTitle = fiveHundredTitle;
+            String errSuggestion = fiveHundredSuggestion;
+            if (apiResponse.containsKey('error')) {
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('description')) {
+                errTitle = apiResponse['error']['description'];
+              }
+              if ((apiResponse['error'] as Map<String, dynamic>)
+                  .containsKey('suggestion')) {
+                errSuggestion = apiResponse['error']['suggestion'];
+              }
+            }
+            throw HttpApiException(
+                errorCode: 500,
+                errorTitle: errTitle,
+                errorSuggestion: errSuggestion);
+          } on HttpApiException catch (e) {
+            throw e;
+          } on FormatException {
+            throw HttpApiException(
+                errorCode: 500,
+                errorTitle: fiveNotTwoTitle,
+                errorSuggestion: fiveNotTwoSuggestion);
+          }
         }
     }
-  } catch (e) {
+  } on HttpApiException catch (e) {
     throw e;
   }
 }
