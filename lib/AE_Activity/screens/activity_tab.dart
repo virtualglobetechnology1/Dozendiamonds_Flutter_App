@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/global/stateManagement/trading_status_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -365,14 +366,24 @@ class _ActivityTabState extends State<ActivityTab> {
                         fontWeight: FontWeight.normal,
                       ),
                     ),
-                    Text(
-                      "Current Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
-                          .trim(),
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.normal,
-                      ),
-                    ),
+                    Provider.of<TradingStatusProvider>(context, listen: false)
+                            .simulationTradingValue
+                        ? Text(
+                            "Simulated Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
+                                .trim(),
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          )
+                        : Text(
+                            "Current Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
+                                .trim(),
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
                     Text(
                       "Open order placed at: ${formatUtcToLocal(activity.createdAt)}"
                           .trim(),

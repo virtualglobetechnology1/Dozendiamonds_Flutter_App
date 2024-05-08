@@ -222,25 +222,27 @@ class _PositionsTabState extends State<PositionsTab> {
                         bottom: 5,
                         top: 10,
                       ),
-                      child: Provider.of<TradeMainProvider>(context,
-                                  listen: false)
-                              .simulationTradingValue
-                          ? Text(
-                              "${position.currentPrice}\nSimulated price",
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.normal,
-                              ),
-                              textAlign: TextAlign.end,
-                            )
-                          : Text(
-                              "${position.currentPrice}\nCurrent price",
-                              style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.normal,
-                              ),
-                              textAlign: TextAlign.end,
-                            ),
+                      child:
+                          Provider.of<TradeMainProvider>(context, listen: false)
+                                      .tradingOptions ==
+                                  TradingOptions
+                                      .simulationTradingWithSimulatedPrices
+                              ? Text(
+                                  "${position.currentPrice}\nSimulated price",
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                  textAlign: TextAlign.end,
+                                )
+                              : Text(
+                                  "${position.currentPrice}\nCurrent price",
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                  textAlign: TextAlign.end,
+                                ),
                     ),
                   ),
                 ],

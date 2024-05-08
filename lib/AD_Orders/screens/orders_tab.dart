@@ -298,8 +298,10 @@ class _OrdersTabState extends State<OrdersTab> {
                           top: 10,
                         ),
                         child: Provider.of<TradeMainProvider>(context,
-                                    listen: false)
-                                .simulationTradingValue
+                                        listen: false)
+                                    .tradingOptions ==
+                                TradingOptions
+                                    .simulationTradingWithSimulatedPrices
                             ? Text(
                                 "${numToCurrency(double.parse(orderData.currentPrice ?? "0.0"))}\nSimulated price",
                                 style: const TextStyle(

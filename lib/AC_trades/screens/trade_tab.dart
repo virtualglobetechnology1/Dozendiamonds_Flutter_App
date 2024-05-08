@@ -505,8 +505,10 @@ class _TradesTabState extends State<TradesTab> {
                           ),
                           child: FittedBox(
                               child: Provider.of<TradeMainProvider>(context,
-                                          listen: false)
-                                      .simulationTradingValue
+                                              listen: false)
+                                          .tradingOptions ==
+                                      TradingOptions
+                                          .simulationTradingWithSimulatedPrices
                                   ? Text(
                                       "${numToCurrency(double.parse(tradeData.stockCurrentPrice ?? "0.0"))}\n Simulated price",
                                       style: const TextStyle(
