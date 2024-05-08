@@ -78,7 +78,11 @@ Widget switchTarding() {
                               style: TextStyle(fontSize: 16)),
                         ),
                         Switch(
-                          value: false,
+                          value: value.tradingOptions ==
+                                  TradingOptions
+                                      .simulationTradingWithSimulatedPrices
+                              ? true
+                              : false,
                           onChanged: (value1) => {
                             if (value1)
                               {
@@ -86,7 +90,7 @@ Widget switchTarding() {
                                   context: context,
                                   builder: (context) {
                                     return showConfirmationDialog(
-                                        1,
+                                        0,
                                         "Simulation Trading with Simulated Prices",
                                         context);
                                   },
@@ -118,7 +122,10 @@ Widget switchTarding() {
                               style: TextStyle(fontSize: 16)),
                         ),
                         Switch(
-                          value: true,
+                          value: value.tradingOptions ==
+                                  TradingOptions.simulationTradingWithRealValues
+                              ? true
+                              : false,
                           onChanged: (value1) => {
                             if (value1)
                               {
@@ -126,7 +133,7 @@ Widget switchTarding() {
                                   context: context,
                                   builder: (context) {
                                     return showConfirmationDialog(
-                                        2,
+                                        1,
                                         "Simulation Trading with Real Prices",
                                         context);
                                   },
