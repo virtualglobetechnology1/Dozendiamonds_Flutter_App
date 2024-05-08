@@ -56,9 +56,7 @@ class _StockLadder1State extends State<StockLadder1> {
   }
 
   void scrollToCurrentPriceCell() {
-    print("dataKey.currentContext12");
     if (dataKey.currentContext != null) {
-      print("dataKey.currentContext");
       Scrollable.ensureVisible(dataKey.currentContext!);
     }
   }

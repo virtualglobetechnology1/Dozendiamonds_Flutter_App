@@ -1,16 +1,20 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class LadderCreationStockListWithParameters implements ApiRequestResponse {
-  String? msg;
   bool? status;
+  String? message;
+  Success? success;
   List<Data>? data;
 
-  LadderCreationStockListWithParameters({this.msg, this.status, this.data});
-
+  LadderCreationStockListWithParameters(
+      {this.status, this.message, this.success, this.data});
   @override
   LadderCreationStockListWithParameters fromJson(Map<String, dynamic> json) {
-    msg = json['msg'];
     status = json['status'];
+    message = json['message'];
+    success = json['success'] != null
+        ? new Success().fromJson(json['success'])
+        : null;
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
@@ -23,11 +27,35 @@ class LadderCreationStockListWithParameters implements ApiRequestResponse {
   @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['msg'] = this.msg;
     data['status'] = this.status;
+    data['message'] = this.message;
+    if (this.success != null) {
+      data['success'] = this.success!.toJson();
+    }
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
+    return data;
+  }
+}
+
+class Success implements ApiRequestResponse {
+  String? description;
+  String? suggestion;
+
+  Success({this.description, this.suggestion});
+  @override
+  Success fromJson(Map<String, dynamic> json) {
+    description = json['description'];
+    suggestion = json['suggestion'];
+    return this;
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['description'] = this.description;
+    data['suggestion'] = this.suggestion;
     return data;
   }
 }
@@ -44,7 +72,7 @@ class Data implements ApiRequestResponse {
   int? clpInitialBuyQuantity;
   String? clpCashAllocated;
   String? clpStepSize;
-  int? ladId;
+  Null ladId;
   String? clpStockName;
   int? symSecurityCode;
   List<LadderName>? ladderName;
@@ -65,7 +93,6 @@ class Data implements ApiRequestResponse {
       this.clpStockName,
       this.symSecurityCode,
       this.ladderName});
-
   @override
   Data fromJson(Map<String, dynamic> json) {
     clpId = json['clp_id'];
@@ -107,6 +134,7 @@ class Data implements ApiRequestResponse {
     data['clp_step_size'] = this.clpStepSize;
     data['lad_id'] = this.ladId;
     data['clp_stock_name'] = this.clpStockName;
+    data['sym_security_code'] = this.symSecurityCode;
     if (this.ladderName != null) {
       data['ladderName'] = this.ladderName!.map((v) => v.toJson()).toList();
     }
@@ -122,7 +150,6 @@ class LadderName implements ApiRequestResponse {
 
   LadderName(
       {this.ladId, this.ladLadderName, this.ladStatus, this.ladStockName});
-
   @override
   LadderName fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];

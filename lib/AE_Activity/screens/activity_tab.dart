@@ -43,11 +43,6 @@ class _ActivityTabState extends State<ActivityTab> {
     }
   }
 
-  @override
-  void dispose() {
-    super.dispose();
-  }
-
   String? formatUtcToLocal(String? utcTime) {
     DateTime unFormatedUtcTime =
         new DateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").parse(utcTime!, true);

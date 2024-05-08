@@ -1,29 +1,25 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class StartTradingResponse implements ApiRequestResponse {
-  List<int>? data;
-  String? msg;
   bool? status;
+  String? message;
+  List<int>? data;
 
-  StartTradingResponse({this.data, this.msg, this.status});
-
+  StartTradingResponse({this.status, this.message, this.data});
   @override
   StartTradingResponse fromJson(Map<String, dynamic> json) {
-    if (json['data'] != null) {
-      data = json['data'].cast<int>();
-    }
-
-    msg = json['msg'];
     status = json['status'];
+    message = json['message'];
+    data = json['data'].cast<int>();
     return this;
   }
 
   @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['message'] = this.message;
     data['data'] = this.data;
-    data['msg'] = msg;
-    data['status'] = status;
     return data;
   }
 }

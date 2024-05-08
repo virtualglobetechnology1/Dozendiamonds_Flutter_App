@@ -4,7 +4,7 @@ import 'package:dozen_diamond/createLadder/models/reset_creation_stock_list.dart
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
-import '../../Reusableconstantservices/notknown/app_modules.dart';
+import '../../global/constants/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
@@ -222,7 +222,7 @@ class SearchRestApiService {
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
       if (httpStatusChecker(response)) {
-        return ResetCreationStockList.fromJson(jsonDecode(response.body));
+        return ResetCreationStockList().fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

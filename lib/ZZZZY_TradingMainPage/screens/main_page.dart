@@ -312,7 +312,7 @@ class _MainPageState extends State<MainPage>
                                     .deactiveAllLadder()
                                     .then((value) {
                                   Navigator.pop(context);
-                                  Fluttertoast.showToast(msg: value.msg!);
+                                  Fluttertoast.showToast(msg: value.message!);
                                   _tradeMainProvider!.getActiveLadderTickers();
                                   Navigator.of(context).pushReplacement(
                                       MaterialPageRoute(builder: (context) {
@@ -330,7 +330,7 @@ class _MainPageState extends State<MainPage>
                                     .activateAllLadder()
                                     .then((value) {
                                   Navigator.pop(context);
-                                  Fluttertoast.showToast(msg: value!.msg!);
+                                  Fluttertoast.showToast(msg: value!.message!);
                                   Navigator.of(context).pushReplacement(
                                       MaterialPageRoute(builder: (context) {
                                     return BottomNavigationbar(
@@ -595,7 +595,7 @@ class _MainPageState extends State<MainPage>
                                   if (res?.status == true) {
                                     Navigator.of(context).pop();
                                     Fluttertoast.showToast(
-                                        msg: "${res?.msg}",
+                                        msg: "${res?.message}",
                                         toastLength: Toast.LENGTH_SHORT,
                                         backgroundColor: Colors.green,
                                         textColor: Colors.white,

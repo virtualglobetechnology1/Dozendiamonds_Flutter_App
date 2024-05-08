@@ -52,16 +52,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   Future<void> _getLadderDetails(
       LadderDetailsRequest ladderDetailsRequest) async {
-    RestApiService().getLadderDetails(ladderDetailsRequest).then((value) {
-      ladderDetails = value.laddersDetail;
-    }).catchError((err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
-    });
+    LadderDetailsResponse? value =
+        await RestApiService().getLadderDetails(ladderDetailsRequest);
+    ladderDetails = value.laddersDetail;
   }
 
   Future<void> _deleteUserStockFromCreationStockList(int? userClipID) async {
@@ -151,16 +144,16 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     }
   }
 
-  Future<void> _copyLadderParameter(CopyLadderRequest copyLadderRequest) async {
-    await restApiService.copyLadderParameters(copyLadderRequest).then((value) {
-      if (value.status!) {
-        print("Success in updating the ladder parameters");
-        _getUserStockAndLadder();
-      } else {
-        print("error in copy Ladder Parameters ${value.msg}");
-      }
-    });
-  }
+  // Future<void> _copyLadderParameter(CopyLadderRequest copyLadderRequest) async {
+  //   await restApiService.copyLadderParameters(copyLadderRequest).then((value) {
+  //     if (value.status!) {
+  //       print("Success in updating the ladder parameters");
+  //       _getUserStockAndLadder();
+  //     } else {
+  //       print("error in copy Ladder Parameters ${value.msg}");
+  //     }
+  //   });
+  // }
 
   Widget listWidget(
       BuildContext context, bool themeValue, LaddersDetail ladderDetails) {
@@ -234,35 +227,44 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       LadderDetailsRequest ladderDetailsRequest, int? stockId) async {
     stateProvider!.updateStockSubscribedId = stockId;
 
-    await _getLadderDetails(ladderDetailsRequest);
-    return showDialog(
-      context: context,
-      builder: (context) {
-        return Consumer<ThemeProvider>(builder: (context, themeValue, child) {
-          return AlertDialog(
-            backgroundColor: Color(0XFF121212),
-            shape: RoundedRectangleBorder(
-              side: BorderSide(color: Colors.white),
-              borderRadius: BorderRadius.circular(16.0),
-            ),
-            titlePadding: EdgeInsets.only(top: 0.5),
-            title: Row(
-              children: [
-                IconButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  icon: Icon(Icons.arrow_back),
-                ),
-                Text("Review Ladder"),
-              ],
-            ),
-            content:
-                listWidget(context, themeValue.defaultTheme, ladderDetails!),
-          );
-        });
-      },
-    );
+    _getLadderDetails(ladderDetailsRequest)
+        .then((value) => showDialog(
+              context: context,
+              builder: (context) {
+                return Consumer<ThemeProvider>(
+                    builder: (context, themeValue, child) {
+                  return AlertDialog(
+                    backgroundColor: Color(0XFF121212),
+                    shape: RoundedRectangleBorder(
+                      side: BorderSide(color: Colors.white),
+                      borderRadius: BorderRadius.circular(16.0),
+                    ),
+                    titlePadding: EdgeInsets.only(top: 0.5),
+                    title: Row(
+                      children: [
+                        IconButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                          icon: Icon(Icons.arrow_back),
+                        ),
+                        Text("Review Ladder"),
+                      ],
+                    ),
+                    content: listWidget(
+                        context, themeValue.defaultTheme, ladderDetails!),
+                  );
+                });
+              },
+            ))
+        .catchError((err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    });
   }
 
 //these function navigates to the SearchPage, it is used and called when there are no StockAndLadderList data available.

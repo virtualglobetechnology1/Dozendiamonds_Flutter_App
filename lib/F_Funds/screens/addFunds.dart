@@ -10,13 +10,12 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../global/constants/custom_colors_light.dart';
 import '../../global/services/num_formatting.dart';
 import '../../global/widgets/error_dialog.dart';
-import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import '../models/add_funds_to_user_account_request.dart';
-import '../models/add_funds_to_user_account_response.dart';
 import '../services/funds_rest_api_service.dart';
 import '../widgets/withdrawal_option.dart';
 

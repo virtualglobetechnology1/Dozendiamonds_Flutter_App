@@ -51,7 +51,7 @@ class _LadderCsvConfirmDialogState extends State<LadderCsvConfirmDialog> {
                 onPressed: () async {
                   LadderRestApiService().userLadderDownloadCsv().then((value) {
                     Navigator.pop(context);
-                    Fluttertoast.showToast(msg: value!.msg!);
+                    Fluttertoast.showToast(msg: value!.message!);
                   }).catchError((err) {
                     Navigator.pop(context);
                     restApiErrorDialog(

@@ -53,7 +53,7 @@ class _OrderCsvConfirmDialogState extends State<OrderCsvConfirmDialog> {
                 onPressed: () async {
                   OrdersRestApiService().userOrderDownloadCsv().then((value) {
                     Navigator.pop(context);
-                    Fluttertoast.showToast(msg: value!.msg!);
+                    Fluttertoast.showToast(msg: value!.message!);
                   }).catchError((err) {
                     Navigator.pop(context);
                     restApiErrorDialog(

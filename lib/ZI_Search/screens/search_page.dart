@@ -6,6 +6,7 @@ import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../global/constants/custom_colors_light.dart';
 import '../../global/widgets/error_dialog.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../../ZI_search/screens/stock_by_sector_page.dart';
@@ -14,7 +15,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../reusableConstantServices/constants/custom_colors_light.dart';
 import '../../ZI_search/models/add_sector_wise_stock_list.dart';
 import '../models/get_searching_stocks_by_name_request.dart';
 import '../models/get_sector_wise_stock_list_response.dart';
@@ -49,6 +49,7 @@ class _SearchPageState extends State<SearchPage> {
   SocketProvider? _socketProvider;
   SocketProvider? _socketProviderWithoutListener;
   ApiStateProvider? _apiStateProvider;
+  FocusNode _searchBarFocus = FocusNode();
   final textEditingController = TextEditingController();
   GetUserStockDraftResponse _selectedStockList =
       GetUserStockDraftResponse(data: []);
@@ -629,6 +630,7 @@ class _SearchPageState extends State<SearchPage> {
               searchingStocKByName(currentPage,
                   query: textEditingController.text);
             },
+            focusNode: _searchBarFocus,
             textInputAction: TextInputAction.search,
             controller: textEditingController,
             decoration: InputDecoration(
@@ -838,6 +840,7 @@ class _SearchPageState extends State<SearchPage> {
             alignment: Alignment.centerLeft,
             child: ElevatedButton(
                 onPressed: () async {
+                  _searchBarFocus.unfocus();
                   _resetCreationStockList();
                 },
                 style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),

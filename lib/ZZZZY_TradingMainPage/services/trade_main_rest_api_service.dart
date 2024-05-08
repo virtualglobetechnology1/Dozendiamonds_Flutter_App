@@ -4,7 +4,7 @@ import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/is_any_ladder_active_
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
-import '../../Reusableconstantservices/notknown/app_modules.dart';
+import '../../global/constants/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
@@ -12,7 +12,7 @@ import 'package:http/http.dart' as http;
 import '../models/activate_all_ladder_response.dart';
 import '../models/active_ladder_list_response.dart';
 import '../models/activity_csv_response.dart';
-import '../models/get_start_trading_response.dart';
+import '../models/get_current_trading_status_response.dart';
 import '../models/start_trading_request.dart';
 import '../models/start_trading_response.dart';
 
@@ -52,7 +52,7 @@ class TradeMainRestApiService {
     }
   }
 
-  Future<GetStartTradingResponse?> getTradingStatus() async {
+  Future<GetCurrentTradingStatusResponse?> getTradingStatus() async {
     try {
       var accessToken = await _generateToken;
 
@@ -63,7 +63,8 @@ class TradeMainRestApiService {
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
       if (httpStatusChecker(response)) {
-        return GetStartTradingResponse().fromJson(json.decode(response.body));
+        return GetCurrentTradingStatusResponse()
+            .fromJson(json.decode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

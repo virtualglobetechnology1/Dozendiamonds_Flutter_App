@@ -2,7 +2,7 @@ import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/active_ladder_list_response.dart';
-import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_start_trading_response.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_current_trading_status_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/is_any_ladder_active_response.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
@@ -214,7 +214,7 @@ class TradeMainProvider extends ChangeNotifier {
 
   Future<bool> fetchTradingStatus() async {
     try {
-      GetStartTradingResponse? res =
+      GetCurrentTradingStatusResponse? res =
           await TradeMainRestApiService().getTradingStatus();
       if (res?.status == true) {
         updateTradingStatus = res?.data?.regTradingStatus;

@@ -7,18 +7,12 @@ class DeleteLadderRequest implements ApiRequestResponse {
 
   DeleteLadderRequest({
     required this.ladId,
-    // Uncomment the following lines if needed
-    // required this.ladName,
-    // required this.stockName,
   });
 
   @override
   DeleteLadderRequest fromJson(Map<String, dynamic> json) {
     return DeleteLadderRequest(
       ladId: json['lad_id'],
-      // Uncomment the following lines if needed
-      // ladName: json['lad_name'],
-      // stockName: json['stock_name'],
     );
   }
 
@@ -26,9 +20,6 @@ class DeleteLadderRequest implements ApiRequestResponse {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['lad_id'] = ladId;
-    // Uncomment the following lines if needed
-    // data['lad_name'] = ladName;
-    // data['stock_name'] = stockName;
     return data;
   }
 }

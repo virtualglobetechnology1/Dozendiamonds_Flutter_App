@@ -3,9 +3,9 @@ import '../../global/models/api_request_response.dart';
 class GetNewUserActivityResponse implements ApiRequestResponse {
   List<Data>? data;
   bool? status;
-  String? msg;
+  String? message;
 
-  GetNewUserActivityResponse({this.data, this.status, this.msg});
+  GetNewUserActivityResponse({this.data, this.status, this.message});
 
   @override
   GetNewUserActivityResponse fromJson(Map<String, dynamic> json) {
@@ -16,7 +16,7 @@ class GetNewUserActivityResponse implements ApiRequestResponse {
       });
     }
     status = json['status'];
-    msg = json['msg'];
+    message = json['message'];
     return this;
   }
 
@@ -27,7 +27,7 @@ class GetNewUserActivityResponse implements ApiRequestResponse {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
     data['status'] = status;
-    data['msg'] = msg;
+    data['msg'] = message;
     return data;
   }
 }

@@ -5,8 +5,8 @@ import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_p
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
+import '../../global/functions/helper.dart';
 import '../../global/widgets/error_dialog.dart';
-import '../../reusableConstantServices/notknown/helper.dart';
 import '../models/get_updated_laddder_status_request.dart';
 // import 'package:dozen_diamond/screens/addFunds.dart';
 import '../widgets/edit_recommended_dialog1.dart';
@@ -237,11 +237,7 @@ class _LadderTabState extends State<LadderTab> {
           ),
         );
       }
-      // await updateLadderData();
-      // setState(() {});
-    } catch (e) {
-      print(e);
-    }
+    } catch (e) {}
   }
 
   void refreshAfterDeleteLddr() {
