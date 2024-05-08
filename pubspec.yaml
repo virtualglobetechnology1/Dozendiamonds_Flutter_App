@@ -36,6 +36,7 @@ dependencies:
   intl: ^0.18.0
   firebase_core: 
   firebase_messaging: 
+  google_fonts:
   # intl: ^0.15.2
   font_awesome_flutter: ^10.1.0
   fl_chart: ^0.61.0
