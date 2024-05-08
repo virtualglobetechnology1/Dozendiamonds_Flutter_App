@@ -7,7 +7,6 @@ class InfoAlertDialog {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Container(
           width: double.infinity,
-          height: MediaQuery.sizeOf(context).height * 0.3,
           decoration: BoxDecoration(
             color: Color(0xFF15181F),
             borderRadius: BorderRadius.circular(10),
