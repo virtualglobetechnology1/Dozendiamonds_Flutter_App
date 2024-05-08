@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import 'package:flutter/material.dart';
@@ -19,11 +17,11 @@ class _ThemeScreenState extends State<ThemeScreen> {
   // int themeChanger = ThemeChanger[0];
   ThemeProvider? _themeProvider;
 
-
-  void initState(){
+  void initState() {
     super.initState();
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,16 +51,17 @@ class _ThemeScreenState extends State<ThemeScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text("Default", style: checkerFont),
-                         Consumer<ThemeProvider>(
-                           builder: (context,value,child) {
-                             return Radio<ThemeController>(value: ThemeController.Dark, groupValue: value.themeController, onChanged: (value) {
-                                 
-                                   _themeProvider?.themeController = value!;
-                                 
-                                 _themeProvider?.defaultTheme = false;
-                               });
-                           }
-                         ),
+                        Consumer<ThemeProvider>(
+                            builder: (context, value, child) {
+                          return Radio<ThemeController>(
+                              value: ThemeController.Dark,
+                              groupValue: value.themeController,
+                              onChanged: (value) {
+                                _themeProvider?.themeController = value!;
+
+                                _themeProvider?.defaultTheme = false;
+                              });
+                        }),
                         // Checkbox(
                         //     side: MaterialStateBorderSide.resolveWith(
                         //       (states) => BorderSide(
@@ -89,14 +88,16 @@ class _ThemeScreenState extends State<ThemeScreen> {
                       children: [
                         Text("Light", style: TextStyle(fontSize: 20)),
                         Consumer<ThemeProvider>(
-                          builder: (context,value,child) {
-                            return Radio<ThemeController>(value: ThemeController.Light, groupValue: value.themeController, onChanged: (value) {
-                                   _themeProvider?.themeController = value!;
-                                 
+                            builder: (context, value, child) {
+                          return Radio<ThemeController>(
+                              value: ThemeController.Light,
+                              groupValue: value.themeController,
+                              onChanged: (value) {
+                                _themeProvider?.themeController = value!;
+
                                 _themeProvider?.defaultTheme = true;
-                               });
-                          }
-                        ),
+                              });
+                        }),
                         // Checkbox(
                         //     side: MaterialStateBorderSide.resolveWith(
                         //       (states) => BorderSide(
