@@ -64,7 +64,6 @@ class _PositionsTabState extends State<PositionsTab> {
             ),
           );
         }
-        Navigator.pop(context);
       }
     }).catchError((err) {
       restApiErrorDialog(
