@@ -5,6 +5,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/trade_main_rest_api_service.dart';
 
+enum TradingOptions {
+  simulationTradingWithSimulatedPrices,
+  simulationTradingWithRealValues,
+  tradingWithRealCash,
+  paperCash
+}
+
 class TradeMainProvider extends ChangeNotifier {
   bool _isLoading = true;
   bool _togglePriceAboveTradeReturn = true;
@@ -28,64 +35,43 @@ class TradeMainProvider extends ChangeNotifier {
   bool get togglePriceAboveTradeReturn => _togglePriceAboveTradeReturn;
 
   late SharedPreferences _prefs;
-  static const String _keySimulationTradingValue = 'simulationTradingValue';
-  static const String _keySimulationTradingValueWithRealValue =
-      'simulationTradingValueWithRealValue';
-  static const String _keyRealMarketValue = 'realMarketValue';
+  static const String _keyTradingOptions = 'tradingOptions';
 
   TradeMainProvider() {
     _initPreferences();
   }
 
-  bool _simulationTradingValue = true;
-  bool? _simulationTradingValueWithRealValue;
-  bool? _realMarketValue;
+  TradingOptions _tradingOptions =
+      TradingOptions.simulationTradingWithSimulatedPrices;
+  // Declare SharedPreferences instance
 
-  bool get simulationTradingValue => _simulationTradingValue ?? false;
-  bool get simulationTradingValueWithRealValue =>
-      _simulationTradingValueWithRealValue ?? false;
-  bool get realMarketValue => _realMarketValue ?? false;
+  TradingOptions get tradingOptions => _tradingOptions;
+
+  Future<void> _saveTradingOptions() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    // Update the instance variable with the local variable
+    _prefs = prefs;
+  }
 
   Future<void> _initPreferences() async {
     _prefs = await SharedPreferences.getInstance();
-    _simulationTradingValue =
-        _prefs.getBool(_keySimulationTradingValue) ?? true;
-    _simulationTradingValueWithRealValue =
-        _prefs.getBool(_keySimulationTradingValueWithRealValue);
-    _realMarketValue = _prefs.getBool(_keyRealMarketValue);
+    await _saveTradingOptions(); // Await saving trading options
     notifyListeners();
   }
 
   Future<void> _savePreferences() async {
-    await _prefs.setBool(_keySimulationTradingValue, _simulationTradingValue);
-    await _prefs.setBool(_keySimulationTradingValueWithRealValue,
-        _simulationTradingValueWithRealValue!);
-    await _prefs.setBool(_keyRealMarketValue, _realMarketValue!);
+    await _prefs.setString(_keyTradingOptions, tradingOptions.toString());
   }
 
-  set simulationTradingValue(bool value) {
-    _simulationTradingValue = value;
-    _savePreferences();
-    notifyListeners();
-  }
-
-  set simulationTradingValueWithRealValue(bool value) {
-    _simulationTradingValueWithRealValue = value;
-    _savePreferences();
-    notifyListeners();
-  }
-
-  set realMarketValue(bool value) {
-    _realMarketValue = value;
+  set tradingOptions(TradingOptions value) {
+    _tradingOptions = value;
     _savePreferences();
     notifyListeners();
   }
 
   Future<void> getSingleActiveLadderStatus() async {
     await TradeMainRestApiService().isAnyLadderActive().then((res) => {
-          
-            singleActiveLadderStatus = res?.data?.anyLadderActive ?? false,
-          
+          singleActiveLadderStatus = res?.data?.anyLadderActive ?? false,
         });
   }
 
@@ -106,22 +92,16 @@ class TradeMainProvider extends ChangeNotifier {
   Future<void> fetchTradingStatusmode() async {
     final res = await SettingRestApiService().getTradingModeStatus();
     if (res.data!.tradingMode == "Simulation") {
-      _simulationTradingValue = true;
-      _simulationTradingValueWithRealValue = false;
-      _realMarketValue = false;
+      tradingOptions = TradingOptions.simulationTradingWithSimulatedPrices;
     } else if (res.data!.tradingMode == "PracticeMarket") {
-      _simulationTradingValueWithRealValue = true;
-      _simulationTradingValue = false;
-      _realMarketValue = false;
+      tradingOptions = TradingOptions.simulationTradingWithRealValues;
     } else {
-      _realMarketValue = true;
-      _simulationTradingValueWithRealValue = false;
-      _simulationTradingValue = false;
+      tradingOptions = TradingOptions.tradingWithRealCash;
     }
     _savePreferences();
     notifyListeners();
   }
-  
+
   void getActiveLadderTickers() {
     try {
       TradeMainRestApiService().activeLadderList().then((value) {
