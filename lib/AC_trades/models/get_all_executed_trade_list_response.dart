@@ -1,33 +1,32 @@
 import '../../global/models/api_request_response.dart';
 
 class GetAllExecutedTradeListResponse implements ApiRequestResponse {
-  List<Data>? data;
   bool? status;
-  String? msg;
+  String? message;
+  List<Data>? data;
 
-  GetAllExecutedTradeListResponse({this.data, this.status, this.msg});
-
+  GetAllExecutedTradeListResponse({this.status, this.message, this.data});
   @override
   GetAllExecutedTradeListResponse fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    message = json['message'];
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
         data!.add(new Data().fromJson(v));
       });
     }
-    status = json['status'];
-    msg = json['msg'];
     return this;
   }
 
   @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['message'] = this.message;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
-    data['status'] = this.status;
-    data['msg'] = this.msg;
     return data;
   }
 }
@@ -44,6 +43,11 @@ class Data implements ApiRequestResponse {
   int? tradeStatus;
   String? tradeRupeeAway;
   String? tradeTicketNum;
+  bool? isReplicatedTrade;
+  int? ladId;
+  Null orderId;
+  String? status;
+  String? securityCode;
   String? createdAt;
   String? updatedAt;
   String? stockCurrentPrice;
@@ -60,10 +64,14 @@ class Data implements ApiRequestResponse {
       this.tradeStatus,
       this.tradeRupeeAway,
       this.tradeTicketNum,
+      this.isReplicatedTrade,
+      this.ladId,
+      this.orderId,
+      this.status,
+      this.securityCode,
       this.createdAt,
       this.updatedAt,
       this.stockCurrentPrice});
-
   @override
   Data fromJson(Map<String, dynamic> json) {
     tradeId = json['trade_id'];
@@ -77,6 +85,11 @@ class Data implements ApiRequestResponse {
     tradeStatus = json['trade_status'];
     tradeRupeeAway = json['trade_rupee_away'];
     tradeTicketNum = json['trade_ticket_num'];
+    isReplicatedTrade = json['is_replicated_trade'];
+    ladId = json['lad_id'];
+    orderId = json['order_id'];
+    status = json['status'];
+    securityCode = json['security_code'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     stockCurrentPrice = json['stock_current_price'];
@@ -85,7 +98,7 @@ class Data implements ApiRequestResponse {
 
   @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
+    final Map<String, dynamic> data = new Map<String, dynamic>();
     data['trade_id'] = this.tradeId;
     data['trade_unit'] = this.tradeUnit;
     data['trade_stock_name'] = this.tradeStockName;
@@ -97,6 +110,11 @@ class Data implements ApiRequestResponse {
     data['trade_status'] = this.tradeStatus;
     data['trade_rupee_away'] = this.tradeRupeeAway;
     data['trade_ticket_num'] = this.tradeTicketNum;
+    data['is_replicated_trade'] = this.isReplicatedTrade;
+    data['lad_id'] = this.ladId;
+    data['order_id'] = this.orderId;
+    data['status'] = this.status;
+    data['security_code'] = this.securityCode;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     data['stock_current_price'] = this.stockCurrentPrice;
