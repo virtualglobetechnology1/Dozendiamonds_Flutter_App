@@ -16,7 +16,7 @@ class _LadderCsvConfirmDialogState extends State<LadderCsvConfirmDialog> {
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   @override

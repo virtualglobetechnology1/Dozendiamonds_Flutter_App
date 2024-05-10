@@ -1,51 +1,50 @@
 import '../../global/models/api_request_response.dart';
 
 class CreateLadderResponse implements ApiRequestResponse {
-  Data? data;
   bool? status;
-  String? msg;
+  String? message;
+  Success? success;
 
-  CreateLadderResponse({this.data, this.status, this.msg});
-
+  CreateLadderResponse({this.status, this.message, this.success});
   @override
   CreateLadderResponse fromJson(Map<String, dynamic> json) {
-    return CreateLadderResponse(
-      data: json['data'] != null ? Data().fromJson(json['data']) : null,
-      status: json['status'],
-      msg: json['msg'],
-    );
+    status = json['status'];
+    message = json['message'];
+    success = json['success'] != null
+        ? new Success().fromJson(json['success'])
+        : null;
+    return this;
   }
 
   @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    if (this.data != null) {
-      data['data'] = this.data!.toJson();
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['message'] = this.message;
+    if (this.success != null) {
+      data['success'] = this.success!.toJson();
     }
-    data['status'] = status;
-    data['msg'] = msg;
     return data;
   }
 }
 
-class Data implements ApiRequestResponse {
-  int? ladId;
+class Success implements ApiRequestResponse {
+  String? description;
+  String? suggestion;
 
-  Data({
-    this.ladId,
-  });
-
+  Success({this.description, this.suggestion});
   @override
-  Data fromJson(Map<String, dynamic> json) {
-    return Data(
-      ladId: json['lad_id'],
-    );
+  Success fromJson(Map<String, dynamic> json) {
+    description = json['description'];
+    suggestion = json['suggestion'];
+    return this;
   }
 
   @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['lad_id'] = ladId;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['description'] = this.description;
+    data['suggestion'] = this.suggestion;
     return data;
   }
 }
