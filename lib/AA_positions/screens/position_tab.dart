@@ -64,7 +64,6 @@ class _PositionsTabState extends State<PositionsTab> {
             ),
           );
         }
-        Navigator.pop(context);
       }
     }).catchError((err) {
       restApiErrorDialog(
@@ -251,7 +250,9 @@ class _PositionsTabState extends State<PositionsTab> {
                       ),
                       child:
                           Provider.of<TradeMainProvider>(context, listen: false)
-                                  .simulationTradingValue
+                                      .tradingOptions ==
+                                  TradingOptions
+                                      .simulationTradingWithSimulatedPrices
                               ? Text(
                                   "${position.currentPrice}\nSimulated price",
                                   style: const TextStyle(

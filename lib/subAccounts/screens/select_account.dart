@@ -3,7 +3,6 @@ import '../../subAccounts/widgets/add_account_dialog.dart';
 import '../../subAccounts/widgets/select_account_confirm_dialog.dart';
 import 'package:flutter/material.dart';
 
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 
 class SelectAccount extends StatefulWidget {

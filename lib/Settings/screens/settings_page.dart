@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/Settings/screens/switch_trade_options.dart';
 import 'package:dozen_diamond/Settings/screens/theme_screen.dart';
 import 'package:dozen_diamond/Settings/screens/trading_options_info.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
@@ -54,7 +53,7 @@ class _SettingPageState extends State<SettingPage> {
         Icons.arrow_forward_ios_rounded,
         color: Colors.white,
       ),
-      routes: const SwitchTradesOptions(),
+      routes: const ThemeScreen(),
       subtitle: "Select your Trading Options",
       title: "Trading Options",
     ),

@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

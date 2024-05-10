@@ -15,17 +15,13 @@ Widget showConfirmationDialog(
           child: const Text("Confirm"),
           onPressed: () {
             if (indexValue == 0) {
-              value.simulationTradingValue = false;
-              value.simulationTradingValueWithRealValue = false;
-              value.realMarketValue = true;
+              value.tradingOptions =
+                  TradingOptions.simulationTradingWithSimulatedPrices;
             } else if (indexValue == 1) {
-              value.simulationTradingValue = true;
-              value.simulationTradingValueWithRealValue = false;
-              value.realMarketValue = false;
+              value.tradingOptions =
+                  TradingOptions.simulationTradingWithRealValues;
             } else {
-              value.simulationTradingValue = false;
-              value.simulationTradingValueWithRealValue = true;
-              value.realMarketValue = false;
+              value.tradingOptions = TradingOptions.tradingWithRealCash;
             }
             Provider.of<TradeMainProvider>(context, listen: false)
                 .switchingTradeMode(indexValue);
@@ -61,9 +57,7 @@ Widget showWarningDialog(String message, BuildContext context) {
 
 Widget switchTarding() {
   return Consumer<TradeMainProvider>(builder: (context, value, child) {
-    if (value.realMarketValue == false &&
-        value.simulationTradingValue &&
-        value.simulationTradingValueWithRealValue) {
+    if (value.tradingOptions == null) {
       return Center(child: CircularProgressIndicator());
     } else {
       return Column(
@@ -79,14 +73,102 @@ Widget switchTarding() {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
-                          child: Text("Real Time Trading",
+                          child: Text(
+                              "Simulation Trading with Simulated Prices",
                               style: TextStyle(fontSize: 16)),
                         ),
                         Switch(
-                          value: value.realMarketValue ?? false,
+                          value: value.tradingOptions ==
+                                  TradingOptions
+                                      .simulationTradingWithSimulatedPrices
+                              ? true
+                              : false,
+                          onChanged: (value1) => {
+                            if (value1)
+                              {
+                                showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return showConfirmationDialog(
+                                        0,
+                                        "Simulation Trading with Simulated Prices",
+                                        context);
+                                  },
+                                ),
+                              }
+                            else
+                              {
+                                showDialog(
+                                    context: context,
+                                    builder: (context) {
+                                      return showWarningDialog(
+                                          "Simulation Trading with Simulated Prices",
+                                          context);
+                                    })
+                              },
+                          },
+                          activeColor: Colors.blue,
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 5,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text("Simulation Trading with Real Prices",
+                              style: TextStyle(fontSize: 16)),
+                        ),
+                        Switch(
+                          value: value.tradingOptions ==
+                                  TradingOptions.simulationTradingWithRealValues
+                              ? true
+                              : false,
+                          onChanged: (value1) => {
+                            if (value1)
+                              {
+                                showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return showConfirmationDialog(
+                                        1,
+                                        "Simulation Trading with Real Prices",
+                                        context);
+                                  },
+                                ),
+                              }
+                            else
+                              {
+                                showDialog(
+                                    context: context,
+                                    builder: (context) {
+                                      return showWarningDialog(
+                                          "Simulation Trading with Real Prices",
+                                          context);
+                                    })
+                              },
+                          },
+                          activeColor: Colors.blue,
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text("Paper Trading",
+                              style: TextStyle(fontSize: 16)),
+                        ),
+                        Switch(
+                          value: value.tradingOptions ==
+                                  TradingOptions.tradingWithRealCash
+                              ? true
+                              : false,
                           onChanged: (value1) => {
                             Fluttertoast.showToast(
-                                msg: "Real Market trading is currently locked")
+                                msg: "Paper trading is currently locked")
                             // if (value1)
                             //   {
                             //     showDialog(
@@ -115,77 +197,36 @@ Widget switchTarding() {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
-                          child: Text(
-                              "Simulation Trading with Simulated values",
+                          child: Text("Trading with real cash",
                               style: TextStyle(fontSize: 16)),
                         ),
                         Switch(
-                          value: value.simulationTradingValue ?? false,
+                          value:
+                              value.tradingOptions == TradingOptions.paperCash
+                                  ? true
+                                  : false,
                           onChanged: (value1) => {
-                            if (value1)
-                              {
-                                showDialog(
-                                  context: context,
-                                  builder: (context) {
-                                    return showConfirmationDialog(
-                                        1,
-                                        "Simulation Trading with Simulated Values",
-                                        context);
-                                  },
-                                ),
-                              }
-                            else
-                              {
-                                showDialog(
-                                    context: context,
-                                    builder: (context) {
-                                      return showWarningDialog(
-                                          "Simulation Trading with Simulated Values",
-                                          context);
-                                    })
-                              },
-                          },
-                          activeColor: Colors.blue,
-                        ),
-                      ],
-                    ),
-                    SizedBox(
-                      height: 5,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Text(
-                              "Simulation Trading with Real Time values",
-                              style: TextStyle(fontSize: 16)),
-                        ),
-                        Switch(
-                          value: value.simulationTradingValueWithRealValue ??
-                              false,
-                          onChanged: (value1) => {
-                            if (value1)
-                              {
-                                showDialog(
-                                  context: context,
-                                  builder: (context) {
-                                    return showConfirmationDialog(
-                                        2,
-                                        "Simulation Trading with Real Values",
-                                        context);
-                                  },
-                                ),
-                              }
-                            else
-                              {
-                                showDialog(
-                                    context: context,
-                                    builder: (context) {
-                                      return showWarningDialog(
-                                          "Simulation Trading with Real Values",
-                                          context);
-                                    })
-                              },
+                            Fluttertoast.showToast(
+                                msg: "Real Market trading is currently locked")
+                            // if (value1)
+                            //   {
+                            //     showDialog(
+                            //       context: context,
+                            //       builder: (context) {
+                            //         return showConfirmationDialog(
+                            //             0, "Real Time Trading");
+                            //       },
+                            //     ),
+                            //   }
+                            // else
+                            //   {
+                            //     showDialog(
+                            //         context: context,
+                            //         builder: (context) {
+                            //           return showWarningDialog(
+                            //               "Real Time Trading");
+                            //         })
+                            //   },
                           },
                           activeColor: Colors.blue,
                         ),

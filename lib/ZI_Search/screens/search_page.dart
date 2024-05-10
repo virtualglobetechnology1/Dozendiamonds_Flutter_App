@@ -455,7 +455,20 @@ class _SearchPageState extends State<SearchPage> {
       await appBarProvider!.fetchUserAccountDetails();
       _socketProviderWithoutListener!.updateSelectedStock(index, false);
     }).catchError((err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      if (err.runtimeType == HttpApiException &&
+          err.errorCode == 400 &&
+          err.errorTitle ==
+              "Funds are allocated to the ladders associated with the requested stock.") {
+        restApiErrorDialog(context,
+            error: HttpApiException(
+                errorCode: 400,
+                errorSuggestion:
+                    "Deallocate funds from the associated ladders to remove the stock.",
+                errorTitle: ""),
+            apiState: _apiStateProvider!);
+      } else {
+        restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      }
     });
   }
 
@@ -495,6 +508,21 @@ class _SearchPageState extends State<SearchPage> {
                 );
               });
         }
+      }
+    }).catchError((err) {
+      if (err.runtimeType == HttpApiException &&
+          err.errorCode == 400 &&
+          err.errorTitle ==
+              "Funds are allocated to the ladders associated with the requested stock.") {
+        restApiErrorDialog(context,
+            error: HttpApiException(
+                errorCode: 400,
+                errorSuggestion:
+                    "Deallocate funds from the associated ladders to remove the stock.",
+                errorTitle: ""),
+            apiState: _apiStateProvider!);
+      } else {
+        restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
       }
     });
   }
