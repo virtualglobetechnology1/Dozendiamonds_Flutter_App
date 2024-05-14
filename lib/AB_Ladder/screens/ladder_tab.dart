@@ -157,7 +157,7 @@ class _LadderTabState extends State<LadderTab> {
                                 Navigator.pop(context);
                                 await _ladderProvider!.fetchAllLadder();
                                 await _tradeMainProvider!
-                                    .getSingleActiveLadderStatus();
+                                    .getTradeMenuButtonsVisibilityStatus();
                               } on HttpApiException catch (err) {
                                 Navigator.pop(context);
                                 restApiErrorDialog(
@@ -201,7 +201,7 @@ class _LadderTabState extends State<LadderTab> {
                   ladReinvestProfit: ladderInfo.reinvestProfit),
             );
             await _ladderProvider!.fetchAllLadder();
-            await _tradeMainProvider!.getSingleActiveLadderStatus();
+            await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
           } on HttpApiException catch (err) {
             restApiErrorDialog(
               context,

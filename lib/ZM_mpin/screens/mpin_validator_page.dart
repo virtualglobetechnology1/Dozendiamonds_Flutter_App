@@ -67,7 +67,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
 
   Future<void> callInitialApi() async {
     try {
-      await _tradeMainProvider!.fetchTradingStatus();
+      await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
       await _tradeMainProvider!.initialGetLadderData();
       await _tradeMainProvider!.getActiveLadderTickers();
       await _ladderProvider!.fetchAllLadder();
