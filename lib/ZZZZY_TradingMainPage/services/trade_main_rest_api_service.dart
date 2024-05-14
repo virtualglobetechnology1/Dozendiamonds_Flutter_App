@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_trade_menu_button_visibility_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/inactive_all_ladder_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/is_any_ladder_active_response.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
@@ -169,6 +170,28 @@ class TradeMainRestApiService {
       });
       if (httpStatusChecker(response)) {
         return InActiveAllLadderResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<GetTradeMenuButtonVisibilityResponse>
+      getTradeMenuButtonVisibility() async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await _getUserID;
+      var url = Uri.parse('$baseUrl$userId/check-csv-status');
+      var response = await http.get(url, headers: {
+        "content-type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return GetTradeMenuButtonVisibilityResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }
