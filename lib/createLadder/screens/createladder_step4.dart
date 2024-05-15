@@ -196,7 +196,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
       await _ladderProvider!.fetchAllLadder();
       await _activityProvider!.fetchActivities();
       await _tradeMainProvider!.initialGetLadderData();
-      await _tradeMainProvider!.getSingleActiveLadderStatus();
+      await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
     } on HttpApiException catch (err) {
       throw err;
     }

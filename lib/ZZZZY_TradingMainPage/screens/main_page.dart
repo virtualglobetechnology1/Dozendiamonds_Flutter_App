@@ -147,9 +147,10 @@ class _MainPageState extends State<MainPage>
 
   Future<void> callInitialApi() async {
     try {
-      await _tradeMainProvider!.getSingleActiveLadderStatus();
+      await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+      // await _tradeMainProvider!.getSingleActiveLadderStatus();
       await _tradeMainProvider!.getActiveLadderTickers();
-      await _tradeMainProvider!.fetchTradingStatus();
+      // await _tradeMainProvider!.fetchTradingStatus();
       bool ladderLoaded =
           await _tradeMainProvider!.initialGetLadderData().then((value) {
         _apiStateProvider!.resetApiRetry();
@@ -734,7 +735,8 @@ class _MainPageState extends State<MainPage>
                         ),
                       )
                           .then((res) async {
-                        await _tradeMainProvider!.fetchTradingStatus();
+                        await _tradeMainProvider!
+                            .getTradeMenuButtonsVisibilityStatus();
                         await refreshDataAtSimulation();
                       }).catchError((err) {
                         restApiErrorDialog(
@@ -783,7 +785,8 @@ class _MainPageState extends State<MainPage>
                                       ),
                                     )
                                         .then((res) {
-                                      _tradeMainProvider!.fetchTradingStatus();
+                                      _tradeMainProvider!
+                                          .getTradeMenuButtonsVisibilityStatus();
                                       refreshDataAtSimulation();
                                     });
                                   },
@@ -807,7 +810,7 @@ class _MainPageState extends State<MainPage>
                                       onPressed: () {
                                         activateAllLadderDialog(context, false);
                                         _tradeMainProvider!
-                                            .fetchTradingStatus();
+                                            .getTradeMenuButtonsVisibilityStatus();
                                       },
                                       child: Text(
                                         "Activate All the Ladders",
@@ -1076,37 +1079,57 @@ class _MainPageState extends State<MainPage>
       case 0:
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
-            return positionCsvDialog(value.defaultTheme);
+            return _tradeMainProvider?.isAbleToSendCsv.position ?? false
+                ? positionCsvDialog(value.defaultTheme)
+                : SizedBox(
+                    height: 40,
+                  );
           });
         }
       case 1:
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
-            return ladderCsvDialog(value.defaultTheme);
+            return _tradeMainProvider?.isAbleToSendCsv.ladder ?? false
+                ? ladderCsvDialog(value.defaultTheme)
+                : SizedBox(
+                    height: 40,
+                  );
           });
         }
       case 2:
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
-            return tradeCsvDialog(value.defaultTheme);
+            return _tradeMainProvider?.isAbleToSendCsv.trade ?? false
+                ? tradeCsvDialog(value.defaultTheme)
+                : SizedBox(height: 40);
           });
         }
       case 3:
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
-            return orderCsvDialog(value.defaultTheme);
+            return _tradeMainProvider?.isAbleToSendCsv.openOrder ?? false
+                ? orderCsvDialog(value.defaultTheme)
+                : SizedBox(
+                    height: 40,
+                  );
           });
         }
       case 4:
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
-            return activityDownloadCsvDialog(value.defaultTheme);
+            return _tradeMainProvider?.isAbleToSendCsv.activity ?? false
+                ? activityDownloadCsvDialog(value.defaultTheme)
+                : SizedBox(
+                    height: 40,
+                  );
           });
         }
       default:
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
-            return ladderCsvDialog(value.defaultTheme);
+            return _tradeMainProvider?.isAbleToSendCsv.ladder ?? false
+                ? ladderCsvDialog(value.defaultTheme)
+                : SizedBox();
           });
         }
     }
@@ -1144,7 +1167,9 @@ class _MainPageState extends State<MainPage>
                     backgroundColor: MaterialStatePropertyAll(Colors.green)),
                 onPressed: () {
                   activateAllLadderDialog(context, false);
-                  _tradeMainProvider!.fetchTradingStatus().catchError((err) {});
+                  _tradeMainProvider!
+                      .getTradeMenuButtonsVisibilityStatus()
+                      .catchError((err) {});
                 },
                 child: Text("Activate All the Ladders",
                     style: TextStyle(fontSize: 12)));
@@ -1260,7 +1285,7 @@ class _MainPageState extends State<MainPage>
                                               activateAllLadderDialog(
                                                   context, false);
                                               _tradeMainProvider!
-                                                  .fetchTradingStatus();
+                                                  .getTradeMenuButtonsVisibilityStatus();
                                             },
                                             child: Text(
                                               "Activate All the Ladders",

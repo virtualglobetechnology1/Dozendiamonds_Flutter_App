@@ -2,6 +2,7 @@ import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/active_ladder_list_response.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_trade_menu_button_visibility_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_current_trading_status_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/is_any_ladder_active_response.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
@@ -32,6 +33,14 @@ class TradeMainProvider extends ChangeNotifier {
   int _tabBarIndex = 0;
   bool _singleLadderExist = false;
 
+  IsAbleToSendCsv _isAbleToSendCsv = IsAbleToSendCsv(
+    position: false,
+    trade: false,
+    ladder: false,
+    openOrder: false,
+    activity: false,
+  );
+
   int get tabBarIndex => _tabBarIndex;
   List<String> get activeLadderTickers => _activeLadderTickers;
   String get selectedTickerForSimulation => _selectedTickerForSimulation;
@@ -40,6 +49,8 @@ class TradeMainProvider extends ChangeNotifier {
   bool get isStartTrading => _isStartTrading;
   bool get togglePriceAboveTradeReturn => _togglePriceAboveTradeReturn;
   bool get singleLadderExist => _singleLadderExist;
+
+  IsAbleToSendCsv get isAbleToSendCsv => _isAbleToSendCsv;
 
   late SharedPreferences _prefs;
   static const String _keyTradingOptions = 'tradingOptions';
@@ -111,18 +122,19 @@ class TradeMainProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> fetchTradingStatusmode() async {
-    final res = await SettingRestApiService().getTradingModeStatus();
-    if (res.data!.tradingMode == "Simulation") {
-      tradingOptions = TradingOptions.simulationTradingWithSimulatedPrices;
-    } else if (res.data!.tradingMode == "PracticeMarket") {
-      tradingOptions = TradingOptions.simulationTradingWithRealValues;
-    } else {
-      tradingOptions = TradingOptions.tradingWithRealCash;
-    }
-    _savePreferences();
-    notifyListeners();
-  }
+  // convert it into one api
+  // Future<void> fetchTradingStatusmode() async {
+  //   final res = await SettingRestApiService().getTradingModeStatus();
+  //   if (res.data!.tradingMode == "Simulation") {
+  //     tradingOptions = TradingOptions.simulationTradingWithSimulatedPrices;
+  //   } else if (res.data!.tradingMode == "PracticeMarket") {
+  //     tradingOptions = TradingOptions.simulationTradingWithRealValues;
+  //   } else {
+  //     tradingOptions = TradingOptions.tradingWithRealCash;
+  //   }
+  //   _savePreferences();
+  //   notifyListeners();
+  // }
 
   Future<bool> getActiveLadderTickers() async {
     try {
@@ -147,17 +159,18 @@ class TradeMainProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> getSingleActiveLadderStatus() async {
-    try {
-      IsAnyLadderActiveResponse? res =
-          await TradeMainRestApiService().isAnyLadderActive();
-      _singleActiveLadderStatus = res?.data?.anyLadderActive ?? false;
-      notifyListeners();
-      return true;
-    } catch (e) {
-      throw e;
-    }
-  }
+  //put it into one single api
+  // Future<bool> getSingleActiveLadderStatus() async {
+  //   try {
+  //     IsAnyLadderActiveResponse? res =
+  //         await TradeMainRestApiService().isAnyLadderActive();
+  //     _singleActiveLadderStatus = res?.data?.anyLadderActive ?? false;
+  //     notifyListeners();
+  //     return true;
+  //   } catch (e) {
+  //     throw e;
+  //   }
+  // }
 
   set updateSelectedTickerForSimulation(String? newTicker) {
     _selectedTickerForSimulation = newTicker ?? _activeLadderTickers[0];
@@ -166,6 +179,11 @@ class TradeMainProvider extends ChangeNotifier {
 
   void toggleExpandWidget() {
     _expandWidget = !_expandWidget;
+    notifyListeners();
+  }
+
+  set updateIsAbleToSendCsv(IsAbleToSendCsv isAbleToSendCsvBunch) {
+    _isAbleToSendCsv = isAbleToSendCsvBunch;
     notifyListeners();
   }
 
@@ -194,21 +212,45 @@ class TradeMainProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> fetchTradingStatus() async {
+  Future<void> getTradeMenuButtonsVisibilityStatus() async {
     try {
-      GetCurrentTradingStatusResponse? res =
-          await TradeMainRestApiService().getTradingStatus();
-      if (res?.status == true) {
-        updateTradingStatus = res?.data?.regTradingStatus;
-        updateSimulationVisibility = res?.data?.regTradingStatus ?? true;
-      } else {
-        updateTradingStatus = res?.data?.regTradingStatus;
-        updateSimulationVisibility = res?.data?.regTradingStatus ?? false;
+      GetTradeMenuButtonVisibilityResponse? res =
+          await TradeMainRestApiService().getTradeMenuButtonVisibility();
+      if (res.status == true) {
+        updateTradingStatus = res.data?.isStartTradingOn ?? false;
+        _singleActiveLadderStatus = res.data?.anyLadderActive ?? false;
+        updateSimulationVisibility = res.data?.isStartTradingOn ?? false;
+        _isAbleToSendCsv = res.data!.isAbleToSendCsv!;
+
+        if (res.data!.currentTradingStatus == "Simulation") {
+          tradingOptions = TradingOptions.simulationTradingWithSimulatedPrices;
+        } else if (res.data!.currentTradingStatus == "PracticeMarket") {
+          tradingOptions = TradingOptions.simulationTradingWithRealValues;
+        } else {
+          tradingOptions = TradingOptions.tradingWithRealCash;
+        }
+        notifyListeners();
       }
+      _savePreferences();
       notifyListeners();
-      return true;
-    } catch (e) {
-      throw e;
-    }
+    } catch (e) {}
   }
+
+  // Future<bool> fetchTradingStatus() async {
+  //   try {
+  //     GetCurrentTradingStatusResponse? res =
+  //         await TradeMainRestApiService().getTradingStatus();
+  //     if (res?.status == true) {
+  //       updateTradingStatus = res?.data?.regTradingStatus;
+  //       updateSimulationVisibility = false;
+  //     } else {
+  //       updateTradingStatus = res?.data?.regTradingStatus;
+  //       updateSimulationVisibility = res?.data?.regTradingStatus ?? false;
+  //     }
+  //     notifyListeners();
+  //     return true;
+  //   } catch (e) {
+  //     throw e;
+  //   }
+  // }
 }
