@@ -396,8 +396,6 @@ class _LadderTabState extends State<LadderTab> {
                                 .toString(),
                             minimumPriceForUpdateLadder:
                                 modifyLadderInfo.minimumPrice,
-                            updateLadder: true,
-                            editLadder: true,
                             newLadder: false,
                             updateLadderList: refreshAfterDeleteLddr,
                             ladStatus:

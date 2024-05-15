@@ -1,16 +1,20 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class LadderDetailsResponse implements ApiRequestResponse {
-  String? msg;
   bool? status;
+  String? message;
+  Success? success;
   LaddersDetail? laddersDetail;
 
-  LadderDetailsResponse({this.msg, this.status, this.laddersDetail});
-
+  LadderDetailsResponse(
+      {this.status, this.message, this.success, this.laddersDetail});
   @override
   LadderDetailsResponse fromJson(Map<String, dynamic> json) {
-    msg = json['msg'];
     status = json['status'];
+    message = json['message'];
+    success = json['success'] != null
+        ? new Success().fromJson(json['success'])
+        : null;
     laddersDetail = json['data'] != null
         ? new LaddersDetail().fromJson(json['data'])
         : null;
@@ -20,11 +24,35 @@ class LadderDetailsResponse implements ApiRequestResponse {
   @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['msg'] = this.msg;
     data['status'] = this.status;
+    data['message'] = this.message;
+    if (this.success != null) {
+      data['success'] = this.success!.toJson();
+    }
     if (this.laddersDetail != null) {
       data['data'] = this.laddersDetail!.toJson();
     }
+    return data;
+  }
+}
+
+class Success implements ApiRequestResponse {
+  String? description;
+  String? suggestion;
+
+  Success({this.description, this.suggestion});
+  @override
+  Success fromJson(Map<String, dynamic> json) {
+    description = json['description'];
+    suggestion = json['suggestion'];
+    return this;
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['description'] = this.description;
+    data['suggestion'] = this.suggestion;
     return data;
   }
 }
@@ -41,19 +69,17 @@ class LaddersDetail implements ApiRequestResponse {
   String? ladCashInitialAllocated;
   String? ladStepSize;
 
-  LaddersDetail({
-    this.ladLadderName,
-    this.ladStockName,
-    this.ladInitialBuyQuantity,
-    this.ladInitialPurchasePrice,
-    this.ladTargetPrice,
-    this.ladDefaultBuySellQuantity,
-    this.ladMinimumPrice,
-    this.ladStatus,
-    this.ladCashInitialAllocated,
-    this.ladStepSize,
-  });
-
+  LaddersDetail(
+      {this.ladLadderName,
+      this.ladStockName,
+      this.ladInitialBuyQuantity,
+      this.ladInitialPurchasePrice,
+      this.ladTargetPrice,
+      this.ladDefaultBuySellQuantity,
+      this.ladMinimumPrice,
+      this.ladStatus,
+      this.ladCashInitialAllocated,
+      this.ladStepSize});
   @override
   LaddersDetail fromJson(Map<String, dynamic> json) {
     ladLadderName = json['lad_ladder_name'];

@@ -203,7 +203,6 @@ class _CreateLadder4State extends State<CreateLadder4> {
   }
 
   Widget nextCreateLadderBtn() {
-    print(_stateProvider!.cashAllocated.toString());
     return ElevatedButton(
         onPressed: () {
           showDialog(
@@ -220,8 +219,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                     double.parse(_stateProvider!.cashAllocated.toString()),
                 isMarketOrder: true,
                 minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
-                updateLadder: true,
-                editLadder: false,
+                setDefaultBuySellQty: _stateProvider!.buySellQty,
                 newLadder: true,
                 symSecurityCode:
                     _stateProvider!.currentStockParameters.symSecurityCode,

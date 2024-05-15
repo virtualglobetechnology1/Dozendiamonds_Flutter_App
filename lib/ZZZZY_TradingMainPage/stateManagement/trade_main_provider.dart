@@ -56,7 +56,6 @@ class TradeMainProvider extends ChangeNotifier {
 
   Future<void> _saveTradingOptions() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    // Update the instance variable with the local variable
     _prefs = prefs;
   }
 

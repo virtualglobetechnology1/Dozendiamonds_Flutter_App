@@ -503,7 +503,6 @@ class CreateLadderProvider extends ChangeNotifier {
   void addListOfStocksAndLadders(
       List<StockLadderNameModel> stockAndLaddersBunch) {
     _stockAndLadderList = stockAndLaddersBunch;
-    print('test ${_stockAndLadderList.isEmpty}');
     notifyListeners();
   }
 
