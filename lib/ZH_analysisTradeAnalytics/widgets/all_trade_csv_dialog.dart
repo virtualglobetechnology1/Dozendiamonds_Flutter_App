@@ -1,3 +1,6 @@
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
+import 'package:provider/provider.dart';
+
 import '../../ZH_analysisTradeAnalytics/models/all_trade_analytics_csv_request.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -15,6 +18,15 @@ class AllTradeCsvDialog extends StatefulWidget {
 }
 
 class _AllTradeCsvDialogState extends State<AllTradeCsvDialog> {
+  ApiStateProvider? _apiStateProvider;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -52,6 +64,9 @@ class _AllTradeCsvDialogState extends State<AllTradeCsvDialog> {
                           stockName: widget.stockName, month: widget.duration))
                       .then((value) {
                     Fluttertoast.showToast(msg: value!.msg!);
+                  }).catchError((err) {
+                    restApiErrorDialog(context,
+                        error: err, apiState: _apiStateProvider!);
                   });
                 },
                 child: Text('OK', style: TextStyle(fontSize: 18)),

@@ -1,4 +1,6 @@
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
@@ -29,6 +31,7 @@ class _AnalysisUnsettledClosestBuyState
   unsettledBuyModel.AnalyticsUnsettledClosestBuyTableResponse? unsettledBuy;
   String? _selectedStock;
   String? warningMessage = "";
+  ApiStateProvider? _apiStateProvider;
 
   List<SortToggleButton> unsettledBuyTableTitle = [
     SortToggleButton(0, '#', true, true),
@@ -42,7 +45,7 @@ class _AnalysisUnsettledClosestBuyState
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
-
+    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     getUnsettledBuysData();
     // getSelectedStockList();
   }
@@ -56,7 +59,11 @@ class _AnalysisUnsettledClosestBuyState
       if (value!.status!) {
         unsettledBuy = value;
         _updateState();
-      } else {}
+      } else {
+        warningMessage = "No records available";
+      }
+    }).catchError((err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     });
   }
 
