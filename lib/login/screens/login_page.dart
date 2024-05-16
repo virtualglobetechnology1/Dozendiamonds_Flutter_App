@@ -397,7 +397,7 @@ class _LoginPageState extends State<LoginPage> {
                                             buttonText: widget.forgotMpin
                                                 ? 'Continue'
                                                 : 'LOGIN',
-                                            switchIndex: 2,
+                                            bottomNavigatonIndex: 2,
                                           ),
                                         ),
                                         if (!widget.forgotMpin) ...[

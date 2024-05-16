@@ -203,12 +203,12 @@ class _CreateLadder4State extends State<CreateLadder4> {
   }
 
   Widget nextCreateLadderBtn() {
-    print(_stateProvider!.cashAllocated.toString());
     return ElevatedButton(
         onPressed: () {
           showDialog(
             context: context,
             builder: (context) {
+              print("Gajjar ${_stateProvider!.stepSize}");
               return EditRecommendedDialog(
                 symSecurityId: _stateProvider!.stockSymSecurityId,
                 stockName: _stateProvider!.stockSymSecurityId,
@@ -220,8 +220,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                     double.parse(_stateProvider!.cashAllocated.toString()),
                 isMarketOrder: true,
                 minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
-                updateLadder: true,
-                editLadder: false,
+                setDefaultBuySellQty: _stateProvider!.buySellQty,
                 newLadder: true,
                 symSecurityCode:
                     _stateProvider!.currentStockParameters.symSecurityCode,
@@ -245,7 +244,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   builder: (context) => BottomNavigationbar(
                     enableBackButton: false,
                     enableMenuButton: true,
-                    switchIndex: 2,
+                    bottomNavigatonIndex: 2,
                     goToIndex: 1,
                   ),
                 ));

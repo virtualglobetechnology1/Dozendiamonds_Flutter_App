@@ -4,11 +4,11 @@ import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../global/constants/custom_colors_light.dart';
 
 class LoginButton extends StatelessWidget {
-  final int? switchIndex;
+  final int? bottomNavigatonIndex;
   const LoginButton({
     Key? key,
     required this.buttonText,
-    required this.switchIndex,
+    required this.bottomNavigatonIndex,
     this.fun,
   }) : super(key: key);
 
@@ -38,7 +38,7 @@ class LoginButton extends StatelessWidget {
               context,
               MaterialPageRoute(
                 builder: (context) => const BottomNavigationbar(
-                  switchIndex: 2,
+                  bottomNavigatonIndex: 2,
                 ),
               ),
             );

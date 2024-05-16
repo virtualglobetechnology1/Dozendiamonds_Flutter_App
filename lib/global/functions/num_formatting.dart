@@ -22,7 +22,8 @@ String intToUnits(int units) {
 
 String numToComma(dynamic price) {
   String formattedPrice =
-      NumberFormat.currency(locale: 'HI', symbol: ' ').format(price);
+      NumberFormat.currency(locale: 'HI', symbol: ' ', decimalDigits: 2)
+          .format(price);
 
   // Remove decimal point and trailing zeros after the decimal point
   formattedPrice = formattedPrice.replaceAll(RegExp(r"(\.0+)?"), "");

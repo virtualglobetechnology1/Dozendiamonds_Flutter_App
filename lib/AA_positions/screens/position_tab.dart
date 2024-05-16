@@ -179,21 +179,18 @@ class _PositionsTabState extends State<PositionsTab> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            if (getAllPositionResponse?.status == true &&
-                                getAllPositionResponse?.data != []) ...[
-                              Text(
-                                "${position.posStockName}",
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.white,
-                                  // fontWeight: FontWeight.bold,
-                                ),
+                            Text(
+                              "${position.posStockName}",
+                              style: const TextStyle(
+                                fontSize: 16,
+                                color: Colors.white,
+                                // fontWeight: FontWeight.bold,
                               ),
-                            ]
+                            ),
                           ],
                         ),
                         SizedBox(
-                          height: 10,
+                          height: 5,
                         ),
                         Text(
                           "Quantity: ${position.posTotalBuyQty} UNITS",

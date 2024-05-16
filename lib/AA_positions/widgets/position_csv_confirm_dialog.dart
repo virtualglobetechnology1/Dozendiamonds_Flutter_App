@@ -54,7 +54,7 @@ class _PositionCsvConfirmDialogState extends State<PositionCsvConfirmDialog> {
                       .userPositonDownloadCsv()
                       .then((value) {
                     Navigator.pop(context);
-                    Fluttertoast.showToast(msg: value!.msg!);
+                    Fluttertoast.showToast(msg: value!.message!);
                   }).catchError((err) {
                     Navigator.pop(context);
                     restApiErrorDialog(

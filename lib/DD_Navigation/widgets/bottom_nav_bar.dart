@@ -13,7 +13,7 @@ import '../../global/constants/constants.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 
 class BottomNavigationbar extends StatefulWidget {
-  final int? switchIndex;
+  final int? bottomNavigatonIndex;
 
   final bool enableBackButton;
   final bool enableMenuButton;
@@ -23,7 +23,7 @@ class BottomNavigationbar extends StatefulWidget {
   final String selectedTicker;
   const BottomNavigationbar({
     super.key,
-    this.switchIndex,
+    this.bottomNavigatonIndex,
     this.enableBackButton = false,
     this.enableMenuButton = true,
     this.goToIndex = 0,
@@ -72,8 +72,8 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
   @override
   void initState() {
     super.initState();
-    if (widget.switchIndex != null) {
-      _onItemTapped(widget.switchIndex!);
+    if (widget.bottomNavigatonIndex != null) {
+      _onItemTapped(widget.bottomNavigatonIndex!);
     }
   }
 

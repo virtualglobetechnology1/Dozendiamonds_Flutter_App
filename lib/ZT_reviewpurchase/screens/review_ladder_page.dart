@@ -950,8 +950,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                                                 reviewStockList[index]
                                                     .ladMarketOrder,
                                             minimumPriceForUpdateLadder: 0,
-                                            updateLadder: true,
-                                            editLadder: false,
+                                            // editLadder: false,
                                             newLadder: true,
                                           );
                                         } else {
@@ -976,17 +975,16 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                                                   reviewStockList[index]
                                                       .ladInitialPurchasePrice,
                                               minimumPriceForUpdateLadder:
-                                                  double.parse(reviewStockList[index]
-                                                      .ladMinimumPrice!),
-                                              updateLadder: true,
-                                              editLadder: true,
+                                                  double.parse(
+                                                      reviewStockList[index]
+                                                          .ladMinimumPrice!),
+                                              // editLadder: true,
                                               updateLadderList: () {},
                                               ladStatus: reviewStockList[index]
                                                   .ladStatus,
                                               ladderId:
                                                   reviewStockList[index].ladId,
-                                              isMarketOrder:
-                                                  reviewStockList[index].ladMarketOrder,
+                                              isMarketOrder: reviewStockList[index].ladMarketOrder,
                                               ladderName: reviewStockList[index].ladLadderName);
                                         }
                                       }).then((value) {
@@ -1121,7 +1119,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                                   builder: (context) => BottomNavigationbar(
                                     enableBackButton: false,
                                     enableMenuButton: true,
-                                    switchIndex: 3,
+                                    bottomNavigatonIndex: 3,
                                     goToIndex: 1,
                                   ),
                                 ));

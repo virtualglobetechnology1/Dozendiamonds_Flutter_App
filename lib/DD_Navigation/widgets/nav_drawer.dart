@@ -117,7 +117,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       //     return BottomNavigationbar(
                       //       enableBackButton: false,
                       //       enableMenuButton: true,
-                      //       switchIndex: 0,
+                      //       bottomNavigatonIndex: 0,
                       //     );
                       //   },
                       // ));
@@ -245,7 +245,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                           return BottomNavigationbar(
                             enableBackButton: false,
                             enableMenuButton: true,
-                            switchIndex: 2,
+                            bottomNavigatonIndex: 2,
                             goToIndex: 1,
                           );
                         },
@@ -270,11 +270,14 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   child: ListTile(
                     onTap: () {
                       Navigator.of(context).pop();
-                      Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) {
-                          return SelectAnalysisType();
-                        },
-                      ));
+                      Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(builder: (context) {
+                        return BottomNavigationbar(
+                          enableBackButton: false,
+                          enableMenuButton: true,
+                          bottomNavigatonIndex: 3,
+                        );
+                      }));
                     },
                     leading: Image.asset(
                       "lib/global/assets/icons/data-analytics-icon.png",

@@ -7,13 +7,11 @@ class BuySellProvider with ChangeNotifier {
   double firstBuyingTrade = 0.0;
 
   void updateBuySells(int buyQty, int sellQty) {
-    print("updating buy and sell $buyQty and sell $sellQty");
     buy = buyQty;
     sell = sellQty;
   }
 
   void updatePurchaseCost(double diffBuySellSum) {
-    print("updating diffBuySellSum: $diffBuySellSum");
     diff = diffBuySellSum;
   }
 

@@ -1,8 +1,9 @@
+import 'package:dozen_diamond/AB_Ladder/constants/ladder_data.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 
-import '../../AB_ladder/constants/ladder_data.dart';
+import '../../global/functions/num_formatting.dart';
 import '../models/create_ladder_request.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,6 +15,7 @@ import '../models/delete_ladder_request.dart';
 import '../../AB_ladder/models/ladder_list_model.dart';
 import '../../AB_ladder/widgets/line_chart_sample4.dart';
 import '../../AB_ladder/widgets/stockladder1.dart';
+import '../models/get_updated_laddder_status_request.dart';
 import '../models/update_ladder_request.dart';
 import '../models/update_ladder_response.dart';
 import '../services/ladder_rest_api_service.dart';
@@ -33,7 +35,7 @@ class EditRecommendedDialog extends StatefulWidget {
   final String stockName;
   final String? initialPurchasePrice;
   final String currentStockPrice;
-  final bool updateLadder;
+
   final double minimumPriceForUpdateLadder;
   final String symSecurityId;
   final double allocatedCash;
@@ -41,7 +43,6 @@ class EditRecommendedDialog extends StatefulWidget {
   final int? ladderId;
   final String? ladStatus;
   final String? ladderName;
-  final bool? editLadder;
   final bool? isMarketOrder;
   final int? setDefaultBuySellQty;
   final bool? newLadder;
@@ -56,14 +57,12 @@ class EditRecommendedDialog extends StatefulWidget {
     required this.allocatedCash,
     required this.stockName,
     this.stepSize,
-    this.updateLadder = false,
     this.minimumPriceForUpdateLadder = 0.0,
     this.updateLadderList,
     this.ladderId,
     this.ladStatus,
     this.ladderName,
     required this.symSecurityId,
-    required this.editLadder,
     this.isMarketOrder = false,
     this.setDefaultBuySellQty,
     this.newLadder = true,
@@ -81,27 +80,26 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   final iBQTEditingContoller = TextEditingController();
   final minimumPriceEditingContoller = TextEditingController();
   final targetPriceEditingController = TextEditingController();
-  final maxPurchaseCostEditingContoller = TextEditingController();
+  final maxPurchaseCashGainEditingContoller = TextEditingController();
   final initialPurchasePriceController = TextEditingController();
   final defaultBuySellQtyController = TextEditingController();
   bool? marketOrder;
   var defaultBuySellQty = 0;
   var _initialBuyQty = 0;
   var minimumPrice = 0.0;
-  var _maxPurchaseCost = 0.0;
+  var _maxPurchaseCashGain = 0.0;
   var _avgPrice = 0.0;
   var _stepSize = 0.0;
-  var _noOfStocksAfterFirstPurchase = 0;
-  var _cashForLadder = 0.0;
-  var _initialPurchaseCost = 0.0;
+  var _noOfStocksBoughtAfterFirstPurchase = 0;
+  var _cashGainAfterInitialPurchase = 0.0;
+  var _initialPurchaseCashGain = 0.0;
   var k = 0.0;
-  var _defaultBuySellQuantityAdjustmentDone = false;
+
   String? targetPriceErrorText;
   String? minimumPriceErrorText;
   String? initPurchPriceErrorText;
   String? defaultBuySellQtyErrorText;
 
-  //stockLadder1 variables
   final List<double> _ladderLinesValueAboveCP = [];
   final List<double> _ladderLinesValueBelowCP = [];
   final List<String> _stoocksBoughtSoldQtyAboveCp = [];
@@ -118,42 +116,35 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   void initState() {
     super.initState();
     _apiStateProvider = Provider.of(context, listen: false);
+    assignInitialValuesToVariables();
+  }
+
+  void assignInitialValuesToVariables() {
     targetPriceEditingController.text = widget.tE;
+
     initialPurchasePriceController.text =
         widget.initialPurchasePrice ?? widget.currentStockPrice;
-    minimumPriceEditingContoller.text = 0.toString();
+
     marketOrder = widget.isMarketOrder ?? true;
-    double iPP;
-    if (widget.initialPurchasePrice != null) {
-      iPP = double.tryParse(widget.initialPurchasePrice!) ?? 0.0;
-    } else {
-      iPP = 0.0;
-    }
+
+    double iPP = double.tryParse(widget.initialPurchasePrice ?? "0.0") ?? 0.0;
+
     final cP = double.tryParse(widget.currentStockPrice) ?? 0.0;
-    if (widget.updateLadder) {
-      _defaultBuySellQuantityAdjustmentDone = true;
-      minimumPriceEditingContoller.text =
-          widget.minimumPriceForUpdateLadder.toStringAsFixed(0);
-    }
-    setState(() {
-      _firstPurchasePrice = widget.initialPurchasePrice != null ? iPP : cP;
-      final targetPrice = double.tryParse(widget.tE) ?? 0.0;
-      k = targetPrice / _firstPurchasePrice;
-      _initialBuyQty = ((widget.allocatedCash / _firstPurchasePrice) *
-              ((2 * k - 2) / (2 * k - 1)))
-          .floor();
-      defaultBuySellQty =
-          widget.setDefaultBuySellQty ?? (_initialBuyQty / 10).floor();
-      defaultBuySellQtyController.text = defaultBuySellQty.toString();
-      if (defaultBuySellQty < 5) {
-        defaultBuySellQty = 5;
-      }
-      if (widget.updateLadder) {
-        _updateLadder(true);
-      } else {
-        calculate();
-      }
-    });
+
+    minimumPrice = widget.minimumPriceForUpdateLadder;
+    minimumPriceEditingContoller.text = minimumPrice.toStringAsFixed(0);
+
+    _firstPurchasePrice = widget.initialPurchasePrice != null ? iPP : cP;
+    final targetPrice = double.tryParse(widget.tE) ?? 0.0;
+    k = targetPrice / _firstPurchasePrice;
+    _initialBuyQty = ((widget.allocatedCash / _firstPurchasePrice) *
+            ((2 * k - 2) / (2 * k - 1)))
+        .floor();
+    defaultBuySellQty =
+        widget.setDefaultBuySellQty ?? (_initialBuyQty / 40).floor();
+    defaultBuySellQtyController.text = defaultBuySellQty.toString();
+
+    _updateLadder(true);
   }
 
   void updateCpCellSrollFunction(VoidCallback fun) {
@@ -232,7 +223,6 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   }
 
   void calculate([bool updateLadder = false]) {
-    // final targetPrice = double.tryParse(widget.tE.trim()) ?? 0.0;updateLadder
     final targetPrice =
         double.tryParse(targetPriceEditingController.text) ?? 0.0;
     k = targetPrice / _firstPurchasePrice;
@@ -240,7 +230,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             ((2 * k - 2) / (2 * k - 1)))
         .floor();
     if (!updateLadder) {
-      defaultBuySellQty = (_initialBuyQty / 10).floor();
+      defaultBuySellQty = (_initialBuyQty / 40).floor();
     }
     _noOfStepsAbovePurchasePrice = (_initialBuyQty / defaultBuySellQty).floor();
     _buySellQty = (_initialBuyQty / _noOfStepsAbovePurchasePrice).floor();
@@ -249,19 +239,24 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     _noOfStepsBelowPurchasePrice =
         ((_firstPurchasePrice - minimumPrice) / _stepSize).floor();
     _avgPrice = (_firstPurchasePrice + minimumPrice) / 2;
-    _noOfStocksAfterFirstPurchase =
+    _noOfStocksBoughtAfterFirstPurchase =
         _noOfStepsBelowPurchasePrice * defaultBuySellQty;
-    _cashForLadder = _noOfStocksAfterFirstPurchase * _avgPrice;
-    _initialPurchaseCost = _firstPurchasePrice * _initialBuyQty;
-    _maxPurchaseCost = _initialPurchaseCost + _cashForLadder;
-    maxPurchaseCostEditingContoller.text = _maxPurchaseCost.toStringAsFixed(2);
+    _cashGainAfterInitialPurchase =
+        _noOfStocksBoughtAfterFirstPurchase * _avgPrice;
+    _initialPurchaseCashGain = _firstPurchasePrice * _initialBuyQty;
+    _maxPurchaseCashGain =
+        _initialPurchaseCashGain + _cashGainAfterInitialPurchase;
+    maxPurchaseCashGainEditingContoller.text =
+        _maxPurchaseCashGain.toStringAsFixed(2);
+    print(
+        "Tp: $targetPrice, IBP: $_firstPurchasePrice, IBQ: $_initialBuyQty, Stepsize: $_stepSize");
   }
 
   // void adjustQuantity() {
   //   final adjustInitialBuyQuantity =
-  //       _initialBuyQty * widget.allocatedCash / _maxPurchaseCost;
+  //       _initialBuyQty * widget.allocatedCash / _maxPurchaseCashGain;
   //   final adjustBuySellQuantity =
-  //       defaultBuySellQty * widget.allocatedCash / _maxPurchaseCost;
+  //       defaultBuySellQty * widget.allocatedCash / _maxPurchaseCashGain;
   //   iBQTEditingContoller.text = adjustInitialBuyQuantity.floor().toString();
   //   _initialBuyQty = adjustInitialBuyQuantity.floor();
   //   defaultBuySellQty = adjustBuySellQuantity.floor();
@@ -292,6 +287,16 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
 
   void deleteLadder() async {
     try {
+      if (widget.ladStatus == "ACTIVE") {
+        await LadderRestApiService().getUpdatedLadderStatus(
+          GetUpdatedLadderStatusRequest(
+              ladLadderName: widget.ladderName,
+              ladId: widget.ladderId,
+              ladStatus: "INACTIVE",
+              ladStockName: widget.stockName,
+              ladReinvestProfit: false),
+        );
+      }
       String? res =
           await LadderRestApiService().deleteLadder(DeleteLadderRequest(
         ladId: widget.ladderId,
@@ -320,11 +325,12 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
           ladTargetPrice: targetPriceEditingController.text,
           ladStockName: widget.stockName,
           ladAvailableCash: widget.allocatedCash.toStringAsFixed(3),
-          ladMaxPurchaseCashGain: _maxPurchaseCost.toStringAsFixed(3),
+          ladMaxPurchaseCashGain: _maxPurchaseCashGain.toStringAsFixed(3),
           ladStocksBoughtAfterInitalPurchase: defaultBuySellQty,
-          ladCashNeeded: _cashForLadder.toStringAsFixed(3),
-          ladCashGainForNewStock: _cashForLadder.toStringAsFixed(3),
-          ladCashGainForAllStock: _maxPurchaseCost.toStringAsFixed(3),
+          ladCashNeeded: _cashGainAfterInitialPurchase.toStringAsFixed(3),
+          ladCashGainForNewStock:
+              _cashGainAfterInitialPurchase.toStringAsFixed(3),
+          ladCashGainForAllStock: _maxPurchaseCashGain.toStringAsFixed(3),
           ladStepSize: _stepSize.toStringAsFixed(3),
           ladId: widget.ladderId,
           ladLadderName: widget.ladderName,
@@ -354,16 +360,19 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             ladInitialBuyQuantity: _initialBuyQty,
             ladInitialPurchasePrice: _firstPurchasePrice,
             ladMinimumPrice: minimumPrice,
-            ladTargetPrice: (double.tryParse(widget.tE) ?? 0.0),
+            ladTargetPrice:
+                (double.tryParse(targetPriceEditingController.text) ?? 0.0),
             ladStockName: widget.symSecurityId,
             ladAvailableCash: widget.allocatedCash,
-            ladMaxPurchaseCashGain: _maxPurchaseCost,
-            ladStocksBoughtAfterInitalPurchase: _noOfStocksAfterFirstPurchase,
-            ladCashNeeded: _cashForLadder,
-            ladCashGainForNewStock:
-                double.tryParse(_cashForLadder.toStringAsFixed(2)) ?? 0.0,
-            ladCashGainForAllStock: _maxPurchaseCost,
-            ladCashGainForInitialPurchase: _initialPurchaseCost,
+            ladMaxPurchaseCashGain: _maxPurchaseCashGain,
+            ladStocksBoughtAfterInitalPurchase:
+                _noOfStocksBoughtAfterFirstPurchase,
+            ladCashNeeded: _cashGainAfterInitialPurchase,
+            ladCashGainForNewStock: double.tryParse(
+                    _cashGainAfterInitialPurchase.toStringAsFixed(2)) ??
+                0.0,
+            ladCashGainForAllStock: _maxPurchaseCashGain,
+            ladCashGainForInitialPurchase: _initialPurchaseCashGain,
             ladStepSize: _stepSize,
             ladMarketOrder: marketOrder,
             securityCode: widget.symSecurityCode),
@@ -474,7 +483,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontWeight: FontWeight.bold,
-            color: Colors.white70,
+            color: Colors.white,
             fontSize: 16,
           ),
         ),
@@ -534,7 +543,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontWeight: FontWeight.bold,
-            color: Colors.white70,
+            color: Colors.white,
             fontSize: 16,
           ),
         ),
@@ -602,7 +611,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             // textAlign: TextAlign.center,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             ),
           ),
@@ -610,34 +619,13 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(3),
-            border: Border.all(color: Colors.white70),
+            border: Border.all(color: Colors.white),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // InkWell(
-              //   onTap: () {
-              //     setState(() {
-              //       defaultBuySellQty--;
-              //       defaultBuySellQtyController.text =
-              //           defaultBuySellQty.toString();
-              //     });
-              //   },
-              //   child: const Padding(
-              //     padding: EdgeInsets.fromLTRB(5, 5, 5, 4),
-              //     child: Icon(
-              //       Icons.remove,
-              //       color: Colors.white,
-              //       size: 22,
-              //     ),
-              //   ),
-              // ),
               Container(
-                // height: 30,
-                // width: 100,
                 constraints: BoxConstraints(maxWidth: 100),
-                // padding: const EdgeInsets.fromLTRB(5, 5, 5, 4),
-
                 child: TextFormField(
                   controller: defaultBuySellQtyController,
                   keyboardType: TextInputType.number,
@@ -690,23 +678,6 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                       isDense: true),
                 ),
               ),
-              // InkWell(
-              //   onTap: () {
-              //     setState(() {
-              //       defaultBuySellQty++;
-              //       defaultBuySellQtyController.text =
-              //           defaultBuySellQty.toString();
-              //     });
-              //   },
-              //   child: const Padding(
-              //     padding: EdgeInsets.fromLTRB(5, 5, 5, 4),
-              //     child: Icon(
-              //       Icons.add,
-              //       color: Colors.white,
-              //       size: 22,
-              //     ),
-              //   ),
-              // ),
             ],
           ),
         ),
@@ -754,7 +725,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             "$title1/$title2",
             style: const TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             ),
           ),
@@ -762,10 +733,10 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         Flexible(
           flex: 1,
           child: Text(
-            "$val1/$val2",
+            "${numToComma(double.tryParse(val1 ?? "0.0"))}/${numToComma(double.tryParse(val2 ?? "0.0"))}",
             style: const TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             ),
           ),
@@ -845,7 +816,6 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
               Expanded(
                 child: const Text(
                   'Req Review',
-                  // textAlign: TextAlign.center,
                   style: TextStyle(color: Color(0xFF0099CC)),
                 ),
               ),
@@ -1024,7 +994,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       children: [
         Flexible(
           child: Text(
-            "Price: ${widget.currentStockPrice}",
+            "Price: ${numToComma(double.tryParse(widget.currentStockPrice))}",
             style: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.bold,
@@ -1126,27 +1096,25 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             if (p0.isEmpty) {
               targetPriceEditingController.text = widget.currentStockPrice;
             } else if (double.parse(p0) >
-                double.parse(widget.currentStockPrice) * 10) {
+                double.parse(widget.currentStockPrice) * 50) {
               targetPriceEditingController.text =
-                  (double.tryParse(widget.currentStockPrice)! * 10).toString();
+                  (double.tryParse(widget.currentStockPrice)! * 50).toString();
               targetPriceErrorText = null;
             } else if (double.parse(p0) <
                 double.parse(widget.currentStockPrice)) {
               targetPriceEditingController.text = widget.currentStockPrice;
               targetPriceErrorText = null;
             }
-            setState(() {
-              widget.tE;
-            });
+            _updateState();
           },
           tEC: targetPriceEditingController,
           onChange: (p0) {
             if (p0.isEmpty) {
               targetPriceErrorText = "Please enter valid Target price";
             } else if (double.parse(p0) >
-                double.parse(widget.currentStockPrice) * 10) {
+                double.parse(widget.currentStockPrice) * 50) {
               targetPriceErrorText =
-                  "* The target price should be no more than 10 times the current stock price.";
+                  "* The target price should be no more than 50 times the current stock price.";
             } else if (double.parse(p0) <
                 double.parse(widget.currentStockPrice)) {
               targetPriceErrorText =
@@ -1155,10 +1123,10 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
               targetPriceErrorText = null;
               calculate(true);
             }
-            setState(() {});
+            _updateState();
           },
           minVal: double.parse(widget.currentStockPrice),
-          maxVal: double.parse(widget.currentStockPrice) * 10),
+          maxVal: double.parse(widget.currentStockPrice) * 50),
       const SizedBox(
         height: 5,
       ),
@@ -1173,46 +1141,67 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     ];
   }
 
-  List<Widget> initialPurchasePriceWidget() {
-    return [
-      generatedRowWithTextFeild(
-          title: "Initial purchase price",
-          hint: "0",
-          onSubmit: (p0) {
-            if (double.parse(p0) > double.parse(widget.currentStockPrice)) {
-              initialPurchasePriceController.text = widget.currentStockPrice;
-              initPurchPriceErrorText = null;
-              _firstPurchasePrice = double.tryParse(widget.currentStockPrice)!;
-              calculate(true);
-            }
-            setState(() {});
-          },
-          tEC: initialPurchasePriceController,
-          onChange: (p0) {
-            if (p0.isEmpty) {
-              initPurchPriceErrorText = "Please enter valid value";
-            } else if (double.parse(p0) >
-                double.parse(widget.currentStockPrice)) {
-              initPurchPriceErrorText =
-                  "* Initial purchase price should be less than current price.";
-            } else {
-              initPurchPriceErrorText = null;
-              _firstPurchasePrice = double.tryParse(p0) ?? _firstPurchasePrice;
-              calculate(true);
-            }
-            _updateState();
-          },
-          maxVal: double.parse(widget.currentStockPrice),
-          readOnly: marketOrder),
-      if (initPurchPriceErrorText != null)
-        Container(
-          margin: EdgeInsets.symmetric(horizontal: 10),
-          child: Text(
-            initPurchPriceErrorText!,
-            style: TextStyle(color: Colors.yellow),
-          ),
-        )
-    ];
+  Widget initialPurchasePriceWidget() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        const Text("Initial purchase price",
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+              fontSize: 16,
+            )),
+        Text(
+            "${numToComma(double.tryParse(initialPurchasePriceController.text))}",
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+              fontSize: 16,
+            )),
+      ],
+    );
+    // return [
+
+    //   generatedRowWithTextFeild(
+    //       title: "Initial purchase price",
+    //       hint: "0",
+    //       onSubmit: (p0) {
+    //         if (double.parse(p0) > double.parse(widget.currentStockPrice)) {
+    //           initialPurchasePriceController.text = widget.currentStockPrice;
+    //           initPurchPriceErrorText = null;
+    //           _firstPurchasePrice = double.tryParse(widget.currentStockPrice)!;
+    //           calculate(true);
+    //         }
+    //         setState(() {});
+    //       },
+    //       tEC: initialPurchasePriceController,
+    //       onChange: (p0) {
+    //         if (p0.isEmpty) {
+    //           initPurchPriceErrorText = "Please enter valid value";
+    //         } else if (double.parse(p0) >
+    //             double.parse(widget.currentStockPrice)) {
+    //           initPurchPriceErrorText =
+    //               "* Initial purchase price should be less than current price.";
+    //         } else {
+    //           initPurchPriceErrorText = null;
+    //           _firstPurchasePrice = double.tryParse(p0) ?? _firstPurchasePrice;
+    //           calculate(true);
+    //         }
+    //         _updateState();
+    //       },
+    //       maxVal: double.parse(widget.currentStockPrice),
+    //       readOnly: marketOrder),
+    //   if (initPurchPriceErrorText != null)
+    //     Container(
+    //       margin: EdgeInsets.symmetric(horizontal: 10),
+    //       child: Text(
+    //         initPurchPriceErrorText!,
+    //         style: TextStyle(color: Colors.yellow),
+    //       ),
+    //     )
+    // ];
   }
 
   Widget marketOrderCheckBox() {
@@ -1224,7 +1213,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontWeight: FontWeight.bold,
-            color: Colors.white70,
+            color: Colors.white,
             fontSize: 16,
           ),
         ),
@@ -1252,14 +1241,14 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             )),
-        Text(_initialBuyQty.toStringAsFixed(0),
+        Text("${intToUnits(_initialBuyQty)}",
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             )),
       ],
@@ -1273,21 +1262,6 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
           Expanded(
             child: generatedRowWithPlusMinusContainer("Default Buy/Sell Qty"),
           ),
-          if (!_defaultBuySellQuantityAdjustmentDone)
-            Padding(
-              padding: const EdgeInsets.only(left: 8.0),
-              child: InkWell(
-                onTap: () {
-                  setState(() {
-                    _defaultBuySellQuantityAdjustmentDone = true;
-                  });
-                },
-                child: const Icon(
-                  Icons.done,
-                  color: Colors.lightGreenAccent,
-                ),
-              ),
-            )
         ],
       ),
       const SizedBox(
@@ -1309,11 +1283,10 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         title: "Minimum Price",
         hint: "0",
         onSubmit: (p0) {
-          setState(() {
-            final minPrice =
-                double.tryParse(minimumPriceEditingContoller.text) ?? 0.0;
-            minimumPrice = (minPrice);
-          });
+          final minPrice =
+              double.tryParse(minimumPriceEditingContoller.text) ?? 0.0;
+          minimumPrice = minPrice;
+          _updateState();
         },
         tEC: minimumPriceEditingContoller,
         onChange: (p0) {
@@ -1339,14 +1312,14 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             )),
-        Text(widget.stepSize?.toStringAsFixed(2) ?? "0",
+        Text("${double.tryParse(_stepSize.toStringAsFixed(2))}",
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             )),
       ],
@@ -1361,7 +1334,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             "Trades(Buys/Sells)",
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             ),
           ),
@@ -1387,13 +1360,13 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             "Total stocks bought after Initial Purchase",
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             ),
           ),
         ),
         Text(
-          "$defaultBuySellQty",
+          "${intToUnits(_noOfStocksBoughtAfterFirstPurchase)}",
           style: const TextStyle(
             color: Colors.cyanAccent,
             fontWeight: FontWeight.bold,
@@ -1412,7 +1385,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             "Purchase Cost",
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             ),
           ),
@@ -1439,7 +1412,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             "Cost/Stock for new stock",
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             ),
           ),
@@ -1469,7 +1442,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             "Cost/Stock for all stock",
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             ),
           ),
@@ -1501,10 +1474,10 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
 
   Widget initPurrCostCashForLadder() {
     return generateRowWithText(
-        "Init. Purr. Cost",
+        "Init. Purr. Cash Gain",
         "Cash For Ladder",
-        (_initialPurchaseCost).toStringAsFixed(2),
-        _cashForLadder.toStringAsFixed(2));
+        (_initialPurchaseCashGain).toStringAsFixed(2),
+        _cashGainAfterInitialPurchase.toStringAsFixed(2));
   }
 
   Widget allocatedCashWidget() {
@@ -1515,14 +1488,15 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             )),
-        Text("${widget.allocatedCash}",
+        Text(
+            "${numToComma(double.tryParse(widget.allocatedCash.toStringAsFixed(2)) ?? 0)}",
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             )),
       ],
@@ -1533,19 +1507,18 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text("Max. Purchase Cost",
+        const Text("Max. Purchase Cash Gain",
             textAlign: TextAlign.center,
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             )),
-        Text(
-            "${_maxPurchaseCost = double.tryParse(maxPurchaseCostEditingContoller.text) ?? 0.0}",
+        Text("${numToComma(_maxPurchaseCashGain)}",
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: Colors.white,
               fontSize: 16,
             )),
       ],
@@ -1558,11 +1531,9 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       const SizedBox(
         height: 5,
       ),
-      ...initialPurchasePriceWidget(),
-      const SizedBox(
-        height: 5,
-      ),
-      marketOrderCheckBox(),
+      initialPurchasePriceWidget(),
+      // ...initialPurchasePriceWidget(),
+      // marketOrderCheckBox(),
       const SizedBox(
         height: 10,
       ),
@@ -1638,20 +1609,6 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         ),
         actionsAlignment: MainAxisAlignment.center,
         backgroundColor: const Color(0xFF15181F),
-        actions: [
-          Column(
-            children: [
-              Row(
-                children: [
-                  updateLadderBtn(),
-                  requestReviewBtn(),
-                  saveLadderBtn(),
-                ],
-              ),
-              if (!widget.newLadder!) deleteLadderBtn()
-            ],
-          )
-        ],
         title: ladderTitleWidget(),
         content: StatefulBuilder(
           builder: (BuildContext context,
@@ -1689,6 +1646,20 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             );
           },
         ),
+        actions: [
+          Column(
+            children: [
+              Row(
+                children: [
+                  updateLadderBtn(),
+                  requestReviewBtn(),
+                  saveLadderBtn(),
+                ],
+              ),
+              if (!widget.newLadder!) deleteLadderBtn()
+            ],
+          )
+        ],
       ),
     );
   }

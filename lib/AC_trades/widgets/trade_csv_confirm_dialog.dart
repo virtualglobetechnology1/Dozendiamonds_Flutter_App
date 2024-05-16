@@ -53,7 +53,7 @@ class _TradeCsvConfirmDialogState extends State<TradeCsvConfirmDialog> {
                 onPressed: () async {
                   TradesRestApiService().userTradeDownloadCsv().then((value) {
                     Navigator.pop(context);
-                    Fluttertoast.showToast(msg: value!.msg!);
+                    Fluttertoast.showToast(msg: value!.message!);
                   }).catchError((err) {
                     Navigator.pop(context);
                     restApiErrorDialog(

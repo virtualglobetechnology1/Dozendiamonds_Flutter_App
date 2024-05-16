@@ -17,7 +17,6 @@ import '../models/delete_ladder_request.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../services/ladder_rest_api_service.dart';
 
-// ignore: must_be_immutable
 class LadderTab extends StatefulWidget {
   LadderTab(
       {super.key,
@@ -27,9 +26,9 @@ class LadderTab extends StatefulWidget {
       this.selectedTicker});
 
   final bool initiallyExpanded;
-  List ladderlist;
-  Function ladderDataRequest;
-  String? selectedTicker;
+  final List ladderlist;
+  final Function ladderDataRequest;
+  final String? selectedTicker;
 
   @override
   State<LadderTab> createState() => _LadderTabState();
@@ -224,7 +223,7 @@ class _LadderTabState extends State<LadderTab> {
         builder: (context) => BottomNavigationbar(
           enableBackButton: false,
           enableMenuButton: true,
-          switchIndex: 2,
+          bottomNavigatonIndex: 2,
           goToIndex: 1,
         ),
       ));
@@ -246,7 +245,7 @@ class _LadderTabState extends State<LadderTab> {
         builder: (context) => BottomNavigationbar(
           enableBackButton: false,
           enableMenuButton: true,
-          switchIndex: 2,
+          bottomNavigatonIndex: 2,
           goToIndex: 1,
         ),
       ));
@@ -396,8 +395,6 @@ class _LadderTabState extends State<LadderTab> {
                                 .toString(),
                             minimumPriceForUpdateLadder:
                                 modifyLadderInfo.minimumPrice,
-                            updateLadder: true,
-                            editLadder: true,
                             newLadder: false,
                             updateLadderList: refreshAfterDeleteLddr,
                             ladStatus:

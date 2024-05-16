@@ -154,7 +154,7 @@ class _WithdrawalOptionDialogBoxState extends State<WithdrawalOptionDialogBox> {
                                 //       MaterialPageRoute(
                                 //         builder: (context) =>
                                 //             const BottomNavigationbar(
-                                //           switchIndex: 1,
+                                //           bottomNavigatonIndex: 1,
                                 //         ),
                                 //       ),
                                 //     );

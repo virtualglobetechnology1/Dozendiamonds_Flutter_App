@@ -2,6 +2,7 @@ import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
+import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 
@@ -48,6 +49,7 @@ class _SearchPageState extends State<SearchPage> {
   bool isLoading = false;
   SocketProvider? _socketProvider;
   SocketProvider? _socketProviderWithoutListener;
+  CreateLadderProvider? _createLadderProvider;
   ApiStateProvider? _apiStateProvider;
   FocusNode _searchBarFocus = FocusNode();
   final textEditingController = TextEditingController();
@@ -64,6 +66,26 @@ class _SearchPageState extends State<SearchPage> {
     "Top losers"
   ];
   final List<SectorWiseStockListModel> sectorWiseStockList = [];
+
+  @override
+  void initState() {
+    super.initState();
+    getSelectedStockList().then((value) {
+      searchingStocKByName(currentPage);
+    });
+    appBarProvider = Provider.of(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
+    _createLadderProvider = Provider.of(context, listen: false);
+    _themeProvider = Provider.of(context, listen: false);
+    _sectorWiseStock();
+    Future.delayed(Duration.zero).then((value) async {
+      await showDialog(
+        context: context,
+        builder: (ctx) => filterDialogbox(),
+      );
+    });
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -76,37 +98,22 @@ class _SearchPageState extends State<SearchPage> {
     return Provider.of<SocketProvider>(context, listen: listen);
   }
 
-  @override
-  void initState() {
-    super.initState();
-    getSelectedStockList().then((value) {
-      searchingStocKByName(currentPage);
-    });
-    appBarProvider = Provider.of(context, listen: false);
-    _apiStateProvider = Provider.of(context, listen: false);
-    _themeProvider = Provider.of(context, listen: false);
-    _sectorWiseStock();
-    Future.delayed(Duration.zero).then((value) async {
-      await showDialog(
-        context: context,
-        builder: (ctx) => filterDialogbox(),
-      );
-    });
-  }
-
   void _updateState() {
     if (mounted) {
       setState(() {});
     }
   }
 
-  void _resetCreationStockList() {
-    SearchRestApiService().resetCreationStockList().then((value) {
+  void _resetCreationStockList() async {
+    try {
+      await SearchRestApiService().resetCreationStockList();
+
+      await _createLadderProvider!.getUserStockAndLadder();
       Navigator.of(context).push(
           MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
-    }).catchError((err) {
+    } on HttpApiException catch (err) {
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
-    });
+    }
   }
 
   Future<void> _sectorWiseStock() async {
@@ -332,7 +339,7 @@ class _SearchPageState extends State<SearchPage> {
                                               await Navigator.of(context).push(
                                                 MaterialPageRoute(
                                                   builder: (_) {
-                                                    currentPage = 1;
+                                                    currentPage = 0;
                                                     isLoading = true;
                                                     return e.route;
                                                   },

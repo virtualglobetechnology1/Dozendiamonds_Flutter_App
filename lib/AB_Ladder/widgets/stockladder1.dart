@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/functions/num_formatting.dart';
 import 'package:flutter/material.dart';
 
 class StockLadder1 extends StatefulWidget {
@@ -46,6 +47,7 @@ class StockLadder1 extends StatefulWidget {
 }
 
 class _StockLadder1State extends State<StockLadder1> {
+  ScrollController _ladderScrollbar = ScrollController();
   final dataKey = GlobalKey();
   @override
   void initState() {
@@ -70,7 +72,7 @@ class _StockLadder1State extends State<StockLadder1> {
         border: Border.all(color: Colors.white, width: 0.5),
       ),
       child: Text(
-        "Current Price: ${widget.currentStockPrice}",
+        "Current Price: ${numToComma(widget.currentStockPrice)}",
         textAlign: TextAlign.center,
         style: const TextStyle(
           color: Colors.white,
@@ -98,7 +100,7 @@ class _StockLadder1State extends State<StockLadder1> {
   }
 
   Widget rowElements(String text1, String text2, String text3,
-      {bool currentPriceCell = false, Key? key}) {
+      {bool currentPriceCell = false, Key? key, bool formatToComma = false}) {
     return IntrinsicHeight(
       key: key,
       child: Row(children: [
@@ -114,7 +116,7 @@ class _StockLadder1State extends State<StockLadder1> {
               border: Border.all(color: Colors.white, width: 0.5),
             ),
             child: Text(
-              text1,
+              formatToComma ? intToUnits(int.tryParse(text1) ?? 0) : text1,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: currentPriceCell ? Colors.white : Colors.greenAccent,
@@ -134,7 +136,7 @@ class _StockLadder1State extends State<StockLadder1> {
               border: Border.all(color: Colors.white, width: 0.5),
             ),
             child: Text(
-              text2,
+              formatToComma ? intToUnits(int.tryParse(text2) ?? 0) : text2,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: currentPriceCell ? Colors.white : Colors.greenAccent,
@@ -154,7 +156,7 @@ class _StockLadder1State extends State<StockLadder1> {
               border: Border.all(color: Colors.white, width: 0.5),
             ),
             child: Text(
-              text3,
+              formatToComma ? numToComma(double.tryParse(text3) ?? 0.0) : text3,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: currentPriceCell ? Colors.white : Colors.greenAccent,
@@ -178,6 +180,7 @@ class _StockLadder1State extends State<StockLadder1> {
         LimitedBox(
           maxHeight: MediaQuery.of(context).size.height * 0.25,
           child: RawScrollbar(
+            controller: _ladderScrollbar,
             thumbColor: Colors.white70,
             thickness: 5,
             radius: const Radius.circular(20),
@@ -185,40 +188,45 @@ class _StockLadder1State extends State<StockLadder1> {
             child: Padding(
               padding: const EdgeInsets.only(right: 10.0),
               child: SingleChildScrollView(
+                  controller: _ladderScrollbar,
                   child: Column(
-                children: [
-                  if (widget.ladderLinesValueAboveCP.isEmpty &&
-                      widget.ladderLinesValueBelowCP.isEmpty)
-                    emptyCell()
-                  else ...[
-                    for (var i = 0;
-                        i < widget.ladderLinesValueAboveCP.length;
-                        i++) ...[
-                      rowElements(
-                        widget.stocksHeldAboveCP[i].toString(),
-                        widget.stoocksBoughtSoldQtyAboveCp[i].toString(),
-                        widget.ladderLinesValueAboveCP[i].toStringAsFixed(2),
-                        key: widget.ladderLinesValueAboveCP.length < 3
-                            ? i == widget.ladderLinesValueAboveCP.length - 1
-                                ? dataKey
-                                : null
-                            : i == widget.ladderLinesValueAboveCP.length - 4
-                                ? dataKey
-                                : null,
-                      ),
-                      if (i == widget.ladderLinesValueAboveCP.length - 2)
-                        currentPriceCell()
+                    children: [
+                      if (widget.ladderLinesValueAboveCP.isEmpty &&
+                          widget.ladderLinesValueBelowCP.isEmpty)
+                        emptyCell()
+                      else ...[
+                        for (var i = 0;
+                            i < widget.ladderLinesValueAboveCP.length;
+                            i++) ...[
+                          rowElements(
+                            widget.stocksHeldAboveCP[i].toString(),
+                            widget.stoocksBoughtSoldQtyAboveCp[i].toString(),
+                            widget.ladderLinesValueAboveCP[i]
+                                .toStringAsFixed(2),
+                            key: widget.ladderLinesValueAboveCP.length < 3
+                                ? i == widget.ladderLinesValueAboveCP.length - 1
+                                    ? dataKey
+                                    : null
+                                : i == widget.ladderLinesValueAboveCP.length - 4
+                                    ? dataKey
+                                    : null,
+                            formatToComma: true,
+                          ),
+                          if (i == widget.ladderLinesValueAboveCP.length - 2)
+                            currentPriceCell()
+                        ],
+                        for (var i = 0;
+                            i < widget.ladderLinesValueBelowCP.length;
+                            i++)
+                          rowElements(
+                              widget.stocksHeldBelowCP[i].toString(),
+                              widget.stoocksBoughtSoldQtyBelowCp[i].toString(),
+                              widget.ladderLinesValueBelowCP[i]
+                                  .toStringAsFixed(2),
+                              formatToComma: true)
+                      ]
                     ],
-                    for (var i = 0;
-                        i < widget.ladderLinesValueBelowCP.length;
-                        i++)
-                      rowElements(
-                          widget.stocksHeldBelowCP[i].toString(),
-                          widget.stoocksBoughtSoldQtyBelowCp[i].toString(),
-                          widget.ladderLinesValueBelowCP[i].toStringAsFixed(2))
-                  ]
-                ],
-              )),
+                  )),
             ),
           ),
         ),
