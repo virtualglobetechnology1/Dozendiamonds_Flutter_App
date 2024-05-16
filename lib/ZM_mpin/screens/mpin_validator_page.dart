@@ -34,51 +34,51 @@ class MpinValidatorPage extends StatefulWidget {
 class _MpinValidatorPageState extends State<MpinValidatorPage> {
   SocketManager socketManager = SocketManager();
   FocusNode pinFocusNode = FocusNode();
-  LadderProvider? _ladderProvider;
-  OrderProvider? _orderProvider;
-  ActivityProvider? _activityProvider;
-  PositionProvider? _positionProvider;
-  TradesProvider? _tradesProvider;
+  // LadderProvider? _ladderProvider;
+  // OrderProvider? _orderProvider;
+  // ActivityProvider? _activityProvider;
+  // PositionProvider? _positionProvider;
+  // TradesProvider? _tradesProvider;
   final textEditingController = TextEditingController();
-  TradeMainProvider? _tradeMainProvider;
+  // TradeMainProvider? _tradeMainProvider;
   ApiStateProvider? _apiStateProvider;
   bool _isObscure = true;
 
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of(context, listen: false);
-    _tradeMainProvider = Provider.of(context, listen: false);
-    _ladderProvider = Provider.of(context, listen: false);
-    _orderProvider = Provider.of(context, listen: false);
-    _positionProvider = Provider.of(context, listen: false);
-    _activityProvider = Provider.of(context, listen: false);
-    _tradesProvider = Provider.of(context, listen: false);
-    socketManager.initializeSocket().then((value) {
-      Provider.of<StockPriceListener>(context, listen: false)
-          .updateSocketConnection = socketManager.socket;
-    });
-    _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      FocusScope.of(context).requestFocus(pinFocusNode);
-    });
-    callInitialApi();
+    // _apiStateProvider = Provider.of(context, listen: false);
+    // _tradeMainProvider = Provider.of(context, listen: false);
+    // _ladderProvider = Provider.of(context, listen: false);
+    // _orderProvider = Provider.of(context, listen: false);
+    // _positionProvider = Provider.of(context, listen: false);
+    // _activityProvider = Provider.of(context, listen: false);
+    // _tradesProvider = Provider.of(context, listen: false);
+    // socketManager.initializeSocket().then((value) {
+    //   Provider.of<StockPriceListener>(context, listen: false)
+    //       .updateSocketConnection = socketManager.socket;
+    // });
+    // _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   FocusScope.of(context).requestFocus(pinFocusNode);
+    // });
+    // callInitialApi();
   }
 
-  Future<void> callInitialApi() async {
-    try {
-      await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
-      await _tradeMainProvider!.initialGetLadderData();
-      await _tradeMainProvider!.getActiveLadderTickers();
-      await _ladderProvider!.fetchAllLadder();
-      await _tradesProvider!.fetchTrades();
-      await _orderProvider!.fetchOrders();
-      await _positionProvider!.fetchPositions();
-      await _activityProvider!.fetchActivities();
-    } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
-    }
-  }
+  // Future<void> callInitialApi() async {
+  //   try {
+  //     await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+  //     await _tradeMainProvider!.initialGetLadderData();
+  //     await _tradeMainProvider!.getActiveLadderTickers();
+  //     await _ladderProvider!.fetchAllLadder();
+  //     await _tradesProvider!.fetchTrades();
+  //     await _orderProvider!.fetchOrders();
+  //     await _positionProvider!.fetchPositions();
+  //     await _activityProvider!.fetchActivities();
+  //   } on HttpApiException catch (err) {
+  //     restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+  //   }
+  // }
 
   Future<void> _submitUserMpin() async {
     if (textEditingController.text.length < 6) return;
