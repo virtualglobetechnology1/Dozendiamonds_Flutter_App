@@ -223,7 +223,7 @@ class _LadderTabState extends State<LadderTab> {
         builder: (context) => BottomNavigationbar(
           enableBackButton: false,
           enableMenuButton: true,
-          switchIndex: 2,
+          bottomNavigatonIndex: 2,
           goToIndex: 1,
         ),
       ));
@@ -245,7 +245,7 @@ class _LadderTabState extends State<LadderTab> {
         builder: (context) => BottomNavigationbar(
           enableBackButton: false,
           enableMenuButton: true,
-          switchIndex: 2,
+          bottomNavigatonIndex: 2,
           goToIndex: 1,
         ),
       ));

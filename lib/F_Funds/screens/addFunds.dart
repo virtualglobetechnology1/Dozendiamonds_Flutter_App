@@ -329,7 +329,7 @@ class _AddFundsState extends State<AddFunds> {
                   builder: (context) => BottomNavigationbar(
                     enableBackButton: false,
                     enableMenuButton: true,
-                    switchIndex: 2,
+                    bottomNavigatonIndex: 2,
                     goToIndex: 1,
                   ),
                 ));

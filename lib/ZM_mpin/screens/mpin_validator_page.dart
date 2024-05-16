@@ -102,7 +102,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
           context,
           MaterialPageRoute(
             builder: (context) => const BottomNavigationbar(
-              switchIndex: 0,
+              bottomNavigatonIndex: 0,
             ),
           ),
         );
@@ -251,7 +251,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
                                   MaterialPageRoute(
                                     builder: (context) =>
                                         const BottomNavigationbar(
-                                      switchIndex: 0,
+                                      bottomNavigatonIndex: 0,
                                     ),
                                   ),
                                 );

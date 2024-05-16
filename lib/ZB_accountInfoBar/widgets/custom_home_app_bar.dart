@@ -76,7 +76,7 @@ class _CustomHomePageAppBarState extends State<CustomHomePageAppBar> {
                       builder: (context) => BottomNavigationbar(
                         enableBackButton: false,
                         enableMenuButton: true,
-                        switchIndex: 1,
+                        bottomNavigatonIndex: 1,
                       ),
                     ));
                   } else {

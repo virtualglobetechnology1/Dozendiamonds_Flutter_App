@@ -210,7 +210,7 @@ class _ReplicateTradeReviewDialogState
                         builder: (context) => BottomNavigationbar(
                           enableBackButton: false,
                           enableMenuButton: true,
-                          switchIndex: 3,
+                          bottomNavigatonIndex: 3,
                           goToIndex: 2,
                         ),
                       ));

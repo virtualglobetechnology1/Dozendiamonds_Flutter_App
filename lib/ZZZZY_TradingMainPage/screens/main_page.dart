@@ -323,7 +323,7 @@ class _MainPageState extends State<MainPage>
                                     return BottomNavigationbar(
                                       enableBackButton: false,
                                       enableMenuButton: true,
-                                      switchIndex: 2,
+                                      bottomNavigatonIndex: 2,
                                       goToIndex: _tabController.index,
                                     );
                                   }));
@@ -340,7 +340,7 @@ class _MainPageState extends State<MainPage>
                                     return BottomNavigationbar(
                                       enableBackButton: false,
                                       enableMenuButton: true,
-                                      switchIndex: 2,
+                                      bottomNavigatonIndex: 2,
                                       goToIndex: _tabController.index,
                                     );
                                   }));
@@ -1023,7 +1023,7 @@ class _MainPageState extends State<MainPage>
                       context,
                       MaterialPageRoute(
                         builder: (context) => const BottomNavigationbar(
-                          switchIndex: 1,
+                          bottomNavigatonIndex: 1,
                         ),
                       ),
                     );

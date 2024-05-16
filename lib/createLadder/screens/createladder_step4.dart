@@ -244,7 +244,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   builder: (context) => BottomNavigationbar(
                     enableBackButton: false,
                     enableMenuButton: true,
-                    switchIndex: 2,
+                    bottomNavigatonIndex: 2,
                     goToIndex: 1,
                   ),
                 ));
