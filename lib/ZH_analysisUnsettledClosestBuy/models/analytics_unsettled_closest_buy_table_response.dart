@@ -7,7 +7,7 @@ class AnalyticsUnsettledClosestBuyTableResponse implements ApiRequestResponse {
   int? unsettledStocks;
   String? averageUnsettledCost;
   String? currentPrice;
-  String? msg;
+  String? message;
   bool? status;
 
   AnalyticsUnsettledClosestBuyTableResponse(
@@ -17,7 +17,7 @@ class AnalyticsUnsettledClosestBuyTableResponse implements ApiRequestResponse {
       this.unsettledStocks,
       this.averageUnsettledCost,
       this.currentPrice,
-      this.msg,
+      this.message,
       this.status});
 
   @override
@@ -34,7 +34,7 @@ class AnalyticsUnsettledClosestBuyTableResponse implements ApiRequestResponse {
     unsettledStocks = json['unsettled_stocks'];
     averageUnsettledCost = json['average_unsettled_cost'];
     currentPrice = json['current_price'];
-    msg = json['msg'];
+    message = json['message'];
     status = json['status'];
     return this;
   }
@@ -50,7 +50,7 @@ class AnalyticsUnsettledClosestBuyTableResponse implements ApiRequestResponse {
     data['unsettled_stocks'] = this.unsettledStocks;
     data['average_unsettled_cost'] = this.averageUnsettledCost;
     data['current_price'] = this.currentPrice;
-    data['msg'] = this.msg;
+    data['message'] = this.message;
     data['status'] = this.status;
     return data;
   }
