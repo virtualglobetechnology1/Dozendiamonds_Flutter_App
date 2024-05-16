@@ -344,7 +344,7 @@ class _PositionsTabState extends State<PositionsTab> {
               ? Center(
                   child: Text(
                     "No positions",
-                    style: TextStyle(fontSize: 18, color: Colors.white),
+                    style: TextStyle(fontSize: 18),
                   ),
                 )
               : ListView.builder(

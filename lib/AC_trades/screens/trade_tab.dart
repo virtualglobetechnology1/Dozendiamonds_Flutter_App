@@ -666,7 +666,7 @@ class _TradesTabState extends State<TradesTab> {
               ? Center(
                   child: Text(
                     "No open trades",
-                    style: TextStyle(fontSize: 18, color: Colors.white),
+                    style: TextStyle(fontSize: 18),
                   ),
                 )
               : ListView.builder(

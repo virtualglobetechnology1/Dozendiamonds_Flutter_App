@@ -796,7 +796,7 @@ class _ActivityTabState extends State<ActivityTab> {
               ? Center(
                   child: Text(
                     "No open orders",
-                    style: TextStyle(fontSize: 18, color: Colors.white),
+                    style: TextStyle(fontSize: 18),
                   ),
                 )
               : ListView.separated(
