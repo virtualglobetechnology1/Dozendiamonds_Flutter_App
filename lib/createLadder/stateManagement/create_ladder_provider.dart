@@ -1,11 +1,15 @@
 import 'dart:convert';
 
+import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../../global/functions/num_formatting.dart';
+import '../models/ladder_model.dart';
 import '../models/stock_ladder_name_model.dart';
+
+import '../models/ladder_creation_stock_list_with_parameters.dart';
 
 enum StockValueType {
   targetPrice,
@@ -132,7 +136,7 @@ class CreateLadderProvider extends ChangeNotifier {
     );
     _calculateTargetPriceMultiplier();
     _calculateInitialBuyQty();
-    _calculateBuySellQty();
+    _calculateBuySellQty(defaultValCalculations: true);
     _calculateStepSize();
     notifyListeners();
   }
@@ -171,6 +175,8 @@ class CreateLadderProvider extends ChangeNotifier {
       cursorOffset: cursorOffset,
     );
     _calculateCashAllocated();
+    _calculateBuySellQty(defaultValCalculations: true);
+    _calculateStepSize();
     notifyListeners();
   }
 
@@ -202,6 +208,8 @@ class CreateLadderProvider extends ChangeNotifier {
         cursorOffset: cursorOffset,
       );
       _calculateInitialBuyQty();
+      _calculateBuySellQty(defaultValCalculations: true);
+      _calculateStepSize();
       if (cashAllocated >= initialBuyPrice && initialBuyQty >= 1) {
         updateCashAllocatedWarning = "";
       } else {
@@ -305,9 +313,11 @@ class CreateLadderProvider extends ChangeNotifier {
     );
   }
 
-  void _calculateBuySellQty() {
-    int _calculatedBuySellQty =
-        ((stepSize * initialBuyQty) / (targetPrice - initialBuyPrice)).floor();
+  void _calculateBuySellQty({bool defaultValCalculations = false}) {
+    int _calculatedBuySellQty = defaultValCalculations
+        ? (initialBuyQty / 40).floor()
+        : ((stepSize * initialBuyQty) / (targetPrice - initialBuyPrice))
+            .floor();
     if (_calculatedBuySellQty <= 0) {
       _calculatedBuySellQty = 1;
     }
@@ -326,7 +336,8 @@ class CreateLadderProvider extends ChangeNotifier {
   void _calculateStepSize() {
     updateCurrentStockValues(
         valueType: StockValueType.stepSize,
-        value: (((targetPrice - initialBuyPrice) * buySellQty) / initialBuyQty)
+        value: ((targetPrice - initialBuyPrice) /
+                (initialBuyQty / buySellQty).floor())
             .toString(),
         decimalDigits: 2);
   }
@@ -545,5 +556,73 @@ class CreateLadderProvider extends ChangeNotifier {
 
   void stopListenLtpOfStocks() {
     socket.off('tick', tickListener!);
+  }
+
+  Future<bool> getUserStockAndLadder() async {
+    try {
+      List<Data>? stockNameAndLadder;
+      LadderCreationStockListWithParameters? value =
+          await RestApiService().getUserStockAndLadderWithParameters();
+
+      stockNameAndLadder = value!.data;
+      List<StockLadderNameModel> stocksLaddersList = [];
+      if (value.data != null && value.data!.isNotEmpty) {
+        stocksLaddersList = value.data!.map((stockAndLadderData) {
+          List<LadderModel> ladders = [];
+          if (stockAndLadderData.ladderName != null &&
+              stockAndLadderData.ladderName!.isNotEmpty) {
+            ladders = stockAndLadderData.ladderName!.map((ladderData) {
+              return LadderModel(
+                  ladId: ladderData.ladId,
+                  ladderName: ladderData.ladLadderName,
+                  ladderStatus: ladderData.ladStatus);
+            }).toList();
+          }
+
+          return StockLadderNameModel(
+              clpStockName: stockAndLadderData.clpStockName,
+              stockLadders: ladders,
+              ladId: stockAndLadderData.ladId,
+              clpId: stockAndLadderData.clpId,
+              clpStockId: stockAndLadderData.clpStockId,
+              isLadderCreated: stockAndLadderData.isLadderCreated,
+              clpTargetPrice: TextEditingController(
+                  text: amountStringSplittedFormatted(
+                      stockAndLadderData.clpTargetPrice)),
+              clpMinimumPrice: TextEditingController(
+                  text: amountStringSplittedFormatted(
+                      stockAndLadderData.clpMinimumPrice)),
+              clpInitialPurchasePrice: TextEditingController(
+                  text: amountStringSplittedFormatted(
+                      stockAndLadderData.clpInitialPurchasePrice)),
+              clpDefaultBuySellQuantity: TextEditingController(
+                  text: intToUnits(
+                      stockAndLadderData.clpDefaultBuySellQuantity!)),
+              clpInitialBuyQuantity: TextEditingController(
+                  text: intToUnits(
+                      stockAndLadderData.clpInitialBuyQuantity ?? 0)),
+              clpCashAllocated: TextEditingController(
+                text: amountStringSplittedFormatted(
+                    stockAndLadderData.clpCashAllocated),
+              ),
+              clpStepSize: TextEditingController(
+                text: amountStringSplittedFormatted(
+                    stockAndLadderData.clpStepSize),
+              ),
+              targetPriceMultiplier: TextEditingController(
+                text: "2.00",
+              ),
+              symSecurityCode: stockAndLadderData.symSecurityCode);
+        }).toList();
+
+        addListOfStocksAndLadders(stocksLaddersList);
+        // stateProvider!.listenLtpOfStock(context);
+        return false;
+      } else {
+        return true;
+      }
+    } catch (e) {
+      throw e;
+    }
   }
 }

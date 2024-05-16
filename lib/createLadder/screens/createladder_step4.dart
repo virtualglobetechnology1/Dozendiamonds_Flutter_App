@@ -208,6 +208,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
           showDialog(
             context: context,
             builder: (context) {
+              print("Gajjar ${_stateProvider!.stepSize}");
               return EditRecommendedDialog(
                 symSecurityId: _stateProvider!.stockSymSecurityId,
                 stockName: _stateProvider!.stockSymSecurityId,

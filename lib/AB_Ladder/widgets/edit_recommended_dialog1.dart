@@ -15,6 +15,7 @@ import '../models/delete_ladder_request.dart';
 import '../../AB_ladder/models/ladder_list_model.dart';
 import '../../AB_ladder/widgets/line_chart_sample4.dart';
 import '../../AB_ladder/widgets/stockladder1.dart';
+import '../models/get_updated_laddder_status_request.dart';
 import '../models/update_ladder_request.dart';
 import '../models/update_ladder_response.dart';
 import '../services/ladder_rest_api_service.dart';
@@ -130,8 +131,9 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
 
     final cP = double.tryParse(widget.currentStockPrice) ?? 0.0;
 
-    minimumPriceEditingContoller.text =
-        widget.minimumPriceForUpdateLadder.toStringAsFixed(0);
+    minimumPrice = widget.minimumPriceForUpdateLadder;
+    minimumPriceEditingContoller.text = minimumPrice.toStringAsFixed(0);
+
     _firstPurchasePrice = widget.initialPurchasePrice != null ? iPP : cP;
     final targetPrice = double.tryParse(widget.tE) ?? 0.0;
     k = targetPrice / _firstPurchasePrice;
@@ -139,7 +141,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             ((2 * k - 2) / (2 * k - 1)))
         .floor();
     defaultBuySellQty =
-        widget.setDefaultBuySellQty ?? (_initialBuyQty / 10).floor();
+        widget.setDefaultBuySellQty ?? (_initialBuyQty / 40).floor();
     defaultBuySellQtyController.text = defaultBuySellQty.toString();
 
     _updateLadder(true);
@@ -228,7 +230,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             ((2 * k - 2) / (2 * k - 1)))
         .floor();
     if (!updateLadder) {
-      defaultBuySellQty = (_initialBuyQty / 10).floor();
+      defaultBuySellQty = (_initialBuyQty / 40).floor();
     }
     _noOfStepsAbovePurchasePrice = (_initialBuyQty / defaultBuySellQty).floor();
     _buySellQty = (_initialBuyQty / _noOfStepsAbovePurchasePrice).floor();
@@ -246,6 +248,8 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         _initialPurchaseCashGain + _cashGainAfterInitialPurchase;
     maxPurchaseCashGainEditingContoller.text =
         _maxPurchaseCashGain.toStringAsFixed(2);
+    print(
+        "Tp: $targetPrice, IBP: $_firstPurchasePrice, IBQ: $_initialBuyQty, Stepsize: $_stepSize");
   }
 
   // void adjustQuantity() {
@@ -283,6 +287,16 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
 
   void deleteLadder() async {
     try {
+      if (widget.ladStatus == "ACTIVE") {
+        await LadderRestApiService().getUpdatedLadderStatus(
+          GetUpdatedLadderStatusRequest(
+              ladLadderName: widget.ladderName,
+              ladId: widget.ladderId,
+              ladStatus: "INACTIVE",
+              ladStockName: widget.stockName,
+              ladReinvestProfit: false),
+        );
+      }
       String? res =
           await LadderRestApiService().deleteLadder(DeleteLadderRequest(
         ladId: widget.ladderId,
@@ -1301,7 +1315,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
               color: Colors.white,
               fontSize: 16,
             )),
-        Text("${numToComma(double.tryParse(_stepSize.toStringAsFixed(2)))}",
+        Text("${double.tryParse(_stepSize.toStringAsFixed(2))}",
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontWeight: FontWeight.bold,

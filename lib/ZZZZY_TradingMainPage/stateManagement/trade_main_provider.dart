@@ -3,8 +3,6 @@ import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dar
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/active_ladder_list_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_trade_menu_button_visibility_response.dart';
-import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_current_trading_status_response.dart';
-import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/is_any_ladder_active_response.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -61,10 +59,10 @@ class TradeMainProvider extends ChangeNotifier {
 
   TradingOptions _tradingOptions =
       TradingOptions.simulationTradingWithSimulatedPrices;
-  // Declare SharedPreferences instance
 
   TradingOptions get tradingOptions => _tradingOptions;
 
+  // Declare SharedPreferences instance
   Future<void> _saveTradingOptions() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     _prefs = prefs;
@@ -199,7 +197,6 @@ class TradeMainProvider extends ChangeNotifier {
 
   set updateSimulationVisibility(bool visibility) {
     simulationVisibility = visibility;
-    notifyListeners();
   }
 
   set updateStartTradingVisibility(bool visibility) {
@@ -209,7 +206,6 @@ class TradeMainProvider extends ChangeNotifier {
 
   set updateTradingStatus(bool? status) {
     tradingStatus = status;
-    notifyListeners();
   }
 
   Future<void> getTradeMenuButtonsVisibilityStatus() async {

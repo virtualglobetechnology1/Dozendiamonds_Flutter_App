@@ -13,7 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
-import '../models/ladder_creation_stock_list_with_parameters.dart';
 import '../models/stock_ladder_name_model.dart';
 import '../services/rest_api_service.dart';
 import '../models/ladder_details_response.dart';
@@ -33,7 +32,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   TextStyle normalHead = TextStyle(
     fontSize: 20,
   );
-  List<Data>? stockNameAndLadder;
+
   LaddersDetail? ladderDetails;
 
   void initState() {
@@ -41,7 +40,22 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     stateProvider = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
     stateProvider!.index = 0;
-    _getUserStockAndLadder();
+  }
+
+  Future<void> callInitialApi() async {
+    try {
+      bool stockListEmpty = await stateProvider!.getUserStockAndLadder();
+      if (stockListEmpty) {
+        Navigator.pop(context);
+      }
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        errorAction: ErrorAction.closeDialog,
+        apiState: _apiStateProvider!,
+      );
+    }
   }
 
   void updateState() {
@@ -63,7 +77,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         .then((value) {
       Fluttertoast.showToast(
           msg: "Stock excluded from ladder creation process");
-      _getUserStockAndLadder();
+      callInitialApi();
     }).catchError((err) {
       restApiErrorDialog(
         context,
@@ -72,76 +86,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         apiState: _apiStateProvider!,
       );
     });
-  }
-
-  Future<void> _getUserStockAndLadder() async {
-    try {
-      await restApiService.getUserStockAndLadderWithParameters().then((value) {
-        stockNameAndLadder = value!.data;
-        List<StockLadderNameModel> stocksLaddersList = [];
-        if (value.data != null && value.data!.isNotEmpty) {
-          stocksLaddersList = value.data!.map((stockAndLadderData) {
-            List<LadderModel> ladders = [];
-            if (stockAndLadderData.ladderName != null &&
-                stockAndLadderData.ladderName!.isNotEmpty) {
-              ladders = stockAndLadderData.ladderName!.map((ladderData) {
-                return LadderModel(
-                    ladId: ladderData.ladId,
-                    ladderName: ladderData.ladLadderName,
-                    ladderStatus: ladderData.ladStatus);
-              }).toList();
-            }
-
-            return StockLadderNameModel(
-                clpStockName: stockAndLadderData.clpStockName,
-                stockLadders: ladders,
-                ladId: stockAndLadderData.ladId,
-                clpId: stockAndLadderData.clpId,
-                clpStockId: stockAndLadderData.clpStockId,
-                isLadderCreated: stockAndLadderData.isLadderCreated,
-                clpTargetPrice: TextEditingController(
-                    text: amountStringSplittedFormatted(
-                        stockAndLadderData.clpTargetPrice)),
-                clpMinimumPrice: TextEditingController(
-                    text: amountStringSplittedFormatted(
-                        stockAndLadderData.clpMinimumPrice)),
-                clpInitialPurchasePrice: TextEditingController(
-                    text: amountStringSplittedFormatted(
-                        stockAndLadderData.clpInitialPurchasePrice)),
-                clpDefaultBuySellQuantity: TextEditingController(
-                    text: intToUnits(
-                        stockAndLadderData.clpDefaultBuySellQuantity!)),
-                clpInitialBuyQuantity: TextEditingController(
-                    text: intToUnits(
-                        stockAndLadderData.clpInitialBuyQuantity ?? 0)),
-                clpCashAllocated: TextEditingController(
-                  text: amountStringSplittedFormatted(
-                      stockAndLadderData.clpCashAllocated),
-                ),
-                clpStepSize: TextEditingController(
-                  text: amountStringSplittedFormatted(
-                      stockAndLadderData.clpStepSize),
-                ),
-                targetPriceMultiplier: TextEditingController(
-                  text: "2.00",
-                ),
-                symSecurityCode: stockAndLadderData.symSecurityCode);
-          }).toList();
-
-          stateProvider!.addListOfStocksAndLadders(stocksLaddersList);
-          stateProvider!.listenLtpOfStock(context);
-        } else {
-          Navigator.pop(context);
-        }
-      });
-    } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
-    }
   }
 
   // Future<void> _copyLadderParameter(CopyLadderRequest copyLadderRequest) async {

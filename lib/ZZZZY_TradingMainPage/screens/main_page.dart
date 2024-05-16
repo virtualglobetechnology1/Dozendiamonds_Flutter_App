@@ -1082,7 +1082,7 @@ class _MainPageState extends State<MainPage>
             return _tradeMainProvider?.isAbleToSendCsv.position ?? false
                 ? positionCsvDialog(value.defaultTheme)
                 : SizedBox(
-                    height: 40,
+                    height: 10,
                   );
           });
         }
@@ -1092,7 +1092,7 @@ class _MainPageState extends State<MainPage>
             return _tradeMainProvider?.isAbleToSendCsv.ladder ?? false
                 ? ladderCsvDialog(value.defaultTheme)
                 : SizedBox(
-                    height: 40,
+                    height: 10,
                   );
           });
         }
@@ -1101,7 +1101,7 @@ class _MainPageState extends State<MainPage>
           return Consumer<ThemeProvider>(builder: (context, value, child) {
             return _tradeMainProvider?.isAbleToSendCsv.trade ?? false
                 ? tradeCsvDialog(value.defaultTheme)
-                : SizedBox(height: 40);
+                : SizedBox(height: 10);
           });
         }
       case 3:
@@ -1110,7 +1110,7 @@ class _MainPageState extends State<MainPage>
             return _tradeMainProvider?.isAbleToSendCsv.openOrder ?? false
                 ? orderCsvDialog(value.defaultTheme)
                 : SizedBox(
-                    height: 40,
+                    height: 10,
                   );
           });
         }
@@ -1120,7 +1120,7 @@ class _MainPageState extends State<MainPage>
             return _tradeMainProvider?.isAbleToSendCsv.activity ?? false
                 ? activityDownloadCsvDialog(value.defaultTheme)
                 : SizedBox(
-                    height: 40,
+                    height: 10,
                   );
           });
         }
@@ -1255,9 +1255,8 @@ class _MainPageState extends State<MainPage>
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             _tradeMainProvider?.tradingOptions ==
-                                        TradingOptions
-                                            .simulationTradingWithSimulatedPrices ??
-                                    false
+                                    TradingOptions
+                                        .simulationTradingWithSimulatedPrices
                                 ? increDecreStockPriceBtn(tradeMainState: state)
                                 : _tradeMainProvider?.tradingStatus == true
                                     ? SizedBox()

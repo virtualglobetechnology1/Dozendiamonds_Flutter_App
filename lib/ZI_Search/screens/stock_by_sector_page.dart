@@ -3,6 +3,7 @@ import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_
 import 'package:dozen_diamond/ZI_Search/models/get_bse_stock_name_by_sector_request.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
+import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/login/constants/loginStyleConstants.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
@@ -39,6 +40,7 @@ class StockBySectorPage extends StatefulWidget {
 class _SelectedStockPageState extends State<StockBySectorPage> {
   CustomHomeAppBarProvider? appBarProvider;
   SocketProvider? _socketProviderWithoutListener;
+  CreateLadderProvider? _createLadderProvider;
   ApiStateProvider? _apiStateProvider;
   SocketProvider _socketProvider({bool listen = true}) {
     return Provider.of<SocketProvider>(context, listen: false);
@@ -55,6 +57,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   void initState() {
     super.initState();
     _apiStateProvider = Provider.of(context, listen: false);
+    _createLadderProvider = Provider.of(context, listen: false);
     getSelectedStockList();
   }
 
@@ -154,10 +157,11 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
 
   Future<void> _resetCreationStockList() async {
     try {
-      SearchRestApiService().resetCreationStockList().then((value) {
-        Navigator.of(context).push(
-            MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
-      });
+      await SearchRestApiService().resetCreationStockList();
+
+      await _createLadderProvider!.getUserStockAndLadder();
+      Navigator.of(context).push(
+          MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
     } on HttpApiException catch (err) {
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }

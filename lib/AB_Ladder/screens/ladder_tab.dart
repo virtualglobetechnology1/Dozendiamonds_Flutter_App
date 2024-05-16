@@ -17,7 +17,6 @@ import '../models/delete_ladder_request.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../services/ladder_rest_api_service.dart';
 
-// ignore: must_be_immutable
 class LadderTab extends StatefulWidget {
   LadderTab(
       {super.key,
@@ -27,9 +26,9 @@ class LadderTab extends StatefulWidget {
       this.selectedTicker});
 
   final bool initiallyExpanded;
-  List ladderlist;
-  Function ladderDataRequest;
-  String? selectedTicker;
+  final List ladderlist;
+  final Function ladderDataRequest;
+  final String? selectedTicker;
 
   @override
   State<LadderTab> createState() => _LadderTabState();

@@ -5,7 +5,6 @@ import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import 'package:provider/provider.dart';
 
@@ -42,7 +41,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
     super.initState();
     _stateProvider = Provider.of(context, listen: false);
     _themeProvider = Provider.of(context, listen: false);
-    _stateProvider!.listenLtpOfStock(context);
+    // _stateProvider!.listenLtpOfStock(context);
   }
 
   Widget targetPriceUI() {
