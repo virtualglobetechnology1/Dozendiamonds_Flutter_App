@@ -33,6 +33,14 @@ class LadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  set defaultVisibilitySOfLadderBtns(int i) {
+    for (int j = 0; j < _ladders.length; j++) {
+      for (int k = 0; k < _ladders[j].ladders.length; k++) {
+        _ladders[j].ladders[k].isVisible = false;
+      }
+    }
+  }
+
   void toggleVisibilityOfLadderBtns(int stockIndex, int ladderIndex) {
     _ladders[stockIndex].ladders[ladderIndex].isVisible =
         !_ladders[stockIndex].ladders[ladderIndex].isVisible;

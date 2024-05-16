@@ -58,12 +58,14 @@ class Data implements ApiRequestResponse {
   String? currentTradingStatus;
   bool? isStartTradingOn;
   bool? anyLadderActive;
+  bool? anyLadderExists;
 
   Data(
       {this.isAbleToSendCsv,
       this.currentTradingStatus,
       this.isStartTradingOn,
-      this.anyLadderActive});
+      this.anyLadderActive,
+      this.anyLadderExists});
 
   Data fromJson(Map<String, dynamic> json) {
     isAbleToSendCsv = json['isAbleToSendCsv'] != null
@@ -72,6 +74,7 @@ class Data implements ApiRequestResponse {
     currentTradingStatus = json['currentTradingStatus'];
     isStartTradingOn = json['isStartTradingOn'];
     anyLadderActive = json['anyLadderActive'];
+    anyLadderExists = json['anyLadderExists'];
     return this;
   }
 
@@ -83,6 +86,7 @@ class Data implements ApiRequestResponse {
     data['currentTradingStatus'] = this.currentTradingStatus;
     data['isStartTradingOn'] = this.isStartTradingOn;
     data['anyLadderActive'] = this.anyLadderActive;
+    data['anyLadderExists'] = this.anyLadderExists;
     return data;
   }
 }

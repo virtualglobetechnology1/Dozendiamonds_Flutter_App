@@ -145,6 +145,8 @@ class _MainPageState extends State<MainPage>
     callInitialApi();
   }
 
+  List<Function> tabsButtonVisibility = [];
+
   Future<void> callInitialApi() async {
     try {
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
@@ -1136,12 +1138,40 @@ class _MainPageState extends State<MainPage>
   }
 
   Widget tradeTabBarBtnWidget() {
+    tabsButtonVisibility = [
+      () {
+        _positionProvider?.defaultVisibilitySOfPositionBtns =
+            _positionProvider!.positions!.data!.length;
+      },
+      () {
+        _ladderProvider?.defaultVisibilitySOfLadderBtns = 0;
+      },
+      () {
+        _tradesProvider?.defaultVisibilitySOfTradesBtns =
+            _tradesProvider!.trades!.data!.length;
+      },
+      () {
+        _orderProvider?.defaultVisibilitySOfOrderBtns =
+            _orderProvider!.orders!.data!.length;
+      }
+    ];
     return TabBar(
       isScrollable: true,
       indicatorPadding: EdgeInsets.zero,
       labelPadding: const EdgeInsets.symmetric(horizontal: 0),
       padding: const EdgeInsets.symmetric(horizontal: 5),
       onTap: (value) {
+        // tabsButtonVisibility[1]();
+        // print("function is being executed");
+        for (int i = 0; i < 4; i++) {
+          print("On iteration $i the length is ${tabsButtonVisibility.length}");
+          if (value != i) {
+            tabsButtonVisibility[
+                i](); // Execute the function at the current index
+            print('function executing on where $value on $i');
+          }
+        }
+
         _tradeMainProvider!.updateTabBarIndex = value;
       },
       // isScrollable: true,
