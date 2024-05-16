@@ -1287,8 +1287,11 @@ class _MainPageState extends State<MainPage>
                             _tradeMainProvider?.tradingOptions ==
                                     TradingOptions
                                         .simulationTradingWithSimulatedPrices
-                                ? increDecreStockPriceBtn(tradeMainState: state)
-                                : _tradeMainProvider?.tradingStatus == true
+                                ? _tradeMainProvider?.singleLadderExist == false
+                                    ? SizedBox()
+                                    : increDecreStockPriceBtn(
+                                        tradeMainState: state)
+                                : _tradeMainProvider?.singleLadderExist == false
                                     ? SizedBox()
                                     : _tradeMainProvider
                                                 ?.singleActiveLadderStatus ??
