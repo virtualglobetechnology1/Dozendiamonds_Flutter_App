@@ -22,9 +22,8 @@ class _ProfitVsPriceCsvDialogState extends State<ProfitVsPriceCsvDialog> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   @override
