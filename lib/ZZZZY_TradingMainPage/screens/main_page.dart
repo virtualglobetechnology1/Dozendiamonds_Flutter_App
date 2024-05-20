@@ -335,6 +335,7 @@ class _MainPageState extends State<MainPage>
                                     .then((value) {
                                   Navigator.pop(context);
                                   Fluttertoast.showToast(msg: value!.message!);
+                                  _tradeMainProvider!.getActiveLadderTickers();
                                   Navigator.of(context).pushReplacement(
                                       MaterialPageRoute(builder: (context) {
                                     return BottomNavigationbar(
@@ -758,22 +759,6 @@ class _MainPageState extends State<MainPage>
                     : _tradeMainProvider?.singleActiveLadderStatus ?? false
                         ? Column(
                             children: [
-                              _tradeMainProvider?.tradingOptions ==
-                                          TradingOptions
-                                              .simulationTradingWithSimulatedPrices ??
-                                      false
-                                  ? ElevatedButton(
-                                      style: ButtonStyle(
-                                          backgroundColor:
-                                              MaterialStatePropertyAll(
-                                                  Colors.purple)),
-                                      onPressed: () {
-                                        activateAllLadderDialog(context, true);
-                                      },
-                                      child: Text(
-                                        "Deactivate All the Ladders",
-                                      ))
-                                  : SizedBox(),
                               Center(
                                 child: ElevatedButton(
                                   onPressed: () {
@@ -789,6 +774,8 @@ class _MainPageState extends State<MainPage>
                                         .then((res) {
                                       _tradeMainProvider!
                                           .getTradeMenuButtonsVisibilityStatus();
+                                      _tradeMainProvider!
+                                          .getActiveLadderTickers();
                                       refreshDataAtSimulation();
                                     });
                                   },
@@ -800,24 +787,6 @@ class _MainPageState extends State<MainPage>
                           )
                         : Column(
                             children: [
-                              _tradeMainProvider?.tradingOptions ==
-                                          TradingOptions
-                                              .simulationTradingWithSimulatedPrices ??
-                                      false
-                                  ? ElevatedButton(
-                                      style: ButtonStyle(
-                                          backgroundColor:
-                                              MaterialStatePropertyAll(
-                                                  Colors.green)),
-                                      onPressed: () {
-                                        activateAllLadderDialog(context, false);
-                                        _tradeMainProvider!
-                                            .getTradeMenuButtonsVisibilityStatus();
-                                      },
-                                      child: Text(
-                                        "Activate All the Ladders",
-                                      ))
-                                  : SizedBox(),
                               Center(
                                 child: ElevatedButton(
                                   onPressed: () {
@@ -1284,44 +1253,40 @@ class _MainPageState extends State<MainPage>
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            _tradeMainProvider?.tradingOptions ==
+                            if (_tradeMainProvider!.singleLadderExist &&
+                                !_tradeMainProvider!.simulationVisibility)
+                              _tradeMainProvider?.singleActiveLadderStatus ??
+                                      false
+                                  ? ElevatedButton(
+                                      style: ButtonStyle(
+                                          backgroundColor:
+                                              MaterialStatePropertyAll(
+                                                  Colors.purple)),
+                                      onPressed: () {
+                                        activateAllLadderDialog(context, true);
+                                      },
+                                      child: Text(
+                                        "Deactivate All the Ladders",
+                                      ))
+                                  : ElevatedButton(
+                                      style: ButtonStyle(
+                                          backgroundColor:
+                                              MaterialStatePropertyAll(
+                                                  Colors.green)),
+                                      onPressed: () {
+                                        activateAllLadderDialog(context, false);
+                                        _tradeMainProvider!
+                                            .getTradeMenuButtonsVisibilityStatus();
+                                      },
+                                      child: Text(
+                                        "Activate All the Ladders",
+                                      )),
+                            if (_tradeMainProvider?.tradingOptions ==
                                     TradingOptions
-                                        .simulationTradingWithSimulatedPrices
-                                ? _tradeMainProvider?.singleLadderExist == false
-                                    ? SizedBox()
-                                    : increDecreStockPriceBtn(
-                                        tradeMainState: state)
-                                : _tradeMainProvider?.singleLadderExist == false
-                                    ? SizedBox()
-                                    : _tradeMainProvider
-                                                ?.singleActiveLadderStatus ??
-                                            false
-                                        ? ElevatedButton(
-                                            style: ButtonStyle(
-                                                backgroundColor:
-                                                    MaterialStatePropertyAll(
-                                                        Colors.purple)),
-                                            onPressed: () {
-                                              activateAllLadderDialog(
-                                                  context, true);
-                                            },
-                                            child: Text(
-                                              "Deactivate All the Ladders",
-                                            ))
-                                        : ElevatedButton(
-                                            style: ButtonStyle(
-                                                backgroundColor:
-                                                    MaterialStatePropertyAll(
-                                                        Colors.green)),
-                                            onPressed: () {
-                                              activateAllLadderDialog(
-                                                  context, false);
-                                              _tradeMainProvider!
-                                                  .getTradeMenuButtonsVisibilityStatus();
-                                            },
-                                            child: Text(
-                                              "Activate All the Ladders",
-                                            )),
+                                        .simulationTradingWithSimulatedPrices &&
+                                _tradeMainProvider!.singleLadderExist &&
+                                _tradeMainProvider!.simulationVisibility)
+                              increDecreStockPriceBtn(tradeMainState: state),
                             Column(
                               children: [
                                 if (state.singleLadderExist)

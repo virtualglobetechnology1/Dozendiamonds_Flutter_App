@@ -3,6 +3,8 @@ import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
+import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZM_mpin/screens/mpin_validator_page.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
@@ -32,6 +34,8 @@ class _SplashScreenState extends State<SplashScreen> {
   final textEditingController = TextEditingController();
   TradeMainProvider? _tradeMainProvider;
   ApiStateProvider? _apiStateProvider;
+  FundsProvider? _fundsProvider;
+  CustomHomeAppBarProvider? _customHomeAppBarProvider;
 
   void initState() {
     super.initState();
@@ -42,45 +46,48 @@ class _SplashScreenState extends State<SplashScreen> {
     _positionProvider = Provider.of(context, listen: false);
     _activityProvider = Provider.of(context, listen: false);
     _tradesProvider = Provider.of(context, listen: false);
+    _fundsProvider = Provider.of(context, listen: false);
+    _customHomeAppBarProvider = Provider.of(context, listen: false);
+    _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
     socketManager.initializeSocket().then((value) {
       Provider.of<StockPriceListener>(context, listen: false)
           .updateSocketConnection = socketManager.socket;
     });
-    _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
-    // Use Future.delayed with navigatorKey.currentState to pushReplacement
     WidgetsBinding.instance.addPostFrameCallback((_) {
       FocusScope.of(context).requestFocus(pinFocusNode);
     });
     callInitialApi();
-    //<-------------------------------------->
-    Future.delayed(const Duration(seconds: 2), () {
-      SharedPreferences.getInstance().then((value) async {
-        if (value.getInt("reg_id") != null) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const MpinValidatorPage(),
-            ),
-          );
-        } else {
-          Navigator.of(context).pushReplacement(MaterialPageRoute(
-            builder: (_) => const LoginPage(),
-          ));
-        }
-      });
-    });
   }
 
   Future<void> callInitialApi() async {
     try {
-      await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
-      await _tradeMainProvider!.initialGetLadderData();
-      await _tradeMainProvider!.getActiveLadderTickers();
-      await _ladderProvider!.fetchAllLadder();
-      await _tradesProvider!.fetchTrades();
-      await _orderProvider!.fetchOrders();
-      await _positionProvider!.fetchPositions();
-      await _activityProvider!.fetchActivities();
+      SharedPreferences value = await SharedPreferences.getInstance();
+
+      if (value.getInt("reg_id") != null) {
+        await _fundsProvider!.getAccountDetail();
+        await _customHomeAppBarProvider!.fetchUserAccountDetails();
+        await _customHomeAppBarProvider!.getAppPackageInfo();
+        await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+        await _tradeMainProvider!.initialGetLadderData();
+        await _tradeMainProvider!.getActiveLadderTickers();
+        await _ladderProvider!.fetchAllLadder();
+        await _tradesProvider!.fetchTrades();
+        await _orderProvider!.fetchOrders();
+        await _positionProvider!.fetchPositions();
+        await _activityProvider!.fetchActivities();
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const MpinValidatorPage(),
+          ),
+        );
+      } else {
+        Future.delayed(Duration(seconds: 3), () {
+          Navigator.of(context).pushReplacement(MaterialPageRoute(
+            builder: (_) => const LoginPage(),
+          ));
+        });
+      }
     } on HttpApiException catch (err) {
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }

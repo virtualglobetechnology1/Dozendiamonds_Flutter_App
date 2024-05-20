@@ -53,7 +53,8 @@ class _VerifyEmailDialogState extends State<VerifyEmailDialog> {
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(
-              builder: (context) => const MpinValidatorPage(),
+              builder: (context) =>
+                  const MpinValidatorPage(fetchUserData: true),
             ),
           );
         }

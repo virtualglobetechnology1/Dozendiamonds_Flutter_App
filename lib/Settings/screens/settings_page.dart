@@ -1,8 +1,11 @@
 import 'package:dozen_diamond/Settings/screens/theme_screen.dart';
 import 'package:dozen_diamond/Settings/screens/trading_options_info.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../../settings/models/settings_content_model.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -21,11 +24,27 @@ class SettingPage extends StatefulWidget {
 
 class _SettingPageState extends State<SettingPage> {
   ThemeProvider? _themeProvider;
+  TradeMainProvider? _tradeMainProvider;
+  ApiStateProvider? _apiStateProvider;
   TextStyle checkerFont = TextStyle(fontSize: 16);
   //
   void initState() {
     super.initState();
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+    _tradeMainProvider = Provider.of(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
+  }
+
+  void callInitialApi() async {
+    try {
+      _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        apiState: _apiStateProvider!,
+      );
+    }
   }
 
   //

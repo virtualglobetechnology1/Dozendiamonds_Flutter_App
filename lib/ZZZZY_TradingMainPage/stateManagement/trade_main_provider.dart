@@ -218,8 +218,7 @@ class TradeMainProvider extends ChangeNotifier {
         updateSimulationVisibility = res.data?.isStartTradingOn ?? false;
         _isAbleToSendCsv = res.data!.isAbleToSendCsv!;
         _singleLadderExist = res.data!.anyLadderExists!;
-
-        if (res.data!.currentTradingStatus == "Simulation") {
+        if (res.data!.currentTradingStatus == "simulation") {
           tradingOptions = TradingOptions.simulationTradingWithSimulatedPrices;
         } else if (res.data!.currentTradingStatus == "PracticeMarket") {
           tradingOptions = TradingOptions.simulationTradingWithRealValues;

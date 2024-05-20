@@ -47,7 +47,7 @@ class _LoginPageState extends State<LoginPage> {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => const MpinValidatorPage(),
+            builder: (context) => const MpinValidatorPage(fetchUserData: true),
           ),
         );
       }
@@ -98,7 +98,8 @@ class _LoginPageState extends State<LoginPage> {
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(
-              builder: (context) => const MpinValidatorPage(),
+              builder: (context) =>
+                  const MpinValidatorPage(fetchUserData: true),
             ),
           );
         }
@@ -215,7 +216,7 @@ class _LoginPageState extends State<LoginPage> {
                     onPressed: () {
                       Navigator.of(context).pushReplacement(MaterialPageRoute(
                         builder: (context) {
-                          return const MpinValidatorPage();
+                          return const MpinValidatorPage(fetchUserData: true);
                         },
                       ));
                     },

@@ -64,7 +64,7 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
                   pref.setInt("reg_id", widget.regId);
                   Navigator.of(context).pushReplacement(MaterialPageRoute(
                     builder: (context) {
-                      return const MpinValidatorPage();
+                      return const MpinValidatorPage(fetchUserData: true);
                     },
                   ));
                 }

@@ -8,6 +8,7 @@ import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/constants/custom_colors_light.dart';
+import '../../global/functions/debouncer.dart';
 import '../../global/widgets/error_dialog.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../../ZI_search/screens/stock_by_sector_page.dart';
@@ -42,6 +43,7 @@ class SearchPage extends StatefulWidget {
 
 class _SearchPageState extends State<SearchPage> {
   CustomHomeAppBarProvider? appBarProvider;
+  Debouncer debouncer = Debouncer(milliSeconds: 500);
   ScrollController _selectedStockScrollController = ScrollController();
   ThemeProvider? _themeProvider;
   final GlobalKey<ScaffoldState> _key = GlobalKey();
@@ -53,6 +55,7 @@ class _SearchPageState extends State<SearchPage> {
   ApiStateProvider? _apiStateProvider;
   FocusNode _searchBarFocus = FocusNode();
   final textEditingController = TextEditingController();
+  bool _isBtnClicked = false;
   GetUserStockDraftResponse _selectedStockList =
       GetUserStockDraftResponse(data: []);
   void _triggerDrawer() {
@@ -109,8 +112,9 @@ class _SearchPageState extends State<SearchPage> {
       await SearchRestApiService().resetCreationStockList();
 
       await _createLadderProvider!.getUserStockAndLadder();
-      Navigator.of(context).push(
+      await Navigator.of(context).push(
           MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
+      _isBtnClicked = false;
     } on HttpApiException catch (err) {
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
@@ -661,9 +665,11 @@ class _SearchPageState extends State<SearchPage> {
           ),
           child: TextField(
             onChanged: (value) {
-              currentPage = 0;
-              searchingStocKByName(currentPage,
-                  query: textEditingController.text);
+              debouncer.run(() {
+                currentPage = 0;
+                searchingStocKByName(currentPage,
+                    query: textEditingController.text);
+              });
             },
             focusNode: _searchBarFocus,
             textInputAction: TextInputAction.search,
@@ -875,8 +881,11 @@ class _SearchPageState extends State<SearchPage> {
             alignment: Alignment.centerLeft,
             child: ElevatedButton(
                 onPressed: () async {
-                  _searchBarFocus.unfocus();
-                  _resetCreationStockList();
+                  if (!_isBtnClicked) {
+                    _isBtnClicked = true;
+                    _searchBarFocus.unfocus();
+                    _resetCreationStockList();
+                  }
                 },
                 style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
                 child: Text('Next',
