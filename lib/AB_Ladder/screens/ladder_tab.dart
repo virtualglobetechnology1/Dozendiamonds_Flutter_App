@@ -895,7 +895,7 @@ class _LadderTabState extends State<LadderTab> {
                 ? Center(
                     child: Text(
                       "No ladders",
-                      style: TextStyle(fontSize: 18, color: Colors.white),
+                      style: TextStyle(fontSize: 18),
                     ),
                   )
                 : ListView.builder(

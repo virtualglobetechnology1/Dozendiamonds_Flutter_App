@@ -1,4 +1,6 @@
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
@@ -29,6 +31,7 @@ class _AnalysisSettledRecentTradeState
   String? _selectedStock;
   String? warningMessage = "";
   settledTradeModel.SettledRecentTradeTableResponse? settledTradeRecent;
+  ApiStateProvider? _apiStateProvider;
   List<SortToggleButton> settledTradeRecentTableTitle = [
     SortToggleButton(0, 'Purchase pr', true, true),
     SortToggleButton(1, 'Sell pr', false, false),
@@ -41,7 +44,7 @@ class _AnalysisSettledRecentTradeState
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
-
+    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     getSettledTradeRecentData();
     // getSelectedStockList();
   }
@@ -64,6 +67,8 @@ class _AnalysisSettledRecentTradeState
         warningMessage = "No records available";
       }
       _updateState();
+    }).catchError((err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     });
   }
 

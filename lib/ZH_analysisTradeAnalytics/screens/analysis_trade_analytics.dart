@@ -1,4 +1,7 @@
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
@@ -28,6 +31,7 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
   String? _selectedStock;
   TradeAnalyticsTimeDropdown? selectedTimeForAllTrade;
   allTradeAlias.AllTradeAnalyticsResponse? allTrade;
+  ApiStateProvider? _apiStateProvider;
 
   List<SortToggleButton> allTradeTableTitle = [
     SortToggleButton(0, '#', true, true),
@@ -51,6 +55,7 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
+    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     selectedTimeForAllTrade =
         timePeriodOptionsForAllTrade[timePeriodOptionsForAllTrade.length - 1];
     getAllTradeData();
@@ -484,15 +489,21 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
   }
 
   Future<void> getAllTradeData() async {
-    AnalysisTradeAnalyticsRestApiService()
-        .allTradeAnalyticsTable(AllTradeAnalyticsRequest(
-      stockName: _selectedStock,
-      month: selectedTimeForAllTrade!.timePeriodNumber,
-    ))
-        .then((value) {
-      allTrade = value;
+    try {
+      allTrade = await AnalysisTradeAnalyticsRestApiService()
+          .allTradeAnalyticsTable(AllTradeAnalyticsRequest(
+        stockName: _selectedStock,
+        month: selectedTimeForAllTrade!.timePeriodNumber,
+      ));
+
       _updateState();
-    });
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        apiState: _apiStateProvider!,
+      );
+    }
   }
 
   @override

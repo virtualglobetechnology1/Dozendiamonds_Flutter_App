@@ -6,6 +6,7 @@ import 'package:dozen_diamond/ZH_analysisSettledRecentTrade/screens/analysis_set
 import 'package:dozen_diamond/ZH_analysisTradeAnalytics/screens/analysis_trade_analytics.dart';
 import 'package:dozen_diamond/ZH_analysisUnsettledClosestBuy/screens/analysis_unsettled_closest_buy.dart';
 import 'package:dozen_diamond/ZH_analysisUnsettledRecentBuy/screens/analysis_unsettled_recent_buy.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/widgets/nav_drawer.dart';
@@ -45,12 +46,14 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   String? _selectedStock;
   String? _selectedStockDropdownPlaceholder = "";
   String? warningMessage = "";
+  ApiStateProvider? _apiStateProvider;
 
   @override
   void initState() {
     super.initState();
     warningMessage = "Please select ticker";
     getSelectedStockList();
+    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
   }
 
   _updateState() {
@@ -76,6 +79,8 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
           _selectedStockDropdownPlaceholder = "No stocks available";
         }
         _updateState();
+      }).catchError((err) {
+        restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
       });
     });
   }

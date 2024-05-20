@@ -1,6 +1,9 @@
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import '../models/actual_vs_computed_alpha_request.dart';
@@ -34,11 +37,14 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
   List<FlSpot> hiddenAlphaGainGraphData = [];
   final formatter = NumberFormat.compact(locale: "en_US", explicitSign: false);
 
+  ApiStateProvider? _apiStateProvider;
+
   @override
   void initState() {
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
+    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
 
     getActualVsComputedAlpha();
     // getSelectedStockList();
@@ -52,16 +58,16 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
 
   Future<void> getActualVsComputedAlpha() async {
     // 100 indicates fetching all records from starting
-    AnalysisAlphaRestApiService()
-        .actualVsCalculatedAlpha(
-            ActualVscomputedAlphaRequest(month: 100, stockName: _selectedStock))
-        .then((value) {
-      if (value!.status!) {
-        actualVsComputedAlpha = value;
-        if (value.data!.isNotEmpty) {
+    try {
+      actualVsComputedAlpha = await AnalysisAlphaRestApiService()
+          .actualVsCalculatedAlpha(ActualVscomputedAlphaRequest(
+              month: 100, stockName: _selectedStock));
+
+      if (actualVsComputedAlpha!.status!) {
+        if (actualVsComputedAlpha!.data!.isNotEmpty) {
           List<FlSpot> actualAlpha = [];
           List<FlSpot> computedAlpha = [];
-          value.data!.forEach((stockData) {
+          actualVsComputedAlpha!.data!.forEach((stockData) {
             computedAlpha.add(FlSpot(double.parse(stockData.price!),
                 double.parse(stockData.alpha!)));
             actualAlpha.add(FlSpot(double.parse(stockData.price!),
@@ -112,10 +118,14 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
           ));
         }
       } else {
-        warningMessage = value.msg ?? "Insufficient trade record for analysis";
+        warningMessage = actualVsComputedAlpha!.message ??
+            "Insufficient trade record for analysis";
       }
-      _updateState();
-    });
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+    }
+
+    _updateState();
   }
 
   Widget actualVsComputedAlphaCsvDialog() {

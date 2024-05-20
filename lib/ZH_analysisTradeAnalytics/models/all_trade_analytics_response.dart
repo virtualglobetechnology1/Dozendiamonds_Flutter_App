@@ -1,39 +1,66 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class AllTradeAnalyticsResponse implements ApiRequestResponse {
-  List<Data>? data;
   bool? status;
-  String? msg;
+  String? message;
+  Success? success;
+  List<Data>? data;
 
-  AllTradeAnalyticsResponse({this.data, this.status, this.msg});
+  AllTradeAnalyticsResponse(
+      {this.status, this.message, this.success, this.data});
 
-  @override
   AllTradeAnalyticsResponse fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    message = json['message'];
+    success = json['success'] != null
+        ? new Success().fromJson(json['success'])
+        : null;
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
         data!.add(new Data().fromJson(v));
       });
     }
-    status = json['status'];
-    msg = json['msg'];
     return this;
   }
 
-  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['message'] = this.message;
+    if (this.success != null) {
+      data['success'] = this.success!.toJson();
+    }
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
-    data['status'] = this.status;
-    data['msg'] = this.msg;
+    return data;
+  }
+}
+
+class Success implements ApiRequestResponse {
+  String? description;
+  String? suggestion;
+
+  Success({this.description, this.suggestion});
+
+  Success fromJson(Map<String, dynamic> json) {
+    description = json['description'];
+    suggestion = json['suggestion'];
+    return this;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['description'] = this.description;
+    data['suggestion'] = this.suggestion;
     return data;
   }
 }
 
 class Data implements ApiRequestResponse {
   int? tradeNumber;
+  String? stockName;
   int? bought;
   String? price;
   String? cost;
@@ -42,15 +69,16 @@ class Data implements ApiRequestResponse {
 
   Data(
       {this.tradeNumber,
+      this.stockName,
       this.bought,
       this.price,
       this.cost,
       this.profit,
       this.purchaseDate});
 
-  @override
   Data fromJson(Map<String, dynamic> json) {
     tradeNumber = json['trade_number'];
+    stockName = json['stock_name'];
     bought = json['bought'];
     price = json['price'];
     cost = json['cost'];
@@ -59,10 +87,10 @@ class Data implements ApiRequestResponse {
     return this;
   }
 
-  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
+    final Map<String, dynamic> data = new Map<String, dynamic>();
     data['trade_number'] = this.tradeNumber;
+    data['stock_name'] = this.stockName;
     data['bought'] = this.bought;
     data['price'] = this.price;
     data['cost'] = this.cost;

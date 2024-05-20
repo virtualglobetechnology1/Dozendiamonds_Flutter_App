@@ -1,5 +1,7 @@
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
 
 import '../models/settled_recent_trade_csv_request.dart';
 import '../services/analysis_settled_recent_trade_rest_api_service.dart';
@@ -15,6 +17,15 @@ class SettledRecentTradeCsvDialog extends StatefulWidget {
 
 class _SettledClosestTradeCsvDialogState
     extends State<SettledRecentTradeCsvDialog> {
+  ApiStateProvider? _apiStateProvider;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -53,6 +64,9 @@ class _SettledClosestTradeCsvDialogState
                               stockName: widget.stockName))
                       .then((value) {
                     Fluttertoast.showToast(msg: value.msg!);
+                  }).catchError((err) {
+                    restApiErrorDialog(context,
+                        error: err, apiState: _apiStateProvider!);
                   });
                 },
                 child: Text('OK', style: TextStyle(fontSize: 18)),

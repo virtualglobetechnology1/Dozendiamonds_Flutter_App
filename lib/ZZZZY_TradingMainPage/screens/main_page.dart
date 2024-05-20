@@ -1133,11 +1133,8 @@ class _MainPageState extends State<MainPage>
         // tabsButtonVisibility[1]();
         // print("function is being executed");
         for (int i = 0; i < 4; i++) {
-          print("On iteration $i the length is ${tabsButtonVisibility.length}");
-          if (value != i) {
-            tabsButtonVisibility[
-                i](); // Execute the function at the current index
-            print('function executing on where $value on $i');
+          if (value != i && _tradeMainProvider!.singleLadderExist) {
+            tabsButtonVisibility[i]();
           }
         }
 

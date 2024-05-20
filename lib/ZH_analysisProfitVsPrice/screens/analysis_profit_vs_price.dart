@@ -1,6 +1,9 @@
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
@@ -27,7 +30,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
   String? _selectedStock;
   TradeAnalyticsTimeDropdown? _selectedTimePeriod;
   AnalysisType? _selectedAnalysisType;
-  List<Data> graphData = [];
+  AnalyticsProfitVsPriceGraphResponse? graphData;
   List<LineChartBarData> selectedGraphData = [];
   List<FlSpot> hiddenGraphData = [];
   List<TradeAnalyticsTimeDropdown> timePeriodOptions = [
@@ -40,6 +43,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
   ];
   final formatter = NumberFormat.compact(locale: "en_US", explicitSign: false);
   bool _graphDataAvailable = false;
+  ApiStateProvider? _apiStateProvider;
 
   @override
   void initState() {
@@ -47,6 +51,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
     _selectedTimePeriod = timePeriodOptions[timePeriodOptions.length - 1];
+    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     getProfitVsPriceGraphData();
     // getSelectedStockList();
   }
@@ -71,7 +76,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                       if (value!.timePeriodNumber != 0) {
                         getProfitVsPriceGraphData();
                       } else {
-                        graphData.clear();
+                        graphData!.data!.clear();
                         selectedGraphData.clear();
                         _graphDataAvailable = false;
                         _updateState();
@@ -125,7 +130,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                             () {},
                           );
                         }
-                        graphData.clear();
+                        graphData!.data!.clear();
                         selectedGraphData.clear();
                         _graphDataAvailable = false;
                         _updateState();
@@ -239,42 +244,41 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
   }
 
   Future<void> getProfitVsPriceGraphData() async {
-    AnalysisProfitVsPriceRestApiService()
-        .analyticsProfitVsPriceGraph(AnalyticsProfitVsPriceGraphRequest(
-            month: _selectedTimePeriod!.timePeriodNumber,
-            stockName: _selectedStock))
-        .then((value) {
-      if (value!.status!) {
-        graphData = value.data!;
+    try {
+      graphData = await AnalysisProfitVsPriceRestApiService()
+          .analyticsProfitVsPriceGraph(AnalyticsProfitVsPriceGraphRequest(
+              month: _selectedTimePeriod!.timePeriodNumber,
+              stockName: _selectedStock));
 
-        for (var i = 0; i < value.data!.length; i++) {
-          hiddenGraphData.add(FlSpot(double.parse(value.data![i].price!),
-              double.parse(value.data![i].profit!)));
+      if (graphData!.status!) {
+        for (var i = 0; i < graphData!.data!.length; i++) {
+          hiddenGraphData.add(FlSpot(double.parse(graphData!.data![i].price!),
+              double.parse(graphData!.data![i].profit!)));
           selectedGraphData.add(LineChartBarData(
             spots: [
-              FlSpot(double.parse(value.data![i].price!),
-                  double.parse(value.data![i].profit!))
+              FlSpot(double.parse(graphData!.data![i].price!),
+                  double.parse(graphData!.data![i].profit!))
             ],
             color: Color.fromARGB(255, 0, 145, 255),
             dotData: FlDotData(
               getDotPainter: (p0, p1, p2, p3) {
                 print('j $i');
-                if (value.data![i].type == 'BUY') {
+                if (graphData!.data![i].type == 'BUY') {
                   if (i == 0) {
                     return FlDotCrossPainter(
                         color: Color.fromARGB(255, 0, 255, 34), size: 12);
-                  } else if (i == value.data!.length - 1) {
+                  } else if (i == graphData!.data!.length - 1) {
                     return FlDotSquarePainter(
                         color: Color.fromARGB(255, 0, 255, 34), size: 8);
                   } else {
                     return FlDotCirclePainter(
                         color: Color.fromARGB(255, 0, 255, 34));
                   }
-                } else if (value.data![i].type == 'SELL') {
+                } else if (graphData!.data![i].type == 'SELL') {
                   if (i == 0) {
                     return FlDotCrossPainter(
                         color: const Color.fromARGB(255, 255, 0, 0), size: 12);
-                  } else if (i == value.data!.length - 1) {
+                  } else if (i == graphData!.data!.length - 1) {
                     return FlDotSquarePainter(
                         color: const Color.fromARGB(255, 255, 0, 0), size: 8);
                   } else {
@@ -292,26 +296,26 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
           color: Color.fromARGB(255, 0, 145, 255),
           dotData: FlDotData(
             getDotPainter: (p0, p1, p2, p3) {
-              for (var i = 0; i < graphData.length; i++) {
-                if (p0.x == double.parse(graphData[i].price!) &&
-                    p0.y == double.parse(graphData[i].profit!)) {
-                  if (graphData[i].type == 'BUY') {
+              for (var i = 0; i < graphData!.data!.length; i++) {
+                if (p0.x == double.parse(graphData!.data![i].price!) &&
+                    p0.y == double.parse(graphData!.data![i].profit!)) {
+                  if (graphData!.data![i].type == 'BUY') {
                     if (i == 0) {
                       return FlDotCrossPainter(
                           color: Color.fromARGB(255, 0, 255, 34), size: 12);
-                    } else if (i == graphData.length - 1) {
+                    } else if (i == graphData!.data!.length - 1) {
                       return FlDotSquarePainter(
                           color: Color.fromARGB(255, 0, 255, 34), size: 8);
                     } else {
                       return FlDotCirclePainter(
                           color: Color.fromARGB(255, 0, 255, 34));
                     }
-                  } else if (graphData[i].type == 'SELL') {
+                  } else if (graphData!.data![i].type == 'SELL') {
                     if (i == 0) {
                       return FlDotCrossPainter(
                           color: const Color.fromARGB(255, 255, 0, 0),
                           size: 12);
-                    } else if (i == graphData.length - 1) {
+                    } else if (i == graphData!.data!.length - 1) {
                       return FlDotSquarePainter(
                           color: const Color.fromARGB(255, 255, 0, 0), size: 8);
                     } else {
@@ -327,9 +331,12 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
           ),
         ));
         _graphDataAvailable = selectedGraphData.length > 0;
-        _updateState();
       }
-    });
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+    }
+
+    _updateState();
   }
 
   Widget accountVsPriceLineChart() {

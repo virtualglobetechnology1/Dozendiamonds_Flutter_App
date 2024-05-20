@@ -34,7 +34,6 @@ class AnalysisProfitVsPriceRestApiService {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: _accessToken
       });
-
       if (httpStatusChecker(response)) {
         var apiResponse = json.decode(response.body);
         return AnalyticsProfitVsPriceGraphResponse().fromJson(apiResponse);
@@ -52,7 +51,8 @@ class AnalysisProfitVsPriceRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/stock/analytics/downloadCsv");
+      var url = Uri.parse(
+          "$baseUrl$userId/stock/analytics/profit-vs-price/downloadCsv");
 
       var payload = jsonEncode(stockData.toJson());
 
@@ -73,7 +73,7 @@ class AnalysisProfitVsPriceRestApiService {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      throw e;
+      throw HttpApiException(errorCode: 404);
     }
   }
 }

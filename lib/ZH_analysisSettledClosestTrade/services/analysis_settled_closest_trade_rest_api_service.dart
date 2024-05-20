@@ -30,7 +30,7 @@ class AnalysisSettledClosestTradeRestApiService {
       final userId = await _getUserID;
 
       var url = Uri.parse(
-          "$baseUrl$userId/stock/analytic-table/settled/trade?sort=closest");
+          "$baseUrl$userId/stock/analytic-table/settled-trade?sort=closest");
 
       var payload = jsonEncode(stockData.toJson());
       var response = await http.post(

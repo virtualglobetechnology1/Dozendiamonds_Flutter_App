@@ -31,7 +31,8 @@ class AnalysisUnsettledRecentBuyRestApiService {
 
       final userId = await _getUserID;
 
-      var url = Uri.parse("$baseUrl$userId/stock/unsettled-buy?sort=closest");
+      var url =
+          Uri.parse("$baseUrl$userId/stock/analytic/unsettled-buy?sort=recent");
 
       var payload = jsonEncode(stockData.toJson());
       var response = await http.post(
