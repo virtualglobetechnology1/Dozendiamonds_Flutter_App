@@ -147,6 +147,52 @@ class _MainPageState extends State<MainPage>
 
   List<Function> tabsButtonVisibility = [];
 
+  Future<void> _activityDownloadCsv() async {
+    await TradeMainRestApiService().activityDownloadCsv().then((res) {
+      ApiStateProvider().resetApiRetry();
+      if (res?.status == true) {
+        Navigator.of(context).pop();
+        Fluttertoast.showToast(
+            msg: "${res?.message}",
+            toastLength: Toast.LENGTH_SHORT,
+            backgroundColor: Colors.green,
+            textColor: Colors.white,
+            fontSize: 16.0);
+      }
+    }).catchError((err) {
+      Navigator.of(context).pop();
+      restApiErrorDialog(
+        context,
+        error: err,
+        action: _activityDownloadCsv,
+        apiState: _apiStateProvider!,
+      );
+    });
+  }
+
+  Future<void> _startTrading() async {
+    _tradeMainProvider?.updateTradingStatus = null;
+
+    TradeMainRestApiService()
+        .startTrading(
+      StartTradingRequest(
+        actTradingStatus: false,
+      ),
+    )
+        .then((res) async {
+      ApiStateProvider().resetApiRetry();
+      await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+      await refreshDataAtSimulation();
+    }).catchError((err) {
+      restApiErrorDialog(
+        context,
+        error: err,
+        action: _startTrading,
+        apiState: _apiStateProvider!,
+      );
+    });
+  }
+
   Future<void> callInitialApi() async {
     try {
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
@@ -185,7 +231,7 @@ class _MainPageState extends State<MainPage>
       restApiErrorDialog(
         context,
         error: err,
-        errorAction: ErrorAction.closeDialog,
+        action: refreshDataAtSimulation,
         apiState: _apiStateProvider!,
       );
     }
@@ -593,27 +639,7 @@ class _MainPageState extends State<MainPage>
                                 ),
                               ),
                               onPressed: () async {
-                                await TradeMainRestApiService()
-                                    .activityDownloadCsv()
-                                    .then((res) {
-                                  if (res?.status == true) {
-                                    Navigator.of(context).pop();
-                                    Fluttertoast.showToast(
-                                        msg: "${res?.message}",
-                                        toastLength: Toast.LENGTH_SHORT,
-                                        backgroundColor: Colors.green,
-                                        textColor: Colors.white,
-                                        fontSize: 16.0);
-                                  }
-                                }).catchError((err) {
-                                  Navigator.of(context).pop();
-                                  restApiErrorDialog(
-                                    context,
-                                    error: err,
-                                    errorAction: ErrorAction.closeDialog,
-                                    apiState: _apiStateProvider!,
-                                  );
-                                });
+                                _activityDownloadCsv();
                               },
                               child: const Text('Ok'),
                             ),
@@ -728,26 +754,7 @@ class _MainPageState extends State<MainPage>
                       ),
                     ),
                     onPressed: () {
-                      _tradeMainProvider?.updateTradingStatus = null;
-
-                      TradeMainRestApiService()
-                          .startTrading(
-                        StartTradingRequest(
-                          actTradingStatus: false,
-                        ),
-                      )
-                          .then((res) async {
-                        await _tradeMainProvider!
-                            .getTradeMenuButtonsVisibilityStatus();
-                        await refreshDataAtSimulation();
-                      }).catchError((err) {
-                        restApiErrorDialog(
-                          context,
-                          error: err,
-                          errorAction: ErrorAction.closeDialog,
-                          apiState: _apiStateProvider!,
-                        );
-                      });
+                      _startTrading();
                     },
                     child: const Text(
                       "Stop Trading",
