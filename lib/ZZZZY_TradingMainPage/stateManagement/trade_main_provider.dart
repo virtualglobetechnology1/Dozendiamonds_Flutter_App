@@ -218,9 +218,11 @@ class TradeMainProvider extends ChangeNotifier {
         updateSimulationVisibility = res.data?.isStartTradingOn ?? false;
         _isAbleToSendCsv = res.data!.isAbleToSendCsv!;
         _singleLadderExist = res.data!.anyLadderExists!;
-        if (res.data!.currentTradingStatus == "simulation") {
+        if ((res.data!.currentTradingStatus ?? "").toUpperCase() ==
+            "SIMULATION") {
           tradingOptions = TradingOptions.simulationTradingWithSimulatedPrices;
-        } else if (res.data!.currentTradingStatus == "PracticeMarket") {
+        } else if ((res.data!.currentTradingStatus ?? "").toUpperCase() ==
+            "PRACTICEMARKET") {
           tradingOptions = TradingOptions.simulationTradingWithRealValues;
         } else {
           tradingOptions = TradingOptions.tradingWithRealCash;

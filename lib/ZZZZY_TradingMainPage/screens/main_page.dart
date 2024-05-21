@@ -1109,19 +1109,25 @@ class _MainPageState extends State<MainPage>
   Widget tradeTabBarBtnWidget() {
     tabsButtonVisibility = [
       () {
-        _positionProvider?.defaultVisibilitySOfPositionBtns =
-            _positionProvider!.positions!.data!.length;
+        if (_positionProvider!.positions != null) {
+          _positionProvider?.defaultVisibilitySOfPositionBtns =
+              _positionProvider!.positions!.data!.length;
+        }
       },
       () {
         _ladderProvider?.defaultVisibilitySOfLadderBtns = 0;
       },
       () {
-        _tradesProvider?.defaultVisibilitySOfTradesBtns =
-            _tradesProvider!.trades!.data!.length;
+        if (_tradesProvider!.trades != null) {
+          _tradesProvider?.defaultVisibilitySOfTradesBtns =
+              _tradesProvider!.trades!.data!.length;
+        }
       },
       () {
-        _orderProvider?.defaultVisibilitySOfOrderBtns =
-            _orderProvider!.orders!.data!.length;
+        if (_orderProvider!.orders != null) {
+          _orderProvider?.defaultVisibilitySOfOrderBtns =
+              _orderProvider!.orders!.data!.length;
+        }
       }
     ];
     return TabBar(

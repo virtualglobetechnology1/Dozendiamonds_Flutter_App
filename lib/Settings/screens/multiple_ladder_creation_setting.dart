@@ -74,7 +74,6 @@ class _MultipleLadderCreationState extends State<MultipleLadderCreation> {
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   value: switchOnOff,
                   onChanged: (value) async {
-                    print("asdlkgnadsng$switchOnOff");
                     setLocalState(() {
                       switchOnOff = value;
                     });
@@ -112,8 +111,6 @@ class _MultipleLadderCreationState extends State<MultipleLadderCreation> {
                   ),
                   header(
                     "Enable Multiple Ladder Creation",
-                    // "Enable multiple ladder creation for a particular Stock",
-                    // "Enable Multiple Ladder Creation For A Particular Stock",
                   ),
                 ],
               ),

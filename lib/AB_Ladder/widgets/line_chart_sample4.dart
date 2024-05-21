@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
@@ -137,10 +138,10 @@ class _LineChartSample4State extends State<LineChartSample4> {
     _historicalData.clear();
     yAxisLabels.clear();
     for (var i = 0; i < widget.historicalData.length; i++) {
-      final temp = (widget.historicalData[i]["close"]).toString();
+      final temp = (widget.historicalData[i]["Close"]).toString();
       final temp1 = double.parse(temp);
       _historicalData.add(temp1);
-      yAxisLabels[i + 1] = widget.historicalData[i]["date"].toString();
+      yAxisLabels[i + 1] = widget.historicalData[i]["Date"].toString();
     }
 
     final maximumHistoricalValue = _historicalData.reduce(max);
@@ -268,19 +269,19 @@ class _LineChartSample4State extends State<LineChartSample4> {
           sideTitles: SideTitles(showTitles: false),
         ),
         bottomTitles: AxisTitles(sideTitles: bottomTitles),
-        leftTitles: AxisTitles(
-          sideTitles: SideTitles(
-            showTitles: true,
-            interval: widget.stepSize,
-            reservedSize: 42.0,
-            getTitlesWidget: (value, meta) {
-              if (value == _minYValue || value == _maxYValue) {
-                return const SizedBox();
-              }
-              return leftTile(value.toStringAsFixed(2));
-            },
-          ),
-        ),
+        // leftTitles: AxisTitles(
+        //   sideTitles: SideTitles(
+        //     showTitles: true,
+        //     interval: widget.stepSize,
+        //     reservedSize: 42.0,
+        //     getTitlesWidget: (value, meta) {
+        //       if (value == _minYValue || value == _maxYValue) {
+        //         return const SizedBox();
+        //       }
+        //       return leftTile(value.toStringAsFixed(2));
+        //     },
+        //   ),
+        // ),
       ),
       gridData: FlGridData(
         show: false,

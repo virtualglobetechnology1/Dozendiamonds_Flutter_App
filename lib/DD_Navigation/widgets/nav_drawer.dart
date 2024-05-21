@@ -72,73 +72,73 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   color: value.defaultTheme ? Colors.black : Colors.white70,
                   height: 0.3,
                 ),
-                Container(
-                  decoration: BoxDecoration(
-                    color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
-                  ),
-                  child: ListTile(
-                    onTap: () {
-                      Fluttertoast.showToast(
-                          msg: "This feature will unlock soon");
-                      // Navigator.of(context).pop();
-                      // Navigator.of(context).push(MaterialPageRoute(
-                      //   builder: (context) {
-                      //     return SupportAppPage(
-                      //       updateIndex: widget.updateIndex,
-                      //       title: 'Profile',
-                      //     );
-                      //   },
-                      // ));
-                    },
-                    leading: Icon(
-                      FontAwesomeIcons.solidUser,
-                      size: 25,
-                      color: value.defaultTheme ? Colors.black : Colors.white70,
-                    ),
-                    title: Text(
-                      'Profile',
-                      style: TextStyle(fontSize: 15),
-                    ),
-                  ),
-                ),
-                Container(
-                  decoration: BoxDecoration(
-                    color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
-                  ),
-                  child: ListTile(
-                    onTap: () {
-                      showAccountOption = !showAccountOption;
-                      _updateState();
-                      // Navigator.of(context).pop();
-                      // Navigator.of(context).pushReplacement(MaterialPageRoute(
-                      //   builder: (context) {
-                      //     return BottomNavigationbar(
-                      //       enableBackButton: false,
-                      //       enableMenuButton: true,
-                      //       bottomNavigatonIndex: 0,
-                      //     );
-                      //   },
-                      // ));
-                    },
-                    leading: Image.asset(
-                      "lib/global/assets/icons/ic_wallet.png",
-                      width: 25,
-                      color: value.defaultTheme ? Colors.black : Colors.white70,
-                    ),
-                    trailing: Icon(
-                      showAccountOption
-                          ? Icons.keyboard_arrow_up
-                          : Icons.keyboard_arrow_down,
-                      color: value.defaultTheme ? Colors.black : Colors.white70,
-                    ),
-                    title: const Text(
-                      'Account',
-                      style: TextStyle(fontSize: 15),
-                    ),
-                  ),
-                ),
+                // Container(
+                //   decoration: BoxDecoration(
+                //     color:
+                //         value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                //   ),
+                //   child: ListTile(
+                //     onTap: () {
+                //       Fluttertoast.showToast(
+                //           msg: "This feature will unlock soon");
+                //       // Navigator.of(context).pop();
+                //       // Navigator.of(context).push(MaterialPageRoute(
+                //       //   builder: (context) {
+                //       //     return SupportAppPage(
+                //       //       updateIndex: widget.updateIndex,
+                //       //       title: 'Profile',
+                //       //     );
+                //       //   },
+                //       // ));
+                //     },
+                //     leading: Icon(
+                //       FontAwesomeIcons.solidUser,
+                //       size: 25,
+                //       color: value.defaultTheme ? Colors.black : Colors.white70,
+                //     ),
+                //     title: Text(
+                //       'Profile',
+                //       style: TextStyle(fontSize: 15),
+                //     ),
+                //   ),
+                // ),
+                // Container(
+                //   decoration: BoxDecoration(
+                //     color:
+                //         value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                //   ),
+                //   child: ListTile(
+                //     onTap: () {
+                //       showAccountOption = !showAccountOption;
+                //       _updateState();
+                //       // Navigator.of(context).pop();
+                //       // Navigator.of(context).pushReplacement(MaterialPageRoute(
+                //       //   builder: (context) {
+                //       //     return BottomNavigationbar(
+                //       //       enableBackButton: false,
+                //       //       enableMenuButton: true,
+                //       //       bottomNavigatonIndex: 0,
+                //       //     );
+                //       //   },
+                //       // ));
+                //     },
+                //     leading: Image.asset(
+                //       "lib/global/assets/icons/ic_wallet.png",
+                //       width: 25,
+                //       color: value.defaultTheme ? Colors.black : Colors.white70,
+                //     ),
+                //     trailing: Icon(
+                //       showAccountOption
+                //           ? Icons.keyboard_arrow_up
+                //           : Icons.keyboard_arrow_down,
+                //       color: value.defaultTheme ? Colors.black : Colors.white70,
+                //     ),
+                //     title: const Text(
+                //       'Account',
+                //       style: TextStyle(fontSize: 15),
+                //     ),
+                //   ),
+                // ),
                 if (showAccountOption) ...[
                   // Divider(
                   //   color: Colors.white70,
@@ -317,91 +317,91 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     ),
                   ),
                 ),
-                Container(
-                  decoration: BoxDecoration(
-                    color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
-                  ),
-                  child: ListTile(
-                    onTap: () {
-                      Fluttertoast.showToast(
-                          msg: "This feature will unlock soon");
-                      // Navigator.of(context).pop();
-                      // Navigator.of(context).push(MaterialPageRoute(
-                      //   builder: (context) {
-                      //     // return SupportAppPage(
-                      //     //   updateIndex: widget.updateIndex,
-                      //     //   title: 'Faqs',
-                      //     // );
-                      //     // return SelectAccount();
-                      //   },
-                      // ));
-                    },
-                    leading: Image.asset(
-                      "lib/global/assets/icons/ic_faqs.png",
-                      width: 25,
-                      color: value.defaultTheme ? Colors.black : Colors.white70,
-                    ),
-                    title: const Text(
-                      'Faqs',
-                      style: TextStyle(fontSize: 15),
-                    ),
-                  ),
-                ),
-                Container(
-                  decoration: BoxDecoration(
-                    color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
-                  ),
-                  child: ListTile(
-                    onTap: () {
-                      // Navigator.of(context).pop();
-                      // Navigator.of(context).push(MaterialPageRoute(
-                      //   builder: (context) {
-                      //     return SupportAppPage(
-                      //       title: 'Support',
-                      //       updateIndex: widget.updateIndex,
-                      //     );
-                      //   },
-                      // ));
-                      Fluttertoast.showToast(
-                          msg: "This feature will unlock soon");
-                    },
-                    leading: Image.asset(
-                      "lib/global/assets/icons/ic_support.png",
-                      width: 25,
-                      color: value.defaultTheme ? Colors.black : Colors.white70,
-                    ),
-                    title: const Text(
-                      'Support',
-                      style: TextStyle(fontSize: 15),
-                    ),
-                  ),
-                ),
-                Container(
-                  decoration: BoxDecoration(
-                    color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
-                  ),
-                  child: ListTile(
-                    onTap: () {
-                      Fluttertoast.showToast(
-                          msg: "This feature will unlock soon");
+                // Container(
+                //   decoration: BoxDecoration(
+                //     color:
+                //         value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                //   ),
+                //   child: ListTile(
+                //     onTap: () {
+                //       Fluttertoast.showToast(
+                //           msg: "This feature will unlock soon");
+                //       // Navigator.of(context).pop();
+                //       // Navigator.of(context).push(MaterialPageRoute(
+                //       //   builder: (context) {
+                //       //     // return SupportAppPage(
+                //       //     //   updateIndex: widget.updateIndex,
+                //       //     //   title: 'Faqs',
+                //       //     // );
+                //       //     // return SelectAccount();
+                //       //   },
+                //       // ));
+                //     },
+                //     leading: Image.asset(
+                //       "lib/global/assets/icons/ic_faqs.png",
+                //       width: 25,
+                //       color: value.defaultTheme ? Colors.black : Colors.white70,
+                //     ),
+                //     title: const Text(
+                //       'Faqs',
+                //       style: TextStyle(fontSize: 15),
+                //     ),
+                //   ),
+                // ),
+                // Container(
+                //   decoration: BoxDecoration(
+                //     color:
+                //         value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                //   ),
+                //   child: ListTile(
+                //     onTap: () {
+                //       // Navigator.of(context).pop();
+                //       // Navigator.of(context).push(MaterialPageRoute(
+                //       //   builder: (context) {
+                //       //     return SupportAppPage(
+                //       //       title: 'Support',
+                //       //       updateIndex: widget.updateIndex,
+                //       //     );
+                //       //   },
+                //       // ));
+                //       Fluttertoast.showToast(
+                //           msg: "This feature will unlock soon");
+                //     },
+                //     leading: Image.asset(
+                //       "lib/global/assets/icons/ic_support.png",
+                //       width: 25,
+                //       color: value.defaultTheme ? Colors.black : Colors.white70,
+                //     ),
+                //     title: const Text(
+                //       'Support',
+                //       style: TextStyle(fontSize: 15),
+                //     ),
+                //   ),
+                // ),
+                // Container(
+                //   decoration: BoxDecoration(
+                //     color:
+                //         value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                //   ),
+                //   child: ListTile(
+                //     onTap: () {
+                //       Fluttertoast.showToast(
+                //           msg: "This feature will unlock soon");
 
-                      // Fluttertoast.showToast(
-                      //     msg: "This feature will unlock soon");
-                    },
-                    leading: Image.asset(
-                      "lib/global/assets/icons/ic_about.png",
-                      width: 25,
-                      color: value.defaultTheme ? Colors.black : Colors.white70,
-                    ),
-                    title: const Text(
-                      'About',
-                      style: TextStyle(fontSize: 15),
-                    ),
-                  ),
-                ),
+                //       // Fluttertoast.showToast(
+                //       //     msg: "This feature will unlock soon");
+                //     },
+                //     leading: Image.asset(
+                //       "lib/global/assets/icons/ic_about.png",
+                //       width: 25,
+                //       color: value.defaultTheme ? Colors.black : Colors.white70,
+                //     ),
+                //     title: const Text(
+                //       'About',
+                //       style: TextStyle(fontSize: 15),
+                //     ),
+                //   ),
+                // ),
                 kIsWeb
                     ? Container(
                         decoration: BoxDecoration(
