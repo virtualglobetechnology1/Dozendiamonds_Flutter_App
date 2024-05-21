@@ -1,3 +1,8 @@
+import 'dart:io';
+
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
+
 import '../../F_funds/services/funds_rest_api_service.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/constants/custom_colors_light.dart';
@@ -31,6 +36,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
   bool fetchingTotalCashAvailable = true;
   String remainingAmount = '0';
   bool amountExceedingTotalCash = false;
+  ApiStateProvider? _apiStateProvider;
 
   List<FocusNode> focusNodes = [];
 
@@ -72,61 +78,97 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
   }
 
   void getTotalCashAvailable() {
-    stockAmountController.clear();
-    _stockLister.clear();
-    FundsRestApiService().totalCashAvailable().then((value) {
-      totalAllocatedAmount =
-          double.parse(value.data!.usrAccuntCashAvailable ?? "0");
-      if (totalAllocatedAmount <= 0) {
-        // warningMessage =
-        //     "Your current cash balance is not enough for allocation. Please add funds to your account to proceed.";
-      }
-      fetchingTotalCashAvailable = false;
-      _updateState();
-    });
+    try {
+      stockAmountController.clear();
+      _stockLister.clear();
+      FundsRestApiService().totalCashAvailable().then((value) {
+        ApiStateProvider().resetApiRetry();
+        totalAllocatedAmount =
+            double.parse(value.data!.usrAccuntCashAvailable ?? "0");
+        if (totalAllocatedAmount <= 0) {
+          // warningMessage =
+          //     "Your current cash balance is not enough for allocation. Please add funds to your account to proceed.";
+        }
+        fetchingTotalCashAvailable = false;
+        _updateState();
+      });
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context,
+          error: err,
+          action: getTotalCashAvailable,
+          apiState: _apiStateProvider!);
+    }
   }
 
   void _getStocksAllocatedAmountList() async {
-    SharedPreferences.getInstance().then((pref) {
-      AllocationRestApiService()
-          .getStocksAllocatedAmountList(GetStocksAllocatedAmountRequest(
-        regId: pref.getInt("reg_id").toString(),
-      ))
-          .then((res) {
-        try {
-          if (mounted) {
-            setState(() {
-              isLoading = false;
+    try {
+      SharedPreferences.getInstance().then((pref) {
+        AllocationRestApiService()
+            .getStocksAllocatedAmountList(GetStocksAllocatedAmountRequest(
+          regId: pref.getInt("reg_id").toString(),
+        ))
+            .then((res) {
+          try {
+            if (mounted) {
+              setState(() {
+                isLoading = false;
 
-              for (var i = 0; i < res!.data!.length; i++) {
-                print("maaaa");
-                TextEditingController allocatedAmountController =
-                    new TextEditingController();
+                for (var i = 0; i < res!.data!.length; i++) {
+                  print("maaaa");
+                  TextEditingController allocatedAmountController =
+                      new TextEditingController();
 
-                allocatedAmountController.text = numToComma(
-                        double.tryParse(res.data![i].allocatedAmount ?? "0.0"))
-                    .toString();
-                stockAmountController.add(allocatedAmountController);
-                focusNodes.add(FocusNode());
-                _stockLister.add(
-                  StockLister(
-                    stockSecurityId: res.data![i].symSecurityId!,
-                    stockName: res.data![i].symIssuerName!,
-                    stockCompanyName: res.data![i].symExchange!,
-                    allocatedPrice: res.data![i].allocatedAmount!,
-                    remainingAmount: res.remainingAmount!,
-                    symId: res.data![i].symId!,
-                  ),
-                );
-              }
-              this.remainingAmount = _stockLister[0].remainingAmount;
-            });
+                  allocatedAmountController.text = numToComma(double.tryParse(
+                          res.data![i].allocatedAmount ?? "0.0"))
+                      .toString();
+                  stockAmountController.add(allocatedAmountController);
+                  focusNodes.add(FocusNode());
+                  _stockLister.add(
+                    StockLister(
+                      stockSecurityId: res.data![i].symSecurityId!,
+                      stockName: res.data![i].symIssuerName!,
+                      stockCompanyName: res.data![i].symExchange!,
+                      allocatedPrice: res.data![i].allocatedAmount!,
+                      remainingAmount: res.remainingAmount!,
+                      symId: res.data![i].symId!,
+                    ),
+                  );
+                }
+                this.remainingAmount = _stockLister[0].remainingAmount;
+              });
+            }
+          } catch (e) {
+            print(e.toString());
           }
-        } catch (e) {
-          print(e.toString());
+        });
+      });
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context,
+          error: err,
+          action: _getStocksAllocatedAmountList,
+          apiState: _apiStateProvider!);
+    }
+  }
+
+  Future<void> _updateStockAllocatedAmount(
+      List<Data> listOfAllocatedAmount) async {
+    try {
+      AllocationRestApiService()
+          .updateStockAllocatedAmount(
+              UpdateStockAllocatedAmountRequest(data: listOfAllocatedAmount))
+          .then((value) {
+        ApiStateProvider().resetApiRetry();
+        if (value.message == "allocate amount updated") {
+        } else {
+          Fluttertoast.showToast(msg: "Something went wrong try again");
         }
       });
-    });
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context,
+          error: err,
+          action: () => _updateStockAllocatedAmount(listOfAllocatedAmount),
+          apiState: _apiStateProvider!);
+    }
   }
 
   Widget remainingCash() {
@@ -520,32 +562,8 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
                                                 .text
                                                 .replaceAll(",", "")));
                                   }
-                                  AllocationRestApiService()
-                                      .updateStockAllocatedAmount(
-                                          UpdateStockAllocatedAmountRequest(
-                                              data: listOfAllocatedAmount))
-                                      .then((value) {
-                                    if (value.message ==
-                                        "allocate amount updated") {
-                                      // Navigator.push(
-                                      //   context,
-                                      //   MaterialPageRoute(
-                                      //     builder: (context) =>
-                                      //         const ReviewLadderPage(),
-                                      //   ),
-                                      // ).then(
-                                      //   (value) {
-                                      //     getTotalCashAvailable();
-                                      //     _getStocksAllocatedAmountList();
-                                      //     _getUserRemainingAmount();
-                                      //   },
-                                      // );
-                                    } else {
-                                      Fluttertoast.showToast(
-                                          msg:
-                                              "Something went wrong try again");
-                                    }
-                                  });
+                                  _updateStockAllocatedAmount(
+                                      listOfAllocatedAmount);
                                 } else {
                                   Fluttertoast.showToast(msg: warningMessage);
                                 }
