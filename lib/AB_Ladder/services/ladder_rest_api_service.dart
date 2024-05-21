@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_request.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:http/http.dart' as http;
 
@@ -14,6 +15,7 @@ import '../models/get_ladder_response.dart';
 import '../models/get_position_by_id_response.dart';
 import '../models/get_updated_laddder_status_request.dart';
 import '../models/get_updated_ladder_status_response.dart';
+import '../models/stock_historical_data_response.dart';
 import '../models/update_ladder_request.dart';
 import '../models/update_ladder_response.dart';
 import '../models/user_ladder_download_csv_response.dart';
@@ -177,6 +179,33 @@ class LadderRestApiService {
       });
       if (httpStatusChecker(response)) {
         return GetPositionByIdResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<StockHistoricalDataResponse?> getStockHistoricalData(
+      StockHistoricalDataRequest stockData) async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl$userId/past-data");
+      var payload = json.encode(stockData.toJson());
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+      if (httpStatusChecker(response)) {
+        return StockHistoricalDataResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

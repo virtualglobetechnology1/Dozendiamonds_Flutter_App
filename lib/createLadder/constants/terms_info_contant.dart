@@ -16,7 +16,7 @@ class TermsInfoConstant {
       "Buy Quantity is quantity of units that are bought at the beginning of the trade.";
   final titleCashAllocated = "About Cash Allocated";
   final messageCashAllocated =
-      "Cash Allocated is the amount of cash Allocated for executing the ladder process at the beginning of the trade";
+      "Cash Allocated is the amount of cash Allocated for executing the ladder process at the beginning of the trade.";
   final titleStepSize = "About Step Size";
   final messageStepSize =
       "Step size is the size at which if the stock price increases or decreases, buy or sell activity is executed";

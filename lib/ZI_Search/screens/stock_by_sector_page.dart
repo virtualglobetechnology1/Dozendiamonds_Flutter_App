@@ -7,6 +7,7 @@ import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provide
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/login/constants/loginStyleConstants.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../global/functions/debouncer.dart';
 import '../../global/widgets/error_dialog.dart';
 import '../models/get_stock_name_list_request.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
@@ -38,10 +39,12 @@ class StockBySectorPage extends StatefulWidget {
 }
 
 class _SelectedStockPageState extends State<StockBySectorPage> {
+  Debouncer debouncer = Debouncer(milliSeconds: 500);
   CustomHomeAppBarProvider? appBarProvider;
   SocketProvider? _socketProviderWithoutListener;
   CreateLadderProvider? _createLadderProvider;
   ApiStateProvider? _apiStateProvider;
+  bool _isBtnClicked = false;
   SocketProvider _socketProvider({bool listen = true}) {
     return Provider.of<SocketProvider>(context, listen: false);
   }
@@ -59,12 +62,6 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     _apiStateProvider = Provider.of(context, listen: false);
     _createLadderProvider = Provider.of(context, listen: false);
     getSelectedStockList();
-  }
-
-  void _updateState() {
-    if (mounted) {
-      setState(() {});
-    }
   }
 
   Future<void> searchingStocKByName(int pageNumber, {String query = ""}) async {
@@ -160,8 +157,9 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       await SearchRestApiService().resetCreationStockList();
 
       await _createLadderProvider!.getUserStockAndLadder();
-      Navigator.of(context).push(
+      await Navigator.of(context).push(
           MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
+      _isBtnClicked = false;
     } on HttpApiException catch (err) {
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
@@ -433,9 +431,11 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                               builder: (context, value, child) {
                             return TextField(
                               onChanged: (value) {
-                                currentPage = 0;
-                                searchingStocKByName(currentPage,
-                                    query: textEditingController.text);
+                                debouncer.run(() {
+                                  currentPage = 0;
+                                  searchingStocKByName(currentPage,
+                                      query: textEditingController.text);
+                                });
                               },
                               textInputAction: TextInputAction.search,
                               controller: textEditingController,
@@ -726,10 +726,12 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                   alignment: Alignment.centerRight,
                                   child: ElevatedButton(
                                       onPressed: () async {
-                                        _resetCreationStockList();
+                                        if (!_isBtnClicked) {
+                                          _isBtnClicked = true;
+                                          _resetCreationStockList();
+                                        }
                                       },
                                       style: ElevatedButton.styleFrom(
-                                          backgroundColor: Colors.cyan,
                                           padding: EdgeInsets.zero),
                                       child: Text('Next',
                                           style: TextStyle(

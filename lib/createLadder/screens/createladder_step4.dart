@@ -51,57 +51,62 @@ class _CreateLadder4State extends State<CreateLadder4> {
   }
 
   Widget stepsizeUi() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Column(
       children: [
-        Expanded(
-          flex: 2,
-          child: Row(
-            children: [
-              Text("Step Size", style: TextStyle(fontSize: 16)),
-              InfoIconDisplay().infoIconDisplay(
-                  context,
-                  termsInfoConstant.titleStepSize,
-                  termsInfoConstant.messageStepSize)
-            ],
-          ),
-        ),
-        SizedBox(
-          width: 30,
-        ),
-        Expanded(
-          flex: 3,
-          child: TextFormField(
-            controller: _stateProvider!.stepSizeController,
-            onTap: () {
-              List<String> splittedValues = doublValueSplitterBydot(
-                  _stateProvider!.currentStockParameters.clpStepSize!.text);
-              _stateProvider!.updateStepSize(
-                splittedValues[0],
-                splittedValues[1],
-                _stateProvider!.currentStockParameters.clpStepSize!.text.length,
-              );
-            },
-            onChanged: (inputStepSize) {
-              List<String> splittedValues =
-                  doublValueSplitterBydot(inputStepSize);
-              _stateProvider!.updateStepSize(
-                splittedValues[0],
-                splittedValues[1],
-                _stateProvider!.stepSizeController.selection.baseOffset,
-              );
-            },
-            decoration: allocatedAmountFieldDecoration(
-                Icon(
-                  Icons.currency_rupee_sharp,
-                  color: _themeProvider!.defaultTheme
-                      ? Colors.black
-                      : Colors.white,
-                  size: 18,
-                ),
-                _themeProvider!.defaultTheme),
-            keyboardType: TextInputType.number,
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              flex: 2,
+              child: Row(
+                children: [
+                  Text("Step Size", style: TextStyle(fontSize: 16)),
+                  InfoIconDisplay().infoIconDisplay(
+                      context,
+                      termsInfoConstant.titleStepSize,
+                      termsInfoConstant.messageStepSize)
+                ],
+              ),
+            ),
+            SizedBox(
+              width: 30,
+            ),
+            Expanded(
+              flex: 3,
+              child: TextFormField(
+                controller: _stateProvider!.stepSizeController,
+                onTap: () {
+                  List<String> splittedValues = doublValueSplitterBydot(
+                      _stateProvider!.currentStockParameters.clpStepSize!.text);
+                  _stateProvider!.updateStepSize(
+                    splittedValues[0],
+                    splittedValues[1],
+                    _stateProvider!
+                        .currentStockParameters.clpStepSize!.text.length,
+                  );
+                },
+                onChanged: (inputStepSize) {
+                  List<String> splittedValues =
+                      doublValueSplitterBydot(inputStepSize);
+                  _stateProvider!.updateStepSize(
+                    splittedValues[0],
+                    splittedValues[1],
+                    _stateProvider!.stepSizeController.selection.baseOffset,
+                  );
+                },
+                decoration: allocatedAmountFieldDecoration(
+                    Icon(
+                      Icons.currency_rupee_sharp,
+                      color: _themeProvider!.defaultTheme
+                          ? Colors.black
+                          : Colors.white,
+                      size: 18,
+                    ),
+                    _themeProvider!.defaultTheme),
+                keyboardType: TextInputType.number,
+              ),
+            ),
+          ],
         ),
       ],
     );
@@ -118,36 +123,89 @@ class _CreateLadder4State extends State<CreateLadder4> {
   }
 
   Widget buySellQtyUi() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Column(
       children: [
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text("Def. buy/sell Qty", style: TextStyle(fontSize: 16)),
-            InfoIconDisplay().infoIconDisplay(
-                context,
-                termsInfoConstant.titleDefaultBuySellQty,
-                termsInfoConstant.messageDefaultBuySellQty)
+            Row(
+              children: [
+                Text("Def. buy/sell Qty", style: TextStyle(fontSize: 16)),
+                InfoIconDisplay().infoIconDisplay(
+                    context,
+                    termsInfoConstant.titleDefaultBuySellQty,
+                    termsInfoConstant.messageDefaultBuySellQty)
+              ],
+            ),
+            SizedBox(
+              width: 30,
+            ),
+            Expanded(
+              flex: 3,
+              child: TextFormField(
+                controller: _stateProvider!.buySellQtyController,
+                onChanged: (inputBuySellQty) {
+                  _stateProvider!.updateBuySellQty(
+                    inputBuySellQty.replaceAll(',', ''),
+                    _stateProvider!.buySellQtyController.selection.baseOffset,
+                  );
+                },
+                decoration: allocatedAmountFieldDecoration(
+                    null, _themeProvider!.defaultTheme),
+                keyboardType: TextInputType.number,
+              ),
+            ),
           ],
         ),
         SizedBox(
-          width: 30,
+          height: 30,
         ),
-        Expanded(
-          flex: 3,
-          child: TextFormField(
-            controller: _stateProvider!.buySellQtyController,
-            onChanged: (inputBuySellQty) {
-              _stateProvider!.updateBuySellQty(
-                inputBuySellQty.replaceAll(',', ''),
-                _stateProvider!.buySellQtyController.selection.baseOffset,
-              );
-            },
-            decoration: allocatedAmountFieldDecoration(
-                null, _themeProvider!.defaultTheme),
-            keyboardType: TextInputType.number,
-          ),
-        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              "=  ",
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              "FLOOR ",
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              '(',
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+            ),
+            Column(
+              children: [
+                Text('Initial buy qty x Step size',
+                    style: TextStyle(fontSize: 16)),
+                SizedBox(
+                  height: 2,
+                ),
+                Container(
+                  width: 201,
+                  child: Divider(
+                    color: Colors.white,
+                    indent: 10,
+                    thickness: 1,
+                    endIndent: 10,
+                    height: 1,
+                  ),
+                ),
+                SizedBox(
+                  height: 2,
+                ),
+                Text('Target price - Initial buy price',
+                    style: TextStyle(fontSize: 16))
+              ],
+            ),
+            Text(
+              ')',
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+            ),
+          ],
+        )
       ],
     );
   }
@@ -336,7 +394,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                       .stepSizeWarning.length !=
                                                   0)
                                                 stepsizeWarningUi(),
-                                              SizedBox(height: 10),
+                                              SizedBox(height: 20),
                                               buySellQtyUi(),
                                               if (_stateProvider!
                                                       .buySellQtyWarning

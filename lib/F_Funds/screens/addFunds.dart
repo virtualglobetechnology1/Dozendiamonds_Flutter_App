@@ -37,6 +37,7 @@ class _AddFundsState extends State<AddFunds> {
   bool showFloatingActionBtn = false;
   FundsProvider? _fundsProvider;
   ApiStateProvider? _apiStateProvider;
+  bool _isBtnClicked = false;
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
   }
@@ -231,6 +232,7 @@ class _AddFundsState extends State<AddFunds> {
           .fetchUserAccountDetails();
 
       await _fundsProvider!.getAccountDetail();
+      _isBtnClicked = false;
       Fluttertoast.showToast(msg: "Paper cash added successfully");
       _paperAmountError = true;
       _paperAmountFocus.unfocus();
@@ -338,7 +340,10 @@ class _AddFundsState extends State<AddFunds> {
               widget.updateIndex(0, displayFilterDialogInPortfolioPage: false);
             }
           },
-          label: const Text("Skip adding funds"),
+          label: const Text(
+            "Skip adding funds",
+            style: TextStyle(fontSize: 15),
+          ),
         ),
       ),
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
@@ -495,11 +500,14 @@ class _AddFundsState extends State<AddFunds> {
                                       paperFundsAmount.text.isEmpty
                                   ? null
                                   : () {
-                                      if (paperFundsAmount.text != "" &&
-                                          paperFundsAmount.text.isNotEmpty &&
-                                          _paperAmount.currentState!
-                                              .validate()) {
-                                        addPaperFunds();
+                                      if (!_isBtnClicked) {
+                                        _isBtnClicked = true;
+                                        if (paperFundsAmount.text != "" &&
+                                            paperFundsAmount.text.isNotEmpty &&
+                                            _paperAmount.currentState!
+                                                .validate()) {
+                                          addPaperFunds();
+                                        }
                                       }
                                     },
                               style: ButtonStyle(

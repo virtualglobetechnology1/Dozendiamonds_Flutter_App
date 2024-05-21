@@ -36,38 +36,43 @@ class _CreateLadder3State extends State<CreateLadder3> {
   }
 
   Widget initialBuyQtyUi() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Column(
       children: [
-        Expanded(
-          flex: 2,
-          child: Row(
-            children: [
-              Text("Buy Qty", style: TextStyle(fontSize: 16)),
-              InfoIconDisplay().infoIconDisplay(
-                  context,
-                  termsInfoConstant.titleBuyQty,
-                  termsInfoConstant.messageBuyQty)
-            ],
-          ),
-        ),
-        SizedBox(
-          width: 30,
-        ),
-        Expanded(
-          flex: 3,
-          child: TextFormField(
-            controller: _stateProvider!.initialBuyQtyController,
-            onChanged: (inputInitialBuyQty) {
-              _stateProvider!.updateInitialBuyQuantity(
-                inputInitialBuyQty.replaceAll(',', ''),
-                _stateProvider!.initialBuyQtyController.selection.baseOffset,
-              );
-            },
-            decoration: allocatedAmountFieldDecoration(
-                null, _themeProvider!.defaultTheme),
-            keyboardType: TextInputType.number,
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              flex: 2,
+              child: Row(
+                children: [
+                  Text("Buy Qty", style: TextStyle(fontSize: 16)),
+                  InfoIconDisplay().infoIconDisplay(
+                      context,
+                      termsInfoConstant.titleBuyQty,
+                      termsInfoConstant.messageBuyQty)
+                ],
+              ),
+            ),
+            SizedBox(
+              width: 30,
+            ),
+            Expanded(
+              flex: 3,
+              child: TextFormField(
+                controller: _stateProvider!.initialBuyQtyController,
+                onChanged: (inputInitialBuyQty) {
+                  _stateProvider!.updateInitialBuyQuantity(
+                    inputInitialBuyQty.replaceAll(',', ''),
+                    _stateProvider!
+                        .initialBuyQtyController.selection.baseOffset,
+                  );
+                },
+                decoration: allocatedAmountFieldDecoration(
+                    null, _themeProvider!.defaultTheme),
+                keyboardType: TextInputType.number,
+              ),
+            ),
+          ],
         ),
       ],
     );
@@ -84,59 +89,179 @@ class _CreateLadder3State extends State<CreateLadder3> {
   }
 
   Widget cashAllocatedUi() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Column(
       children: [
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text("Cash Allocated", style: TextStyle(fontSize: 16)),
-            InfoIconDisplay().infoIconDisplay(
-                context,
-                termsInfoConstant.titleCashAllocated,
-                termsInfoConstant.messageCashAllocated)
+            Row(
+              children: [
+                Text("Cash Allocated", style: TextStyle(fontSize: 16)),
+                InfoIconDisplay().infoIconDisplay(
+                    context,
+                    termsInfoConstant.titleCashAllocated,
+                    termsInfoConstant.messageCashAllocated)
+              ],
+            ),
+            SizedBox(
+              width: 30,
+            ),
+            Expanded(
+              flex: 3,
+              child: TextFormField(
+                controller: _stateProvider!.cashAllocatedController,
+                onTap: () {
+                  List<String> splittedValues = doublValueSplitterBydot(
+                      _stateProvider!
+                          .currentStockParameters.clpCashAllocated!.text);
+                  _stateProvider!.updateCashAllocated(
+                    splittedValues[0],
+                    splittedValues[1],
+                    _stateProvider!
+                        .currentStockParameters.clpCashAllocated!.text.length,
+                  );
+                },
+                onChanged: (inputCashAllocated) {
+                  List<String> splittedValues =
+                      doublValueSplitterBydot(inputCashAllocated);
+
+                  _stateProvider!.updateCashAllocated(
+                    splittedValues[0],
+                    splittedValues[1],
+                    _stateProvider!
+                        .cashAllocatedController.selection.baseOffset,
+                  );
+                },
+                decoration: allocatedAmountFieldDecoration(
+                    Icon(
+                      Icons.currency_rupee_sharp,
+                      size: 18,
+                      color: _themeProvider!.defaultTheme
+                          ? Colors.black
+                          : Colors.white,
+                    ),
+                    _themeProvider!.defaultTheme),
+                keyboardType: TextInputType.number,
+                focusNode: _focusNode,
+              ),
+            ),
           ],
         ),
         SizedBox(
-          width: 30,
+          height: 30,
         ),
-        Expanded(
-          flex: 3,
-          child: TextFormField(
-            controller: _stateProvider!.cashAllocatedController,
-            onTap: () {
-              List<String> splittedValues = doublValueSplitterBydot(
-                  _stateProvider!
-                      .currentStockParameters.clpCashAllocated!.text);
-              _stateProvider!.updateCashAllocated(
-                splittedValues[0],
-                splittedValues[1],
-                _stateProvider!
-                    .currentStockParameters.clpCashAllocated!.text.length,
-              );
-            },
-            onChanged: (inputCashAllocated) {
-              List<String> splittedValues =
-                  doublValueSplitterBydot(inputCashAllocated);
-
-              _stateProvider!.updateCashAllocated(
-                splittedValues[0],
-                splittedValues[1],
-                _stateProvider!.cashAllocatedController.selection.baseOffset,
-              );
-            },
-            decoration: allocatedAmountFieldDecoration(
-                Icon(
-                  Icons.currency_rupee_sharp,
-                  size: 18,
-                  color: _themeProvider!.defaultTheme
-                      ? Colors.black
-                      : Colors.white,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              "=",
+              style: TextStyle(fontSize: 16),
+            ),
+            Column(
+              children: [
+                Text('Cash allocated', style: TextStyle(fontSize: 16)),
+                SizedBox(
+                  height: 2,
                 ),
-                _themeProvider!.defaultTheme),
-            keyboardType: TextInputType.number,
-            focusNode: _focusNode,
-          ),
+                Container(
+                  width: 120,
+                  child: Divider(
+                    color: Colors.white,
+                    indent: 10,
+                    thickness: 1,
+                    endIndent: 10,
+                    height: 1,
+                  ),
+                ),
+                SizedBox(
+                  height: 2,
+                ),
+                Text('Initial buy price', style: TextStyle(fontSize: 16))
+              ],
+            ),
+            Text(
+              'x  ',
+              style: TextStyle(fontSize: 16),
+            ),
+            Row(
+              children: [
+                Text(
+                  '(',
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+                ),
+                Column(
+                  // mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      '2 x K - 2',
+                      style: TextStyle(fontSize: 16),
+                    ),
+                    SizedBox(
+                      height: 2,
+                    ),
+                    Container(
+                      width: 80,
+                      child: Divider(
+                        color: Colors.white,
+                        indent: 10,
+                        thickness: 1,
+                        endIndent: 10,
+                        height: 1,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 2,
+                    ),
+                    Text(
+                      '2 x K - 1',
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  ],
+                ),
+                Text(
+                  ')',
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+                ),
+              ],
+            )
+          ],
         ),
+        SizedBox(
+          height: 20,
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              "K = ",
+              style: TextStyle(fontSize: 16),
+            ),
+            Column(
+              children: [
+                Text('Target price', style: TextStyle(fontSize: 16)),
+                SizedBox(
+                  height: 2,
+                ),
+                Container(
+                  width: 120,
+                  child: Divider(
+                    color: Colors.white,
+                    indent: 10,
+                    thickness: 1,
+                    endIndent: 10,
+                    height: 1,
+                  ),
+                ),
+                SizedBox(
+                  height: 2,
+                ),
+                Text('Initial buy price', style: TextStyle(fontSize: 16))
+              ],
+            ),
+          ],
+        )
       ],
     );
   }
@@ -233,7 +358,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                     .length !=
                                                 0)
                                               initialBuyQtyWarning(),
-                                            SizedBox(height: 10),
+                                            SizedBox(height: 20),
                                             cashAllocatedUi(),
                                             if (_stateProvider!
                                                     .cashAllocatedWarning

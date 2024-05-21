@@ -77,7 +77,7 @@ class _LoginMainState extends State<LoginMain> {
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
         routes: {
-          "/": (context) => MpinValidatorPage(),
+          "/": (context) => MpinValidatorPage(fetchUserData: true),
         },
       ),
       // home: const LoginPage(),
