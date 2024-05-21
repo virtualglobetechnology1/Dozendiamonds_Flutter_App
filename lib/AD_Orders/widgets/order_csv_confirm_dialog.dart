@@ -21,6 +21,21 @@ class _OrderCsvConfirmDialogState extends State<OrderCsvConfirmDialog> {
     _apiStateProvider = Provider.of(context, listen: false);
   }
 
+  void sendOrderDownloadCsvEmail() {
+    OrdersRestApiService().userOrderDownloadCsv().then((value) {
+      Navigator.pop(context);
+      Fluttertoast.showToast(msg: value!.message!);
+    }).catchError((err) {
+      Navigator.pop(context);
+      restApiErrorDialog(
+        context,
+        error: err,
+        action: sendOrderDownloadCsvEmail,
+        apiState: _apiStateProvider!,
+      );
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -51,18 +66,7 @@ class _OrderCsvConfirmDialogState extends State<OrderCsvConfirmDialog> {
             Expanded(
               child: ElevatedButton(
                 onPressed: () async {
-                  OrdersRestApiService().userOrderDownloadCsv().then((value) {
-                    Navigator.pop(context);
-                    Fluttertoast.showToast(msg: value!.message!);
-                  }).catchError((err) {
-                    Navigator.pop(context);
-                    restApiErrorDialog(
-                      context,
-                      error: err,
-                      errorAction: ErrorAction.closeDialog,
-                      apiState: _apiStateProvider!,
-                    );
-                  });
+                  sendOrderDownloadCsvEmail();
                 },
                 child: Text('OK', style: TextStyle(fontSize: 18)),
               ),

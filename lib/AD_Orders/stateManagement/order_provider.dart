@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AD_Orders/models/get_all_stock_order_list_reponse.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 
 import '../services/orders_rest_api_service.dart';
@@ -19,7 +20,7 @@ class OrderProvider extends ChangeNotifier {
     try {
       GetAllStockOrderListResponse? res =
           await OrdersRestApiService().getAllStockOrderList();
-
+      ApiStateProvider().resetApiRetry();
       if (res?.status == true && res?.data != null) {
         _isLoading = false;
         _orders = res;

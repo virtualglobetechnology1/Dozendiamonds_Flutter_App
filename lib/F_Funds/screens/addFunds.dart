@@ -54,11 +54,12 @@ class _AddFundsState extends State<AddFunds> {
   Future<void> callInitialApi() async {
     try {
       await _fundsProvider!.getAccountDetail();
+      ApiStateProvider().resetApiRetry();
     } on HttpApiException catch (err) {
       restApiErrorDialog(
         context,
         error: err,
-        errorAction: ErrorAction.closeDialog,
+        action: callInitialApi,
         apiState: _apiStateProvider!,
       );
     }

@@ -36,6 +36,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
   final FocusNode _minimumPriceFocusNode = FocusNode();
   bool minimumPriceCheck = true;
   bool targetPriceCheck = true;
+  bool _isBtnClicked = false;
 
   void initState() {
     super.initState();
@@ -264,11 +265,14 @@ class _CreateLadder2State extends State<CreateLadder2> {
   Widget nextBtn() {
     return ElevatedButton(
       onPressed: () {
-        if (_stateProvider!.minimumPriceWarning.length == 0 &&
-            _stateProvider!.targetPriceWarning.length == 0) {
-          Navigator.of(context).push(MaterialPageRoute(
-              builder: (context) =>
-                  CreateLadder3(widget.stockName, widget.ladStockName)));
+        if (!_isBtnClicked) {
+          _isBtnClicked = true;
+          if (_stateProvider!.minimumPriceWarning.length == 0 &&
+              _stateProvider!.targetPriceWarning.length == 0) {
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) =>
+                    CreateLadder3(widget.stockName, widget.ladStockName)));
+          }
         }
       },
       child: Text("Select ladder Initial Buy"),

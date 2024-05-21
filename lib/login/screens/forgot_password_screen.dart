@@ -39,6 +39,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       await LoginRestApiService().forgotPassword(ForgotPasswordRequest(
         email: emailController.text.toString(),
       ));
+      ApiStateProvider().resetApiRetry();
       if (mounted) {
         Fluttertoast.showToast(
             msg:
@@ -53,7 +54,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       }
     } on HttpApiException catch (err) {
       emailController.clear();
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      restApiErrorDialog(context,
+          error: err, action: forgotPassword, apiState: _apiStateProvider!);
     }
   }
 

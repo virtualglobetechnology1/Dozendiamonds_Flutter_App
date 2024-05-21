@@ -49,12 +49,15 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
         confirmPassword: confirmPasswordController.text,
         otp: otpController.text,
       ));
+      ApiStateProvider().resetApiRetry();
+
       Navigator.of(context).pop();
       Navigator.of(context).pop();
       Navigator.of(context).pop();
       await showCustomAlertDialogFromHelper(context, result?.message ?? "");
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      restApiErrorDialog(context,
+          error: err, action: resetPassword, apiState: _apiStateProvider!);
     }
   }
 

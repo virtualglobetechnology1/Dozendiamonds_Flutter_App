@@ -32,6 +32,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   TextStyle normalHead = TextStyle(
     fontSize: 20,
   );
+  bool _isBtnClicked = false;
 
   LaddersDetail? ladderDetails;
 
@@ -66,9 +67,16 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   Future<void> _getLadderDetails(
       LadderDetailsRequest ladderDetailsRequest) async {
-    LadderDetailsResponse? value =
-        await RestApiService().getLadderDetails(ladderDetailsRequest);
-    ladderDetails = value.laddersDetail;
+    try {
+      LadderDetailsResponse? value =
+          await RestApiService().getLadderDetails(ladderDetailsRequest);
+      ladderDetails = value.laddersDetail;
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context,
+          error: err,
+          action: () => _getLadderDetails(ladderDetailsRequest),
+          apiState: _apiStateProvider!);
+    }
   }
 
   Future<void> _deleteUserStockFromCreationStockList(int? userClipID) async {
@@ -82,7 +90,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       restApiErrorDialog(
         context,
         error: err,
-        errorAction: ErrorAction.closeDialog,
+        action: () => _deleteUserStockFromCreationStockList(userClipID),
         apiState: _apiStateProvider!,
       );
     });
@@ -189,6 +197,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                         IconButton(
                           onPressed: () {
                             Navigator.pop(context);
+                            _isBtnClicked = false;
                           },
                           icon: Icon(Icons.arrow_back),
                         ),
@@ -205,7 +214,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       restApiErrorDialog(
         context,
         error: err,
-        errorAction: ErrorAction.closeDialog,
+        action: () => displayDialog(context, ladderDetailsRequest, stockId),
         apiState: _apiStateProvider!,
       );
     });
@@ -297,13 +306,16 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                           children: [
                             ElevatedButton(
                               onPressed: () {
-                                displayDialog(
-                                  context,
-                                  LadderDetailsRequest(
-                                      ladId: stockLadderProvData
-                                          .stockLadders?[i].ladId),
-                                  stockLadderProvData.symSecurityCode,
-                                );
+                                if (!_isBtnClicked) {
+                                  displayDialog(
+                                    context,
+                                    LadderDetailsRequest(
+                                        ladId: stockLadderProvData
+                                            .stockLadders?[i].ladId),
+                                    stockLadderProvData.symSecurityCode,
+                                  );
+                                  _isBtnClicked = true;
+                                }
                               },
                               style: ElevatedButton.styleFrom(
                                 minimumSize: Size(0, 0),
@@ -450,19 +462,25 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       return Center(
                         child: ElevatedButton(
                           onPressed: () {
-                            Navigator.of(context).push(MaterialPageRoute(
-                                builder: (context) => CreateLadder2(
-                                    value.stockAndLadderList[value.index].clpId,
-                                    value.stockAndLadderList[value.index]
-                                        .clpStockName,
-                                    value.stockAndLadderList[value.index]
-                                                .stockLadders?.isNotEmpty ??
-                                            false
-                                        ? value.stockAndLadderList[value.index]
-                                                .stockLadders![0].ladderName ??
-                                            ""
-                                        : "",
-                                    0)));
+                            if (!_isBtnClicked) {
+                              Navigator.of(context).push(MaterialPageRoute(
+                                  builder: (context) => CreateLadder2(
+                                      value.stockAndLadderList[value.index]
+                                          .clpId,
+                                      value.stockAndLadderList[value.index]
+                                          .clpStockName,
+                                      value.stockAndLadderList[value.index]
+                                                  .stockLadders?.isNotEmpty ??
+                                              false
+                                          ? value
+                                                  .stockAndLadderList[
+                                                      value.index]
+                                                  .stockLadders![0]
+                                                  .ladderName ??
+                                              ""
+                                          : "",
+                                      0)));
+                            }
                           },
                           child: Text(
                               "Select ${value.stockAndLadderList[value.index].clpStockName} Parameters"),

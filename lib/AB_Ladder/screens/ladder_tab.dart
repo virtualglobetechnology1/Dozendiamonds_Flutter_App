@@ -62,10 +62,35 @@ class _LadderTabState extends State<LadderTab> {
       restApiErrorDialog(
         context,
         error: err,
-        errorAction: ErrorAction.closeDialog,
+        action: callInitialApi,
         apiState: _apiStateProvider!,
       );
     });
+  }
+
+  void getUpdatedLadderStatus(Ladder ladderInfo) async {
+    try {
+      await LadderRestApiService()
+          .getUpdatedLadderStatus(GetUpdatedLadderStatusRequest(
+        ladLadderName: ladderInfo.ladName,
+        ladId: ladderInfo.ladderId,
+        ladStatus: "ACTIVE",
+        ladReinvestProfit: ladderInfo.reinvestProfit,
+        ladStockName: ladderInfo.ladStockName,
+      ));
+
+      Navigator.pop(context);
+      await _ladderProvider!.fetchAllLadder();
+      await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+    } on HttpApiException catch (err) {
+      Navigator.pop(context);
+      restApiErrorDialog(
+        context,
+        error: err,
+        action: () => getUpdatedLadderStatus(ladderInfo),
+        apiState: _apiStateProvider!,
+      );
+    }
   }
 
   void toggleLadderStatus(Ladder ladderInfo, FilterOption laddderStatus) async {
@@ -142,30 +167,7 @@ class _LadderTabState extends State<LadderTab> {
                           ),
                           TextButton(
                             onPressed: () async {
-                              try {
-                                await LadderRestApiService()
-                                    .getUpdatedLadderStatus(
-                                        GetUpdatedLadderStatusRequest(
-                                  ladLadderName: ladderInfo.ladName,
-                                  ladId: ladderInfo.ladderId,
-                                  ladStatus: "ACTIVE",
-                                  ladReinvestProfit: ladderInfo.reinvestProfit,
-                                  ladStockName: ladderInfo.ladStockName,
-                                ));
-
-                                Navigator.pop(context);
-                                await _ladderProvider!.fetchAllLadder();
-                                await _tradeMainProvider!
-                                    .getTradeMenuButtonsVisibilityStatus();
-                              } on HttpApiException catch (err) {
-                                Navigator.pop(context);
-                                restApiErrorDialog(
-                                  context,
-                                  error: err,
-                                  errorAction: ErrorAction.closeDialog,
-                                  apiState: _apiStateProvider!,
-                                );
-                              }
+                              getUpdatedLadderStatus(ladderInfo);
                             },
                             child: const Text(
                               "Ok",
@@ -190,25 +192,7 @@ class _LadderTabState extends State<LadderTab> {
         String dialogMessage =
             "Are you sure you want to deactivate the ladder ?";
         showCustomAlertDialogFromHelper(context, dialogMessage, () async {
-          try {
-            await LadderRestApiService().getUpdatedLadderStatus(
-              GetUpdatedLadderStatusRequest(
-                  ladLadderName: ladderInfo.ladName,
-                  ladId: ladderInfo.ladderId,
-                  ladStatus: "INACTIVE",
-                  ladStockName: ladderInfo.ladStockName,
-                  ladReinvestProfit: ladderInfo.reinvestProfit),
-            );
-            await _ladderProvider!.fetchAllLadder();
-            await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
-          } on HttpApiException catch (err) {
-            restApiErrorDialog(
-              context,
-              error: err,
-              errorAction: ErrorAction.closeDialog,
-              apiState: _apiStateProvider!,
-            );
-          }
+          getUpdatedLadderStatus(ladderInfo);
         });
       });
     }
@@ -236,7 +220,12 @@ class _LadderTabState extends State<LadderTab> {
           ),
         );
       }
-    } catch (e) {}
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context,
+          error: err,
+          action: () => deleteLadder(ladderId),
+          apiState: _apiStateProvider!);
+    }
   }
 
   void refreshAfterDeleteLddr() {

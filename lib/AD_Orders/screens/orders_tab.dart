@@ -38,6 +38,30 @@ class _OrdersTabState extends State<OrdersTab> {
     callInitialApi();
   }
 
+  void closeOrder(
+      CloseOrderRequest closeOrderReq, String stockName, String orderType) {
+    OrdersRestApiService().closeOrder(closeOrderReq).then((res) {
+      ApiStateProvider().resetApiRetry();
+      if (res.status!) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text(
+                  "$stockName ${orderType.toLowerCase()} order closed successfully!")));
+        }
+      }
+      Navigator.pop(context);
+      _orderProvider!.fetchOrders();
+    }).catchError((err) {
+      Navigator.pop(context);
+      restApiErrorDialog(
+        context,
+        error: err,
+        action: () => closeOrder(closeOrderReq, stockName, orderType),
+        apiState: _apiStateProvider!,
+      );
+    });
+  }
+
   Future<void> callInitialApi() async {
     try {
       await _orderProvider!.fetchOrders();
@@ -145,27 +169,7 @@ class _OrdersTabState extends State<OrdersTab> {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () {
-                        OrdersRestApiService()
-                            .closeOrder(closeOrderReq!)
-                            .then((res) {
-                          if (res.status!) {
-                            if (mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                                  content: Text(
-                                      "$stockName ${orderType.toLowerCase()} order closed successfully!")));
-                            }
-                          }
-                          Navigator.pop(context);
-                          _orderProvider!.fetchOrders();
-                        }).catchError((err) {
-                          Navigator.pop(context);
-                          restApiErrorDialog(
-                            context,
-                            error: err,
-                            errorAction: ErrorAction.closeDialog,
-                            apiState: _apiStateProvider!,
-                          );
-                        });
+                        closeOrder(closeOrderReq!, stockName!, orderType1!);
                       },
                       child: Text('Cancel order'),
                       style: ElevatedButton.styleFrom(

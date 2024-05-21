@@ -36,6 +36,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
   ApiStateProvider? _apiStateProvider;
   LadderProvider? _ladderProvider;
   ActivityProvider? _activityProvider;
+  bool _isBtnClicked = false;
 
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
 
@@ -205,87 +206,93 @@ class _CreateLadder4State extends State<CreateLadder4> {
   Widget nextCreateLadderBtn() {
     return ElevatedButton(
         onPressed: () {
-          showDialog(
-            context: context,
-            builder: (context) {
-              print("Gajjar ${_stateProvider!.stepSize}");
-              return EditRecommendedDialog(
-                symSecurityId: _stateProvider!.stockSymSecurityId,
-                stockName: _stateProvider!.stockSymSecurityId,
-                tE: _stateProvider!.targetPrice.toString(),
-                initialPurchasePrice:
-                    _stateProvider!.initialBuyPrice.toString(),
-                currentStockPrice: _stateProvider!.initialBuyPrice.toString(),
-                allocatedCash:
-                    double.parse(_stateProvider!.cashAllocated.toString()),
-                isMarketOrder: true,
-                minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
-                setDefaultBuySellQty: _stateProvider!.buySellQty,
-                newLadder: true,
-                symSecurityCode:
-                    _stateProvider!.currentStockParameters.symSecurityCode,
-                stepSize: _stateProvider!.stepSize,
-              );
-            },
-          ).then((dialogBoxResponse) async {
-            refreshLadderActivities();
-
-            if (dialogBoxResponse == "ladderCreated") {
-              if (_stateProvider!.index ==
-                  _stateProvider!.stockAndLadderList.length - 1) {
-                if (_stateProvider!.index == 0) {
-                  Navigator.pop(context);
-                }
-                _tradeMainProvider!.updateTabBarIndex = 1;
-
-                Navigator.pop(context);
-                Navigator.pop(context);
-                Navigator.of(context).pushReplacement(MaterialPageRoute(
-                  builder: (context) => BottomNavigationbar(
-                    enableBackButton: false,
-                    enableMenuButton: true,
-                    bottomNavigatonIndex: 2,
-                    goToIndex: 1,
-                  ),
-                ));
-              } else {
-                if (_stateProvider!.index == 0) {
-                  Navigator.pop(context);
-                }
-                _stateProvider!.index = _stateProvider!.index + 1;
-
-                Navigator.pop(context);
-                Navigator.pop(context);
-                Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(
-                    builder: (context) => CreateLadder2(
-                      _stateProvider!
-                          .stockAndLadderList[_stateProvider!.index].clpId,
-                      _stateProvider!.stockAndLadderList[_stateProvider!.index]
-                          .clpStockName,
-                      _stateProvider!.stockAndLadderList[_stateProvider!.index]
-                                  .stockLadders?.isNotEmpty ??
-                              false
-                          ? _stateProvider!
-                                  .stockAndLadderList[_stateProvider!.index]
-                                  .stockLadders![0]
-                                  .ladderName ??
-                              ""
-                          : "",
-                      _stateProvider!.index,
-                    ),
-                  ),
+          if (!_isBtnClicked) {
+            showDialog(
+              context: context,
+              builder: (context) {
+                print("Gajjar ${_stateProvider!.stepSize}");
+                return EditRecommendedDialog(
+                  symSecurityId: _stateProvider!.stockSymSecurityId,
+                  stockName: _stateProvider!.stockSymSecurityId,
+                  tE: _stateProvider!.targetPrice.toString(),
+                  initialPurchasePrice:
+                      _stateProvider!.initialBuyPrice.toString(),
+                  currentStockPrice: _stateProvider!.initialBuyPrice.toString(),
+                  allocatedCash:
+                      double.parse(_stateProvider!.cashAllocated.toString()),
+                  isMarketOrder: true,
+                  minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
+                  setDefaultBuySellQty: _stateProvider!.buySellQty,
+                  newLadder: true,
+                  symSecurityCode:
+                      _stateProvider!.currentStockParameters.symSecurityCode,
+                  stepSize: _stateProvider!.stepSize,
                 );
+              },
+            ).then((dialogBoxResponse) async {
+              refreshLadderActivities();
+
+              if (dialogBoxResponse == "ladderCreated") {
+                if (_stateProvider!.index ==
+                    _stateProvider!.stockAndLadderList.length - 1) {
+                  if (_stateProvider!.index == 0) {
+                    Navigator.pop(context);
+                  }
+                  _tradeMainProvider!.updateTabBarIndex = 1;
+
+                  Navigator.pop(context);
+                  Navigator.pop(context);
+                  Navigator.of(context).pushReplacement(MaterialPageRoute(
+                    builder: (context) => BottomNavigationbar(
+                      enableBackButton: false,
+                      enableMenuButton: true,
+                      bottomNavigatonIndex: 2,
+                      goToIndex: 1,
+                    ),
+                  ));
+                } else {
+                  if (_stateProvider!.index == 0) {
+                    Navigator.pop(context);
+                  }
+                  _stateProvider!.index = _stateProvider!.index + 1;
+
+                  Navigator.pop(context);
+                  Navigator.pop(context);
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(
+                      builder: (context) => CreateLadder2(
+                        _stateProvider!
+                            .stockAndLadderList[_stateProvider!.index].clpId,
+                        _stateProvider!
+                            .stockAndLadderList[_stateProvider!.index]
+                            .clpStockName,
+                        _stateProvider!
+                                    .stockAndLadderList[_stateProvider!.index]
+                                    .stockLadders
+                                    ?.isNotEmpty ??
+                                false
+                            ? _stateProvider!
+                                    .stockAndLadderList[_stateProvider!.index]
+                                    .stockLadders![0]
+                                    .ladderName ??
+                                ""
+                            : "",
+                        _stateProvider!.index,
+                      ),
+                    ),
+                  );
+                }
               }
-            }
-          }).catchError((err) {
-            restApiErrorDialog(
-              context,
-              error: err,
-              errorAction: ErrorAction.closeDialog,
-              apiState: _apiStateProvider!,
-            );
-          });
+            }).catchError((err) {
+              restApiErrorDialog(
+                context,
+                error: err,
+                errorAction: ErrorAction.closeDialog,
+                apiState: _apiStateProvider!,
+              );
+            });
+            _isBtnClicked = false;
+          }
         },
         child: Text("Create ladder"));
   }

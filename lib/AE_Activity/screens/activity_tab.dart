@@ -38,7 +38,7 @@ class _ActivityTabState extends State<ActivityTab> {
       restApiErrorDialog(
         context,
         error: err,
-        errorAction: ErrorAction.closeDialog,
+        action: callInitialApi,
         apiState: _apiStateProvider!,
       );
     }
