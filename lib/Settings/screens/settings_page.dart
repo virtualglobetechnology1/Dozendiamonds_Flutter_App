@@ -1,5 +1,7 @@
+import 'package:dozen_diamond/Settings/models/multiple_ladder_support_request.dart';
 import 'package:dozen_diamond/Settings/screens/theme_screen.dart';
 import 'package:dozen_diamond/Settings/screens/trading_options_info.dart';
+import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
@@ -23,6 +25,7 @@ class SettingPage extends StatefulWidget {
 }
 
 class _SettingPageState extends State<SettingPage> {
+  var switchOnOff = false;
   ThemeProvider? _themeProvider;
   TradeMainProvider? _tradeMainProvider;
   ApiStateProvider? _apiStateProvider;
@@ -47,187 +50,46 @@ class _SettingPageState extends State<SettingPage> {
     }
   }
 
-  //
-  final List<SettingsContentModel> settingscontentlist = [
-    SettingsContentModel(
-      icons: const Icon(
-        Icons.arrow_forward_ios_rounded,
-        color: Colors.white,
-      ),
-      routes: const NotificationPage1(),
-      subtitle: "Notifications and messages",
-      title: "Account",
-    ),
-    SettingsContentModel(
-      icons: const Icon(
-        Icons.arrow_forward_ios_rounded,
-        color: Colors.white,
-      ),
-      routes: const ThemeScreen(),
-      subtitle: "Change the theme of the App",
-      title: "Theme",
-    ),
-    SettingsContentModel(
-      icons: const Icon(
-        Icons.arrow_forward_ios_rounded,
-        color: Colors.white,
-      ),
-      routes: const ThemeScreen(),
-      subtitle: "Select your Trading Options",
-      title: "Trading Options",
-    ),
-    SettingsContentModel(
-      icons: const Icon(
-        Icons.arrow_forward_ios_rounded,
-        color: Colors.white,
-      ),
-      routes: const MultipleLadderCreation(),
-      subtitle: "Enabling and Disabling Multiple Ladder Creation",
-      title: "Ladder Creation",
-    ),
-    SettingsContentModel(
-      icons: const Icon(
-        Icons.arrow_forward_ios_rounded,
-        color: Colors.white,
-      ),
-      routes: const Text(""),
-      subtitle: "Invite Friends, Past Invites",
-      title: "Free Stocks",
-    ),
-    SettingsContentModel(
-      icons: const Icon(
-        Icons.arrow_forward_ios_rounded,
-        color: Colors.white,
-      ),
-      routes: const Text(""),
-      subtitle: "Status, Balance, Docs, Taxes",
-      title: "Account Summary",
-    ),
-    SettingsContentModel(
-      icons: const Icon(
-        Icons.arrow_forward_ios_rounded,
-        color: Colors.white,
-      ),
-      routes: const Text(""),
-      subtitle: "Deposits, Withdrawals",
-      title: "Transfers",
-    ),
-    SettingsContentModel(
-      icons: const Icon(
-        Icons.arrow_forward_ios_rounded,
-      ),
-      routes: const Text(""),
-      subtitle: "Traders, Dividends, Transfers",
-      title: "History",
-    ),
-    SettingsContentModel(
-      icons: const Icon(
-        Icons.arrow_forward_ios_rounded,
-      ),
-      routes: const Text(""),
-      subtitle: "Support, Guides",
-      title: "Help",
-    ),
-    SettingsContentModel(
-      icons: const Icon(
-        Icons.arrow_forward_ios_rounded,
-        color: Colors.white,
-      ),
-      routes: const Text(""),
-      subtitle: "IRHSI 992555960",
-      title: "Account No.",
-    ),
-  ];
-  Widget header() {
-    return Container(
-      alignment: Alignment.topLeft,
-      margin: const EdgeInsets.only(
-        left: 20,
-        top: 10,
-        bottom: 10,
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "Total Value",
-            style: TextStyle(
-              color: Color(0xFF0099CC),
-              fontSize: 24,
-            ),
-          ),
-          Text(
-            "₹ 10,000.50",
-            style: TextStyle(
-              color: Color(0xFF0099CC),
-              fontSize: 24,
-            ),
-          ),
-        ],
-      ),
-    );
+  Future<void> getUserLadderSupportSettings() async {
+    try {
+      await SettingRestApiService().getMultipleLadderSupport().then((res) {
+        ApiStateProvider().resetApiRetry();
+        if (res?.status == true) {
+          setState(() {
+            switchOnOff = res?.data?.regMultipleLadderSupport ?? false;
+          });
+        }
+      });
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context,
+          error: err,
+          action: getUserLadderSupportSettings,
+          apiState: _apiStateProvider!);
+    }
   }
 
-  Widget mainContent() {
-    return Expanded(
-        child: SingleChildScrollView(
-      child: Column(
-        children: settingscontentlist
-            .map(
-              (e) => Consumer<ThemeProvider>(builder: (context, value, child) {
-                return Column(
-                  children: [
-                    ListTile(
-                      dense: true,
-                      trailing: Icon(Icons.arrow_forward_ios_rounded,
-                          size: 18,
-                          color:
-                              value.defaultTheme ? Colors.black : Colors.white),
-                      title: Text(
-                        e.title,
-                        style: const TextStyle(fontSize: 18),
-                      ),
-                      subtitle: Text(
-                        e.subtitle,
-                        style: const TextStyle(fontSize: 16),
-                      ),
-                      onTap: () async {
-                        print(
-                            "Here is your route before ${settingscontentlist[2].routes}");
-                        if (e.routes == settingscontentlist[1].routes ||
-                            e.routes == settingscontentlist[2].routes) {
-                          print("Here is your route ${e.routes}");
-                          await Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => e.routes,
-                            ),
-                          );
-                        } else {
-                          Fluttertoast.showToast(
-                              msg: "This feature will unlock soon");
-                        }
-
-                        // print("test$test");
-                      },
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8.0),
-                      child: Divider(
-                        color: value.defaultTheme
-                            ? Colors.black54
-                            : Colors.white54,
-                        thickness: 1,
-                      ),
-                    )
-                  ],
-                );
-              }),
-            )
-            .toList(),
-      ),
-    ));
+  Future<void> userLadderSetting() async {
+    try {
+      await SettingRestApiService()
+          .multipleLadderSupport(MultipleLadderSupportRequest(
+        regMultipleLadderSupport: switchOnOff,
+      ))
+          .then((res) {
+        ApiStateProvider().resetApiRetry();
+        if (res?.status == true) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                res?.msg ?? "",
+              ),
+            ),
+          );
+        }
+      });
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context,
+          error: err, action: userLadderSetting, apiState: _apiStateProvider!);
+    }
   }
 
   Widget themeChanger() {
@@ -281,6 +143,63 @@ class _SettingPageState extends State<SettingPage> {
     ]);
   }
 
+  Widget multipleLadder() {
+    Widget header(String title) {
+      return Container(
+        alignment: Alignment.topLeft,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Flexible(
+              child: Text(
+                title,
+                style: TextStyle(
+                  fontSize: 16,
+                ),
+              ),
+            ),
+            StatefulBuilder(
+              builder: (context, setLocalState) {
+                return Switch(
+                  inactiveTrackColor: Colors.grey,
+                  inactiveThumbColor: Colors.white,
+                  activeColor: const Color(0xFF0099CC),
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  value: switchOnOff,
+                  onChanged: (value) async {
+                    setLocalState(() {
+                      switchOnOff = value;
+                    });
+                    await userLadderSetting();
+                  },
+                );
+              },
+            )
+          ],
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          child: const Text("Ladder Creation",
+              style: TextStyle(fontWeight: FontWeight.bold)),
+        ),
+        const SizedBox(
+          height: 10.0,
+        ),
+        header(
+          "Enable Multiple Ladder Creation",
+        ),
+        const SizedBox(
+          height: 30.0,
+        )
+      ],
+    );
+  }
+
   Widget displaySettings(Function targetfunction) {
     return Container(
         padding: EdgeInsets.only(left: 15), child: targetfunction());
@@ -316,37 +235,43 @@ class _SettingPageState extends State<SettingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 60.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // header(),
-                  Container(
-                    margin:
-                        const EdgeInsets.only(left: 15, top: 20, bottom: 20),
-                    child: const Text(
-                      "Settings",
-                      textAlign: TextAlign.left,
-                      style: TextStyle(
-                        fontSize: 30,
+      body: SingleChildScrollView(
+        child: SafeArea(
+          child: Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 60.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // header(),
+                    Container(
+                      margin:
+                          const EdgeInsets.only(left: 15, top: 20, bottom: 20),
+                      child: const Text(
+                        "Settings",
+                        textAlign: TextAlign.left,
+                        style: TextStyle(
+                          fontSize: 30,
+                        ),
                       ),
                     ),
-                  ),
-                  displaySettings(themeChanger),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  displaySettings(tradingOptions),
-                  // mainContent(),
-                ],
+                    displaySettings(themeChanger),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    displaySettings(tradingOptions),
+                    // mainContent(),
+                    SizedBox(
+                      height: 30,
+                    ),
+                    displaySettings(multipleLadder),
+                  ],
+                ),
               ),
-            ),
-            CustomHomeAppBarWithProvider(backButton: true),
-          ],
+              CustomHomeAppBarWithProvider(backButton: true),
+            ],
+          ),
         ),
       ),
     );

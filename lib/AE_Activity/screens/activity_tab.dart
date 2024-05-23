@@ -77,7 +77,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       height: 5,
                     ),
                     Text(
-                      "$index ${activity.actMessageTitle?.trim()}".trim(),
+                      " ${activity.actMessageTitle?.trim()}".trim(),
                       style: const TextStyle(
                         fontSize: 16,
                         // color: Colors.white,
