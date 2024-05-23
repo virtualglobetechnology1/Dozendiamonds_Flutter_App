@@ -68,13 +68,13 @@ class _LadderTabState extends State<LadderTab> {
     });
   }
 
-  void getUpdatedLadderStatus(Ladder ladderInfo) async {
+  void getUpdatedLadderStatus(Ladder ladderInfo, bool isInActive) async {
     try {
       await LadderRestApiService()
           .getUpdatedLadderStatus(GetUpdatedLadderStatusRequest(
         ladLadderName: ladderInfo.ladName,
         ladId: ladderInfo.ladderId,
-        ladStatus: "ACTIVE",
+        ladStatus: isInActive ? "ACTIVE" : "INACTIVE",
         ladReinvestProfit: ladderInfo.reinvestProfit,
         ladStockName: ladderInfo.ladStockName,
       ));
@@ -87,13 +87,14 @@ class _LadderTabState extends State<LadderTab> {
       restApiErrorDialog(
         context,
         error: err,
-        action: () => getUpdatedLadderStatus(ladderInfo),
+        action: () => getUpdatedLadderStatus(ladderInfo, isInActive),
         apiState: _apiStateProvider!,
       );
     }
   }
 
-  void toggleLadderStatus(Ladder ladderInfo, FilterOption laddderStatus) async {
+  void toggleLadderStatus(
+      Ladder ladderInfo, FilterOption laddderStatus, bool isInActive) async {
     if (laddderStatus == FilterOption.inactive) {
       modifyBtnClick = false;
       showDialog(
@@ -167,7 +168,7 @@ class _LadderTabState extends State<LadderTab> {
                           ),
                           TextButton(
                             onPressed: () async {
-                              getUpdatedLadderStatus(ladderInfo);
+                              getUpdatedLadderStatus(ladderInfo, isInActive);
                             },
                             child: const Text(
                               "Ok",
@@ -192,7 +193,7 @@ class _LadderTabState extends State<LadderTab> {
         String dialogMessage =
             "Are you sure you want to deactivate the ladder ?";
         showCustomAlertDialogFromHelper(context, dialogMessage, () async {
-          getUpdatedLadderStatus(ladderInfo);
+          getUpdatedLadderStatus(ladderInfo, false);
         });
       });
     }
@@ -832,7 +833,10 @@ class _LadderTabState extends State<LadderTab> {
                                               modifyBtnClick = true;
                                               toggleLadderStatus(
                                                   ladderData.ladders[i],
-                                                  ladderData.ladders[i].status);
+                                                  ladderData.ladders[i].status,
+                                                  ladderData
+                                                          .ladders[i].status ==
+                                                      FilterOption.inactive);
                                             }
                                           },
                                           style: ElevatedButton.styleFrom(
