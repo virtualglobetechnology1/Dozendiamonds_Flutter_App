@@ -89,7 +89,8 @@ class _SplashScreenState extends State<SplashScreen> {
         });
       }
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      restApiErrorDialog(context,
+          error: err, apiState: _apiStateProvider!, action: callInitialApi);
     }
   }
 

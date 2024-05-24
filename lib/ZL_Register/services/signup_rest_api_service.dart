@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+
 import '../../global/constants/app_modules.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
@@ -35,14 +38,15 @@ class SignupRestApiService {
             ApiConstant.authorizationHeaderKeyName: accessToken,
           },
         );
-
-        dynamic apiResponse = jsonDecode(response.body);
-        return RegisterUserResponse().fromJson(apiResponse);
+        if (httpStatusChecker(response)) {
+          dynamic apiResponse = jsonDecode(response.body);
+          return RegisterUserResponse().fromJson(apiResponse);
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
       }
     } catch (e) {
-      return RegisterUserResponse(
-        message: e.toString(),
-      );
+      throw e;
     }
   }
 }

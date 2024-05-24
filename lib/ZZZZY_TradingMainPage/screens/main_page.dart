@@ -158,7 +158,7 @@ class _MainPageState extends State<MainPage>
         _apiStateProvider!.resetApiRetry();
         return value;
       });
-      if (ladderLoaded) {
+      if (ladderLoaded && mounted) {
         setState(() {
           ladderDataNotLoaded = false;
         });

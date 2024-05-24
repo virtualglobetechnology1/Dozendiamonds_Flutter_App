@@ -17,7 +17,6 @@ class FundsProvider extends ChangeNotifier {
 
   Future<void> getAccountDetail() async {
     try {
-      print("jadd");
       AccountDetailResponse? value =
           await FundsRestApiService().accountDetails();
       if (value!.status!) {
