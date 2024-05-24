@@ -82,6 +82,8 @@ class _LoginPageState extends State<LoginPage> {
       password: textEditingController1.text,
     ))
         .then((res) {
+      ApiStateProvider().resetApiRetry();
+
       SharedPreferences.getInstance().then((pref) {
         if (widget.forgotMpin || !res!.data!.regMpinExist!) {
           Navigator.pushReplacement(
@@ -114,7 +116,8 @@ class _LoginPageState extends State<LoginPage> {
         );
         verifyEmailShootOtp();
       } else {
-        restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+        restApiErrorDialog(context,
+            error: err, action: _loginUser, apiState: _apiStateProvider!);
       }
     });
   }

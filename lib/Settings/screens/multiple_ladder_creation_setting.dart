@@ -1,3 +1,5 @@
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../models/multiple_ladder_support_request.dart';
@@ -12,7 +14,7 @@ class MultipleLadderCreation extends StatefulWidget {
 
 class _MultipleLadderCreationState extends State<MultipleLadderCreation> {
   var switchOnOff = false;
-
+  ApiStateProvider? _apiStateProvider;
   @override
   void initState() {
     super.initState();
@@ -20,31 +22,45 @@ class _MultipleLadderCreationState extends State<MultipleLadderCreation> {
   }
 
   Future<void> getUserLadderSupportSettings() async {
-    await SettingRestApiService().getMultipleLadderSupport().then((res) {
-      if (res?.status == true) {
-        setState(() {
-          switchOnOff = res?.data?.regMultipleLadderSupport ?? false;
-        });
-      }
-    });
+    try {
+      await SettingRestApiService().getMultipleLadderSupport().then((res) {
+        ApiStateProvider().resetApiRetry();
+        if (res?.status == true) {
+          setState(() {
+            switchOnOff = res?.data?.regMultipleLadderSupport ?? false;
+          });
+        }
+      });
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context,
+          error: err,
+          action: getUserLadderSupportSettings,
+          apiState: _apiStateProvider!);
+    }
   }
 
   Future<void> userLadderSetting() async {
-    await SettingRestApiService()
-        .multipleLadderSupport(MultipleLadderSupportRequest(
-      regMultipleLadderSupport: switchOnOff,
-    ))
-        .then((res) {
-      if (res?.status == true) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              res?.msg ?? "",
+    try {
+      await SettingRestApiService()
+          .multipleLadderSupport(MultipleLadderSupportRequest(
+        regMultipleLadderSupport: switchOnOff,
+      ))
+          .then((res) {
+        ApiStateProvider().resetApiRetry();
+        if (res?.status == true) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                res?.msg ?? "",
+              ),
             ),
-          ),
-        );
-      }
-    });
+          );
+        }
+      });
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context,
+          error: err, action: userLadderSetting, apiState: _apiStateProvider!);
+    }
   }
 
   @override

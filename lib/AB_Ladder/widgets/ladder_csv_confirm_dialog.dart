@@ -19,6 +19,21 @@ class _LadderCsvConfirmDialogState extends State<LadderCsvConfirmDialog> {
     _apiStateProvider = Provider.of(context, listen: false);
   }
 
+  void sendLadderDownloadCsvEmail() {
+    LadderRestApiService().userLadderDownloadCsv().then((value) {
+      Navigator.pop(context);
+      Fluttertoast.showToast(msg: value!.message!);
+    }).catchError((err) {
+      Navigator.pop(context);
+      restApiErrorDialog(
+        context,
+        error: err,
+        action: sendLadderDownloadCsvEmail,
+        apiState: _apiStateProvider!,
+      );
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -49,18 +64,7 @@ class _LadderCsvConfirmDialogState extends State<LadderCsvConfirmDialog> {
             Expanded(
               child: ElevatedButton(
                 onPressed: () async {
-                  LadderRestApiService().userLadderDownloadCsv().then((value) {
-                    Navigator.pop(context);
-                    Fluttertoast.showToast(msg: value!.message!);
-                  }).catchError((err) {
-                    Navigator.pop(context);
-                    restApiErrorDialog(
-                      context,
-                      error: err,
-                      errorAction: ErrorAction.closeDialog,
-                      apiState: _apiStateProvider!,
-                    );
-                  });
+                  sendLadderDownloadCsvEmail();
                 },
                 child: Text('OK', style: TextStyle(fontSize: 18)),
               ),

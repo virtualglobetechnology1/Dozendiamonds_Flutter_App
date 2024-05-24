@@ -20,6 +20,21 @@ class _PositionCsvConfirmDialogState extends State<PositionCsvConfirmDialog> {
     _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
   }
 
+  void sendEmail() {
+    PositionRestApiService().userPositonDownloadCsv().then((value) {
+      Navigator.pop(context);
+      Fluttertoast.showToast(msg: value!.message!);
+    }).catchError((err) {
+      Navigator.pop(context);
+      restApiErrorDialog(
+        context,
+        error: err,
+        action: sendEmail,
+        apiState: _apiStateProvider!,
+      );
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -50,20 +65,7 @@ class _PositionCsvConfirmDialogState extends State<PositionCsvConfirmDialog> {
             Expanded(
               child: ElevatedButton(
                 onPressed: () async {
-                  PositionRestApiService()
-                      .userPositonDownloadCsv()
-                      .then((value) {
-                    Navigator.pop(context);
-                    Fluttertoast.showToast(msg: value!.message!);
-                  }).catchError((err) {
-                    Navigator.pop(context);
-                    restApiErrorDialog(
-                      context,
-                      error: err,
-                      errorAction: ErrorAction.closeDialog,
-                      apiState: _apiStateProvider!,
-                    );
-                  });
+                  sendEmail();
                 },
                 child: Text('OK', style: TextStyle(fontSize: 18)),
               ),

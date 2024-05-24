@@ -107,7 +107,9 @@ Widget switchTarding() {
                                     })
                               },
                           },
-                          activeColor: Colors.blue,
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
                         ),
                       ],
                     ),
@@ -150,7 +152,9 @@ Widget switchTarding() {
                                     })
                               },
                           },
-                          activeColor: Colors.blue,
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
                         ),
                       ],
                     ),
@@ -189,7 +193,9 @@ Widget switchTarding() {
                             //         })
                             //   },
                           },
-                          activeColor: Colors.blue,
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
                         ),
                       ],
                     ),
@@ -228,7 +234,9 @@ Widget switchTarding() {
                             //         })
                             //   },
                           },
-                          activeColor: Colors.blue,
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
                         ),
                       ],
                     ),

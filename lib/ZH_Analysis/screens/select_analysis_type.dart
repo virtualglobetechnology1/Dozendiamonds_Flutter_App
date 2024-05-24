@@ -69,6 +69,8 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   Future<void> getSelectedStockList() async {
     SharedPreferences.getInstance().then((pref) {
       AnalyticsRestApiService().tradeAnalyticStockList().then((value) {
+        ApiStateProvider().resetApiRetry();
+
         _stockListApiCall = true;
         selectedStockList = value!.data!;
         selectedStockList.insert(0, 'Tickers');
@@ -80,7 +82,10 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
         }
         _updateState();
       }).catchError((err) {
-        restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+        restApiErrorDialog(context,
+            error: err,
+            action: getSelectedStockList,
+            apiState: _apiStateProvider!);
       });
     });
   }

@@ -38,7 +38,7 @@ class _ActivityTabState extends State<ActivityTab> {
       restApiErrorDialog(
         context,
         error: err,
-        errorAction: ErrorAction.closeDialog,
+        action: callInitialApi,
         apiState: _apiStateProvider!,
       );
     }
@@ -77,7 +77,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       height: 5,
                     ),
                     Text(
-                      "$index ${activity.actMessageTitle?.trim()}".trim(),
+                      " ${activity.actMessageTitle?.trim()}".trim(),
                       style: const TextStyle(
                         fontSize: 16,
                         // color: Colors.white,

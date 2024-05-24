@@ -21,6 +21,21 @@ class _TradeCsvConfirmDialogState extends State<TradeCsvConfirmDialog> {
     _apiStateProvider = Provider.of(context, listen: false);
   }
 
+  void sendTradeDownloadCsvEmail() {
+    TradesRestApiService().userTradeDownloadCsv().then((value) {
+      Navigator.pop(context);
+      Fluttertoast.showToast(msg: value!.message!);
+    }).catchError((err) {
+      Navigator.pop(context);
+      restApiErrorDialog(
+        context,
+        error: err,
+        action: sendTradeDownloadCsvEmail,
+        apiState: _apiStateProvider!,
+      );
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -51,18 +66,7 @@ class _TradeCsvConfirmDialogState extends State<TradeCsvConfirmDialog> {
             Expanded(
               child: ElevatedButton(
                 onPressed: () async {
-                  TradesRestApiService().userTradeDownloadCsv().then((value) {
-                    Navigator.pop(context);
-                    Fluttertoast.showToast(msg: value!.message!);
-                  }).catchError((err) {
-                    Navigator.pop(context);
-                    restApiErrorDialog(
-                      context,
-                      error: err,
-                      errorAction: ErrorAction.closeDialog,
-                      apiState: _apiStateProvider!,
-                    );
-                  });
+                  sendTradeDownloadCsvEmail();
                 },
                 child: Text('OK', style: TextStyle(fontSize: 18)),
               ),

@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AC_trades/models/get_all_executed_trade_list_response.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 
 import '../services/trades_rest_api_service.dart';
@@ -35,7 +36,7 @@ class TradesProvider extends ChangeNotifier {
     try {
       GetAllExecutedTradeListResponse? res =
           await TradesRestApiService().getAllExecutedTradeList();
-
+      ApiStateProvider().resetApiRetry();
       if (res?.status == true && res?.data != null) {
         _isLoading = false;
         _trades = res;

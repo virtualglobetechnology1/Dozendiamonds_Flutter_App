@@ -26,6 +26,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
   bool cashLessWarning = false;
   final FocusNode _focusNode = FocusNode();
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
+  bool _isBtnClicked = false;
 
   @override
   void initState() {
@@ -287,11 +288,14 @@ class _CreateLadder3State extends State<CreateLadder3> {
   Widget nextBtn() {
     return ElevatedButton(
         onPressed: () {
-          if (_stateProvider!.cashAllocatedWarning.length == 0 &&
-              _stateProvider!.initialBuyQtyWarning.length == 0) {
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: ((context) =>
-                    CreateLadder4(widget.stockName, widget.ladStockName))));
+          if (!_isBtnClicked) {
+            if (_stateProvider!.cashAllocatedWarning.length == 0 &&
+                _stateProvider!.initialBuyQtyWarning.length == 0) {
+              Navigator.of(context).push(MaterialPageRoute(
+                  builder: ((context) =>
+                      CreateLadder4(widget.stockName, widget.ladStockName))));
+              _isBtnClicked = true;
+            }
           }
         },
         child: Text("Select ladder Step Size"));

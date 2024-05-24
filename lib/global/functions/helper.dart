@@ -54,7 +54,6 @@ Future<void> showCustomAlertDialogFromHelper(BuildContext context, String msg,
                     child: TextButton(
                       onPressed: () {
                         Navigator.of(context).pop();
-                        debugPrint("horse");
                         if (action != null) {
                           action();
                         }

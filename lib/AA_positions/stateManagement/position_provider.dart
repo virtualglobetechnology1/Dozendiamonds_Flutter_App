@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 
 import '../models/get_all_position_response.dart';
@@ -17,7 +18,7 @@ class PositionProvider extends ChangeNotifier {
     try {
       GetAllPositionResponse? res =
           await PositionRestApiService().getAllPosition();
-
+      ApiStateProvider().resetApiRetry();
       if (res?.status == true && res?.data != null) {
         _isLoading = false;
         _positions = res!;
