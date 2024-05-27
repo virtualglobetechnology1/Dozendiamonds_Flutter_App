@@ -1,12 +1,11 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:provider/provider.dart';
 
 import '../../F_funds/screens/addFunds.dart';
-// import '../../ZZZZZ_notUsed/screens/create_portfolio1.dart';
 import '../../ZH_analysis/screens/select_analysis_type.dart';
 import '../../ZZZZY_tradingMainPage/screens/main_page.dart';
 import '../../ZI_search/screens/search_page.dart';
-// import '../../ZZZZZ_notUsed/screens/selected_stocks.dart';
 import 'package:flutter/material.dart';
 
 import '../../global/constants/constants.dart';
@@ -14,13 +13,13 @@ import '../../DD_navigation/widgets/nav_drawer.dart';
 
 class BottomNavigationbar extends StatefulWidget {
   final int? bottomNavigatonIndex;
-
   final bool enableBackButton;
   final bool enableMenuButton;
   final int goToIndex;
   final Function? updateIndex;
   final bool initiallyExpanded;
   final String selectedTicker;
+
   const BottomNavigationbar({
     super.key,
     this.bottomNavigatonIndex,
@@ -38,7 +37,6 @@ class BottomNavigationbar extends StatefulWidget {
 
 class _BottomNavigationbarState extends State<BottomNavigationbar> {
   int selectedIndex = 0;
-
   bool displayFilterDialog = true;
 
   List get pages => [
@@ -46,7 +44,6 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
           updateIndex: _onItemTapped,
         ),
         SearchPage(updateIndex: () {}, refreshProviderState: true),
-
         MainPage(
           enableBackButton: false,
           enableMenuButton: true,
@@ -55,10 +52,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
           initiallyExpanded: widget.initiallyExpanded,
           selectedTicker: widget.selectedTicker,
         ),
-        SelectAnalysisType()
-        // FinalPage(
-        //   updateIndex: _onItemTapped,
-        // ),
+        SelectAnalysisType(),
       ];
 
   void _onItemTapped(int index,
@@ -79,66 +73,73 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-      bottomNavigationBar:
+      body: Column(
+        children: [
+          Expanded(
+            child: pages[selectedIndex],
+          ),
           Consumer<ThemeProvider>(builder: (context, value, child) {
-        return Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: const Alignment(0, -0.1),
-              colors: value.defaultTheme
-                  ? [kPrimaryTextColor.withOpacity(0), kPrimaryColor]
-                  : [
-                      kBackgroundColor.withOpacity(0),
-                      kBackgroundColor,
-                    ],
-            ),
-          ),
-          child: BottomNavigationBar(
-            type: BottomNavigationBarType.fixed,
-            items: [
-              const BottomNavigationBarItem(
-                icon: Icon(
-                  Icons.account_balance_wallet_outlined,
+            return Container(
+              width: screenWidth == 0 ? null : screenWidth,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: const Alignment(0, -0.1),
+                  colors: value.defaultTheme
+                      ? [kPrimaryTextColor.withOpacity(0), kPrimaryColor]
+                      : [
+                          kBackgroundColor.withOpacity(0),
+                          kBackgroundColor,
+                        ],
                 ),
-                label: 'Add Funds',
-                backgroundColor: kSecondaryTextColor,
               ),
-              const BottomNavigationBarItem(
-                icon: Icon(
-                  Icons.search,
+              child: Center(
+                child: BottomNavigationBar(
+                  type: BottomNavigationBarType.fixed,
+                  items: [
+                    const BottomNavigationBarItem(
+                      icon: Icon(Icons.account_balance_wallet_outlined),
+                      label: 'Add Funds',
+                      backgroundColor: kSecondaryTextColor,
+                    ),
+                    const BottomNavigationBarItem(
+                      icon: Icon(Icons.search),
+                      label: 'Search',
+                      backgroundColor: Colors.white,
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Image.asset(
+                        "lib/global/assets/icons/suitcase.png",
+                        width: 25,
+                        color:
+                            value.defaultTheme ? kSecondaryColor : Colors.white,
+                      ),
+                      label: 'Trade',
+                      backgroundColor: kSecondaryTextColor,
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Image.asset(
+                        "lib/global/assets/icons/data-analytics-icon.png",
+                        width: 25,
+                        color: value.defaultTheme
+                            ? kSecondaryTextColor
+                            : Colors.white,
+                      ),
+                      label: 'Analytics',
+                      backgroundColor: kSecondaryTextColor,
+                    ),
+                  ],
+                  currentIndex: selectedIndex,
+                  onTap: _onItemTapped,
                 ),
-                label: 'Search',
-                backgroundColor: Colors.white,
               ),
-              BottomNavigationBarItem(
-                icon: Image.asset("lib/global/assets/icons/suitcase.png",
-                    width: 25,
-                    color: value.defaultTheme ? kSecondaryColor : Colors.white),
-                // ),
-                label: 'Trade',
-                backgroundColor: kSecondaryTextColor,
-              ),
-              BottomNavigationBarItem(
-                icon: Image.asset(
-                    "lib/global/assets/icons/data-analytics-icon.png",
-                    width: 25,
-                    color: value.defaultTheme
-                        ? kSecondaryTextColor
-                        : Colors.white),
-                // ),
-                label: 'Analytics',
-                backgroundColor: kSecondaryTextColor,
-              ),
-            ],
-            currentIndex: selectedIndex,
-            onTap: _onItemTapped,
-          ),
-        );
-      }),
-      body: pages[selectedIndex],
+            );
+          }),
+        ],
+      ),
     );
   }
 }
