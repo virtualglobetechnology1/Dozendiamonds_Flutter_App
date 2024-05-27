@@ -5,6 +5,7 @@ import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_model.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/widgets/error_dialog.dart';
@@ -394,104 +395,119 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       body: SafeArea(
         child: Stack(
           children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: AppBar().preferredSize.height * 1.2,
-                ),
-                Container(
-                  margin: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-                  child: Text(
-                    "Build Ladders for",
-                    style: normalHead,
-                    textAlign: TextAlign.start,
-                  ),
-                ),
-                Container(
-                  height: MediaQuery.of(context).size.height * 0.65,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Consumer<CreateLadderProvider>(
-                          builder: (context, value, child) {
-                            if (value.stockAndLadderList.isEmpty) {
-                              return Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Center(child: CircularProgressIndicator()),
-                                ],
-                              );
-                            }
-                            return Container(
-                              margin: EdgeInsets.all(18),
-                              child: Column(
-                                children: [
-                                  for (int stockListIndex = 0;
-                                      stockListIndex <
-                                          value.stockAndLadderList.length;
-                                      stockListIndex++)
-                                    stockAndLadderBuilder(
-                                        value.stockAndLadderList,
-                                        value
-                                            .stockAndLadderList[stockListIndex],
-                                        value.index,
-                                        stockListIndex),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                      ],
+            Center(
+              child: Container(
+                width: screenWidth,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: AppBar().preferredSize.height * 1.2,
                     ),
-                  ),
-                ),
-                Container(
-                  height: MediaQuery.of(context).size.height * 0.1,
-                  child: Consumer<CreateLadderProvider>(
-                    builder: (context, value, child) {
-                      if (value.stockAndLadderList.isEmpty) {
-                        return Center(child: Container());
-                      }
-                      return Center(
-                        child: ElevatedButton(
-                          onPressed: () {
-                            if (!_isBtnClicked) {
-                              Navigator.of(context).push(MaterialPageRoute(
-                                  builder: (context) => CreateLadder2(
-                                      value.stockAndLadderList[value.index]
-                                          .clpId,
-                                      value.stockAndLadderList[value.index]
-                                          .clpStockName,
-                                      value.stockAndLadderList[value.index]
-                                                  .stockLadders?.isNotEmpty ??
-                                              false
-                                          ? value
-                                                  .stockAndLadderList[
-                                                      value.index]
-                                                  .stockLadders![0]
-                                                  .ladderName ??
-                                              ""
-                                          : "",
-                                      0)));
-                            }
-                          },
-                          child: Text(
-                              "Select ${value.stockAndLadderList[value.index].clpStockName} Parameters"),
+                    Container(
+                      margin:
+                          EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                      child: Text(
+                        "Build Ladders for",
+                        style: normalHead,
+                        textAlign: TextAlign.start,
+                      ),
+                    ),
+                    Container(
+                      height: MediaQuery.of(context).size.height * 0.65,
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Consumer<CreateLadderProvider>(
+                              builder: (context, value, child) {
+                                if (value.stockAndLadderList.isEmpty) {
+                                  return Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Center(
+                                          child: CircularProgressIndicator()),
+                                    ],
+                                  );
+                                }
+                                return Container(
+                                  margin: EdgeInsets.all(18),
+                                  child: Column(
+                                    children: [
+                                      for (int stockListIndex = 0;
+                                          stockListIndex <
+                                              value.stockAndLadderList.length;
+                                          stockListIndex++)
+                                        stockAndLadderBuilder(
+                                            value.stockAndLadderList,
+                                            value.stockAndLadderList[
+                                                stockListIndex],
+                                            value.index,
+                                            stockListIndex),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
                         ),
-                      );
-                    },
-                  ),
-                )
-              ],
+                      ),
+                    ),
+                    Container(
+                      height: MediaQuery.of(context).size.height * 0.1,
+                      child: Consumer<CreateLadderProvider>(
+                        builder: (context, value, child) {
+                          if (value.stockAndLadderList.isEmpty) {
+                            return Center(child: Container());
+                          }
+                          return Center(
+                            child: ElevatedButton(
+                              onPressed: () {
+                                if (!_isBtnClicked) {
+                                  Navigator.of(context).push(MaterialPageRoute(
+                                      builder: (context) => CreateLadder2(
+                                          value.stockAndLadderList[value.index]
+                                              .clpId,
+                                          value.stockAndLadderList[value.index]
+                                              .clpStockName,
+                                          value
+                                                      .stockAndLadderList[
+                                                          value.index]
+                                                      .stockLadders
+                                                      ?.isNotEmpty ??
+                                                  false
+                                              ? value
+                                                      .stockAndLadderList[
+                                                          value.index]
+                                                      .stockLadders![0]
+                                                      .ladderName ??
+                                                  ""
+                                              : "",
+                                          0)));
+                                }
+                              },
+                              child: Text(
+                                  "Select ${value.stockAndLadderList[value.index].clpStockName} Parameters"),
+                            ),
+                          );
+                        },
+                      ),
+                    )
+                  ],
+                ),
+              ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProvider(
+                backButton: true,
+                widthOfWidget:
+                    screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
+                )
           ],
         ),
       ),

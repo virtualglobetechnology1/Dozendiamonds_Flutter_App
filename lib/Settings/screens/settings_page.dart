@@ -4,6 +4,7 @@ import 'package:dozen_diamond/Settings/screens/trading_options_info.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
@@ -234,42 +235,52 @@ class _SettingPageState extends State<SettingPage> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       body: SingleChildScrollView(
         child: SafeArea(
           child: Stack(
             children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 60.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // header(),
-                    Container(
-                      margin:
-                          const EdgeInsets.only(left: 15, top: 20, bottom: 20),
-                      child: const Text(
-                        "Settings",
-                        textAlign: TextAlign.left,
-                        style: TextStyle(
-                          fontSize: 30,
+              Center(
+                child: Container(
+                  width: screenWidth == 0 ? null : screenWidth,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 60.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // header(),
+                        Container(
+                          margin: const EdgeInsets.only(
+                              left: 15, top: 20, bottom: 20),
+                          child: const Text(
+                            "Settings",
+                            textAlign: TextAlign.left,
+                            style: TextStyle(
+                              fontSize: 30,
+                            ),
+                          ),
                         ),
-                      ),
+                        displaySettings(themeChanger),
+                        SizedBox(
+                          height: 20,
+                        ),
+                        displaySettings(tradingOptions),
+                        // mainContent(),
+                        SizedBox(
+                          height: 30,
+                        ),
+                        displaySettings(multipleLadder),
+                      ],
                     ),
-                    displaySettings(themeChanger),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    displaySettings(tradingOptions),
-                    // mainContent(),
-                    SizedBox(
-                      height: 30,
-                    ),
-                    displaySettings(multipleLadder),
-                  ],
+                  ),
                 ),
               ),
-              CustomHomeAppBarWithProvider(backButton: true),
+              CustomHomeAppBarWithProvider(
+                  backButton: true,
+                  widthOfWidget:
+                      screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
+                  )
             ],
           ),
         ),

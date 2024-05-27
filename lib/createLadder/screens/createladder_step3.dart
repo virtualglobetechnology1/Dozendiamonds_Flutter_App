@@ -2,6 +2,7 @@ import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import 'package:provider/provider.dart';
 
@@ -321,75 +322,86 @@ class _CreateLadder3State extends State<CreateLadder3> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
         body: SafeArea(
       child: Stack(
         children: [
           SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: AppBar().preferredSize.height * 1.2,
-                ),
-                Column(
+            child: Center(
+              child: Container(
+                width: screenWidth,
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    heading(),
-                    Container(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          subHeading(),
-                          Container(
-                            margin: EdgeInsets.only(left: 30.0, right: 20.0),
-                            child: Consumer<CreateLadderProvider>(
-                              builder: (context, value, child) {
-                                return _stateProvider!
-                                        .stockAndLadderList.isEmpty
-                                    ? CircularProgressIndicator()
-                                    : Consumer<ThemeProvider>(
-                                        builder: (context, themeValue, child) {
-                                        return Column(
-                                          children: [
-                                            initialBuyQtyUi(),
-                                            if (_stateProvider!
-                                                    .initialBuyQtyWarning
-                                                    .length !=
-                                                0)
-                                              initialBuyQtyWarning(),
-                                            SizedBox(height: 20),
-                                            cashAllocatedUi(),
-                                            if (_stateProvider!
-                                                    .cashAllocatedWarning
-                                                    .length !=
-                                                0)
-                                              cashAllocatedWarningUi(),
-                                          ],
-                                        );
-                                      });
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
                     SizedBox(
-                      height: 30,
+                      height: AppBar().preferredSize.height * 1.2,
                     ),
-                    Align(
-                      alignment: Alignment.bottomCenter,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [backBtn(), nextBtn()],
-                      ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        heading(),
+                        Container(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              subHeading(),
+                              Container(
+                                margin:
+                                    EdgeInsets.only(left: 30.0, right: 20.0),
+                                child: Consumer<CreateLadderProvider>(
+                                  builder: (context, value, child) {
+                                    return _stateProvider!
+                                            .stockAndLadderList.isEmpty
+                                        ? CircularProgressIndicator()
+                                        : Consumer<ThemeProvider>(builder:
+                                            (context, themeValue, child) {
+                                            return Column(
+                                              children: [
+                                                initialBuyQtyUi(),
+                                                if (_stateProvider!
+                                                        .initialBuyQtyWarning
+                                                        .length !=
+                                                    0)
+                                                  initialBuyQtyWarning(),
+                                                SizedBox(height: 20),
+                                                cashAllocatedUi(),
+                                                if (_stateProvider!
+                                                        .cashAllocatedWarning
+                                                        .length !=
+                                                    0)
+                                                  cashAllocatedWarningUi(),
+                                              ],
+                                            );
+                                          });
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 30,
+                        ),
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [backBtn(), nextBtn()],
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
+              ),
             ),
           ),
-          CustomHomeAppBarWithProvider(backButton: true),
+          CustomHomeAppBarWithProvider(
+              backButton: true,
+              widthOfWidget:
+                  screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
+              )
         ],
       ),
     ));

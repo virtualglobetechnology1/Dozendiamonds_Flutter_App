@@ -1,10 +1,14 @@
+import 'dart:html';
+
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
+import 'package:dozen_diamond/global/widgets/responsive_widget.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/constants/custom_colors_light.dart';
@@ -84,7 +88,9 @@ class _SearchPageState extends State<SearchPage> {
     Future.delayed(Duration.zero).then((value) async {
       await showDialog(
         context: context,
-        builder: (ctx) => filterDialogbox(),
+        builder: (ctx) => MediaQuery.of(context).size.width < 768
+            ? filterDialogbox(0)
+            : filterDialogbox(MediaQuery.of(context).size.width * 0.28),
       );
     });
   }
@@ -141,13 +147,13 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
-  Widget filterDialogbox() {
+  Widget filterDialogbox(double largeScreenWidth) {
     return Consumer<ThemeProvider>(builder: (context, value, child) {
       return Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         child: Container(
           padding: const EdgeInsets.only(bottom: 5),
-          width: double.infinity,
+          width: largeScreenWidth == 0 ? double.infinity : largeScreenWidth,
           decoration: BoxDecoration(
             color: value.defaultTheme ? Colors.white : Color(0xFF15181F),
             borderRadius: BorderRadius.circular(20),
@@ -265,7 +271,7 @@ class _SearchPageState extends State<SearchPage> {
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           backgroundColor: const Color(0xff1c1c1c),
           child: Container(
-            width: double.infinity,
+            width: DeviceAspectRatio(context: context).largeScreenWidth,
             decoration: BoxDecoration(
               color: const Color(0xff1c1c1c),
               borderRadius: BorderRadius.circular(20),
@@ -711,10 +717,11 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  Widget stockFilterDialogBoxBtn() {
+  Widget stockFilterDialogBoxBtn(double screenWidth) {
     return InkWell(
       onTap: () async {
-        await showDialog(context: context, builder: (ctx) => filterDialogbox());
+        await showDialog(
+            context: context, builder: (ctx) => filterDialogbox(screenWidth));
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
@@ -896,8 +903,36 @@ class _SearchPageState extends State<SearchPage> {
     ];
   }
 
+  Widget mainContent(double screenWidth) {
+    return Center(
+      child: Container(
+        width: screenWidth == 0 ? null : screenWidth,
+        child: Column(
+          children: [
+            SizedBox(
+              height: AppBar().preferredSize.height * 1.2,
+            ),
+            Consumer<ThemeProvider>(builder: (context, value, child) {
+              return Row(
+                children: [
+                  searchBar(),
+                  stockFilterDialogBoxBtn(screenWidth),
+                ],
+              );
+            }),
+            searchedStockListing(),
+            if (!isLoading) searchedStockPaginationBtns(),
+            if (_selectedStockList.data!.isNotEmpty) ...selectedStockListing(),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    DeviceAspectRatio deviceAspectRatio =
+        new DeviceAspectRatio(context: context);
     return Scaffold(
       key: _key,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -906,30 +941,24 @@ class _SearchPageState extends State<SearchPage> {
       body: SafeArea(
         child: Stack(
           children: [
-            Column(
-              children: [
-                SizedBox(
-                  height: AppBar().preferredSize.height * 1.2,
-                ),
-                Consumer<ThemeProvider>(builder: (context, value, child) {
-                  return Row(
-                    children: [
-                      searchBar(),
-                      stockFilterDialogBoxBtn(),
-                    ],
-                  );
-                }),
-                searchedStockListing(),
-                if (!isLoading) searchedStockPaginationBtns(),
-                if (_selectedStockList.data!.isNotEmpty)
-                  ...selectedStockListing(),
-              ],
+            ResponsiveWidget(
+              largeScreen: mainContent(deviceAspectRatio.largeScreenWidth),
+              mediumScreen: mainContent(deviceAspectRatio.mediumScreenWidth),
+              smallScreen: mainContent(0),
             ),
-            CustomHomeAppBarWithProvider(
-              backButton: false,
-              leadingAction:
-                  _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
-            ),
+            MediaQuery.of(context).size.width < 768
+                ? CustomHomeAppBarWithProvider(
+                    backButton: false,
+                    leadingAction: _triggerDrawer,
+                    widthOfWidget: deviceAspectRatio
+                        .largeScreenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
+                    )
+                : CustomHomeAppBarWithProvider(
+                    backButton: false,
+                    leadingAction: _triggerDrawer,
+                    widthOfWidget: deviceAspectRatio
+                        .largeScreenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
+                    ),
           ],
         ),
       ),

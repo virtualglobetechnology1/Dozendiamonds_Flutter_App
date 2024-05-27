@@ -5,6 +5,7 @@ import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_p
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/screens/createladder_step2.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -357,85 +358,96 @@ class _CreateLadder4State extends State<CreateLadder4> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       body: SafeArea(
         child: Stack(
           children: [
             SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    height: AppBar().preferredSize.height * 1.2,
-                  ),
-                  Consumer<CreateLadderProvider>(
-                    builder: (context, value, child) {
-                      return _stateProvider!.stockAndLadderList.isEmpty
-                          ? Center(child: CircularProgressIndicator())
-                          : Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                heading(),
-                                Container(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      subHeading(),
-                                      Container(
-                                        margin: EdgeInsets.only(
-                                            left: 30.0, right: 20.0),
-                                        child: Consumer<ThemeProvider>(builder:
-                                            (context, themeValue, child) {
-                                          return Column(
+              child: Center(
+                child: Container(
+                  width: screenWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: AppBar().preferredSize.height * 1.2,
+                      ),
+                      Consumer<CreateLadderProvider>(
+                        builder: (context, value, child) {
+                          return _stateProvider!.stockAndLadderList.isEmpty
+                              ? Center(child: CircularProgressIndicator())
+                              : Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    heading(),
+                                    Container(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          subHeading(),
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                left: 30.0, right: 20.0),
+                                            child: Consumer<ThemeProvider>(
+                                                builder: (context, themeValue,
+                                                    child) {
+                                              return Column(
+                                                children: [
+                                                  stepsizeUi(),
+                                                  if (value.stepSizeWarning
+                                                          .length !=
+                                                      0)
+                                                    stepsizeWarningUi(),
+                                                  SizedBox(height: 20),
+                                                  buySellQtyUi(),
+                                                  if (_stateProvider!
+                                                          .buySellQtyWarning
+                                                          .length !=
+                                                      0)
+                                                    buySellQtyWarningUi()
+                                                ],
+                                              );
+                                            }),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: 30,
+                                    ),
+                                    Align(
+                                      alignment: Alignment.bottomCenter,
+                                      child: Consumer<ThemeProvider>(builder:
+                                          (context, themeValue, child) {
+                                        return Consumer<CreateLadderProvider>(
+                                            builder: (ctx, value, chil) {
+                                          return Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceAround,
                                             children: [
-                                              stepsizeUi(),
-                                              if (value
-                                                      .stepSizeWarning.length !=
-                                                  0)
-                                                stepsizeWarningUi(),
-                                              SizedBox(height: 20),
-                                              buySellQtyUi(),
-                                              if (_stateProvider!
-                                                      .buySellQtyWarning
-                                                      .length !=
-                                                  0)
-                                                buySellQtyWarningUi()
+                                              backBtn(),
+                                              nextCreateLadderBtn()
                                             ],
                                           );
-                                        }),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: 30,
-                                ),
-                                Align(
-                                  alignment: Alignment.bottomCenter,
-                                  child: Consumer<ThemeProvider>(
-                                      builder: (context, themeValue, child) {
-                                    return Consumer<CreateLadderProvider>(
-                                        builder: (ctx, value, chil) {
-                                      return Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceAround,
-                                        children: [
-                                          backBtn(),
-                                          nextCreateLadderBtn()
-                                        ],
-                                      );
-                                    });
-                                  }),
-                                ),
-                              ],
-                            );
-                    },
+                                        });
+                                      }),
+                                    ),
+                                  ],
+                                );
+                        },
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProvider(
+                backButton: true,
+                widthOfWidget:
+                    screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
+                )
           ],
         ),
       ),

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
@@ -24,6 +25,7 @@ Future<void> restApiErrorDialog(BuildContext context,
     Function? action,
     ErrorAction? errorAction,
     required ApiStateProvider apiState}) async {
+  double screenWidth = screenWidthRecognizer(context);
   await showDialog(
     barrierDismissible: false,
     context: context,
@@ -37,7 +39,7 @@ Future<void> restApiErrorDialog(BuildContext context,
             left: 20,
             right: 20,
           ),
-          width: double.infinity,
+          width: screenWidth == 0 ? null : screenWidth,
           decoration: BoxDecoration(
             color: Colors.black,
             borderRadius: BorderRadius.circular(20),

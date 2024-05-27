@@ -4,6 +4,8 @@ import 'package:dozen_diamond/ZI_Search/models/get_bse_stock_name_by_sector_requ
 import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/login/constants/loginStyleConstants.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
@@ -388,6 +390,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return WillPopScope(
       onWillPop: () async {
         if (widget.refreshProviderState == true) {
@@ -403,350 +406,367 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
         body: SafeArea(
           child: Stack(
             children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 60.0),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Column(children: [
-                        Align(
-                          alignment: Alignment.topLeft,
-                          child: Container(
-                            margin: const EdgeInsets.fromLTRB(20, 20, 0, 10),
-                            child: Text(
-                              'Select Stocks (${widget.selectedSector})',
-                              style: const TextStyle(
-                                fontSize: 18,
+              Center(
+                child: Container(
+                  width: screenWidth,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 60.0),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Column(children: [
+                            Align(
+                              alignment: Alignment.topLeft,
+                              child: Container(
+                                margin:
+                                    const EdgeInsets.fromLTRB(20, 20, 0, 10),
+                                child: Text(
+                                  'Select Stocks (${widget.selectedSector})',
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(
-                              left: 16.0, right: 16, bottom: 8.0),
-                          child: Consumer<ThemeProvider>(
-                              builder: (context, value, child) {
-                            return TextField(
-                              onChanged: (value) {
-                                debouncer.run(() {
-                                  currentPage = 0;
-                                  searchingStocKByName(currentPage,
-                                      query: textEditingController.text);
-                                });
-                              },
-                              textInputAction: TextInputAction.search,
-                              controller: textEditingController,
-                              decoration: InputDecoration(
-                                enabledBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    width: 1,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    width: 0.7,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                hintText: 'Search Stocks',
-                                hintStyle: TextStyle(
-                                    color: value.defaultTheme
-                                        ? Colors.black54
-                                        : Colors.white),
-                                contentPadding:
-                                    EdgeInsets.symmetric(vertical: 10),
-                                border: InputBorder.none,
-                                prefixIcon: Padding(
-                                  padding: EdgeInsets.all(5.0),
-                                  child: Icon(
-                                    Icons.search,
-                                    color: value.defaultTheme
-                                        ? Colors.black
-                                        : Colors.white,
-                                  ),
-                                ),
-                              ),
-                              style: kBodyText,
-                            );
-                          }),
-                        ),
-                        _socketProvider(listen: false).stockList.isEmpty
-                            ? Container(
-                                margin: EdgeInsets.only(
-                                    top: MediaQuery.of(context).size.height *
-                                        0.25),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Center(
-                                      child: Text("No Stocks Available"),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                  left: 16.0, right: 16, bottom: 8.0),
+                              child: Consumer<ThemeProvider>(
+                                  builder: (context, value, child) {
+                                return TextField(
+                                  onChanged: (value) {
+                                    debouncer.run(() {
+                                      currentPage = 0;
+                                      searchingStocKByName(currentPage,
+                                          query: textEditingController.text);
+                                    });
+                                  },
+                                  textInputAction: TextInputAction.search,
+                                  controller: textEditingController,
+                                  decoration: InputDecoration(
+                                    enabledBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        width: 1,
+                                        color: Colors.white,
+                                      ),
                                     ),
-                                  ],
-                                ),
-                              )
-                            : Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 20),
-                                  child: isLoading
-                                      ? const Center(
-                                          child: CircularProgressIndicator(
-                                            color: Colors.white,
-                                          ),
-                                        )
-                                      : _socketProvider().stockList.isEmpty
-                                          ? Center(
-                                              child: Text("No Stocks as such"))
-                                          : ListView.separated(
-                                              itemBuilder: (context, index) {
-                                                final pV = double.tryParse(
-                                                    _socketProvider()
-                                                        .stockList[index]
-                                                        .percentVariation);
-                                                return Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 3,
-                                                      child: Row(
-                                                        children: [
-                                                          Container(
-                                                            padding:
-                                                                const EdgeInsets
+                                    focusedBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        width: 0.7,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    hintText: 'Search Stocks',
+                                    hintStyle: TextStyle(
+                                        color: value.defaultTheme
+                                            ? Colors.black54
+                                            : Colors.white),
+                                    contentPadding:
+                                        EdgeInsets.symmetric(vertical: 10),
+                                    border: InputBorder.none,
+                                    prefixIcon: Padding(
+                                      padding: EdgeInsets.all(5.0),
+                                      child: Icon(
+                                        Icons.search,
+                                        color: value.defaultTheme
+                                            ? Colors.black
+                                            : Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                  style: kBodyText,
+                                );
+                              }),
+                            ),
+                            _socketProvider(listen: false).stockList.isEmpty
+                                ? Container(
+                                    margin: EdgeInsets.only(
+                                        top:
+                                            MediaQuery.of(context).size.height *
+                                                0.25),
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Center(
+                                          child: Text("No Stocks Available"),
+                                        ),
+                                      ],
+                                    ),
+                                  )
+                                : Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 20),
+                                      child: isLoading
+                                          ? const Center(
+                                              child: CircularProgressIndicator(
+                                                color: Colors.white,
+                                              ),
+                                            )
+                                          : _socketProvider().stockList.isEmpty
+                                              ? Center(
+                                                  child:
+                                                      Text("No Stocks as such"))
+                                              : ListView.separated(
+                                                  itemBuilder:
+                                                      (context, index) {
+                                                    final pV = double.tryParse(
+                                                        _socketProvider()
+                                                            .stockList[index]
+                                                            .percentVariation);
+                                                    return Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
+                                                      children: [
+                                                        Expanded(
+                                                          flex: 3,
+                                                          child: Row(
+                                                            children: [
+                                                              Container(
+                                                                padding: const EdgeInsets
                                                                         .symmetric(
                                                                     horizontal:
                                                                         10,
                                                                     vertical:
                                                                         5),
-                                                            decoration: BoxDecoration(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
+                                                                decoration: BoxDecoration(
+                                                                    borderRadius:
+                                                                        BorderRadius.circular(
                                                                             20),
-                                                                color: index %
-                                                                            2 ==
-                                                                        0
-                                                                    ? Colors
-                                                                        .green
-                                                                    : Colors
-                                                                        .green),
-                                                            child: Text(
-                                                              _socketProvider()
-                                                                  .stockList[
-                                                                      index]
-                                                                  .symExchange,
-                                                              style:
-                                                                  const TextStyle(),
-                                                            ),
-                                                          ),
-                                                          const SizedBox(
-                                                            width: 20,
-                                                          ),
-                                                          Expanded(
-                                                            child: Column(
-                                                              crossAxisAlignment:
-                                                                  CrossAxisAlignment
-                                                                      .start,
-                                                              children: [
-                                                                Text(
+                                                                    color: index %
+                                                                                2 ==
+                                                                            0
+                                                                        ? Colors
+                                                                            .green
+                                                                        : Colors
+                                                                            .green),
+                                                                child: Text(
                                                                   _socketProvider()
                                                                       .stockList[
                                                                           index]
-                                                                      .symSecurityId,
+                                                                      .symExchange,
                                                                   style:
-                                                                      const TextStyle(
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .bold,
-                                                                    fontSize:
-                                                                        18,
-                                                                  ),
-                                                                ),
-                                                                const SizedBox(
-                                                                  height: 5,
-                                                                ),
-                                                                Text(_socketProvider()
-                                                                    .stockList[
-                                                                        index]
-                                                                    .stockName),
-                                                              ],
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                    Flexible(
-                                                      child: Theme(
-                                                        data: ThemeData(
-                                                            unselectedWidgetColor:
-                                                                Colors.white),
-                                                        child: _socketProvider()
-                                                                .stockList[
-                                                                    index]
-                                                                .isSelected
-                                                            ? SizedBox()
-                                                            : IconButton(
-                                                                onPressed:
-                                                                    () async {
-                                                                  await updateSelectedStockList(
-                                                                      index);
-                                                                  getSelectedStockList();
-                                                                },
-                                                                icon: Icon(
-                                                                  Icons.add,
-                                                                  color: Colors
-                                                                      .green,
+                                                                      const TextStyle(),
                                                                 ),
                                                               ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                );
-                                              },
-                                              itemCount: _socketProvider()
-                                                  .stockList
-                                                  .length,
-                                              separatorBuilder:
-                                                  (context, index) =>
-                                                      const Divider(
-                                                color: Colors.white24,
-                                              ),
-                                            ),
+                                                              const SizedBox(
+                                                                width: 20,
+                                                              ),
+                                                              Expanded(
+                                                                child: Column(
+                                                                  crossAxisAlignment:
+                                                                      CrossAxisAlignment
+                                                                          .start,
+                                                                  children: [
+                                                                    Text(
+                                                                      _socketProvider()
+                                                                          .stockList[
+                                                                              index]
+                                                                          .symSecurityId,
+                                                                      style:
+                                                                          const TextStyle(
+                                                                        fontWeight:
+                                                                            FontWeight.bold,
+                                                                        fontSize:
+                                                                            18,
+                                                                      ),
+                                                                    ),
+                                                                    const SizedBox(
+                                                                      height: 5,
+                                                                    ),
+                                                                    Text(_socketProvider()
+                                                                        .stockList[
+                                                                            index]
+                                                                        .stockName),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                        Flexible(
+                                                          child: Theme(
+                                                            data: ThemeData(
+                                                                unselectedWidgetColor:
+                                                                    Colors
+                                                                        .white),
+                                                            child: _socketProvider()
+                                                                    .stockList[
+                                                                        index]
+                                                                    .isSelected
+                                                                ? SizedBox()
+                                                                : IconButton(
+                                                                    onPressed:
+                                                                        () async {
+                                                                      await updateSelectedStockList(
+                                                                          index);
+                                                                      getSelectedStockList();
+                                                                    },
+                                                                    icon: Icon(
+                                                                      Icons.add,
+                                                                      color: Colors
+                                                                          .green,
+                                                                    ),
+                                                                  ),
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    );
+                                                  },
+                                                  itemCount: _socketProvider()
+                                                      .stockList
+                                                      .length,
+                                                  separatorBuilder:
+                                                      (context, index) =>
+                                                          const Divider(
+                                                    color: Colors.white24,
+                                                  ),
+                                                ),
+                                    ),
+                                    //expanded
+                                  )
+                          ]),
+                        ),
+                        if (!isLoading)
+                          Consumer<ThemeProvider>(
+                              builder: (context, value, child) {
+                            return Container(
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  top: BorderSide(
+                                      color: value.defaultTheme
+                                          ? Colors.black
+                                          : Colors.white),
                                 ),
-                                //expanded
-                              )
-                      ]),
-                    ),
-                    if (!isLoading)
-                      Consumer<ThemeProvider>(builder: (context, value, child) {
-                        return Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              top: BorderSide(
-                                  color: value.defaultTheme
-                                      ? Colors.black
-                                      : Colors.white),
-                            ),
-                          ),
-                          child: Column(
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  if (currentPage > 1)
-                                    Container(
-                                      margin: const EdgeInsets.only(
-                                          left: 40, bottom: 0),
-                                      child: InkWell(
-                                        child: const Icon(
-                                          Icons
-                                              .keyboard_double_arrow_left_outlined,
-                                          textDirection: TextDirection.rtl,
-                                          color: Colors.blue,
-                                          size: 40,
-                                        ),
-                                        onTap: () async {
-                                          if (currentPage > 1) {
-                                            currentPage -= 1;
-
-                                            getSelectedStockList();
-                                          }
-                                        },
-                                      ),
-                                    )
-                                  else
-                                    const SizedBox(),
-                                  if (_socketProvider(listen: false)
-                                          .stockList
-                                          .length >=
-                                      10)
-                                    Container(
-                                      margin: const EdgeInsets.only(
-                                          right: 40, bottom: 0),
-                                      child: InkWell(
-                                        child: const Icon(
-                                          Icons
-                                              .keyboard_double_arrow_right_outlined,
-                                          color: Colors.blue,
-                                          size: 40,
-                                        ),
-                                        onTap: () async {
-                                          currentPage += 1;
-
-                                          getSelectedStockList();
-                                        },
-                                      ),
-                                    )
-                                  else
-                                    const SizedBox()
-                                ],
                               ),
-                              if (_selectedStockList!.data!.isNotEmpty) ...[
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
+                              child: Column(
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      if (currentPage > 1)
+                                        Container(
+                                          margin: const EdgeInsets.only(
+                                              left: 40, bottom: 0),
+                                          child: InkWell(
+                                            child: const Icon(
+                                              Icons
+                                                  .keyboard_double_arrow_left_outlined,
+                                              textDirection: TextDirection.rtl,
+                                              color: Colors.blue,
+                                              size: 40,
+                                            ),
+                                            onTap: () async {
+                                              if (currentPage > 1) {
+                                                currentPage -= 1;
+
+                                                getSelectedStockList();
+                                              }
+                                            },
+                                          ),
+                                        )
+                                      else
+                                        const SizedBox(),
+                                      if (_socketProvider(listen: false)
+                                              .stockList
+                                              .length >=
+                                          10)
+                                        Container(
+                                          margin: const EdgeInsets.only(
+                                              right: 40, bottom: 0),
+                                          child: InkWell(
+                                            child: const Icon(
+                                              Icons
+                                                  .keyboard_double_arrow_right_outlined,
+                                              color: Colors.blue,
+                                              size: 40,
+                                            ),
+                                            onTap: () async {
+                                              currentPage += 1;
+
+                                              getSelectedStockList();
+                                            },
+                                          ),
+                                        )
+                                      else
+                                        const SizedBox()
+                                    ],
+                                  ),
+                                  if (_selectedStockList!.data!.isNotEmpty) ...[
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Container(
+                                          margin:
+                                              EdgeInsets.only(left: 7, top: 1),
+                                          alignment: Alignment.centerLeft,
+                                          child: Text(
+                                            'Selected stocks',
+                                            style: TextStyle(
+                                                color: Colors.cyan,
+                                                fontSize: 17),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(
+                                      height: 5,
+                                    ),
                                     Container(
-                                      margin: EdgeInsets.only(left: 7, top: 1),
-                                      alignment: Alignment.centerLeft,
-                                      child: Text(
-                                        'Selected stocks',
-                                        style: TextStyle(
-                                            color: Colors.cyan, fontSize: 17),
+                                      constraints: BoxConstraints(
+                                          maxHeight: MediaQuery.of(context)
+                                                  .size
+                                                  .height *
+                                              0.11),
+                                      width: MediaQuery.of(context).size.width *
+                                          0.97,
+                                      child: SingleChildScrollView(
+                                        padding: EdgeInsets.zero,
+                                        scrollDirection: Axis.vertical,
+                                        child:
+                                            Wrap(children: _selectedStockTag()),
                                       ),
                                     ),
+                                    Container(
+                                      margin: EdgeInsets.only(
+                                          right: 10, top: 5, bottom: 10),
+                                      alignment: Alignment.centerRight,
+                                      child: ElevatedButton(
+                                          onPressed: () async {
+                                            if (!_isBtnClicked) {
+                                              _isBtnClicked = true;
+                                              _resetCreationStockList();
+                                            }
+                                          },
+                                          style: ElevatedButton.styleFrom(
+                                              padding: EdgeInsets.zero),
+                                          child: Text('Next',
+                                              style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 17))),
+                                    ),
                                   ],
-                                ),
-                                SizedBox(
-                                  height: 5,
-                                ),
-                                Container(
-                                  constraints: BoxConstraints(
-                                      maxHeight:
-                                          MediaQuery.of(context).size.height *
-                                              0.11),
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.97,
-                                  child: SingleChildScrollView(
-                                    padding: EdgeInsets.zero,
-                                    scrollDirection: Axis.vertical,
-                                    child: Wrap(children: _selectedStockTag()),
-                                  ),
-                                ),
-                                Container(
-                                  margin: EdgeInsets.only(
-                                      right: 10, top: 5, bottom: 10),
-                                  alignment: Alignment.centerRight,
-                                  child: ElevatedButton(
-                                      onPressed: () async {
-                                        if (!_isBtnClicked) {
-                                          _isBtnClicked = true;
-                                          _resetCreationStockList();
-                                        }
-                                      },
-                                      style: ElevatedButton.styleFrom(
-                                          padding: EdgeInsets.zero),
-                                      child: Text('Next',
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 17))),
-                                ),
-                              ],
-                            ],
-                          ),
-                        );
-                      }),
-                  ],
+                                ],
+                              ),
+                            );
+                          }),
+                      ],
+                    ),
+                  ),
                 ),
               ),
-              CustomHomeAppBarWithProvider(backButton: true),
+              CustomHomeAppBarWithProvider(
+                  backButton: true,
+                  widthOfWidget:
+                      screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
+                  )
             ],
           ),
         ),

@@ -5,8 +5,10 @@ import '../../global/constants/custom_colors_light.dart';
 
 class LoginButton extends StatelessWidget {
   final int? bottomNavigatonIndex;
+  final double? sizeOfButton;
   const LoginButton({
     Key? key,
+    required this.sizeOfButton,
     required this.buttonText,
     required this.bottomNavigatonIndex,
     this.fun,
@@ -18,7 +20,7 @@ class LoginButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width * 0.30,
+      width: MediaQuery.of(context).size.width * sizeOfButton!,
       decoration: BoxDecoration(
         color: const Color(0xFF0099CC),
         borderRadius: BorderRadius.circular(5),

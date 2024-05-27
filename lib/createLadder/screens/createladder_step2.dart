@@ -5,6 +5,7 @@ import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
 import 'package:dozen_diamond/global/functions/num_formatting.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import 'package:provider/provider.dart';
 
@@ -304,77 +305,87 @@ class _CreateLadder2State extends State<CreateLadder2> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
         body: SafeArea(
       child: Stack(
         children: [
           SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: AppBar().preferredSize.height * 1.2,
-                ),
-                Column(
+            child: Center(
+              child: Container(
+                width: screenWidth,
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    headingUi(),
-                    Container(
-                        child: Column(
+                    SizedBox(
+                      height: AppBar().preferredSize.height * 1.2,
+                    ),
+                    Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        subHeadingUi(),
+                        headingUi(),
                         Container(
-                          margin: EdgeInsets.only(left: 30.0, right: 20.0),
-                          child: Consumer<CreateLadderProvider>(
-                              builder: (context, value, child) {
-                            if (_stateProvider!.stockAndLadderList.isEmpty) {
-                              return Center(child: CircularProgressIndicator());
-                            }
-                            return Consumer<ThemeProvider>(
-                                builder: (context, themeValue, child) {
-                              return Column(
-                                children: [
-                                  targetPriceUI(),
-                                  if (_stateProvider!
-                                          .targetPriceWarning.length !=
-                                      0)
-                                    targetPriceWarningUi(),
-                                  SizedBox(height: 10),
-                                  targetPriceMultiplierUi(),
-                                  SizedBox(height: 10),
-                                  initialBuyPriceUi(),
-                                  SizedBox(height: 10),
-                                  minimumPriceUi(),
-                                  if (_stateProvider!
-                                          .minimumPriceWarning.length !=
-                                      0)
-                                    minimumPriceWarningUi(),
-                                ],
-                              );
-                            });
-                          }),
+                            child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            subHeadingUi(),
+                            Container(
+                              margin: EdgeInsets.only(left: 30.0, right: 20.0),
+                              child: Consumer<CreateLadderProvider>(
+                                  builder: (context, value, child) {
+                                if (_stateProvider!
+                                    .stockAndLadderList.isEmpty) {
+                                  return Center(
+                                      child: CircularProgressIndicator());
+                                }
+                                return Consumer<ThemeProvider>(
+                                    builder: (context, themeValue, child) {
+                                  return Column(
+                                    children: [
+                                      targetPriceUI(),
+                                      if (_stateProvider!
+                                              .targetPriceWarning.length !=
+                                          0)
+                                        targetPriceWarningUi(),
+                                      SizedBox(height: 10),
+                                      targetPriceMultiplierUi(),
+                                      SizedBox(height: 10),
+                                      initialBuyPriceUi(),
+                                      SizedBox(height: 10),
+                                      minimumPriceUi(),
+                                      if (_stateProvider!
+                                              .minimumPriceWarning.length !=
+                                          0)
+                                        minimumPriceWarningUi(),
+                                    ],
+                                  );
+                                });
+                              }),
+                            ),
+                          ],
+                        )),
+                        SizedBox(
+                          height: 20,
+                        ),
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [backBtn(), nextBtn()],
+                          ),
                         ),
                       ],
-                    )),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    Align(
-                      alignment: Alignment.bottomCenter,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [backBtn(), nextBtn()],
-                      ),
                     ),
                   ],
                 ),
-              ],
+              ),
             ),
           ),
           CustomHomeAppBarWithProvider(
-            backButton: true,
-          ),
+              backButton: true,
+              widthOfWidget:
+                  screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
+              )
         ],
       ),
     ));
