@@ -248,8 +248,6 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         _initialPurchaseCashGain + _cashGainAfterInitialPurchase;
     maxPurchaseCashGainEditingContoller.text =
         _maxPurchaseCashGain.toStringAsFixed(2);
-    print(
-        "Tp: $targetPrice, IBP: $_firstPurchasePrice, IBQ: $_initialBuyQty, Stepsize: $_stepSize");
   }
 
   // void adjustQuantity() {
@@ -1051,6 +1049,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             ladderLineValuesAboveCp: _ladderLinesValueAboveCP,
             ladderLineValuesBelowCp: _ladderLinesValueBelowCP,
             currentStepSize: _currentStepSize.currentStepSize,
+            stockName: widget.stockName,
             firstPurchasePrice: _firstPurchasePrice,
             currentStockPrice: double.tryParse(widget.currentStockPrice) ?? 0.0,
             historicalData: historicalValues,

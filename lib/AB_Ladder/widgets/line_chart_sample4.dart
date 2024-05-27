@@ -1,11 +1,14 @@
-import 'dart:convert';
 import 'dart:math';
 
+import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_response.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+
+import '../../global/widgets/error_dialog.dart';
 
 class LineChartSample4 extends StatefulWidget {
   final double currentStepSize;
@@ -14,6 +17,7 @@ class LineChartSample4 extends StatefulWidget {
   final List<double> ladderLineValuesBelowCp;
   final double firstPurchasePrice;
   final double stepSize;
+  final String stockName;
   final List<Map<String, Object>> historicalData;
 
   const LineChartSample4({
@@ -24,6 +28,7 @@ class LineChartSample4 extends StatefulWidget {
     required this.ladderLineValuesAboveCp,
     required this.ladderLineValuesBelowCp,
     required this.stepSize,
+    required this.stockName,
     required this.firstPurchasePrice,
   }) : super(key: key);
 
@@ -40,7 +45,8 @@ class _LineChartSample4State extends State<LineChartSample4> {
     Colors.greenAccent,
     Colors.transparent,
   ];
-
+  bool _loadingHistoricalData = true;
+  bool _symbolDataAvailable = true;
   int currentColorIndex = 0;
   final Map<int, String> yAxisLabels = {};
 
@@ -62,6 +68,45 @@ class _LineChartSample4State extends State<LineChartSample4> {
 
   final List<Color> _dotColors = [];
   final List<Color> _strokeColor = [];
+  BuySellProvider? _buySellProvider;
+  ApiStateProvider? _apiStateProvider;
+  StockHistoricalDataResponse? _stockHistoricalData;
+
+  @override
+  void initState() {
+    super.initState();
+    _buySellProvider = Provider.of(context, listen: false);
+    _apiStateProvider = Provider.of(context, listen: false);
+    getHistoricalData();
+  }
+
+  void _updateState() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  void getHistoricalData() async {
+    try {
+      _stockHistoricalData =
+          await _buySellProvider!.getHistoricalDataOfStock(widget.stockName);
+      ladderLineValues();
+    } on HttpApiException catch (err) {
+      if (err.errorCode == 404 &&
+          err.errorTitle == "The symbol name is not found.") {
+        _loadingHistoricalData = false;
+        _symbolDataAvailable = false;
+        _updateState();
+      } else {
+        restApiErrorDialog(
+          context,
+          error: err,
+          errorAction: ErrorAction.closeDialog,
+          apiState: _apiStateProvider!,
+        );
+      }
+    }
+  }
 
   LineChartBarData _lineChartBarData(double valueY,
       {bool isCurrentValue = false}) {
@@ -135,41 +180,39 @@ class _LineChartSample4State extends State<LineChartSample4> {
   }
 
   void ladderLineValues() {
-    _historicalData.clear();
-    yAxisLabels.clear();
-    for (var i = 0; i < widget.historicalData.length; i++) {
-      final temp = (widget.historicalData[i]["Close"]).toString();
-      final temp1 = double.parse(temp);
-      _historicalData.add(temp1);
-      yAxisLabels[i + 1] = widget.historicalData[i]["Date"].toString();
-    }
-
-    final maximumHistoricalValue = _historicalData.reduce(max);
-    final manimumHistoricalValue = _historicalData.reduce(min);
-
-    for (var i in widget.ladderLineValuesAboveCp) {
-      if (i <= maximumHistoricalValue) {
-        _ladderLinesValue.add(i);
+    if (_stockHistoricalData != null) {
+      _historicalData.clear();
+      yAxisLabels.clear();
+      for (var i = 0; i < _stockHistoricalData!.totalCount!; i++) {
+        final temp = (_stockHistoricalData!.data![i].close).toString();
+        final temp1 = double.parse(temp);
+        _historicalData.add(temp1);
+        yAxisLabels[i + 1] = _stockHistoricalData!.data![i].date!;
       }
-    }
-    for (var i in widget.ladderLineValuesBelowCp) {
-      if (i >= manimumHistoricalValue) {
-        _ladderLinesValue.add(i);
+
+      final maximumHistoricalValue = _historicalData.reduce(max);
+      final manimumHistoricalValue = _historicalData.reduce(min);
+
+      for (var i in widget.ladderLineValuesAboveCp) {
+        if (i <= maximumHistoricalValue) {
+          _ladderLinesValue.add(i);
+        }
       }
+      for (var i in widget.ladderLineValuesBelowCp) {
+        if (i >= manimumHistoricalValue) {
+          _ladderLinesValue.add(i);
+        }
+      }
+      final firstLadderValue = _ladderLinesValue.first;
+      final lastLadderValue = _ladderLinesValue.last;
+
+      _maxYValue = firstLadderValue + widget.stepSize;
+      _minYValue = lastLadderValue - widget.stepSize;
+      // for (var i in _ladderLinesValue) {
+      // }
     }
-    final firstLadderValue = _ladderLinesValue.first;
-    final lastLadderValue = _ladderLinesValue.last;
-
-    _maxYValue = firstLadderValue + widget.stepSize;
-    _minYValue = lastLadderValue - widget.stepSize;
-    // for (var i in _ladderLinesValue) {
-    // }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    ladderLineValues();
+    _loadingHistoricalData = false;
+    _updateState();
   }
 
   LineChartData mainData() {
@@ -404,12 +447,24 @@ class _LineChartSample4State extends State<LineChartSample4> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 300,
-      height: 500,
-      child: LineChart(
-        mainData(),
-      ),
-    );
+    return _loadingHistoricalData
+        ? Center(
+            child: CircularProgressIndicator(),
+          )
+        : !_symbolDataAvailable
+            ? Center(
+                child: Text(
+                  "We're sorry, but the historical data for ${widget.stockName} is currently unavailable.",
+                  style: TextStyle(fontSize: 18),
+                  textAlign: TextAlign.center,
+                ),
+              )
+            : SizedBox(
+                width: 300,
+                height: 500,
+                child: LineChart(
+                  mainData(),
+                ),
+              );
   }
 }

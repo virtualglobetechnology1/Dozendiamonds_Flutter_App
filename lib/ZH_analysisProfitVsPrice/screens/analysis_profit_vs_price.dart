@@ -260,10 +260,11 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
               FlSpot(double.parse(graphData!.data![i].price!),
                   double.parse(graphData!.data![i].profit!))
             ],
-            color: Color.fromARGB(255, 0, 145, 255),
+            // color: Color.fromARGB(255, 0, 145, 255),
+            barWidth: 10,
+            color: Colors.white,
             dotData: FlDotData(
               getDotPainter: (p0, p1, p2, p3) {
-                print('j $i');
                 if (graphData!.data![i].type == 'BUY') {
                   if (i == 0) {
                     return FlDotCrossPainter(
@@ -294,7 +295,10 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
         }
         selectedGraphData.add(LineChartBarData(
           spots: hiddenGraphData,
-          color: Color.fromARGB(255, 0, 145, 255),
+
+          // color: Color.fromARGB(255, 0, 145, 255),
+          color: Colors.white,
+          barWidth: 3,
           dotData: FlDotData(
             getDotPainter: (p0, p1, p2, p3) {
               for (var i = 0; i < graphData!.data!.length; i++) {
@@ -340,7 +344,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
     _updateState();
   }
 
-  Widget accountVsPriceLineChart() {
+  Widget profitVsPriceLineChart() {
     return LineChart(
       LineChartData(
         lineBarsData: selectedGraphData,
@@ -524,7 +528,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                                             MediaQuery.of(context).size.width,
                                         margin: EdgeInsets.only(
                                             right: 50, top: 5, bottom: 10),
-                                        child: accountVsPriceLineChart()),
+                                        child: profitVsPriceLineChart()),
                                     Container(
                                       alignment: Alignment.centerRight,
                                       child: Row(

@@ -84,7 +84,7 @@ class FundsRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         },
       );
-
+      // http.Response response = http.Response("{}", 408);
       if (httpStatusChecker(response)) {
         dynamic apiResponse = jsonDecode(response.body);
         return AccountDetailResponse().fromJson(apiResponse);
