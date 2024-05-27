@@ -28,7 +28,7 @@ class LoginRestApiService {
     try {
       var accessToken = await _generateToken;
 
-      var url = Uri.parse("$baseUrl/forgetpassword");
+      var url = Uri.parse("${baseUrl}forgetpassword");
       var payload = json.encode(forgotPasswordRequest.toJson());
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
