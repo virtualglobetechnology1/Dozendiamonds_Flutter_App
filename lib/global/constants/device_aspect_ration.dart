@@ -9,8 +9,9 @@ class DeviceAspectRatio {
     return MediaQuery.of(context).size.width * 0.28;
   }
 
+  double mediumScreenButtonWidth = 0.13;
   double largeScreenButtonWidth = 0.13;
   double get mediumScreenWidth {
-    return MediaQuery.of(context).size.width * 0.45;
+    return MediaQuery.of(context).size.width * 0.28;
   }
 }
