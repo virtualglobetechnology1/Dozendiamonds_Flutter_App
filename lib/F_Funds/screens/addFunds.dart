@@ -3,6 +3,8 @@ import 'package:dozen_diamond/F_Funds/screens/aboutPaperCash.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -84,98 +86,103 @@ class _AddFundsState extends State<AddFunds> {
   }
 
   Widget accountDetailsWidget(
-      {required FundsProvider value, required Data accountData}) {
+      {required FundsProvider value,
+      required Data accountData,
+      required double width}) {
     return value.isLoading
         ? Container(
             child: Center(
               child: CircularProgressIndicator(),
             ),
           )
-        : Container(
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SizedBox(
-                      width: 15,
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 15,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SizedBox(
-                      width: 15,
-                    ),
-                    Expanded(
-                      flex: 3,
-                      child: const Text(
-                        "Cash needed for active ladder",
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
+        : Center(
+            child: Container(
+              width: width == 0 ? null : width,
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      SizedBox(
+                        width: 15,
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 15,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      SizedBox(
+                        width: 15,
+                      ),
+                      Expanded(
+                        flex: 3,
+                        child: const Text(
+                          "Cash needed for active ladder",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      flex: 2,
-                      child: Text(
-                        amountToInrFormat(double.parse(
-                            accountData.totalCashNeededForActiveLadders!)),
-                        textAlign: TextAlign.end,
-                        style: TextStyle(
-                          fontSize: 16,
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                          amountToInrFormat(double.parse(
+                              accountData.totalCashNeededForActiveLadders!)),
+                          textAlign: TextAlign.end,
+                          style: TextStyle(
+                            fontSize: 16,
+                          ),
                         ),
                       ),
-                    ),
-                    SizedBox(
-                      width: 15,
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 15,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SizedBox(
-                      width: 15,
-                    ),
-                    Expanded(
-                      child: const Text(
-                        "Cash for new ladder",
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
+                      SizedBox(
+                        width: 15,
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 15,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      SizedBox(
+                        width: 15,
+                      ),
+                      Expanded(
+                        child: const Text(
+                          "Cash for new ladder",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      child: Text(
-                        amountToInrFormat(double.parse(
-                            accountData.totalAvailableCashForNewLadder!)),
-                        textAlign: TextAlign.end,
-                        style: TextStyle(
-                          fontSize: 16,
+                      Expanded(
+                        child: Text(
+                          amountToInrFormat(double.parse(
+                              accountData.totalAvailableCashForNewLadder!)),
+                          textAlign: TextAlign.end,
+                          style: TextStyle(
+                            fontSize: 16,
+                          ),
                         ),
                       ),
-                    ),
-                    SizedBox(
-                      width: 15,
-                    ),
-                  ],
-                ),
-              ],
+                      SizedBox(
+                        width: 15,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           );
   }
 
-  Widget addWithdrawFundsBtn() {
+  Widget addWithdrawFundsBtn(double width) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
@@ -188,7 +195,8 @@ class _AddFundsState extends State<AddFunds> {
               onPressed: () {
                 showDialog(
                   context: context,
-                  builder: (context) => const WithdrawalOptionDialogBox(),
+                  builder: (context) =>
+                      WithdrawalOptionDialogBox(widthOfWidget: width),
                 );
               },
               style: OutlinedButton.styleFrom(
@@ -317,6 +325,7 @@ class _AddFundsState extends State<AddFunds> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       key: _key,
       resizeToAvoidBottomInset: false,
@@ -358,177 +367,193 @@ class _AddFundsState extends State<AddFunds> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Consumer<ThemeProvider>(builder: (context, value, child) {
-                      return Card(
-                        elevation: 20,
-                        color: value.defaultTheme
-                            ? Color(0XFF2c3e50)
-                            : Colors.black,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10.0,
-                            vertical: 15,
-                          ),
-                          child: Column(
-                            children: [
-                              Row(
-                                // mainAxisSize: MainAxisSize.min,
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                      return Center(
+                        child: Container(
+                          width: screenWidth == 0 ? null : screenWidth,
+                          child: Card(
+                            elevation: 20,
+                            color: value.defaultTheme
+                                ? Color(0XFF2c3e50)
+                                : Colors.black,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10.0,
+                                vertical: 15,
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   Row(
-                                    mainAxisSize: MainAxisSize.min,
+                                    // mainAxisSize: MainAxisSize.min,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(
-                                        "Paper Cash Available ",
-                                        style: TextStyle(
-                                            color: Colors.white, fontSize: 18),
-                                      ),
-                                      IconButton(
-                                        onPressed: () {
-                                          Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) =>
-                                                    AboutPaperCash(),
-                                              ));
-                                        },
-                                        icon: Container(
-                                          width: 25,
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            border: Border.all(
-                                              color:
-                                                  Colors.white, // Border color
-                                              width: 0.75, // Border width
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text(
+                                            "Paper Cash Available ",
+                                            style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 18),
+                                          ),
+                                          IconButton(
+                                            onPressed: () {
+                                              Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        AboutPaperCash(
+                                                            screenWidth:
+                                                                screenWidth),
+                                                  ));
+                                            },
+                                            icon: Container(
+                                              width: 25,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                border: Border.all(
+                                                  color: Colors
+                                                      .white, // Border color
+                                                  width: 0.75, // Border width
+                                                ),
+                                              ),
+                                              child: CircleAvatar(
+                                                backgroundColor: Colors.white,
+                                                child: Icon(
+                                                  Icons.question_mark,
+                                                  size: 15,
+                                                  color: Colors
+                                                      .black, // Icon color
+                                                ),
+                                              ),
                                             ),
                                           ),
-                                          child: CircleAvatar(
-                                            backgroundColor: Colors.white,
-                                            child: Icon(
-                                              Icons.question_mark,
-                                              size: 15,
-                                              color: Colors.black, // Icon color
-                                            ),
-                                          ),
-                                        ),
+                                        ],
                                       ),
+                                      state.isLoading
+                                          ? CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                            )
+                                          : Text(
+                                              amountToInrFormat(double.parse(
+                                                  state.accountDetails?.data
+                                                          ?.totalCash ??
+                                                      "0.0")),
+                                              style: TextStyle(
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.bold,
+                                                color: Color(0Xff98d6e9),
+                                              ),
+                                            ),
                                     ],
                                   ),
-                                  state.isLoading
-                                      ? CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                        )
-                                      : Text(
-                                          amountToInrFormat(double.parse(state
-                                                  .accountDetails
-                                                  ?.data
-                                                  ?.totalCash ??
-                                              "0.0")),
-                                          style: TextStyle(
-                                            fontSize: 18,
-                                            fontWeight: FontWeight.bold,
-                                            color: Color(0Xff98d6e9),
-                                          ),
-                                        ),
                                 ],
                               ),
-                            ],
+                            ),
                           ),
                         ),
                       );
                     }),
-                    Container(
-                      margin: EdgeInsets.only(left: 5, right: 5, top: 2),
-                      decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 23, 21, 13),
-                          border: Border.all(
-                              width: 1.5,
-                              color: const Color.fromARGB(255, 224, 206, 206)),
-                          borderRadius: BorderRadius.circular(10.0)),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const SizedBox(
-                            width: 15,
-                          ),
-                          Expanded(
-                            child: Container(
-                              margin: const EdgeInsets.fromLTRB(0, 20, 0, 20),
-                              decoration: BoxDecoration(
-                                color: Colors.transparent.withOpacity(0.2),
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Consumer<ThemeProvider>(
-                                  builder: (context, value, child) {
-                                return Form(
-                                  key: _paperAmount,
-                                  child: TextFormField(
-                                    focusNode: _paperAmountFocus,
-                                    maxLength: 10,
-                                    inputFormatters: <TextInputFormatter>[
-                                      FilteringTextInputFormatter.allow(
-                                        RegExp(r'^[0-9,\.]+$'),
-                                      ),
-                                      NumberToCurrencyFormatter()
-                                    ],
-                                    keyboardType: TextInputType.number,
-                                    autovalidateMode:
-                                        AutovalidateMode.onUserInteraction,
-                                    controller: paperFundsAmount,
-                                    validator: enterAmountValid,
-                                    decoration: textFormFieldDecoration(
-                                        "Enter amount", value.defaultTheme),
-                                    style: kBodyText,
-                                  ),
-                                );
-                              }),
+                    Center(
+                      child: Container(
+                        width: screenWidth == 0 ? null : screenWidth,
+                        margin: EdgeInsets.only(left: 5, right: 5, top: 2),
+                        decoration: BoxDecoration(
+                            color: Color.fromARGB(255, 110, 103, 92),
+                            border: Border.all(
+                                width: 1.5,
+                                color:
+                                    const Color.fromARGB(255, 224, 206, 206)),
+                            borderRadius: BorderRadius.circular(10.0)),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const SizedBox(
+                              width: 15,
                             ),
-                          ),
-                          SizedBox(
-                            width: 20,
-                          ),
-                          Expanded(
+                            Expanded(
                               child: Container(
-                            margin: EdgeInsets.symmetric(vertical: 20),
-                            child: ElevatedButton(
-                              child: Text(
-                                "Add paper cash",
-                                style: TextStyle(
-                                    fontSize: 17, fontWeight: FontWeight.w500),
+                                margin: const EdgeInsets.fromLTRB(0, 20, 0, 20),
+                                height: 30,
+                                decoration: BoxDecoration(
+                                  color: Colors.transparent.withOpacity(0.2),
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Consumer<ThemeProvider>(
+                                    builder: (context, value, child) {
+                                  return Form(
+                                    key: _paperAmount,
+                                    child: TextFormField(
+                                      focusNode: _paperAmountFocus,
+                                      maxLength: 10,
+                                      inputFormatters: <TextInputFormatter>[
+                                        FilteringTextInputFormatter.allow(
+                                          RegExp(r'^[0-9,\.]+$'),
+                                        ),
+                                        NumberToCurrencyFormatter()
+                                      ],
+                                      keyboardType: TextInputType.number,
+                                      autovalidateMode:
+                                          AutovalidateMode.onUserInteraction,
+                                      controller: paperFundsAmount,
+                                      validator: enterAmountValid,
+                                      decoration: textFormFieldDecoration(
+                                          "Enter amount", value.defaultTheme),
+                                      style: kBodyText,
+                                    ),
+                                  );
+                                }),
                               ),
-                              onPressed: paperFundsAmount.text == "" &&
-                                      paperFundsAmount.text.isEmpty
-                                  ? null
-                                  : () {
-                                      if (!_isBtnClicked) {
-                                        _isBtnClicked = true;
-                                        if (paperFundsAmount.text != "" &&
-                                            paperFundsAmount.text.isNotEmpty &&
-                                            _paperAmount.currentState!
-                                                .validate()) {
-                                          addPaperFunds();
+                            ),
+                            SizedBox(
+                              width: 20,
+                            ),
+                            Expanded(
+                                child: Container(
+                              margin: EdgeInsets.symmetric(vertical: 20),
+                              child: ElevatedButton(
+                                child: Text(
+                                  "Add paper cash",
+                                  style: TextStyle(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w500),
+                                ),
+                                onPressed: paperFundsAmount.text == "" &&
+                                        paperFundsAmount.text.isEmpty
+                                    ? null
+                                    : () {
+                                        if (!_isBtnClicked) {
+                                          _isBtnClicked = true;
+                                          if (paperFundsAmount.text != "" &&
+                                              paperFundsAmount
+                                                  .text.isNotEmpty &&
+                                              _paperAmount.currentState!
+                                                  .validate()) {
+                                            addPaperFunds();
+                                          }
                                         }
+                                      },
+                                style: ButtonStyle(
+                                  backgroundColor:
+                                      MaterialStateProperty.resolveWith<Color>(
+                                    (Set<MaterialState> states) {
+                                      if (states
+                                          .contains(MaterialState.disabled)) {
+                                        return Colors
+                                            .grey; // Color for disabled state
                                       }
+                                      return Colors.green; // Default color
                                     },
-                              style: ButtonStyle(
-                                backgroundColor:
-                                    MaterialStateProperty.resolveWith<Color>(
-                                  (Set<MaterialState> states) {
-                                    if (states
-                                        .contains(MaterialState.disabled)) {
-                                      return Colors
-                                          .grey; // Color for disabled state
-                                    }
-                                    return Colors.green; // Default color
-                                  },
+                                  ),
                                 ),
                               ),
+                            )),
+                            const SizedBox(
+                              width: 10,
                             ),
-                          )),
-                          const SizedBox(
-                            width: 10,
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                     state.isLoading
@@ -539,15 +564,20 @@ class _AddFundsState extends State<AddFunds> {
                           )
                         : accountDetailsWidget(
                             value: state,
-                            accountData: state.accountDetails!.data!),
+                            accountData: state.accountDetails!.data!,
+                            width: screenWidth),
                     SizedBox(height: 15),
-                    addWithdrawFundsBtn(),
+                    addWithdrawFundsBtn(screenWidth),
                   ],
                 ),
               ),
             ),
             CustomHomeAppBarWithProvider(
-                backButton: false, leadingAction: _triggerDrawer),
+                backButton: false,
+                leadingAction: _triggerDrawer,
+                widthOfWidget:
+                    screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
+                ),
           ],
         );
       })),
