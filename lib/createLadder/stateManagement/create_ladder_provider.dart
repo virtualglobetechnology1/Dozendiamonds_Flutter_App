@@ -5,7 +5,7 @@ import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
-import '../../global/functions/num_formatting.dart';
+import '../../global/services/num_formatting.dart';
 import '../models/ladder_model.dart';
 import '../models/stock_ladder_name_model.dart';
 
@@ -159,6 +159,15 @@ class CreateLadderProvider extends ChangeNotifier {
         value: stringMinimumPrice,
         cursorOffset: cursorOffset);
 
+    notifyListeners();
+  }
+
+  void reorderStocksInList(int oldIndex, int newIndex) {
+    if (oldIndex < newIndex) {
+      --newIndex;
+    }
+    StockLadderNameModel item = _stockAndLadderList.removeAt(oldIndex);
+    _stockAndLadderList.insert(newIndex, item);
     notifyListeners();
   }
 
@@ -367,7 +376,7 @@ class CreateLadderProvider extends ChangeNotifier {
         );
         break;
       case StockValueType.cashAllocatedToStock:
-        String inrFormattedCashAllocated = amountToInrFormat(
+        String inrFormattedCashAllocated = amountToInrFormatCLP(
                 double.tryParse(value ?? "0.0") ?? 0.0,
                 decimalDigit: decimalDigits) +
             valueAfterDecimal;
@@ -379,7 +388,7 @@ class CreateLadderProvider extends ChangeNotifier {
         );
         break;
       case StockValueType.minimumPrice:
-        String inrFormattedMinimumPrice = amountToInrFormat(
+        String inrFormattedMinimumPrice = amountToInrFormatCLP(
                 double.tryParse(value ?? "0.0") ?? 0.0,
                 decimalDigit: decimalDigits) +
             valueAfterDecimal;
@@ -391,7 +400,7 @@ class CreateLadderProvider extends ChangeNotifier {
         );
         break;
       case StockValueType.targetPrice:
-        String inrFormattedTargetPrice = amountToInrFormat(
+        String inrFormattedTargetPrice = amountToInrFormatCLP(
                 double.tryParse(value ?? "0.0") ?? 0.0,
                 decimalDigit: decimalDigits) +
             valueAfterDecimal;
@@ -403,7 +412,7 @@ class CreateLadderProvider extends ChangeNotifier {
         );
         break;
       case StockValueType.stepSize:
-        String inrFormattedStepSize = amountToInrFormat(
+        String inrFormattedStepSize = amountToInrFormatCLP(
                 double.tryParse(value ?? "0.0") ?? 0.0,
                 decimalDigit: decimalDigits) +
             valueAfterDecimal;
@@ -535,14 +544,14 @@ class CreateLadderProvider extends ChangeNotifier {
     tickListener = (socketData) {
       int parsedId = int.parse(jsonDecode(socketData['sym_security_code']));
       if (parsedId == stockSubscribedId) {
-        updateSubscribedStockPrice = amountToInrFormat(
+        updateSubscribedStockPrice = amountToInrFormatCLP(
             int.parse(socketData['stock_current_price']) / 100,
             decimalDigit: 2);
       }
       for (int i = 0; i < _stockAndLadderList.length; i++) {
         if (_stockAndLadderList[i].symSecurityCode == parsedId) {
           _stockAndLadderList[i].clpInitialPurchasePrice!.text =
-              amountToInrFormat(
+              amountToInrFormatCLP(
                   int.parse(socketData['stock_current_price']) / 100,
                   decimalDigit: 2);
           break;

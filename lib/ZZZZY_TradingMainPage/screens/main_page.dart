@@ -286,7 +286,8 @@ class _MainPageState extends State<MainPage>
                         },
                         child: Text(
                           buttonMsg!,
-                          style: TextStyle(color: Colors.cyan, fontSize: 16),
+                          style:
+                              TextStyle(color: Color(0xFF0099CC), fontSize: 16),
                         ),
                       ),
                     ),
@@ -395,7 +396,8 @@ class _MainPageState extends State<MainPage>
                               },
                         child: const Text(
                           "Proceed",
-                          style: TextStyle(color: Colors.cyan, fontSize: 16),
+                          style:
+                              TextStyle(color: Color(0xFF0099CC), fontSize: 16),
                         ),
                       ),
                     ),
@@ -591,7 +593,7 @@ class _MainPageState extends State<MainPage>
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: defaultTheme ? Colors.blue : Colors.cyan,
+        color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
       ),
       onPressed: () {
         showDialog(
@@ -681,7 +683,7 @@ class _MainPageState extends State<MainPage>
         "Activity CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
         ),
       ),
     );
@@ -692,7 +694,7 @@ class _MainPageState extends State<MainPage>
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: defaultTheme ? Colors.blue : Colors.cyan,
+        color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
       ),
       onPressed: () {
         showDialog(
@@ -705,7 +707,7 @@ class _MainPageState extends State<MainPage>
         "Trade CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
         ),
       ),
     );
@@ -716,7 +718,7 @@ class _MainPageState extends State<MainPage>
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: defaultTheme ? Colors.blue : Colors.cyan,
+        color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
       ),
       onPressed: () {
         showDialog(
@@ -729,7 +731,7 @@ class _MainPageState extends State<MainPage>
         "Order CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
         ),
       ),
     );
@@ -825,7 +827,7 @@ class _MainPageState extends State<MainPage>
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: defaultTheme ? Colors.blue : Colors.cyan,
+        color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
       ),
       onPressed: () {
         showDialog(
@@ -838,7 +840,7 @@ class _MainPageState extends State<MainPage>
         "Position CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
         ),
       ),
     );
@@ -849,7 +851,7 @@ class _MainPageState extends State<MainPage>
       icon: FaIcon(
         FontAwesomeIcons.fileArrowDown,
         size: 22,
-        color: defaultTheme ? Colors.blue : Colors.cyan,
+        color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
       ),
       onPressed: () {
         showDialog(
@@ -862,7 +864,7 @@ class _MainPageState extends State<MainPage>
         "Ladder CSV",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
         ),
       ),
     );
@@ -872,7 +874,7 @@ class _MainPageState extends State<MainPage>
     return TextButton.icon(
       icon: Icon(
         Icons.expand,
-        color: defaultTheme ? Colors.blue : Colors.cyan,
+        color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
         size: 21,
       ),
       onPressed: () {
@@ -884,7 +886,7 @@ class _MainPageState extends State<MainPage>
         _tradeMainProvider!.expandWidget ? "Collapse All" : "Expand All",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: defaultTheme ? Colors.blue : Colors.cyanAccent,
+          color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
         ),
       ),
     );
@@ -955,7 +957,8 @@ class _MainPageState extends State<MainPage>
                 },
                 child: Icon(
                   Icons.arrow_upward,
-                  color: isColor == true ? Colors.cyan : Colors.cyan,
+                  color:
+                      isColor == true ? Color(0xFF0099CC) : Color(0xFF0099CC),
                 ),
               ),
             if (_tradeMainProvider?.simulationVisibility == true)
@@ -975,7 +978,7 @@ class _MainPageState extends State<MainPage>
                             "Please select ticker from dropdown for simulation");
                   }
                 },
-                child: Icon(Icons.arrow_downward, color: Colors.cyan),
+                child: Icon(Icons.arrow_downward, color: Color(0xFF0099CC)),
               )
           ],
         ),
@@ -1042,7 +1045,7 @@ class _MainPageState extends State<MainPage>
           ),
           thumb: Icon(
             Icons.sync,
-            color: Colors.cyan,
+            color: Color(0xFF0099CC),
           ),
           borderRadius: BorderRadius.circular(5),
           height: 35,

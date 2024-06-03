@@ -61,7 +61,7 @@ Future<void> showCustomAlertDialogFromHelper(BuildContext context, String msg,
                       child: const Text(
                         "Ok",
                         style: TextStyle(
-                          color: Colors.cyan,
+                          color: Color(0xFF0099CC),
                         ),
                       ),
                     ),

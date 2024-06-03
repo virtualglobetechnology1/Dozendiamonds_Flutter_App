@@ -248,7 +248,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
                                 borderRadius: BorderRadius.circular(5),
                               ),
                               side: const BorderSide(
-                                color: Colors.cyanAccent,
+                                color: Color(0xFF0099CC),
                               ),
                             ),
                             onPressed: () async {

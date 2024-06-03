@@ -210,7 +210,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
       }
     } catch (e) {}
   }
-  //we have replaced these function with other function in a functions/num_formatting.dart file
+  //we have replaced these function with other function in a services/num_formatting.dart file
   // String amountToInrFormat(double amount) {
   //   return NumberFormat.currency(locale: 'en_IN', symbol: "").format(amount);
   // }

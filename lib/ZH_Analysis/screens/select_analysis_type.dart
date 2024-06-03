@@ -250,7 +250,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                     margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
                     child: Text(
                       warningMessage!,
-                      style: TextStyle(fontSize: 18, color: Colors.cyan),
+                      style: TextStyle(fontSize: 18, color: Color(0xFF0099CC)),
                     ),
                   ),
                   SizedBox(

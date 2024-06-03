@@ -1,8 +1,8 @@
+import 'package:dozen_diamond/Settings/screens/push_notification_page.dart';
+
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../settings/models/settings_content_model.dart';
 import 'package:flutter/material.dart';
-
-import '../../settings/screens/push_notification.dart';
 
 class NotificationPage1 extends StatefulWidget {
   const NotificationPage1({super.key});

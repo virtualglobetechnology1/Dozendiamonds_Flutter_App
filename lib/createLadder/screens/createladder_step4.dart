@@ -13,7 +13,7 @@ import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.da
 import '../../AB_ladder/widgets/edit_recommended_dialog1.dart';
 import '../../DD_Navigation/widgets/bottom_nav_bar.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-import '../../global/functions/num_formatting.dart';
+import '../../global/services/num_formatting.dart';
 import '../../global/widgets/error_dialog.dart';
 import '../stateManagement/create_ladder_provider.dart';
 
@@ -130,7 +130,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
           children: [
             Row(
               children: [
-                Text("Def. buy/sell Qty", style: TextStyle(fontSize: 16)),
+                Text("Def. Buy/Sell Qty", style: TextStyle(fontSize: 16)),
                 InfoIconDisplay().infoIconDisplay(
                     context,
                     termsInfoConstant.titleDefaultBuySellQty,
@@ -160,51 +160,60 @@ class _CreateLadder4State extends State<CreateLadder4> {
         SizedBox(
           height: 30,
         ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text(
-              "=  ",
-              style: TextStyle(fontSize: 16),
-            ),
-            Text(
-              "FLOOR ",
-              style: TextStyle(fontSize: 16),
-            ),
-            Text(
-              '(',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
-            ),
-            Column(
+        Container(
+          width: 500,
+          child: FittedBox(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Text('Initial buy qty x Step size',
-                    style: TextStyle(fontSize: 16)),
-                SizedBox(
-                  height: 2,
+                Text(
+                  "Def. Buy/Sell Qty ",
+                  style: TextStyle(fontSize: 16),
                 ),
-                Container(
-                  width: 201,
-                  child: Divider(
-                    color: Colors.white,
-                    indent: 10,
-                    thickness: 1,
-                    endIndent: 10,
-                    height: 1,
-                  ),
+                Text(
+                  "=  ",
+                  style: TextStyle(fontSize: 16),
                 ),
-                SizedBox(
-                  height: 2,
+                Text(
+                  "FLOOR ",
+                  style: TextStyle(fontSize: 16),
                 ),
-                Text('Target price - Initial buy price',
-                    style: TextStyle(fontSize: 16))
+                Text(
+                  '(',
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+                ),
+                Column(
+                  children: [
+                    Text('Initial buy qty x Step size',
+                        style: TextStyle(fontSize: 16)),
+                    SizedBox(
+                      height: 2,
+                    ),
+                    Container(
+                      width: 201,
+                      child: Divider(
+                        color: Colors.white,
+                        indent: 10,
+                        thickness: 1,
+                        endIndent: 10,
+                        height: 1,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 2,
+                    ),
+                    Text('Target price - Initial buy price',
+                        style: TextStyle(fontSize: 16))
+                  ],
+                ),
+                Text(
+                  ')',
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+                ),
               ],
             ),
-            Text(
-              ')',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
-            ),
-          ],
+          ),
         )
       ],
     );
@@ -268,7 +277,6 @@ class _CreateLadder4State extends State<CreateLadder4> {
             showDialog(
               context: context,
               builder: (context) {
-                print("Gajjar ${_stateProvider!.stepSize}");
                 return EditRecommendedDialog(
                   symSecurityId: _stateProvider!.stockSymSecurityId,
                   stockName: _stateProvider!.stockSymSecurityId,

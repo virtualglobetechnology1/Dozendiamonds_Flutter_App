@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
 import '../../global/functions/helper.dart';
 import '../../global/widgets/error_dialog.dart';
-import '../models/get_updated_laddder_status_request.dart';
+import '../models/toggle_laddder_activation_status_request.dart';
 // import 'package:dozen_diamond/screens/addFunds.dart';
 import '../widgets/edit_recommended_dialog1.dart';
 import 'package:flutter/material.dart';
@@ -68,18 +68,19 @@ class _LadderTabState extends State<LadderTab> {
     });
   }
 
-  void getUpdatedLadderStatus(Ladder ladderInfo, bool isInActive) async {
+  void toggleLadderActivation(Ladder ladderInfo, bool isInActive) async {
     try {
       await LadderRestApiService()
-          .getUpdatedLadderStatus(GetUpdatedLadderStatusRequest(
+          .toggleLadderActivationStatus(ToggleLadderActivationStatusRequest(
         ladLadderName: ladderInfo.ladName,
         ladId: ladderInfo.ladderId,
         ladStatus: isInActive ? "ACTIVE" : "INACTIVE",
         ladReinvestProfit: ladderInfo.reinvestProfit,
         ladStockName: ladderInfo.ladStockName,
       ));
+      // While Deactivating a single ladder due to pop black screen was appearing
+      if (isInActive) Navigator.pop(context);
 
-      Navigator.pop(context);
       await _ladderProvider!.fetchAllLadder();
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
     } on HttpApiException catch (err) {
@@ -87,7 +88,7 @@ class _LadderTabState extends State<LadderTab> {
       restApiErrorDialog(
         context,
         error: err,
-        action: () => getUpdatedLadderStatus(ladderInfo, isInActive),
+        action: () => toggleLadderActivation(ladderInfo, isInActive),
         apiState: _apiStateProvider!,
       );
     }
@@ -168,11 +169,11 @@ class _LadderTabState extends State<LadderTab> {
                           ),
                           TextButton(
                             onPressed: () async {
-                              getUpdatedLadderStatus(ladderInfo, isInActive);
+                              toggleLadderActivation(ladderInfo, isInActive);
                             },
                             child: const Text(
                               "Ok",
-                              style: TextStyle(color: Colors.cyanAccent),
+                              style: TextStyle(color: Color(0xFF0099CC)),
                             ),
                           ),
                         ],
@@ -193,7 +194,7 @@ class _LadderTabState extends State<LadderTab> {
         String dialogMessage =
             "Are you sure you want to deactivate the ladder ?";
         showCustomAlertDialogFromHelper(context, dialogMessage, () async {
-          getUpdatedLadderStatus(ladderInfo, false);
+          toggleLadderActivation(ladderInfo, false);
         });
       });
     }

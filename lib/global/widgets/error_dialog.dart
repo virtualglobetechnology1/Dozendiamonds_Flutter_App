@@ -178,14 +178,14 @@ Widget retryBtn({
           children: [
             const Text(
               "Retry",
-              style: TextStyle(color: Colors.cyan, fontSize: 18),
+              style: TextStyle(color: Color(0xFF0099CC), fontSize: 18),
             ),
             SizedBox(
               width: 5,
             ),
             Icon(
               Icons.replay,
-              color: Colors.cyan,
+              color: Color(0xFF0099CC),
             )
           ],
         ),
@@ -203,7 +203,7 @@ Widget closeAppBtn() {
     },
     child: const Text(
       "Close app",
-      style: TextStyle(color: Colors.cyan),
+      style: TextStyle(color: Color(0xFF0099CC)),
     ),
   );
 }
@@ -215,7 +215,7 @@ Widget closeDialogBtn({required BuildContext context}) {
     },
     child: const Text(
       "Ok",
-      style: TextStyle(color: Colors.cyan),
+      style: TextStyle(color: Color(0xFF0099CC)),
     ),
   );
 }

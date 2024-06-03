@@ -1,4 +1,4 @@
-import 'package:dozen_diamond/global/functions/num_formatting.dart';
+import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:flutter/material.dart';
 
 class StockLadder1 extends StatefulWidget {
