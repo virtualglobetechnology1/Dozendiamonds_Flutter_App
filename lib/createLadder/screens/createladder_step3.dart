@@ -289,12 +289,13 @@ class _CreateLadder3State extends State<CreateLadder3> {
     return ElevatedButton(
         onPressed: () {
           if (!_isBtnClicked) {
+            _isBtnClicked = true;
             if (_stateProvider!.cashAllocatedWarning.length == 0 &&
                 _stateProvider!.initialBuyQtyWarning.length == 0) {
-              Navigator.of(context).push(MaterialPageRoute(
-                  builder: ((context) =>
-                      CreateLadder4(widget.stockName, widget.ladStockName))));
-              _isBtnClicked = true;
+              Navigator.of(context).push(MaterialPageRoute(builder: ((context) {
+                _isBtnClicked = false;
+                return CreateLadder4(widget.stockName, widget.ladStockName);
+              })));
             }
           }
         },

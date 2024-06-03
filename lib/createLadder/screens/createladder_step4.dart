@@ -265,10 +265,12 @@ class _CreateLadder4State extends State<CreateLadder4> {
     return ElevatedButton(
         onPressed: () {
           if (!_isBtnClicked) {
+            _isBtnClicked = true;
             showDialog(
               context: context,
               builder: (context) {
                 print("Gajjar ${_stateProvider!.stepSize}");
+                _isBtnClicked = false;
                 return EditRecommendedDialog(
                   symSecurityId: _stateProvider!.stockSymSecurityId,
                   stockName: _stateProvider!.stockSymSecurityId,
@@ -349,7 +351,6 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 apiState: _apiStateProvider!,
               );
             });
-            _isBtnClicked = false;
           }
         },
         child: Text("Create ladder"));

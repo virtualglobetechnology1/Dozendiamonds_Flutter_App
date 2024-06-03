@@ -269,9 +269,10 @@ class _CreateLadder2State extends State<CreateLadder2> {
           _isBtnClicked = true;
           if (_stateProvider!.minimumPriceWarning.length == 0 &&
               _stateProvider!.targetPriceWarning.length == 0) {
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) =>
-                    CreateLadder3(widget.stockName, widget.ladStockName)));
+            Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+              _isBtnClicked = false;
+              return CreateLadder3(widget.stockName, widget.ladStockName);
+            }));
           }
         }
       },
