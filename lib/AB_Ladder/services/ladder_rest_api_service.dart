@@ -13,8 +13,8 @@ import '../models/create_ladder_response.dart';
 import '../models/delete_ladder_request.dart';
 import '../models/get_ladder_response.dart';
 import '../models/get_position_by_id_response.dart';
-import '../models/get_updated_laddder_status_request.dart';
-import '../models/get_updated_ladder_status_response.dart';
+import '../models/toggle_laddder_activation_status_request.dart';
+import '../models/toggle_laddder_activation_status_response.dart';
 import '../models/stock_historical_data_response.dart';
 import '../models/update_ladder_request.dart';
 import '../models/update_ladder_response.dart';
@@ -123,20 +123,21 @@ class LadderRestApiService {
     }
   }
 
-  Future<GetUpdatedLadderStatusResponse?> getUpdatedLadderStatus(
-      GetUpdatedLadderStatusRequest getUpdatedLadderStatusRequest) async {
+  Future<ToggleLadderActivationStatusResponse?> toggleLadderActivationStatus(
+      ToggleLadderActivationStatusRequest
+          toggleLadderActivationStatusRequest) async {
     try {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl2$userId/ladder");
-      var payload = json.encode(getUpdatedLadderStatusRequest.toJson());
+      var payload = json.encode(toggleLadderActivationStatusRequest.toJson());
       var response = await http.patch(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
       if (httpStatusChecker(response)) {
-        return GetUpdatedLadderStatusResponse()
+        return ToggleLadderActivationStatusResponse()
             .fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);

@@ -18,9 +18,11 @@ class LineChartSample4 extends StatefulWidget {
   final double firstPurchasePrice;
   final double stepSize;
   final String stockName;
+  final int initialBuyQty;
+  final int defaultBuySellQty;
   final List<Map<String, Object>> historicalData;
 
-  const LineChartSample4({
+  LineChartSample4({
     Key? key,
     required this.currentStepSize,
     required this.currentStockPrice,
@@ -29,6 +31,8 @@ class LineChartSample4 extends StatefulWidget {
     required this.ladderLineValuesBelowCp,
     required this.stepSize,
     required this.stockName,
+    required this.initialBuyQty,
+    required this.defaultBuySellQty,
     required this.firstPurchasePrice,
   }) : super(key: key);
 
@@ -63,7 +67,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
     Colors.orange,
     Colors.indigo,
     Colors.lime,
-    Colors.cyan,
+    Color(0xFF0099CC),
   ];
 
   final List<Color> _dotColors = [];
@@ -91,6 +95,10 @@ class _LineChartSample4State extends State<LineChartSample4> {
       _stockHistoricalData =
           await _buySellProvider!.getHistoricalDataOfStock(widget.stockName);
       ladderLineValues();
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Provider.of<BuySellProvider>(context, listen: false).updateState();
+      });
     } on HttpApiException catch (err) {
       if (err.errorCode == 404 &&
           err.errorTitle == "The symbol name is not found.") {
@@ -165,6 +173,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
     int sellQty = _dotColors.where((element) => element == Colors.red).length;
     Provider.of<BuySellProvider>(context, listen: false)
         .updateBuySells(buyQty, sellQty);
+
     return LineChartBarData(
       color: Colors.transparent,
       dotData: FlDotData(
@@ -460,8 +469,8 @@ class _LineChartSample4State extends State<LineChartSample4> {
                 ),
               )
             : SizedBox(
-                width: 300,
-                height: 500,
+                width: 500,
+                height: 200,
                 child: LineChart(
                   mainData(),
                 ),

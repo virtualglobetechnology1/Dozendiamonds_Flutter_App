@@ -99,6 +99,8 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
               child: Center(
                 child: BottomNavigationBar(
                   type: BottomNavigationBarType.fixed,
+                  unselectedItemColor: Colors.white60,
+                  selectedItemColor: Color(0xFF0099CC),
                   items: [
                     const BottomNavigationBarItem(
                       icon: Icon(Icons.account_balance_wallet_outlined),
@@ -114,8 +116,11 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                       icon: Image.asset(
                         "lib/global/assets/icons/suitcase.png",
                         width: 25,
-                        color:
-                            value.defaultTheme ? kSecondaryColor : Colors.white,
+                        color: value.defaultTheme
+                            ? kSecondaryColor
+                            : selectedIndex == 2
+                                ? Color(0xFF0099CC)
+                                : Colors.white60,
                       ),
                       label: 'Trade',
                       backgroundColor: kSecondaryTextColor,
@@ -126,7 +131,9 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                         width: 25,
                         color: value.defaultTheme
                             ? kSecondaryTextColor
-                            : Colors.white,
+                            : selectedIndex == 3
+                                ? Color(0xFF0099CC)
+                                : Colors.white60,
                       ),
                       label: 'Analytics',
                       backgroundColor: kSecondaryTextColor,

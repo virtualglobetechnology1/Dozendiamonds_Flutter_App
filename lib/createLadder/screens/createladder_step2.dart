@@ -4,7 +4,7 @@ import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_valu
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
-import 'package:dozen_diamond/global/functions/num_formatting.dart';
+import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import 'package:provider/provider.dart';
@@ -270,9 +270,10 @@ class _CreateLadder2State extends State<CreateLadder2> {
           _isBtnClicked = true;
           if (_stateProvider!.minimumPriceWarning.length == 0 &&
               _stateProvider!.targetPriceWarning.length == 0) {
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) =>
-                    CreateLadder3(widget.stockName, widget.ladStockName)));
+            Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+              _isBtnClicked = false;
+              return CreateLadder3(widget.stockName, widget.ladStockName);
+            }));
           }
         }
       },

@@ -1,9 +1,14 @@
 import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
 
+import 'package:provider/provider.dart';
+
 import '../../ZI_search/models/add_sector_wise_stock_list.dart';
 import '../../ZI_search/screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 
+import '../../global/models/http_api_exception.dart';
+import '../../global/widgets/error_dialog.dart';
+import '../models/get_sector_wise_stock_list_response.dart';
 import '../services/search_rest_api_service.dart';
 
 class SectorWiseStockListDialog extends StatefulWidget {
@@ -20,101 +25,42 @@ class SectorWiseStockListDialog extends StatefulWidget {
 }
 
 class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
-  final List<SectorWiseStockListModel> sectorWiseStockList = [
-    // SectorWiseStockListModel(
-    //     stockName: "Automotive", route: const BankingSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Banking/Finance",
-    //     route: const BankingSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Cement/Construction",
-    //     route: const CementConstructionSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Chemicals", route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Conglomerates",
-    //     route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Cons Durable",
-    //     route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Cons Non-Durable",
-    //     route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Engineering",
-    //     route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Food & Beverage",
-    //     route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Gold ETF", route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Technology",
-    //     route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Manufacturing",
-    //     route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Media", route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Metals & Mining",
-    //     route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Miscellaneous",
-    //     route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Miscellaneous",
-    //     route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Oil & Gas", route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Pharmaceuticals",
-    //     route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Retail/Real Estate",
-    //     route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Services", route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Telecom", route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Tobacco", route: const ChemicalSectorStockSelectedPage()),
-    // SectorWiseStockListModel(
-    //     stockName: "Utilities", route: const ChemicalSectorStockSelectedPage()),
-  ];
-
+  final List<SectorWiseStockListModel> sectorWiseStockList = [];
+  ApiStateProvider? _apiStateProvider;
   bool isLoading = true;
 
   @override
   void initState() {
     super.initState();
+    _apiStateProvider = Provider.of(context, listen: false);
     _sectorWiseStock();
   }
 
   void _sectorWiseStock() async {
-    SearchRestApiService().getSectorWiseStockList().then((res) {
-      try {
-        if (mounted) {
-          setState(() {
-            isLoading = false;
-          });
-        }
-        for (var i = 0; i < res!.length; i++) {
-          sectorWiseStockList.add(
-            SectorWiseStockListModel(
-              stockName: res[i].secName!,
-              route: StockBySectorPage(
-                  refreshProviderState: true,
-                  selectedSector: res[i].secName!,
-                  updateIndex: widget.updateIndex),
-              // BankingSectorStockSelectedPage(),
-            ),
-          );
-        }
-      } catch (e) {
-        print(e.toString());
+    try {
+      List<GetSectorWiseStockListResponse>? res =
+          await SearchRestApiService().getSectorWiseStockList();
+
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
       }
-    });
+      for (var i = 0; i < res!.length; i++) {
+        sectorWiseStockList.add(
+          SectorWiseStockListModel(
+            stockName: res[i].secName!,
+            route: StockBySectorPage(
+                refreshProviderState: true,
+                selectedSector: res[i].secName!,
+                updateIndex: widget.updateIndex),
+            // BankingSectorStockSelectedPage(),
+          ),
+        );
+      }
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+    }
   }
 
   @override
@@ -183,12 +129,6 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
                                   children: [
                                     Container(
                                       margin: EdgeInsets.zero,
-                                      // shape: RoundedRectangleBorder(
-                                      //   borderRadius: BorderRadius.circular(
-                                      //     0,
-                                      //   ),
-                                      // ),
-                                      // elevation: 20,
                                       color: Colors.transparent,
                                       child: ListTile(
                                         // contentPadding: EdgeInsets.zero,
@@ -217,18 +157,6 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
                                         },
                                       ),
                                     ),
-                                    // ElevatedButton(onPressed: _sectorWiseStock, child: Text("hi")),
-                                    // const SizedBox(
-                                    //   height: 0,
-                                    // ),
-                                    // const Padding(
-                                    //   padding: EdgeInsets.symmetric(horizontal: 8.0),
-                                    //   child: Divider(
-                                    //     color: Colors.transparent,
-                                    //     height: 0,
-                                    //     thickness: 0.5,
-                                    //   ),
-                                    // )
                                   ],
                                 ),
                               )

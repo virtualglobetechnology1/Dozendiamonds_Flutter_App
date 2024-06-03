@@ -1,13 +1,13 @@
 import '../../global/models/api_request_response.dart';
 
-class GetUpdatedLadderStatusRequest implements ApiRequestResponse {
+class ToggleLadderActivationStatusRequest implements ApiRequestResponse {
   int? ladId;
   String? ladStockName;
   String? ladLadderName;
   String? ladStatus;
   bool? ladReinvestProfit;
 
-  GetUpdatedLadderStatusRequest({
+  ToggleLadderActivationStatusRequest({
     this.ladId,
     this.ladStockName,
     this.ladLadderName,
@@ -16,8 +16,8 @@ class GetUpdatedLadderStatusRequest implements ApiRequestResponse {
   });
 
   @override
-  GetUpdatedLadderStatusRequest fromJson(Map<String, dynamic> json) {
-    return GetUpdatedLadderStatusRequest(
+  ToggleLadderActivationStatusRequest fromJson(Map<String, dynamic> json) {
+    return ToggleLadderActivationStatusRequest(
       ladId: json['lad_id'],
       ladStockName: json['lad_stock_name'],
       ladLadderName: json['lad_ladder_name'],
