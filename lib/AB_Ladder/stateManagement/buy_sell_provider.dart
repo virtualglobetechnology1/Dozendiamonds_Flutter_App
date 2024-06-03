@@ -60,4 +60,8 @@ class BuySellProvider with ChangeNotifier {
   void updateFirstBuyingTrade(double fBT) {
     firstBuyingTrade = fBT;
   }
+
+  void updateState() {
+    notifyListeners();
+  }
 }

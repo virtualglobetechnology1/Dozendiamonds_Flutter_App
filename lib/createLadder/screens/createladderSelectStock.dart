@@ -1,10 +1,10 @@
+import 'dart:ui';
+
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
-import 'package:dozen_diamond/createLadder/models/copy_ladder_request.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
-import 'package:dozen_diamond/createLadder/models/ladder_model.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
-import 'package:dozen_diamond/global/functions/num_formatting.dart';
+import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/widgets/error_dialog.dart';
@@ -30,7 +30,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   ApiStateProvider? _apiStateProvider;
   RestApiService restApiService = RestApiService();
   TextStyle normalHead = TextStyle(
-    fontSize: 20,
+    fontSize: 16,
   );
   bool _isBtnClicked = false;
 
@@ -238,6 +238,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       int valueIndex,
       int stockListIndex) {
     return Container(
+      key: Key("$stockListIndex"),
       margin: EdgeInsets.only(top: 7, bottom: 7),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
@@ -265,10 +266,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               ),
               Expanded(
                 flex: 3,
-                child: TextField(
-                  controller: stockLadderProvData.clpInitialPurchasePrice,
+                child: Text(
+                  stockLadderProvData.clpInitialPurchasePrice!.text,
                   style: normalHead,
-                  decoration: InputDecoration(border: InputBorder.none),
                 ),
               ),
               Expanded(
@@ -392,25 +392,48 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     );
   }
 
+  Widget itemIsBeingDraggedStyle(
+      Widget child, int index, Animation<double> animation) {
+    return Material(
+      color: Color(0xFF0099CC).withOpacity(0.25),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: 7),
+        color: Colors.transparent,
+        child: child,
+      ),
+      elevation: 0, // Elevation for shadow effect
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: Stack(
           children: [
             Column(
               mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 SizedBox(
                   height: AppBar().preferredSize.height * 1.2,
                 ),
                 Container(
-                  margin: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                  margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
                   child: Text(
-                    "Build Ladders for",
-                    style: normalHead,
-                    textAlign: TextAlign.start,
+                    "Build Ladder",
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                    // textAlign: TextAlign.start,
+                  ),
+                ),
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: 20),
+                  child: Text(
+                    "Select sequence for building ladder",
+                    style: TextStyle(fontSize: 16),
+                    // textAlign: TextAlign.start,
                   ),
                 ),
                 Container(
@@ -430,8 +453,11 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                               );
                             }
                             return Container(
+                              height: MediaQuery.of(context).size.height * 0.75,
                               margin: EdgeInsets.all(18),
-                              child: Column(
+                              child: ReorderableListView(
+                                onReorder: value.reorderStocksInList,
+                                proxyDecorator: itemIsBeingDraggedStyle,
                                 children: [
                                   for (int stockListIndex = 0;
                                       stockListIndex <

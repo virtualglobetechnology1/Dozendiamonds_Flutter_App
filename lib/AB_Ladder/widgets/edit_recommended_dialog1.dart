@@ -3,7 +3,7 @@ import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 
-import '../../global/functions/num_formatting.dart';
+import '../../global/services/num_formatting.dart';
 import '../models/create_ladder_request.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -15,7 +15,7 @@ import '../models/delete_ladder_request.dart';
 import '../../AB_ladder/models/ladder_list_model.dart';
 import '../../AB_ladder/widgets/line_chart_sample4.dart';
 import '../../AB_ladder/widgets/stockladder1.dart';
-import '../models/get_updated_laddder_status_request.dart';
+import '../models/toggle_laddder_activation_status_request.dart';
 import '../models/update_ladder_request.dart';
 import '../models/update_ladder_response.dart';
 import '../services/ladder_rest_api_service.dart';
@@ -286,8 +286,8 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   void deleteLadder() async {
     try {
       if (widget.ladStatus == "ACTIVE") {
-        await LadderRestApiService().getUpdatedLadderStatus(
-          GetUpdatedLadderStatusRequest(
+        await LadderRestApiService().toggleLadderActivationStatus(
+          ToggleLadderActivationStatusRequest(
               ladLadderName: widget.ladderName,
               ladId: widget.ladderId,
               ladStatus: "INACTIVE",
@@ -704,7 +704,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontWeight: FontWeight.bold,
-            color: Colors.cyanAccent,
+            color: Color(0xFF0099CC),
             fontSize: 18,
           ),
         ),
@@ -1054,6 +1054,8 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             currentStockPrice: double.tryParse(widget.currentStockPrice) ?? 0.0,
             historicalData: historicalValues,
             stepSize: widget.stepSize ?? 0.0,
+            defaultBuySellQty: defaultBuySellQty,
+            initialBuyQty: _initialBuyQty,
           ),
         ),
       ),
@@ -1325,7 +1327,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     );
   }
 
-  Widget tradesBuySellWidget() {
+  Widget tradesBuySellWidget(BuySellProvider stateProvider) {
     return Row(
       children: [
         const Expanded(
@@ -1339,9 +1341,9 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
           ),
         ),
         Text(
-          "${Provider.of<BuySellProvider>(context).buy} / ${Provider.of<BuySellProvider>(context).sell}",
+          "${stateProvider.buy} / ${stateProvider.sell}",
           style: const TextStyle(
-            color: Colors.cyanAccent,
+            color: Color(0xFF0099CC),
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
@@ -1367,7 +1369,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         Text(
           "${intToUnits(_noOfStocksBoughtAfterFirstPurchase)}",
           style: const TextStyle(
-            color: Colors.cyanAccent,
+            color: Color(0xFF0099CC),
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
@@ -1376,7 +1378,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     );
   }
 
-  Widget purchaseCostWidget() {
+  Widget purchaseCostWidget(BuySellProvider stateProvider) {
     return Row(
       children: [
         const Expanded(
@@ -1390,11 +1392,11 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
           ),
         ),
         Text(
-          Provider.of<BuySellProvider>(context).diff.toStringAsFixed(2),
+          stateProvider.diff.toStringAsFixed(2),
           style: TextStyle(
             color: Provider.of<BuySellProvider>(context).diff < 0
                 ? Colors.redAccent
-                : Colors.cyanAccent,
+                : Color(0xFF0099CC),
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
@@ -1403,7 +1405,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     );
   }
 
-  Widget costPerNewStockWidget() {
+  Widget costPerNewStockWidget(BuySellProvider stateProvider) {
     return Row(
       children: [
         const Expanded(
@@ -1417,14 +1419,11 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
           ),
         ),
         Text(
-          (Provider.of<BuySellProvider>(context).diff / defaultBuySellQty)
-              .toStringAsFixed(2),
+          (stateProvider.diff / defaultBuySellQty).toStringAsFixed(2),
           style: TextStyle(
-            color: (Provider.of<BuySellProvider>(context).diff /
-                        defaultBuySellQty) <
-                    0
+            color: (stateProvider.diff / defaultBuySellQty) < 0
                 ? Colors.redAccent
-                : Colors.cyanAccent,
+                : Color(0xFF0099CC),
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
@@ -1433,7 +1432,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     );
   }
 
-  Widget costPerAllStocks() {
+  Widget costPerAllStocks(BuySellProvider stateProvider) {
     return Row(
       children: [
         const Expanded(
@@ -1447,22 +1446,18 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
           ),
         ),
         Text(
-          (((_initialBuyQty *
-                          Provider.of<BuySellProvider>(context)
-                              .firstBuyingTrade) +
-                      Provider.of<BuySellProvider>(context).diff) /
+          (((_initialBuyQty * stateProvider.firstBuyingTrade) +
+                      stateProvider.diff) /
                   (_initialBuyQty + defaultBuySellQty))
               .toStringAsFixed(2),
           style: TextStyle(
-            color: (((_initialBuyQty *
-                                    Provider.of<BuySellProvider>(context)
-                                        .firstBuyingTrade) +
-                                Provider.of<BuySellProvider>(context).diff) /
+            color: (((_initialBuyQty * stateProvider.firstBuyingTrade) +
+                                stateProvider.diff) /
                             _initialBuyQty +
                         defaultBuySellQty) <
                     0
                 ? Colors.redAccent
-                : Colors.cyanAccent,
+                : Color(0xFF0099CC),
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
@@ -1567,12 +1562,12 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     ];
   }
 
-  List<Widget> ladderBackTestGraphicalView() {
+  List<Widget> ladderBackTestTabularView(BuySellProvider stateProvider) {
     return [
       const SizedBox(
         height: 10,
       ),
-      tradesBuySellWidget(),
+      tradesBuySellWidget(stateProvider),
       const SizedBox(
         height: 10,
       ),
@@ -1580,15 +1575,15 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       const SizedBox(
         height: 10,
       ),
-      purchaseCostWidget(),
+      purchaseCostWidget(stateProvider),
       const SizedBox(
         height: 10,
       ),
-      costPerNewStockWidget(),
+      costPerNewStockWidget(stateProvider),
       const SizedBox(
         height: 10,
       ),
-      costPerAllStocks(),
+      costPerAllStocks(stateProvider),
     ];
   }
 
@@ -1626,19 +1621,23 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                   const SizedBox(
                     height: 30,
                   ),
-                  SizedBox(
-                    width: double.infinity,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(
-                          height: 10,
+                  Consumer<BuySellProvider>(
+                    builder: (_, stateProvider, __) {
+                      return SizedBox(
+                        width: double.infinity,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            if (!graphicalModeEnable) ...ladderTabularView(),
+                            if (graphicalModeEnable)
+                              ...ladderBackTestTabularView(stateProvider),
+                          ],
                         ),
-                        if (!graphicalModeEnable) ...ladderTabularView(),
-                        if (graphicalModeEnable)
-                          ...ladderBackTestGraphicalView(),
-                      ],
-                    ),
+                      );
+                    },
                   ),
                 ],
               ),

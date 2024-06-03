@@ -24,8 +24,47 @@ String numToComma(dynamic price) {
   return NumberFormat.currency(locale: 'HI', symbol: ' ').format(price);
 }
 
+String amountStringSplittedFormatted(String? input) {
+  String formattedString = "";
+  formattedString = amountToInrFormatCLP(
+    double.tryParse((input ?? "0.0").split('.')[0]) ?? 0.0,
+  );
+  if (input != null && input.split('.').length > 1) {
+    formattedString += '.' + input.split('.')[1];
+  }
+  return formattedString;
+}
+
 String amountToInrFormat(double amount) {
   return NumberFormat.currency(locale: 'en_IN', symbol: "₹").format(amount);
+}
+
+String amountToInrFormatCLP(double amount,
+    {bool showSymbol = false, int decimalDigit = 0}) {
+  return NumberFormat.currency(
+    locale: 'en_IN',
+    symbol: showSymbol ? "₹" : "",
+    decimalDigits: decimalDigit,
+  ).format(amount);
+}
+
+List<String> doublValueSplitterBydot(String inputString) {
+  List<String> splittedValues = [];
+  if (inputString.isNotEmpty) {
+    splittedValues.add(inputString.split('.')[0].replaceAll(',', ''));
+    if (inputString.indexOf('.') > 0) {
+      splittedValues.add(inputString.substring(
+          inputString.indexOf('.'),
+          inputString.length - inputString.indexOf('.') < 4
+              ? inputString.length
+              : inputString.indexOf('.') + 4));
+    } else {
+      splittedValues.add("");
+    }
+  } else {
+    splittedValues = ["", ""];
+  }
+  return splittedValues;
 }
 
 class NumberToCurrencyFormatter extends TextInputFormatter {

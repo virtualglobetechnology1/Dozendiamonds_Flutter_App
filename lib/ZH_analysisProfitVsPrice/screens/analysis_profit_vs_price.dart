@@ -234,7 +234,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
         child: Text(
           "Download CSV",
           style: TextStyle(
-            color: Colors.cyan,
+            color: Color(0xFF0099CC),
           ),
         ),
         style: TextButton.styleFrom(padding: EdgeInsets.zero),

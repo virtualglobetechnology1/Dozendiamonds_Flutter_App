@@ -1,15 +1,15 @@
 import '../../global/models/api_request_response.dart';
 
-class GetUpdatedLadderStatusResponse implements ApiRequestResponse {
+class ToggleLadderActivationStatusResponse implements ApiRequestResponse {
   bool? status;
   String? message;
   Success? success;
   List<int>? data;
 
-  GetUpdatedLadderStatusResponse(
+  ToggleLadderActivationStatusResponse(
       {this.status, this.message, this.success, this.data});
   @override
-  GetUpdatedLadderStatusResponse fromJson(Map<String, dynamic> json) {
+  ToggleLadderActivationStatusResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
     success = json['success'] != null

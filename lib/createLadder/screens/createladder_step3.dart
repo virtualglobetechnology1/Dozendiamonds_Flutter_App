@@ -1,7 +1,7 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
-import 'package:dozen_diamond/global/functions/num_formatting.dart';
+import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import 'package:provider/provider.dart';
 
@@ -154,6 +154,10 @@ class _CreateLadder3State extends State<CreateLadder3> {
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            Text(
+              "Buy Qty ",
+              style: TextStyle(fontSize: 16),
+            ),
             Text(
               "=",
               style: TextStyle(fontSize: 16),

@@ -235,8 +235,9 @@ bool httpStatusChecker(Response response) {
           } on FormatException {
             throw HttpApiException(
                 errorCode: 500,
-                errorTitle: fiveNotTwoTitle,
-                errorSuggestion: fiveNotTwoSuggestion);
+                errorTitle: fiveHundredTitle,
+                errorSuggestion: fiveHundredSuggestion +
+                    "\n\nStatus code: ${response.statusCode}");
           }
         }
     }
