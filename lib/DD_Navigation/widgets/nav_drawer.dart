@@ -1,14 +1,22 @@
+import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
+import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
+import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
+import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
+import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/services/drawer_rest_api_service.dart';
+import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
-
-import '../../ZH_analysis/screens/select_analysis_type.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../global/functions/helper.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../../settings/screens/settings_page.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 
@@ -23,6 +31,15 @@ class NavigationDrawerWidget extends StatefulWidget {
 class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   String username = "";
   bool showAccountOption = false;
+  LadderProvider? _ladderProvider;
+  OrderProvider? _orderProvider;
+  ActivityProvider? _activityProvider;
+  PositionProvider? _positionProvider;
+  TradesProvider? _tradesProvider;
+  TradeMainProvider? _tradeMainProvider;
+  FundsProvider? _fundsProvider;
+  CustomHomeAppBarProvider? _customHomeAppBarProvider;
+  ApiStateProvider? _apiStateProvider;
   void _updateState() {
     if (mounted) {
       setState(() {});
@@ -32,6 +49,16 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   @override
   void initState() {
     super.initState();
+    _apiStateProvider = Provider.of(context, listen: false);
+    _tradeMainProvider = Provider.of(context, listen: false);
+    _ladderProvider = Provider.of(context, listen: false);
+    _orderProvider = Provider.of(context, listen: false);
+    _positionProvider = Provider.of(context, listen: false);
+    _activityProvider = Provider.of(context, listen: false);
+    _tradesProvider = Provider.of(context, listen: false);
+    _fundsProvider = Provider.of(context, listen: false);
+    _customHomeAppBarProvider = Provider.of(context, listen: false);
+    _tradeMainProvider = Provider.of(context, listen: false);
     SharedPreferences.getInstance().then((value) {
       setState(() {
         username = value.getString("reg_user") ?? "";
@@ -445,6 +472,29 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                   child: ListTile(
                     onTap: () {
+                      showCustomAlertDialogFromHelper(context,
+                          "Are you sure you want to reset your simulation account?",
+                          () async {
+                        resetSimulationAccountRequest();
+                      });
+                    },
+                    leading: Icon(
+                      Icons.loop,
+                      color: value.defaultTheme ? Colors.black : Colors.white70,
+                    ),
+                    title: const Text(
+                      'Reset complete simulation',
+                      style: TextStyle(fontSize: 15),
+                    ),
+                  ),
+                ),
+                Container(
+                  decoration: BoxDecoration(
+                    color:
+                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                  ),
+                  child: ListTile(
+                    onTap: () {
                       showCustomAlertDialogFromHelper(
                           context, "Are you sure you want to logout", () {
                         SharedPreferences.getInstance().then((value) async {
@@ -473,5 +523,28 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
         }),
       ),
     );
+  }
+
+  void resetSimulationAccountRequest() async {
+    try {
+      Scaffold.of(context).closeDrawer();
+      await DrawerRestApiService().resetCompleteSimulation();
+      await _fundsProvider!.getAccountDetail();
+      await _customHomeAppBarProvider!.fetchUserAccountDetails();
+      await _customHomeAppBarProvider!.getAppPackageInfo();
+      await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+      await _tradeMainProvider!.initialGetLadderData();
+      await _tradeMainProvider!.getActiveLadderTickers();
+      await _ladderProvider!.fetchAllLadder();
+      await _tradesProvider!.fetchTrades();
+      await _orderProvider!.fetchOrders();
+      await _positionProvider!.fetchPositions();
+      await _activityProvider!.fetchActivities();
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context,
+          error: err,
+          action: resetSimulationAccountRequest,
+          apiState: _apiStateProvider!);
+    }
   }
 }

@@ -83,7 +83,6 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
           ),
           Consumer<ThemeProvider>(builder: (context, value, child) {
             return Container(
-              width: screenWidth == 0 ? null : screenWidth,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
@@ -96,52 +95,57 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                         ],
                 ),
               ),
-              child: Center(
-                child: BottomNavigationBar(
-                  type: BottomNavigationBarType.fixed,
-                  unselectedItemColor: Colors.white60,
-                  selectedItemColor: Color(0xFF0099CC),
-                  items: [
-                    const BottomNavigationBarItem(
-                      icon: Icon(Icons.account_balance_wallet_outlined),
-                      label: 'Add Funds',
-                      backgroundColor: kSecondaryTextColor,
+              child: BottomNavigationBar(
+                type: BottomNavigationBarType.fixed,
+                unselectedItemColor: Colors.white60,
+                selectedItemColor: Color(0xFF0099CC),
+                items: [
+                  const BottomNavigationBarItem(
+                    icon: Icon(
+                      Icons.account_balance_wallet_outlined,
                     ),
-                    const BottomNavigationBarItem(
-                      icon: Icon(Icons.search),
-                      label: 'Search',
-                      backgroundColor: Colors.white,
-                    ),
-                    BottomNavigationBarItem(
-                      icon: Image.asset(
-                        "lib/global/assets/icons/suitcase.png",
+                    label: 'Add Funds',
+                    backgroundColor: kSecondaryTextColor,
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Image.asset("lib/global/assets/logos/ladder.png",
+                        width: 25,
+                        color: value.defaultTheme
+                            ? kSecondaryColor
+                            : selectedIndex == 1
+                                ? Color(0xFF0099CC)
+                                : Colors.white60),
+                    label: 'Create ladder',
+                    backgroundColor: Colors.white,
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Image.asset("lib/global/assets/icons/suitcase.png",
                         width: 25,
                         color: value.defaultTheme
                             ? kSecondaryColor
                             : selectedIndex == 2
                                 ? Color(0xFF0099CC)
-                                : Colors.white60,
-                      ),
-                      label: 'Trade',
-                      backgroundColor: kSecondaryTextColor,
-                    ),
-                    BottomNavigationBarItem(
-                      icon: Image.asset(
+                                : Colors.white60),
+                    // ),
+                    label: 'Trade',
+                    backgroundColor: kSecondaryTextColor,
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Image.asset(
                         "lib/global/assets/icons/data-analytics-icon.png",
                         width: 25,
                         color: value.defaultTheme
                             ? kSecondaryTextColor
                             : selectedIndex == 3
                                 ? Color(0xFF0099CC)
-                                : Colors.white60,
-                      ),
-                      label: 'Analytics',
-                      backgroundColor: kSecondaryTextColor,
-                    ),
-                  ],
-                  currentIndex: selectedIndex,
-                  onTap: _onItemTapped,
-                ),
+                                : Colors.white60),
+                    // ),
+                    label: 'Analytics',
+                    backgroundColor: kSecondaryTextColor,
+                  ),
+                ],
+                currentIndex: selectedIndex,
+                onTap: _onItemTapped,
               ),
             );
           }),

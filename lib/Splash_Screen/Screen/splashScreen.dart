@@ -48,7 +48,7 @@ class _SplashScreenState extends State<SplashScreen> {
     _tradesProvider = Provider.of(context, listen: false);
     _fundsProvider = Provider.of(context, listen: false);
     _customHomeAppBarProvider = Provider.of(context, listen: false);
-    _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+    _tradeMainProvider = Provider.of(context, listen: false);
     socketManager.initializeSocket().then((value) {
       Provider.of<StockPriceListener>(context, listen: false)
           .updateSocketConnection = socketManager.socket;

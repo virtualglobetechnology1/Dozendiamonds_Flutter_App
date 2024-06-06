@@ -52,11 +52,6 @@ class _CustomHomeAppBarWithProviderState
     }
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-  }
-
   Widget _rowElement(String title, String value, bool formatToCurrency) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),

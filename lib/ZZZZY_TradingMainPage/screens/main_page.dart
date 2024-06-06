@@ -940,47 +940,61 @@ class _MainPageState extends State<MainPage>
               width: 5,
             ),
             if (_tradeMainProvider?.simulationVisibility == true)
-              InkWell(
-                splashColor: Colors.amber,
-                onTap: () async {
-                  if (_tradeMainProvider!.selectedTickerForSimulation !=
-                          "Select ticker" &&
-                      _tradeMainProvider?.simulationVisibility == true) {
-                    await simulation(
-                        true,
-                        _tradeMainProvider!.selectedTickerForSimulation,
-                        context);
-                    refreshDataAtSimulation();
-                  } else {
-                    Fluttertoast.showToast(
-                        msg:
-                            "Please select ticker from dropdown for simulation");
-                  }
-                },
-                child: Icon(
-                  Icons.arrow_upward,
-                  color:
-                      isColor == true ? Color(0xFF0099CC) : Color(0xFF0099CC),
-                ),
+              Container(
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(1000)),
+                child: InkWell(
+                    splashColor: Colors.transparent,
+                    onTap: () async {
+                      if (_tradeMainProvider!.selectedTickerForSimulation !=
+                              "Select ticker" &&
+                          _tradeMainProvider?.simulationVisibility == true) {
+                        await simulation(
+                            true,
+                            _tradeMainProvider!.selectedTickerForSimulation,
+                            context);
+                        refreshDataAtSimulation();
+                      } else {
+                        Fluttertoast.showToast(
+                            msg:
+                                "Please select ticker from dropdown for simulation");
+                      }
+                    },
+                    child: const FaIcon(
+                      FontAwesomeIcons.circleArrowUp,
+                      color: Color.fromARGB(216, 0, 255, 8),
+                    )),
               ),
+            SizedBox(
+              width: 10,
+            ),
             if (_tradeMainProvider?.simulationVisibility == true)
-              InkWell(
-                splashColor: Colors.amber,
-                onTap: () async {
-                  if (_tradeMainProvider!.selectedTickerForSimulation !=
-                      "Select ticker") {
-                    await simulation(
-                        false,
-                        _tradeMainProvider!.selectedTickerForSimulation,
-                        context);
-                    refreshDataAtSimulation();
-                  } else {
-                    Fluttertoast.showToast(
-                        msg:
-                            "Please select ticker from dropdown for simulation");
-                  }
-                },
-                child: Icon(Icons.arrow_downward, color: Color(0xFF0099CC)),
+              Container(
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(100)),
+                child: InkWell(
+                  splashColor: Colors.transparent,
+                  onTap: () async {
+                    if (_tradeMainProvider!.selectedTickerForSimulation !=
+                        "Select ticker") {
+                      await simulation(
+                          false,
+                          _tradeMainProvider!.selectedTickerForSimulation,
+                          context);
+                      refreshDataAtSimulation();
+                    } else {
+                      Fluttertoast.showToast(
+                          msg:
+                              "Please select ticker from dropdown for simulation");
+                    }
+                  },
+                  child: const FaIcon(
+                    FontAwesomeIcons.circleArrowDown,
+                    color: Color.fromARGB(255, 255, 0, 0),
+                  ),
+                ),
               )
           ],
         ),

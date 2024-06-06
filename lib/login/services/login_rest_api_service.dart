@@ -34,7 +34,11 @@ class LoginRestApiService {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
-      return ForgotPasswordResponse().fromJson(jsonDecode(response.body));
+      if (httpStatusChecker(response)) {
+        return ForgotPasswordResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
     } catch (e) {
       throw e;
     }
@@ -42,7 +46,6 @@ class LoginRestApiService {
 
   Future<ResetPasswordLinkResponse?> resetPasswordLink(
       ResetPasswordLinkRequest resetPasswordLinkRequest) async {
-    print("zumba${resetPasswordLinkRequest.otp}");
     try {
       var accessToken = await _generateToken;
 
@@ -53,7 +56,11 @@ class LoginRestApiService {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
-      return ResetPasswordLinkResponse().fromJson(jsonDecode(response.body));
+      if (httpStatusChecker(response)) {
+        return ResetPasswordLinkResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
     } catch (e) {
       throw e;
     }
