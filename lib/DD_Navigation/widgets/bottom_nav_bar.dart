@@ -108,11 +108,15 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                 label: 'Add Funds',
                 backgroundColor: kSecondaryTextColor,
               ),
-              const BottomNavigationBarItem(
-                icon: Icon(
-                  Icons.search,
-                ),
-                label: 'Search',
+              BottomNavigationBarItem(
+                icon: Image.asset("lib/global/assets/logos/ladder.png",
+                    width: 25,
+                    color: value.defaultTheme
+                        ? kSecondaryColor
+                        : selectedIndex == 1
+                            ? Color(0xFF0099CC)
+                            : Colors.white60),
+                label: 'Create ladder',
                 backgroundColor: Colors.white,
               ),
               BottomNavigationBarItem(

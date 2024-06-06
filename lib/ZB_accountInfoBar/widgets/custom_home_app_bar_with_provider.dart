@@ -49,11 +49,6 @@ class _CustomHomeAppBarWithProviderState
     }
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-  }
-
   Widget _rowElement(String title, String value, bool formatToCurrency) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
@@ -97,10 +92,7 @@ class _CustomHomeAppBarWithProviderState
                   Icons.menu,
                 ),
               ),
-        SizedBox(
-          width: MediaQuery.of(context).size.width * 0.15,
-        ),
-        InkWell(
+        GestureDetector(
           onTap: () {
             onTapOfAppBar();
           },
@@ -117,7 +109,6 @@ class _CustomHomeAppBarWithProviderState
             ],
           ),
         ),
-        const SizedBox(),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,

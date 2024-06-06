@@ -1,7 +1,7 @@
 class TermsInfoConstant {
   final titleTarget = "About Target price";
   final messageTarget =
-      "Target Price is the price of the stock where the ladder sells all the stocks of that particular item";
+      "STM strategy will gradually sell portions of your holdings at each rising step of ladder.\nFor example if you own 1000 shares of a stock at price ₹50, with step size of ₹1 and trade size of 10 shares then you will sell 10 shares each at prices 50, 51, 52, 53.... with the final sale at ₹150 \nThus,eventually all the stock will be sold out at target price of ₹150";
   final titleMultiplier = "About Target Price Multiplier";
   final messageMultiplier =
       "Target Price Multiplier is the Multipler of Initial Price that will lead to Target Price";
