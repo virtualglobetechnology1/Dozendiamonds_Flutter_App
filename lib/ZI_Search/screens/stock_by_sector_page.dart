@@ -759,105 +759,10 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                                         _socketProvider()
                                                             .stockList[index]
                                                             .percentVariation);
-                                                    return Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Expanded(
-                                                          flex: 3,
-                                                          child: Row(
-                                                            children: [
-                                                              Container(
-                                                                padding: const EdgeInsets
-                                                                        .symmetric(
-                                                                    horizontal:
-                                                                        10,
-                                                                    vertical:
-                                                                        5),
-                                                                decoration: BoxDecoration(
-                                                                    borderRadius:
-                                                                        BorderRadius.circular(
-                                                                            20),
-                                                                    color: index %
-                                                                                2 ==
-                                                                            0
-                                                                        ? Colors
-                                                                            .green
-                                                                        : Colors
-                                                                            .green),
-                                                                child: Text(
-                                                                  _socketProvider()
-                                                                      .stockList[
-                                                                          index]
-                                                                      .symExchange,
-                                                                  style:
-                                                                      const TextStyle(),
-                                                                ),
-                                                              ),
-                                                              const SizedBox(
-                                                                width: 20,
-                                                              ),
-                                                              Expanded(
-                                                                child: Column(
-                                                                  crossAxisAlignment:
-                                                                      CrossAxisAlignment
-                                                                          .start,
-                                                                  children: [
-                                                                    Text(
-                                                                      _socketProvider()
-                                                                          .stockList[
-                                                                              index]
-                                                                          .symSecurityId,
-                                                                      style:
-                                                                          const TextStyle(
-                                                                        fontWeight:
-                                                                            FontWeight.bold,
-                                                                        fontSize:
-                                                                            18,
-                                                                      ),
-                                                                    ),
-                                                                    const SizedBox(
-                                                                      height: 5,
-                                                                    ),
-                                                                    Text(_socketProvider()
-                                                                        .stockList[
-                                                                            index]
-                                                                        .stockName),
-                                                                  ],
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                        ),
-                                                        Flexible(
-                                                          child: Theme(
-                                                            data: ThemeData(
-                                                                unselectedWidgetColor:
-                                                                    Colors
-                                                                        .white),
-                                                            child: _socketProvider()
-                                                                    .stockList[
-                                                                        index]
-                                                                    .isSelected
-                                                                ? SizedBox()
-                                                                : IconButton(
-                                                                    onPressed:
-                                                                        () async {
-                                                                      await updateSelectedStockList(
-                                                                          index);
-                                                                      getSelectedStockList();
-                                                                    },
-                                                                    icon: Icon(
-                                                                      Icons.add,
-                                                                      color: Colors
-                                                                          .green,
-                                                                    ),
-                                                                  ),
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    );
+                                                    return _stockUI(
+                                                        _socketProvider()
+                                                            .stockList[index],
+                                                        index);
                                                   },
                                                   itemCount: _socketProvider()
                                                       .stockList
