@@ -234,6 +234,14 @@ class _PositionsTabState extends State<PositionsTab> {
                             fontWeight: FontWeight.normal,
                           ),
                         ),
+                        Text(
+                          "Cash spent: ${position.totalCost}",
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.white,
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
                       ],
                     ),
                   ),

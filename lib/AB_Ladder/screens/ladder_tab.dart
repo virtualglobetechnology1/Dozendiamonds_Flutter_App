@@ -187,16 +187,20 @@ class _LadderTabState extends State<LadderTab> {
         },
       );
     } else {
-      LadderRestApiService()
-          .getPositionById(ladderInfo.ladderId)
-          .then((response) {
-        modifyBtnClick = false;
-        String dialogMessage =
-            "Are you sure you want to deactivate the ladder ?";
-        showCustomAlertDialogFromHelper(context, dialogMessage, () async {
-          toggleLadderActivation(ladderInfo, false);
-        });
+      modifyBtnClick = false;
+      String dialogMessage = "Are you sure you want to deactivate the ladder ?";
+      showCustomAlertDialogFromHelper(context, dialogMessage, () async {
+        toggleLadderActivation(ladderInfo, false);
       });
+      // LadderRestApiService()
+      //     .getPositionById(ladderInfo.ladderId)
+      //     .then((response) {
+      // }).catchError((err) {
+      //   restApiErrorDialog(context,
+      //       error: err,
+      //       // action: () => deleteLadder(ladderId),
+      //       apiState: _apiStateProvider!);
+      // });
     }
   }
 

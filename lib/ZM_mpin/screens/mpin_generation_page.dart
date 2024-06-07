@@ -1,3 +1,5 @@
+import 'package:provider/provider.dart';
+
 import '../../ZM_mpin/models/get_mpin_request.dart';
 import '../../ZM_mpin/screens/mpin_validator_page.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:pin_code_fields/pin_code_fields.dart';
 import '../../global/functions/helper.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../../login/widgets/background_image.dart';
 import '../services/mpin_rest_api_service.dart';
 
@@ -20,15 +23,21 @@ class MpinGenerationPage extends StatefulWidget {
 
 class _MpinGenerationPageState extends State<MpinGenerationPage> {
   final textEditingController = TextEditingController();
-
+  ApiStateProvider? _apiStateProvider;
   bool _isObscure = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _apiStateProvider = Provider.of(context, listen: false);
+  }
 
   Future<void> _submitUserMpin() async {
     if (textEditingController.text.length < 6) return;
     progressbar(context);
     final pref = await SharedPreferences.getInstance();
     MpinRestApiService()
-        .getMpin(
+        .generateNewMpinRequest(
       GetMpinRequest(
         userId: widget.regId.toString(),
         mPinNo: textEditingController.text,
@@ -77,6 +86,11 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
           ],
         ),
       );
+    }).catchError((err) {
+      textEditingController.clear();
+      Navigator.pop(context);
+      restApiErrorDialog(context,
+          error: err, apiState: _apiStateProvider!, action: _submitUserMpin);
     });
   }
 
@@ -231,7 +245,6 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
                         print(value);
                       },
                       beforeTextPaste: (text) {
-                        print("Allowing to paste $text");
                         return true;
                       },
                       appContext: context,

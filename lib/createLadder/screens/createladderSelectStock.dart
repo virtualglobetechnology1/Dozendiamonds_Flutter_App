@@ -30,6 +30,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   CreateLadderProvider? stateProvider;
   ApiStateProvider? _apiStateProvider;
   RestApiService restApiService = RestApiService();
+  bool isListReorderable = false;
   TextStyle normalHead = TextStyle(
     fontSize: 16,
   );
@@ -415,6 +416,141 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       body: SafeArea(
         child: Stack(
           children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SizedBox(
+                  height: AppBar().preferredSize.height * 1.2,
+                ),
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+                  child: Text(
+                    "Build Ladder",
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                    // textAlign: TextAlign.start,
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      margin: EdgeInsets.symmetric(horizontal: 20),
+                      child: Text(
+                        "Select sequence for building ladder",
+                        style: TextStyle(fontSize: 16),
+                        // textAlign: TextAlign.start,
+                      ),
+                    ),
+                    Checkbox(
+                        value: isListReorderable,
+                        // activeColor: Colors.white,
+                        fillColor: MaterialStateProperty.resolveWith((states) {
+                          if (states.contains(MaterialState.selected)) {
+                            return Color(0xFF0099CC); // Color when selected
+                          }
+                          return Color(0xFF0099CC);
+                        }),
+                        onChanged: (isReorderable) {
+                          isListReorderable = isReorderable ?? true;
+                          updateState();
+                        }),
+                  ],
+                ),
+                Container(
+                  height: MediaQuery.of(context).size.height * 0.6,
+                  child: Consumer<CreateLadderProvider>(
+                    builder: (context, value, child) {
+                      if (value.stockAndLadderList.isEmpty) {
+                        return Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Center(child: CircularProgressIndicator()),
+                          ],
+                        );
+                      }
+                      return isListReorderable
+                          ? Container(
+                              height: MediaQuery.of(context).size.height * 0.6,
+                              margin: EdgeInsets.all(18),
+                              child: ReorderableListView(
+                                onReorder: value.reorderStocksInList,
+                                proxyDecorator: itemIsBeingDraggedStyle,
+                                children: [
+                                  for (int stockListIndex = 0;
+                                      stockListIndex <
+                                          value.stockAndLadderList.length;
+                                      stockListIndex++)
+                                    stockAndLadderBuilder(
+                                        value.stockAndLadderList,
+                                        value
+                                            .stockAndLadderList[stockListIndex],
+                                        value.index,
+                                        stockListIndex),
+                                ],
+                              ),
+                            )
+                          : Container(
+                              height: MediaQuery.of(context).size.height * 0.6,
+                              margin: EdgeInsets.all(18),
+                              child: ListView(
+                                children: [
+                                  for (int stockListIndex = 0;
+                                      stockListIndex <
+                                          value.stockAndLadderList.length;
+                                      stockListIndex++)
+                                    stockAndLadderBuilder(
+                                        value.stockAndLadderList,
+                                        value
+                                            .stockAndLadderList[stockListIndex],
+                                        value.index,
+                                        stockListIndex),
+                                ],
+                              ),
+                            );
+                    },
+                  ),
+                ),
+                Container(
+                  height: MediaQuery.of(context).size.height * 0.1,
+                  child: Consumer<CreateLadderProvider>(
+                    builder: (context, value, child) {
+                      if (value.stockAndLadderList.isEmpty) {
+                        return Center(child: Container());
+                      }
+                      return Center(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            if (!_isBtnClicked) {
+                              Navigator.of(context).push(MaterialPageRoute(
+                                  builder: (context) => CreateLadder2(
+                                      value.stockAndLadderList[value.index]
+                                          .clpId,
+                                      value.stockAndLadderList[value.index]
+                                          .clpStockName,
+                                      value.stockAndLadderList[value.index]
+                                                  .stockLadders?.isNotEmpty ??
+                                              false
+                                          ? value
+                                                  .stockAndLadderList[
+                                                      value.index]
+                                                  .stockLadders![0]
+                                                  .ladderName ??
+                                              ""
+                                          : "",
+                                      0)));
+                            }
+                          },
+                          child: Text(
+                              "Select ${value.stockAndLadderList[value.index].clpStockName} Parameters"),
+                        ),
+                      );
+                    },
+                  ),
+                )
+              ],
+            ),
+            CustomHomeAppBarWithProvider(backButton: true),
             Center(
               child: Container(
                 width: screenWidth,

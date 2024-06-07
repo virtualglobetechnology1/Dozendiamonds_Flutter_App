@@ -51,6 +51,7 @@ class Data implements ApiRequestResponse {
   String? createdAt;
   String? updatedAt;
   String? stockCurrentPrice;
+  String? tradeBuyCost;
 
   Data(
       {this.tradeId,
@@ -71,6 +72,7 @@ class Data implements ApiRequestResponse {
       this.securityCode,
       this.createdAt,
       this.updatedAt,
+      this.tradeBuyCost,
       this.stockCurrentPrice});
   @override
   Data fromJson(Map<String, dynamic> json) {
@@ -93,6 +95,7 @@ class Data implements ApiRequestResponse {
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     stockCurrentPrice = json['stock_current_price'];
+    tradeBuyCost = json['trade_buy_cost'];
     return this;
   }
 
@@ -118,6 +121,7 @@ class Data implements ApiRequestResponse {
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     data['stock_current_price'] = this.stockCurrentPrice;
+    data['trade_buy_cost'] = this.tradeBuyCost;
     return data;
   }
 }
