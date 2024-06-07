@@ -73,6 +73,7 @@ class Data implements ApiRequestResponse {
   String? totalReturn;
   String? averagePurchaseCost;
   String? currentPrice;
+  String? totalCost;
 
   Data(
       {this.posId,
@@ -87,6 +88,7 @@ class Data implements ApiRequestResponse {
       this.posTtlPL,
       this.totalReturn,
       this.averagePurchaseCost,
+      this.totalCost,
       this.currentPrice});
   @override
   Data fromJson(Map<String, dynamic> json) {
@@ -103,6 +105,7 @@ class Data implements ApiRequestResponse {
     totalReturn = json['total_return'];
     averagePurchaseCost = json['average_purchase_cost'];
     currentPrice = json['current_price'];
+    totalCost = json['total_cost'];
     return this;
   }
 
@@ -122,6 +125,7 @@ class Data implements ApiRequestResponse {
     data['total_return'] = this.totalReturn;
     data['average_purchase_cost'] = this.averagePurchaseCost;
     data['current_price'] = this.currentPrice;
+    data['total_cost'] = this.totalCost;
     return data;
   }
 }

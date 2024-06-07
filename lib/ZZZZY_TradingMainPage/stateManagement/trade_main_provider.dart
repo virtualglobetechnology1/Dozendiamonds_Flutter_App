@@ -147,6 +147,9 @@ class TradeMainProvider extends ChangeNotifier {
         _activeLadderTickers += value.data!;
         i = activeLadderTickers.indexOf(_selectedTickerForSimulation);
         _selectedTickerForSimulation = activeLadderTickers[i == -1 ? 0 : i];
+        if (_activeLadderTickers.length == 2) {
+          _selectedTickerForSimulation = activeLadderTickers[1];
+        }
         notifyListeners();
         return true;
       } else {

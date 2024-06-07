@@ -1,7 +1,9 @@
 import 'dart:io';
 
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'dart:html' as html;
 
 enum ErrorAction { retry, closeApp, closeDialog }
 
@@ -197,7 +199,9 @@ Widget retryBtn({
 Widget closeAppBtn() {
   return TextButton(
     onPressed: () {
-      if (Platform.isAndroid || Platform.isIOS) {
+      if (kIsWeb) {
+        html.window.location.href = 'https://app.dozendiamonds.com';
+      } else if (Platform.isAndroid || Platform.isIOS) {
         exit(0); // Close the app on mobile platforms
       }
     },

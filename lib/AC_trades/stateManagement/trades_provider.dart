@@ -36,7 +36,6 @@ class TradesProvider extends ChangeNotifier {
     try {
       GetAllExecutedTradeListResponse? res =
           await TradesRestApiService().getAllExecutedTradeList();
-      ApiStateProvider().resetApiRetry();
       if (res?.status == true && res?.data != null) {
         _isLoading = false;
         _trades = res;

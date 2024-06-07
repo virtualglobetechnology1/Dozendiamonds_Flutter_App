@@ -29,6 +29,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   CreateLadderProvider? stateProvider;
   ApiStateProvider? _apiStateProvider;
   RestApiService restApiService = RestApiService();
+  bool isListReorderable = false;
   TextStyle normalHead = TextStyle(
     fontSize: 16,
   );
@@ -428,32 +429,47 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                     // textAlign: TextAlign.start,
                   ),
                 ),
-                Container(
-                  margin: EdgeInsets.symmetric(horizontal: 20),
-                  child: Text(
-                    "Select sequence for building ladder",
-                    style: TextStyle(fontSize: 16),
-                    // textAlign: TextAlign.start,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      margin: EdgeInsets.symmetric(horizontal: 20),
+                      child: Text(
+                        "Select sequence for building ladder",
+                        style: TextStyle(fontSize: 16),
+                        // textAlign: TextAlign.start,
+                      ),
+                    ),
+                    Checkbox(
+                        value: isListReorderable,
+                        // activeColor: Colors.white,
+                        fillColor: MaterialStateProperty.resolveWith((states) {
+                          if (states.contains(MaterialState.selected)) {
+                            return Color(0xFF0099CC); // Color when selected
+                          }
+                          return Color(0xFF0099CC);
+                        }),
+                        onChanged: (isReorderable) {
+                          isListReorderable = isReorderable ?? true;
+                          updateState();
+                        }),
+                  ],
                 ),
                 Container(
-                  height: MediaQuery.of(context).size.height * 0.65,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Consumer<CreateLadderProvider>(
-                          builder: (context, value, child) {
-                            if (value.stockAndLadderList.isEmpty) {
-                              return Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Center(child: CircularProgressIndicator()),
-                                ],
-                              );
-                            }
-                            return Container(
-                              height: MediaQuery.of(context).size.height * 0.75,
+                  height: MediaQuery.of(context).size.height * 0.6,
+                  child: Consumer<CreateLadderProvider>(
+                    builder: (context, value, child) {
+                      if (value.stockAndLadderList.isEmpty) {
+                        return Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Center(child: CircularProgressIndicator()),
+                          ],
+                        );
+                      }
+                      return isListReorderable
+                          ? Container(
+                              height: MediaQuery.of(context).size.height * 0.6,
                               margin: EdgeInsets.all(18),
                               child: ReorderableListView(
                                 onReorder: value.reorderStocksInList,
@@ -471,11 +487,26 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                                         stockListIndex),
                                 ],
                               ),
+                            )
+                          : Container(
+                              height: MediaQuery.of(context).size.height * 0.6,
+                              margin: EdgeInsets.all(18),
+                              child: ListView(
+                                children: [
+                                  for (int stockListIndex = 0;
+                                      stockListIndex <
+                                          value.stockAndLadderList.length;
+                                      stockListIndex++)
+                                    stockAndLadderBuilder(
+                                        value.stockAndLadderList,
+                                        value
+                                            .stockAndLadderList[stockListIndex],
+                                        value.index,
+                                        stockListIndex),
+                                ],
+                              ),
                             );
-                          },
-                        ),
-                      ],
-                    ),
+                    },
                   ),
                 ),
                 Container(

@@ -21,7 +21,8 @@ class MpinRestApiService {
 
   Future<String> get _generateToken => authentication.generateToken();
 
-  Future<GetMpinResponse?> getMpin(GetMpinRequest getMpinRequest) async {
+  Future<GetMpinResponse?> generateNewMpinRequest(
+      GetMpinRequest getMpinRequest) async {
     try {
       var accessToken = await _generateToken;
 

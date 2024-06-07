@@ -1320,6 +1320,7 @@ class _MainPageState extends State<MainPage>
                                   startStopTradingBtn(),
                                 if (_tabController.index == 2 &&
                                     state.singleLadderExist &&
+                                    _tradesProvider!.trades != null &&
                                     _tradesProvider!.trades!.data!.isNotEmpty)
                                   togglePriceAboveTradeReturnBtn(),
                               ],

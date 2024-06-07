@@ -96,38 +96,58 @@ class _CustomHomeAppBarWithProviderState
           onTap: () {
             onTapOfAppBar();
           },
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          child: Row(
             children: [
-              Text(
-                "NAV ${amountToInrFormat(double.tryParse(accountDetails?.data?.usrAccuntNva ?? "0.0") ?? 0.0)}",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
-              ),
-              Text(
-                "Primary (INR)",
+              Column(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Text(
+                    "NAV ${amountToInrFormat(double.tryParse(accountDetails?.data?.usrAccuntNva ?? "0.0") ?? 0.0)}",
+                    style:
+                        TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
+                  ),
+                  Text(
+                    "Primary (INR)",
+                  ),
+                ],
               ),
             ],
           ),
         ),
-        Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Expanded(
-              child: Image.asset(
-                "lib/global/assets/logos/dozendiamond_logo.jpeg",
-                fit: BoxFit.contain,
-                height: MediaQuery.of(context).size.height * 0.04,
-                width: MediaQuery.of(context).size.width * 0.3,
+        GestureDetector(
+          onTap: () {
+            onTapOfAppBar();
+          },
+          child: Row(
+            children: [
+              _stateProvider!.isExpanded!
+                  ? Icon(Icons.keyboard_double_arrow_up)
+                  : Icon(Icons.keyboard_double_arrow_down_outlined),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    height: 5,
+                  ),
+                  Expanded(
+                    child: Image.asset(
+                      "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                      fit: BoxFit.contain,
+                      height: MediaQuery.of(context).size.height * 0.04,
+                      width: MediaQuery.of(context).size.width * 0.125,
+                    ),
+                  ),
+                  SizedBox(
+                    height: 2,
+                  ),
+                  Text(
+                    "v${packageInfo.version}",
+                  )
+                ],
               ),
-            ),
-            SizedBox(
-              height: 2,
-            ),
-            Text(
-              "v${packageInfo.version}",
-            )
-          ],
+            ],
+          ),
         ),
       ],
     );
@@ -142,7 +162,8 @@ class _CustomHomeAppBarWithProviderState
 
         return Consumer<ThemeProvider>(builder: (context, themeValue, child) {
           return AnimatedContainer(
-            height: value.isExpanded! ? 400 : AppBar().preferredSize.height,
+            height:
+                value.isExpanded! ? 400 : AppBar().preferredSize.height * 1.1,
             decoration: BoxDecoration(
               color: themeValue.defaultTheme
                   ? value.isExpanded!
@@ -150,10 +171,10 @@ class _CustomHomeAppBarWithProviderState
                       : const Color(0xFFE5E1DA)
                   : value.isExpanded!
                       ? const Color(0xFF0066C0)
-                      : const Color(0xFF15181F),
+                      : const Color(0xFF0066C0),
               borderRadius: const BorderRadius.only(
-                bottomLeft: Radius.circular(20),
-                bottomRight: Radius.circular(20),
+                bottomLeft: Radius.circular(15),
+                bottomRight: Radius.circular(15),
               ),
             ),
             duration: const Duration(milliseconds: 200),
