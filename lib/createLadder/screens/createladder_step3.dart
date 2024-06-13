@@ -311,7 +311,8 @@ class _CreateLadder3State extends State<CreateLadder3> {
       margin: EdgeInsets.all(20),
       child: Column(
         children: [
-          Text("For ${widget.stockName}", style: TextStyle(fontSize: 20)),
+          Text("Stock ${_stateProvider!.index + 1} For ${widget.stockName}",
+              style: TextStyle(fontSize: 20)),
         ],
       ),
     );
