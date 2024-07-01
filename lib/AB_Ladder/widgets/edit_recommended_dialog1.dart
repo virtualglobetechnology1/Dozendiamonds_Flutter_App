@@ -329,7 +329,9 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
           ladCashGainForNewStock:
               _cashGainAfterInitialPurchase.toStringAsFixed(3),
           ladCashGainForAllStock: _maxPurchaseCashGain.toStringAsFixed(3),
-          ladStepSize: _stepSize.toStringAsFixed(3),
+          ladStepSize: widget.stepSize == 0
+              ? _stepSize.toStringAsFixed(3)
+              : widget.stepSize!.toStringAsFixed(3),
           ladId: widget.ladderId,
           ladLadderName: widget.ladderName,
           ladStatus: "",
@@ -371,7 +373,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                 0.0,
             ladCashGainForAllStock: _maxPurchaseCashGain,
             ladCashGainForInitialPurchase: _initialPurchaseCashGain,
-            ladStepSize: _stepSize,
+            ladStepSize: widget.stepSize == 0 ? _stepSize : widget.stepSize,
             ladMarketOrder: marketOrder,
             securityCode: widget.symSecurityCode),
       );
