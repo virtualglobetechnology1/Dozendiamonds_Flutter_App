@@ -46,7 +46,7 @@ class LadderProvider extends ChangeNotifier {
     _ladders[stockIndex].ladders[ladderIndex].isVisible =
         !_ladders[stockIndex].ladders[ladderIndex].isVisible;
     for (int i = 0; i < _ladders.length; i++) {
-      for (int j = 0; j < _ladders[stockIndex].ladders.length; j++) {
+      for (int j = 0; j < _ladders[i].ladders.length; j++) {
         if (stockIndex != i) {
           _ladders[i].ladders[j].isVisible = false;
         } else {

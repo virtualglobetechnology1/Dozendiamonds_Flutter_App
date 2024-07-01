@@ -293,7 +293,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
   Widget headingUi() {
     return Container(
       margin: EdgeInsets.all(20),
-      child: Text("For ${widget.stockName}", style: TextStyle(fontSize: 20)),
+      child: Text("Stock ${_stateProvider!.index + 1} For ${widget.stockName}",
+          style: TextStyle(fontSize: 20)),
     );
   }
 

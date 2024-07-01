@@ -236,7 +236,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
       child: Column(
         children: [
           Text(
-            "For ${widget.stockName}",
+            "Stock ${_stateProvider!.index + 1} For ${widget.stockName}",
             style: TextStyle(fontSize: 20),
           ),
         ],
