@@ -1,4 +1,6 @@
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
+import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
+import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
@@ -26,6 +28,7 @@ class _PositionsTabState extends State<PositionsTab> {
   ApiStateProvider? _apiStateProvider;
   TradeMainProvider? _tradeMainProvider;
   ClosePositionRequest? closePositionReq;
+  LadderProvider? _ladderProvider;
   String? stockName;
 
   @override
@@ -34,7 +37,7 @@ class _PositionsTabState extends State<PositionsTab> {
     _positionProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
-
+    _ladderProvider = Provider.of(context, listen: false);
     getPosition();
   }
 
@@ -142,6 +145,15 @@ class _PositionsTabState extends State<PositionsTab> {
   }
 
   Widget positionUI({required Data position, required int index}) {
+    double totalCashAllocated = 0;
+    List<LadderListModel> value = _ladderProvider!.ladders
+        .where((e) => e.stockName == position.posStockName)
+        .toList();
+    for (int i = 0; i < value[0].ladders.length; i++) {
+      totalCashAllocated +=
+          double.tryParse(value[0].ladders[i].ladCashAvailable ?? "0.0") ?? 0.0;
+    }
+    totalCashAllocated += double.tryParse(position.totalCost ?? "0.0") ?? 0.0;
     int newIndex = index + 1;
     double? totalPL = double.parse(position.posTtlPL ?? "0.0");
     if (_tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
@@ -227,7 +239,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Average purchase cost: ${position.averagePurchaseCost}",
+                          "Average purchase price: ${position.averagePurchaseCost}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -236,6 +248,14 @@ class _PositionsTabState extends State<PositionsTab> {
                         ),
                         Text(
                           "Cash spent: ${position.totalCost}",
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.white,
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                        Text(
+                          "Cash allocated: ${totalCashAllocated}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,

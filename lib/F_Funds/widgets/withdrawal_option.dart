@@ -135,14 +135,40 @@ class _WithdrawalOptionDialogBoxState extends State<WithdrawalOptionDialogBox> {
                               ),
                               subtitle: Padding(
                                 padding: const EdgeInsets.only(top: 4.0),
-                                child: Text(
-                                  e.optionDiscription,
-                                  style: TextStyle(
-                                    color: value.defaultTheme
-                                        ? Color(0xff1c1c1c)
-                                        : Colors.white54,
-                                    fontSize: 14,
-                                  ),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      e.optionDiscription,
+                                      style: TextStyle(
+                                        color: value.defaultTheme
+                                            ? Color(0xff1c1c1c)
+                                            : Colors.white54,
+                                        fontSize: 14,
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: 5,
+                                    ),
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          Icons.warning,
+                                          color: Colors.yellow,
+                                          size: 15,
+                                        ),
+                                        SizedBox(
+                                          width: 5,
+                                        ),
+                                        Text(
+                                          "This service is unavailable",
+                                          style: TextStyle(
+                                            color: Colors.yellow,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
                                 ),
                               ),
                               onTap: () async {

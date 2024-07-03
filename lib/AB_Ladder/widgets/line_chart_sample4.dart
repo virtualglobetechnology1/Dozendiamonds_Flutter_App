@@ -128,7 +128,9 @@ class _LineChartSample4State extends State<LineChartSample4> {
       color: isCurrentValue ? Colors.green : _lineColors[currentColorIndex],
       barWidth: _barWidth,
       dashArray: isCurrentValue ? [6, 6] : null,
-      dotData: FlDotData(show: false),
+      dotData: FlDotData(
+        show: false,
+      ),
       isStrokeCapRound: true,
       spots: [
         for (var i = 0; i < _historicalData.length; i++)
@@ -178,11 +180,15 @@ class _LineChartSample4State extends State<LineChartSample4> {
       color: Colors.transparent,
       dotData: FlDotData(
         show: true,
-        getDotPainter: (spot, percent, barData, index) => FlDotCirclePainter(
-            strokeWidth: index == 0 ? 3 : 2,
-            strokeColor: _strokeColor[index],
-            radius: index == 0 ? 5.0 : 3.5,
-            color: _dotColors[index]),
+        // getDotPainter: (spot, percent, barData, index) => FlDotCirclePainter(
+        //     strokeWidth: index == 0 ? 3 : 2,
+        //     strokeColor: _strokeColor[index],
+        //     radius: index == 0 ? 5.0 : 3.5,
+        //     color: _dotColors[index])
+        getDotPainter: (spot, percent, barData, index) {
+          return FlDotCrossPainter(
+              color: _dotColors[index], size: index == 0 ? 5.0 : 3.5);
+        },
       ),
       spots: dotSpots,
     );

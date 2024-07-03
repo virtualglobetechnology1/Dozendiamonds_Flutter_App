@@ -30,11 +30,13 @@ class Data implements ApiRequestResponse {
   String? totalCash;
   String? totalCashNeededForActiveLadders;
   String? totalAvailableCashForNewLadder;
+  String? totalCashDeposite;
 
   Data(
       {this.totalCash,
       this.totalCashNeededForActiveLadders,
-      this.totalAvailableCashForNewLadder});
+      this.totalAvailableCashForNewLadder,
+      this.totalCashDeposite});
   @override
   Data fromJson(Map<String, dynamic> json) {
     totalCash = json['total_cash'];
@@ -42,6 +44,7 @@ class Data implements ApiRequestResponse {
         json['total_cash_needed_for_active_ladders'];
     totalAvailableCashForNewLadder =
         json['total_available_cash_for_new_ladder'];
+    totalCashDeposite = json['total_cash_deposite'];
     return this;
   }
 
@@ -53,6 +56,7 @@ class Data implements ApiRequestResponse {
         this.totalCashNeededForActiveLadders;
     data['total_available_cash_for_new_ladder'] =
         this.totalAvailableCashForNewLadder;
+    data['total_cash_deposite'] = this.totalCashDeposite;
     return data;
   }
 }

@@ -42,6 +42,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     stateProvider = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
     stateProvider!.index = 0;
+    callInitialApi();
   }
 
   Future<void> callInitialApi() async {

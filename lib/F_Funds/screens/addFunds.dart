@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/F_Funds/models/account_detail_response.dart';
 import 'package:dozen_diamond/F_Funds/screens/aboutPaperCash.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
@@ -36,6 +37,7 @@ class _AddFundsState extends State<AddFunds> {
   TextEditingController paperFundsAmount = TextEditingController();
   bool showFloatingActionBtn = false;
   FundsProvider? _fundsProvider;
+  LadderProvider? _ladderProvider;
   ApiStateProvider? _apiStateProvider;
   bool _isBtnClicked = false;
   void _triggerDrawer() {
@@ -46,6 +48,7 @@ class _AddFundsState extends State<AddFunds> {
   void initState() {
     super.initState();
     _fundsProvider = Provider.of(context, listen: false);
+    _ladderProvider = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
     _paperAmountFocus.addListener(_handlePaperAmountFocus);
     paperFundsAmount.addListener(_updateButtonState);
@@ -85,6 +88,26 @@ class _AddFundsState extends State<AddFunds> {
 
   Widget accountDetailsWidget(
       {required FundsProvider value, required Data accountData}) {
+    double unallocatedCash = double.tryParse(
+            value.accountDetails!.data!.totalCashDeposite ?? "0.0") ??
+        0.0;
+    double extraCash = 0;
+    for (int i = 0; i < _ladderProvider!.ladders.length; i++) {
+      for (int j = 0; j < _ladderProvider!.ladders[i].ladders.length; j++) {
+        extraCash += _ladderProvider!
+                .ladders[i].ladders[j].ladMaxPurchaseCashGain +
+            (double.tryParse(
+                    _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
+                        "0.0") ??
+                0.0) -
+            (double.tryParse(
+                    _ladderProvider!.ladders[i].ladders[j].ladCashNeeded ??
+                        "0.0") ??
+                0.0);
+        unallocatedCash -=
+            _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain;
+      }
+    }
     return value.isLoading
         ? Container(
             child: Center(
@@ -148,7 +171,7 @@ class _AddFundsState extends State<AddFunds> {
                     ),
                     Expanded(
                       child: const Text(
-                        "Cash for new ladder",
+                        "Unallocated cash",
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
@@ -157,8 +180,7 @@ class _AddFundsState extends State<AddFunds> {
                     ),
                     Expanded(
                       child: Text(
-                        amountToInrFormat(double.parse(
-                            accountData.totalAvailableCashForNewLadder!)),
+                        amountToInrFormat(unallocatedCash),
                         textAlign: TextAlign.end,
                         style: TextStyle(
                           fontSize: 16,
@@ -170,6 +192,51 @@ class _AddFundsState extends State<AddFunds> {
                     ),
                   ],
                 ),
+                SizedBox(
+                  height: 15,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                      width: 15,
+                    ),
+                    Expanded(
+                      flex: 3,
+                      child: const Text(
+                        "Extra cash available to withdraw",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        amountToInrFormat(extraCash),
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 15,
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 10),
+                  child: Divider(
+                    color: Colors.white,
+                    height: 10,
+                  ),
+                  height: 10,
+                )
               ],
             ),
           );

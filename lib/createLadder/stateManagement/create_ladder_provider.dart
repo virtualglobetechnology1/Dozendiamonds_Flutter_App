@@ -27,7 +27,12 @@ class CreateLadderProvider extends ChangeNotifier {
   List<StockLadderNameModel> _stockAndLadderList = [];
   dynamic Function(dynamic)? tickListener;
   int _index = 0;
+  double allocatedCashByIncreasingBuySellQty = 0.0;
+  double allocatedCashByDecreasingBuySellQty = 0.0;
   late IO.Socket socket;
+  int _finalDefaultBuySellQty = 0;
+  double _finalStepSize = 0.0;
+  double _finalCashAllocated = 0.0;
   // IO.Socket socketNullSafety = IO.Socket(, , );
 
   List<StockLadderNameModel> get stockAndLadderList => _stockAndLadderList;
@@ -37,6 +42,10 @@ class CreateLadderProvider extends ChangeNotifier {
 
   // Setting the index
   int get index => _index;
+  // Parameters to be passed while creating ladder
+  double get finalStepSize => _finalStepSize;
+  double get finalAllocatedCash => _finalCashAllocated;
+  int get finalDefaultBuySellQty => _finalDefaultBuySellQty;
 
   set updateStockSubscribedId(int? stockId) {
     _stockSubscribedId = stockId;
@@ -113,6 +122,78 @@ class CreateLadderProvider extends ChangeNotifier {
 
   TextEditingController get cashAllocatedController =>
       currentStockParameters.clpCashAllocated!;
+
+  void calculateAllocatedCashByDecreasingBuySellQty(
+      {bool updateOriginalValues = false}) {
+    int initialBuyQty = ((cashAllocated * (2 / 3)) / initialBuyPrice).floor();
+    int buySellQty = (initialBuyQty / 40).floor();
+    double stepSize = (targetPrice - initialBuyPrice) / 40;
+    int numberOfStepsAboveInitialBuyPrice = initialBuyQty ~/ 40;
+    double averagePurchasePrice = (initialBuyPrice + minimumPrice) / 2;
+    int numberOfStepsBelowInitialBuyPrice = initialBuyPrice ~/ stepSize;
+    int stocksToBePurchasedInFuture =
+        numberOfStepsBelowInitialBuyPrice * buySellQty;
+    double cashNeeded = stocksToBePurchasedInFuture * averagePurchasePrice;
+    double adjustedCashAllocated =
+        cashNeeded + (initialBuyPrice * initialBuyQty);
+    print(
+        "Cash allocated By Decreasing Buy Sell Qty: $adjustedCashAllocated, $numberOfStepsAboveInitialBuyPrice");
+    allocatedCashByDecreasingBuySellQty = adjustedCashAllocated;
+    if (updateOriginalValues) {
+      // print(
+      //     "Cash allocated By Decreasing Buy Sell Qty: $adjustedCashAllocated, $initialBuyQty, $buySellQty, $stepSize, $cashNeeded");
+      _stockAndLadderList[index].clpCashAllocated!.text =
+          adjustedCashAllocated.toString();
+      _stockAndLadderList[index].clpInitialBuyQuantity!.text =
+          initialBuyQty.toString();
+      _stockAndLadderList[index].clpDefaultBuySellQuantity!.text =
+          buySellQty.toString();
+      _stockAndLadderList[index].clpStepSize!.text = stepSize.toString();
+    }
+  }
+
+  void calculateAllocatedCashByIncreasingBuySellQty(
+      {bool updateOriginalValues = false}) {
+    int tempInitialBuyQty =
+        ((cashAllocated * (2 / 3)) / initialBuyPrice).floor();
+    int buySellQty = (tempInitialBuyQty / 40).ceil();
+    int tempNumberOfStepsAboveInitialBuyPrice =
+        (tempInitialBuyQty / buySellQty).floor();
+
+    int initialBuyQty = tempNumberOfStepsAboveInitialBuyPrice * buySellQty;
+    // print(
+    //     "Cash allocated By Increasing Buy Sell Qty: $tempInitialBuyQty $initialBuyQty");
+    double stepSize = ((targetPrice - initialBuyPrice) / 40);
+    double averagePurchasePrice = initialBuyPrice / 2;
+    int numberOfStepsBelowInitialBuyPrice =
+        (initialBuyPrice / stepSize).floor();
+    int stocksToBePurchasedInFuture =
+        numberOfStepsBelowInitialBuyPrice * buySellQty;
+    double cashNeeded = stocksToBePurchasedInFuture * averagePurchasePrice;
+    double adjustedCashAllocated =
+        cashNeeded + (initialBuyPrice * initialBuyQty);
+    print(
+        "Cash allocated By Increasing Buy Sell Qty: $adjustedCashAllocated, $tempNumberOfStepsAboveInitialBuyPrice, $stepSize");
+    allocatedCashByIncreasingBuySellQty = adjustedCashAllocated;
+    if (updateOriginalValues) {
+      // print(
+      //     "Cash allocated By Increasing Buy Sell Qty: $adjustedCashAllocated, $initialBuyQty, $buySellQty, $stepSize, $cashNeeded");
+      _finalCashAllocated = adjustedCashAllocated;
+      _finalDefaultBuySellQty = buySellQty;
+      _finalStepSize = stepSize;
+    }
+  }
+
+  void compareBothIncreaseDecreaseBuySellQtyStrategy() {
+    calculateAllocatedCashByDecreasingBuySellQty();
+    calculateAllocatedCashByIncreasingBuySellQty();
+    if (allocatedCashByDecreasingBuySellQty >
+        allocatedCashByIncreasingBuySellQty) {
+      calculateAllocatedCashByDecreasingBuySellQty(updateOriginalValues: true);
+    } else {
+      calculateAllocatedCashByIncreasingBuySellQty(updateOriginalValues: true);
+    }
+  }
 
   void updateTargetPrice(
       String stringTargetPrice, String stringAfterDecimal, int cursorOffset) {
@@ -623,7 +704,6 @@ class CreateLadderProvider extends ChangeNotifier {
               ),
               symSecurityCode: stockAndLadderData.symSecurityCode);
         }).toList();
-
         addListOfStocksAndLadders(stocksLaddersList);
         // stateProvider!.listenLtpOfStock(context);
         return false;
