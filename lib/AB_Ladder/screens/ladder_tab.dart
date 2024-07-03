@@ -426,6 +426,16 @@ class _LadderTabState extends State<LadderTab> {
     required LadderProvider ladderState,
     required int stockIndex,
   }) {
+    double cashNeeded = 0.0;
+    double averagePurchasePrice = ladderData.ladders[0].currentPrice / 2;
+    int numberOfStepsTillMinimumPriceFromCurrentPrice =
+        (ladderData.ladders[0].currentPrice / ladderData.ladders[0].stepSize)
+            .ceil();
+    cashNeeded = numberOfStepsTillMinimumPriceFromCurrentPrice *
+        ladderData.ladders[0].defaultBuySellQty *
+        averagePurchasePrice;
+    double cashLeft = ladderData.ladders[0].ladMaxPurchaseCashGain +
+        (double.tryParse(ladderData.ladders[0].ladCashGain ?? "0.0") ?? 0.0);
     return _tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
             _tradeMainProvider!.selectedTickerForSimulation ==
                 ladderData.stockName
@@ -641,7 +651,7 @@ class _LadderTabState extends State<LadderTab> {
                                                 ),
                                               ),
                                               Text(
-                                                "${numToCurrency(double.parse(ladderData.ladders[i].ladCashGain ?? "0.0"))}/${numToCurrency(double.parse(ladderData.ladders[i].ladCashNeeded ?? "0.0"))}",
+                                                "${numToCurrency(double.parse(ladderData.ladders[i].ladCashGain ?? "0.0"))}/${numToCurrency(cashNeeded)}",
                                                 style: TextStyle(
                                                   fontSize: 16,
                                                   color: !value.defaultTheme
@@ -660,7 +670,7 @@ class _LadderTabState extends State<LadderTab> {
                                                 MainAxisAlignment.spaceBetween,
                                             children: [
                                               Text(
-                                                "Cash Available/Extra:",
+                                                "Alloc. Cash/Extra:",
                                                 style: TextStyle(
                                                   fontSize: 16,
                                                   color: !value.defaultTheme
@@ -670,7 +680,36 @@ class _LadderTabState extends State<LadderTab> {
                                                 ),
                                               ),
                                               Text(
-                                                "${numToCurrency(double.parse(ladderData.ladders[i].ladCashAvailable ?? "0.0"))}/${numToCurrency(double.parse(ladderData.ladders[i].ladExtraCash ?? "0.0"))}",
+                                                "${numToCurrency(ladderData.ladders[i].ladMaxPurchaseCashGain)}/${numToCurrency(ladderData.ladders[i].ladMaxPurchaseCashGain + double.parse(ladderData.ladders[i].ladCashGain ?? "0.0") - cashNeeded)}",
+                                                style: TextStyle(
+                                                  fontSize: 16,
+                                                  color: !value.defaultTheme
+                                                      ? Colors.green
+                                                      : Colors.green[800],
+                                                  fontWeight: FontWeight.normal,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        Container(
+                                          alignment: Alignment.topLeft,
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                "Cash left: ",
+                                                style: TextStyle(
+                                                  fontSize: 16,
+                                                  color: !value.defaultTheme
+                                                      ? Colors.green
+                                                      : Colors.green[800],
+                                                  fontWeight: FontWeight.normal,
+                                                ),
+                                              ),
+                                              Text(
+                                                "${numToCurrency(cashLeft)}",
                                                 style: TextStyle(
                                                   fontSize: 16,
                                                   color: !value.defaultTheme

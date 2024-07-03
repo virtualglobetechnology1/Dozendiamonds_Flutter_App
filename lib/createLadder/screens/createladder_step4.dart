@@ -276,6 +276,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
         onPressed: () {
           if (!_isBtnClicked) {
             _isBtnClicked = true;
+            _stateProvider!.compareBothIncreaseDecreaseBuySellQtyStrategy();
             showDialog(
               context: context,
               builder: (context) {

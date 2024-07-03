@@ -35,7 +35,6 @@ class EditRecommendedDialog extends StatefulWidget {
   final String stockName;
   final String? initialPurchasePrice;
   final String currentStockPrice;
-
   final double minimumPriceForUpdateLadder;
   final String symSecurityId;
   final double allocatedCash;
@@ -84,6 +83,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   final initialPurchasePriceController = TextEditingController();
   final defaultBuySellQtyController = TextEditingController();
   bool? marketOrder;
+  bool optimizeSTM = true;
   var defaultBuySellQty = 0;
   var _initialBuyQty = 0;
   var minimumPrice = 0.0;
@@ -94,6 +94,10 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   var _cashGainAfterInitialPurchase = 0.0;
   var _initialPurchaseCashGain = 0.0;
   var k = 0.0;
+  bool acceptOptimizedValues = true;
+
+  double allocatedCashByIncreasingBuySellQty = 0.0;
+  double allocatedCashByDecreasingBuySellQty = 0.0;
 
   String? targetPriceErrorText;
   String? minimumPriceErrorText;
@@ -108,7 +112,6 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   final List<int> _stocksHeldBelowCP = [];
   var _firstPurchasePrice = 0.0;
   int _noOfStepsAbovePurchasePrice = 0;
-  int _buySellQty = 0;
   int _noOfStepsBelowPurchasePrice = 0;
   VoidCallback? _updateSrollToCpCellFunction;
 
@@ -143,8 +146,102 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     defaultBuySellQty =
         widget.setDefaultBuySellQty ?? (_initialBuyQty / 40).floor();
     defaultBuySellQtyController.text = defaultBuySellQty.toString();
-
     _updateLadder(true);
+  }
+
+  void calculateAllocatedCashByDecreasingBuySellQty(
+      {bool updateOriginalValues = false}) {
+    int initialBuyQty =
+        ((widget.allocatedCash * (2 / 3)) / _firstPurchasePrice).floor();
+    int buySellQty = (initialBuyQty / 40).floor();
+    double stepSize = (double.tryParse(widget.tE) ??
+            2 * _firstPurchasePrice - _firstPurchasePrice) /
+        40;
+    int numberOfStepsAboveInitialBuyPrice = initialBuyQty ~/ 40;
+    int numberOfStepsBelowInitialBuyPrice = _firstPurchasePrice ~/ stepSize;
+    double averagePurchasePrice = (_firstPurchasePrice + minimumPrice) / 2;
+    int stocksToBePurchasedInFuture =
+        numberOfStepsBelowInitialBuyPrice * buySellQty;
+    double cashNeeded = stocksToBePurchasedInFuture * averagePurchasePrice;
+    double adjustedCashAllocated =
+        cashNeeded + (_firstPurchasePrice * initialBuyQty);
+    print(
+        "Cash allocated By Decreasing Buy Sell Qty: $adjustedCashAllocated, $numberOfStepsAboveInitialBuyPrice, ");
+    allocatedCashByDecreasingBuySellQty = adjustedCashAllocated;
+    if (updateOriginalValues) {
+      print(
+          "Cash allocated By Decreasing Buy Sell Qty: $adjustedCashAllocated, $initialBuyQty, $buySellQty, $stepSize, $cashNeeded");
+      _noOfStepsAbovePurchasePrice = numberOfStepsAboveInitialBuyPrice;
+      _noOfStepsBelowPurchasePrice = numberOfStepsBelowInitialBuyPrice;
+      _cashGainAfterInitialPurchase = cashNeeded;
+      _initialPurchaseCashGain = _firstPurchasePrice * initialBuyQty;
+      _maxPurchaseCashGain =
+          _initialPurchaseCashGain + _cashGainAfterInitialPurchase;
+      maxPurchaseCashGainEditingContoller.text =
+          _maxPurchaseCashGain.toStringAsFixed(2);
+
+      defaultBuySellQty = buySellQty;
+      defaultBuySellQtyController.text = buySellQty.toString();
+      _stepSize = stepSize;
+      _initialBuyQty = initialBuyQty;
+    }
+  }
+
+  void calculateAllocatedCashByIncreasingBuySellQty(
+      {bool updateOriginalValues = false}) {
+    int tempInitialBuyQty =
+        ((widget.allocatedCash * (2 / 3)) / _firstPurchasePrice).floor();
+    int buySellQty = (tempInitialBuyQty / 40).ceil();
+    int tempNumberOfStepsAboveInitialBuyPrice =
+        (tempInitialBuyQty / buySellQty).floor();
+
+    int initialBuyQty = tempNumberOfStepsAboveInitialBuyPrice * buySellQty;
+    print(
+        "Cash allocated By Increasing Buy Sell Qty: $tempInitialBuyQty $initialBuyQty");
+    double stepSize =
+        ((((double.tryParse(widget.tE) ?? 2 * _firstPurchasePrice) /
+                        _firstPurchasePrice) -
+                    1) *
+                _firstPurchasePrice) /
+            tempNumberOfStepsAboveInitialBuyPrice;
+    double averagePurchasePrice = _firstPurchasePrice / 2;
+    double numberOfStepsBelowInitialBuyPrice = (_firstPurchasePrice / stepSize);
+    double stocksToBePurchasedInFuture =
+        numberOfStepsBelowInitialBuyPrice * buySellQty;
+    double cashNeeded = stocksToBePurchasedInFuture * averagePurchasePrice;
+    double adjustedCashAllocated =
+        cashNeeded + (_firstPurchasePrice * initialBuyQty);
+    print(
+        "In dialog Cash allocated By Increasing Buy Sell Qty: $adjustedCashAllocated, $tempNumberOfStepsAboveInitialBuyPrice, $stepSize, $stocksToBePurchasedInFuture, $averagePurchasePrice");
+    allocatedCashByIncreasingBuySellQty = adjustedCashAllocated;
+    if (updateOriginalValues) {
+      print(
+          "Cash allocated By Increasing Buy Sell Qty: $adjustedCashAllocated, $initialBuyQty, $buySellQty, $stepSize, $cashNeeded");
+      _noOfStepsAbovePurchasePrice = tempNumberOfStepsAboveInitialBuyPrice;
+      _noOfStepsBelowPurchasePrice = numberOfStepsBelowInitialBuyPrice.floor();
+      _cashGainAfterInitialPurchase = cashNeeded;
+      _initialPurchaseCashGain = _firstPurchasePrice * initialBuyQty;
+      _maxPurchaseCashGain =
+          _initialPurchaseCashGain + _cashGainAfterInitialPurchase;
+      maxPurchaseCashGainEditingContoller.text =
+          _maxPurchaseCashGain.toStringAsFixed(2);
+
+      defaultBuySellQty = buySellQty;
+      defaultBuySellQtyController.text = buySellQty.toString();
+      _stepSize = stepSize;
+      _initialBuyQty = initialBuyQty;
+    }
+  }
+
+  void compareBothIncreaseDecreaseBuySellQtyStrategy() {
+    calculateAllocatedCashByDecreasingBuySellQty();
+    calculateAllocatedCashByIncreasingBuySellQty();
+    if (allocatedCashByDecreasingBuySellQty >
+        allocatedCashByIncreasingBuySellQty) {
+      calculateAllocatedCashByDecreasingBuySellQty(updateOriginalValues: true);
+    } else {
+      calculateAllocatedCashByIncreasingBuySellQty(updateOriginalValues: true);
+    }
   }
 
   void updateCpCellSrollFunction(VoidCallback fun) {
@@ -162,6 +259,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     var tempSum = _firstPurchasePrice + _stepSize;
     _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
     for (var i = 1; i < _noOfStepsAbovePurchasePrice; i++) {
+      print(1);
       tempSum += _stepSize;
       _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
     }
@@ -181,17 +279,17 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       }
     }
     _stocksHeldAboveCP.add(_initialBuyQty.toInt());
-    var tempSum2 = _initialBuyQty.toInt() - _buySellQty;
+    var tempSum2 = _initialBuyQty.toInt() - defaultBuySellQty;
 
     _stocksHeldAboveCP.insert(0, tempSum2);
     for (var i = 1; i < _noOfStepsAbovePurchasePrice; i++) {
-      tempSum2 -= _buySellQty;
+      tempSum2 -= defaultBuySellQty;
       _stocksHeldAboveCP.insert(0, tempSum2);
     }
-    var tempSum3 = _initialBuyQty.toInt() + _buySellQty;
+    var tempSum3 = _initialBuyQty.toInt() + defaultBuySellQty;
     _stocksHeldBelowCP.add(tempSum3);
     for (var i = 1; i < _noOfStepsBelowPurchasePrice; i++) {
-      tempSum3 += _buySellQty;
+      tempSum3 += defaultBuySellQty;
       _stocksHeldBelowCP.add(tempSum3);
     }
 
@@ -216,7 +314,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     final halfStepSize = _stepSize / 2;
     if (result >= halfStepSize) {
       final tempLastShbcp = _stocksHeldBelowCP.last;
-      _stocksHeldBelowCP.add(tempLastShbcp + _buySellQty);
+      _stocksHeldBelowCP.add(tempLastShbcp + defaultBuySellQty);
       _stoocksBoughtSoldQtyBelowCp.add(defaultBuySellQty.toString());
       _ladderLinesValueBelowCP.add(minimumPrice);
     }
@@ -232,8 +330,9 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     if (!updateLadder) {
       defaultBuySellQty = (_initialBuyQty / 40).floor();
     }
+
     _noOfStepsAbovePurchasePrice = (_initialBuyQty / defaultBuySellQty).floor();
-    _buySellQty = (_initialBuyQty / _noOfStepsAbovePurchasePrice).floor();
+    defaultBuySellQty = (_initialBuyQty / _noOfStepsAbovePurchasePrice).floor();
     _stepSize =
         (targetPrice - _firstPurchasePrice) / _noOfStepsAbovePurchasePrice;
     _noOfStepsBelowPurchasePrice =
@@ -271,7 +370,12 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     _stoocksBoughtSoldQtyBelowCp.clear();
     _stocksHeldAboveCP.clear();
     _stocksHeldBelowCP.clear();
-    calculate(updateLadder);
+    if (optimizeSTM) {
+      optimizeSTM = false;
+      compareBothIncreaseDecreaseBuySellQtyStrategy();
+    } else {
+      calculate(updateLadder);
+    }
     ladderLinesValue();
     graphicalModeEnable = false;
     if (_updateSrollToCpCellFunction != null) {
@@ -1074,7 +1178,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         noOfSteps: noOfSharesBoughtAndSoldAtEveryStep,
         targetPrice: double.tryParse(widget.tE) ?? 0.0,
         initialBuyQty: _initialBuyQty,
-        buySellQty: _buySellQty,
+        buySellQty: defaultBuySellQty,
         firstPurchasePrice: _firstPurchasePrice,
         ladderLinesValueAboveCP: _ladderLinesValueAboveCP,
         ladderLinesValueBelowCP: _ladderLinesValueBelowCP,
@@ -1503,7 +1607,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text("Max. Purchase Cash Gain",
+        const Text("Alloc. Cash",
             textAlign: TextAlign.center,
             style: TextStyle(
               fontWeight: FontWeight.bold,
@@ -1557,10 +1661,10 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       const SizedBox(
         height: 10,
       ),
-      allocatedCashWidget(),
-      const SizedBox(
-        height: 10,
-      ),
+      // allocatedCashWidget(),
+      // const SizedBox(
+      //   height: 10,
+      // ),
     ];
   }
 
