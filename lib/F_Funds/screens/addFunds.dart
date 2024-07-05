@@ -89,7 +89,9 @@ class _AddFundsState extends State<AddFunds> {
   }
 
   Widget accountDetailsWidget(
-      {required FundsProvider value, required Data accountData}) {
+      {required FundsProvider value,
+      required Data accountData,
+      required double width}) {
     double unallocatedCash = double.tryParse(
             value.accountDetails!.data!.totalCashDeposite ?? "0.0") ??
         0.0;
