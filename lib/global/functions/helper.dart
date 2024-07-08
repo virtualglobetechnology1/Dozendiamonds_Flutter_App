@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 Future<void> progressbar(BuildContext context) async {
@@ -8,6 +10,10 @@ Future<void> progressbar(BuildContext context) async {
       child: CircularProgressIndicator(),
     ),
   );
+}
+
+double floorToSpecifiedPrecision({required double value, int precision = 2}) {
+  return (value * pow(10, precision)).floor() / pow(10, precision);
 }
 
 Future<void> showCustomAlertDialogFromHelper(BuildContext context, String msg,

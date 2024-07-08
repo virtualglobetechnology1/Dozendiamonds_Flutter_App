@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AB_Ladder/constants/ladder_data.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
+import 'package:dozen_diamond/global/functions/helper.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 
@@ -149,30 +150,71 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     _updateLadder(true);
   }
 
-  void calculateAllocatedCashByDecreasingBuySellQty(
+  int floorCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
+      {required int numOfStepsAbove,
+      required int buySellQty,
+      required double avgPurchasePrice}) {
+    int tempInitialBuyQty = numOfStepsAbove * buySellQty;
+    double tempStepSize =
+        ((double.tryParse(widget.tE) ?? 2 * _firstPurchasePrice) -
+                _firstPurchasePrice) /
+            numOfStepsAbove;
+    double tempInitialPurchaseCashGain =
+        tempInitialBuyQty * _firstPurchasePrice;
+    double tempCashLeft = widget.allocatedCash - tempInitialPurchaseCashGain;
+    double tempStocksToBeBoughtInFuture =
+        (_firstPurchasePrice / tempStepSize) * buySellQty;
+    double tempCashNeeded = tempStocksToBeBoughtInFuture * avgPurchasePrice;
+    print(
+        "above $numOfStepsAbove, buy/sell $buySellQty, needed $tempCashNeeded, left $tempCashLeft");
+    if (tempCashNeeded > tempCashLeft) {
+      return numOfStepsAbove - 1;
+    } else {
+      return floorCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
+          avgPurchasePrice: avgPurchasePrice,
+          buySellQty: buySellQty,
+          numOfStepsAbove: numOfStepsAbove + 1);
+    }
+  }
+
+  void calculateAllocatedCashByFlooringBuySellQty(
       {bool updateOriginalValues = false}) {
-    int initialBuyQty =
-        ((widget.allocatedCash * (2 / 3)) / _firstPurchasePrice).floor();
-    int buySellQty = (initialBuyQty / 40).floor();
-    double stepSize = (double.tryParse(widget.tE) ??
-            2 * _firstPurchasePrice - _firstPurchasePrice) /
-        40;
-    int numberOfStepsAboveInitialBuyPrice = initialBuyQty ~/ 40;
-    int numberOfStepsBelowInitialBuyPrice = _firstPurchasePrice ~/ stepSize;
-    double averagePurchasePrice = (_firstPurchasePrice + minimumPrice) / 2;
-    int stocksToBePurchasedInFuture =
+    double k = (double.tryParse(widget.tE) ?? (2 * _firstPurchasePrice)) /
+        _firstPurchasePrice;
+
+    double tempInitialBuyQty = (widget.allocatedCash / _firstPurchasePrice) *
+        (((2 * k) - 2) / ((2 * k) - 1));
+
+    int buySellQty = (tempInitialBuyQty / 40).floor();
+    double averagePurchasePrice = _firstPurchasePrice / 2;
+
+    int numberOfStepsAboveInitialBuyPrice =
+        floorCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
+            avgPurchasePrice: averagePurchasePrice,
+            buySellQty: buySellQty,
+            numOfStepsAbove: 40);
+    int initialBuyQty = numberOfStepsAboveInitialBuyPrice * buySellQty;
+    double stepSize = floorToSpecifiedPrecision(
+        value: ((double.tryParse(widget.tE) ?? (2 * _firstPurchasePrice)) -
+                _firstPurchasePrice) /
+            numberOfStepsAboveInitialBuyPrice);
+    targetPriceEditingController.text =
+        (stepSize * numberOfStepsAboveInitialBuyPrice + _firstPurchasePrice)
+            .toStringAsFixed(2);
+    double numberOfStepsBelowInitialBuyPrice = _firstPurchasePrice / stepSize;
+    double stocksToBePurchasedInFuture =
         numberOfStepsBelowInitialBuyPrice * buySellQty;
     double cashNeeded = stocksToBePurchasedInFuture * averagePurchasePrice;
     double adjustedCashAllocated =
         cashNeeded + (_firstPurchasePrice * initialBuyQty);
-    print(
-        "Cash allocated By Decreasing Buy Sell Qty: $adjustedCashAllocated, $numberOfStepsAboveInitialBuyPrice, ");
     allocatedCashByDecreasingBuySellQty = adjustedCashAllocated;
+    print(
+        "(Not updated Flooring) cash alloc. $adjustedCashAllocated, buy/sell $buySellQty, step $stepSize, actualStep ${((double.tryParse(widget.tE) ?? (2 * _firstPurchasePrice)) - _firstPurchasePrice) / numberOfStepsAboveInitialBuyPrice}, above $numberOfStepsAboveInitialBuyPrice, below $numberOfStepsBelowInitialBuyPrice, initial $initialBuyQty");
     if (updateOriginalValues) {
       print(
-          "Cash allocated By Decreasing Buy Sell Qty: $adjustedCashAllocated, $initialBuyQty, $buySellQty, $stepSize, $cashNeeded");
+          "(Updated Flooring) cash alloc. $adjustedCashAllocated, buy/sell $buySellQty, step $stepSize, above $numberOfStepsAboveInitialBuyPrice, below $numberOfStepsBelowInitialBuyPrice, initial $initialBuyQty");
       _noOfStepsAbovePurchasePrice = numberOfStepsAboveInitialBuyPrice;
-      _noOfStepsBelowPurchasePrice = numberOfStepsBelowInitialBuyPrice;
+      _noOfStepsBelowPurchasePrice = numberOfStepsBelowInitialBuyPrice.floor();
       _cashGainAfterInitialPurchase = cashNeeded;
       _initialPurchaseCashGain = _firstPurchasePrice * initialBuyQty;
       _maxPurchaseCashGain =
@@ -187,37 +229,64 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     }
   }
 
-  void calculateAllocatedCashByIncreasingBuySellQty(
-      {bool updateOriginalValues = false}) {
-    int tempInitialBuyQty =
-        ((widget.allocatedCash * (2 / 3)) / _firstPurchasePrice).floor();
-    int buySellQty = (tempInitialBuyQty / 40).ceil();
-    int tempNumberOfStepsAboveInitialBuyPrice =
-        (tempInitialBuyQty / buySellQty).floor();
-
-    int initialBuyQty = tempNumberOfStepsAboveInitialBuyPrice * buySellQty;
-    print(
-        "Cash allocated By Increasing Buy Sell Qty: $tempInitialBuyQty $initialBuyQty");
-    double stepSize =
-        ((((double.tryParse(widget.tE) ?? 2 * _firstPurchasePrice) /
-                        _firstPurchasePrice) -
-                    1) *
+  int ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
+      {required int tempNumOfStepsAbove,
+      required int buySellQty,
+      required double avgPurchasePrice}) {
+    int tempInitialBuyQty = tempNumOfStepsAbove * buySellQty;
+    double tempInitialPurchaseCashGain =
+        tempInitialBuyQty * _firstPurchasePrice;
+    double cashLeft = widget.allocatedCash - tempInitialPurchaseCashGain;
+    double tempStepSize =
+        ((double.tryParse(widget.tE) ?? 2 * _firstPurchasePrice) -
                 _firstPurchasePrice) /
-            tempNumberOfStepsAboveInitialBuyPrice;
+            tempNumOfStepsAbove;
+
+    double stocksToBeBoughtInFuture =
+        (_firstPurchasePrice / tempStepSize) * buySellQty;
+    double cashNeeded = avgPurchasePrice * stocksToBeBoughtInFuture;
+    if (cashNeeded < cashLeft) {
+      return tempNumOfStepsAbove;
+    } else {
+      return ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
+          tempNumOfStepsAbove: tempNumOfStepsAbove - 1,
+          buySellQty: buySellQty,
+          avgPurchasePrice: avgPurchasePrice);
+    }
+  }
+
+  void calculateAllocatedCashByCeilingBuySellQty(
+      {bool updateOriginalValues = false}) {
+    int tempNumberOfStepsAbove = 40;
+    double k = (double.tryParse(widget.tE) ?? (2 * _firstPurchasePrice)) /
+        _firstPurchasePrice;
+    double tempInitialBuyQty = (widget.allocatedCash / _firstPurchasePrice) *
+        (((2 * k) - 2) / ((2 * k) - 1));
+
+    int buySellQty = (tempInitialBuyQty / 40).ceil();
     double averagePurchasePrice = _firstPurchasePrice / 2;
+
+    tempNumberOfStepsAbove = ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
+        tempNumOfStepsAbove: tempNumberOfStepsAbove,
+        buySellQty: buySellQty,
+        avgPurchasePrice: averagePurchasePrice);
+
+    int initialBuyQty = tempNumberOfStepsAbove * buySellQty;
+    double stepSize = floorToSpecifiedPrecision(
+        value: ((double.tryParse(widget.tE) ?? (2 * _firstPurchasePrice)) -
+                _firstPurchasePrice) /
+            tempNumberOfStepsAbove);
     double numberOfStepsBelowInitialBuyPrice = (_firstPurchasePrice / stepSize);
     double stocksToBePurchasedInFuture =
         numberOfStepsBelowInitialBuyPrice * buySellQty;
     double cashNeeded = stocksToBePurchasedInFuture * averagePurchasePrice;
     double adjustedCashAllocated =
         cashNeeded + (_firstPurchasePrice * initialBuyQty);
-    print(
-        "In dialog Cash allocated By Increasing Buy Sell Qty: $adjustedCashAllocated, $tempNumberOfStepsAboveInitialBuyPrice, $stepSize, $stocksToBePurchasedInFuture, $averagePurchasePrice");
     allocatedCashByIncreasingBuySellQty = adjustedCashAllocated;
+    print("(Not updated Ceiling) cash alloc. $adjustedCashAllocated ");
     if (updateOriginalValues) {
-      print(
-          "Cash allocated By Increasing Buy Sell Qty: $adjustedCashAllocated, $initialBuyQty, $buySellQty, $stepSize, $cashNeeded");
-      _noOfStepsAbovePurchasePrice = tempNumberOfStepsAboveInitialBuyPrice;
+      print("(Updated Ceiling) cash alloc. $adjustedCashAllocated ");
+      _noOfStepsAbovePurchasePrice = tempNumberOfStepsAbove;
       _noOfStepsBelowPurchasePrice = numberOfStepsBelowInitialBuyPrice.floor();
       _cashGainAfterInitialPurchase = cashNeeded;
       _initialPurchaseCashGain = _firstPurchasePrice * initialBuyQty;
@@ -234,13 +303,13 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   }
 
   void compareBothIncreaseDecreaseBuySellQtyStrategy() {
-    calculateAllocatedCashByDecreasingBuySellQty();
-    calculateAllocatedCashByIncreasingBuySellQty();
+    calculateAllocatedCashByFlooringBuySellQty();
+    calculateAllocatedCashByCeilingBuySellQty();
     if (allocatedCashByDecreasingBuySellQty >
         allocatedCashByIncreasingBuySellQty) {
-      calculateAllocatedCashByDecreasingBuySellQty(updateOriginalValues: true);
+      calculateAllocatedCashByFlooringBuySellQty(updateOriginalValues: true);
     } else {
-      calculateAllocatedCashByIncreasingBuySellQty(updateOriginalValues: true);
+      calculateAllocatedCashByCeilingBuySellQty(updateOriginalValues: true);
     }
   }
 
@@ -422,20 +491,18 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         UpdateLadderRequest(
           ladDefaultBuySellQuantity: defaultBuySellQty,
           ladInitialBuyQuantity: _initialBuyQty,
-          initialPurchasePrice: _firstPurchasePrice.toStringAsFixed(3),
-          ladMinimumPrice: minimumPrice.toStringAsFixed(3),
+          initialPurchasePrice: _firstPurchasePrice.toStringAsFixed(2),
+          ladMinimumPrice: minimumPrice.toStringAsFixed(2),
           ladTargetPrice: targetPriceEditingController.text,
           ladStockName: widget.stockName,
-          ladAvailableCash: widget.allocatedCash.toStringAsFixed(3),
-          ladMaxPurchaseCashGain: _maxPurchaseCashGain.toStringAsFixed(3),
+          ladAvailableCash: widget.allocatedCash.toStringAsFixed(2),
+          ladMaxPurchaseCashGain: _maxPurchaseCashGain.toStringAsFixed(2),
           ladStocksBoughtAfterInitalPurchase: defaultBuySellQty,
-          ladCashNeeded: _cashGainAfterInitialPurchase.toStringAsFixed(3),
+          ladCashNeeded: _cashGainAfterInitialPurchase.toStringAsFixed(2),
           ladCashGainForNewStock:
-              _cashGainAfterInitialPurchase.toStringAsFixed(3),
-          ladCashGainForAllStock: _maxPurchaseCashGain.toStringAsFixed(3),
-          ladStepSize: widget.stepSize == 0
-              ? _stepSize.toStringAsFixed(3)
-              : widget.stepSize!.toStringAsFixed(3),
+              _cashGainAfterInitialPurchase.toStringAsFixed(2),
+          ladCashGainForAllStock: _maxPurchaseCashGain.toStringAsFixed(2),
+          ladStepSize: _stepSize.toStringAsFixed(2),
           ladId: widget.ladderId,
           ladLadderName: widget.ladderName,
           ladStatus: "",
@@ -477,7 +544,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                 0.0,
             ladCashGainForAllStock: _maxPurchaseCashGain,
             ladCashGainForInitialPurchase: _initialPurchaseCashGain,
-            ladStepSize: widget.stepSize == 0 ? _stepSize : widget.stepSize,
+            ladStepSize: _stepSize,
             ladMarketOrder: marketOrder,
             securityCode: widget.symSecurityCode),
       );
