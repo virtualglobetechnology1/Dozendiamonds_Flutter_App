@@ -112,7 +112,7 @@ class _SearchPageState extends State<SearchPage> {
     try {
       await SearchRestApiService().resetCreationStockList();
 
-      await _createLadderProvider!.getUserStockAndLadder();
+      await _createLadderProvider!.getUserStockAndLadder(context);
       await Navigator.of(context).push(
           MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
       await searchingStocKByName(currentPage);

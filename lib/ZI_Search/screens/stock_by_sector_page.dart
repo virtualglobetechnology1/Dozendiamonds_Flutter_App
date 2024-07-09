@@ -170,7 +170,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     try {
       await SearchRestApiService().resetCreationStockList();
 
-      await _createLadderProvider!.getUserStockAndLadder();
+      await _createLadderProvider!.getUserStockAndLadder(context);
       await Navigator.of(context).push(
           MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
       _isBtnClicked = false;
