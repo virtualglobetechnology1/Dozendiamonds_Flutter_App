@@ -118,6 +118,8 @@ class LadderData implements ApiRequestResponse {
   String? ladCashGain;
   String? ladExtraCash;
   String? ladCashGainForInitialPurchase;
+  String? ladLastTradePrice;
+  String? ladLastStepPrice;
 
   LadderData(
       {this.ladId,
@@ -149,7 +151,9 @@ class LadderData implements ApiRequestResponse {
       this.currentPrice,
       this.ladCashGain,
       this.ladExtraCash,
-      this.ladCashGainForInitialPurchase});
+      this.ladCashGainForInitialPurchase,
+      this.ladLastStepPrice,
+      this.ladLastTradePrice});
   @override
   LadderData fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
@@ -183,6 +187,8 @@ class LadderData implements ApiRequestResponse {
     ladCashGain = json['lad_cash_gain'];
     ladExtraCash = json['lad_extra_cash'];
     ladCashGainForInitialPurchase = json['lad_cash_gain_for_initial_purchase'];
+    ladLastTradePrice = json['lad_last_trade_price'];
+    ladLastStepPrice = json['lad_last_step_price'];
     return this;
   }
 
@@ -219,6 +225,8 @@ class LadderData implements ApiRequestResponse {
     data['current_price'] = this.currentPrice;
     data['lad_cash_gain'] = this.ladCashGain;
     data['lad_extra_cash'] = this.ladExtraCash;
+    data['lad_last_trade_price'] = this.ladLastTradePrice;
+    data['lad_last_step_price'] = this.ladLastStepPrice;
     data['lad_cash_gain_for_initial_purchase'] =
         this.ladCashGainForInitialPurchase;
     return data;

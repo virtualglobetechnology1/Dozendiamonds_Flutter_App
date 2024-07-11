@@ -1,5 +1,4 @@
 import 'package:dozen_diamond/Settings/models/multiple_ladder_support_request.dart';
-import 'package:dozen_diamond/Settings/screens/theme_screen.dart';
 import 'package:dozen_diamond/Settings/screens/trading_options_info.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
@@ -8,14 +7,9 @@ import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/widgets/error_dialog.dart';
-import '../../settings/models/settings_content_model.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
-
-import '../../settings/screens/multiple_ladder_creation_setting.dart';
-import '../../settings/screens/notification_page1.dart';
 
 class SettingPage extends StatefulWidget {
   const SettingPage({super.key});

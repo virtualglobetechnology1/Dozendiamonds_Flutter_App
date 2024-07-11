@@ -1,10 +1,12 @@
 import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
+import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/active_ladder_list_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_trade_menu_button_visibility_response.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../AB_Ladder/services/ladder_rest_api_service.dart';
@@ -134,7 +136,7 @@ class TradeMainProvider extends ChangeNotifier {
   //   notifyListeners();
   // }
 
-  Future<bool> getActiveLadderTickers() async {
+  Future<bool> getActiveLadderTickers(BuildContext ctx) async {
     try {
       ActiveLadderListResponse? value =
           await TradeMainRestApiService().activeLadderList();
@@ -147,7 +149,9 @@ class TradeMainProvider extends ChangeNotifier {
         _activeLadderTickers += value.data!;
         i = activeLadderTickers.indexOf(_selectedTickerForSimulation);
         _selectedTickerForSimulation = activeLadderTickers[i == -1 ? 0 : i];
-        if (_activeLadderTickers.length == 2) {
+        if (_activeLadderTickers.length == 2 &&
+            Provider.of<LadderProvider>(ctx, listen: false).ladders.length ==
+                1) {
           _selectedTickerForSimulation = activeLadderTickers[1];
         }
         notifyListeners();

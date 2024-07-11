@@ -197,7 +197,7 @@ class _MainPageState extends State<MainPage>
     try {
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
       // await _tradeMainProvider!.getSingleActiveLadderStatus();
-      await _tradeMainProvider!.getActiveLadderTickers();
+      await _tradeMainProvider!.getActiveLadderTickers(context);
       // await _tradeMainProvider!.fetchTradingStatus();
       bool ladderLoaded =
           await _tradeMainProvider!.initialGetLadderData().then((value) {
@@ -364,7 +364,8 @@ class _MainPageState extends State<MainPage>
                                     .then((value) {
                                   Navigator.pop(context);
                                   Fluttertoast.showToast(msg: value.message!);
-                                  _tradeMainProvider!.getActiveLadderTickers();
+                                  _tradeMainProvider!
+                                      .getActiveLadderTickers(context);
                                   Navigator.of(context).pushReplacement(
                                       MaterialPageRoute(builder: (context) {
                                     return BottomNavigationbar(
@@ -382,7 +383,8 @@ class _MainPageState extends State<MainPage>
                                     .then((value) {
                                   Navigator.pop(context);
                                   Fluttertoast.showToast(msg: value!.message!);
-                                  _tradeMainProvider!.getActiveLadderTickers();
+                                  _tradeMainProvider!
+                                      .getActiveLadderTickers(context);
                                   Navigator.of(context).pushReplacement(
                                       MaterialPageRoute(builder: (context) {
                                     return BottomNavigationbar(
@@ -784,7 +786,7 @@ class _MainPageState extends State<MainPage>
                                       _tradeMainProvider!
                                           .getTradeMenuButtonsVisibilityStatus();
                                       _tradeMainProvider!
-                                          .getActiveLadderTickers();
+                                          .getActiveLadderTickers(context);
                                       refreshDataAtSimulation();
                                     });
                                   },
