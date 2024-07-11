@@ -89,8 +89,8 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
       await _customHomeAppBarProvider!.getAppPackageInfo();
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
       await _tradeMainProvider!.initialGetLadderData();
-      await _tradeMainProvider!.getActiveLadderTickers();
       await _ladderProvider!.fetchAllLadder();
+      await _tradeMainProvider!.getActiveLadderTickers(context);
       await _tradesProvider!.fetchTrades();
       await _orderProvider!.fetchOrders();
       await _positionProvider!.fetchPositions();

@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/F_Funds/models/account_detail_response.dart';
 import 'package:dozen_diamond/F_Funds/screens/aboutPaperCash.dart';
@@ -95,20 +96,46 @@ class _AddFundsState extends State<AddFunds> {
             value.accountDetails!.data!.totalCashDeposite ?? "0.0") ??
         0.0;
     double extraCash = 0;
+    double totalCashNeededByActiveLadders = 0.0;
     for (int i = 0; i < _ladderProvider!.ladders.length; i++) {
       for (int j = 0; j < _ladderProvider!.ladders[i].ladders.length; j++) {
-        extraCash += _ladderProvider!
-                .ladders[i].ladders[j].ladMaxPurchaseCashGain +
-            (double.tryParse(
-                    _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
-                        "0.0") ??
-                0.0) -
-            (double.tryParse(
-                    _ladderProvider!.ladders[i].ladders[j].ladCashNeeded ??
-                        "0.0") ??
-                0.0);
-        unallocatedCash -=
-            _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain;
+        if (_ladderProvider!.ladders[i].ladders[j].status ==
+            FilterOption.active) {
+          double lastTradePrice = 0.0;
+          lastTradePrice =
+              _ladderProvider!.ladders[i].ladders[j].ladLastStepPrice != null
+                  ? _ladderProvider!.ladders[i].ladders[j].ladLastStepPrice!
+                  : _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice;
+
+          double cashNeeded = 0.0;
+          double averagePurchasePrice = lastTradePrice / 2;
+          double numberOfStepsTillMinimumPriceFromCurrentPrice =
+              (lastTradePrice /
+                  _ladderProvider!.ladders[i].ladders[j].stepSize);
+          cashNeeded = numberOfStepsTillMinimumPriceFromCurrentPrice *
+              _ladderProvider!.ladders[i].ladders[j].defaultBuySellQty *
+              averagePurchasePrice;
+          if (_ladderProvider!.ladders[i].ladders[j].ladCurrentQuantiy == 0) {
+            cashNeeded += _ladderProvider!.ladders[i].ladders[j].iBq *
+                _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice;
+          }
+          totalCashNeededByActiveLadders += cashNeeded;
+          double cashLeft =
+              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain +
+                  (double.tryParse(
+                          _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
+                              "0.0") ??
+                      0.0);
+          extraCash +=
+              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain +
+                  (double.tryParse(
+                          _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
+                              "0.0") ??
+                      0.0) -
+                  cashNeeded;
+          unallocatedCash -=
+              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain;
+        }
       }
     }
     return value.isLoading
