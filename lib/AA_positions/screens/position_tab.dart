@@ -255,7 +255,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Cash allocated: ${totalCashAllocated}",
+                          "Cash allocated: ${totalCashAllocated.toStringAsFixed(2)}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,

@@ -14,6 +14,7 @@ import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/constants/custom_colors_light.dart';
+import '../../global/functions/helper.dart';
 import '../../global/services/num_formatting.dart';
 import '../../global/widgets/error_dialog.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
@@ -132,7 +133,9 @@ class _AddFundsState extends State<AddFunds> {
                           _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
                               "0.0") ??
                       0.0) -
-                  cashNeeded;
+                  floorToSpecifiedPrecision(value: cashNeeded);
+          print(
+              "paneer ${_ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain} ${(double.tryParse(_ladderProvider!.ladders[i].ladders[j].ladCashGain ?? "0.0") ?? 0.0)} ${floorToSpecifiedPrecision(value: cashNeeded)},,,,${extraCash}");
           unallocatedCash -=
               _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain;
         }
@@ -146,7 +149,7 @@ class _AddFundsState extends State<AddFunds> {
           )
         : Center(
             child: Container(
-              width: width == 0 ? null : width,
+              width: width,
               child: Column(
                 children: [
                   Row(
@@ -179,8 +182,7 @@ class _AddFundsState extends State<AddFunds> {
                       Expanded(
                         flex: 2,
                         child: Text(
-                          amountToInrFormat(double.parse(
-                              accountData.totalCashNeededForActiveLadders!)),
+                          amountToInrFormat(totalCashNeededByActiveLadders),
                           textAlign: TextAlign.end,
                           style: TextStyle(
                             fontSize: 16,
@@ -203,7 +205,7 @@ class _AddFundsState extends State<AddFunds> {
                       ),
                       Expanded(
                         child: const Text(
-                          "Cash for new ladder",
+                          "Unallocated cash",
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
@@ -212,8 +214,7 @@ class _AddFundsState extends State<AddFunds> {
                       ),
                       Expanded(
                         child: Text(
-                          amountToInrFormat(double.parse(
-                              accountData.totalAvailableCashForNewLadder!)),
+                          amountToInrFormat(unallocatedCash),
                           textAlign: TextAlign.end,
                           style: TextStyle(
                             fontSize: 16,
@@ -225,6 +226,52 @@ class _AddFundsState extends State<AddFunds> {
                       ),
                     ],
                   ),
+                  SizedBox(
+                    height: 15,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      SizedBox(
+                        width: 15,
+                      ),
+                      Expanded(
+                        flex: 3,
+                        child: const Text(
+                          "Extra cash available to withdraw",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                          amountToInrFormat(
+                              floorToSpecifiedPrecision(value: extraCash)),
+                          textAlign: TextAlign.end,
+                          style: TextStyle(
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 15,
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 15,
+                  ),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    child: Divider(
+                      color: Colors.white,
+                      height: 10,
+                    ),
+                    height: 10,
+                  )
                 ],
               ),
             ),

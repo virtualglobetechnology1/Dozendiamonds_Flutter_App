@@ -63,7 +63,7 @@ class _CustomHomeAppBarWithProviderState
           ),
           formatToCurrency
               ? Text(
-                  amountToInrFormat(double.tryParse(value) ?? 0.0),
+                  amountToInrFormat((double.tryParse(value) ?? 0.0)),
                 )
               : Text(
                   value,
