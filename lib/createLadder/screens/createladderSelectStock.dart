@@ -589,16 +589,17 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Container(
-            margin: EdgeInsets.only(left: 15),
-            child: Text("Unallocated cash available for ladders: ")),
-        Spacer(),
-        Container(
-          margin: EdgeInsets.only(right: 15),
-          child: Expanded(
-            child: Text(amountToInrFormat(unallocatedCash)),
-            flex: 2,
-          ),
+        Expanded(
+          child: Container(
+              alignment: Alignment.centerLeft,
+              margin: EdgeInsets.only(left: 15),
+              child: Text("Unallocated cash available for ladders: ")),
+        ),
+        Expanded(
+          child: Container(
+              alignment: Alignment.centerRight,
+              margin: EdgeInsets.only(right: 15),
+              child: Text(amountToInrFormat(unallocatedCash))),
         ),
       ],
     );
@@ -654,14 +655,16 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
     return Row(
       children: [
-        SizedBox(width: 15),
-        Text("Extra cash available for ladders: "),
-        Spacer(),
         Expanded(
-          child: Text(amountToInrFormat(extraCash)),
-          flex: 2,
-        ),
-        SizedBox(width: 15),
+            child: Container(
+                alignment: Alignment.centerLeft,
+                margin: EdgeInsets.only(left: 15),
+                child: Text("Extra cash available for ladders: "))),
+        Expanded(
+            child: Container(
+                alignment: Alignment.centerRight,
+                margin: EdgeInsets.only(right: 15),
+                child: Text(amountToInrFormat(extraCash)))),
       ],
     );
   }
@@ -689,6 +692,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   ],
                 ),
                 unallocatedCashAvailableForLadder(),
+                SizedBox(
+                  height: 7,
+                ),
                 extraCashAvailableForLadder(),
                 stockListing(),
                 selectLadderParameterBtn()
