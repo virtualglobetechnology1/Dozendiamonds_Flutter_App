@@ -154,7 +154,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       {required int numOfStepsAbove,
       required int buySellQty,
       required double avgPurchasePrice}) {
-    print("2");
+    print("pahar 2");
     int tempInitialBuyQty = numOfStepsAbove * buySellQty;
     double tempStepSize =
         ((double.tryParse(widget.tE) ?? 2 * _firstPurchasePrice) -
@@ -190,7 +190,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     if (useDefaultBuySellQty) {
       buySellQty = defaultBuySellQty;
     }
-    print("gahar: $buySellQty");
+
     double averagePurchasePrice = _firstPurchasePrice / 2;
 
     int numberOfStepsAboveInitialBuyPrice =
@@ -238,7 +238,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       {required int tempNumOfStepsAbove,
       required int buySellQty,
       required double avgPurchasePrice}) {
-    print("1");
+    print("hahar 1");
     int tempInitialBuyQty = tempNumOfStepsAbove * buySellQty;
     double tempInitialPurchaseCashGain =
         tempInitialBuyQty * _firstPurchasePrice;
@@ -273,7 +273,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     if (useDefaultBuySellQty) {
       buySellQty = defaultBuySellQty;
     }
-    print("gahar: $buySellQty");
+
     double averagePurchasePrice = _firstPurchasePrice / 2;
 
     tempNumberOfStepsAbove = ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
@@ -286,6 +286,9 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         value: ((double.tryParse(widget.tE) ?? (2 * _firstPurchasePrice)) -
                 _firstPurchasePrice) /
             tempNumberOfStepsAbove);
+    targetPriceEditingController.text =
+        (stepSize * tempNumberOfStepsAbove + _firstPurchasePrice)
+            .toStringAsFixed(2);
     double numberOfStepsBelowInitialBuyPrice = (_firstPurchasePrice / stepSize);
     double stocksToBePurchasedInFuture =
         numberOfStepsBelowInitialBuyPrice * buySellQty;
