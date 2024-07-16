@@ -1,5 +1,5 @@
-import 'dart:ui';
-
+import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
+import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
@@ -7,7 +7,9 @@ import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provide
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import '../../AB_Ladder/models/ladder_list_model.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../global/functions/helper.dart';
 import '../../global/widgets/error_dialog.dart';
 import './createladder_step2.dart';
 import 'package:flutter/material.dart';
@@ -27,8 +29,11 @@ class CreateLadderSelectStock extends StatefulWidget {
 }
 
 class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
   CreateLadderProvider? stateProvider;
   ApiStateProvider? _apiStateProvider;
+  FundsProvider? _fundsProvider;
+  LadderProvider? _ladderProvider;
   RestApiService restApiService = RestApiService();
   bool isListReorderable = false;
   TextStyle normalHead = TextStyle(
@@ -38,10 +43,16 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   LaddersDetail? ladderDetails;
 
+  void _triggerDrawer() {
+    _key.currentState!.openDrawer();
+  }
+
   void initState() {
     super.initState();
     stateProvider = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
+    _fundsProvider = Provider.of(context, listen: false);
+    _ladderProvider = Provider.of(context, listen: false);
     stateProvider!.index = 0;
     callInitialApi();
   }
@@ -409,6 +420,258 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     );
   }
 
+  Widget buildLadderTitle() {
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+      child: Text(
+        "Build Ladder",
+        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        // textAlign: TextAlign.start,
+      ),
+    );
+  }
+
+  Widget selectSequenceTitle() {
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 20),
+      child: Text(
+        "Select sequence for building ladder",
+        style: TextStyle(fontSize: 16),
+        // textAlign: TextAlign.start,
+      ),
+    );
+  }
+
+  Widget checkboxToToggleReordering() {
+    return Checkbox(
+        value: isListReorderable,
+        fillColor: MaterialStateProperty.resolveWith((states) {
+          if (states.contains(MaterialState.selected)) {
+            return Color(0xFF0099CC); // Color when selected
+          }
+          return Color(0xFF0099CC);
+        }),
+        onChanged: (isReorderable) {
+          isListReorderable = isReorderable ?? true;
+          updateState();
+        });
+  }
+
+  Widget selectLadderParameterBtn() {
+    return Container(
+      height: MediaQuery.of(context).size.height * 0.1,
+      child: Consumer<CreateLadderProvider>(
+        builder: (_, value, __) {
+          if (value.stockAndLadderList.isEmpty) {
+            return Center(child: Container());
+          }
+          return Center(
+            child: ElevatedButton(
+              onPressed: () {
+                if (!_isBtnClicked) {
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) => CreateLadder2(
+                          value.stockAndLadderList[value.index].clpId,
+                          value.stockAndLadderList[value.index].clpStockName,
+                          value.stockAndLadderList[value.index].stockLadders
+                                      ?.isNotEmpty ??
+                                  false
+                              ? value.stockAndLadderList[value.index]
+                                      .stockLadders![0].ladderName ??
+                                  ""
+                              : "",
+                          0)));
+                }
+              },
+              child: Text(
+                  "Select ${value.stockAndLadderList[value.index].clpStockName} Parameters"),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget stockListing() {
+    return Container(
+      height: MediaQuery.of(context).size.height * 0.6,
+      child: Consumer<CreateLadderProvider>(
+        builder: (context, value, child) {
+          if (value.stockAndLadderList.isEmpty) {
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Center(child: CircularProgressIndicator()),
+              ],
+            );
+          }
+          return isListReorderable
+              ? Container(
+                  height: MediaQuery.of(context).size.height * 0.6,
+                  margin: EdgeInsets.all(18),
+                  child: ReorderableListView(
+                    onReorder: value.reorderStocksInList,
+                    proxyDecorator: itemIsBeingDraggedStyle,
+                    children: [
+                      for (int stockListIndex = 0;
+                          stockListIndex < value.stockAndLadderList.length;
+                          stockListIndex++)
+                        stockAndLadderBuilder(
+                            value.stockAndLadderList,
+                            value.stockAndLadderList[stockListIndex],
+                            value.index,
+                            stockListIndex),
+                    ],
+                  ),
+                )
+              : Container(
+                  height: MediaQuery.of(context).size.height * 0.6,
+                  margin: EdgeInsets.all(18),
+                  child: ListView(
+                    children: [
+                      for (int stockListIndex = 0;
+                          stockListIndex < value.stockAndLadderList.length;
+                          stockListIndex++)
+                        stockAndLadderBuilder(
+                            value.stockAndLadderList,
+                            value.stockAndLadderList[stockListIndex],
+                            value.index,
+                            stockListIndex),
+                    ],
+                  ),
+                );
+        },
+      ),
+    );
+  }
+
+  Widget unallocatedCashAvailableForLadder() {
+    double unallocatedCash = double.tryParse(
+            _fundsProvider!.accountDetails!.data!.totalCashDeposite ?? "0.0") ??
+        0.0;
+    double extraCash = 0;
+    double totalCashNeededByActiveLadders = 0.0;
+    for (int i = 0; i < _ladderProvider!.ladders.length; i++) {
+      for (int j = 0; j < _ladderProvider!.ladders[i].ladders.length; j++) {
+        if (_ladderProvider!.ladders[i].ladders[j].status ==
+            FilterOption.active) {
+          double lastTradePrice = 0.0;
+          lastTradePrice =
+              _ladderProvider!.ladders[i].ladders[j].ladLastStepPrice != null
+                  ? _ladderProvider!.ladders[i].ladders[j].ladLastStepPrice!
+                  : _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice;
+
+          double cashNeeded = 0.0;
+          double averagePurchasePrice = lastTradePrice / 2;
+          double numberOfStepsTillMinimumPriceFromCurrentPrice =
+              (lastTradePrice /
+                  _ladderProvider!.ladders[i].ladders[j].stepSize);
+          cashNeeded = numberOfStepsTillMinimumPriceFromCurrentPrice *
+              _ladderProvider!.ladders[i].ladders[j].defaultBuySellQty *
+              averagePurchasePrice;
+          if (_ladderProvider!.ladders[i].ladders[j].ladCurrentQuantiy == 0) {
+            cashNeeded += _ladderProvider!.ladders[i].ladders[j].iBq *
+                _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice;
+          }
+          totalCashNeededByActiveLadders += cashNeeded;
+          double cashLeft =
+              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain +
+                  (double.tryParse(
+                          _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
+                              "0.0") ??
+                      0.0);
+          extraCash +=
+              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain +
+                  (double.tryParse(
+                          _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
+                              "0.0") ??
+                      0.0) -
+                  floorToSpecifiedPrecision(value: cashNeeded);
+          unallocatedCash -=
+              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain;
+        }
+      }
+    }
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Container(
+            margin: EdgeInsets.only(left: 15),
+            child: Text("Unallocated cash available for ladders: ")),
+        Spacer(),
+        Container(
+          margin: EdgeInsets.only(right: 15),
+          child: Expanded(
+            child: Text(amountToInrFormat(unallocatedCash)),
+            flex: 2,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget extraCashAvailableForLadder() {
+    double unallocatedCash = double.tryParse(
+            _fundsProvider!.accountDetails!.data!.totalCashDeposite ?? "0.0") ??
+        0.0;
+    double extraCash = 0;
+    double totalCashNeededByActiveLadders = 0.0;
+    for (int i = 0; i < _ladderProvider!.ladders.length; i++) {
+      for (int j = 0; j < _ladderProvider!.ladders[i].ladders.length; j++) {
+        if (_ladderProvider!.ladders[i].ladders[j].status ==
+            FilterOption.active) {
+          double lastTradePrice = 0.0;
+          lastTradePrice =
+              _ladderProvider!.ladders[i].ladders[j].ladLastStepPrice != null
+                  ? _ladderProvider!.ladders[i].ladders[j].ladLastStepPrice!
+                  : _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice;
+
+          double cashNeeded = 0.0;
+          double averagePurchasePrice = lastTradePrice / 2;
+          double numberOfStepsTillMinimumPriceFromCurrentPrice =
+              (lastTradePrice /
+                  _ladderProvider!.ladders[i].ladders[j].stepSize);
+          cashNeeded = numberOfStepsTillMinimumPriceFromCurrentPrice *
+              _ladderProvider!.ladders[i].ladders[j].defaultBuySellQty *
+              averagePurchasePrice;
+          if (_ladderProvider!.ladders[i].ladders[j].ladCurrentQuantiy == 0) {
+            cashNeeded += _ladderProvider!.ladders[i].ladders[j].iBq *
+                _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice;
+          }
+          totalCashNeededByActiveLadders += cashNeeded;
+          double cashLeft =
+              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain +
+                  (double.tryParse(
+                          _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
+                              "0.0") ??
+                      0.0);
+          extraCash +=
+              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain +
+                  (double.tryParse(
+                          _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
+                              "0.0") ??
+                      0.0) -
+                  floorToSpecifiedPrecision(value: cashNeeded);
+          unallocatedCash -=
+              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain;
+        }
+      }
+    }
+
+    return Row(
+      children: [
+        SizedBox(width: 15),
+        Text("Extra cash available for ladders: "),
+        Spacer(),
+        Expanded(
+          child: Text(amountToInrFormat(extraCash)),
+          flex: 2,
+        ),
+        SizedBox(width: 15),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
@@ -419,7 +682,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           children: [
             Center(
               child: Container(
-                width: screenWidth,
+                width: screenWidth == 0 ? null : screenWidth,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -427,116 +690,28 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                     SizedBox(
                       height: AppBar().preferredSize.height * 1.2,
                     ),
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                      child: Text(
-                        "Build Ladder",
-                        style: TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w500),
-                        // textAlign: TextAlign.start,
-                      ),
+                    buildLadderTitle(),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        selectSequenceTitle(),
+                        checkboxToToggleReordering(),
+                      ],
                     ),
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 20),
-                      child: Text(
-                        "Select sequence for building ladder",
-                        style: TextStyle(fontSize: 16),
-                        // textAlign: TextAlign.start,
-                      ),
-                    ),
-                    Container(
-                      height: MediaQuery.of(context).size.height * 0.65,
-                      child: SingleChildScrollView(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Consumer<CreateLadderProvider>(
-                              builder: (context, value, child) {
-                                if (value.stockAndLadderList.isEmpty) {
-                                  return Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Center(
-                                          child: CircularProgressIndicator()),
-                                    ],
-                                  );
-                                }
-                                return Container(
-                                  height:
-                                      MediaQuery.of(context).size.height * 0.75,
-                                  margin: EdgeInsets.all(18),
-                                  child: ReorderableListView(
-                                    onReorder: value.reorderStocksInList,
-                                    proxyDecorator: itemIsBeingDraggedStyle,
-                                    children: [
-                                      for (int stockListIndex = 0;
-                                          stockListIndex <
-                                              value.stockAndLadderList.length;
-                                          stockListIndex++)
-                                        stockAndLadderBuilder(
-                                            value.stockAndLadderList,
-                                            value.stockAndLadderList[
-                                                stockListIndex],
-                                            value.index,
-                                            stockListIndex),
-                                    ],
-                                  ),
-                                );
-                              },
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Container(
-                      height: MediaQuery.of(context).size.height * 0.1,
-                      child: Consumer<CreateLadderProvider>(
-                        builder: (context, value, child) {
-                          if (value.stockAndLadderList.isEmpty) {
-                            return Center(child: Container());
-                          }
-                          return Center(
-                            child: ElevatedButton(
-                              onPressed: () {
-                                if (!_isBtnClicked) {
-                                  Navigator.of(context).push(MaterialPageRoute(
-                                      builder: (context) => CreateLadder2(
-                                          value.stockAndLadderList[value.index]
-                                              .clpId,
-                                          value.stockAndLadderList[value.index]
-                                              .clpStockName,
-                                          value
-                                                      .stockAndLadderList[
-                                                          value.index]
-                                                      .stockLadders
-                                                      ?.isNotEmpty ??
-                                                  false
-                                              ? value
-                                                      .stockAndLadderList[
-                                                          value.index]
-                                                      .stockLadders![0]
-                                                      .ladderName ??
-                                                  ""
-                                              : "",
-                                          0)));
-                                }
-                              },
-                              child: Text(
-                                  "Select ${value.stockAndLadderList[value.index].clpStockName} Parameters"),
-                            ),
-                          );
-                        },
-                      ),
-                    )
+                    unallocatedCashAvailableForLadder(),
+                    extraCashAvailableForLadder(),
+                    stockListing(),
+                    selectLadderParameterBtn()
                   ],
                 ),
               ),
             ),
             CustomHomeAppBarWithProvider(
-                backButton: true,
+                backButton: false,
+                leadingAction: _triggerDrawer,
                 widthOfWidget:
                     screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
-                )
+                ),
           ],
         ),
       ),
