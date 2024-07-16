@@ -527,7 +527,6 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
 
   void resetSimulationAccountRequest() async {
     try {
-      Scaffold.of(context).closeDrawer();
       await DrawerRestApiService().resetCompleteSimulation();
       await _fundsProvider!.getAccountDetail();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
@@ -540,6 +539,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
       await _orderProvider!.fetchOrders();
       await _positionProvider!.fetchPositions();
       await _activityProvider!.fetchActivities();
+      Scaffold.of(context).closeDrawer();
     } on HttpApiException catch (err) {
       restApiErrorDialog(context,
           error: err,

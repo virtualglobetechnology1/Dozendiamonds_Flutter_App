@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/constants/custom_colors_light.dart';
+import '../../global/functions/helper.dart';
 import '../../global/services/num_formatting.dart';
 import '../../global/widgets/error_dialog.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
@@ -129,7 +130,9 @@ class _AddFundsState extends State<AddFunds> {
                           _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
                               "0.0") ??
                       0.0) -
-                  cashNeeded;
+                  floorToSpecifiedPrecision(value: cashNeeded);
+          print(
+              "paneer ${_ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain} ${(double.tryParse(_ladderProvider!.ladders[i].ladders[j].ladCashGain ?? "0.0") ?? 0.0)} ${floorToSpecifiedPrecision(value: cashNeeded)},,,,${extraCash}");
           unallocatedCash -=
               _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain;
         }
@@ -240,7 +243,8 @@ class _AddFundsState extends State<AddFunds> {
                     Expanded(
                       flex: 2,
                       child: Text(
-                        amountToInrFormat(extraCash),
+                        amountToInrFormat(
+                            floorToSpecifiedPrecision(value: extraCash)),
                         textAlign: TextAlign.end,
                         style: TextStyle(
                           fontSize: 16,

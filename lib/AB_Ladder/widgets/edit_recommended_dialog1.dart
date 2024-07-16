@@ -112,7 +112,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   final List<int> _stocksHeldAboveCP = [];
   final List<int> _stocksHeldBelowCP = [];
   var _firstPurchasePrice = 0.0;
-  int _noOfStepsAbovePurchasePrice = 0;
+  int _noOfStepsAboveInitialPurchasePrice = 0;
   int _noOfStepsBelowPurchasePrice = 0;
   VoidCallback? _updateSrollToCpCellFunction;
 
@@ -147,13 +147,14 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     defaultBuySellQty =
         widget.setDefaultBuySellQty ?? (_initialBuyQty / 40).floor();
     defaultBuySellQtyController.text = defaultBuySellQty.toString();
-    _updateLadder(true);
+    _updateLadder(useDefaultBuySellQty: false);
   }
 
   int floorCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
       {required int numOfStepsAbove,
       required int buySellQty,
       required double avgPurchasePrice}) {
+    print("2");
     int tempInitialBuyQty = numOfStepsAbove * buySellQty;
     double tempStepSize =
         ((double.tryParse(widget.tE) ?? 2 * _firstPurchasePrice) -
@@ -178,7 +179,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   }
 
   void calculateAllocatedCashByFlooringBuySellQty(
-      {bool updateOriginalValues = false}) {
+      {bool updateOriginalValues = false, bool useDefaultBuySellQty = true}) {
     double k = (double.tryParse(widget.tE) ?? (2 * _firstPurchasePrice)) /
         _firstPurchasePrice;
 
@@ -186,6 +187,10 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         (((2 * k) - 2) / ((2 * k) - 1));
 
     int buySellQty = (tempInitialBuyQty / 40).floor();
+    if (useDefaultBuySellQty) {
+      buySellQty = defaultBuySellQty;
+    }
+    print("gahar: $buySellQty");
     double averagePurchasePrice = _firstPurchasePrice / 2;
 
     int numberOfStepsAboveInitialBuyPrice =
@@ -213,7 +218,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     if (updateOriginalValues) {
       print(
           "(Updated Flooring) cash alloc. $adjustedCashAllocated, buy/sell $buySellQty, step $stepSize, above $numberOfStepsAboveInitialBuyPrice, below $numberOfStepsBelowInitialBuyPrice, initial $initialBuyQty");
-      _noOfStepsAbovePurchasePrice = numberOfStepsAboveInitialBuyPrice;
+      _noOfStepsAboveInitialPurchasePrice = numberOfStepsAboveInitialBuyPrice;
       _noOfStepsBelowPurchasePrice = numberOfStepsBelowInitialBuyPrice.floor();
       _cashGainAfterInitialPurchase = cashNeeded;
       _initialPurchaseCashGain = _firstPurchasePrice * initialBuyQty;
@@ -233,6 +238,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       {required int tempNumOfStepsAbove,
       required int buySellQty,
       required double avgPurchasePrice}) {
+    print("1");
     int tempInitialBuyQty = tempNumOfStepsAbove * buySellQty;
     double tempInitialPurchaseCashGain =
         tempInitialBuyQty * _firstPurchasePrice;
@@ -256,7 +262,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   }
 
   void calculateAllocatedCashByCeilingBuySellQty(
-      {bool updateOriginalValues = false}) {
+      {bool updateOriginalValues = false, bool useDefaultBuySellQty = true}) {
     int tempNumberOfStepsAbove = 40;
     double k = (double.tryParse(widget.tE) ?? (2 * _firstPurchasePrice)) /
         _firstPurchasePrice;
@@ -264,6 +270,10 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         (((2 * k) - 2) / ((2 * k) - 1));
 
     int buySellQty = (tempInitialBuyQty / 40).ceil();
+    if (useDefaultBuySellQty) {
+      buySellQty = defaultBuySellQty;
+    }
+    print("gahar: $buySellQty");
     double averagePurchasePrice = _firstPurchasePrice / 2;
 
     tempNumberOfStepsAbove = ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
@@ -286,7 +296,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     print("(Not updated Ceiling) cash alloc. $adjustedCashAllocated ");
     if (updateOriginalValues) {
       print("(Updated Ceiling) cash alloc. $adjustedCashAllocated ");
-      _noOfStepsAbovePurchasePrice = tempNumberOfStepsAbove;
+      _noOfStepsAboveInitialPurchasePrice = tempNumberOfStepsAbove;
       _noOfStepsBelowPurchasePrice = numberOfStepsBelowInitialBuyPrice.floor();
       _cashGainAfterInitialPurchase = cashNeeded;
       _initialPurchaseCashGain = _firstPurchasePrice * initialBuyQty;
@@ -302,14 +312,21 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     }
   }
 
-  void compareBothIncreaseDecreaseBuySellQtyStrategy() {
-    calculateAllocatedCashByFlooringBuySellQty();
-    calculateAllocatedCashByCeilingBuySellQty();
+  void compareBothIncreaseDecreaseBuySellQtyStrategy(
+      {bool useDefaultBuySellQty = false}) {
+    calculateAllocatedCashByFlooringBuySellQty(
+        useDefaultBuySellQty: useDefaultBuySellQty);
+    calculateAllocatedCashByCeilingBuySellQty(
+        useDefaultBuySellQty: useDefaultBuySellQty);
     if (allocatedCashByDecreasingBuySellQty >
         allocatedCashByIncreasingBuySellQty) {
-      calculateAllocatedCashByFlooringBuySellQty(updateOriginalValues: true);
+      calculateAllocatedCashByFlooringBuySellQty(
+          updateOriginalValues: true,
+          useDefaultBuySellQty: useDefaultBuySellQty);
     } else {
-      calculateAllocatedCashByCeilingBuySellQty(updateOriginalValues: true);
+      calculateAllocatedCashByCeilingBuySellQty(
+          updateOriginalValues: true,
+          useDefaultBuySellQty: useDefaultBuySellQty);
     }
   }
 
@@ -327,7 +344,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     _ladderLinesValueAboveCP.add(_firstPurchasePrice.toDouble());
     var tempSum = _firstPurchasePrice + _stepSize;
     _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
-    for (var i = 1; i < _noOfStepsAbovePurchasePrice; i++) {
+    for (var i = 1; i < _noOfStepsAboveInitialPurchasePrice; i++) {
       print(1);
       tempSum += _stepSize;
       _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
@@ -351,7 +368,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     var tempSum2 = _initialBuyQty.toInt() - defaultBuySellQty;
 
     _stocksHeldAboveCP.insert(0, tempSum2);
-    for (var i = 1; i < _noOfStepsAbovePurchasePrice; i++) {
+    for (var i = 1; i < _noOfStepsAboveInitialPurchasePrice; i++) {
       tempSum2 -= defaultBuySellQty;
       _stocksHeldAboveCP.insert(0, tempSum2);
     }
@@ -400,10 +417,12 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       defaultBuySellQty = (_initialBuyQty / 40).floor();
     }
 
-    _noOfStepsAbovePurchasePrice = (_initialBuyQty / defaultBuySellQty).floor();
-    defaultBuySellQty = (_initialBuyQty / _noOfStepsAbovePurchasePrice).floor();
-    _stepSize =
-        (targetPrice - _firstPurchasePrice) / _noOfStepsAbovePurchasePrice;
+    _noOfStepsAboveInitialPurchasePrice =
+        (_initialBuyQty / defaultBuySellQty).floor();
+    defaultBuySellQty =
+        (_initialBuyQty / _noOfStepsAboveInitialPurchasePrice).floor();
+    _stepSize = (targetPrice - _firstPurchasePrice) /
+        _noOfStepsAboveInitialPurchasePrice;
     _noOfStepsBelowPurchasePrice =
         ((_firstPurchasePrice - minimumPrice) / _stepSize).floor();
     _avgPrice = (_firstPurchasePrice + minimumPrice) / 2;
@@ -432,19 +451,21 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   //   calculate();
   // }
 
-  void _updateLadder([bool updateLadder = false]) {
+  void _updateLadder(
+      {bool updateLadder = false, bool useDefaultBuySellQty = true}) {
     _ladderLinesValueAboveCP.clear();
     _ladderLinesValueBelowCP.clear();
     _stoocksBoughtSoldQtyAboveCp.clear();
     _stoocksBoughtSoldQtyBelowCp.clear();
     _stocksHeldAboveCP.clear();
     _stocksHeldBelowCP.clear();
-    if (optimizeSTM) {
-      optimizeSTM = false;
-      compareBothIncreaseDecreaseBuySellQtyStrategy();
-    } else {
-      calculate(updateLadder);
-    }
+    compareBothIncreaseDecreaseBuySellQtyStrategy(
+        useDefaultBuySellQty: useDefaultBuySellQty);
+    // if (optimizeSTM) {
+    //   optimizeSTM = false;
+    // } else {
+    //   calculate(updateLadder);
+    // }
     ladderLinesValue();
     graphicalModeEnable = false;
     if (_updateSrollToCpCellFunction != null) {
@@ -950,7 +971,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
           onPressed: () {
             setState(
               () {
-                _updateLadder(true);
+                _updateLadder(useDefaultBuySellQty: true);
               },
             );
           },
@@ -1249,7 +1270,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         firstPurchasePrice: _firstPurchasePrice,
         ladderLinesValueAboveCP: _ladderLinesValueAboveCP,
         ladderLinesValueBelowCP: _ladderLinesValueBelowCP,
-        noOfStepsAbovePurchasePrice: _noOfStepsAbovePurchasePrice,
+        noOfStepsAbovePurchasePrice: _noOfStepsAboveInitialPurchasePrice,
         noOfStepsBelowPurchasePrice: _noOfStepsBelowPurchasePrice,
         stocksHeldAboveCP: _stocksHeldAboveCP,
         stocksHeldBelowCP: _stocksHeldBelowCP,
