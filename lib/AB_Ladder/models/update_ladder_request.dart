@@ -132,7 +132,7 @@ class UpdateLadderRequest implements ApiRequestResponse {
     data['current_price'] = this.currentPrice;
     data['lad_cash_gain'] = this.ladCashGain;
     data['lad_extra_cash'] = this.ladExtraCash;
-    data['lad_num_of_steps_above_intial'] = this.ladNumOfStepsAboveInitial;
+    data['lad_num_of_steps_above_initial'] = this.ladNumOfStepsAboveInitial;
     return data;
   }
 }
