@@ -713,7 +713,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               ),
             ),
             CustomHomeAppBarWithProvider(
-                backButton: false,
+                backButton: true,
                 leadingAction: _triggerDrawer,
                 widthOfWidget:
                     screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
