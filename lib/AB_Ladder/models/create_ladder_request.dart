@@ -82,7 +82,7 @@ class CreateLadderRequest implements ApiRequestResponse {
         this.ladCashGainForInitialPurchase;
     data['lad_step_size'] = this.ladStepSize;
     data['security_code'] = this.securityCode;
-    data['lad_num_of_steps_above_intial'] = this.ladNumOfStepsAboveInitial;
+    data['lad_num_of_steps_above_initial'] = this.ladNumOfStepsAboveInitial;
     return data;
   }
 }
