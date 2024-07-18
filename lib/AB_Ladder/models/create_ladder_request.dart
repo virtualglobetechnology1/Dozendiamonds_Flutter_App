@@ -17,25 +17,27 @@ class CreateLadderRequest implements ApiRequestResponse {
   double? ladCashGainForInitialPurchase;
   double? ladStepSize;
   int? securityCode;
-
-  CreateLadderRequest(
-      {this.ladStockName,
-      this.ladInitialBuyQuantity,
-      this.securityCode,
-      this.ladInitialPurchasePrice,
-      this.ladTargetPrice,
-      this.ladDefaultBuySellQuantity,
-      this.ladMinimumPrice,
-      this.ladMarketOrder,
-      this.ladCashNeeded,
-      this.ladMaxPurchaseCashGain,
-      this.ladAvailableCash,
-      this.ladStocksBoughtAfterInitalPurchase,
-      this.ladCashGainForNewStock,
-      this.ladCashGainForAllStock,
-      this.ladCashGainForInitialPurchase,
-      this.ladStepSize});
-
+  int? ladNumOfStepsAboveInitial;
+  CreateLadderRequest({
+    this.ladStockName,
+    this.ladInitialBuyQuantity,
+    this.securityCode,
+    this.ladInitialPurchasePrice,
+    this.ladTargetPrice,
+    this.ladDefaultBuySellQuantity,
+    this.ladMinimumPrice,
+    this.ladMarketOrder,
+    this.ladCashNeeded,
+    this.ladMaxPurchaseCashGain,
+    this.ladAvailableCash,
+    this.ladStocksBoughtAfterInitalPurchase,
+    this.ladCashGainForNewStock,
+    this.ladCashGainForAllStock,
+    this.ladCashGainForInitialPurchase,
+    this.ladStepSize,
+    this.ladNumOfStepsAboveInitial,
+  });
+  @override
   CreateLadderRequest fromJson(Map<String, dynamic> json) {
     return CreateLadderRequest(
         ladStockName: json['lad_stock_name'],
@@ -55,9 +57,11 @@ class CreateLadderRequest implements ApiRequestResponse {
         ladCashGainForInitialPurchase:
             json['lad_cash_gain_for_initial_purchase'],
         ladStepSize: json['lad_step_size'],
-        securityCode: json['security_code']);
+        securityCode: json['security_code'],
+        ladNumOfStepsAboveInitial: json['lad_num_of_steps_above_initial']);
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['lad_stock_name'] = this.ladStockName;
@@ -78,6 +82,7 @@ class CreateLadderRequest implements ApiRequestResponse {
         this.ladCashGainForInitialPurchase;
     data['lad_step_size'] = this.ladStepSize;
     data['security_code'] = this.securityCode;
+    data['lad_num_of_steps_above_intial'] = this.ladNumOfStepsAboveInitial;
     return data;
   }
 }

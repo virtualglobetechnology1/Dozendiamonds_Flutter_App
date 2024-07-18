@@ -243,8 +243,7 @@ class _AddFundsState extends State<AddFunds> {
                     Expanded(
                       flex: 2,
                       child: Text(
-                        amountToInrFormat(
-                            floorToSpecifiedPrecision(value: extraCash)),
+                        amountToInrFormat(extraCash),
                         textAlign: TextAlign.end,
                         style: TextStyle(
                           fontSize: 16,

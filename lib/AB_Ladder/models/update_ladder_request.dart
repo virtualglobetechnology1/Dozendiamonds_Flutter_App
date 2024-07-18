@@ -17,6 +17,7 @@ class UpdateLadderRequest implements ApiRequestResponse {
   String? ladAvailableCash;
   int? ladStocksBoughtAfterInitalPurchase;
   String? ladCashGainForNewStock;
+  int? ladNumOfStepsAboveInitial;
   String? ladCashGainForAllStock;
   String? ladCreatedAt;
   String? ladStepSize;
@@ -58,6 +59,7 @@ class UpdateLadderRequest implements ApiRequestResponse {
       this.updatedAt,
       this.ladCashAllocated,
       this.ladCurrentQuantity,
+      this.ladNumOfStepsAboveInitial,
       this.currentPrice,
       this.ladCashGain,
       this.ladExtraCash});
@@ -93,6 +95,7 @@ class UpdateLadderRequest implements ApiRequestResponse {
     currentPrice = json['current_price'];
     ladCashGain = json['lad_cash_gain'];
     ladExtraCash = json['lad_extra_cash'];
+    ladNumOfStepsAboveInitial = json['lad_num_of_steps_above_intial'];
     return this;
   }
 
@@ -129,6 +132,7 @@ class UpdateLadderRequest implements ApiRequestResponse {
     data['current_price'] = this.currentPrice;
     data['lad_cash_gain'] = this.ladCashGain;
     data['lad_extra_cash'] = this.ladExtraCash;
+    data['lad_num_of_steps_above_intial'] = this.ladNumOfStepsAboveInitial;
     return data;
   }
 }

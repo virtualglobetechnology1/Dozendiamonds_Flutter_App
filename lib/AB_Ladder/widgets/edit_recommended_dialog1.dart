@@ -157,7 +157,8 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     print("pahar 2");
     int tempInitialBuyQty = numOfStepsAbove * buySellQty;
     double tempStepSize =
-        ((double.tryParse(widget.tE) ?? 2 * _firstPurchasePrice) -
+        ((double.tryParse(targetPriceEditingController.text) ??
+                    2 * _firstPurchasePrice) -
                 _firstPurchasePrice) /
             numOfStepsAbove;
     double tempInitialPurchaseCashGain =
@@ -169,6 +170,8 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     print(
         "above $numOfStepsAbove, buy/sell $buySellQty, needed $tempCashNeeded, left $tempCashLeft");
     if (tempCashNeeded > tempCashLeft) {
+      print(
+          "kajoor $tempCashNeeded $tempCashLeft ${double.parse(targetPriceEditingController.text) / _firstPurchasePrice}");
       return numOfStepsAbove - 1;
     } else {
       return floorCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
@@ -180,11 +183,13 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
 
   void calculateAllocatedCashByFlooringBuySellQty(
       {bool updateOriginalValues = false, bool useDefaultBuySellQty = true}) {
-    double k = (double.tryParse(widget.tE) ?? (2 * _firstPurchasePrice)) /
+    double k = (double.tryParse(targetPriceEditingController.text) ??
+            (2 * _firstPurchasePrice)) /
         _firstPurchasePrice;
-
-    double tempInitialBuyQty = (widget.allocatedCash / _firstPurchasePrice) *
-        (((2 * k) - 2) / ((2 * k) - 1));
+    print("target price floor ${targetPriceEditingController.text}");
+    int tempInitialBuyQty = ((widget.allocatedCash / _firstPurchasePrice) *
+            (((2 * k) - 2) / ((2 * k) - 1)))
+        .round();
 
     int buySellQty = (tempInitialBuyQty / 40).floor();
     if (useDefaultBuySellQty) {
@@ -199,13 +204,11 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             buySellQty: buySellQty,
             numOfStepsAbove: 40);
     int initialBuyQty = numberOfStepsAboveInitialBuyPrice * buySellQty;
-    double stepSize = floorToSpecifiedPrecision(
-        value: ((double.tryParse(widget.tE) ?? (2 * _firstPurchasePrice)) -
-                _firstPurchasePrice) /
-            numberOfStepsAboveInitialBuyPrice);
-    targetPriceEditingController.text =
-        (stepSize * numberOfStepsAboveInitialBuyPrice + _firstPurchasePrice)
-            .toStringAsFixed(2);
+    double stepSize = ((double.tryParse(targetPriceEditingController.text) ??
+                (2 * _firstPurchasePrice)) -
+            _firstPurchasePrice) /
+        numberOfStepsAboveInitialBuyPrice;
+
     double numberOfStepsBelowInitialBuyPrice = _firstPurchasePrice / stepSize;
     double stocksToBePurchasedInFuture =
         numberOfStepsBelowInitialBuyPrice * buySellQty;
@@ -218,6 +221,9 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     if (updateOriginalValues) {
       print(
           "(Updated Flooring) cash alloc. $adjustedCashAllocated, buy/sell $buySellQty, step $stepSize, above $numberOfStepsAboveInitialBuyPrice, below $numberOfStepsBelowInitialBuyPrice, initial $initialBuyQty");
+      targetPriceEditingController.text =
+          (stepSize * numberOfStepsAboveInitialBuyPrice + _firstPurchasePrice)
+              .toStringAsFixed(2);
       _noOfStepsAboveInitialPurchasePrice = numberOfStepsAboveInitialBuyPrice;
       _noOfStepsBelowPurchasePrice = numberOfStepsBelowInitialBuyPrice.floor();
       _cashGainAfterInitialPurchase = cashNeeded;
@@ -244,7 +250,8 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         tempInitialBuyQty * _firstPurchasePrice;
     double cashLeft = widget.allocatedCash - tempInitialPurchaseCashGain;
     double tempStepSize =
-        ((double.tryParse(widget.tE) ?? 2 * _firstPurchasePrice) -
+        ((double.tryParse(targetPriceEditingController.text) ??
+                    2 * _firstPurchasePrice) -
                 _firstPurchasePrice) /
             tempNumOfStepsAbove;
 
@@ -264,10 +271,13 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   void calculateAllocatedCashByCeilingBuySellQty(
       {bool updateOriginalValues = false, bool useDefaultBuySellQty = true}) {
     int tempNumberOfStepsAbove = 40;
-    double k = (double.tryParse(widget.tE) ?? (2 * _firstPurchasePrice)) /
+    double k = (double.tryParse(targetPriceEditingController.text) ??
+            (2 * _firstPurchasePrice)) /
         _firstPurchasePrice;
-    double tempInitialBuyQty = (widget.allocatedCash / _firstPurchasePrice) *
-        (((2 * k) - 2) / ((2 * k) - 1));
+    print("target price ceil${_firstPurchasePrice}");
+    int tempInitialBuyQty = ((widget.allocatedCash / _firstPurchasePrice) *
+            (((2 * k) - 2) / ((2 * k) - 1)))
+        .round();
 
     int buySellQty = (tempInitialBuyQty / 40).ceil();
     if (useDefaultBuySellQty) {
@@ -282,13 +292,11 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         avgPurchasePrice: averagePurchasePrice);
 
     int initialBuyQty = tempNumberOfStepsAbove * buySellQty;
-    double stepSize = floorToSpecifiedPrecision(
-        value: ((double.tryParse(widget.tE) ?? (2 * _firstPurchasePrice)) -
-                _firstPurchasePrice) /
-            tempNumberOfStepsAbove);
-    targetPriceEditingController.text =
-        (stepSize * tempNumberOfStepsAbove + _firstPurchasePrice)
-            .toStringAsFixed(2);
+    double stepSize = ((double.tryParse(targetPriceEditingController.text) ??
+                (2 * _firstPurchasePrice)) -
+            _firstPurchasePrice) /
+        tempNumberOfStepsAbove;
+
     double numberOfStepsBelowInitialBuyPrice = (_firstPurchasePrice / stepSize);
     double stocksToBePurchasedInFuture =
         numberOfStepsBelowInitialBuyPrice * buySellQty;
@@ -299,6 +307,9 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     print("(Not updated Ceiling) cash alloc. $adjustedCashAllocated ");
     if (updateOriginalValues) {
       print("(Updated Ceiling) cash alloc. $adjustedCashAllocated ");
+      targetPriceEditingController.text =
+          (stepSize * tempNumberOfStepsAbove + _firstPurchasePrice)
+              .toStringAsFixed(2);
       _noOfStepsAboveInitialPurchasePrice = tempNumberOfStepsAbove;
       _noOfStepsBelowPurchasePrice = numberOfStepsBelowInitialBuyPrice.floor();
       _cashGainAfterInitialPurchase = cashNeeded;
@@ -570,6 +581,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             ladCashGainForInitialPurchase: _initialPurchaseCashGain,
             ladStepSize: _stepSize,
             ladMarketOrder: marketOrder,
+            ladNumOfStepsAboveInitial: _noOfStepsAboveInitialPurchasePrice,
             securityCode: widget.symSecurityCode),
       );
       Navigator.of(context).pop("ladderCreated");
