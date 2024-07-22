@@ -427,6 +427,9 @@ class _LadderTabState extends State<LadderTab> {
       required int stockIndex,
       required int ladderIndex,
       required LadderListModel stockData}) {
+    double tempStepSize =
+        (ladderData.targetPrice - ladderData.initialPurchasePrice) /
+            ladderData.numberOfStepAboveInitialPurchase;
     double lastTradePrice = 0.0;
     lastTradePrice = ladderData.ladLastStepPrice != null
         ? ladderData.ladLastStepPrice!
@@ -435,7 +438,7 @@ class _LadderTabState extends State<LadderTab> {
     double cashNeeded = 0.0;
     double averagePurchasePrice = lastTradePrice / 2;
     double numberOfStepsTillMinimumPriceFromCurrentPrice =
-        (lastTradePrice / ladderData.stepSize);
+        (lastTradePrice / tempStepSize);
     cashNeeded = numberOfStepsTillMinimumPriceFromCurrentPrice *
         ladderData.defaultBuySellQty *
         averagePurchasePrice;

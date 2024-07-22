@@ -20,6 +20,8 @@ class LineChartSample4 extends StatefulWidget {
   final String stockName;
   final int initialBuyQty;
   final int defaultBuySellQty;
+
+  StockHistoricalDataResponse? stockHistoricalData;
   final List<Map<String, Object>> historicalData;
 
   LineChartSample4({
@@ -34,6 +36,7 @@ class LineChartSample4 extends StatefulWidget {
     required this.initialBuyQty,
     required this.defaultBuySellQty,
     required this.firstPurchasePrice,
+    required this.stockHistoricalData,
   }) : super(key: key);
 
   @override
@@ -74,14 +77,14 @@ class _LineChartSample4State extends State<LineChartSample4> {
   final List<Color> _strokeColor = [];
   BuySellProvider? _buySellProvider;
   ApiStateProvider? _apiStateProvider;
-  StockHistoricalDataResponse? _stockHistoricalData;
 
   @override
   void initState() {
     super.initState();
     _buySellProvider = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
-    getHistoricalData();
+    ladderLineValues();
+    // getHistoricalData();
   }
 
   void _updateState() {
@@ -92,7 +95,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
 
   void getHistoricalData() async {
     try {
-      _stockHistoricalData =
+      widget.stockHistoricalData =
           await _buySellProvider!.getHistoricalDataOfStock(widget.stockName);
       ladderLineValues();
 
@@ -195,14 +198,15 @@ class _LineChartSample4State extends State<LineChartSample4> {
   }
 
   void ladderLineValues() {
-    if (_stockHistoricalData != null) {
+    if (widget.stockHistoricalData != null) {
       _historicalData.clear();
       yAxisLabels.clear();
-      for (var i = 0; i < _stockHistoricalData!.totalCount!; i++) {
-        final temp = (_stockHistoricalData!.data![i].close).toString();
+      print("paneer ${widget.stockHistoricalData!.totalCount!}");
+      for (var i = 0; i < widget.stockHistoricalData!.totalCount!; i++) {
+        final temp = (widget.stockHistoricalData!.data![i].close).toString();
         final temp1 = double.parse(temp);
         _historicalData.add(temp1);
-        yAxisLabels[i + 1] = _stockHistoricalData!.data![i].date!;
+        yAxisLabels[i + 1] = widget.stockHistoricalData!.data![i].date!;
       }
 
       final maximumHistoricalValue = _historicalData.reduce(max);
@@ -462,24 +466,12 @@ class _LineChartSample4State extends State<LineChartSample4> {
 
   @override
   Widget build(BuildContext context) {
-    return _loadingHistoricalData
-        ? Center(
-            child: CircularProgressIndicator(),
-          )
-        : !_symbolDataAvailable
-            ? Center(
-                child: Text(
-                  "We're sorry, but the historical data for ${widget.stockName} is currently unavailable.",
-                  style: TextStyle(fontSize: 18),
-                  textAlign: TextAlign.center,
-                ),
-              )
-            : SizedBox(
-                width: 500,
-                height: 200,
-                child: LineChart(
-                  mainData(),
-                ),
-              );
+    return SizedBox(
+      width: 500,
+      height: 200,
+      child: LineChart(
+        mainData(),
+      ),
+    );
   }
 }

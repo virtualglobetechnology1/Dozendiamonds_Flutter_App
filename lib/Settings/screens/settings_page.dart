@@ -208,7 +208,7 @@ class _SettingPageState extends State<SettingPage> {
           children: [
             Text(
               "Trading Options",
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 17),
             ),
             IconButton(
               onPressed: () {

@@ -146,16 +146,24 @@ class _PositionsTabState extends State<PositionsTab> {
 
   Widget positionUI({required Data position, required int index}) {
     double totalCashAllocated = 0;
+    double cashSpentOnStock = 0.0;
+    double avgPurchasePrice = 0.0;
     List<LadderListModel> value = _ladderProvider!.ladders
         .where((e) => e.stockName == position.posStockName)
         .toList();
     for (int i = 0; i < value[0].ladders.length; i++) {
-      totalCashAllocated +=
-          double.tryParse(value[0].ladders[i].ladCashAvailable ?? "0.0") ?? 0.0;
+      if (value[0].ladders[i].status == FilterOption.active) {
+        totalCashAllocated += value[0].ladders[i].ladMaxPurchaseCashGain;
+        cashSpentOnStock +=
+            double.tryParse(value[0].ladders[i].ladCashGain ?? "0.0") ?? 0.0;
+      }
     }
-    totalCashAllocated += double.tryParse(position.totalCost ?? "0.0") ?? 0.0;
     int newIndex = index + 1;
-    double? totalPL = double.parse(position.posTtlPL ?? "0.0");
+    avgPurchasePrice = cashSpentOnStock / (position.posTotalBuyQty ?? 1);
+    double? realizedProfit = double.parse(position.posTtlPL ?? "0.0");
+    double? unrealizedProfit = (position.posTotalBuyQty ?? 0) *
+            (double.tryParse(position.currentPrice ?? "0.0") ?? 0.0) +
+        cashSpentOnStock;
     if (_tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
         _tradeMainProvider!.selectedTickerForSimulation ==
             position.posStockName) {
@@ -205,7 +213,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           height: 5,
                         ),
                         Text(
-                          "Quantity: ${position.posTotalBuyQty} UNITS",
+                          "Quantity: ${position.posTotalBuyQty} Units",
                           style: const TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -216,15 +224,41 @@ class _PositionsTabState extends State<PositionsTab> {
                           text: TextSpan(
                             children: [
                               TextSpan(
-                                text: "Total P&L:",
+                                text: "Unrealized profit:",
                               ),
                               TextSpan(
-                                text: " ${numToCurrency(totalPL)}",
+                                text: " ${numToCurrency(unrealizedProfit)}",
                                 style: TextStyle(
                                   fontSize: 16,
-                                  color: totalPL == 0
+                                  color: unrealizedProfit == 0
                                       ? Colors.white
-                                      : totalPL > 0
+                                      : unrealizedProfit > 0
+                                          ? Colors.green
+                                          : Colors.red,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                              ),
+                            ],
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: Colors.white,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ),
+                        RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text: "Realized profit:",
+                              ),
+                              TextSpan(
+                                text: " ${numToCurrency(realizedProfit)}",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: unrealizedProfit == 0
+                                      ? Colors.white
+                                      : unrealizedProfit > 0
                                           ? Colors.green
                                           : Colors.red,
                                   fontWeight: FontWeight.normal,
@@ -239,7 +273,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Average purchase price: ${position.averagePurchaseCost}",
+                          "Average purchase price: ${numToCurrency(-avgPurchasePrice)}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -247,7 +281,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Cash spent: ${position.totalCost}",
+                          "Cash spent: ${numToCurrency(-cashSpentOnStock)}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -255,7 +289,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Cash allocated: ${totalCashAllocated.toStringAsFixed(2)}",
+                          "Cash allocated: ${numToCurrency(totalCashAllocated)}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,

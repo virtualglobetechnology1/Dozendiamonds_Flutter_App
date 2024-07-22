@@ -97,6 +97,8 @@ class LadderProvider extends ChangeNotifier {
               ladders.add(Ladder(
                 initialPurchasePrice:
                     double.tryParse(j.initialPurchasePrice ?? "0.0") ?? 0.0,
+                numberOfStepAboveInitialPurchase:
+                    j.ladNumOfStepsAboveInitial ?? 0,
                 ladCostForAllStock:
                     double.tryParse(j.ladCashGainForAllStock ?? "0.0") ?? 0.0,
                 ladCashGainForNewStock:

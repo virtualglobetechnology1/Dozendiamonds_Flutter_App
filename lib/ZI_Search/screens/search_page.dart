@@ -802,25 +802,19 @@ class _SearchPageState extends State<SearchPage> {
                                     ),
                                   ),
                                   const SizedBox(width: 20),
+                                  Text(
+                                    _socketProvider!
+                                        .stockList[index].symSecurityId,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
                                   Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          _socketProvider!
-                                              .stockList[index].symSecurityId,
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 18,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 5),
-                                        Text(
-                                          _socketProvider!
-                                              .stockList[index].symIssuerName,
-                                        ),
-                                      ],
+                                    child: Text(
+                                      _socketProvider!
+                                          .stockList[index].symIssuerName,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
                                 ],
@@ -850,6 +844,7 @@ class _SearchPageState extends State<SearchPage> {
                       itemCount: _socketProvider!.stockList.length,
                       separatorBuilder: (context, index) => const Divider(
                         color: Colors.white24,
+                        height: 0,
                       ),
                     ),
             ),

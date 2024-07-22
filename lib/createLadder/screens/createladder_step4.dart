@@ -363,7 +363,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
             });
           }
         },
-        child: Text("Create ladder"));
+        child: Text("Show ladder"));
   }
 
   @override

@@ -17,6 +17,7 @@ class Ladder {
   double currentPrice;
   double targetPrice;
   double minimumPrice;
+  int numberOfStepAboveInitialPurchase;
   int iBq;
   double initialPurchasePrice;
   int stockBoughtAfterInitialPurchase;
@@ -50,6 +51,7 @@ class Ladder {
       required this.targetPrice,
       required this.minimumPrice,
       required this.title,
+      required this.numberOfStepAboveInitialPurchase,
       this.trailingcolor = Colors.white,
       required this.status,
       required this.marketOrder,
