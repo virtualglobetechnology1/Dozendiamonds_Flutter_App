@@ -1,6 +1,6 @@
 import 'package:dozen_diamond/AB_Ladder/constants/ladder_data.dart';
+import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_response.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
-import 'package:dozen_diamond/global/functions/helper.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 
@@ -16,6 +16,7 @@ import '../models/delete_ladder_request.dart';
 import '../../AB_ladder/models/ladder_list_model.dart';
 import '../../AB_ladder/widgets/line_chart_sample4.dart';
 import '../../AB_ladder/widgets/stockladder1.dart';
+
 import '../models/toggle_laddder_activation_status_request.dart';
 import '../models/update_ladder_request.dart';
 import '../models/update_ladder_response.dart';
@@ -83,6 +84,11 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   final maxPurchaseCashGainEditingContoller = TextEditingController();
   final initialPurchasePriceController = TextEditingController();
   final defaultBuySellQtyController = TextEditingController();
+  StockHistoricalDataResponse? _stockHistoricalData;
+
+  bool _loadingHistoricalData = true;
+  bool _symbolDataAvailable = true;
+  BuySellProvider? _buySellProvider;
   bool? marketOrder;
   bool optimizeSTM = true;
   var defaultBuySellQty = 0;
@@ -120,6 +126,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   void initState() {
     super.initState();
     _apiStateProvider = Provider.of(context, listen: false);
+    _buySellProvider = Provider.of(context, listen: false);
     assignInitialValuesToVariables();
   }
 
@@ -1247,27 +1254,44 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   }
 
   Widget graphicalModeBuySellChart() {
+    if (_stockHistoricalData == null) {
+      getHistoricalData();
+    }
     return Visibility(
       visible: _isVisible,
-      child: Container(
-        margin: const EdgeInsets.only(right: 13),
-        height: MediaQuery.of(context).size.height * 0.35,
-        child: Theme(
-          data: ThemeData.dark(),
-          child: LineChartSample4(
-            ladderLineValuesAboveCp: _ladderLinesValueAboveCP,
-            ladderLineValuesBelowCp: _ladderLinesValueBelowCP,
-            currentStepSize: _currentStepSize.currentStepSize,
-            stockName: widget.stockName,
-            firstPurchasePrice: _firstPurchasePrice,
-            currentStockPrice: double.tryParse(widget.currentStockPrice) ?? 0.0,
-            historicalData: historicalValues,
-            stepSize: widget.stepSize ?? 0.0,
-            defaultBuySellQty: defaultBuySellQty,
-            initialBuyQty: _initialBuyQty,
-          ),
-        ),
-      ),
+      child: _loadingHistoricalData
+          ? Center(
+              child: CircularProgressIndicator(),
+            )
+          : !_symbolDataAvailable
+              ? Center(
+                  child: Text(
+                    "We're sorry, but the historical data for ${widget.stockName} is currently unavailable.",
+                    style: TextStyle(fontSize: 18),
+                    textAlign: TextAlign.center,
+                  ),
+                )
+              : Container(
+                  margin: const EdgeInsets.only(right: 13),
+                  height: MediaQuery.of(context).size.height * 0.35,
+                  child: Theme(
+                    data: ThemeData.dark(),
+                    child: LineChartSample4(
+                      ladderLineValuesAboveCp: _ladderLinesValueAboveCP,
+                      stockHistoricalData: _stockHistoricalData,
+                      ladderLineValuesBelowCp: _ladderLinesValueBelowCP,
+                      currentStepSize: _currentStepSize.currentStepSize,
+                      stockName: widget.stockName,
+                      firstPurchasePrice: _firstPurchasePrice,
+                      currentStockPrice:
+                          double.tryParse(widget.currentStockPrice) ?? 0.0,
+                      historicalData: historicalValues,
+                      stepSize: widget.stepSize ?? 0.0,
+                      defaultBuySellQty: defaultBuySellQty,
+                      initialBuyQty: _initialBuyQty,
+                    ),
+                  ),
+                ),
     );
   }
 
@@ -1794,6 +1818,33 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       ),
       costPerAllStocks(stateProvider),
     ];
+  }
+
+  void getHistoricalData() async {
+    try {
+      _stockHistoricalData =
+          await _buySellProvider!.getHistoricalDataOfStock(widget.stockName);
+      _loadingHistoricalData = false;
+      _symbolDataAvailable = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Provider.of<BuySellProvider>(context, listen: false).updateState();
+      });
+      _updateState();
+    } on HttpApiException catch (err) {
+      if (err.errorCode == 404 &&
+          err.errorTitle == "The symbol name is not found.") {
+        _loadingHistoricalData = false;
+        _symbolDataAvailable = false;
+        _updateState();
+      } else {
+        restApiErrorDialog(
+          context,
+          error: err,
+          errorAction: ErrorAction.closeDialog,
+          apiState: _apiStateProvider!,
+        );
+      }
+    }
   }
 
   @override

@@ -207,7 +207,7 @@ class _SettingPageState extends State<SettingPage> {
           children: [
             Text(
               "Trading Options",
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 17),
             ),
             IconButton(
               onPressed: () {
@@ -250,16 +250,16 @@ class _SettingPageState extends State<SettingPage> {
                         ),
                       ),
                     ),
-                    displaySettings(themeChanger),
-                    SizedBox(
-                      height: 20,
-                    ),
+                    // displaySettings(themeChanger),
+                    // SizedBox(
+                    //   height: 20,
+                    // ),
                     displaySettings(tradingOptions),
                     // mainContent(),
                     SizedBox(
                       height: 30,
                     ),
-                    displaySettings(multipleLadder),
+                    // displaySettings(multipleLadder),
                   ],
                 ),
               ),

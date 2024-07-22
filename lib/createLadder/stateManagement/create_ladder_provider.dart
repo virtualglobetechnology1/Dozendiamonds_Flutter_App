@@ -552,14 +552,12 @@ class CreateLadderProvider extends ChangeNotifier {
     socket = Provider.of<StockPriceListener>(context, listen: false).socket!;
     tickListener = (socketData) {
       int parsedId = int.parse(jsonDecode(socketData['sym_security_code']));
-      print("pmaee");
       if (parsedId == stockSubscribedId) {
         updateSubscribedStockPrice = amountToInrFormatCLP(
             int.parse(socketData['stock_current_price']) / 100,
             decimalDigit: 2);
       }
       for (int i = 0; i < _stockAndLadderList.length; i++) {
-        print("pmaee");
         if (_stockAndLadderList[i].symSecurityCode == parsedId) {
           _stockAndLadderList[i].clpInitialPurchasePrice!.text =
               amountToInrFormatCLP(

@@ -99,6 +99,11 @@ class _AddFundsState extends State<AddFunds> {
       for (int j = 0; j < _ladderProvider!.ladders[i].ladders.length; j++) {
         if (_ladderProvider!.ladders[i].ladders[j].status ==
             FilterOption.active) {
+          double tempStepSize = (_ladderProvider!
+                      .ladders[i].ladders[j].targetPrice -
+                  _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice) /
+              _ladderProvider!
+                  .ladders[i].ladders[j].numberOfStepAboveInitialPurchase;
           double lastTradePrice = 0.0;
           lastTradePrice =
               _ladderProvider!.ladders[i].ladders[j].ladLastStepPrice != null
@@ -108,8 +113,7 @@ class _AddFundsState extends State<AddFunds> {
           double cashNeeded = 0.0;
           double averagePurchasePrice = lastTradePrice / 2;
           double numberOfStepsTillMinimumPriceFromCurrentPrice =
-              (lastTradePrice /
-                  _ladderProvider!.ladders[i].ladders[j].stepSize);
+              (lastTradePrice / tempStepSize);
           cashNeeded = numberOfStepsTillMinimumPriceFromCurrentPrice *
               _ladderProvider!.ladders[i].ladders[j].defaultBuySellQty *
               averagePurchasePrice;

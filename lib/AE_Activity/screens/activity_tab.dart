@@ -248,7 +248,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       height: 5,
                     ),
                     Text(
-                      "$index Following Ladder Executed".trim(),
+                      "Buy trade executed".trim(),
                       style: const TextStyle(
                         fontSize: 16,
                         // // color: Colors.white,

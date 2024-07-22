@@ -1,9 +1,12 @@
+import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
+import '../../AB_Ladder/models/ladder_list_model.dart';
+import '../../global/functions/helper.dart';
 import '../../global/services/num_formatting.dart';
 import '../../global/widgets/error_dialog.dart';
 import '../models/get_account_details_response.dart';
@@ -26,12 +29,14 @@ class CustomHomeAppBarWithProvider extends StatefulWidget {
 class _CustomHomeAppBarWithProviderState
     extends State<CustomHomeAppBarWithProvider> {
   CustomHomeAppBarProvider? _stateProvider;
+  LadderProvider? _ladderProvider;
   ApiStateProvider? _apiStateProvider;
   @override
   void initState() {
     super.initState();
     _stateProvider = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
+    _ladderProvider = Provider.of(context, listen: false);
     callInitialApi();
   }
 
@@ -157,6 +162,62 @@ class _CustomHomeAppBarWithProviderState
   Widget build(BuildContext context) {
     return Consumer<CustomHomeAppBarProvider>(
       builder: (context, value, child) {
+        double unallocatedCash = double.tryParse(
+                value.getUserAccountDetails!.data!.userAccntDeposite ??
+                    "0.0") ??
+            0.0;
+        double extraCash = 0;
+        double totalCashNeededByActiveLadders = 0.0;
+        for (int i = 0; i < _ladderProvider!.ladders.length; i++) {
+          for (int j = 0; j < _ladderProvider!.ladders[i].ladders.length; j++) {
+            if (_ladderProvider!.ladders[i].ladders[j].status ==
+                FilterOption.active) {
+              double tempStepSize =
+                  (_ladderProvider!.ladders[i].ladders[j].targetPrice -
+                          _ladderProvider!
+                              .ladders[i].ladders[j].initialPurchasePrice) /
+                      _ladderProvider!.ladders[i].ladders[j]
+                          .numberOfStepAboveInitialPurchase;
+              double lastTradePrice = 0.0;
+              lastTradePrice = _ladderProvider!
+                          .ladders[i].ladders[j].ladLastStepPrice !=
+                      null
+                  ? _ladderProvider!.ladders[i].ladders[j].ladLastStepPrice!
+                  : _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice;
+
+              double cashNeeded = 0.0;
+              double averagePurchasePrice = lastTradePrice / 2;
+              double numberOfStepsTillMinimumPriceFromCurrentPrice =
+                  (lastTradePrice / tempStepSize);
+              cashNeeded = numberOfStepsTillMinimumPriceFromCurrentPrice *
+                  _ladderProvider!.ladders[i].ladders[j].defaultBuySellQty *
+                  averagePurchasePrice;
+              if (_ladderProvider!.ladders[i].ladders[j].ladCurrentQuantiy ==
+                  0) {
+                cashNeeded += _ladderProvider!.ladders[i].ladders[j].iBq *
+                    _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice;
+              }
+              totalCashNeededByActiveLadders += cashNeeded;
+              double cashLeft = _ladderProvider!
+                      .ladders[i].ladders[j].ladMaxPurchaseCashGain +
+                  (double.tryParse(
+                          _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
+                              "0.0") ??
+                      0.0);
+              extraCash += _ladderProvider!
+                      .ladders[i].ladders[j].ladMaxPurchaseCashGain +
+                  (double.tryParse(
+                          _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
+                              "0.0") ??
+                      0.0) -
+                  floorToSpecifiedPrecision(value: cashNeeded);
+              print(
+                  "paneer ${_ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain} ${(double.tryParse(_ladderProvider!.ladders[i].ladders[j].ladCashGain ?? "0.0") ?? 0.0)} ${floorToSpecifiedPrecision(value: cashNeeded)},,,,${extraCash}");
+              unallocatedCash -=
+                  _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain;
+            }
+          }
+        }
         GetUserAccountDetailsResponse? getUserAccountDetails =
             value.getUserAccountDetails;
 
@@ -192,7 +253,7 @@ class _CustomHomeAppBarWithProviderState
                 _rowElement("NAV",
                     getUserAccountDetails?.data?.usrAccuntNva ?? "0.0", true),
                 _rowElement(
-                    "Unrealized P/L",
+                    "Unrealized Profit",
                     getUserAccountDetails?.data?.usrAccuntUnrealizedPOrL ?? "",
                     true),
                 _rowElement("Balance",
@@ -200,12 +261,9 @@ class _CustomHomeAppBarWithProviderState
                     // "${double.parse("50249.00") - double.parse("-1282.50")}"
                     ),
                 _rowElement(
-                    "Cash Available",
-                    getUserAccountDetails?.data?.usrAccuntCashAvailable ??
-                        "0.0",
-                    true),
+                    "Cash Available", unallocatedCash.toStringAsFixed(2), true),
                 _rowElement(
-                    "Realized P/L",
+                    "Realized Profit",
                     getUserAccountDetails?.data?.usrAccuntRealizedPOrL ?? "0.0",
                     true),
                 _rowElement(

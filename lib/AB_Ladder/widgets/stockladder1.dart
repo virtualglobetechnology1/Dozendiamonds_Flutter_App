@@ -52,8 +52,6 @@ class _StockLadder1State extends State<StockLadder1> {
   @override
   void initState() {
     super.initState();
-    print(
-        "above ${widget.noOfStepsAbovePurchasePrice} , below ${widget.noOfStepsBelowPurchasePrice}");
     widget.updateScrollToCpCellFunction(scrollToCurrentPriceCell);
     WidgetsBinding.instance
         .addPostFrameCallback((_) => scrollToCurrentPriceCell());

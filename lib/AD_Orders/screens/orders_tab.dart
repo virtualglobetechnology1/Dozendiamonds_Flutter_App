@@ -299,7 +299,7 @@ class _OrdersTabState extends State<OrdersTab> {
                               )
                             else
                               Text(
-                                "Order return: ${orderData.opoCashGainAfterOrder}\nProfit after order: N/A\nTicket# : ${orderData.opoSellTicketNum}",
+                                "Order return: ${orderData.opoCashGainAfterOrder}\nRealized profit: N/A\nUnrealized profit: N/A\nTicket# : ${orderData.opoSellTicketNum}",
                                 style: TextStyle(
                                   fontSize: 16,
                                 ),
