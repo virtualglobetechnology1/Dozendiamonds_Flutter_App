@@ -52079,7 +52079,7 @@ r.i(0,"lad_cash_gain_for_all_stock",s.as)
 r.i(0,"lad_cash_gain_for_initial_purchase",s.at)
 r.i(0,"lad_step_size",s.ax)
 r.i(0,"security_code",s.ay)
-r.i(0,"lad_num_of_steps_above_intial",s.ch)
+r.i(0,"lad_num_of_steps_above_initial",s.ch)
 return r}}
 A.QF.prototype={
 C(){var s,r=new A.au(t.Z)
@@ -52149,7 +52149,7 @@ q.i(0,"lad_current_quantity",r)
 q.i(0,"current_price",r)
 q.i(0,"lad_cash_gain",r)
 q.i(0,"lad_extra_cash",r)
-q.i(0,"lad_num_of_steps_above_intial",r)
+q.i(0,"lad_num_of_steps_above_initial",r)
 return q}}
 A.YQ.prototype={
 C(){var s=A.z(t.N,t.z)
