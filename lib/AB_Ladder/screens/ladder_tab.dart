@@ -442,6 +442,8 @@ class _LadderTabState extends State<LadderTab> {
     cashNeeded = numberOfStepsTillMinimumPriceFromCurrentPrice *
         ladderData.defaultBuySellQty *
         averagePurchasePrice;
+    print(
+        "last trade price $lastTradePrice, average purchase price $averagePurchasePrice, num of step $numberOfStepsTillMinimumPriceFromCurrentPrice");
     if (ladderData.ladCurrentQuantiy == 0) {
       cashNeeded += ladderData.iBq * ladderData.initialPurchasePrice;
     }
@@ -918,7 +920,7 @@ class _LadderTabState extends State<LadderTab> {
             ? Center(
                 child: const CircularProgressIndicator(),
               )
-            : state.ladders.isEmpty
+            : state.stockLadders.isEmpty
                 ? Center(
                     child: Text(
                       "No ladders",
@@ -928,12 +930,12 @@ class _LadderTabState extends State<LadderTab> {
                 : ListView.builder(
                     itemBuilder: (context, index) {
                       return ladderListUi(
-                          stockLadderData: state.ladders[index],
+                          stockLadderData: state.stockLadders[index],
                           value: value,
                           ladderState: state,
                           stockIndex: index);
                     },
-                    itemCount: state.ladders.length,
+                    itemCount: state.stockLadders.length,
                   );
       });
     });

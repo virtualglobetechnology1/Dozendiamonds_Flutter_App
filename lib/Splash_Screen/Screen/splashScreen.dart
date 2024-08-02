@@ -67,6 +67,7 @@ class _SplashScreenState extends State<SplashScreen> {
         await _fundsProvider!.getAccountDetail();
         await _customHomeAppBarProvider!.fetchUserAccountDetails();
         await _customHomeAppBarProvider!.getAppPackageInfo();
+
         await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
         await _tradeMainProvider!.initialGetLadderData();
         await _ladderProvider!.fetchAllLadder();
@@ -75,6 +76,7 @@ class _SplashScreenState extends State<SplashScreen> {
         await _orderProvider!.fetchOrders();
         await _positionProvider!.fetchPositions();
         await _activityProvider!.fetchActivities();
+        _customHomeAppBarProvider!.getFieldVisibilityOfAccountInfoBar();
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(

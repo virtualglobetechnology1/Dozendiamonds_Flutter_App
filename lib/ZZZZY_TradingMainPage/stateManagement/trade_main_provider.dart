@@ -150,7 +150,9 @@ class TradeMainProvider extends ChangeNotifier {
         i = activeLadderTickers.indexOf(_selectedTickerForSimulation);
         _selectedTickerForSimulation = activeLadderTickers[i == -1 ? 0 : i];
         if (_activeLadderTickers.length == 2 &&
-            Provider.of<LadderProvider>(ctx, listen: false).ladders.length ==
+            Provider.of<LadderProvider>(ctx, listen: false)
+                    .stockLadders
+                    .length ==
                 1) {
           _selectedTickerForSimulation = activeLadderTickers[1];
         }

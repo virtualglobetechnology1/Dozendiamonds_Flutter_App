@@ -1,6 +1,8 @@
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
+import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
@@ -540,56 +542,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   }
 
   Widget unallocatedCashAvailableForLadder() {
-    double unallocatedCash = double.tryParse(
-            _fundsProvider!.accountDetails!.data!.totalCashDeposite ?? "0.0") ??
-        0.0;
-    double extraCash = 0;
-    double totalCashNeededByActiveLadders = 0.0;
-    for (int i = 0; i < _ladderProvider!.ladders.length; i++) {
-      for (int j = 0; j < _ladderProvider!.ladders[i].ladders.length; j++) {
-        if (_ladderProvider!.ladders[i].ladders[j].status ==
-            FilterOption.active) {
-          double tempStepSize = (_ladderProvider!
-                      .ladders[i].ladders[j].targetPrice -
-                  _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice) /
-              _ladderProvider!
-                  .ladders[i].ladders[j].numberOfStepAboveInitialPurchase;
-          double lastTradePrice = 0.0;
-          lastTradePrice =
-              _ladderProvider!.ladders[i].ladders[j].ladLastStepPrice != null
-                  ? _ladderProvider!.ladders[i].ladders[j].ladLastStepPrice!
-                  : _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice;
-
-          double cashNeeded = 0.0;
-          double averagePurchasePrice = lastTradePrice / 2;
-          double numberOfStepsTillMinimumPriceFromCurrentPrice =
-              (lastTradePrice / tempStepSize);
-          cashNeeded = numberOfStepsTillMinimumPriceFromCurrentPrice *
-              _ladderProvider!.ladders[i].ladders[j].defaultBuySellQty *
-              averagePurchasePrice;
-          if (_ladderProvider!.ladders[i].ladders[j].ladCurrentQuantiy == 0) {
-            cashNeeded += _ladderProvider!.ladders[i].ladders[j].iBq *
-                _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice;
-          }
-          totalCashNeededByActiveLadders += cashNeeded;
-          double cashLeft =
-              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain +
-                  (double.tryParse(
-                          _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
-                              "0.0") ??
-                      0.0);
-          extraCash +=
-              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain +
-                  (double.tryParse(
-                          _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
-                              "0.0") ??
-                      0.0) -
-                  floorToSpecifiedPrecision(value: cashNeeded);
-          unallocatedCash -=
-              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain;
-        }
-      }
-    }
+    PortfolioCasDetails portfolioCasDetails = _fundsProvider!
+        .calculatePortfolioCashDetails(Provider.of<LadderProvider>(context),
+            Provider.of<CustomHomeAppBarProvider>(context));
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -597,82 +552,36 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           child: Container(
               alignment: Alignment.centerLeft,
               margin: EdgeInsets.only(left: 15),
-              child: Text("Unallocated cash available for ladders: ")),
+              child: Text("Unallocated cash left for trading: ")),
         ),
         Expanded(
           child: Container(
               alignment: Alignment.centerRight,
               margin: EdgeInsets.only(right: 15),
-              child: Text(amountToInrFormat(unallocatedCash))),
+              child: Text(amountToInrFormat(
+                  portfolioCasDetails.unallocatedCashLeftForTrading))),
         ),
       ],
     );
   }
 
   Widget extraCashAvailableForLadder() {
-    double unallocatedCash = double.tryParse(
-            _fundsProvider!.accountDetails!.data!.totalCashDeposite ?? "0.0") ??
-        0.0;
-    double extraCash = 0;
-    double totalCashNeededByActiveLadders = 0.0;
-    for (int i = 0; i < _ladderProvider!.ladders.length; i++) {
-      for (int j = 0; j < _ladderProvider!.ladders[i].ladders.length; j++) {
-        if (_ladderProvider!.ladders[i].ladders[j].status ==
-            FilterOption.active) {
-          double tempStepSize = (_ladderProvider!
-                      .ladders[i].ladders[j].targetPrice -
-                  _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice) /
-              _ladderProvider!
-                  .ladders[i].ladders[j].numberOfStepAboveInitialPurchase;
-          double lastTradePrice = 0.0;
-          lastTradePrice =
-              _ladderProvider!.ladders[i].ladders[j].ladLastStepPrice != null
-                  ? _ladderProvider!.ladders[i].ladders[j].ladLastStepPrice!
-                  : _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice;
-
-          double cashNeeded = 0.0;
-          double averagePurchasePrice = lastTradePrice / 2;
-          double numberOfStepsTillMinimumPriceFromCurrentPrice =
-              (lastTradePrice / tempStepSize);
-          cashNeeded = numberOfStepsTillMinimumPriceFromCurrentPrice *
-              _ladderProvider!.ladders[i].ladders[j].defaultBuySellQty *
-              averagePurchasePrice;
-          if (_ladderProvider!.ladders[i].ladders[j].ladCurrentQuantiy == 0) {
-            cashNeeded += _ladderProvider!.ladders[i].ladders[j].iBq *
-                _ladderProvider!.ladders[i].ladders[j].initialPurchasePrice;
-          }
-          totalCashNeededByActiveLadders += cashNeeded;
-          double cashLeft =
-              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain +
-                  (double.tryParse(
-                          _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
-                              "0.0") ??
-                      0.0);
-          extraCash +=
-              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain +
-                  (double.tryParse(
-                          _ladderProvider!.ladders[i].ladders[j].ladCashGain ??
-                              "0.0") ??
-                      0.0) -
-                  floorToSpecifiedPrecision(value: cashNeeded);
-          unallocatedCash -=
-              _ladderProvider!.ladders[i].ladders[j].ladMaxPurchaseCashGain;
-        }
-      }
-    }
-
+    PortfolioCasDetails portfolioCasDetails = _fundsProvider!
+        .calculatePortfolioCashDetails(Provider.of<LadderProvider>(context),
+            Provider.of<CustomHomeAppBarProvider>(context));
     return Row(
       children: [
         Expanded(
             child: Container(
                 alignment: Alignment.centerLeft,
                 margin: EdgeInsets.only(left: 15),
-                child: Text("Extra cash available for ladders: "))),
+                child: Text("Extra cash generated/left: "))),
         Expanded(
             child: Container(
                 alignment: Alignment.centerRight,
                 margin: EdgeInsets.only(right: 15),
-                child: Text(amountToInrFormat(extraCash)))),
+                child: Text(
+                    "${amountToInrFormat(portfolioCasDetails.extraCashLeft)}/${amountToInrFormat(portfolioCasDetails.extraCashLeft)}"))),
       ],
     );
   }
@@ -704,8 +613,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   height: 7,
                 ),
                 extraCashAvailableForLadder(),
-                stockListing(),
-                selectLadderParameterBtn()
+                Expanded(flex: 4, child: stockListing()),
+                Expanded(child: selectLadderParameterBtn())
               ],
             ),
             CustomHomeAppBarWithProvider(backButton: true),

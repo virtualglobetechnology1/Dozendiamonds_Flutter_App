@@ -388,7 +388,7 @@ class _TradesTabState extends State<TradesTab> {
                             top: 10,
                           ),
                           child: Text(
-                            "LONG@ ${numToCurrency(double.parse(tradeData.tradeExePrice ?? "0.0"))}",
+                            "Long@ ${numToCurrency(double.parse(tradeData.tradeExePrice ?? "0.0"))}",
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.normal,
