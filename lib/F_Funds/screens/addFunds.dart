@@ -171,6 +171,52 @@ class _AddFundsState extends State<AddFunds> {
                             value:
                                 Provider.of<CustomHomeAppBarProvider>(context)
                                     .accountInfoBarFieldVisibility
+                                    .showCashLeftInActiveLadders,
+                            onChanged: (bool? checked) {
+                              _customHomeAppBarProvider!
+                                  .accountInfoBarFieldVisibility
+                                  .showCashLeftInActiveLadders = checked!;
+                              _customHomeAppBarProvider!
+                                  .updateAccountInfoBarFieldVisibility(
+                                      _customHomeAppBarProvider!
+                                          .accountInfoBarFieldVisibility);
+                            },
+                            fillColor: MaterialStateColor.resolveWith(
+                                (states) => Colors.blue)),
+                        Expanded(
+                          child: const Text(
+                            "(b)Cash left in active ladders",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            amountToInrFormat(
+                                portfolioCasDetails.cashLeftInActiveLadders),
+                            textAlign: TextAlign.end,
+                            style: TextStyle(
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          width: 15,
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox(
+                          width: 15,
+                        ),
+                        Checkbox(
+                            value:
+                                Provider.of<CustomHomeAppBarProvider>(context)
+                                    .accountInfoBarFieldVisibility
                                     .showCashNeededForActiveLadders,
                             onChanged: (bool? checked) {
                               _customHomeAppBarProvider!
