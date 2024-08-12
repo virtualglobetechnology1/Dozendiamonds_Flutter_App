@@ -75,6 +75,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
   BuySellProvider? _buySellProvider;
   ApiStateProvider? _apiStateProvider;
   StockHistoricalDataResponse? _stockHistoricalData;
+  LineChartData? _lineChartData;
 
   @override
   void initState() {
@@ -180,11 +181,6 @@ class _LineChartSample4State extends State<LineChartSample4> {
       color: Colors.transparent,
       dotData: FlDotData(
         show: true,
-        // getDotPainter: (spot, percent, barData, index) => FlDotCirclePainter(
-        //     strokeWidth: index == 0 ? 3 : 2,
-        //     strokeColor: _strokeColor[index],
-        //     radius: index == 0 ? 5.0 : 3.5,
-        //     color: _dotColors[index])
         getDotPainter: (spot, percent, barData, index) {
           return FlDotCrossPainter(
               color: _dotColors[index], size: index == 0 ? 5.0 : 3.5);
@@ -206,7 +202,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
       }
 
       final maximumHistoricalValue = _historicalData.reduce(max);
-      final manimumHistoricalValue = _historicalData.reduce(min);
+      final minimumHistoricalValue = _historicalData.reduce(min);
 
       for (var i in widget.ladderLineValuesAboveCp) {
         if (i <= maximumHistoricalValue) {
@@ -214,7 +210,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
         }
       }
       for (var i in widget.ladderLineValuesBelowCp) {
-        if (i >= manimumHistoricalValue) {
+        if (i >= minimumHistoricalValue) {
           _ladderLinesValue.add(i);
         }
       }
@@ -226,8 +222,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
       // for (var i in _ladderLinesValue) {
       // }
     }
-    _loadingHistoricalData = false;
-    _updateState();
+    _lineChartData = mainData();
   }
 
   LineChartData mainData() {
@@ -321,7 +316,6 @@ class _LineChartSample4State extends State<LineChartSample4> {
             FlSpot(i.toDouble() + 1, _historicalData[i])
         ],
       ),
-      // _lineChartBarData(widget.currentStockPrice, isCurrentValue: true),
       for (var i = 0; i < _ladderLinesValue.length; i++)
         if (_ladderLinesValue[i] != widget.currentStockPrice) ...[
           _lineChartBarData(_ladderLinesValue[i]),
@@ -330,6 +324,8 @@ class _LineChartSample4State extends State<LineChartSample4> {
         flSpotsCurrentStockPrice,
       ),
     ];
+    _loadingHistoricalData = false;
+    _updateState();
     return LineChartData(
       minY: _minYValue,
       maxY: _maxYValue,
@@ -480,7 +476,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
                 width: 500,
                 height: 200,
                 child: LineChart(
-                  mainData(),
+                  _lineChartData!,
                 ),
               );
   }

@@ -77,6 +77,7 @@ class EditRecommendedDialog extends StatefulWidget {
 class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   final CurrentStepSize _currentStepSize = CurrentStepSize();
   ApiStateProvider? _apiStateProvider;
+  BuySellProvider? _buySellProvider;
   var graphicalModeEnable = false;
   final iBQTEditingContoller = TextEditingController();
   final minimumPriceEditingContoller = TextEditingController();
@@ -122,6 +123,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   void initState() {
     super.initState();
     _apiStateProvider = Provider.of(context, listen: false);
+    _buySellProvider = Provider.of(context, listen: false);
     assignInitialValuesToVariables();
   }
 
@@ -150,6 +152,12 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         widget.setDefaultBuySellQty ?? (_initialBuyQty / 40).floor();
     defaultBuySellQtyController.text = defaultBuySellQty.toString();
     _updateLadder(useDefaultBuySellQty: false);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _buySellProvider!.clearHistoricalData();
   }
 
   int floorCheckNumberOfStepsRequireToUtilizeMaxCashLeft(

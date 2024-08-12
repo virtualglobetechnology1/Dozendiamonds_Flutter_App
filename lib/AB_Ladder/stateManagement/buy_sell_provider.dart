@@ -31,11 +31,15 @@ class BuySellProvider with ChangeNotifier {
     return yearsDifference * 12 + monthsDifference;
   }
 
+  void clearHistoricalData() {
+    _stocksHistoricalOneMinuteData.clear();
+  }
+
   Future<void> fetchOneMinuteHistoricalData({required String stockName}) async {
     try {
       String exchange = "NSE";
       int monthsFromJan2023 =
-          calculateMonthsPassed(DateTime(2023, 1, 1), DateTime.now());
+          calculateMonthsPassed(DateTime(2023, 10, 1), DateTime.now());
       StockHistoricalDataResponse? historicalData = await LadderRestApiService()
           .getStockHistoricalData(StockHistoricalDataRequest(
               symbolName: stockName,
