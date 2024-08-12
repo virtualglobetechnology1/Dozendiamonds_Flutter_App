@@ -148,7 +148,7 @@ class _PositionsTabState extends State<PositionsTab> {
     double totalCashAllocated = 0;
     double cashSpentOnStock = 0.0;
     double avgPurchasePrice = 0.0;
-    List<LadderListModel> value = _ladderProvider!.ladders
+    List<LadderListModel> value = _ladderProvider!.stockLadders
         .where((e) => e.stockName == position.posStockName)
         .toList();
     for (int i = 0; i < value[0].ladders.length; i++) {

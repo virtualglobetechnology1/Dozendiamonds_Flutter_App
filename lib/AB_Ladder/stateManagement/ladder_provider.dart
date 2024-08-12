@@ -7,12 +7,12 @@ import 'package:flutter/material.dart';
 import '../services/ladder_rest_api_service.dart';
 
 class LadderProvider extends ChangeNotifier {
-  List<LadderListModel> _ladders = [];
+  List<LadderListModel> _stockLadders = [];
   bool _isLoading = true;
   List<bool> _ladderExpansionControllers = [];
 
   bool get isLoading => _isLoading;
-  List<LadderListModel> get ladders => _ladders;
+  List<LadderListModel> get stockLadders => _stockLadders;
   List<bool> get ladderExpansionControllers => _ladderExpansionControllers;
 
   set initializeExpansionTileControllers(int i) {
@@ -35,23 +35,23 @@ class LadderProvider extends ChangeNotifier {
   }
 
   set defaultVisibilitySOfLadderBtns(int i) {
-    for (int j = 0; j < _ladders.length; j++) {
-      for (int k = 0; k < _ladders[j].ladders.length; k++) {
-        _ladders[j].ladders[k].isVisible = false;
+    for (int j = 0; j < _stockLadders.length; j++) {
+      for (int k = 0; k < _stockLadders[j].ladders.length; k++) {
+        _stockLadders[j].ladders[k].isVisible = false;
       }
     }
   }
 
   void toggleVisibilityOfLadderBtns(int stockIndex, int ladderIndex) {
-    _ladders[stockIndex].ladders[ladderIndex].isVisible =
-        !_ladders[stockIndex].ladders[ladderIndex].isVisible;
-    for (int i = 0; i < _ladders.length; i++) {
-      for (int j = 0; j < _ladders[i].ladders.length; j++) {
+    _stockLadders[stockIndex].ladders[ladderIndex].isVisible =
+        !_stockLadders[stockIndex].ladders[ladderIndex].isVisible;
+    for (int i = 0; i < _stockLadders.length; i++) {
+      for (int j = 0; j < _stockLadders[i].ladders.length; j++) {
         if (stockIndex != i) {
-          _ladders[i].ladders[j].isVisible = false;
+          _stockLadders[i].ladders[j].isVisible = false;
         } else {
           if (ladderIndex != j) {
-            _ladders[i].ladders[j].isVisible = false;
+            _stockLadders[i].ladders[j].isVisible = false;
           }
         }
       }
@@ -60,22 +60,22 @@ class LadderProvider extends ChangeNotifier {
   }
 
   set updateStockFilterAtIndex(int index) {
-    switch (_ladders[index].selectedFilter) {
+    switch (_stockLadders[index].selectedFilter) {
       case FilterOption.active:
         {
-          _ladders[index].selectedFilter = FilterOption.inactive;
+          _stockLadders[index].selectedFilter = FilterOption.inactive;
           notifyListeners();
           break;
         }
       case FilterOption.both:
         {
-          _ladders[index].selectedFilter = FilterOption.active;
+          _stockLadders[index].selectedFilter = FilterOption.active;
           notifyListeners();
           break;
         }
       case FilterOption.inactive:
         {
-          _ladders[index].selectedFilter = FilterOption.both;
+          _stockLadders[index].selectedFilter = FilterOption.both;
           notifyListeners();
           break;
         }
@@ -138,12 +138,13 @@ class LadderProvider extends ChangeNotifier {
                 ladLastTradePrice:
                     double.tryParse(j.ladLastTradePrice ?? "null"),
               ));
+              print("test 1");
             }
             stockLadders
                 .add(LadderListModel(ladders: ladders, stockName: i.stockName));
           }
         }
-        _ladders = stockLadders;
+        _stockLadders = stockLadders;
         notifyListeners();
         return true;
       } else {

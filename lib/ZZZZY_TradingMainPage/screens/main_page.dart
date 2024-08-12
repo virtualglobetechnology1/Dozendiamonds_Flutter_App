@@ -5,6 +5,7 @@ import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
+import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
@@ -102,6 +103,7 @@ class _MainPageState extends State<MainPage>
   PositionProvider? _positionProvider;
   TradesProvider? _tradesProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
+  FundsProvider? _fundsProvider;
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -121,11 +123,12 @@ class _MainPageState extends State<MainPage>
     _tradesProvider = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
     _customHomeAppBarProvider = Provider.of(context, listen: false);
+    _fundsProvider = Provider.of(context, listen: false);
 
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _tradeMainProvider!.tabBarIndex);
     selectedTickerSimulation = activeLadderTickers[0];
-    _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+    _tradeMainProvider = Provider.of(context, listen: false);
 
     _toggleController.addListener(
       () {
@@ -199,7 +202,9 @@ class _MainPageState extends State<MainPage>
     try {
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
       // await _tradeMainProvider!.getSingleActiveLadderStatus();
-      await _tradeMainProvider!.getActiveLadderTickers(context);
+      if (mounted) {
+        await _tradeMainProvider!.getActiveLadderTickers(context);
+      }
       // await _tradeMainProvider!.fetchTradingStatus();
       bool ladderLoaded =
           await _tradeMainProvider!.initialGetLadderData().then((value) {
@@ -223,10 +228,10 @@ class _MainPageState extends State<MainPage>
 
   Future<void> refreshDataAtSimulation() async {
     try {
-      await _ladderProvider!.fetchAllLadder();
       await _tradesProvider!.fetchTrades();
       await _orderProvider!.fetchOrders();
       await _positionProvider!.fetchPositions();
+      await _ladderProvider!.fetchAllLadder();
       await _activityProvider!.fetchActivities();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
     } on HttpApiException catch (err) {
