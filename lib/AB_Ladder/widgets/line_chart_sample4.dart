@@ -4,6 +4,7 @@ import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_response.da
 import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -93,8 +94,13 @@ class _LineChartSample4State extends State<LineChartSample4> {
 
   void getHistoricalData() async {
     try {
-      _stockHistoricalData =
-          await _buySellProvider!.getHistoricalDataOfStock(widget.stockName);
+      if (kIsWeb) {
+        _stockHistoricalData = await _buySellProvider!
+            .fetchOneMinuteHistoricalDataForWeb(stockName: widget.stockName);
+      } else {
+        _stockHistoricalData =
+            await _buySellProvider!.getHistoricalDataOfStock(widget.stockName);
+      }
       ladderLineValues();
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
