@@ -52,6 +52,24 @@ class BuySellProvider with ChangeNotifier {
     }
   }
 
+  Future<StockHistoricalDataResponse?> fetchOneMinuteHistoricalDataForWeb(
+      {required String stockName}) async {
+    try {
+      String exchange = "NSE";
+      int monthsFromJan2023 =
+          calculateMonthsPassed(DateTime(2023, 12, 1), DateTime.now());
+      StockHistoricalDataResponse? historicalData = await LadderRestApiService()
+          .getStockHistoricalData(StockHistoricalDataRequest(
+              symbolName: stockName,
+              exchange: exchange,
+              monthframe: monthsFromJan2023));
+
+      return historicalData;
+    } catch (e) {
+      throw e;
+    }
+  }
+
   void updateBuySells(int buyQty, int sellQty) {
     buy = buyQty;
     sell = sellQty;
