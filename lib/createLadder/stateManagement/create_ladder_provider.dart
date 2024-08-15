@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../../global/services/num_formatting.dart';
 import '../models/ladder_model.dart';
@@ -18,7 +17,9 @@ enum StockValueType {
   cashAllocatedToStock,
   stepSize,
   buySellQty,
-  targetPriceMultiplier
+  targetPriceMultiplier,
+  initialBuyCash,
+  actualInitialBuyCash
 }
 
 class CreateLadderProvider extends ChangeNotifier {
@@ -33,7 +34,7 @@ class CreateLadderProvider extends ChangeNotifier {
   int _finalDefaultBuySellQty = 0;
   double _finalStepSize = 0.0;
   double _finalCashAllocated = 0.0;
-  // IO.Socket socketNullSafety = IO.Socket(, , );
+  bool _ceilBuySellQty = false;
 
   List<StockLadderNameModel> get stockAndLadderList => _stockAndLadderList;
 
@@ -46,6 +47,7 @@ class CreateLadderProvider extends ChangeNotifier {
   double get finalStepSize => _finalStepSize;
   double get finalAllocatedCash => _finalCashAllocated;
   int get finalDefaultBuySellQty => _finalDefaultBuySellQty;
+  bool get ceilBuySellQty => _ceilBuySellQty;
 
   set updateStockSubscribedId(int? stockId) {
     _stockSubscribedId = stockId;
@@ -95,8 +97,20 @@ class CreateLadderProvider extends ChangeNotifier {
       int.tryParse(currentStockParameters.clpDefaultBuySellQuantity!.text
           .replaceAll(',', '')) ??
       0;
+  int get numberOfStepsAbove =>
+      int.tryParse(currentStockParameters.numberOfStepsAbove!.text
+          .replaceAll(',', '')) ??
+      0;
   double get targetPriceMultiplier =>
       double.tryParse(currentStockParameters.targetPriceMultiplier!.text) ??
+      0.0;
+  double get estInitialBuyCash =>
+      double.tryParse(
+          currentStockParameters.initialBuyCash!.text.replaceAll(',', '')) ??
+      0.0;
+  double get actualInitialBuyCash =>
+      double.tryParse(currentStockParameters.actualInitialBuyCash!.text
+          .replaceAll(',', '')) ??
       0.0;
 
   TextEditingController get initialBuyPriceController =>
@@ -113,6 +127,15 @@ class CreateLadderProvider extends ChangeNotifier {
 
   TextEditingController get stepSizeController =>
       currentStockParameters.clpStepSize!;
+
+  TextEditingController get numberOfStepsAboveController =>
+      currentStockParameters.numberOfStepsAbove!;
+
+  TextEditingController get initialBuyCashController =>
+      currentStockParameters.initialBuyCash!;
+
+  TextEditingController get actualInitialBuyCashController =>
+      currentStockParameters.actualInitialBuyCash!;
 
   TextEditingController get initialBuyQtyController =>
       currentStockParameters.clpInitialBuyQuantity!;
@@ -144,6 +167,8 @@ class CreateLadderProvider extends ChangeNotifier {
       cursorOffset: cursorOffset,
     );
     _calculateTargetPriceMultiplier();
+    _calculateEstInitialBuyCash();
+    _calculateActualInitialBuyCash();
     _calculateInitialBuyQty();
     _calculateBuySellQty(defaultValCalculations: true);
     _calculateStepSize();
@@ -171,6 +196,11 @@ class CreateLadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  set updateCeilingBuySellQtyBool(bool ceil) {
+    _ceilBuySellQty = ceil;
+    notifyListeners();
+  }
+
   void reorderStocksInList(int oldIndex, int newIndex) {
     if (oldIndex < newIndex) {
       --newIndex;
@@ -183,18 +213,31 @@ class CreateLadderProvider extends ChangeNotifier {
   void updateInitialBuyQuantity(String? stringInitialBuyQty, int cursorOffset) {
     String? processedInitialBuyQty = stringInitialBuyQty;
     int parsedInitialBuyQty = int.tryParse(stringInitialBuyQty ?? "0") ?? 0;
-
-    if (parsedInitialBuyQty <= 0) {
-      processedInitialBuyQty = "1";
-    } else {}
+    int recommendedIBQ = (estInitialBuyCash / initialBuyPrice).floor();
+    if (parsedInitialBuyQty > recommendedIBQ) {
+      updateInitialBuyQtyWarning =
+          "Entered Initial buy qty exceeding recommended initial buy qty, Either increase cash allocation or initial buy cash";
+    } else {
+      updateInitialBuyQtyWarning = "";
+    }
     updateCurrentStockValues(
       valueType: StockValueType.initialBuyQty,
       value: processedInitialBuyQty,
       cursorOffset: cursorOffset,
     );
-    _calculateCashAllocated();
     _calculateBuySellQty(defaultValCalculations: true);
     _calculateStepSize();
+    _calculateActualInitialBuyCash();
+    notifyListeners();
+  }
+
+  void updateNumberOfStepsAbove(
+      String? stringNumberOfStepsAbove, int cursorOffset) {
+    int parsedNumberOfStepsAbove =
+        int.tryParse(stringNumberOfStepsAbove ?? "") ?? 0;
+
+    _stockAndLadderList[index].numberOfStepsAbove!.text =
+        intToUnits(parsedNumberOfStepsAbove);
     notifyListeners();
   }
 
@@ -211,6 +254,9 @@ class CreateLadderProvider extends ChangeNotifier {
       cursorOffset: cursorOffset,
     );
     _calculateTargetPrice();
+    _calculateInitialBuyQty();
+    _calculateEstInitialBuyCash();
+    _calculateActualInitialBuyCash();
     notifyListeners();
   }
 
@@ -226,6 +272,8 @@ class CreateLadderProvider extends ChangeNotifier {
         cursorOffset: cursorOffset,
       );
       _calculateInitialBuyQty();
+      _calculateEstInitialBuyCash();
+      _calculateActualInitialBuyCash();
       _calculateBuySellQty(defaultValCalculations: true);
       _calculateStepSize();
       if (cashAllocated >= initialBuyPrice && initialBuyQty >= 1) {
@@ -299,12 +347,19 @@ class CreateLadderProvider extends ChangeNotifier {
 
   void _calculateInitialBuyQty() {
     if (targetPrice > 0 && targetPrice > initialBuyPrice) {
-      updateCurrentStockValues(
-        valueType: StockValueType.initialBuyQty,
-        value:
-            ((cashAllocated / initialBuyPrice) * (k1 / k2)).floor().toString(),
-      );
+      _stockAndLadderList[index].clpInitialBuyQuantity!.text =
+          intToUnits(((cashAllocated / initialBuyPrice) * (k1 / k2)).floor());
     } else {}
+  }
+
+  void resetIbqToEstInitialBuyCashQty() {
+    if (initialBuyQtyWarning.length > 0) {
+      _stockAndLadderList[index].clpInitialBuyQuantity!.text =
+          intToUnits(((cashAllocated / initialBuyPrice) * (k1 / k2)).floor());
+      _calculateActualInitialBuyCash();
+      updateInitialBuyQtyWarning = "";
+      notifyListeners();
+    }
   }
 
   void _calculateTargetPrice() {
@@ -317,47 +372,51 @@ class CreateLadderProvider extends ChangeNotifier {
     } else {
       updateTargetPriceWarning = "";
     }
-    updateCurrentStockValues(
-      valueType: StockValueType.targetPrice,
-      value: (targetPriceMultiplier * initialBuyPrice).toString(),
-      decimalDigits: 2,
-    );
+
+    _stockAndLadderList[index].clpTargetPrice!.text = amountToInrFormatCLP(
+        targetPriceMultiplier * initialBuyPrice,
+        decimalDigit: 2);
   }
 
   void _calculateTargetPriceMultiplier() {
-    updateCurrentStockValues(
-      valueType: StockValueType.targetPriceMultiplier,
-      value: (targetPrice / initialBuyPrice).toStringAsFixed(2),
-    );
+    _stockAndLadderList[index].targetPriceMultiplier!.text =
+        (targetPrice / initialBuyPrice).toStringAsFixed(2);
   }
 
   void _calculateBuySellQty({bool defaultValCalculations = false}) {
-    int _calculatedBuySellQty = defaultValCalculations
-        ? (initialBuyQty / 40).floor()
-        : ((stepSize * initialBuyQty) / (targetPrice - initialBuyPrice))
-            .floor();
-    if (_calculatedBuySellQty <= 0) {
-      _calculatedBuySellQty = 1;
+    double _calculatedBuySellQty = (initialBuyQty / numberOfStepsAbove);
+
+    int finalBuySellQty = 0;
+    if (ceilBuySellQty) {
+      finalBuySellQty = _calculatedBuySellQty.ceil();
+    } else {
+      finalBuySellQty = _calculatedBuySellQty.floor();
     }
-    updateCurrentStockValues(
-        valueType: StockValueType.buySellQty,
-        value: _calculatedBuySellQty.toString());
+    if (finalBuySellQty <= 0) {
+      finalBuySellQty = 1;
+    }
+    _stockAndLadderList[index].clpDefaultBuySellQuantity!.text =
+        intToUnits(finalBuySellQty);
   }
 
-  void _calculateCashAllocated() {
-    updateCurrentStockValues(
-        valueType: StockValueType.cashAllocatedToStock,
-        value: ((initialBuyQty * initialBuyPrice * k2) / k1).toString(),
-        decimalDigits: 2);
+  void _calculateEstInitialBuyCash() {
+    double calculatedInitialBuyCash = cashAllocated * (k1 / k2);
+
+    _stockAndLadderList[index].initialBuyCash!.text =
+        amountToInrFormatCLP(calculatedInitialBuyCash, decimalDigit: 2);
+  }
+
+  void _calculateActualInitialBuyCash() {
+    double calculatedActualInitialBuyCash = initialBuyQty * initialBuyPrice;
+    _stockAndLadderList[index].actualInitialBuyCash!.text =
+        amountToInrFormatCLP(calculatedActualInitialBuyCash, decimalDigit: 2);
   }
 
   void _calculateStepSize() {
-    updateCurrentStockValues(
-        valueType: StockValueType.stepSize,
-        value: ((targetPrice - initialBuyPrice) /
-                (initialBuyQty / buySellQty).floor())
-            .toString(),
-        decimalDigits: 2);
+    _stockAndLadderList[index].clpStepSize!.text = amountToInrFormatCLP(
+        ((targetPrice - initialBuyPrice) /
+            (initialBuyQty / buySellQty).floor()),
+        decimalDigit: 2);
   }
 
   void updateCurrentStockValues(
@@ -458,6 +517,31 @@ class CreateLadderProvider extends ChangeNotifier {
           ),
         );
         break;
+      case StockValueType.initialBuyCash:
+        String inrFormattedInitialBuyCash = amountToInrFormatCLP(
+                double.tryParse(value ?? "0.0") ?? 0.0,
+                decimalDigit: decimalDigits) +
+            valueAfterDecimal;
+        _stockAndLadderList[index].initialBuyCash!.value = TextEditingValue(
+          text: inrFormattedInitialBuyCash,
+          selection: TextSelection.fromPosition(
+            TextPosition(offset: inrFormattedInitialBuyCash.length),
+          ),
+        );
+        break;
+      case StockValueType.actualInitialBuyCash:
+        String inrFormattedActualInitialBuyCash = amountToInrFormatCLP(
+                double.tryParse(value ?? "0.0") ?? 0.0,
+                decimalDigit: decimalDigits) +
+            valueAfterDecimal;
+        _stockAndLadderList[index].actualInitialBuyCash!.value =
+            TextEditingValue(
+          text: inrFormattedActualInitialBuyCash,
+          selection: TextSelection.fromPosition(
+            TextPosition(offset: inrFormattedActualInitialBuyCash.length),
+          ),
+        );
+        break;
     }
   }
 
@@ -491,6 +575,8 @@ class CreateLadderProvider extends ChangeNotifier {
   String _cashAllocatedWarning = "";
   String _initialBuyQtyWarning = "";
   String _buySellQtyWarning = "";
+  String _numberOfStepsAboveWarning = "";
+  String _initialBuyCashWarning = "";
 
   String get targetPriceWarning => _targetPriceWarning;
   String get minimumPriceWarning => _minimumPriceWarning;
@@ -498,6 +584,8 @@ class CreateLadderProvider extends ChangeNotifier {
   String get cashAllocatedWarning => _cashAllocatedWarning;
   String get initialBuyQtyWarning => _initialBuyQtyWarning;
   String get buySellQtyWarning => _buySellQtyWarning;
+  String get numberOfStepsAboveWarning => _numberOfStepsAboveWarning;
+  String get initialBuyCashWarning => _initialBuyCashWarning;
 
   set updateTargetPriceWarning(String warningMessage) {
     _targetPriceWarning = warningMessage;
@@ -506,6 +594,11 @@ class CreateLadderProvider extends ChangeNotifier {
 
   set updateStepsizeWarning(String warningMessage) {
     _stepSizeWarning = warningMessage;
+    notifyListeners();
+  }
+
+  set numberOfStepsAboveWarning(String warningMessage) {
+    _numberOfStepsAboveWarning = warningMessage;
     notifyListeners();
   }
 
@@ -548,8 +641,8 @@ class CreateLadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void listenLtpOfStock(BuildContext context) {
-    socket = Provider.of<StockPriceListener>(context, listen: false).socket!;
+  void listenLtpOfStock(StockPriceListener stockPriceListener) {
+    socket = stockPriceListener.socket!;
     tickListener = (socketData) {
       int parsedId = int.parse(jsonDecode(socketData['sym_security_code']));
       if (parsedId == stockSubscribedId) {
@@ -576,7 +669,8 @@ class CreateLadderProvider extends ChangeNotifier {
     socket.off('tick', tickListener!);
   }
 
-  Future<bool> getUserStockAndLadder(BuildContext context) async {
+  Future<bool> getUserStockAndLadder(
+      StockPriceListener stockPriceListener) async {
     try {
       List<Data>? stockNameAndLadder;
       LadderCreationStockListWithParameters? value =
@@ -596,36 +690,58 @@ class CreateLadderProvider extends ChangeNotifier {
                   ladderStatus: ladderData.ladStatus);
             }).toList();
           }
-
+          int numberOfStepsAbove = 40;
+          double targetPriceMultiplier = 2;
+          double initialBuyPrice = double.tryParse(
+                  stockAndLadderData.clpInitialPurchasePrice ?? "0.0") ??
+              0.0;
+          double targetPrice = (targetPriceMultiplier * (initialBuyPrice));
+          double k = targetPrice / initialBuyPrice;
+          double cashAllocated =
+              double.tryParse(stockAndLadderData.clpCashAllocated ?? "0.0") ??
+                  0.0;
+          double initialBuyCash =
+              (((2 * k) - 2) / ((2 * k) - 1)) * cashAllocated;
+          int initialBuyQty = (initialBuyCash / initialBuyPrice).floor();
+          int buySellQty = (initialBuyQty / numberOfStepsAbove).floor();
+          double actualInitialBuyCash = initialBuyQty * initialBuyPrice;
+          double stepSize =
+              (targetPrice - initialBuyPrice) / numberOfStepsAbove;
           return StockLadderNameModel(
               clpStockName: stockAndLadderData.clpStockName,
               stockLadders: ladders,
               ladId: stockAndLadderData.ladId,
+              numberOfStepsAbove:
+                  TextEditingController(text: intToUnits(numberOfStepsAbove)),
               clpId: stockAndLadderData.clpId,
               clpStockId: stockAndLadderData.clpStockId,
               isLadderCreated: stockAndLadderData.isLadderCreated,
               clpTargetPrice: TextEditingController(
                   text: amountStringSplittedFormatted(
-                      stockAndLadderData.clpTargetPrice)),
+                      targetPrice.toStringAsFixed(2))),
+              initialBuyCash: TextEditingController(
+                  text: amountStringSplittedFormatted(
+                      initialBuyCash.toStringAsFixed(2))),
+              actualInitialBuyCash: TextEditingController(
+                  text: amountStringSplittedFormatted(
+                      actualInitialBuyCash.toStringAsFixed(2))),
               clpMinimumPrice: TextEditingController(
                   text: amountStringSplittedFormatted(
                       stockAndLadderData.clpMinimumPrice)),
               clpInitialPurchasePrice: TextEditingController(
                   text: amountStringSplittedFormatted(
                       stockAndLadderData.clpInitialPurchasePrice)),
-              clpDefaultBuySellQuantity: TextEditingController(
-                  text: intToUnits(
-                      stockAndLadderData.clpDefaultBuySellQuantity!)),
-              clpInitialBuyQuantity: TextEditingController(
-                  text: intToUnits(
-                      stockAndLadderData.clpInitialBuyQuantity ?? 0)),
+              clpDefaultBuySellQuantity:
+                  TextEditingController(text: intToUnits(buySellQty)),
+              clpInitialBuyQuantity:
+                  TextEditingController(text: intToUnits(initialBuyQty)),
               clpCashAllocated: TextEditingController(
                 text: amountStringSplittedFormatted(
                     stockAndLadderData.clpCashAllocated),
               ),
               clpStepSize: TextEditingController(
-                text: amountStringSplittedFormatted(
-                    stockAndLadderData.clpStepSize),
+                text:
+                    amountStringSplittedFormatted(stepSize.toStringAsFixed(2)),
               ),
               targetPriceMultiplier: TextEditingController(
                 text: "2.00",
@@ -633,7 +749,7 @@ class CreateLadderProvider extends ChangeNotifier {
               symSecurityCode: stockAndLadderData.symSecurityCode);
         }).toList();
         addListOfStocksAndLadders(stocksLaddersList);
-        listenLtpOfStock(context);
+        // listenLtpOfStock(stockPriceListener);
         return false;
       } else {
         return true;

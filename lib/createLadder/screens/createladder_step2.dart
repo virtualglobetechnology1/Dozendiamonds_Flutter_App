@@ -101,6 +101,49 @@ class _CreateLadder2State extends State<CreateLadder2> {
     );
   }
 
+  Widget kFormulaUi() {
+    return Container(
+      height: 50,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            "K = ",
+            style: TextStyle(fontSize: 16),
+          ),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Target price', style: TextStyle(fontSize: 16)),
+              SizedBox(
+                height: 2,
+              ),
+              Container(
+                width: 120,
+                child: Divider(
+                  color: Colors.white,
+                  indent: 10,
+                  thickness: 1,
+                  endIndent: 10,
+                  height: 1,
+                ),
+              ),
+              SizedBox(
+                height: 2,
+              ),
+              Expanded(
+                  flex: 3,
+                  child: Container(
+                      child: Text('Initial buy price',
+                          style: TextStyle(fontSize: 16))))
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget targetPriceWarningUi() {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 5),
@@ -119,7 +162,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
           flex: 2,
           child: Row(
             children: [
-              Text("Target Price Multiplier", style: TextStyle(fontSize: 16)),
+              Text("Target Price Multiplier (K)",
+                  style: TextStyle(fontSize: 16)),
               InfoIconDisplay().infoIconDisplay(
                   context,
                   termsInfoConstant.titleMultiplier,
@@ -180,36 +224,17 @@ class _CreateLadder2State extends State<CreateLadder2> {
         ),
         Expanded(
           flex: 3,
-          child: TextFormField(
-            controller: _stateProvider!.minimumPriceController,
-            onTap: () {
-              List<String> splittedValues = doublValueSplitterBydot(
-                  _stateProvider!.currentStockParameters.clpMinimumPrice!.text);
-              _stateProvider!.updateMinimumPrice(
-                splittedValues[0],
-                splittedValues[1],
-                _stateProvider!
-                    .currentStockParameters.clpMinimumPrice!.text.length,
-              );
-            },
-            onChanged: (onChangedValue) {
-              List<String> splittedValues =
-                  doublValueSplitterBydot(onChangedValue);
-              _stateProvider!.updateMinimumPrice(
-                splittedValues[0],
-                splittedValues[1],
-                _stateProvider!.minimumPriceController.selection.baseOffset,
-              );
-            },
-            decoration: allocatedAmountFieldDecoration(
-                Icon(Icons.currency_rupee_sharp,
-                    size: 18,
-                    color: _themeProvider!.defaultTheme
-                        ? Colors.black
-                        : Colors.white),
-                _themeProvider!.defaultTheme),
-            keyboardType: TextInputType.number,
-            focusNode: _minimumPriceFocusNode,
+          child: Container(
+            padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+            decoration: BoxDecoration(
+                color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+            child: Text(
+              "₹ ${_stateProvider!.minimumPrice}",
+              style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.black,
+                  fontWeight: FontWeight.w600),
+            ),
           ),
         ),
       ],
@@ -234,18 +259,17 @@ class _CreateLadder2State extends State<CreateLadder2> {
         ),
         Expanded(
           flex: 3,
-          child: TextFormField(
-            controller: _stateProvider!.initialBuyPriceController,
-            decoration: allocatedAmountFieldDecoration(
-                Icon(Icons.currency_rupee_sharp,
-                    size: 18,
-                    color: _themeProvider!.defaultTheme
-                        ? Colors.black
-                        : Colors.white),
-                _themeProvider!.defaultTheme),
-            keyboardType: TextInputType.number,
-            enabled: false,
-            style: TextStyle(color: Colors.white),
+          child: Container(
+            padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+            decoration: BoxDecoration(
+                color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+            child: Text(
+              "₹ ${_stateProvider!.initialBuyPrice}",
+              style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.black,
+                  fontWeight: FontWeight.w600),
+            ),
           ),
         ),
       ],
@@ -266,9 +290,9 @@ class _CreateLadder2State extends State<CreateLadder2> {
     return ElevatedButton(
       onPressed: () {
         if (!_isBtnClicked) {
-          _isBtnClicked = true;
           if (_stateProvider!.minimumPriceWarning.length == 0 &&
               _stateProvider!.targetPriceWarning.length == 0) {
+            _isBtnClicked = true;
             Navigator.of(context).push(MaterialPageRoute(builder: (context) {
               _isBtnClicked = false;
               return CreateLadder3(widget.stockName, widget.ladStockName);
@@ -292,15 +316,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
   Widget headingUi() {
     return Container(
       margin: EdgeInsets.all(20),
-      child: Text("Stock ${_stateProvider!.index + 1} For ${widget.stockName}",
+      child: Text("Select Price for ${widget.stockName} ladder",
           style: TextStyle(fontSize: 20)),
-    );
-  }
-
-  Widget subHeadingUi() {
-    return Padding(
-      padding: const EdgeInsets.only(left: 20.0, bottom: 20.0),
-      child: Text("Select Price", style: TextStyle(fontSize: 18)),
     );
   }
 
@@ -325,7 +342,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
                         child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        subHeadingUi(),
                         Container(
                           margin: EdgeInsets.only(left: 30.0, right: 20.0),
                           child: Consumer<CreateLadderProvider>(
@@ -337,15 +353,17 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                 builder: (context, themeValue, child) {
                               return Column(
                                 children: [
+                                  initialBuyPriceUi(),
+                                  SizedBox(height: 10),
+                                  kFormulaUi(),
+                                  SizedBox(height: 10),
+                                  targetPriceMultiplierUi(),
+                                  SizedBox(height: 10),
                                   targetPriceUI(),
                                   if (_stateProvider!
                                           .targetPriceWarning.length !=
                                       0)
                                     targetPriceWarningUi(),
-                                  SizedBox(height: 10),
-                                  targetPriceMultiplierUi(),
-                                  SizedBox(height: 10),
-                                  initialBuyPriceUi(),
                                   SizedBox(height: 10),
                                   minimumPriceUi(),
                                   if (_stateProvider!

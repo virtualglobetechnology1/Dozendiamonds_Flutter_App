@@ -25,14 +25,22 @@ class _CreateLadder3State extends State<CreateLadder3> {
   ThemeProvider? _themeProvider;
   bool cashLessWarning = false;
   final FocusNode _focusNode = FocusNode();
+  final FocusNode _initialBuyQtyFocus = FocusNode();
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
   bool _isBtnClicked = false;
+  bool _isKeyboardVisible = false;
 
   @override
   void initState() {
     super.initState();
     _stateProvider = Provider.of(context, listen: false);
     _themeProvider = Provider.of(context, listen: false);
+
+    _initialBuyQtyFocus.addListener(() {
+      if (!_initialBuyQtyFocus.hasFocus) {
+        _stateProvider!.resetIbqToEstInitialBuyCashQty();
+      }
+    });
   }
 
   Widget initialBuyQtyUi() {
@@ -67,6 +75,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                         .initialBuyQtyController.selection.baseOffset,
                   );
                 },
+                focusNode: _initialBuyQtyFocus,
                 decoration: allocatedAmountFieldDecoration(
                     null, _themeProvider!.defaultTheme),
                 keyboardType: TextInputType.number,
@@ -147,15 +156,126 @@ class _CreateLadder3State extends State<CreateLadder3> {
             ),
           ],
         ),
-        SizedBox(
-          height: 30,
+      ],
+    );
+  }
+
+  Widget estInitialBuyCashUi() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Text("Est. initial buy cash", style: TextStyle(fontSize: 16)),
+                InfoIconDisplay().infoIconDisplay(
+                    context,
+                    termsInfoConstant.titleCashAllocated,
+                    termsInfoConstant.messageCashAllocated)
+              ],
+            ),
+            SizedBox(
+              width: 30,
+            ),
+            Expanded(
+              flex: 3,
+              child: Container(
+                padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                decoration: BoxDecoration(
+                    color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+                child: Text(
+                  "${amountToInrFormatCLP(_stateProvider!.estInitialBuyCash, decimalDigit: 2)} ",
+                  style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600),
+                ),
+              ),
+            ),
+          ],
         ),
+      ],
+    );
+  }
+
+  Widget actualInitialBuyCashUi() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Text("Actual initial buy cash", style: TextStyle(fontSize: 16)),
+                InfoIconDisplay().infoIconDisplay(
+                    context,
+                    termsInfoConstant.titleCashAllocated,
+                    termsInfoConstant.messageCashAllocated)
+              ],
+            ),
+            SizedBox(
+              width: 30,
+            ),
+            Expanded(
+              child: Container(
+                padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                decoration: BoxDecoration(
+                    color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+                child: Text(
+                  "${amountToInrFormatCLP(_stateProvider!.actualInitialBuyCash, decimalDigit: 2)}",
+                  style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget cashAllocatedWarningUi() {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 5),
+      child: Text(
+        _stateProvider!.cashAllocatedWarning,
+        style: TextStyle(color: Colors.yellow),
+      ),
+    );
+  }
+
+  Widget actualInitialBuyCashWarningUi() {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 5),
+      child: Text(
+        "N/A",
+        style: TextStyle(color: Colors.yellow),
+      ),
+    );
+  }
+
+  Widget estInitialBuyCashWarningUi() {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 5),
+      child: Text(
+        "N/A",
+        style: TextStyle(color: Colors.yellow),
+      ),
+    );
+  }
+
+  Widget estInitialBuyCashFormulaUi() {
+    return Column(
+      children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              "Buy Qty ",
+              "Initial buy cash ",
               style: TextStyle(fontSize: 16),
             ),
             Text(
@@ -164,28 +284,11 @@ class _CreateLadder3State extends State<CreateLadder3> {
             ),
             Column(
               children: [
-                Text('Cash allocated', style: TextStyle(fontSize: 16)),
-                SizedBox(
-                  height: 2,
-                ),
-                Container(
-                  width: 120,
-                  child: Divider(
-                    color: Colors.white,
-                    indent: 10,
-                    thickness: 1,
-                    endIndent: 10,
-                    height: 1,
-                  ),
-                ),
-                SizedBox(
-                  height: 2,
-                ),
-                Text('Initial buy price', style: TextStyle(fontSize: 16))
+                Text(' Cash allocated', style: TextStyle(fontSize: 16)),
               ],
             ),
             Text(
-              'x  ',
+              ' x ',
               style: TextStyle(fontSize: 16),
             ),
             Row(
@@ -232,51 +335,112 @@ class _CreateLadder3State extends State<CreateLadder3> {
           ],
         ),
         SizedBox(
-          height: 20,
+          height: 10,
         ),
         Row(
-          mainAxisAlignment: MainAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              "K = ",
+              "K",
               style: TextStyle(fontSize: 16),
             ),
-            Column(
-              children: [
-                Text('Target price', style: TextStyle(fontSize: 16)),
-                SizedBox(
-                  height: 2,
-                ),
-                Container(
-                  width: 120,
-                  child: Divider(
-                    color: Colors.white,
-                    indent: 10,
-                    thickness: 1,
-                    endIndent: 10,
-                    height: 1,
-                  ),
-                ),
-                SizedBox(
-                  height: 2,
-                ),
-                Text('Initial buy price', style: TextStyle(fontSize: 16))
-              ],
+            Text(
+              " = ",
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              "${amountToInrFormatCLP(_stateProvider!.targetPrice / _stateProvider!.initialBuyPrice, decimalDigit: 2)}",
+              style: TextStyle(fontSize: 16),
             ),
           ],
-        )
+        ),
       ],
     );
   }
 
-  Widget cashAllocatedWarningUi() {
-    return Container(
-      margin: EdgeInsets.symmetric(vertical: 5),
-      child: Text(
-        _stateProvider!.cashAllocatedWarning,
-        style: TextStyle(color: Colors.yellow),
-      ),
+  Widget initialBuyQtyformulaUi() {
+    return Column(
+      children: [
+        SizedBox(
+          height: 10,
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              "Buy Qty",
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              " = ",
+              style: TextStyle(fontSize: 16),
+            ),
+            Row(
+              children: [
+                Text(
+                  "FLOOR ",
+                  style: TextStyle(fontSize: 16),
+                ),
+                Text(
+                  '(',
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+                ),
+                Column(
+                  children: [
+                    Text('Initial buy cash', style: TextStyle(fontSize: 16)),
+                    SizedBox(
+                      height: 2,
+                    ),
+                    Container(
+                      width: 120,
+                      child: Divider(
+                        color: Colors.white,
+                        indent: 10,
+                        thickness: 1,
+                        endIndent: 10,
+                        height: 1,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 2,
+                    ),
+                    Text('Initial buy price', style: TextStyle(fontSize: 16))
+                  ],
+                ),
+                Text(
+                  ')',
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+                ),
+              ],
+            ),
+          ],
+        ),
+        SizedBox(
+          height: 10,
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              "Initial buy price",
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              " = ",
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              "₹ ${_stateProvider!.initialBuyPrice}",
+              style: TextStyle(fontSize: 16),
+            ),
+          ],
+        ),
+        SizedBox(
+          height: 10,
+        ),
+      ],
     );
   }
 
@@ -293,9 +457,9 @@ class _CreateLadder3State extends State<CreateLadder3> {
     return ElevatedButton(
         onPressed: () {
           if (!_isBtnClicked) {
-            _isBtnClicked = true;
             if (_stateProvider!.cashAllocatedWarning.length == 0 &&
                 _stateProvider!.initialBuyQtyWarning.length == 0) {
+              _isBtnClicked = true;
               Navigator.of(context).push(MaterialPageRoute(builder: ((context) {
                 _isBtnClicked = false;
                 return CreateLadder4(widget.stockName, widget.ladStockName);
@@ -311,17 +475,10 @@ class _CreateLadder3State extends State<CreateLadder3> {
       margin: EdgeInsets.all(20),
       child: Column(
         children: [
-          Text("Stock ${_stateProvider!.index + 1} For ${widget.stockName}",
+          Text("Select initial buy for ${widget.stockName} ladder",
               style: TextStyle(fontSize: 20)),
         ],
       ),
-    );
-  }
-
-  Widget subHeading() {
-    return Padding(
-      padding: const EdgeInsets.only(left: 20.0, bottom: 20.0),
-      child: Text("Select Initial Buy", style: TextStyle(fontSize: 18)),
     );
   }
 
@@ -346,7 +503,6 @@ class _CreateLadder3State extends State<CreateLadder3> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          subHeading(),
                           Container(
                             margin: EdgeInsets.only(left: 30.0, right: 20.0),
                             child: Consumer<CreateLadderProvider>(
@@ -358,19 +514,26 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                         builder: (context, themeValue, child) {
                                         return Column(
                                           children: [
-                                            initialBuyQtyUi(),
-                                            if (_stateProvider!
-                                                    .initialBuyQtyWarning
-                                                    .length !=
-                                                0)
-                                              initialBuyQtyWarning(),
-                                            SizedBox(height: 20),
                                             cashAllocatedUi(),
                                             if (_stateProvider!
                                                     .cashAllocatedWarning
                                                     .length !=
                                                 0)
                                               cashAllocatedWarningUi(),
+                                            SizedBox(height: 10),
+                                            estInitialBuyCashFormulaUi(),
+                                            SizedBox(height: 10),
+                                            estInitialBuyCashUi(),
+                                            initialBuyQtyformulaUi(),
+                                            initialBuyQtyUi(),
+                                            if (_stateProvider!
+                                                    .initialBuyQtyWarning
+                                                    .length !=
+                                                0)
+                                              initialBuyQtyWarning(),
+                                            SizedBox(height: 10),
+                                            actualInitialBuyCashUi(),
+                                            SizedBox(height: 10),
                                           ],
                                         );
                                       });
