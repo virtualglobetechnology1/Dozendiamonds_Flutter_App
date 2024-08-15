@@ -123,19 +123,29 @@ class _CreateLadder4State extends State<CreateLadder4> {
     );
   }
 
-  Widget buySellQtyUi() {
+  Widget buySellQtyUi(CreateLadderProvider value) {
     return Column(
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Def. Buy/Sell Qty", style: TextStyle(fontSize: 16)),
-                InfoIconDisplay().infoIconDisplay(
-                    context,
-                    termsInfoConstant.titleDefaultBuySellQty,
-                    termsInfoConstant.messageDefaultBuySellQty)
+                Row(
+                  children: [
+                    Text("Def. Buy/Sell Qty", style: TextStyle(fontSize: 16)),
+                    SizedBox(
+                      height: 27,
+                      width: 27,
+                      child: InfoIconDisplay().infoIconDisplay(
+                          context,
+                          termsInfoConstant.titleDefaultBuySellQty,
+                          termsInfoConstant.messageDefaultBuySellQty),
+                    ),
+                  ],
+                ),
+                ceilOrFloorBuySellQtyUi(value)
               ],
             ),
             SizedBox(
@@ -158,65 +168,113 @@ class _CreateLadder4State extends State<CreateLadder4> {
             ),
           ],
         ),
-        SizedBox(
-          height: 30,
-        ),
-        Container(
-          width: 500,
-          child: FittedBox(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  "Def. Buy/Sell Qty ",
-                  style: TextStyle(fontSize: 16),
-                ),
-                Text(
-                  "=  ",
-                  style: TextStyle(fontSize: 16),
-                ),
-                Text(
-                  "FLOOR ",
-                  style: TextStyle(fontSize: 16),
-                ),
-                Text(
-                  '(',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
-                ),
-                Column(
-                  children: [
-                    Text('Initial buy qty x Step size',
+      ],
+    );
+  }
+
+  Widget numberOfPriceStepBetweenInitialBuyAndTarget() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              flex: 3,
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                        "Number of price steps between initial buy and target",
                         style: TextStyle(fontSize: 16)),
-                    SizedBox(
-                      height: 2,
-                    ),
-                    Container(
-                      width: 201,
-                      child: Divider(
-                        color: Colors.white,
-                        indent: 10,
-                        thickness: 1,
-                        endIndent: 10,
-                        height: 1,
-                      ),
-                    ),
-                    SizedBox(
-                      height: 2,
-                    ),
-                    Text('Target price - Initial buy price',
-                        style: TextStyle(fontSize: 16))
-                  ],
+                  ),
+                  InfoIconDisplay().infoIconDisplay(
+                      context,
+                      termsInfoConstant.titleDefaultBuySellQty,
+                      termsInfoConstant.messageDefaultBuySellQty)
+                ],
+              ),
+            ),
+            SizedBox(
+              width: 10,
+            ),
+            Expanded(
+              flex: 1,
+              child: TextFormField(
+                controller: _stateProvider!.numberOfStepsAboveController,
+                onChanged: (inputNumberOfStepsAbove) {
+                  _stateProvider!.updateBuySellQty(
+                    inputNumberOfStepsAbove,
+                    _stateProvider!
+                        .numberOfStepsAboveController.selection.baseOffset,
+                  );
+                },
+                decoration: allocatedAmountFieldDecoration(
+                    null, _themeProvider!.defaultTheme),
+                keyboardType: TextInputType.number,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget buySellQtyFormulaUi() {
+    return Container(
+      width: 500,
+      child: FittedBox(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              "Def. Buy/Sell Qty ",
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              "=  ",
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              "FLOOR ",
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              '(',
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+            ),
+            Column(
+              children: [
+                Text('Initial buy qty x Step size',
+                    style: TextStyle(fontSize: 16)),
+                SizedBox(
+                  height: 2,
                 ),
-                Text(
-                  ')',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+                Container(
+                  width: 201,
+                  child: Divider(
+                    color: Colors.white,
+                    indent: 10,
+                    thickness: 1,
+                    endIndent: 10,
+                    height: 1,
+                  ),
                 ),
+                SizedBox(
+                  height: 2,
+                ),
+                Text('Target price - Initial buy price',
+                    style: TextStyle(fontSize: 16))
               ],
             ),
-          ),
-        )
-      ],
+            Text(
+              ')',
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -230,24 +288,27 @@ class _CreateLadder4State extends State<CreateLadder4> {
     );
   }
 
+  Widget numberOfStepsAboveWarningUi() {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 5),
+      child: Text(
+        _stateProvider!.numberOfStepsAboveWarning,
+        style: TextStyle(color: Colors.yellow),
+      ),
+    );
+  }
+
   Widget heading() {
     return Container(
       margin: EdgeInsets.all(20),
       child: Column(
         children: [
           Text(
-            "Stock ${_stateProvider!.index + 1} For ${widget.stockName}",
+            "Select steps for ${widget.stockName} ladder",
             style: TextStyle(fontSize: 20),
           ),
         ],
       ),
-    );
-  }
-
-  Widget subHeading() {
-    return Padding(
-      padding: const EdgeInsets.only(left: 20.0, bottom: 20.0),
-      child: Text("Select Steps", style: TextStyle(fontSize: 18)),
     );
   }
 
@@ -279,7 +340,6 @@ class _CreateLadder4State extends State<CreateLadder4> {
             showDialog(
               context: context,
               builder: (context) {
-                print("Gajjar ${_stateProvider!.stepSize}");
                 _isBtnClicked = false;
                 return EditRecommendedDialog(
                   symSecurityId: _stateProvider!.stockSymSecurityId,
@@ -366,6 +426,33 @@ class _CreateLadder4State extends State<CreateLadder4> {
         child: Text("Show ladder"));
   }
 
+  Widget ceilOrFloorBuySellQtyUi(CreateLadderProvider createLadderProvider) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        Text(
+          "Ceil",
+          style: TextStyle(color: Colors.white, fontSize: 16),
+        ),
+        SizedBox(
+          width: 10,
+        ),
+        SizedBox(
+          height: 15,
+          width: 15,
+          child: Checkbox(
+              value: createLadderProvider.ceilBuySellQty,
+              onChanged: (bool? ceil) {
+                createLadderProvider.updateCeilingBuySellQtyBool =
+                    ceil ?? false;
+              },
+              fillColor:
+                  MaterialStateColor.resolveWith((states) => Colors.blue)),
+        )
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
@@ -396,7 +483,6 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          subHeading(),
                                           Container(
                                             margin: EdgeInsets.only(
                                                 left: 30.0, right: 20.0),
@@ -405,18 +491,28 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                     child) {
                                               return Column(
                                                 children: [
+                                                  numberOfPriceStepBetweenInitialBuyAndTarget(),
+                                                  if (_stateProvider!
+                                                          .numberOfStepsAboveWarning
+                                                          .length !=
+                                                      0)
+                                                    numberOfStepsAboveWarningUi(),
+                                                  SizedBox(height: 10),
                                                   stepsizeUi(),
                                                   if (value.stepSizeWarning
                                                           .length !=
                                                       0)
                                                     stepsizeWarningUi(),
-                                                  SizedBox(height: 20),
-                                                  buySellQtyUi(),
+                                                  SizedBox(height: 10),
+                                                  buySellQtyUi(value),
                                                   if (_stateProvider!
                                                           .buySellQtyWarning
                                                           .length !=
                                                       0)
-                                                    buySellQtyWarningUi()
+                                                    buySellQtyWarningUi(),
+                                                  SizedBox(height: 20),
+                                                  buySellQtyFormulaUi(),
+                                                  SizedBox(height: 20),
                                                 ],
                                               );
                                             }),

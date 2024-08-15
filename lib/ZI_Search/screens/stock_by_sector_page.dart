@@ -8,6 +8,7 @@ import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provide
 import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:dozen_diamond/login/constants/loginStyleConstants.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/functions/debouncer.dart';
@@ -48,6 +49,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   CustomHomeAppBarProvider? appBarProvider;
   SocketProvider? _socketProviderWithoutListener;
   CreateLadderProvider? _createLadderProvider;
+  StockPriceListener? _stockPriceListener;
   ApiStateProvider? _apiStateProvider;
   FocusNode _searchBarFocus = FocusNode();
   bool _isBtnClicked = false;
@@ -67,6 +69,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     super.initState();
     _apiStateProvider = Provider.of(context, listen: false);
     _socketProviderWithoutListener = Provider.of(context, listen: false);
+    _stockPriceListener = Provider.of(context, listen: false);
     appBarProvider = Provider.of(context, listen: false);
     _createLadderProvider = Provider.of(context, listen: false);
     callInitialApi();
@@ -172,7 +175,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     try {
       await SearchRestApiService().resetCreationStockList();
 
-      await _createLadderProvider!.getUserStockAndLadder(context);
+      await _createLadderProvider!.getUserStockAndLadder(_stockPriceListener!);
       await Navigator.of(context).push(
           MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
       _isBtnClicked = false;

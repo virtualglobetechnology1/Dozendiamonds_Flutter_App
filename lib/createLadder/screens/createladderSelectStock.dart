@@ -9,9 +9,10 @@ import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provide
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import '../../AB_Ladder/models/ladder_list_model.dart';
+import 'package:dozen_diamond/global/services/stock_price_listener.dart';
+
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-import '../../global/functions/helper.dart';
+
 import '../../global/widgets/error_dialog.dart';
 import './createladder_step2.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   CreateLadderProvider? stateProvider;
   ApiStateProvider? _apiStateProvider;
   FundsProvider? _fundsProvider;
-  LadderProvider? _ladderProvider;
+
+  StockPriceListener? _stockPriceListener;
   RestApiService restApiService = RestApiService();
   bool isListReorderable = false;
   TextStyle normalHead = TextStyle(
@@ -54,14 +56,16 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     stateProvider = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
     _fundsProvider = Provider.of(context, listen: false);
-    _ladderProvider = Provider.of(context, listen: false);
+
+    _stockPriceListener = Provider.of(context, listen: false);
     stateProvider!.index = 0;
     callInitialApi();
   }
 
   Future<void> callInitialApi() async {
     try {
-      bool stockListEmpty = await stateProvider!.getUserStockAndLadder(context);
+      bool stockListEmpty =
+          await stateProvider!.getUserStockAndLadder(_stockPriceListener!);
       if (stockListEmpty) {
         Navigator.pop(context);
       }

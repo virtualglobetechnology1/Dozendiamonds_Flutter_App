@@ -25,32 +25,21 @@ class InfoIconDisplay {
     });
   }
 
-  Widget infoIconDisplay(BuildContext context, String title, String message) {
-    return Column(
-      mainAxisSize: MainAxisSize.max,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        IconButton(
-          icon: Icon(Icons.info),
-          iconSize: 18,
-          onPressed: () {
-            // Show the dialog box here
-            showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return infoDialog(title, message);
-              },
-            );
+  Widget infoIconDisplay(BuildContext context, String title, String message,
+      {double? size}) {
+    return IconButton(
+      icon: Icon(Icons.info),
+      iconSize: size ?? 18,
+      onPressed: () {
+        // Show the dialog box here
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return infoDialog(title, message);
           },
-        ),
-        // Container(
-        //   width: 27,
-        //   height: 15,
-        //   decoration: BoxDecoration(
-        //     color: Color(0xFF15181F),
-        //   ),
-        // ),
-      ],
+        );
+      },
+      padding: EdgeInsets.zero,
     );
   }
 }

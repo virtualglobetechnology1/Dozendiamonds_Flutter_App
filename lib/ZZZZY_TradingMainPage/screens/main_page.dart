@@ -11,6 +11,7 @@ import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
@@ -77,6 +78,7 @@ class _MainPageState extends State<MainPage>
   ValueNotifier<bool> _toggleController = ValueNotifier<bool>(false);
   bool _toggledOption = false;
 
+  TextEditingController _multiplierController = TextEditingController();
   ApiStateProvider? _apiStateProvider;
   VoidCallback? _getLadderDataRequest;
 
@@ -432,10 +434,10 @@ class _MainPageState extends State<MainPage>
   }
 
   Future<void> simulation(
-      bool increment, String stockId, BuildContext context) async {
+      double multiple, String stockId, BuildContext context) async {
     await SimulateRestApiService()
         .simulateStock(SimulateStockRequest(
-      increment: increment,
+      simulatePriceByStepSizeMultiple: multiple,
       stockId: stockId,
     ))
         .then((res) {
@@ -902,63 +904,166 @@ class _MainPageState extends State<MainPage>
   }
 
   Widget increDecreStockPriceBtn({required TradeMainProvider tradeMainState}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          "Tick By Tick Simulation",
-        ),
-        SizedBox(
-          height: 10,
-        ),
-        Row(
-          children: [
-            Container(
-              child: tradeMainState.isLoading
-                  ? Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                      margin: EdgeInsets.symmetric(
-                        horizontal: 10,
+    return Flexible(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Column(
+                children: [
+                  const Text(
+                    "Tick By Tick Simulation",
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Container(
+                    child: tradeMainState.isLoading
+                        ? Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 5),
+                            margin: EdgeInsets.symmetric(
+                              horizontal: 10,
+                            ),
+                            child: CircularProgressIndicator())
+                        : DropdownButtonHideUnderline(
+                            child: DropdownButton<String>(
+                            onChanged: (String? value) {
+                              tradeMainState.updateSelectedTickerForSimulation =
+                                  value;
+                            },
+                            dropdownColor: Colors.black,
+                            value: tradeMainState.selectedTickerForSimulation,
+                            items: tradeMainState.activeLadderTickers
+                                .map((tickerName) => DropdownMenuItem<String>(
+                                      child: Text(tickerName),
+                                      value: tickerName,
+                                    ))
+                                .toList(),
+                          )),
+                    decoration: BoxDecoration(
+                        border: Border.all(color: Colors.white),
+                        borderRadius: BorderRadius.circular(5)),
+                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+                    height: 45,
+                  ),
+                ],
+              ),
+              SizedBox(
+                width: 10,
+              ),
+              Column(
+                children: [
+                  Row(
+                    children: [
+                      Text("Multipler"),
+                      SizedBox(width: 5),
+                      Icon(Icons.info, size: 15),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Container(
+                    height: 45,
+                    width: 60,
+                    child: TextFormField(
+                      controller: _multiplierController,
+                      cursorColor: Colors.white, // White cursor
+                      style: TextStyle(color: Colors.white), // White text color
+                      keyboardType: TextInputType.number,
+
+                      decoration: InputDecoration(
+                        prefixText: 'X ',
+                        prefixStyle: TextStyle(
+                            color: Colors.white), // White prefix text color
+                        hintText: '1',
+                        hintStyle: TextStyle(
+                            color: Colors.white70), // Hint text color in white
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color: Colors.white), // White border color
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color: Colors
+                                  .white), // White border for enabled state
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color: Colors.white), // White border when focused
+                        ),
+                        counterStyle: TextStyle(
+                            color: Colors.white), // White counter text color
                       ),
-                      child: CircularProgressIndicator())
-                  : DropdownButtonHideUnderline(
-                      child: DropdownButton<String>(
-                      onChanged: (String? value) {
-                        tradeMainState.updateSelectedTickerForSimulation =
-                            value;
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter a number';
+                        }
+                        if (value.length < 2) {
+                          // Adjusted to check for a 2-digit number
+                          return 'Please enter a 2-digit number';
+                        }
+                        return null;
                       },
-                      dropdownColor: Colors.black,
-                      value: tradeMainState.selectedTickerForSimulation,
-                      items: tradeMainState.activeLadderTickers
-                          .map((tickerName) => DropdownMenuItem<String>(
-                                child: Text(tickerName),
-                                value: tickerName,
-                              ))
-                          .toList(),
-                    )),
-              decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white),
-                  borderRadius: BorderRadius.circular(5)),
-              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
-              height: 45,
-            ),
-            SizedBox(
-              width: 5,
-            ),
-            if (_tradeMainProvider?.simulationVisibility == true)
-              Container(
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(1000)),
-                child: InkWell(
+                    ),
+                  )
+                ],
+              ),
+            ],
+          ),
+          SizedBox(
+            height: 5,
+          ),
+          Row(
+            children: [
+              if (_tradeMainProvider?.simulationVisibility == true)
+                Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(1000)),
+                  child: InkWell(
+                      splashColor: Colors.transparent,
+                      onTap: () async {
+                        if (_tradeMainProvider!.selectedTickerForSimulation !=
+                                "Select ticker" &&
+                            _tradeMainProvider?.simulationVisibility == true) {
+                          double multiplierValue =
+                              double.tryParse(_multiplierController.text) ?? 1;
+                          await simulation(
+                              multiplierValue,
+                              _tradeMainProvider!.selectedTickerForSimulation,
+                              context);
+                          refreshDataAtSimulation();
+                        } else {
+                          Fluttertoast.showToast(
+                              msg:
+                                  "Please select ticker from dropdown for simulation");
+                        }
+                      },
+                      child: const FaIcon(
+                        FontAwesomeIcons.circleArrowUp,
+                        color: Color.fromARGB(216, 0, 255, 8),
+                      )),
+                ),
+              SizedBox(
+                width: 10,
+              ),
+              if (_tradeMainProvider?.simulationVisibility == true)
+                Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(100)),
+                  child: InkWell(
                     splashColor: Colors.transparent,
                     onTap: () async {
                       if (_tradeMainProvider!.selectedTickerForSimulation !=
-                              "Select ticker" &&
-                          _tradeMainProvider?.simulationVisibility == true) {
+                          "Select ticker") {
+                        double multiplierValue =
+                            double.tryParse(_multiplierController.text) ?? -1;
                         await simulation(
-                            true,
+                            -multiplierValue,
                             _tradeMainProvider!.selectedTickerForSimulation,
                             context);
                         refreshDataAtSimulation();
@@ -969,43 +1074,15 @@ class _MainPageState extends State<MainPage>
                       }
                     },
                     child: const FaIcon(
-                      FontAwesomeIcons.circleArrowUp,
-                      color: Color.fromARGB(216, 0, 255, 8),
-                    )),
-              ),
-            SizedBox(
-              width: 10,
-            ),
-            if (_tradeMainProvider?.simulationVisibility == true)
-              Container(
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(100)),
-                child: InkWell(
-                  splashColor: Colors.transparent,
-                  onTap: () async {
-                    if (_tradeMainProvider!.selectedTickerForSimulation !=
-                        "Select ticker") {
-                      await simulation(
-                          false,
-                          _tradeMainProvider!.selectedTickerForSimulation,
-                          context);
-                      refreshDataAtSimulation();
-                    } else {
-                      Fluttertoast.showToast(
-                          msg:
-                              "Please select ticker from dropdown for simulation");
-                    }
-                  },
-                  child: const FaIcon(
-                    FontAwesomeIcons.circleArrowDown,
-                    color: Color.fromARGB(255, 255, 0, 0),
+                      FontAwesomeIcons.circleArrowDown,
+                      color: Color.fromARGB(255, 255, 0, 0),
+                    ),
                   ),
-                ),
-              )
-          ],
-        ),
-      ],
+                )
+            ],
+          ),
+        ],
+      ),
     );
   }
 

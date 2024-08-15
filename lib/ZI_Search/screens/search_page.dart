@@ -56,6 +56,7 @@ class _SearchPageState extends State<SearchPage> {
   bool isLoading = false;
   SocketProvider? _socketProvider;
   SocketProvider? _socketProviderWithoutListener;
+  StockPriceListener? _stockPriceListener;
   CreateLadderProvider? _createLadderProvider;
   ApiStateProvider? _apiStateProvider;
   FocusNode _searchBarFocus = FocusNode();
@@ -70,8 +71,8 @@ class _SearchPageState extends State<SearchPage> {
   final List<String> filterList = [
     "Select stocks by sector",
     "Select stocks by Name/Ticker",
-    "Top gainers",
-    "Top losers"
+    "Recommended stocks based on extra cash",
+    "Recommended ETF's based on extra cash"
   ];
   final List<SectorWiseStockListModel> sectorWiseStockList = [];
 
@@ -82,6 +83,7 @@ class _SearchPageState extends State<SearchPage> {
       searchingStocKByName(currentPage);
     });
     appBarProvider = Provider.of(context, listen: false);
+    _stockPriceListener = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
     _createLadderProvider = Provider.of(context, listen: false);
     _themeProvider = Provider.of(context, listen: false);
@@ -118,7 +120,7 @@ class _SearchPageState extends State<SearchPage> {
     try {
       await SearchRestApiService().resetCreationStockList();
 
-      await _createLadderProvider!.getUserStockAndLadder(context);
+      await _createLadderProvider!.getUserStockAndLadder(_stockPriceListener!);
       await Navigator.of(context).push(
           MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
       await searchingStocKByName(currentPage);

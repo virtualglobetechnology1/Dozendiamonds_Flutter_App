@@ -2,14 +2,14 @@ import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class SimulateStockRequest implements ApiRequestResponse {
   String? stockId;
-  bool? increment;
+  double? simulatePriceByStepSizeMultiple;
 
-  SimulateStockRequest({this.stockId, this.increment});
+  SimulateStockRequest({this.stockId, this.simulatePriceByStepSizeMultiple});
 
   @override
   SimulateStockRequest fromJson(Map<String, dynamic> json) {
     stockId = json['stockId'];
-    increment = json['increment'];
+    simulatePriceByStepSizeMultiple = json['simulatePriceByStepSizeMultiple'];
     return this;
   }
 
@@ -17,7 +17,7 @@ class SimulateStockRequest implements ApiRequestResponse {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['stockId'] = stockId;
-    data['increment'] = increment;
+    data['simulatePriceByStepSizeMultiple'] = simulatePriceByStepSizeMultiple;
     return data;
   }
 }
