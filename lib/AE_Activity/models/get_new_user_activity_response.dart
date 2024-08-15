@@ -89,6 +89,10 @@ class ActMessageSubtitle implements ApiRequestResponse {
   double? currentPrice;
   double? totalReturn;
   int? totalQuantity;
+  double? newSellEntry;
+  double? newBuyEntry;
+  int? newSellQty;
+  int? newBuyQty;
   double? sellEntry;
   double? buyEntry;
   double? targetPrice;
@@ -104,10 +108,14 @@ class ActMessageSubtitle implements ApiRequestResponse {
       this.profit,
       this.ticketNumber,
       this.currentPrice,
+      this.newSellEntry,
       this.sellEntry,
+      this.newSellQty,
       this.totalReturn,
       this.totalQuantity,
+      this.newBuyEntry,
       this.buyEntry,
+      this.newBuyQty,
       this.targetPrice,
       this.minimumPrice,
       this.stepSize,
@@ -126,6 +134,10 @@ class ActMessageSubtitle implements ApiRequestResponse {
     currentPrice = double.tryParse(json['currentPrice'].toString()) ?? 0.0;
     sellEntry = double.tryParse(json['sell_entry'].toString()) ?? 0.0;
     buyEntry = double.tryParse(json['buy_entry'].toString()) ?? 0.0;
+    newSellEntry = double.tryParse(json['new_sell_entry'].toString()) ?? 0.0;
+    newBuyEntry = double.tryParse(json['new_buy_entry'].toString()) ?? 0.0;
+    newSellQty = int.tryParse(json['new_sell_qty'].toString()) ?? 0;
+    newBuyQty = int.tryParse(json['new_buy_qty'].toString()) ?? 0;
     targetPrice = double.tryParse(json['target_price'].toString()) ?? 0.0;
     minimumPrice = double.tryParse(json['minimum_price'].toString()) ?? 0.0;
     stepSize = json['step_size'].toString().toString();
@@ -148,6 +160,10 @@ class ActMessageSubtitle implements ApiRequestResponse {
     data['currentPrice'] = currentPrice;
     data['sell_entry'] = sellEntry;
     data['buy_entry'] = buyEntry;
+    data['new_sell_entry'] = newSellEntry;
+    data['new_buy_entry'] = newBuyEntry;
+    data['new_sell_qty'] = newSellQty;
+    data['new_buy_qty'] = newBuyQty;
     data['target_price'] = targetPrice;
     data['minimum_price'] = minimumPrice;
     data['step_size'] = stepSize;
