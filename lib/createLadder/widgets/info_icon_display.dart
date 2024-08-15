@@ -25,10 +25,11 @@ class InfoIconDisplay {
     });
   }
 
-  Widget infoIconDisplay(BuildContext context, String title, String message) {
+  Widget infoIconDisplay(BuildContext context, String title, String message,
+      {double? size}) {
     return IconButton(
       icon: Icon(Icons.info),
-      iconSize: 18,
+      iconSize: size ?? 18,
       onPressed: () {
         // Show the dialog box here
         showDialog(
