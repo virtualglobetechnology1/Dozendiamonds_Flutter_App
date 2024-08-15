@@ -779,6 +779,51 @@ class _ActivityTabState extends State<ActivityTab> {
                 ),
               ],
             ),
+          ],
+          if (activity.actType == "newLimitOrder") ...[
+            Row(
+              children: [
+                Text("$index"),
+                const SizedBox(width: 5),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(
+                      height: 5,
+                    ),
+                    Text(
+                      "${activity.actMessageTitle}".trim(),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        // // color: Colors.white,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    ),
+                    Text(
+                      "Sell Entry Generated: ${activity.actMessageSubtitle?.newSellEntry}\nSell Qty: ${activity.actMessageSubtitle?.newSellQty}\n"
+                          .trim(),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        // // color: Colors.white,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    ),
+                    Text(
+                      "Buy Entry Generated: ${activity.actMessageSubtitle?.newBuyEntry}\nBuy Qty: ${activity.actMessageSubtitle?.newBuyQty}\n"
+                          .trim(),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        // // color: Colors.white,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 5,
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ]
         ],
       ),
