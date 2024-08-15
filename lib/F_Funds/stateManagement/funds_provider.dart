@@ -71,8 +71,11 @@ class FundsProvider extends ChangeNotifier {
                           "0.0") ??
                   0.0);
           extraCashLeft += cashLeft - cashNeeded;
-          print(
-              "paneer ${ladderProvider.stockLadders[i].ladders[j].ladMaxPurchaseCashGain} ${(double.tryParse(ladderProvider.stockLadders[i].ladders[j].ladCashGain ?? "0.0") ?? 0.0)} ${floorToSpecifiedPrecision(value: cashNeeded)},,,,${extraCashLeft}");
+          totalCashGain += double.tryParse(
+                  ladderProvider.stockLadders[i].ladders[j].ladCashGain ??
+                      "0.0") ??
+              0.0;
+          print("paneer ${totalCashGain}");
           unallocatedCashLeftForTrading -=
               ladderProvider.stockLadders[i].ladders[j].ladMaxPurchaseCashGain;
           cashLeftInActiveLadders += cashLeft;

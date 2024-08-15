@@ -99,9 +99,11 @@ class _CustomHomeAppBarWithProviderState
     );
   }
 
-  Widget _mainAppBarContent(GetUserAccountDetailsResponse? accountDetails,
-      Function onTapOfAppBar, PackageInfo packageInfo) {
-    FundsProvider fundsProvider = Provider.of(context);
+  Widget _mainAppBarContent(
+      GetUserAccountDetailsResponse? accountDetails,
+      Function onTapOfAppBar,
+      PackageInfo packageInfo,
+      PortfolioCasDetails portfolioCashDetails) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -132,7 +134,7 @@ class _CustomHomeAppBarWithProviderState
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Text(
-                    "NAV ${amountToInrFormat((fundsProvider.portfolioCasDetails.cashLeft + double.parse(accountDetails?.data?.usrAccuntPositionValue ?? "0.0")))}",
+                    "NAV ${amountToInrFormat((portfolioCashDetails.cashLeft + double.parse(accountDetails?.data?.usrAccuntPositionValue ?? "0.0")))}",
                     style:
                         TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
                   ),
@@ -189,9 +191,9 @@ class _CustomHomeAppBarWithProviderState
       builder: (context, value, child) {
         GetUserAccountDetailsResponse? getUserAccountDetails =
             value.getUserAccountDetails;
-        PortfolioCasDetails portfolioCasDetails = _fundsProvider!
+        PortfolioCasDetails portfolioCashDetails = _fundsProvider!
             .calculatePortfolioCashDetails(
-                Provider.of<LadderProvider>(context), value);
+                Provider.of<LadderProvider>(context, listen: false), value);
 
         return Consumer<ThemeProvider>(builder: (context, themeValue, child) {
           return Align(
@@ -221,8 +223,11 @@ class _CustomHomeAppBarWithProviderState
                   children: [
                     SizedBox(
                       height: AppBar().preferredSize.height,
-                      child: _mainAppBarContent(getUserAccountDetails,
-                          value.onTapOfAppBar, value.packageInfo),
+                      child: _mainAppBarContent(
+                          getUserAccountDetails,
+                          value.onTapOfAppBar,
+                          value.packageInfo,
+                          portfolioCashDetails),
                     ),
                     const SizedBox(
                       height: 10,
@@ -249,7 +254,7 @@ class _CustomHomeAppBarWithProviderState
                         true),
                     _rowElement(
                         "NAV",
-                        (portfolioCasDetails.cashLeft +
+                        (portfolioCashDetails.cashLeft +
                                 double.parse(getUserAccountDetails
                                         ?.data?.usrAccuntPositionValue ??
                                     "0.0"))
@@ -259,16 +264,16 @@ class _CustomHomeAppBarWithProviderState
                         .accountInfoBarFieldVisibility
                         .showUnallocatedCashLeftForTrading)
                       _rowElement(
-                          "Unallocated cash left for trading",
-                          portfolioCasDetails.unallocatedCashLeftForTrading
+                          "(a)Unallocated cash left for trading",
+                          portfolioCashDetails.unallocatedCashLeftForTrading
                               .toStringAsFixed(2),
                           true),
                     if (Provider.of<CustomHomeAppBarProvider>(context)
                         .accountInfoBarFieldVisibility
                         .showCashLeftInActiveLadders)
                       _rowElement(
-                          "Cash left in active ladders",
-                          portfolioCasDetails.cashLeftInActiveLadders
+                          "(b)Cash left in active ladders",
+                          portfolioCashDetails.cashLeftInActiveLadders
                               .toStringAsFixed(2),
                           true),
                     if (Provider.of<CustomHomeAppBarProvider>(context)
@@ -276,7 +281,7 @@ class _CustomHomeAppBarWithProviderState
                         .showCashNeededForActiveLadders)
                       _rowElement(
                           "(c)Cash needed for active ladders",
-                          portfolioCasDetails.cashNeededForActiveLadders
+                          portfolioCashDetails.cashNeededForActiveLadders
                               .toStringAsFixed(2),
                           true),
                     if (Provider.of<CustomHomeAppBarProvider>(context)
@@ -284,14 +289,14 @@ class _CustomHomeAppBarWithProviderState
                         .showExtraCash)
                       _extraCashWidget(
                           "Extra cash (d)left(b-c)/\n(e)generated",
-                          portfolioCasDetails.extraCashLeft,
-                          portfolioCasDetails.extraCashLeft),
+                          portfolioCashDetails.extraCashLeft,
+                          portfolioCashDetails.extraCashLeft),
                     if (Provider.of<CustomHomeAppBarProvider>(context)
                         .accountInfoBarFieldVisibility
                         .showCashForNewLadders)
                       _rowElement(
                           "Cash for new ladders(a+d)",
-                          portfolioCasDetails.cashForNewLadders
+                          portfolioCashDetails.cashForNewLadders
                               .toStringAsFixed(2),
                           true),
                     if (Provider.of<CustomHomeAppBarProvider>(context)
@@ -299,14 +304,14 @@ class _CustomHomeAppBarWithProviderState
                         .showCashLeft)
                       _rowElement(
                           "Cash left(a+b)",
-                          portfolioCasDetails.cashLeft.toStringAsFixed(2),
+                          portfolioCashDetails.cashLeft.toStringAsFixed(2),
                           true),
                     if (Provider.of<CustomHomeAppBarProvider>(context)
                         .accountInfoBarFieldVisibility
                         .showFundsInPlay)
                       _rowElement(
                           "Funds in play",
-                          portfolioCasDetails.fundsInplay.toStringAsFixed(2),
+                          portfolioCashDetails.fundsInplay.toStringAsFixed(2),
                           true),
                     Divider(
                       color: Colors.white,

@@ -98,6 +98,4 @@ class CustomHomeAppBarProvider extends ChangeNotifier {
       throw e;
     }
   }
-
-  void calculatePortfolioCashCalculations() {}
 }
