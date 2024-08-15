@@ -1059,7 +1059,7 @@ class _MainPageState extends State<MainPage>
                       if (_tradeMainProvider!.selectedTickerForSimulation !=
                           "Select ticker") {
                         double multiplierValue =
-                            double.tryParse(_multiplierController.text) ?? -1;
+                            double.tryParse(_multiplierController.text) ?? 1;
                         await simulation(
                             -multiplierValue,
                             _tradeMainProvider!.selectedTickerForSimulation,
