@@ -2,6 +2,7 @@ import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -32,6 +33,7 @@ class _CustomHomeAppBarWithProviderState
     extends State<CustomHomeAppBarWithProvider> {
   CustomHomeAppBarProvider? _stateProvider;
   FundsProvider? _fundsProvider;
+  DeviceAspectRatio? deviceAspectRatio;
 
   ApiStateProvider? _apiStateProvider;
   @override
@@ -196,6 +198,9 @@ class _CustomHomeAppBarWithProviderState
                 Provider.of<LadderProvider>(context, listen: false), value);
 
         return Consumer<ThemeProvider>(builder: (context, themeValue, child) {
+          // double smallScreenWidth = deviceAspectRatio!.smallScreenWidth;
+          // print("small Screen Width $smallScreenWidth");
+
           return Align(
             alignment: Alignment.topCenter,
             child: Container(

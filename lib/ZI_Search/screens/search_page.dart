@@ -963,9 +963,7 @@ class _SearchPageState extends State<SearchPage> {
                 ? CustomHomeAppBarWithProvider(
                     backButton: false,
                     leadingAction: _triggerDrawer,
-                    widthOfWidget: deviceAspectRatio
-                        .largeScreenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
-                    )
+                  )
                 : CustomHomeAppBarWithProvider(
                     backButton: false,
                     leadingAction: _triggerDrawer,
