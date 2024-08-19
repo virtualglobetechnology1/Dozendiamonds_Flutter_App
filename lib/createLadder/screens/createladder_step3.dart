@@ -462,6 +462,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
               _isBtnClicked = true;
               Navigator.of(context).push(MaterialPageRoute(builder: ((context) {
                 _isBtnClicked = false;
+                _stateProvider!.updateLimitCashNeeded(false);
                 return CreateLadder4(widget.stockName, widget.ladStockName);
               })));
             }
