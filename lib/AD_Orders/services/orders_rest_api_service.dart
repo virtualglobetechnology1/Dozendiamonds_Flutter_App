@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:dozen_diamond/AD_Orders/models/partial_order_generation_request.dart';
+import 'package:dozen_diamond/AD_Orders/models/partial_order_generation_response.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:http/http.dart' as http;
@@ -78,6 +80,31 @@ class OrdersRestApiService {
 
       if (httpStatusChecker(response)) {
         return UserOrderDownloadCsvResponse()
+            .fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<PartialOrderGenerationResponse> partialOrderGeneration(
+      PartialOrderGenerationRequest partialOrderGenerationRequest) async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await _getUserID;
+      var payload = json.encode(partialOrderGenerationRequest.toJson());
+      print(payload);
+      var url = Uri.parse("$baseUrl$userId/ladder/openorder/partial-order");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return PartialOrderGenerationResponse()
             .fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
