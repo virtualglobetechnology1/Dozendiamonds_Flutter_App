@@ -121,13 +121,13 @@ class _CreateLadder3State extends State<CreateLadder3> {
                 controller: _stateProvider!.cashAllocatedController,
                 onTap: () {
                   List<String> splittedValues = doublValueSplitterBydot(
-                      _stateProvider!
-                          .currentStockParameters.clpCashAllocated!.text);
+                      _stateProvider!.ladderCreationParametersScreen2
+                          .clpCashAllocated!.text);
                   _stateProvider!.updateCashAllocated(
                     splittedValues[0],
                     splittedValues[1],
-                    _stateProvider!
-                        .currentStockParameters.clpCashAllocated!.text.length,
+                    _stateProvider!.ladderCreationParametersScreen2
+                        .clpCashAllocated!.text.length,
                   );
                 },
                 onChanged: (inputCashAllocated) {
@@ -509,7 +509,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                             child: Consumer<CreateLadderProvider>(
                               builder: (context, value, child) {
                                 return _stateProvider!
-                                        .stockAndLadderList.isEmpty
+                                        .ladderCreationScreen2.isEmpty
                                     ? CircularProgressIndicator()
                                     : Consumer<ThemeProvider>(
                                         builder: (context, themeValue, child) {

@@ -4,6 +4,7 @@ import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
+import 'package:dozen_diamond/createLadder/models/ladder_creation_screen1.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
@@ -234,7 +235,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     });
   }
 
-//these function navigates to the SearchPage, it is used and called when there are no StockAndLadderList data available.
+//these function navigates to the SearchPage, it is used and called when there are no  data available.
   void navigateToSearchPage(BuildContext context) {
     Navigator.of(context).push(MaterialPageRoute(
       builder: (context) {
@@ -247,8 +248,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   }
 
   Widget stockAndLadderBuilder(
-      List<StockLadderNameModel> listofData,
-      StockLadderNameModel stockLadderProvData,
+      List<LadderCreationScreen1> listofData,
+      LadderCreationScreen1 stockLadderProvData,
       int valueIndex,
       int stockListIndex) {
     return Container(
@@ -462,7 +463,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       height: MediaQuery.of(context).size.height * 0.1,
       child: Consumer<CreateLadderProvider>(
         builder: (_, value, __) {
-          if (value.stockAndLadderList.isEmpty) {
+          if (value.ladderCreationScreen1.isEmpty) {
             return Center(child: Container());
           }
           return Center(
@@ -471,12 +472,12 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 if (!_isBtnClicked) {
                   Navigator.of(context).push(MaterialPageRoute(
                       builder: (context) => CreateLadder2(
-                          value.stockAndLadderList[value.index].clpId,
-                          value.stockAndLadderList[value.index].clpStockName,
-                          value.stockAndLadderList[value.index].stockLadders
+                          value.ladderCreationScreen1[value.index].clpId,
+                          value.ladderCreationScreen1[value.index].clpStockName,
+                          value.ladderCreationScreen1[value.index].stockLadders
                                       ?.isNotEmpty ??
                                   false
-                              ? value.stockAndLadderList[value.index]
+                              ? value.ladderCreationScreen1[value.index]
                                       .stockLadders![0].ladderName ??
                                   ""
                               : "",
@@ -484,7 +485,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 }
               },
               child: Text(
-                  "Select ${value.stockAndLadderList[value.index].clpStockName} Parameters"),
+                  "Select ${value.ladderCreationScreen1[value.index].clpStockName} Parameters"),
             ),
           );
         },
@@ -497,7 +498,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       height: MediaQuery.of(context).size.height * 0.6,
       child: Consumer<CreateLadderProvider>(
         builder: (context, value, child) {
-          if (value.stockAndLadderList.isEmpty) {
+          if (value.ladderCreationScreen1.isEmpty) {
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -514,11 +515,11 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                     proxyDecorator: itemIsBeingDraggedStyle,
                     children: [
                       for (int stockListIndex = 0;
-                          stockListIndex < value.stockAndLadderList.length;
+                          stockListIndex < value.ladderCreationScreen1.length;
                           stockListIndex++)
                         stockAndLadderBuilder(
-                            value.stockAndLadderList,
-                            value.stockAndLadderList[stockListIndex],
+                            value.ladderCreationScreen1,
+                            value.ladderCreationScreen1[stockListIndex],
                             value.index,
                             stockListIndex),
                     ],
@@ -530,11 +531,11 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   child: ListView(
                     children: [
                       for (int stockListIndex = 0;
-                          stockListIndex < value.stockAndLadderList.length;
+                          stockListIndex < value.ladderCreationScreen1.length;
                           stockListIndex++)
                         stockAndLadderBuilder(
-                            value.stockAndLadderList,
-                            value.stockAndLadderList[stockListIndex],
+                            value.ladderCreationScreen1,
+                            value.ladderCreationScreen1[stockListIndex],
                             value.index,
                             stockListIndex),
                     ],

@@ -1,18 +1,20 @@
+import 'package:flutter/material.dart';
+
 class LadderCreationScreen3 {
-  int? numberOfStepsAbove;
-  double? stepSize;
+  TextEditingController? numberOfStepsAbove;
+  TextEditingController? clpStepSize;
   int? numberOfStepsBelow;
-  int? buySellQty;
+  TextEditingController? clpDefaultBuySellQuantity;
   double? cashNeeded;
   double? cashLeft;
   double? actualCashAllocated;
 
   LadderCreationScreen3(
-      {this.numberOfStepsAbove,
-      this.stepSize,
-      this.numberOfStepsBelow,
-      this.buySellQty,
-      this.cashNeeded,
-      this.cashLeft,
-      this.actualCashAllocated});
+      {required this.numberOfStepsAbove,
+      required this.clpStepSize,
+      required this.numberOfStepsBelow,
+      required this.clpDefaultBuySellQuantity,
+      required this.cashNeeded,
+      required this.cashLeft,
+      required this.actualCashAllocated});
 }

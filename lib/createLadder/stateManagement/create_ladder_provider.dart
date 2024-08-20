@@ -14,6 +14,8 @@ import '../models/ladder_creation_screen1.dart';
 import '../models/ladder_creation_screen2.dart';
 import '../models/ladder_creation_screen3.dart';
 
+import '../models/ladder_creation_screen_bundle.dart';
+
 enum StockValueType {
   targetPrice,
   minimumPrice,
@@ -29,7 +31,8 @@ enum StockValueType {
 class CreateLadderProvider extends ChangeNotifier {
   int? _stockSubscribedId;
   String? _subscribedStockPrice;
-  List<StockLadderNameModel> _stockAndLadderList = [];
+
+  List<LadderCreationScreenBundle> _stockLadderParameters = [];
 
   List<LadderCreationScreen1> _ladderCreationScreen1 = [];
   List<LadderCreationScreen2> _ladderCreationScreen2 = [];
@@ -53,7 +56,8 @@ class CreateLadderProvider extends ChangeNotifier {
   List<LadderCreationScreen3> get ladderCreationScreen3 =>
       _ladderCreationScreen3;
 
-  List<StockLadderNameModel> get stockAndLadderList => _stockAndLadderList;
+  List<LadderCreationScreenBundle> get stockLadderParameters =>
+      _stockLadderParameters;
 
   int? get stockSubscribedId => _stockSubscribedId;
   String? get subscribedStockPrice => _subscribedStockPrice;
@@ -79,15 +83,27 @@ class CreateLadderProvider extends ChangeNotifier {
     _index = indexBunch;
   }
 
-  StockLadderNameModel get currentStockParameters => _stockAndLadderList[index];
-
   LadderCreationScreen1 get ladderCreationParametersScreen1 =>
       _ladderCreationScreen1[index];
+
+  LadderCreationScreen2 get ladderCreationParametersScreen2 =>
+      _ladderCreationScreen2[index];
+
+  LadderCreationScreen3 get ladderCreationParametersScreen3 =>
+      _ladderCreationScreen3[index];
+
+  String get stockSymSecurityId =>
+      ladderCreationParametersScreen1.clpStockName ?? "N/A";
 
   double get initialBuyPrice =>
       double.tryParse(ladderCreationParametersScreen1
           .clpInitialPurchasePrice!.text
           .replaceAll(',', '')) ??
+      0.0;
+
+  double get targetPriceMultiplier =>
+      double.tryParse(
+          ladderCreationParametersScreen1.targetPriceMultiplier!.text) ??
       0.0;
 
   double get targetPrice =>
@@ -99,89 +115,81 @@ class CreateLadderProvider extends ChangeNotifier {
       double.tryParse(ladderCreationParametersScreen1.clpMinimumPrice!.text
           .replaceAll(',', '')) ??
       0.0;
-  double get stepSize =>
-      double.tryParse(
-          currentStockParameters.clpStepSize!.text.replaceAll(',', '')) ??
-      0.0;
-
-  String get stockSymSecurityId => currentStockParameters.clpStockName ?? "N/A";
 
   double get cashAllocated =>
-      double.tryParse(
-          currentStockParameters.clpCashAllocated!.text.replaceAll(',', '')) ??
+      double.tryParse(ladderCreationParametersScreen2.clpCashAllocated!.text
+          .replaceAll(',', '')) ??
+      0.0;
+  double get estInitialBuyCash =>
+      double.tryParse(ladderCreationParametersScreen2.initialBuyCash!.text
+          .replaceAll(',', '')) ??
       0.0;
 
   int get initialBuyQty =>
-      int.tryParse(currentStockParameters.clpInitialBuyQuantity!.text
+      int.tryParse(ladderCreationParametersScreen2.clpInitialBuyQuantity!.text
           .replaceAll(',', '')) ??
       0;
-  int get buySellQty =>
-      int.tryParse(currentStockParameters.clpDefaultBuySellQuantity!.text
-          .replaceAll(',', '')) ??
-      0;
-  int get numberOfStepsAbove =>
-      int.tryParse(currentStockParameters.numberOfStepsAbove!.text
-          .replaceAll(',', '')) ??
-      0;
-  int get numberOfStepsBelow => currentStockParameters.numberOfStepsBelow ?? 0;
-  double get targetPriceMultiplier =>
-      double.tryParse(currentStockParameters.targetPriceMultiplier!.text) ??
-      0.0;
-  double get estInitialBuyCash =>
-      double.tryParse(
-          currentStockParameters.initialBuyCash!.text.replaceAll(',', '')) ??
-      0.0;
+
   double get actualInitialBuyCash =>
-      double.tryParse(currentStockParameters.actualInitialBuyCash!.text
+      double.tryParse(ladderCreationParametersScreen2.actualInitialBuyCash!.text
           .replaceAll(',', '')) ??
       0.0;
 
-  double get cashNeeded =>
-      double.tryParse(
-          currentStockParameters.cashNeeded!.text.replaceAll(',', '')) ??
+  int get numberOfStepsAbove =>
+      int.tryParse(ladderCreationParametersScreen3.numberOfStepsAbove!.text
+          .replaceAll(',', '')) ??
+      0;
+  double get stepSize =>
+      double.tryParse(ladderCreationParametersScreen3.clpStepSize!.text
+          .replaceAll(',', '')) ??
       0.0;
+  int get numberOfStepsBelow =>
+      ladderCreationParametersScreen3.numberOfStepsBelow ?? 0;
 
-  double get cashLeft =>
-      double.tryParse(
-          currentStockParameters.cashLeft!.text.replaceAll(',', '')) ??
-      0.0;
+  int get buySellQty =>
+      int.tryParse(ladderCreationParametersScreen3
+          .clpDefaultBuySellQuantity!.text
+          .replaceAll(',', '')) ??
+      0;
+
+  double get cashNeeded => ladderCreationParametersScreen3.cashNeeded ?? 0.0;
+
+  double get cashLeft => ladderCreationParametersScreen3.cashLeft ?? 0.0;
 
   double get actualCashAllocated =>
-      double.tryParse(currentStockParameters.actualCashAllocated!.text
-          .replaceAll(',', '')) ??
-      0.0;
+      ladderCreationParametersScreen3.actualCashAllocated ?? 0.0;
+
   TextEditingController get initialBuyPriceController =>
-      currentStockParameters.clpInitialPurchasePrice!;
+      ladderCreationParametersScreen1.clpInitialPurchasePrice!;
 
   TextEditingController get targetPriceMultiplierController =>
-      currentStockParameters.targetPriceMultiplier!;
+      ladderCreationParametersScreen1.targetPriceMultiplier!;
+  TextEditingController get targetPriceController =>
+      ladderCreationParametersScreen1.clpTargetPrice!;
 
   TextEditingController get minimumPriceController =>
-      currentStockParameters.clpMinimumPrice!;
-
-  TextEditingController get targetPriceController =>
-      currentStockParameters.clpTargetPrice!;
-
-  TextEditingController get stepSizeController =>
-      currentStockParameters.clpStepSize!;
-
-  TextEditingController get numberOfStepsAboveController =>
-      currentStockParameters.numberOfStepsAbove!;
-
-  TextEditingController get initialBuyCashController =>
-      currentStockParameters.initialBuyCash!;
-
-  TextEditingController get actualInitialBuyCashController =>
-      currentStockParameters.actualInitialBuyCash!;
-
-  TextEditingController get initialBuyQtyController =>
-      currentStockParameters.clpInitialBuyQuantity!;
-
-  TextEditingController get buySellQtyController =>
-      currentStockParameters.clpDefaultBuySellQuantity!;
+      ladderCreationParametersScreen1.clpMinimumPrice!;
 
   TextEditingController get cashAllocatedController =>
-      currentStockParameters.clpCashAllocated!;
+      ladderCreationParametersScreen2.clpCashAllocated!;
+
+  TextEditingController get initialBuyCashController =>
+      ladderCreationParametersScreen2.initialBuyCash!;
+
+  TextEditingController get initialBuyQtyController =>
+      ladderCreationParametersScreen2.clpInitialBuyQuantity!;
+
+  TextEditingController get actualInitialBuyCashController =>
+      ladderCreationParametersScreen2.actualInitialBuyCash!;
+
+  TextEditingController get numberOfStepsAboveController =>
+      ladderCreationParametersScreen3.numberOfStepsAbove!;
+
+  TextEditingController get stepSizeController =>
+      ladderCreationParametersScreen3.clpStepSize!;
+
+  TextEditingController get buySellQtyController =>
+      ladderCreationParametersScreen3.clpDefaultBuySellQuantity!;
 
   void updateTargetPrice(
       String stringTargetPrice, String stringAfterDecimal, int cursorOffset) {
@@ -244,7 +252,7 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   set numberOfStepsAbove(int value) {
-    _stockAndLadderList[index].numberOfStepsAbove =
+    _ladderCreationScreen3[index].numberOfStepsAbove =
         TextEditingController(text: intToUnits(value));
     notifyListeners();
   }
@@ -252,10 +260,14 @@ class CreateLadderProvider extends ChangeNotifier {
   void updateLimitCashNeeded(bool limitCashNeeded) {
     _limitCashNeeded = limitCashNeeded;
     int numberOfStepsAboveTemp =
-        int.tryParse(_stockAndLadderList[index].numberOfStepsAbove!.text) ?? 0;
+        int.tryParse(_ladderCreationScreen3[index].numberOfStepsAbove!.text) ??
+            0;
     if (limitCashNeeded) {
       if (cashLeft > cashNeeded) {
         while (true) {
+          if (numberOfStepsAboveTemp == 70) {
+            break;
+          }
           numberOfStepsAboveTemp++;
 
           updateNumberOfStepsAbove(numberOfStepsAboveTemp.toString(), 0);
@@ -290,11 +302,14 @@ class CreateLadderProvider extends ChangeNotifier {
         }
       } else {
         while (true) {
+          if (numberOfStepsAboveTemp == 30) {
+            break;
+          }
           if (cashLeft >= cashNeeded) {
-            _stockAndLadderList[index].numberOfStepsAbove!.text =
+            _ladderCreationScreen3[index].numberOfStepsAbove!.text =
                 intToUnits(numberOfStepsAboveTemp);
-            _stockAndLadderList[index].cashLeft!.text =
-                _stockAndLadderList[index].cashNeeded!.text;
+            _ladderCreationScreen3[index].cashLeft =
+                _ladderCreationScreen3[index].cashNeeded;
             _calculateStepSize(byUsingNumberOfStepsAbove: true);
             break;
           }
@@ -305,7 +320,7 @@ class CreateLadderProvider extends ChangeNotifier {
       }
     } else {
       numberOfStepsAbove = 40;
-      _stockAndLadderList[index].numberOfStepsAbove!.text =
+      _ladderCreationScreen3[index].numberOfStepsAbove!.text =
           intToUnits(numberOfStepsAbove);
 
       _calculateCashLeft(numberOfStepsAbove);
@@ -320,8 +335,8 @@ class CreateLadderProvider extends ChangeNotifier {
     if (oldIndex < newIndex) {
       --newIndex;
     }
-    StockLadderNameModel item = _stockAndLadderList.removeAt(oldIndex);
-    _stockAndLadderList.insert(newIndex, item);
+    LadderCreationScreenBundle item = _stockLadderParameters.removeAt(oldIndex);
+    _stockLadderParameters.insert(newIndex, item);
     notifyListeners();
   }
 
@@ -351,7 +366,7 @@ class CreateLadderProvider extends ChangeNotifier {
     int parsedNumberOfStepsAbove =
         int.tryParse(stringNumberOfStepsAbove ?? "") ?? 0;
 
-    _stockAndLadderList[index].numberOfStepsAbove!.text =
+    _ladderCreationScreen3[index].numberOfStepsAbove!.text =
         intToUnits(parsedNumberOfStepsAbove);
     notifyListeners();
   }
@@ -463,11 +478,11 @@ class CreateLadderProvider extends ChangeNotifier {
 
   void _calculateInitialBuyQty({forLimitCash = false}) {
     if (forLimitCash) {
-      _stockAndLadderList[index].clpInitialBuyQuantity!.text =
+      _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
           intToUnits((buySellQty * numberOfStepsAbove).floor());
     } else {
       if (targetPrice > 0 && targetPrice > initialBuyPrice) {
-        _stockAndLadderList[index].clpInitialBuyQuantity!.text =
+        _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
             intToUnits(((cashAllocated / initialBuyPrice) * (k1 / k2)).floor());
       } else {}
     }
@@ -475,7 +490,7 @@ class CreateLadderProvider extends ChangeNotifier {
 
   void resetIbqToEstInitialBuyCashQty() {
     if (initialBuyQtyWarning.length > 0) {
-      _stockAndLadderList[index].clpInitialBuyQuantity!.text =
+      _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
           intToUnits(((cashAllocated / initialBuyPrice) * (k1 / k2)).floor());
       _calculateActualInitialBuyCash();
       updateInitialBuyQtyWarning = "";
@@ -494,13 +509,13 @@ class CreateLadderProvider extends ChangeNotifier {
       updateTargetPriceWarning = "";
     }
 
-    _stockAndLadderList[index].clpTargetPrice!.text = amountToInrFormatCLP(
+    _ladderCreationScreen1[index].clpTargetPrice!.text = amountToInrFormatCLP(
         targetPriceMultiplier * initialBuyPrice,
         decimalDigit: 2);
   }
 
   void _calculateTargetPriceMultiplier() {
-    _stockAndLadderList[index].targetPriceMultiplier!.text =
+    _ladderCreationScreen1[index].targetPriceMultiplier!.text =
         (targetPrice / initialBuyPrice).toStringAsFixed(2);
   }
 
@@ -516,30 +531,32 @@ class CreateLadderProvider extends ChangeNotifier {
     if (finalBuySellQty <= 0) {
       finalBuySellQty = 1;
     }
-    _stockAndLadderList[index].clpDefaultBuySellQuantity!.text =
+    _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text =
         intToUnits(finalBuySellQty);
   }
 
   void _calculateEstInitialBuyCash() {
     double calculatedInitialBuyCash = cashAllocated * (k1 / k2);
 
-    _stockAndLadderList[index].initialBuyCash!.text =
+    _ladderCreationScreen2[index].initialBuyCash!.text =
         amountToInrFormatCLP(calculatedInitialBuyCash, decimalDigit: 2);
   }
 
   void _calculateActualInitialBuyCash() {
     double calculatedActualInitialBuyCash = initialBuyQty * initialBuyPrice;
-    _stockAndLadderList[index].actualInitialBuyCash!.text =
+    _ladderCreationScreen2[index].actualInitialBuyCash!.text =
         amountToInrFormatCLP(calculatedActualInitialBuyCash, decimalDigit: 2);
   }
 
   void _calculateStepSize({byUsingNumberOfStepsAbove = false}) {
     if (byUsingNumberOfStepsAbove) {
-      _stockAndLadderList[index].clpStepSize!.text = amountToInrFormatCLP(
+      print(
+          "targetPrice is $targetPrice, and NumberOfStepsAbove is $numberOfStepsAbove");
+      _ladderCreationScreen3[index].clpStepSize!.text = amountToInrFormatCLP(
           ((targetPrice - initialBuyPrice) / numberOfStepsAbove),
           decimalDigit: 2);
     } else {
-      _stockAndLadderList[index].clpStepSize!.text = amountToInrFormatCLP(
+      _ladderCreationScreen3[index].clpStepSize!.text = amountToInrFormatCLP(
           ((targetPrice - initialBuyPrice) /
               (initialBuyQty / buySellQty).floor()),
           decimalDigit: 2);
@@ -549,39 +566,36 @@ class CreateLadderProvider extends ChangeNotifier {
 
   void _calculateNumberOfStepsBelow() {
     int numberOfStepsBelowTemp = (initialBuyPrice / stepSize).floor();
-    _stockAndLadderList[index].numberOfStepsBelow = numberOfStepsBelowTemp;
+    _ladderCreationScreen3[index].numberOfStepsBelow = numberOfStepsBelowTemp;
   }
 
   void _calculateCashNeeded(int numberOfStepsAboveTemp) {
     _calculateBuySellQty();
     print("your nb is ${initialBuyPrice / stepSize}");
-    int nb = (initialBuyPrice / stepSize).round();
+    int nb = (initialBuyPrice / stepSize).ceil();
     print(
         "in the function the values are buysellqtu $buySellQty and numberOfStepsBelow $nb and $initialBuyPrice");
-    _stockAndLadderList[index].cashNeeded!.text = amountStringSplittedFormatted(
-        (buySellQty * nb * (initialBuyPrice / 2)).toStringAsFixed(2));
+    _ladderCreationScreen3[index].cashNeeded =
+        (buySellQty * nb * (initialBuyPrice / 2));
   }
 
   void _calculateCashLeft(int numberOfStepsAboveTemp) {
-    _stockAndLadderList[index].cashLeft!.text = amountStringSplittedFormatted(
-        (cashAllocated -
-                ((buySellQty * numberOfStepsAboveTemp) * initialBuyPrice))
-            .toStringAsFixed(2));
+    _ladderCreationScreen3[index].cashLeft = (cashAllocated -
+        ((buySellQty * numberOfStepsAboveTemp) * initialBuyPrice));
   }
 
   void _calculateNumberOfStepsAbove() {
-    _stockAndLadderList[index].numberOfStepsAbove = TextEditingController(
+    _ladderCreationScreen3[index].numberOfStepsAbove = TextEditingController(
         text: intToUnits((initialBuyQty / buySellQty).round()));
   }
 
   void _calculateActualCashAllocated() {
-    _stockAndLadderList[index].actualCashAllocated!.text =
-        ((buySellQty * numberOfStepsAbove * initialBuyPrice) + cashNeeded)
-            .toString();
+    _ladderCreationScreen3[index].actualCashAllocated =
+        ((buySellQty * numberOfStepsAbove * initialBuyPrice) + cashNeeded);
   }
 
   void updateNumberOfStepAboveToInitial() {
-    _stockAndLadderList[index].numberOfStepsAbove =
+    _ladderCreationScreen3[index].numberOfStepsAbove =
         TextEditingController(text: intToUnits(40));
   }
 
@@ -595,13 +609,13 @@ class CreateLadderProvider extends ChangeNotifier {
       case StockValueType.initialBuyQty:
         String unitsFormattedInitialBuyQty =
             intToUnits(int.tryParse(value ?? "0") ?? 0);
-        _stockAndLadderList[index].clpInitialBuyQuantity!.value =
+        _ladderCreationScreen2[index].clpInitialBuyQuantity!.value =
             TextEditingValue(
           text: unitsFormattedInitialBuyQty,
           selection: TextSelection.fromPosition(
             TextPosition(
                 offset: cursorOffset -
-                    (_stockAndLadderList[_index]
+                    (_ladderCreationScreen2[_index]
                             .clpInitialBuyQuantity!
                             .text
                             .length -
@@ -614,7 +628,8 @@ class CreateLadderProvider extends ChangeNotifier {
                 double.tryParse(value ?? "0.0") ?? 0.0,
                 decimalDigit: decimalDigits) +
             valueAfterDecimal;
-        _stockAndLadderList[index].clpCashAllocated!.value = TextEditingValue(
+        _ladderCreationScreen2[index].clpCashAllocated!.value =
+            TextEditingValue(
           text: inrFormattedCashAllocated,
           selection: TextSelection.fromPosition(
             TextPosition(offset: inrFormattedCashAllocated.length),
@@ -626,7 +641,7 @@ class CreateLadderProvider extends ChangeNotifier {
                 double.tryParse(value ?? "0.0") ?? 0.0,
                 decimalDigit: decimalDigits) +
             valueAfterDecimal;
-        _stockAndLadderList[index].clpMinimumPrice!.value = TextEditingValue(
+        _ladderCreationScreen1[index].clpMinimumPrice!.value = TextEditingValue(
           text: inrFormattedMinimumPrice,
           selection: TextSelection.fromPosition(
             TextPosition(offset: inrFormattedMinimumPrice.length),
@@ -638,7 +653,7 @@ class CreateLadderProvider extends ChangeNotifier {
                 double.tryParse(value ?? "0.0") ?? 0.0,
                 decimalDigit: decimalDigits) +
             valueAfterDecimal;
-        _stockAndLadderList[index].clpTargetPrice!.value = TextEditingValue(
+        _ladderCreationScreen1[index].clpTargetPrice!.value = TextEditingValue(
           text: inrFormattedTargetPrice,
           selection: TextSelection.fromPosition(
             TextPosition(offset: inrFormattedTargetPrice.length),
@@ -650,7 +665,7 @@ class CreateLadderProvider extends ChangeNotifier {
                 double.tryParse(value ?? "0.0") ?? 0.0,
                 decimalDigit: decimalDigits) +
             valueAfterDecimal;
-        _stockAndLadderList[index].clpStepSize!.value = TextEditingValue(
+        _ladderCreationScreen3[index].clpStepSize!.value = TextEditingValue(
           text: inrFormattedStepSize,
           selection: TextSelection.fromPosition(
             TextPosition(offset: inrFormattedStepSize.length),
@@ -660,13 +675,13 @@ class CreateLadderProvider extends ChangeNotifier {
       case StockValueType.buySellQty:
         String unitsFormattedBuySellQty =
             intToUnits(int.tryParse(value ?? "1") ?? 1);
-        _stockAndLadderList[index].clpDefaultBuySellQuantity!.value =
+        _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.value =
             TextEditingValue(
           text: unitsFormattedBuySellQty,
           selection: TextSelection.fromPosition(
             TextPosition(
                 offset: cursorOffset -
-                    (_stockAndLadderList[_index]
+                    (_ladderCreationScreen3[_index]
                             .clpDefaultBuySellQuantity!
                             .text
                             .length -
@@ -675,7 +690,7 @@ class CreateLadderProvider extends ChangeNotifier {
         );
         break;
       case StockValueType.targetPriceMultiplier:
-        _stockAndLadderList[index].targetPriceMultiplier!.value =
+        _ladderCreationScreen1[index].targetPriceMultiplier!.value =
             TextEditingValue(
           text: value ?? "1.1",
           selection: TextSelection.fromPosition(
@@ -688,7 +703,7 @@ class CreateLadderProvider extends ChangeNotifier {
                 double.tryParse(value ?? "0.0") ?? 0.0,
                 decimalDigit: decimalDigits) +
             valueAfterDecimal;
-        _stockAndLadderList[index].initialBuyCash!.value = TextEditingValue(
+        _ladderCreationScreen2[index].initialBuyCash!.value = TextEditingValue(
           text: inrFormattedInitialBuyCash,
           selection: TextSelection.fromPosition(
             TextPosition(offset: inrFormattedInitialBuyCash.length),
@@ -700,7 +715,7 @@ class CreateLadderProvider extends ChangeNotifier {
                 double.tryParse(value ?? "0.0") ?? 0.0,
                 decimalDigit: decimalDigits) +
             valueAfterDecimal;
-        _stockAndLadderList[index].actualInitialBuyCash!.value =
+        _ladderCreationScreen2[index].actualInitialBuyCash!.value =
             TextEditingValue(
           text: inrFormattedActualInitialBuyCash,
           selection: TextSelection.fromPosition(
@@ -713,7 +728,7 @@ class CreateLadderProvider extends ChangeNotifier {
 
   double get k {
     if (_index >= 0 &&
-        _stockAndLadderList.isNotEmpty &&
+        _ladderCreationScreen1.isNotEmpty &&
         targetPrice > 0 &&
         initialBuyPrice > 0) {
       return targetPrice / initialBuyPrice;
@@ -722,14 +737,14 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   double get k1 {
-    if (k > 0 && _stockAndLadderList.isNotEmpty) {
+    if (k > 0 && _ladderCreationScreen1.isNotEmpty) {
       return (2 * k - 2);
     }
     return 0;
   }
 
   double get k2 {
-    if (k > 0 && _stockAndLadderList.isNotEmpty) {
+    if (k > 0 && _ladderCreationScreen1.isNotEmpty) {
       return (2 * k - 1);
     }
     return 0;
@@ -789,8 +804,31 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   void addListOfStocksAndLadders(
-      List<StockLadderNameModel> stockAndLaddersBunch) {
-    _stockAndLadderList = stockAndLaddersBunch;
+      List<LadderCreationScreenBundle> ladderCreationBundles) {
+    _ladderCreationScreen1 =
+        ladderCreationBundles.expand((bundle) => bundle.screen1List).toList();
+
+    // Print each item in _ladderCreationScreen1
+    for (var screen1 in _ladderCreationScreen1) {
+      print('clpStockName: ${screen1.clpStockName}');
+      print('clpId: ${screen1.clpId}');
+      print('clpStockId: ${screen1.clpStockId}');
+      print('isLadderCreated: ${screen1.isLadderCreated}');
+      print(
+          'clpInitialPurchasePrice: ${screen1.clpInitialPurchasePrice?.text}');
+      print('targetPriceMultiplier: ${screen1.targetPriceMultiplier?.text}');
+      print('clpTargetPrice: ${screen1.clpTargetPrice?.text}');
+      print('clpMinimumPrice: ${screen1.clpMinimumPrice?.text}');
+      print('symSecurityCode: ${screen1.symSecurityCode}');
+      print('ladId: ${screen1.ladId}');
+      // Add more fields as needed
+    }
+
+    _ladderCreationScreen2 =
+        ladderCreationBundles.expand((bundle) => bundle.screen2List).toList();
+    _ladderCreationScreen3 =
+        ladderCreationBundles.expand((bundle) => bundle.screen3List).toList();
+
     notifyListeners();
   }
 
@@ -798,12 +836,15 @@ class CreateLadderProvider extends ChangeNotifier {
     if (_index >= 0) {
       _index = -1;
     }
-    _stockAndLadderList.removeAt(index);
+    _stockLadderParameters.removeAt(index);
+    _ladderCreationScreen1.removeAt(index);
+    _ladderCreationScreen2.removeAt(index);
+    _ladderCreationScreen3.removeAt(index);
     notifyListeners();
   }
 
   void clearAllStockAndLadders() {
-    _stockAndLadderList.clear();
+    _ladderCreationScreen1.clear();
     notifyListeners();
   }
 
@@ -816,9 +857,9 @@ class CreateLadderProvider extends ChangeNotifier {
             int.parse(socketData['stock_current_price']) / 100,
             decimalDigit: 2);
       }
-      for (int i = 0; i < _stockAndLadderList.length; i++) {
-        if (_stockAndLadderList[i].symSecurityCode == parsedId) {
-          _stockAndLadderList[i].clpInitialPurchasePrice!.text =
+      for (int i = 0; i < _ladderCreationScreen1.length; i++) {
+        if (_ladderCreationScreen1[i].symSecurityCode == parsedId) {
+          _ladderCreationScreen1[i].clpInitialPurchasePrice!.text =
               amountToInrFormatCLP(
                   int.parse(socketData['stock_current_price']) / 100,
                   decimalDigit: 2);
@@ -843,19 +884,11 @@ class CreateLadderProvider extends ChangeNotifier {
           await RestApiService().getUserStockAndLadderWithParameters();
 
       stockNameAndLadder = value!.data;
-      List<StockLadderNameModel> stocksLaddersList = [];
+
       if (value.data != null && value.data!.isNotEmpty) {
-        stocksLaddersList = value.data!.map((stockAndLadderData) {
-          List<LadderModel> ladders = [];
-          if (stockAndLadderData.ladderName != null &&
-              stockAndLadderData.ladderName!.isNotEmpty) {
-            ladders = stockAndLadderData.ladderName!.map((ladderData) {
-              return LadderModel(
-                  ladId: ladderData.ladId,
-                  ladderName: ladderData.ladLadderName,
-                  ladderStatus: ladderData.ladStatus);
-            }).toList();
-          }
+        List<LadderCreationScreenBundle> ladderCreationBundleTemp = [];
+        for (var stockAndLadderData in value.data!) {
+          // Calculations for LadderCreationScreen2
           int numberOfStepsAbove = 40;
           double targetPriceMultiplier = 2;
           double initialBuyPrice = double.tryParse(
@@ -869,70 +902,96 @@ class CreateLadderProvider extends ChangeNotifier {
           double initialBuyCash =
               (((2 * k) - 2) / ((2 * k) - 1)) * cashAllocated;
           int initialBuyQty = (initialBuyCash / initialBuyPrice).floor();
-          int buySellQty = (initialBuyQty / numberOfStepsAbove).ceil();
           double actualInitialBuyCash = initialBuyQty * initialBuyPrice;
+
+          // Calculations for LadderCreationScreen3
           double stepSize =
               (targetPrice - initialBuyPrice) / numberOfStepsAbove;
-
           int numberOfStepsBelow = (initialBuyPrice / stepSize).floor();
-          print("here is the number of the steps below $numberOfStepsBelow");
-          double cashNeeded = buySellQty *
+          double cashNeeded = initialBuyQty *
               numberOfStepsAbove *
               (initialBuyPrice / targetPriceMultiplier);
-          double cashLeft =
-              cashAllocated - buySellQty * numberOfStepsAbove * initialBuyPrice;
+          double cashLeft = cashAllocated -
+              initialBuyQty * numberOfStepsAbove * initialBuyPrice;
           double actualCashAllocated =
-              (buySellQty * numberOfStepsAbove * initialBuyPrice) + cashNeeded;
-          return StockLadderNameModel(
-              clpStockName: stockAndLadderData.clpStockName,
-              stockLadders: ladders,
-              ladId: stockAndLadderData.ladId,
-              numberOfStepsAbove:
-                  TextEditingController(text: intToUnits(numberOfStepsAbove)),
-              clpId: stockAndLadderData.clpId,
-              clpStockId: stockAndLadderData.clpStockId,
-              isLadderCreated: stockAndLadderData.isLadderCreated,
-              clpTargetPrice: TextEditingController(
-                  text: amountStringSplittedFormatted(
-                      targetPrice.toStringAsFixed(2))),
-              initialBuyCash: TextEditingController(
-                  text: amountStringSplittedFormatted(
-                      initialBuyCash.toStringAsFixed(2))),
-              actualInitialBuyCash: TextEditingController(
-                  text: amountStringSplittedFormatted(
-                      actualInitialBuyCash.toStringAsFixed(2))),
-              clpMinimumPrice: TextEditingController(
-                  text: amountStringSplittedFormatted(
-                      stockAndLadderData.clpMinimumPrice)),
-              clpInitialPurchasePrice: TextEditingController(
-                  text: amountStringSplittedFormatted(
-                      stockAndLadderData.clpInitialPurchasePrice)),
-              clpDefaultBuySellQuantity:
-                  TextEditingController(text: intToUnits(buySellQty)),
-              clpInitialBuyQuantity:
-                  TextEditingController(text: intToUnits(initialBuyQty)),
-              clpCashAllocated: TextEditingController(
+              (initialBuyQty * numberOfStepsAbove * initialBuyPrice) +
+                  cashNeeded;
+
+          // Create LadderCreationScreen1 instance
+          LadderCreationScreen1 screen1 = LadderCreationScreen1(
+            clpStockName: stockAndLadderData.clpStockName,
+            stockLadders: stockAndLadderData.ladderName?.map((ladderData) {
+              return LadderModel(
+                  ladId: ladderData.ladId,
+                  ladderName: ladderData.ladLadderName,
+                  ladderStatus: ladderData.ladStatus);
+            }).toList(),
+            clpId: stockAndLadderData.clpId,
+            clpStockId: stockAndLadderData.clpStockId,
+            isLadderCreated: stockAndLadderData.isLadderCreated,
+            clpInitialPurchasePrice: TextEditingController(
                 text: amountStringSplittedFormatted(
-                    stockAndLadderData.clpCashAllocated),
-              ),
-              clpStepSize: TextEditingController(
+                    stockAndLadderData.clpInitialPurchasePrice)),
+            targetPriceMultiplier: TextEditingController(text: "2.00"),
+            clpTargetPrice: TextEditingController(
+                text: amountStringSplittedFormatted(
+                    targetPrice.toStringAsFixed(2))),
+            clpMinimumPrice: TextEditingController(
+                text: amountStringSplittedFormatted(
+                    stockAndLadderData.clpMinimumPrice)),
+            symSecurityCode: stockAndLadderData.symSecurityCode,
+            ladId: stockAndLadderData.ladId,
+          );
+
+          // Create LadderCreationScreen2 instance
+          LadderCreationScreen2 screen2 = LadderCreationScreen2(
+            initialPurchasePrice: TextEditingController(
+                text: amountStringSplittedFormatted(
+                    stockAndLadderData.clpInitialPurchasePrice)),
+            targetPrice: TextEditingController(
+                text: amountStringSplittedFormatted(
+                    targetPrice.toStringAsFixed(2))),
+            targetPriceMultiplier: TextEditingController(text: "2.00"),
+            clpCashAllocated: TextEditingController(
+                text: amountStringSplittedFormatted(
+                    stockAndLadderData.clpCashAllocated)),
+            initialBuyCash: TextEditingController(
+                text: amountStringSplittedFormatted(
+                    initialBuyCash.toStringAsFixed(2))),
+            clpInitialBuyQuantity:
+                TextEditingController(text: intToUnits(initialBuyQty)),
+            actualInitialBuyCash: TextEditingController(
+                text: amountStringSplittedFormatted(
+                    actualInitialBuyCash.toStringAsFixed(2))),
+          );
+
+          // Create LadderCreationScreen3 instance
+          LadderCreationScreen3 screen3 = LadderCreationScreen3(
+            numberOfStepsAbove:
+                TextEditingController(text: intToUnits(numberOfStepsAbove)),
+            clpStepSize: TextEditingController(
                 text:
-                    amountStringSplittedFormatted(stepSize.toStringAsFixed(2)),
-              ),
-              numberOfStepsBelow: numberOfStepsBelow,
-              targetPriceMultiplier: TextEditingController(
-                text: "2.00",
-              ),
-              symSecurityCode: stockAndLadderData.symSecurityCode,
-              cashNeeded: TextEditingController(
-                  text: amountStringSplittedFormatted(
-                      cashNeeded.toStringAsFixed(2))),
-              cashLeft:
-                  TextEditingController(text: amountStringSplittedFormatted(cashLeft.toStringAsFixed(2))),
-              actualCashAllocated: TextEditingController(text: amountStringSplittedFormatted(actualCashAllocated.toStringAsFixed(2))));
-        }).toList();
-        addListOfStocksAndLadders(stocksLaddersList);
-        // listenLtpOfStock(stockPriceListener);
+                    amountStringSplittedFormatted(stepSize.toStringAsFixed(2))),
+            numberOfStepsBelow: numberOfStepsBelow,
+            clpDefaultBuySellQuantity: TextEditingController(
+                text: intToUnits((initialBuyQty / numberOfStepsAbove).ceil())),
+            cashNeeded: cashNeeded,
+            cashLeft: cashLeft,
+            actualCashAllocated: actualCashAllocated,
+          );
+
+          // Add to the bundle list
+          LadderCreationScreenBundle bundle = LadderCreationScreenBundle(
+            screen1List: [screen1],
+            screen2List: [screen2],
+            screen3List: [screen3],
+          );
+          ladderCreationBundleTemp.add(bundle);
+        }
+
+        // Now add the complete list of bundles
+        addListOfStocksAndLadders(ladderCreationBundleTemp);
+
         return false;
       } else {
         return true;

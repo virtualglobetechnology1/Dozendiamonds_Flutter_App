@@ -82,12 +82,13 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 controller: _stateProvider!.stepSizeController,
                 onTap: () {
                   List<String> splittedValues = doublValueSplitterBydot(
-                      _stateProvider!.currentStockParameters.clpStepSize!.text);
+                      _stateProvider!
+                          .ladderCreationParametersScreen3.clpStepSize!.text);
                   _stateProvider!.updateStepSize(
                     splittedValues[0],
                     splittedValues[1],
-                    _stateProvider!
-                        .currentStockParameters.clpStepSize!.text.length,
+                    _stateProvider!.ladderCreationParametersScreen3.clpStepSize!
+                        .text.length,
                   );
                 },
                 onChanged: (inputStepSize) {
@@ -624,8 +625,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
                   setDefaultBuySellQty: _stateProvider!.buySellQty,
                   newLadder: true,
-                  symSecurityCode:
-                      _stateProvider!.currentStockParameters.symSecurityCode,
+                  symSecurityCode: _stateProvider!
+                      .ladderCreationParametersScreen1.symSecurityCode,
                   stepSize: _stateProvider!.stepSize,
                 );
               },
@@ -634,7 +635,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
 
               if (dialogBoxResponse == "ladderCreated") {
                 if (_stateProvider!.index ==
-                    _stateProvider!.stockAndLadderList.length - 1) {
+                    _stateProvider!.ladderCreationScreen3.length - 1) {
                   if (_stateProvider!.index == 0) {
                     Navigator.pop(context);
                   }
@@ -662,17 +663,19 @@ class _CreateLadder4State extends State<CreateLadder4> {
                     MaterialPageRoute(
                       builder: (context) => CreateLadder2(
                         _stateProvider!
-                            .stockAndLadderList[_stateProvider!.index].clpId,
+                            .ladderCreationScreen1[_stateProvider!.index].clpId,
                         _stateProvider!
-                            .stockAndLadderList[_stateProvider!.index]
+                            .ladderCreationScreen1[_stateProvider!.index]
                             .clpStockName,
                         _stateProvider!
-                                    .stockAndLadderList[_stateProvider!.index]
+                                    .ladderCreationScreen1[
+                                        _stateProvider!.index]
                                     .stockLadders
                                     ?.isNotEmpty ??
                                 false
                             ? _stateProvider!
-                                    .stockAndLadderList[_stateProvider!.index]
+                                    .ladderCreationScreen1[
+                                        _stateProvider!.index]
                                     .stockLadders![0]
                                     .ladderName ??
                                 ""
@@ -739,7 +742,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   ),
                   Consumer<CreateLadderProvider>(
                     builder: (context, value, child) {
-                      return _stateProvider!.stockAndLadderList.isEmpty
+                      return _stateProvider!.ladderCreationScreen3.isEmpty
                           ? Center(child: CircularProgressIndicator())
                           : Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
