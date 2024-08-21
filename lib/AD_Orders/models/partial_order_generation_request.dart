@@ -1,6 +1,4 @@
-import '../../global/models/api_request_response.dart';
-
-class PartialOrderGenerationRequest implements ApiRequestResponse {
+class PartialOrderGenerationRequest {
   int? orderId;
   int? ladId;
   int? securityCode;
@@ -12,7 +10,7 @@ class PartialOrderGenerationRequest implements ApiRequestResponse {
   List<String>? orderUnits;
   List<String>? orderEntry;
   List<String>? orderRemainingCash;
-  List<String>? orderCost;
+  List<String>? afterOrderCashGain;
 
   PartialOrderGenerationRequest(
       {this.orderId,
@@ -26,9 +24,9 @@ class PartialOrderGenerationRequest implements ApiRequestResponse {
       this.orderUnits,
       this.orderEntry,
       this.orderRemainingCash,
-      this.orderCost});
+      this.afterOrderCashGain});
 
-  PartialOrderGenerationRequest fromJson(Map<String, dynamic> json) {
+  PartialOrderGenerationRequest.fromJson(Map<String, dynamic> json) {
     orderId = json['order_id'];
     ladId = json['lad_id'];
     securityCode = json['security_code'];
@@ -40,8 +38,7 @@ class PartialOrderGenerationRequest implements ApiRequestResponse {
     orderUnits = json['order_units'].cast<String>();
     orderEntry = json['order_entry'].cast<String>();
     orderRemainingCash = json['order_remaining_cash'].cast<String>();
-    orderCost = json['order_cost'].cast<String>();
-    return this;
+    afterOrderCashGain = json['after_order_cash_gain'].cast<String>();
   }
 
   Map<String, dynamic> toJson() {
@@ -57,7 +54,7 @@ class PartialOrderGenerationRequest implements ApiRequestResponse {
     data['order_units'] = this.orderUnits;
     data['order_entry'] = this.orderEntry;
     data['order_remaining_cash'] = this.orderRemainingCash;
-    data['order_cost'] = this.orderCost;
+    data['after_order_cash_gain'] = this.afterOrderCashGain;
     return data;
   }
 }
