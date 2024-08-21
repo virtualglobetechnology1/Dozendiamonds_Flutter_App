@@ -2,6 +2,7 @@ import 'package:dozen_diamond/AD_Orders/models/get_all_stock_order_list_reponse.
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/global/widgets/info_alert_dialog.dart';
 import 'package:provider/provider.dart';
 import '../../AD_orders/screens/modify_orders.dart';
 import 'package:flutter/material.dart';
@@ -212,6 +213,7 @@ class _OrdersTabState extends State<OrdersTab> {
   }
 
   Widget orderUI({
+    required BuildContext context,
     required Data orderData,
     required int i,
     required OrderProvider orderState,
@@ -355,7 +357,7 @@ class _OrdersTabState extends State<OrdersTab> {
                               // });
                               Fluttertoast.showToast(
                                   msg: "This feature will unlock soon!");
-                              // int? quantity;
+                              // int? quantity;partial
                               // String? stockName;
                               // String? entryPrice;
 
@@ -396,8 +398,47 @@ class _OrdersTabState extends State<OrdersTab> {
                               backgroundColor: Colors.orangeAccent,
                             ),
                             onPressed: () {
-                              Fluttertoast.showToast(
-                                  msg: "This feature will unlock soon!");
+                              double currentPrice = double.tryParse(
+                                      orderData.currentPrice ?? '') ??
+                                  0.0;
+                              double entryPrice;
+                              double stepSize;
+
+                              if (orderData.orderType == 'BUY') {
+                                entryPrice = double.tryParse(
+                                        orderData.opoBuyEntry ?? '') ??
+                                    0.0;
+                                stepSize = double.tryParse(
+                                        orderData.opoBuyStepSize ?? '') ??
+                                    0.0;
+                                if (currentPrice <= (entryPrice + stepSize)) {
+                                  orderState.calculatePartialBuySell(
+                                      "Buy", i - 1);
+                                } else {
+                                  InfoAlertDialog().showInfoAlertDialog(
+                                    context,
+                                    "Warning",
+                                    "Partial Sell at this price is not possible as the current price is higher than the last trade executed price.",
+                                  );
+                                }
+                              } else {
+                                entryPrice = double.tryParse(
+                                        orderData.opoSellEntry ?? '') ??
+                                    0.0;
+                                stepSize = double.tryParse(
+                                        orderData.opoSellStepSize ?? '') ??
+                                    0.0;
+                                if (currentPrice >= (entryPrice - stepSize)) {
+                                  orderState.calculatePartialBuySell(
+                                      "Sell", i - 1);
+                                } else {
+                                  InfoAlertDialog().showInfoAlertDialog(
+                                    context,
+                                    "Warning",
+                                    "Partial Sell at this price is not possible as the current price is lower than the last trade executed price.",
+                                  );
+                                }
+                              }
                             },
                             child: Text(
                               orderData.orderType == 'BUY'
@@ -471,6 +512,7 @@ class _OrdersTabState extends State<OrdersTab> {
               : ListView.builder(
                   itemBuilder: (context, index) {
                     return orderUI(
+                      context: context,
                       orderData: state.orders!.data![index],
                       i: index + 1,
                       orderState: state,

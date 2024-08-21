@@ -70,12 +70,13 @@ class _CreateLadder2State extends State<CreateLadder2> {
             controller: _stateProvider!.targetPriceController,
             onTap: () {
               List<String> splittedValues = doublValueSplitterBydot(
-                  _stateProvider!.currentStockParameters.clpTargetPrice!.text);
+                  _stateProvider!
+                      .ladderCreationParametersScreen1.clpTargetPrice!.text);
               _stateProvider!.updateTargetPrice(
                 splittedValues[0],
                 splittedValues[1],
-                _stateProvider!
-                    .currentStockParameters.clpTargetPrice!.text.length,
+                _stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!
+                    .text.length,
               );
             },
             onChanged: (onChangeValue) {
@@ -179,10 +180,10 @@ class _CreateLadder2State extends State<CreateLadder2> {
             maxLength: 6,
             onTap: () {
               _stateProvider!.updateTargetPriceMultiplier(
-                _stateProvider!
-                    .currentStockParameters.targetPriceMultiplier!.text,
-                _stateProvider!
-                    .currentStockParameters.targetPriceMultiplier!.text.length,
+                _stateProvider!.ladderCreationParametersScreen1
+                    .targetPriceMultiplier!.text,
+                _stateProvider!.ladderCreationParametersScreen1
+                    .targetPriceMultiplier!.text.length,
               );
             },
             onChanged: (onChangeValue) {
@@ -352,7 +353,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
                               child: Consumer<CreateLadderProvider>(
                                   builder: (context, value, child) {
                                 if (_stateProvider!
-                                    .stockAndLadderList.isEmpty) {
+                                    .ladderCreationScreen1.isEmpty) {
                                   return Center(
                                       child: CircularProgressIndicator());
                                 }

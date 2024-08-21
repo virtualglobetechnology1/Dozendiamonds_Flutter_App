@@ -16,8 +16,12 @@ class StockLadderNameModel {
   TextEditingController? clpStepSize;
   TextEditingController? targetPriceMultiplier;
   TextEditingController? numberOfStepsAbove;
+  int? numberOfStepsBelow;
   TextEditingController? initialBuyCash;
   TextEditingController? actualInitialBuyCash;
+  TextEditingController? cashNeeded;
+  TextEditingController? cashLeft;
+  TextEditingController? actualCashAllocated;
   int? ladId;
   int? symSecurityCode;
 
@@ -38,7 +42,11 @@ class StockLadderNameModel {
     required this.targetPriceMultiplier,
     required this.initialBuyCash,
     required this.numberOfStepsAbove,
+    required this.numberOfStepsBelow,
     required this.actualInitialBuyCash,
+    required this.cashNeeded,
+    required this.cashLeft,
+    required this.actualCashAllocated,
     this.ladId,
   });
 }

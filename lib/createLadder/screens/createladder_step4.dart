@@ -62,28 +62,34 @@ class _CreateLadder4State extends State<CreateLadder4> {
               child: Row(
                 children: [
                   Text("Step Size", style: TextStyle(fontSize: 16)),
-                  InfoIconDisplay().infoIconDisplay(
-                      context,
-                      termsInfoConstant.titleStepSize,
-                      termsInfoConstant.messageStepSize)
+                  SizedBox(
+                    width: 27,
+                    height: 27,
+                    child: InfoIconDisplay().infoIconDisplay(
+                        context,
+                        termsInfoConstant.titleStepSize,
+                        termsInfoConstant.messageStepSize),
+                  )
                 ],
               ),
             ),
             SizedBox(
               width: 30,
             ),
-            Expanded(
-              flex: 3,
+            SizedBox(
+              width: 100,
+              height: 30,
               child: TextFormField(
                 controller: _stateProvider!.stepSizeController,
                 onTap: () {
                   List<String> splittedValues = doublValueSplitterBydot(
-                      _stateProvider!.currentStockParameters.clpStepSize!.text);
+                      _stateProvider!
+                          .ladderCreationParametersScreen3.clpStepSize!.text);
                   _stateProvider!.updateStepSize(
                     splittedValues[0],
                     splittedValues[1],
-                    _stateProvider!
-                        .currentStockParameters.clpStepSize!.text.length,
+                    _stateProvider!.ladderCreationParametersScreen3.clpStepSize!
+                        .text.length,
                   );
                 },
                 onChanged: (inputStepSize) {
@@ -123,6 +129,49 @@ class _CreateLadder4State extends State<CreateLadder4> {
     );
   }
 
+  Widget numberOfStepsBelowUi() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Text("Number of Steps Below (NB)",
+                    style: TextStyle(fontSize: 16)),
+                SizedBox(
+                  width: 27,
+                  height: 27,
+                  child: InfoIconDisplay().infoIconDisplay(
+                      context,
+                      termsInfoConstant.titleNumberOfStepsBelow,
+                      termsInfoConstant.messageNumberOfStepsBelow),
+                )
+              ],
+            ),
+            SizedBox(
+              width: 30,
+            ),
+            Container(
+              height: 30,
+              width: 50,
+              padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+              decoration: BoxDecoration(
+                  color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+              child: Text(
+                " ${_stateProvider!.numberOfStepsBelow}",
+                style: TextStyle(
+                    fontSize: 14,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   Widget buySellQtyUi(CreateLadderProvider value) {
     return Column(
       children: [
@@ -151,8 +200,9 @@ class _CreateLadder4State extends State<CreateLadder4> {
             SizedBox(
               width: 30,
             ),
-            Expanded(
-              flex: 3,
+            Container(
+              height: 30,
+              width: 70,
               child: TextFormField(
                 controller: _stateProvider!.buySellQtyController,
                 onChanged: (inputBuySellQty) {
@@ -185,25 +235,31 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   Expanded(
                     flex: 2,
                     child: Text(
-                        "Number of price steps between initial buy and target",
+                        "Number of price steps btw initial buy and target ( Na )",
                         style: TextStyle(fontSize: 16)),
                   ),
-                  InfoIconDisplay().infoIconDisplay(
-                      context,
-                      termsInfoConstant.titleDefaultBuySellQty,
-                      termsInfoConstant.messageDefaultBuySellQty)
+                  SizedBox(
+                    width: 27,
+                    height: 27,
+                    child: InfoIconDisplay().infoIconDisplay(
+                        context,
+                        termsInfoConstant.titleDefaultBuySellQty,
+                        termsInfoConstant.messageDefaultBuySellQty),
+                  )
                 ],
               ),
             ),
             SizedBox(
               width: 10,
             ),
-            Expanded(
-              flex: 1,
+            SizedBox(
+              height: 30,
+              width: 50,
               child: TextFormField(
                 controller: _stateProvider!.numberOfStepsAboveController,
                 onChanged: (inputNumberOfStepsAbove) {
-                  _stateProvider!.updateBuySellQty(
+                  print("input number of steps $inputNumberOfStepsAbove");
+                  _stateProvider!.updateNumberOfStepsAbove(
                     inputNumberOfStepsAbove,
                     _stateProvider!
                         .numberOfStepsAboveController.selection.baseOffset,
@@ -220,7 +276,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
     );
   }
 
-  Widget buySellQtyFormulaUi() {
+  Widget buySellQtyFormulaUi(bool ceilValue) {
     return Container(
       width: 500,
       child: FittedBox(
@@ -237,7 +293,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
               style: TextStyle(fontSize: 16),
             ),
             Text(
-              "FLOOR ",
+              ceilValue ? "Ceil" : "FLOOR ",
               style: TextStyle(fontSize: 16),
             ),
             Text(
@@ -246,8 +302,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
             ),
             Column(
               children: [
-                Text('Initial buy qty x Step size',
-                    style: TextStyle(fontSize: 16)),
+                Text('Initial buy qty', style: TextStyle(fontSize: 16)),
                 SizedBox(
                   height: 2,
                 ),
@@ -264,8 +319,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 SizedBox(
                   height: 2,
                 ),
-                Text('Target price - Initial buy price',
-                    style: TextStyle(fontSize: 16))
+                Text('Na', style: TextStyle(fontSize: 16))
               ],
             ),
             Text(
@@ -275,6 +329,156 @@ class _CreateLadder4State extends State<CreateLadder4> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget cashNeeded() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Text("Cash Needed", style: TextStyle(fontSize: 16)),
+                InfoIconDisplay().infoIconDisplay(
+                    context,
+                    termsInfoConstant.titleInitial,
+                    termsInfoConstant.messageInitial)
+              ],
+            ),
+            SizedBox(
+              width: 30,
+            ),
+            Container(
+              height: 30,
+              width: 150,
+              padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+              decoration: BoxDecoration(
+                  color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+              child: Text(
+                "₹ ${numToComma(_stateProvider!.cashNeeded)}",
+                style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600),
+              ),
+            ),
+          ],
+        ),
+        Container(
+          width: 500,
+          child: FittedBox(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  "Cash Needed ",
+                  style: TextStyle(fontSize: 16),
+                ),
+                Text(
+                  "=  ",
+                  style: TextStyle(fontSize: 16),
+                ),
+                Text(
+                  "Def. buy/Sell Qty * Nb ",
+                  style: TextStyle(fontSize: 16),
+                ),
+                Text(
+                  '(',
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+                ),
+                Column(
+                  children: [
+                    Text('Recent buy price', style: TextStyle(fontSize: 16)),
+                    SizedBox(
+                      height: 2,
+                    ),
+                    Container(
+                      width: 201,
+                      child: Divider(
+                        color: Colors.white,
+                        indent: 10,
+                        thickness: 1,
+                        endIndent: 10,
+                        height: 1,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 2,
+                    ),
+                    Text('2', style: TextStyle(fontSize: 16))
+                  ],
+                ),
+                Text(
+                  ')',
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget cashLeft() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Text("Cash Left", style: TextStyle(fontSize: 16)),
+                InfoIconDisplay().infoIconDisplay(
+                    context,
+                    termsInfoConstant.titleInitial,
+                    termsInfoConstant.messageInitial)
+              ],
+            ),
+            SizedBox(
+              width: 30,
+            ),
+            Container(
+              height: 30,
+              width: 150,
+              padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+              decoration: BoxDecoration(
+                  color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+              child: Text(
+                "₹ ${numToComma(_stateProvider!.cashLeft)}",
+                style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600),
+              ),
+            ),
+          ],
+        ),
+        Container(
+          width: 500,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                "Cash Left ",
+                style: TextStyle(fontSize: 14),
+              ),
+              Text(
+                "=  ",
+                style: TextStyle(fontSize: 14),
+              ),
+              Text(
+                "Cash Allocated - Actual initial buy cash",
+                style: TextStyle(fontSize: 14),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -303,12 +507,80 @@ class _CreateLadder4State extends State<CreateLadder4> {
       margin: EdgeInsets.all(20),
       child: Column(
         children: [
-          Text(
-            "Select steps for ${widget.stockName} ladder",
-            style: TextStyle(fontSize: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "Select steps for ${widget.stockName} ladder",
+                style: TextStyle(fontSize: 20),
+              ),
+              Text(
+                "₹ ${_stateProvider!.initialBuyPrice}",
+              ),
+            ],
           ),
         ],
       ),
+    );
+  }
+
+  Widget limitCashNeededCheckBox(CreateLadderProvider createLadderProvider) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Checkbox(
+          value: createLadderProvider.limitCashNeeded,
+          onChanged: (bool? limitCashNeeded) {
+            createLadderProvider
+                .updateLimitCashNeeded(limitCashNeeded ?? false);
+          },
+          fillColor: MaterialStateColor.resolveWith((states) => Colors.blue),
+        ),
+        SizedBox(
+          width: 10,
+        ),
+        Text("Limit Cash needed to a less than cash left")
+      ],
+    );
+  }
+
+  Widget actualCashAllocatedUi() {
+    return Column(
+      children: [
+        FittedBox(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Text("Actual Cash Allocated", style: TextStyle(fontSize: 16)),
+                  InfoIconDisplay().infoIconDisplay(
+                      context,
+                      termsInfoConstant.titleInitial,
+                      termsInfoConstant.messageInitial)
+                ],
+              ),
+              SizedBox(
+                width: 30,
+              ),
+              Container(
+                height: 30,
+                width: 150,
+                padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                decoration: BoxDecoration(
+                    color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+                child: Text(
+                  "₹ ${numToComma(_stateProvider!.actualCashAllocated)}",
+                  style: TextStyle(
+                      fontSize: 14,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -354,8 +626,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
                   setDefaultBuySellQty: _stateProvider!.buySellQty,
                   newLadder: true,
-                  symSecurityCode:
-                      _stateProvider!.currentStockParameters.symSecurityCode,
+                  symSecurityCode: _stateProvider!
+                      .ladderCreationParametersScreen1.symSecurityCode,
                   stepSize: _stateProvider!.stepSize,
                 );
               },
@@ -364,7 +636,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
 
               if (dialogBoxResponse == "ladderCreated") {
                 if (_stateProvider!.index ==
-                    _stateProvider!.stockAndLadderList.length - 1) {
+                    _stateProvider!.ladderCreationScreen3.length - 1) {
                   if (_stateProvider!.index == 0) {
                     Navigator.pop(context);
                   }
@@ -392,17 +664,19 @@ class _CreateLadder4State extends State<CreateLadder4> {
                     MaterialPageRoute(
                       builder: (context) => CreateLadder2(
                         _stateProvider!
-                            .stockAndLadderList[_stateProvider!.index].clpId,
+                            .ladderCreationScreen1[_stateProvider!.index].clpId,
                         _stateProvider!
-                            .stockAndLadderList[_stateProvider!.index]
+                            .ladderCreationScreen1[_stateProvider!.index]
                             .clpStockName,
                         _stateProvider!
-                                    .stockAndLadderList[_stateProvider!.index]
+                                    .ladderCreationScreen1[
+                                        _stateProvider!.index]
                                     .stockLadders
                                     ?.isNotEmpty ??
                                 false
                             ? _stateProvider!
-                                    .stockAndLadderList[_stateProvider!.index]
+                                    .ladderCreationScreen1[
+                                        _stateProvider!.index]
                                     .stockLadders![0]
                                     .ladderName ??
                                 ""
@@ -432,7 +706,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
       children: [
         Text(
           "Ceil",
-          style: TextStyle(color: Colors.white, fontSize: 16),
+          style: TextStyle(fontSize: 16),
         ),
         SizedBox(
           width: 10,
@@ -443,6 +717,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
           child: Checkbox(
               value: createLadderProvider.ceilBuySellQty,
               onChanged: (bool? ceil) {
+                print("ceil is here $ceil");
                 createLadderProvider.updateCeilingBuySellQtyBool =
                     ceil ?? false;
               },
@@ -472,7 +747,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                       ),
                       Consumer<CreateLadderProvider>(
                         builder: (context, value, child) {
-                          return _stateProvider!.stockAndLadderList.isEmpty
+                          return _stateProvider!.ladderCreationScreen3.isEmpty
                               ? Center(child: CircularProgressIndicator())
                               : Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -511,7 +786,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                       0)
                                                     buySellQtyWarningUi(),
                                                   SizedBox(height: 20),
-                                                  buySellQtyFormulaUi(),
+                                                  buySellQtyFormulaUi(
+                                                      value.ceilBuySellQty),
                                                   SizedBox(height: 20),
                                                 ],
                                               );

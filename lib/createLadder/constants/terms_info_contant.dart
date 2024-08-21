@@ -23,4 +23,10 @@ class TermsInfoConstant {
   final titleDefaultBuySellQty = "About Default Buy/Sell Quantity";
   final messageDefaultBuySellQty =
       "Default Buy/Sell Quantity is the Quantity of the stocks that are bought or sold at every stepSize";
+  final titleNumberOfStepsBelow = "About Number of Steps Below (NB)";
+  final messageNumberOfStepsBelow =
+      "Number of steps below is refered to the count of steps taken while buying the shares when the stock price drop";
+  final titleStepSizeMultipler = "About the simulated price multiper";
+  final messageStepSizeMultipler =
+      "Increases the simulated price by the multiple of the step size";
 }

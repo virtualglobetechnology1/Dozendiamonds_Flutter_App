@@ -11,6 +11,7 @@ import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
@@ -77,6 +78,8 @@ class _MainPageState extends State<MainPage>
   bool singleActiveLadder = false;
   ValueNotifier<bool> _toggleController = ValueNotifier<bool>(false);
   bool _toggledOption = false;
+
+  TermsInfoConstant termsInfoConstant = TermsInfoConstant();
 
   TextEditingController _multiplierController = TextEditingController();
   ApiStateProvider? _apiStateProvider;
@@ -958,8 +961,14 @@ class _MainPageState extends State<MainPage>
                   Row(
                     children: [
                       Text("Multipler"),
-                      SizedBox(width: 5),
-                      Icon(Icons.info, size: 15),
+                      SizedBox(
+                        height: 27,
+                        width: 27,
+                        child: InfoIconDisplay().infoIconDisplay(
+                            context,
+                            termsInfoConstant.titleStepSizeMultipler,
+                            termsInfoConstant.messageStepSizeMultipler),
+                      )
                     ],
                   ),
                   SizedBox(

@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/AD_Orders/models/get_all_stock_order_list_reponse.dart';
+import 'package:dozen_diamond/AD_Orders/models/partial_order_generation_request.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
@@ -7,12 +8,16 @@ import '../services/orders_rest_api_service.dart';
 
 class OrderProvider extends ChangeNotifier {
   GetAllStockOrderListResponse? _orders;
+  PartialOrderGenerationRequest? _partialOrderGenerationRequest;
   bool _isLoading = true;
   List<bool> _orderActionVisible = [];
 
   bool get isLoading => _isLoading;
 
   GetAllStockOrderListResponse? get orders => _orders;
+
+  PartialOrderGenerationRequest? get partialOrderGenerationRequest =>
+      _partialOrderGenerationRequest;
 
   List<bool> get orderActionVisible => _orderActionVisible;
 
@@ -50,5 +55,76 @@ class OrderProvider extends ChangeNotifier {
     for (int j = 0; j < i; j++) {
       _orderActionVisible.add(false);
     }
+  }
+
+  void calculatePartialBuySell(String type, int i) async {
+    double currentPrice = _parseToDouble(_orders!.data?[i].currentPrice);
+
+    if (type == "Sell") {
+      _calculateSell(i, currentPrice);
+    } else {
+      _calculateBuy(i, currentPrice);
+    }
+
+    await fetchOrders();
+  }
+
+  void _calculateSell(int i, double currentPrice) {
+    int sellQty = _orders!.data?[i].opoDefSellQty ?? 0;
+    double sellStepSize = _parseToDouble(_orders!.data?[i].opoSellStepSize);
+    double sellEntryPrice = _parseToDouble(_orders!.data?[i].opoSellEntry);
+    double lastTradeExecutedPrice = sellEntryPrice - sellStepSize;
+    if (currentPrice > lastTradeExecutedPrice) {}
+    _calculateSplitOrder(i, sellEntryPrice, sellQty, sellStepSize, currentPrice,
+        lastTradeExecutedPrice);
+  }
+
+  void _calculateBuy(int i, double currentPrice) {
+    int buyQty = _orders!.data?[i].opoDefBuyQty ?? 0;
+    double buyStepSize = _parseToDouble(_orders!.data?[i].opoBuyStepSize);
+    double buyEntryPrice = _parseToDouble(_orders!.data?[i].opoBuyEntry);
+    double lastTradeExecutedPrice = buyEntryPrice + buyStepSize;
+    if (currentPrice < lastTradeExecutedPrice) {}
+    _calculateSplitOrder(i, buyEntryPrice, buyQty, buyStepSize, currentPrice,
+        lastTradeExecutedPrice);
+  }
+
+  void _calculateSplitOrder(int i, double entryPrice, int qty, double stepSize,
+      double currentPrice, double lastTradeExecutedPrice) async {
+    bool forSellOrder = (currentPrice > lastTradeExecutedPrice);
+    String orderType = forSellOrder ? "intervention-sell" : "intervention-buy";
+    double difference = forSellOrder
+        ? currentPrice - lastTradeExecutedPrice
+        : lastTradeExecutedPrice - currentPrice;
+
+    int orderId = forSellOrder
+        ? (_orders!.data![i].opoSellId ?? 0)
+        : (_orders!.data![i].opoBuyId ?? 0);
+
+    int splitOrderUnits1 = ((difference / stepSize) * qty).floor();
+    int splitOrderUnits2 = qty - splitOrderUnits1;
+    _partialOrderGenerationRequest = PartialOrderGenerationRequest(
+        orderId: orderId,
+        ladId: _orders!.data![i].ladId,
+        securityCode: int.tryParse(_orders!.data![i].securityCode ?? ''),
+        orderType: orderType,
+        orderStockName: _orders!.data![i].opoBuyStockName,
+        orderLadderName: _orders!.data![i].opoBuyLadderName,
+        orderDefQty: _orders!.data![i].opoDefBuyQty,
+        orderStepSize: _orders!.data![i].opoBuyStepSize,
+        orderUnits: [splitOrderUnits1.toString(), splitOrderUnits2.toString()],
+        orderEntry: [currentPrice.toString(), entryPrice.toString()],
+        orderRemainingCash: ['NA', 'NA'],
+        orderCost: ['NA', 'NA']);
+    await OrdersRestApiService()
+        .partialOrderGeneration(_partialOrderGenerationRequest!);
+    print(
+        "here is your split order units 1 $splitOrderUnits1 and split order units 2 $splitOrderUnits2 ");
+
+    notifyListeners();
+  }
+
+  double _parseToDouble(String? value) {
+    return double.tryParse(value ?? '') ?? 0.0;
   }
 }
