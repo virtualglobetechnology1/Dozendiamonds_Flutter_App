@@ -397,7 +397,7 @@ class _OrdersTabState extends State<OrdersTab> {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.orangeAccent,
                             ),
-                            onPressed: () {
+                            onPressed: () async {
                               double currentPrice = double.tryParse(
                                       orderData.currentPrice ?? '') ??
                                   0.0;
@@ -411,8 +411,9 @@ class _OrdersTabState extends State<OrdersTab> {
                                 stepSize = double.tryParse(
                                         orderData.opoBuyStepSize ?? '') ??
                                     0.0;
-                                if (currentPrice <= (entryPrice + stepSize)) {
-                                  orderState.calculatePartialBuySell(
+                                if (currentPrice < (entryPrice + stepSize) &&
+                                    currentPrice != entryPrice) {
+                                  await orderState.calculatePartialBuySell(
                                       "Buy", i - 1);
                                 } else {
                                   InfoAlertDialog().showInfoAlertDialog(
@@ -428,8 +429,9 @@ class _OrdersTabState extends State<OrdersTab> {
                                 stepSize = double.tryParse(
                                         orderData.opoSellStepSize ?? '') ??
                                     0.0;
-                                if (currentPrice >= (entryPrice - stepSize)) {
-                                  orderState.calculatePartialBuySell(
+                                if (currentPrice > (entryPrice - stepSize) &&
+                                    currentPrice != entryPrice) {
+                                  await orderState.calculatePartialBuySell(
                                       "Sell", i - 1);
                                 } else {
                                   InfoAlertDialog().showInfoAlertDialog(

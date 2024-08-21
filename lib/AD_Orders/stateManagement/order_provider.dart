@@ -57,40 +57,46 @@ class OrderProvider extends ChangeNotifier {
     }
   }
 
-  void calculatePartialBuySell(String type, int i) async {
+  Future<void> calculatePartialBuySell(String type, int i) async {
     double currentPrice = _parseToDouble(_orders!.data?[i].currentPrice);
 
     if (type == "Sell") {
-      _calculateSell(i, currentPrice);
+      await _calculateSell(i, currentPrice);
     } else {
-      _calculateBuy(i, currentPrice);
+      await _calculateBuy(i, currentPrice);
     }
 
     await fetchOrders();
+    notifyListeners();
   }
 
-  void _calculateSell(int i, double currentPrice) {
-    int sellQty = _orders!.data?[i].opoDefSellQty ?? 0;
+  Future<void> _calculateSell(int i, double currentPrice) async {
+    int sellQty = _orders!.data?[i].opoSellUnit ?? 0;
     double sellStepSize = _parseToDouble(_orders!.data?[i].opoSellStepSize);
     double sellEntryPrice = _parseToDouble(_orders!.data?[i].opoSellEntry);
     double lastTradeExecutedPrice = sellEntryPrice - sellStepSize;
     if (currentPrice > lastTradeExecutedPrice) {}
-    _calculateSplitOrder(i, sellEntryPrice, sellQty, sellStepSize, currentPrice,
-        lastTradeExecutedPrice);
+    await _calculateSplitOrder(i, sellEntryPrice, sellQty, sellStepSize,
+        currentPrice, lastTradeExecutedPrice);
   }
 
-  void _calculateBuy(int i, double currentPrice) {
-    int buyQty = _orders!.data?[i].opoDefBuyQty ?? 0;
+  Future<void> _calculateBuy(int i, double currentPrice) async {
+    int buyQty = _orders!.data?[i].opoBuyUnit ?? 0;
     double buyStepSize = _parseToDouble(_orders!.data?[i].opoBuyStepSize);
     double buyEntryPrice = _parseToDouble(_orders!.data?[i].opoBuyEntry);
     double lastTradeExecutedPrice = buyEntryPrice + buyStepSize;
     if (currentPrice < lastTradeExecutedPrice) {}
-    _calculateSplitOrder(i, buyEntryPrice, buyQty, buyStepSize, currentPrice,
-        lastTradeExecutedPrice);
+    await _calculateSplitOrder(i, buyEntryPrice, buyQty, buyStepSize,
+        currentPrice, lastTradeExecutedPrice);
   }
 
-  void _calculateSplitOrder(int i, double entryPrice, int qty, double stepSize,
-      double currentPrice, double lastTradeExecutedPrice) async {
+  Future<void> _calculateSplitOrder(
+      int i,
+      double entryPrice,
+      int qty,
+      double stepSize,
+      double currentPrice,
+      double lastTradeExecutedPrice) async {
     bool forSellOrder = (currentPrice > lastTradeExecutedPrice);
     String orderType = forSellOrder ? "intervention-sell" : "intervention-buy";
     double difference = forSellOrder
@@ -103,25 +109,54 @@ class OrderProvider extends ChangeNotifier {
 
     int splitOrderUnits1 = ((difference / stepSize) * qty).floor();
     int splitOrderUnits2 = qty - splitOrderUnits1;
+
+    List<String> afterOrderCashGain = [
+      (splitOrderUnits1 * currentPrice).toStringAsFixed(2),
+      (splitOrderUnits2 * entryPrice).toStringAsFixed(2)
+    ];
+
+    List<String> orderRemainingCash = forSellOrder
+        ? [
+            (double.tryParse(_orders!.data![i].opoSellRemainingCash ?? '0') ??
+                    0.0 + (double.tryParse(afterOrderCashGain[0]) ?? 0.0))
+                .toStringAsFixed(2),
+            (double.tryParse(_orders!.data![i].opoSellRemainingCash ?? '0') ??
+                    0.0 + (double.tryParse(afterOrderCashGain[1]) ?? 0.0))
+                .toStringAsFixed(2),
+          ]
+        : [
+            (double.tryParse(_orders!.data![i].opoBuyRemainingCash ?? '0') ??
+                    0.0 + (double.tryParse(afterOrderCashGain[0]) ?? 0.0))
+                .toStringAsFixed(2),
+            (double.tryParse(_orders!.data![i].opoBuyRemainingCash ?? '0') ??
+                    0.0 + (double.tryParse(afterOrderCashGain[1]) ?? 0.0))
+                .toStringAsFixed(2),
+          ];
     _partialOrderGenerationRequest = PartialOrderGenerationRequest(
         orderId: orderId,
         ladId: _orders!.data![i].ladId,
         securityCode: int.tryParse(_orders!.data![i].securityCode ?? ''),
         orderType: orderType,
-        orderStockName: _orders!.data![i].opoBuyStockName,
-        orderLadderName: _orders!.data![i].opoBuyLadderName,
-        orderDefQty: _orders!.data![i].opoDefBuyQty,
-        orderStepSize: _orders!.data![i].opoBuyStepSize,
+        orderStockName: forSellOrder
+            ? _orders!.data![i].opoSellStockName
+            : _orders!.data![i].opoBuyStockName,
+        orderLadderName: forSellOrder
+            ? _orders!.data![i].opoSellLadName
+            : _orders!.data![i].opoBuyLadderName,
+        orderDefQty: forSellOrder
+            ? _orders!.data![i].opoDefSellQty
+            : _orders!.data![i].opoDefBuyQty,
+        orderStepSize: forSellOrder
+            ? _orders!.data![i].opoSellStepSize
+            : _orders!.data![i].opoBuyStepSize,
         orderUnits: [splitOrderUnits1.toString(), splitOrderUnits2.toString()],
         orderEntry: [currentPrice.toString(), entryPrice.toString()],
-        orderRemainingCash: ['NA', 'NA'],
-        orderCost: ['NA', 'NA']);
+        orderRemainingCash: orderRemainingCash,
+        afterOrderCashGain: afterOrderCashGain);
     await OrdersRestApiService()
         .partialOrderGeneration(_partialOrderGenerationRequest!);
     print(
         "here is your split order units 1 $splitOrderUnits1 and split order units 2 $splitOrderUnits2 ");
-
-    notifyListeners();
   }
 
   double _parseToDouble(String? value) {
