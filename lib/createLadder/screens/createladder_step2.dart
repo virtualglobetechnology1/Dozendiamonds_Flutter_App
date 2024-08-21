@@ -361,15 +361,17 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                     builder: (context, themeValue, child) {
                                   return Column(
                                     children: [
+                                      initialBuyPriceUi(),
+                                      SizedBox(height: 10),
+                                      kFormulaUi(),
+                                      SizedBox(height: 10),
+                                      targetPriceMultiplierUi(),
+                                      SizedBox(height: 10),
                                       targetPriceUI(),
                                       if (_stateProvider!
                                               .targetPriceWarning.length !=
                                           0)
                                         targetPriceWarningUi(),
-                                      SizedBox(height: 10),
-                                      targetPriceMultiplierUi(),
-                                      SizedBox(height: 10),
-                                      initialBuyPriceUi(),
                                       SizedBox(height: 10),
                                       minimumPriceUi(),
                                       if (_stateProvider!

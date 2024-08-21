@@ -521,19 +521,26 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                             (context, themeValue, child) {
                                             return Column(
                                               children: [
-                                                initialBuyQtyUi(),
-                                                if (_stateProvider!
-                                                        .initialBuyQtyWarning
-                                                        .length !=
-                                                    0)
-                                                  initialBuyQtyWarning(),
-                                                SizedBox(height: 20),
                                                 cashAllocatedUi(),
                                                 if (_stateProvider!
                                                         .cashAllocatedWarning
                                                         .length !=
                                                     0)
                                                   cashAllocatedWarningUi(),
+                                                SizedBox(height: 10),
+                                                estInitialBuyCashFormulaUi(),
+                                                SizedBox(height: 10),
+                                                estInitialBuyCashUi(),
+                                                initialBuyQtyformulaUi(),
+                                                initialBuyQtyUi(),
+                                                if (_stateProvider!
+                                                        .initialBuyQtyWarning
+                                                        .length !=
+                                                    0)
+                                                  initialBuyQtyWarning(),
+                                                SizedBox(height: 10),
+                                                actualInitialBuyCashUi(),
+                                                SizedBox(height: 10),
                                               ],
                                             );
                                           });

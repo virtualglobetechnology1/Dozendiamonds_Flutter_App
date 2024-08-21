@@ -772,23 +772,33 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                           .length !=
                                                       0)
                                                     numberOfStepsAboveWarningUi(),
-                                                  SizedBox(height: 10),
+                                                  SizedBox(height: 5),
                                                   stepsizeUi(),
                                                   if (value.stepSizeWarning
                                                           .length !=
                                                       0)
                                                     stepsizeWarningUi(),
-                                                  SizedBox(height: 10),
+                                                  SizedBox(height: 5),
+                                                  numberOfStepsBelowUi(),
+                                                  SizedBox(height: 5),
                                                   buySellQtyUi(value),
                                                   if (_stateProvider!
                                                           .buySellQtyWarning
                                                           .length !=
                                                       0)
                                                     buySellQtyWarningUi(),
-                                                  SizedBox(height: 20),
+                                                  SizedBox(height: 5),
                                                   buySellQtyFormulaUi(
                                                       value.ceilBuySellQty),
-                                                  SizedBox(height: 20),
+                                                  SizedBox(height: 5),
+                                                  cashNeeded(),
+                                                  SizedBox(
+                                                    height: 5,
+                                                  ),
+                                                  cashLeft(),
+                                                  limitCashNeededCheckBox(
+                                                      value),
+                                                  actualCashAllocatedUi(),
                                                 ],
                                               );
                                             }),
