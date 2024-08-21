@@ -301,13 +301,23 @@ class _OrdersTabState extends State<OrdersTab> {
                               )
                             else
                               Text(
-                                "Order return: ${orderData.opoCashGainAfterOrder}\nRealized profit: N/A\nUnrealized profit: N/A\nTicket# : ${orderData.opoSellTicketNum}",
+                                "Order return: ${numToCurrency(double.parse(orderData.opoCashGainAfterOrder ?? "0.0"))}\nRealized profit: N/A\nUnrealized profit: N/A\nTicket# : ${orderData.opoSellTicketNum}",
                                 style: TextStyle(
                                   fontSize: 16,
                                 ),
                               )
                           ],
                         ),
+                        Row(
+                          children: [
+                            if (orderData.orderType == 'BUY')
+                              Text(
+                                  "Order Remaining Cash: ${numToCurrency(double.parse(orderData.opoBuyRemainingCash ?? "0.0"))}")
+                            else
+                              Text(
+                                  "Order Remaining Cash: ${numToCurrency(double.parse(orderData.opoSellRemainingCash ?? "0.0"))}")
+                          ],
+                        )
                       ],
                     ),
                   ),
