@@ -888,7 +888,6 @@ class CreateLadderProvider extends ChangeNotifier {
       if (value.data != null && value.data!.isNotEmpty) {
         List<LadderCreationScreenBundle> ladderCreationBundleTemp = [];
         for (var stockAndLadderData in value.data!) {
-          // Calculations for LadderCreationScreen2
           int numberOfStepsAbove = 40;
           double targetPriceMultiplier = 2;
           double initialBuyPrice = double.tryParse(
