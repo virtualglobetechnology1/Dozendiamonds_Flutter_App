@@ -160,66 +160,6 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
     );
   }
 
-  Future<void> selectDurationProfitVsPricePopUp() async {
-    return showDialog(
-        context: context,
-        builder: (context) {
-          return StatefulBuilder(builder: (ctx, localSetState) {
-            return AlertDialog(
-              title: Text('Please select duration'),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [filterDataByTimeDialogBox(localSetState)],
-              ),
-              actions: [
-                Row(
-                  children: [
-                    SizedBox(
-                      width: 5,
-                    ),
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () async {
-                          getProfitVsPriceGraphData();
-                          Navigator.pop(context);
-                        },
-                        child: Text('proceed', style: TextStyle(fontSize: 18)),
-                      ),
-                    ),
-                    SizedBox(
-                      width: 10,
-                    ),
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () {
-                          Navigator.pop(context);
-                        },
-                        child: Text('Cancel', style: TextStyle(fontSize: 18)),
-                        style: OutlinedButton.styleFrom(
-                          side: BorderSide(color: Colors.blue),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      width: 5,
-                    ),
-                  ],
-                )
-              ],
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(7),
-                side: const BorderSide(
-                  color: Colors.white,
-                  width: 1,
-                ),
-              ),
-              actionsAlignment: MainAxisAlignment.center,
-              backgroundColor: const Color(0xFF15181F),
-            );
-          });
-        });
-  }
-
   Widget profitVsPriceCsvDialog() {
     return Container(
       child: TextButton(
@@ -423,7 +363,9 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                   final remainder = value % meta.appliedInterval;
                   if (remainder != 0.0 &&
                       remainder / meta.appliedInterval < 0.5) {
-                    axisTitle = const SizedBox.shrink();
+                    axisTitle = const SizedBox(
+                      width: 20,
+                    );
                   }
                 }
                 return SideTitleWidget(
