@@ -1,5 +1,12 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZH_analysisAlpha/screens/analysis_alpha.dart';
+import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/screens/analysisDifferentialCostVsNOS.dart';
+import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/screens/analysisPriceVsNOS.dart';
+import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/screens/analysisPriceVsValue.dart';
+import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/screens/analysisValueVsNOS.dart';
+import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/screens/averageCostVsNOS.dart';
+import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/screens/averageCostVsPrice.dart';
+import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/screens/extraCashVsPrice.dart';
 import 'package:dozen_diamond/ZH_analysisProfitVsPrice/screens/analysis_profit_vs_price.dart';
 import 'package:dozen_diamond/ZH_analysisSettledClosestTrade/screens/analysis_settled_closest_trade.dart';
 import 'package:dozen_diamond/ZH_analysisSettledRecentTrade/screens/analysis_settled_recent_trade.dart';
@@ -32,13 +39,21 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
       itemId: 1,
       itemString: 'Profit vs Price (Chart)',
     ),
-    AnalysisType(itemId: 2, itemString: 'Unsettled (Table) Closest buys'),
-    AnalysisType(itemId: 3, itemString: 'Settled (Table) Closest buys'),
-    AnalysisType(itemId: 4, itemString: 'Unsettled (Table) Recent buys'),
-    AnalysisType(itemId: 5, itemString: 'Settled (Table) Recent buys'),
-    AnalysisType(itemId: 6, itemString: 'All trade (Table)'),
-    AnalysisType(itemId: 7, itemString: 'Actual vs Computed Alpha (Chart)'),
-    AnalysisType(itemId: 8, itemString: 'Alpha gain (Chart)'),
+    AnalysisType(itemId: 2, itemString: 'Price vs Number of stocks'),
+    AnalysisType(itemId: 3, itemString: 'Price vs Value'),
+    AnalysisType(itemId: 4, itemString: 'Value vs Number of stocks'),
+    AnalysisType(itemId: 5, itemString: 'Extra Cash vs Price'),
+    AnalysisType(itemId: 6, itemString: 'Average Cost vs Price'),
+    AnalysisType(itemId: 7, itemString: 'Average Cost vs Number of stocks'),
+    AnalysisType(
+        itemId: 8, itemString: 'Differential Cost vs Number of stocks'),
+    AnalysisType(itemId: 9, itemString: 'Unsettled (Table) Closest buys'),
+    AnalysisType(itemId: 10, itemString: 'Settled (Table) Closest buys'),
+    AnalysisType(itemId: 11, itemString: 'Unsettled (Table) Recent buys'),
+    AnalysisType(itemId: 12, itemString: 'Settled (Table) Recent buys'),
+    AnalysisType(itemId: 13, itemString: 'All trade (Table)'),
+    AnalysisType(itemId: 14, itemString: 'Actual vs Computed Alpha (Chart)'),
+    AnalysisType(itemId: 15, itemString: 'Alpha gain (Chart)'),
   ];
 
   bool _stockListApiCall = false;
@@ -161,36 +176,59 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                   userSelectedStock: _selectedStock!,
                 );
               case 2:
-                return AnalysisUnsettledClosestBuy(
+                return AnalysisPriceVsNumberOfStocks(
                   userSelectedAnalysis: analysisType,
                   userSelectedStock: _selectedStock!,
                 );
               case 3:
-                return AnalysisSettledClosestTrade(
+                return AnalysisPriceVsValue(
                   userSelectedAnalysis: analysisType,
                   userSelectedStock: _selectedStock!,
                 );
               case 4:
-                return AnalysisUnsettledRecentBuy(
+                return AnalysisValueVsNumberOfStocks(
                   userSelectedAnalysis: analysisType,
                   userSelectedStock: _selectedStock!,
                 );
               case 5:
+                return ExtraCashVsPrice();
+              case 6:
+                return AverageCostVsPrice();
+              case 7:
+                return AverageCostVsNOS();
+              case 8:
+                return DifferentialCostVsNOS();
+              case 9:
+                return AnalysisUnsettledClosestBuy(
+                  userSelectedAnalysis: analysisType,
+                  userSelectedStock: _selectedStock!,
+                );
+              case 10:
+                return AnalysisSettledClosestTrade(
+                  userSelectedAnalysis: analysisType,
+                  userSelectedStock: _selectedStock!,
+                );
+              case 11:
+                return AnalysisUnsettledRecentBuy(
+                  userSelectedAnalysis: analysisType,
+                  userSelectedStock: _selectedStock!,
+                );
+              case 12:
                 return AnalysisSettledRecentTrade(
                   userSelectedAnalysis: analysisType,
                   userSelectedStock: _selectedStock!,
                 );
-              case 6:
+              case 14:
                 return AnalysisTradeAnalytics(
                   userSelectedAnalysis: analysisType,
                   userSelectedStock: _selectedStock!,
                 );
-              case 7:
+              case 15:
                 return AnalysisAlpha(
                   userSelectedAnalysis: analysisType,
                   userSelectedStock: _selectedStock!,
                 );
-              case 8:
+              case 16:
                 return AnalysisAlpha(
                   userSelectedAnalysis: analysisType,
                   userSelectedStock: _selectedStock!,
