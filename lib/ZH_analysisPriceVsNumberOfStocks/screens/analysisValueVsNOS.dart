@@ -5,6 +5,7 @@ import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/priceVsVal
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/priceVsValueVsNOSResponse.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/services/priceVsValueVsNOSService.dart';
 import 'package:dozen_diamond/ZH_analysisProfitVsPrice/widgets/profit_vs_price_csv_dialog.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -346,6 +347,7 @@ class _AnalysisPriceVsNumberOfStocksState
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       // drawer: const NavigationDrawerWidget(),
@@ -353,94 +355,103 @@ class _AnalysisPriceVsNumberOfStocksState
         child: Stack(
           children: [
             SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    height: AppBar().preferredSize.height * 1.2,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                            style: TextStyle(
-                              fontSize: 20,
+              child: Center(
+                child: Container(
+                  width: screenWidth == 0 ? null : screenWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: AppBar().preferredSize.height * 1.2,
+                      ),
+                      Container(
+                        margin:
+                            EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                                style: TextStyle(
+                                  fontSize: 20,
+                                ),
+                              ),
                             ),
-                          ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 18),
-                    child: Wrap(
-                      children: [
-                        filterDataByTime(),
-                      ],
-                    ),
-                  ),
-                  (_selectedAnalysisType?.itemId ?? 0) < 5
-                      ? !_graphDataAvailable
-                          ? Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                          : Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                profitVsPriceCsvDialog(),
-                                Container(
-                                    height: MediaQuery.of(context).size.height *
-                                        0.5,
-                                    width: MediaQuery.of(context).size.width,
-                                    margin: EdgeInsets.only(
-                                        right: 50, top: 5, bottom: 10),
-                                    child: profitVsPriceLineChart()),
-                                Container(
-                                  alignment: Alignment.centerRight,
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        Icons.fiber_manual_record,
-                                        color: const Color.fromARGB(
-                                            255, 255, 0, 0),
-                                        size: 15,
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Text("Sell"),
-                                      SizedBox(
-                                        width: 10,
-                                      ),
-                                      Icon(
-                                        Icons.fiber_manual_record,
-                                        color: Color.fromARGB(255, 0, 255, 34),
-                                        size: 15,
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Text("Buy"),
-                                      SizedBox(
-                                        width: 35,
-                                      ),
-                                    ],
-                                    mainAxisSize: MainAxisSize.min,
-                                  ),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Container(
+                        margin: EdgeInsets.symmetric(horizontal: 18),
+                        child: Wrap(
+                          children: [
+                            filterDataByTime(),
+                          ],
+                        ),
+                      ),
+                      (_selectedAnalysisType?.itemId ?? 0) < 5
+                          ? !_graphDataAvailable
+                              ? Container(
+                                  margin: EdgeInsets.only(top: 10, left: 40),
+                                  child: Text(warningMessage!),
                                 )
-                              ],
-                            )
-                      : Container(),
-                ],
+                              : Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    profitVsPriceCsvDialog(),
+                                    Container(
+                                        height:
+                                            MediaQuery.of(context).size.height *
+                                                0.5,
+                                        width:
+                                            MediaQuery.of(context).size.width,
+                                        margin: EdgeInsets.only(
+                                            right: 50, top: 5, bottom: 10),
+                                        child: profitVsPriceLineChart()),
+                                    Container(
+                                      alignment: Alignment.centerRight,
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            Icons.fiber_manual_record,
+                                            color: const Color.fromARGB(
+                                                255, 255, 0, 0),
+                                            size: 15,
+                                          ),
+                                          SizedBox(
+                                            width: 5,
+                                          ),
+                                          Text("Sell"),
+                                          SizedBox(
+                                            width: 10,
+                                          ),
+                                          Icon(
+                                            Icons.fiber_manual_record,
+                                            color:
+                                                Color.fromARGB(255, 0, 255, 34),
+                                            size: 15,
+                                          ),
+                                          SizedBox(
+                                            width: 5,
+                                          ),
+                                          Text("Buy"),
+                                          SizedBox(
+                                            width: 35,
+                                          ),
+                                        ],
+                                        mainAxisSize: MainAxisSize.min,
+                                      ),
+                                    )
+                                  ],
+                                )
+                          : Container(),
+                    ],
+                  ),
+                ),
               ),
             ),
             CustomHomeAppBarWithProvider(backButton: true),
