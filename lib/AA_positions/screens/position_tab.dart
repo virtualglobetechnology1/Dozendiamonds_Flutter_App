@@ -8,6 +8,10 @@ import 'package:provider/provider.dart';
 import '../../AA_positions/models/close_position_request.dart';
 import 'package:flutter/material.dart';
 
+import '../../AB_Ladder/models/delete_ladder_request.dart';
+import '../../AB_Ladder/models/toggle_laddder_activation_status_request.dart';
+import '../../AB_Ladder/services/ladder_rest_api_service.dart';
+import '../../global/models/http_api_exception.dart';
 import '../../global/services/num_formatting.dart';
 import '../../AA_positions/models/get_all_position_response.dart';
 import '../services/positions_rest_api_service.dart';
@@ -227,14 +231,10 @@ class _PositionsTabState extends State<PositionsTab> {
                                 text: "Unrealized profit:",
                               ),
                               TextSpan(
-                                text: " ${numToCurrency(unrealizedProfit)}",
+                                text: " N/A",
                                 style: TextStyle(
                                   fontSize: 16,
-                                  color: unrealizedProfit == 0
-                                      ? Colors.white
-                                      : unrealizedProfit > 0
-                                          ? Colors.green
-                                          : Colors.red,
+                                  color: Colors.white,
                                   fontWeight: FontWeight.normal,
                                 ),
                               ),
@@ -253,14 +253,10 @@ class _PositionsTabState extends State<PositionsTab> {
                                 text: "Realized profit:",
                               ),
                               TextSpan(
-                                text: " ${numToCurrency(realizedProfit)}",
+                                text: " N/A",
                                 style: TextStyle(
                                   fontSize: 16,
-                                  color: unrealizedProfit == 0
-                                      ? Colors.white
-                                      : unrealizedProfit > 0
-                                          ? Colors.green
-                                          : Colors.red,
+                                  color: Colors.white,
                                   fontWeight: FontWeight.normal,
                                 ),
                               ),

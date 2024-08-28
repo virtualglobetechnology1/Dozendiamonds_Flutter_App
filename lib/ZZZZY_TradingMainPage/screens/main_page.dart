@@ -960,7 +960,7 @@ class _MainPageState extends State<MainPage>
                 children: [
                   Row(
                     children: [
-                      Text("Multipler"),
+                      Text("Multiplier"),
                       SizedBox(
                         height: 27,
                         width: 27,

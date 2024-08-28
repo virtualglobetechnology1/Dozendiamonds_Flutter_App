@@ -1,8 +1,8 @@
-import 'dart:html';
-
+import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
+import 'package:dozen_diamond/ZI_Search/widgets/stock_add_query_dialog.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
@@ -58,6 +58,7 @@ class _SearchPageState extends State<SearchPage> {
   SocketProvider? _socketProviderWithoutListener;
   StockPriceListener? _stockPriceListener;
   CreateLadderProvider? _createLadderProvider;
+  BuySellProvider? _buySellProvider;
   ApiStateProvider? _apiStateProvider;
   FocusNode _searchBarFocus = FocusNode();
   final textEditingController = TextEditingController();
@@ -83,6 +84,7 @@ class _SearchPageState extends State<SearchPage> {
       searchingStocKByName(currentPage);
     });
     appBarProvider = Provider.of(context, listen: false);
+    _buySellProvider = Provider.of(context, listen: false);
     _stockPriceListener = Provider.of(context, listen: false);
     _apiStateProvider = Provider.of(context, listen: false);
     _createLadderProvider = Provider.of(context, listen: false);
@@ -116,6 +118,33 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
+  Future<bool> getHistoricalData(String stockName) async {
+    try {
+      await _buySellProvider!.getHistoricalDataOfStock(stockName);
+      return true;
+    } on HttpApiException catch (err) {
+      _isBtnClicked = false;
+      if (err.errorCode == 404 &&
+          err.errorTitle == "The symbol name is not found.") {
+        String warningMessage =
+            "We're sorry, but the historical data for $stockName is currently unavailable.";
+        bool? userDecision = await showDialog(
+            context: context,
+            builder: (ctx) =>
+                StockAddQueryDialog(warningMessage: warningMessage));
+        return userDecision ?? false;
+      } else {
+        restApiErrorDialog(
+          context,
+          error: err,
+          errorAction: ErrorAction.closeDialog,
+          apiState: _apiStateProvider!,
+        );
+        return false;
+      }
+    }
+  }
+
   void _resetCreationStockList() async {
     try {
       await SearchRestApiService().resetCreationStockList();
@@ -125,10 +154,10 @@ class _SearchPageState extends State<SearchPage> {
       await Navigator.of(context).push(
           MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
       await searchingStocKByName(currentPage);
-      _isBtnClicked = false;
     } on HttpApiException catch (err) {
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
+    _isBtnClicked = false;
   }
 
   Future<void> _sectorWiseStock() async {
@@ -389,21 +418,27 @@ class _SearchPageState extends State<SearchPage> {
   Future<void> updateSelectedStockList(int index) async {
     try {
       final pref = await SharedPreferences.getInstance();
-      await SearchRestApiService()
-          .addUserStocksDraftList(AddUserStocksDraftRequest(
-        regId: pref.getInt("reg_id").toString(),
-        stockList: [_socketProvider!.stockList[index].symId],
-      ));
 
-      Provider.of<StockPriceListener>(context, listen: false)
-          .socket!
-          .emit('tick');
-      await appBarProvider!.fetchUserAccountDetails();
-      _socketProviderWithoutListener!.updateSelectedStock(index, true);
-      await getSelectedStockList();
-      await searchingStocKByName(currentPage,
-          query: textEditingController.text);
+      if (await getHistoricalData(
+          _socketProvider!.stockList[index].symSecurityId)) {
+        await SearchRestApiService()
+            .addUserStocksDraftList(AddUserStocksDraftRequest(
+          regId: pref.getInt("reg_id").toString(),
+          stockList: [_socketProvider!.stockList[index].symId],
+        ));
+
+        Provider.of<StockPriceListener>(context, listen: false)
+            .socket!
+            .emit('tick');
+        await appBarProvider!.fetchUserAccountDetails();
+        _socketProviderWithoutListener!.updateSelectedStock(index, true);
+        await getSelectedStockList();
+        await searchingStocKByName(currentPage,
+            query: textEditingController.text);
+        _isBtnClicked = false;
+      }
     } on HttpApiException catch (err) {
+      _isBtnClicked = false;
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
   }
@@ -829,10 +864,14 @@ class _SearchPageState extends State<SearchPage> {
                                     unselectedWidgetColor: Colors.white),
                                 child: _socketProvider!
                                         .stockList[index].isSelected
-                                    ? SizedBox()
+                                    ? SizedBox(height: 45)
                                     : IconButton(
                                         onPressed: () async {
-                                          await updateSelectedStockList(index);
+                                          if (!_isBtnClicked) {
+                                            _isBtnClicked = true;
+                                            await updateSelectedStockList(
+                                                index);
+                                          }
                                         },
                                         icon: Icon(
                                           Icons.add,

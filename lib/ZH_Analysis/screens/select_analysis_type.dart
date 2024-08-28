@@ -7,6 +7,7 @@ import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/screens/analysisV
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/screens/averageCostVsNOS.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/screens/averageCostVsPrice.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/screens/extraCashVsPrice.dart';
+import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/stateManagement/analyticsDateProvider.dart';
 import 'package:dozen_diamond/ZH_analysisProfitVsPrice/screens/analysis_profit_vs_price.dart';
 import 'package:dozen_diamond/ZH_analysisSettledClosestTrade/screens/analysis_settled_closest_trade.dart';
 import 'package:dozen_diamond/ZH_analysisSettledRecentTrade/screens/analysis_settled_recent_trade.dart';
@@ -15,6 +16,7 @@ import 'package:dozen_diamond/ZH_analysisUnsettledClosestBuy/screens/analysis_un
 import 'package:dozen_diamond/ZH_analysisUnsettledRecentBuy/screens/analysis_unsettled_recent_buy.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/widgets/nav_drawer.dart';
@@ -35,6 +37,24 @@ class SelectAnalysisType extends StatefulWidget {
 
 class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
+  InputDecoration dateFieldInputDecortion = InputDecoration(
+    contentPadding: EdgeInsets.only(left: 10.0),
+    labelStyle: TextStyle(color: Colors.white),
+    hintText: 'MM-DD-YYYY',
+    hintStyle: TextStyle(color: Colors.white70),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(8),
+      borderSide: BorderSide(color: Colors.white),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(8),
+      borderSide: BorderSide(color: Colors.white),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(8),
+      borderSide: BorderSide(color: Colors.white),
+    ),
+  );
   List<AnalysisType> _analysisTypes = [
     AnalysisType(
       itemId: 1,
@@ -57,6 +77,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
     AnalysisType(itemId: 15, itemString: 'Alpha gain (Chart)'),
   ];
 
+  DateTimeProvider? _dateTimeState;
   bool _stockListApiCall = false;
   List<String?> selectedStockList = [];
   String? _selectedStock;
@@ -70,6 +91,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
     warningMessage = "Please select ticker";
     getSelectedStockList();
     _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
+    _dateTimeState = Provider.of<DateTimeProvider>(context, listen: false);
   }
 
   _updateState() {
@@ -106,6 +128,258 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
     });
   }
 
+  Future<void> selectAnalysis(
+      AnalysisType analysisType, DateTimeProvider value) async {
+    if (_selectedStock == "Tickers" || !_stockListApiCall) {
+      Fluttertoast.showToast(msg: "Please select ticker for analysis");
+    } else if (_selectedStockDropdownPlaceholder == "No stocks available") {
+      Fluttertoast.showToast(msg: "No stock available for analysis");
+    } else if (_dateTimeState!.startDateTimeController.text == '' &&
+        _dateTimeState!.endDateTimeController.text == '') {
+      Fluttertoast.showToast(msg: "Select the dates");
+    } else if (_dateTimeState!.startDateTimeController.text == '') {
+      Fluttertoast.showToast(msg: "Select the start date");
+    } else if (_dateTimeState!.endDateTimeController.text == '') {
+      Fluttertoast.showToast(msg: "Select the end date");
+    } else {
+      await value.getGraphData(_selectedStock);
+      Navigator.push(context, MaterialPageRoute(builder: (context) {
+        switch (analysisType.itemId) {
+          case 1:
+            return AnalysisProfitVsPrice(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+          case 2:
+            return AnalysisPriceVsNumberOfStocks(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+          case 3:
+            return AnalysisPriceVsValue(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+          case 4:
+            return AnalysisValueVsNumberOfStocks(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+          case 5:
+            return ExtraCashVsPrice();
+          case 6:
+            return AverageCostVsPrice();
+          case 7:
+            return AverageCostVsNOS();
+          case 8:
+            return DifferentialCostVsNOS();
+          case 9:
+            return AnalysisUnsettledClosestBuy(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+          case 10:
+            return AnalysisSettledClosestTrade(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+          case 11:
+            return AnalysisUnsettledRecentBuy(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+          case 12:
+            return AnalysisSettledRecentTrade(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+          case 14:
+            return AnalysisTradeAnalytics(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+          case 15:
+            return AnalysisAlpha(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+          case 16:
+            return AnalysisAlpha(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+
+          default:
+            return AnalysisProfitVsPrice(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+        }
+      }));
+    }
+  }
+
+  Future<void> _selectDate({isStartDate = false}) async {
+    DateTime? picked = await showDatePicker(
+        context: context,
+        initialDate: isStartDate ? DateTime(2024) : DateTime.now(),
+        firstDate: DateTime(2024),
+        lastDate: DateTime.now(),
+        builder: (BuildContext context, Widget? child) {
+          return Theme(
+            data: ThemeData.light().copyWith(
+              primaryColor:
+                  Colors.blue, // Deprecated, can be removed if not necessary
+              colorScheme: ColorScheme.light(
+                primary: Colors.blue,
+                secondary: Colors.blue, // Replaces accentColor
+              ),
+              buttonTheme: ButtonThemeData(
+                textTheme: ButtonTextTheme.primary,
+              ),
+            ),
+            child: child ?? const SizedBox(), // Null safety check
+          );
+        });
+    if (picked != null) {
+      if (isStartDate) {
+        _dateTimeState!.startDateTime = picked;
+        _dateTimeState!.startDateTimeController.text =
+            DateFormat('MM-dd-yyyy').format(picked);
+      } else {
+        _dateTimeState!.endDateTime = picked;
+        _dateTimeState!.endDateTimeController.text =
+            DateFormat('MM-dd-yyyy').format(picked);
+      }
+    }
+  }
+
+  Widget dateSetter() {
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Start Date',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                  SizedBox(
+                      height: 4), // Spacing between label and TextFormField
+                  Container(
+                    height: 35,
+                    child: TextFormField(
+                      keyboardType: TextInputType.datetime,
+                      controller: _dateTimeState!.startDateTimeController,
+                      readOnly: false, // Allow keyboard input
+                      decoration: dateFieldInputDecortion,
+                      style: TextStyle(color: Colors.white),
+                      onChanged: (value) {
+                        String formattedValue =
+                            value.replaceAll(RegExp(r'[^0-9]'), '');
+                        if (formattedValue.length > 2) {
+                          formattedValue = formattedValue.substring(0, 2) +
+                              '-' +
+                              formattedValue.substring(2);
+                        }
+                        if (formattedValue.length > 5) {
+                          formattedValue = formattedValue.substring(0, 5) +
+                              '-' +
+                              formattedValue.substring(5);
+                        }
+                        if (formattedValue.length >= 10) {
+                          formattedValue = formattedValue.substring(0, 10);
+                        }
+                        _dateTimeState!.startDateTimeController.text =
+                            formattedValue;
+                        _dateTimeState!.startDateTimeController.selection =
+                            TextSelection.fromPosition(
+                          TextPosition(
+                              offset: _dateTimeState!
+                                  .startDateTimeController.text.length),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Center(
+              child: IconButton(
+                onPressed: () => _selectDate(isStartDate: true),
+                icon: Icon(Icons.calendar_month),
+                color: Colors.white,
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'End Date',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                  SizedBox(
+                      height: 4), // Spacing between label and TextFormField
+                  Container(
+                    height: 40,
+                    child: TextFormField(
+                      keyboardType: TextInputType.datetime,
+                      controller: _dateTimeState!.endDateTimeController,
+                      readOnly: false, // Allow keyboard input
+                      decoration: dateFieldInputDecortion,
+                      style: TextStyle(color: Colors.white),
+                      onChanged: (value) {
+                        String formattedValue =
+                            value.replaceAll(RegExp(r'[^0-9]'), '');
+                        if (formattedValue.length > 2) {
+                          formattedValue = formattedValue.substring(0, 2) +
+                              '-' +
+                              formattedValue.substring(2);
+                        }
+                        if (formattedValue.length > 5) {
+                          formattedValue = formattedValue.substring(0, 5) +
+                              '-' +
+                              formattedValue.substring(5);
+                        }
+                        if (formattedValue.length >= 10) {
+                          formattedValue = formattedValue.substring(0, 10);
+                        }
+                        _dateTimeState!.endDateTimeController.text =
+                            formattedValue;
+                        _dateTimeState!.endDateTimeController.selection =
+                            TextSelection.fromPosition(
+                          TextPosition(
+                              offset: _dateTimeState!
+                                  .endDateTimeController.text.length),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Center(
+              child: IconButton(
+                onPressed: () => _selectDate(),
+                icon: Icon(Icons.calendar_month),
+                color: Colors.white,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   Widget stockListDropdown() {
     return _stockListApiCall
         ? stockListDropdownButton()
@@ -131,7 +405,10 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
             onChanged: (value) {
               _selectedStock = value;
               if (value == "Tickers") {
-                warningMessage = "Please select ticker for analysis";
+                warningMessage = "Please select ticker for analysis and Date";
+              } else if (_dateTimeState!.startDateTimeController.text == '' ||
+                  _dateTimeState!.endDateTimeController.text == '') {
+                warningMessage = "please select analysis type and Date";
               } else {
                 warningMessage = "Please select analysis type";
               }
@@ -162,111 +439,35 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   }
 
   Widget analysisButton(AnalysisType analysisType) {
-    return InkWell(
-      onTap: () {
-        if (_selectedStock == "Tickers" || !_stockListApiCall) {
-          Fluttertoast.showToast(msg: "Please select ticker for analysis");
-        } else if (_selectedStockDropdownPlaceholder == "No stocks available") {
-          Fluttertoast.showToast(msg: "No stock available for analysis");
-        } else {
-          Navigator.push(context, MaterialPageRoute(builder: (context) {
-            switch (analysisType.itemId) {
-              case 1:
-                return AnalysisProfitVsPrice(
-                  userSelectedAnalysis: analysisType,
-                  userSelectedStock: _selectedStock!,
-                );
-              case 2:
-                return AnalysisPriceVsNumberOfStocks(
-                  userSelectedAnalysis: analysisType,
-                  userSelectedStock: _selectedStock!,
-                );
-              case 3:
-                return AnalysisPriceVsValue(
-                  userSelectedAnalysis: analysisType,
-                  userSelectedStock: _selectedStock!,
-                );
-              case 4:
-                return AnalysisValueVsNumberOfStocks(
-                  userSelectedAnalysis: analysisType,
-                  userSelectedStock: _selectedStock!,
-                );
-              case 5:
-                return ExtraCashVsPrice();
-              case 6:
-                return AverageCostVsPrice();
-              case 7:
-                return AverageCostVsNOS();
-              case 8:
-                return DifferentialCostVsNOS();
-              case 9:
-                return AnalysisUnsettledClosestBuy(
-                  userSelectedAnalysis: analysisType,
-                  userSelectedStock: _selectedStock!,
-                );
-              case 10:
-                return AnalysisSettledClosestTrade(
-                  userSelectedAnalysis: analysisType,
-                  userSelectedStock: _selectedStock!,
-                );
-              case 11:
-                return AnalysisUnsettledRecentBuy(
-                  userSelectedAnalysis: analysisType,
-                  userSelectedStock: _selectedStock!,
-                );
-              case 12:
-                return AnalysisSettledRecentTrade(
-                  userSelectedAnalysis: analysisType,
-                  userSelectedStock: _selectedStock!,
-                );
-              case 14:
-                return AnalysisTradeAnalytics(
-                  userSelectedAnalysis: analysisType,
-                  userSelectedStock: _selectedStock!,
-                );
-              case 15:
-                return AnalysisAlpha(
-                  userSelectedAnalysis: analysisType,
-                  userSelectedStock: _selectedStock!,
-                );
-              case 16:
-                return AnalysisAlpha(
-                  userSelectedAnalysis: analysisType,
-                  userSelectedStock: _selectedStock!,
-                );
-
-              default:
-                return AnalysisProfitVsPrice(
-                  userSelectedAnalysis: analysisType,
-                  userSelectedStock: _selectedStock!,
-                );
-            }
-          }));
-        }
-      },
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-        margin: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
-        decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: Colors.grey)),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                analysisType.itemString!,
-                style: TextStyle(fontSize: 18),
+    return Consumer<DateTimeProvider>(builder: (context, value, _) {
+      return InkWell(
+        onTap: () {
+          selectAnalysis(analysisType, value);
+        },
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+          margin: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: Colors.grey)),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  analysisType.itemString!,
+                  style: TextStyle(fontSize: 18),
+                ),
               ),
-            ),
-            Icon(
-              Icons.arrow_forward_ios,
-              color: Colors.blue,
-              size: 15,
-            )
-          ],
+              Icon(
+                Icons.arrow_forward_ios,
+                color: Colors.blue,
+                size: 15,
+              )
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 
   @override
@@ -300,7 +501,15 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                       SizedBox(
                         height: 10,
                       ),
-                      stockListDropdown(),
+                      Row(
+                        children: [
+                          Expanded(child: stockListDropdown()),
+                          SizedBox(
+                              width:
+                                  16), // Add some spacing between dropdown and date setter
+                          Expanded(child: dateSetter()),
+                        ],
+                      ),
                       ..._analysisTypes
                           .map((analysisType) => analysisButton(analysisType))
                           .toList(),

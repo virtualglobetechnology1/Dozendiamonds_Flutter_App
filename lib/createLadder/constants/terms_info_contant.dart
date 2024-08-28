@@ -26,7 +26,7 @@ class TermsInfoConstant {
   final titleNumberOfStepsBelow = "About Number of Steps Below (NB)";
   final messageNumberOfStepsBelow =
       "Number of steps below is refered to the count of steps taken while buying the shares when the stock price drop";
-  final titleStepSizeMultipler = "About the simulated price multiper";
+  final titleStepSizeMultipler = "About the simulated price multiplier";
   final messageStepSizeMultipler =
       "Increases the simulated price by the multiple of the step size";
 }

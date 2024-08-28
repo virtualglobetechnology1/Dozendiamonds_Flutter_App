@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 
@@ -27,6 +28,7 @@ import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../models/add_user_stocks_draft_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
 import '../services/search_rest_api_service.dart';
+import '../widgets/stock_add_query_dialog.dart';
 
 class StockBySectorPage extends StatefulWidget {
   final String selectedSector;
@@ -51,6 +53,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   CreateLadderProvider? _createLadderProvider;
   StockPriceListener? _stockPriceListener;
   ApiStateProvider? _apiStateProvider;
+  BuySellProvider? _buySellProvider;
   FocusNode _searchBarFocus = FocusNode();
   bool _isBtnClicked = false;
   SocketProvider _socketProvider({bool listen = true}) {
@@ -68,6 +71,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   void initState() {
     super.initState();
     _apiStateProvider = Provider.of(context, listen: false);
+    _buySellProvider = Provider.of(context, listen: false);
     _socketProviderWithoutListener = Provider.of(context, listen: false);
     _stockPriceListener = Provider.of(context, listen: false);
     appBarProvider = Provider.of(context, listen: false);
@@ -80,6 +84,33 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       await getSelectedStockList();
     } on HttpApiException catch (err) {
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+    }
+  }
+
+  Future<bool> getHistoricalData(String stockName) async {
+    try {
+      await _buySellProvider!.getHistoricalDataOfStock(stockName);
+      return true;
+    } on HttpApiException catch (err) {
+      _isBtnClicked = false;
+      if (err.errorCode == 404 &&
+          err.errorTitle == "The symbol name is not found.") {
+        String warningMessage =
+            "We're sorry, but the historical data for $stockName is currently unavailable.";
+        bool? userDecision = await showDialog(
+            context: context,
+            builder: (ctx) =>
+                StockAddQueryDialog(warningMessage: warningMessage));
+        return userDecision ?? false;
+      } else {
+        restApiErrorDialog(
+          context,
+          error: err,
+          errorAction: ErrorAction.closeDialog,
+          apiState: _apiStateProvider!,
+        );
+        return false;
+      }
     }
   }
 
@@ -123,6 +154,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
         });
       }
     } on HttpApiException catch (err) {
+      _isBtnClicked = false;
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
   }
@@ -167,6 +199,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
         }
       });
     } on HttpApiException catch (err) {
+      _isBtnClicked = false;
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
   }
@@ -213,6 +246,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
             });
       }
     } on HttpApiException catch (err) {
+      _isBtnClicked = false;
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
   }
@@ -232,6 +266,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       await searchingStocKByName(currentPage,
           query: textEditingController.text);
     } on HttpApiException catch (err) {
+      _isBtnClicked = false;
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
   }
@@ -292,13 +327,18 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   Future<void> updateSelectedStockList(int index) async {
     try {
       final pref = await SharedPreferences.getInstance();
-      await SearchRestApiService()
-          .addUserStocksDraftList(AddUserStocksDraftRequest(
-        regId: pref.getInt("reg_id").toString(),
-        stockList: [_socketProvider(listen: false).stockList[index].symId],
-      ));
 
-      _socketProvider(listen: false).updateSelectedStock(index, true);
+      if (await getHistoricalData(
+          _socketProvider(listen: false).stockList[index].symSecurityId)) {
+        await SearchRestApiService()
+            .addUserStocksDraftList(AddUserStocksDraftRequest(
+          regId: pref.getInt("reg_id").toString(),
+          stockList: [_socketProvider(listen: false).stockList[index].symId],
+        ));
+
+        _socketProvider(listen: false).updateSelectedStock(index, true);
+        _isBtnClicked = false;
+      }
     } on HttpApiException catch (err) {
       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     }
@@ -507,24 +547,20 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
               const SizedBox(
                 width: 20,
               ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      stockData.symSecurityId,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    Text(stockData.stockName),
-                  ],
+              Text(
+                stockData.symSecurityId,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
                 ),
               ),
+              const SizedBox(
+                width: 10,
+              ),
+              Expanded(
+                  child: Text(
+                stockData.stockName,
+                style: TextStyle(overflow: TextOverflow.ellipsis),
+              )),
             ],
           ),
         ),
@@ -532,11 +568,14 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
           child: Theme(
             data: ThemeData(unselectedWidgetColor: Colors.white),
             child: stockData.isSelected
-                ? SizedBox()
+                ? SizedBox(height: 45)
                 : IconButton(
                     onPressed: () async {
-                      await updateSelectedStockList(index);
-                      getSelectedStockList();
+                      if (!_isBtnClicked) {
+                        _isBtnClicked = true;
+                        await updateSelectedStockList(index);
+                        getSelectedStockList();
+                      }
                     },
                     icon: Icon(
                       Icons.add,
@@ -774,6 +813,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                                       (context, index) =>
                                                           const Divider(
                                                     color: Colors.white24,
+                                                    height: 0,
                                                   ),
                                                 ),
                                     ),
