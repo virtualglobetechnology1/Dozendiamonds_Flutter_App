@@ -85,7 +85,10 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   final maxPurchaseCashGainEditingContoller = TextEditingController();
   final initialPurchasePriceController = TextEditingController();
   final defaultBuySellQtyController = TextEditingController();
-  StockHistoricalDataResponse? _stockHistoricalData;
+
+  bool _loadingHistoricalData = true;
+  bool _symbolDataAvailable = true;
+
   bool? marketOrder;
   bool optimizeSTM = true;
   var defaultBuySellQty = 0;
@@ -124,6 +127,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     super.initState();
     _apiStateProvider = Provider.of(context, listen: false);
     _buySellProvider = Provider.of(context, listen: false);
+    getHistoricalData();
     assignInitialValuesToVariables();
   }
 
@@ -158,6 +162,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   void dispose() {
     super.dispose();
     _buySellProvider!.clearHistoricalData();
+    _buySellProvider!.resetAllVariable();
   }
 
   int floorCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
@@ -267,6 +272,28 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
           tempNumOfStepsAbove: tempNumOfStepsAbove - 1,
           buySellQty: buySellQty,
           avgPurchasePrice: avgPurchasePrice);
+    }
+  }
+
+  void getHistoricalData() async {
+    try {
+      await _buySellProvider!.getHistoricalDataOfStock(widget.stockName);
+      _loadingHistoricalData = false;
+      _updateState();
+    } on HttpApiException catch (err) {
+      if (err.errorCode == 404 &&
+          err.errorTitle == "The symbol name is not found.") {
+        _loadingHistoricalData = false;
+        _symbolDataAvailable = false;
+        _updateState();
+      } else {
+        restApiErrorDialog(
+          context,
+          error: err,
+          errorAction: ErrorAction.closeDialog,
+          apiState: _apiStateProvider!,
+        );
+      }
     }
   }
 
@@ -1210,39 +1237,48 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             ),
           ),
         ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            Text(
-              graphicalModeEnable ? "Tabular View" : "Graphical View",
-              textAlign: TextAlign.end,
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w400,
-                fontSize: 14,
-              ),
-            ),
-            Switch(
-              inactiveTrackColor: Colors.grey,
-              inactiveThumbColor: Colors.white,
-              activeColor: const Color(0xFF0099CC),
-              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              value: graphicalModeEnable,
-              onChanged: (value) {
-                if (_ladderLinesValueAboveCP.isNotEmpty ||
-                    _ladderLinesValueBelowCP.isNotEmpty) {
-                  setState(() {
-                    graphicalModeEnable = value;
-                    Future.delayed(const Duration(milliseconds: 100))
-                        .then((value) => setState(() {}));
-                  });
-                } else {
-                  Fluttertoast.showToast(msg: "Please update ladder!");
-                }
-              },
-            ),
-          ],
-        )
+        _loadingHistoricalData
+            ? SizedBox(
+                child: CircularProgressIndicator(),
+                height: 15,
+                width: 15,
+              )
+            : !_symbolDataAvailable
+                ? SizedBox()
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text(
+                        graphicalModeEnable ? "Tabular View" : "Graphical View",
+                        textAlign: TextAlign.end,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w400,
+                          fontSize: 14,
+                        ),
+                      ),
+                      Switch(
+                        inactiveTrackColor: Colors.grey,
+                        inactiveThumbColor: Colors.white,
+                        activeColor: const Color(0xFF0099CC),
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        value: graphicalModeEnable,
+                        onChanged: (value) {
+                          if (_ladderLinesValueAboveCP.isNotEmpty ||
+                              _ladderLinesValueBelowCP.isNotEmpty) {
+                            setState(() {
+                              graphicalModeEnable = value;
+                              Future.delayed(const Duration(milliseconds: 100))
+                                  .then((value) => setState(() {}));
+                            });
+                          } else {
+                            Fluttertoast.showToast(
+                                msg: "Please update ladder!");
+                          }
+                        },
+                      ),
+                    ],
+                  )
       ],
     );
   }
@@ -1797,6 +1833,18 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     ];
   }
 
+  Widget historicalDataAvailabilityWarning() {
+    return _loadingHistoricalData
+        ? SizedBox()
+        : !_symbolDataAvailable
+            ? Text(
+                "We're sorry, but the historical data for ${widget.stockName} is currently unavailable.",
+                style: TextStyle(color: Colors.yellow),
+                textAlign: TextAlign.center,
+              )
+            : SizedBox();
+  }
+
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
@@ -1823,7 +1871,9 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
                 children: [
                   stockNameTitle(),
                   stockPriceGraphicalViewToggleBtn(),
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10),
+                  historicalDataAvailabilityWarning(),
+                  const SizedBox(height: 20),
                   if (graphicalModeEnable)
                     graphicalModeBuySellChart()
                   else

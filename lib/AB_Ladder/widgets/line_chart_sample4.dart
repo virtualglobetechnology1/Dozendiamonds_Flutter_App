@@ -211,22 +211,20 @@ class _LineChartSample4State extends State<LineChartSample4> {
       final minimumHistoricalValue = _historicalData.reduce(min);
 
       for (var i in widget.ladderLineValuesAboveCp) {
-        if (i <= maximumHistoricalValue) {
+        if (i <= maximumHistoricalValue && i >= minimumHistoricalValue) {
           _ladderLinesValue.add(i);
         }
       }
       for (var i in widget.ladderLineValuesBelowCp) {
-        if (i >= minimumHistoricalValue) {
+        if (i >= minimumHistoricalValue && i <= maximumHistoricalValue) {
           _ladderLinesValue.add(i);
         }
       }
       final firstLadderValue = _ladderLinesValue.first;
       final lastLadderValue = _ladderLinesValue.last;
 
-      _maxYValue = firstLadderValue + widget.stepSize;
-      _minYValue = lastLadderValue - widget.stepSize;
-      // for (var i in _ladderLinesValue) {
-      // }
+      _maxYValue = firstLadderValue;
+      _minYValue = lastLadderValue;
     }
     _lineChartData = mainData();
   }
@@ -257,7 +255,6 @@ class _LineChartSample4State extends State<LineChartSample4> {
         }
       }
     }
-
     for (var element in _ladderLinesValue) {
       if (element != widget.currentStockPrice) {
         for (var i = 0; i < _historicalData.length; i++) {
@@ -301,6 +298,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
 
     var tempFlSpotsValue = flSpotsCurrentStockPrice.first.y;
     tempFlSpot.add(flSpotsCurrentStockPrice.first);
+
     for (var i = 0; i < flSpotsCurrentStockPrice.length; i++) {
       if (tempFlSpotsValue != flSpotsCurrentStockPrice[i].y) {
         tempFlSpotsValue = flSpotsCurrentStockPrice[i].y;
@@ -309,7 +307,6 @@ class _LineChartSample4State extends State<LineChartSample4> {
     }
 
     flSpotsCurrentStockPrice = tempFlSpot;
-
     List<LineChartBarData>? lineChartData = [
       LineChartBarData(
         isCurved: false,
@@ -403,19 +400,19 @@ class _LineChartSample4State extends State<LineChartSample4> {
             );
           }).toList();
         },
-        touchTooltipData: LineTouchTooltipData(
-          tooltipPadding: const EdgeInsets.all(8),
-          tooltipBgColor: const Color(0xff2e3747).withOpacity(0.8),
-          getTooltipItems: (touchedSpots) {
-            return touchedSpots.map((touchedSpot) {
-              return LineTooltipItem(
-                '${touchedSpot.y * 100}',
-                const TextStyle(color: Colors.white, fontSize: 12.0),
-              );
-            }).toList();
-          },
-        ),
-        handleBuiltInTouches: true,
+        // touchTooltipData: LineTouchTooltipData(
+        //   tooltipPadding: const EdgeInsets.all(8),
+        //   tooltipBgColor: const Color(0xff2e3747).withOpacity(0.8),
+        //   getTooltipItems: (touchedSpots) {
+        //     return touchedSpots.map((touchedSpot) {
+        //       return LineTooltipItem(
+        //         '${touchedSpot.y * 100}',
+        //         const TextStyle(color: Colors.white, fontSize: 12.0),
+        //       );
+        //     }).toList();
+        //   },
+        // ),
+        handleBuiltInTouches: false,
       ),
     );
   }

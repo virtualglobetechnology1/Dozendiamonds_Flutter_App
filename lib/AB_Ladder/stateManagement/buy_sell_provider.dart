@@ -35,6 +35,13 @@ class BuySellProvider with ChangeNotifier {
     _stocksHistoricalOneMinuteData.clear();
   }
 
+  void resetAllVariable() {
+    buy = 0;
+    sell = 0;
+    diff = 0.0;
+    firstBuyingTrade = 0.0;
+  }
+
   Future<void> fetchOneMinuteHistoricalData({required String stockName}) async {
     try {
       String exchange = "NSE";

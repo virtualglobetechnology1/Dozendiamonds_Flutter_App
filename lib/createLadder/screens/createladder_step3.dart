@@ -353,6 +353,50 @@ class _CreateLadder3State extends State<CreateLadder3> {
               "${amountToInrFormatCLP(_stateProvider!.targetPrice / _stateProvider!.initialBuyPrice, decimalDigit: 2)}",
               style: TextStyle(fontSize: 16),
             ),
+            SizedBox(
+              width: 35,
+            ),
+            Text(
+              '(',
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+            ),
+            SizedBox(
+              width: 7,
+            ),
+            Text(
+              "K",
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              " = ",
+              style: TextStyle(fontSize: 16),
+            ),
+            Column(
+              children: [
+                Text('Target price', style: TextStyle(fontSize: 16)),
+                SizedBox(
+                  height: 2,
+                ),
+                Container(
+                  width: 120,
+                  child: Divider(
+                    color: Colors.white,
+                    indent: 10,
+                    thickness: 1,
+                    endIndent: 10,
+                    height: 1,
+                  ),
+                ),
+                SizedBox(
+                  height: 2,
+                ),
+                Text('Initial buy price', style: TextStyle(fontSize: 16))
+              ],
+            ),
+            Text(
+              ')',
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+            ),
           ],
         ),
       ],
