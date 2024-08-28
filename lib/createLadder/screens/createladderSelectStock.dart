@@ -436,7 +436,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 20),
       child: Text(
-        "Select sequence for building ladder",
+        "Select stock sequence for building ladder",
         style: TextStyle(fontSize: 16),
         // textAlign: TextAlign.start,
       ),
