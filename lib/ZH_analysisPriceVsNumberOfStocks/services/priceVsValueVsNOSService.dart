@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/closedOrderPriceAndUnits.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/priceVsValueVsNOSRequest.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/priceVsValueVsNOSResponse.dart';
 import 'package:dozen_diamond/ZH_analysisProfitVsPrice/models/profit_vs_price_analytics_csv_request.dart';
@@ -22,7 +23,7 @@ class PriceVsValueVsNoOfStocks {
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<PriceVsValueVsNoOfStocksResponse?> priceVsValueVsNumberOfStocks(
+  Future<ClosedOrderPriceAndUnitsResponse?> priceVsValueVsNumberOfStocks(
       PriceVsValueVsNoOfStocksRequest stockData) async {
     try {
       var _accessToken = await _generateToken;
@@ -39,7 +40,7 @@ class PriceVsValueVsNoOfStocks {
       print(response.body);
       if (httpStatusChecker(response)) {
         var apiResponse = json.decode(response.body);
-        return PriceVsValueVsNoOfStocksResponse().fromJson(apiResponse);
+        return ClosedOrderPriceAndUnitsResponse().fromJson(apiResponse);
       } else {
         throw HttpApiException(errorCode: 404);
       }
