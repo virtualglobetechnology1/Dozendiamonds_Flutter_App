@@ -189,7 +189,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
         show: true,
         getDotPainter: (spot, percent, barData, index) {
           return FlDotCrossPainter(
-              color: _dotColors[index], size: index == 0 ? 5.0 : 3.5);
+              color: _dotColors[index], size: index == 0 ? 13 : 9);
         },
       ),
       spots: dotSpots,
@@ -223,8 +223,14 @@ class _LineChartSample4State extends State<LineChartSample4> {
       final firstLadderValue = _ladderLinesValue.first;
       final lastLadderValue = _ladderLinesValue.last;
 
-      _maxYValue = firstLadderValue;
-      _minYValue = lastLadderValue;
+      _maxYValue =
+          firstLadderValue + (widget.stepSize / 2) < maximumHistoricalValue
+              ? maximumHistoricalValue
+              : firstLadderValue + (widget.stepSize / 2);
+      _minYValue =
+          lastLadderValue - (widget.stepSize / 2) > minimumHistoricalValue
+              ? minimumHistoricalValue
+              : lastLadderValue - (widget.stepSize / 2);
     }
     _lineChartData = mainData();
   }
@@ -348,19 +354,19 @@ class _LineChartSample4State extends State<LineChartSample4> {
           sideTitles: SideTitles(showTitles: false),
         ),
         bottomTitles: AxisTitles(sideTitles: bottomTitles),
-        // leftTitles: AxisTitles(
-        //   sideTitles: SideTitles(
-        //     showTitles: true,
-        //     interval: widget.stepSize,
-        //     reservedSize: 42.0,
-        //     getTitlesWidget: (value, meta) {
-        //       if (value == _minYValue || value == _maxYValue) {
-        //         return const SizedBox();
-        //       }
-        //       return leftTile(value.toStringAsFixed(2));
-        //     },
-        //   ),
-        // ),
+        leftTitles: AxisTitles(
+          sideTitles: SideTitles(
+            showTitles: true,
+            interval: widget.stepSize,
+            reservedSize: 42.0,
+            getTitlesWidget: (value, meta) {
+              // if (value == _minYValue || value == _maxYValue) {
+              //   return const SizedBox();
+              // }
+              return leftTile(value.toStringAsFixed(2));
+            },
+          ),
+        ),
       ),
       gridData: FlGridData(
         show: false,
@@ -419,14 +425,16 @@ class _LineChartSample4State extends State<LineChartSample4> {
 
   Widget _titleBuilderWidget(double value, TitleMeta meta) {
     const style = TextStyle(
-        fontWeight: FontWeight.bold, fontSize: 12, color: Colors.white54);
-
+        fontWeight: FontWeight.bold, fontSize: 12, color: Colors.white);
+    if (value == meta.max) {
+      return SizedBox();
+    }
     return SideTitleWidget(
       axisSide: meta.axisSide,
       child: Column(
         children: [
           Text(
-            DateFormat.MMM().format(
+            DateFormat('dd-MM').format(
               DateTime.parse(
                 yAxisLabels[value.toInt()].toString(),
               ),
@@ -457,7 +465,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
         style: const TextStyle(
           fontWeight: FontWeight.bold,
           fontSize: 12,
-          color: Color(0xff68737d),
+          color: Colors.white,
         ),
       );
 

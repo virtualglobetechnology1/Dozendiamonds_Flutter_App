@@ -76,6 +76,7 @@ class EditRecommendedDialog extends StatefulWidget {
 
 class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   final CurrentStepSize _currentStepSize = CurrentStepSize();
+  ScrollController _dialogBoxScrollController = ScrollController();
   ApiStateProvider? _apiStateProvider;
   BuySellProvider? _buySellProvider;
   var graphicalModeEnable = false;
@@ -1865,41 +1866,49 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         content: StatefulBuilder(
           builder: (BuildContext context,
               void Function(void Function()) localsetState) {
-            return SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  stockNameTitle(),
-                  stockPriceGraphicalViewToggleBtn(),
-                  SizedBox(height: 10),
-                  historicalDataAvailabilityWarning(),
-                  const SizedBox(height: 20),
-                  if (graphicalModeEnable)
-                    graphicalModeBuySellChart()
-                  else
-                    tabularModeLadderChart(),
-                  const SizedBox(
-                    height: 30,
-                  ),
-                  Consumer<BuySellProvider>(
-                    builder: (_, stateProvider, __) {
-                      return SizedBox(
-                        width: double.infinity,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const SizedBox(
-                              height: 10,
+            return Scrollbar(
+              controller: _dialogBoxScrollController,
+              child: SingleChildScrollView(
+                controller: _dialogBoxScrollController,
+                child: Container(
+                  padding: EdgeInsets.all(10),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      stockNameTitle(),
+                      stockPriceGraphicalViewToggleBtn(),
+                      SizedBox(height: 10),
+                      historicalDataAvailabilityWarning(),
+                      const SizedBox(height: 20),
+                      if (graphicalModeEnable)
+                        graphicalModeBuySellChart()
+                      else
+                        tabularModeLadderChart(),
+                      const SizedBox(
+                        height: 30,
+                      ),
+                      Consumer<BuySellProvider>(
+                        builder: (_, stateProvider, __) {
+                          return SizedBox(
+                            width: double.infinity,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const SizedBox(
+                                  height: 10,
+                                ),
+                                if (!graphicalModeEnable)
+                                  ...ladderTabularView(),
+                                if (graphicalModeEnable)
+                                  ...ladderBackTestTabularView(stateProvider),
+                              ],
                             ),
-                            if (!graphicalModeEnable) ...ladderTabularView(),
-                            if (graphicalModeEnable)
-                              ...ladderBackTestTabularView(stateProvider),
-                          ],
-                        ),
-                      );
-                    },
+                          );
+                        },
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             );
           },

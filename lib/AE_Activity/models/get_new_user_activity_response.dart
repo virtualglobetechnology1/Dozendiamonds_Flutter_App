@@ -84,7 +84,7 @@ class ActMessageSubtitle implements ApiRequestResponse {
   double? tradeExePrice;
   int? buyQuantity;
   int? sellQuantity;
-  int? profit;
+  String? profit;
   String? ticketNumber;
   double? currentPrice;
   double? totalReturn;
@@ -127,7 +127,7 @@ class ActMessageSubtitle implements ApiRequestResponse {
     tradeExePrice = double.tryParse(json['trade_exe_price'].toString()) ?? 0.0;
     buyQuantity = int.tryParse(json['buyQuantity'].toString()) ?? 0;
     sellQuantity = json['sellQuantity'];
-    profit = int.tryParse(json['profit'].toString()) ?? 0;
+    profit = json['profit'] ?? "0";
     totalQuantity = int.tryParse(json['totalQuantity'].toString()) ?? 0;
     totalReturn = double.tryParse(json['totalReturn'].toString()) ?? 0.0;
     ticketNumber = json['ticketNumber'].toString();
@@ -140,7 +140,7 @@ class ActMessageSubtitle implements ApiRequestResponse {
     newBuyQty = int.tryParse(json['new_buy_qty'].toString()) ?? 0;
     targetPrice = double.tryParse(json['target_price'].toString()) ?? 0.0;
     minimumPrice = double.tryParse(json['minimum_price'].toString()) ?? 0.0;
-    stepSize = json['step_size'].toString().toString();
+    stepSize = json['step_size'].toString();
     initialPurchasePrice =
         double.tryParse(json['initial_purchase_price'].toString()) ?? 0.0;
     ladAmount = double.tryParse(json['lad_amount'].toString()) ?? 0.0;
