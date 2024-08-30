@@ -65,12 +65,11 @@ class _AddFundsState extends State<AddFunds> {
     _customHomeAppBarProvider = Provider.of(context, listen: false);
     _paperAmountFocus.addListener(_handlePaperAmountFocus);
     paperFundsAmount.addListener(_updateButtonState);
-    callInitialApi();
+    // callInitialApi();
   }
 
   Future<void> callInitialApi() async {
     try {
-      await _fundsProvider!.getAccountDetail();
       ApiStateProvider().resetApiRetry();
     } on HttpApiException catch (err) {
       restApiErrorDialog(
@@ -100,10 +99,9 @@ class _AddFundsState extends State<AddFunds> {
   }
 
   Widget accountDetailsWidget(
-      {required FundsProvider value, required Data accountData}) {
-    PortfolioCasDetails portfolioCasDetails = _fundsProvider!
-        .calculatePortfolioCashDetails(Provider.of<LadderProvider>(context),
-            Provider.of<CustomHomeAppBarProvider>(context));
+      {required FundsProvider value,
+      required Data accountData,
+      PortfolioCashDetails? portfolioCashDetails}) {
     return value.isLoading
         ? Container(
             child: Center(
@@ -155,7 +153,7 @@ class _AddFundsState extends State<AddFunds> {
                         ),
                         Expanded(
                           child: Text(
-                            amountToInrFormat(portfolioCasDetails
+                            amountToInrFormat(portfolioCashDetails!
                                 .unallocatedCashLeftForTrading),
                             textAlign: TextAlign.end,
                             style: TextStyle(
@@ -202,7 +200,7 @@ class _AddFundsState extends State<AddFunds> {
                         Expanded(
                           child: Text(
                             amountToInrFormat(
-                                portfolioCasDetails.cashLeftInActiveLadders),
+                                portfolioCashDetails.cashLeftInActiveLadders),
                             textAlign: TextAlign.end,
                             style: TextStyle(
                               fontSize: 16,
@@ -250,8 +248,8 @@ class _AddFundsState extends State<AddFunds> {
                         Expanded(
                           flex: 2,
                           child: Text(
-                            amountToInrFormat(
-                                portfolioCasDetails.cashNeededForActiveLadders),
+                            amountToInrFormat(portfolioCashDetails
+                                .cashNeededForActiveLadders),
                             textAlign: TextAlign.end,
                             style: TextStyle(
                               fontSize: 16,
@@ -299,7 +297,7 @@ class _AddFundsState extends State<AddFunds> {
                         Expanded(
                           flex: 2,
                           child: Text(
-                            "${amountToInrFormat(portfolioCasDetails.extraCashLeft)}/\n${amountToInrFormat(portfolioCasDetails.extraCashLeft)}",
+                            "${amountToInrFormat(portfolioCashDetails.extraCashLeft)}/\n${amountToInrFormat(portfolioCashDetails.extraCashLeft)}",
                             textAlign: TextAlign.end,
                             style: TextStyle(
                               fontSize: 16,
@@ -347,7 +345,7 @@ class _AddFundsState extends State<AddFunds> {
                         Expanded(
                           flex: 2,
                           child: Text(
-                            "${amountToInrFormat(portfolioCasDetails.cashForNewLadders)}",
+                            "${amountToInrFormat(portfolioCashDetails.cashForNewLadders)}",
                             textAlign: TextAlign.end,
                             style: TextStyle(
                               fontSize: 16,
@@ -395,7 +393,7 @@ class _AddFundsState extends State<AddFunds> {
                         Expanded(
                           flex: 2,
                           child: Text(
-                            amountToInrFormat(portfolioCasDetails.cashLeft),
+                            amountToInrFormat(portfolioCashDetails.cashLeft),
                             textAlign: TextAlign.end,
                             style: TextStyle(
                               fontSize: 16,
@@ -443,7 +441,7 @@ class _AddFundsState extends State<AddFunds> {
                         Expanded(
                           flex: 2,
                           child: Text(
-                            amountToInrFormat(portfolioCasDetails.fundsInplay),
+                            amountToInrFormat(portfolioCashDetails.fundsInplay),
                             textAlign: TextAlign.end,
                             style: TextStyle(
                               fontSize: 16,
@@ -528,7 +526,7 @@ class _AddFundsState extends State<AddFunds> {
       await Provider.of<CustomHomeAppBarProvider>(context, listen: false)
           .fetchUserAccountDetails();
 
-      await _fundsProvider!.getAccountDetail();
+      // await _fundsProvider!.getAccountDetail();
 
       _isBtnClicked = false;
       Fluttertoast.showToast(msg: "Paper cash added successfully");
@@ -621,9 +619,6 @@ class _AddFundsState extends State<AddFunds> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
       body: SafeArea(child: Consumer<FundsProvider>(builder: (_, state, __) {
-        PortfolioCasDetails portfolioCasDetails = _fundsProvider!
-            .calculatePortfolioCashDetails(Provider.of<LadderProvider>(context),
-                Provider.of<CustomHomeAppBarProvider>(context));
         return Stack(
           children: [
             Padding(
@@ -685,8 +680,8 @@ class _AddFundsState extends State<AddFunds> {
                                       strokeWidth: 2,
                                     )
                                   : Text(
-                                      amountToInrFormat(
-                                          portfolioCasDetails.cashLeft),
+                                      amountToInrFormat(_fundsProvider!
+                                          .portfolioCashDetails.cashLeft),
                                       style: TextStyle(
                                         fontSize: 18,
                                         fontWeight: FontWeight.bold,
@@ -800,7 +795,9 @@ class _AddFundsState extends State<AddFunds> {
                           flex: 4,
                           child: accountDetailsWidget(
                               value: state,
-                              accountData: state.accountDetails!.data!),
+                              accountData: state.accountDetails!.data!,
+                              portfolioCashDetails:
+                                  _fundsProvider!.portfolioCashDetails),
                         ),
                   SizedBox(height: 15),
                   Expanded(child: addWithdrawFundsBtn()),

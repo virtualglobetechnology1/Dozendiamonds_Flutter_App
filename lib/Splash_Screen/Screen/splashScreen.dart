@@ -69,7 +69,6 @@ class _SplashScreenState extends State<SplashScreen> {
       SharedPreferences value = await SharedPreferences.getInstance();
 
       if (value.getInt("reg_id") != null) {
-        await _fundsProvider!.getAccountDetail();
         await _customHomeAppBarProvider!.fetchUserAccountDetails();
         await _customHomeAppBarProvider!.getAppPackageInfo();
 

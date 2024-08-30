@@ -528,7 +528,6 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   void resetSimulationAccountRequest() async {
     try {
       await DrawerRestApiService().resetCompleteSimulation();
-      await _fundsProvider!.getAccountDetail();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
       await _customHomeAppBarProvider!.getAppPackageInfo();
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
