@@ -5,6 +5,7 @@ import 'package:dozen_diamond/F_Funds/screens/aboutPaperCash.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/authentication/services/authentication_rest_api_service.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -25,7 +26,11 @@ import '../widgets/withdrawal_option.dart';
 
 class AddFunds extends StatefulWidget {
   final Function updateIndex;
-  const AddFunds({super.key, required this.updateIndex});
+  final bool isAuthenticationPresent;
+  const AddFunds(
+      {super.key,
+      this.isAuthenticationPresent = false,
+      required this.updateIndex});
 
   @override
   State<AddFunds> createState() => _AddFundsState();
@@ -33,6 +38,8 @@ class AddFunds extends StatefulWidget {
 
 class _AddFundsState extends State<AddFunds> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
+  AuthenticationRestApiService _authenticationRestApiService =
+      AuthenticationRestApiService();
   final GlobalKey<FormState> _paperAmount = GlobalKey<FormState>();
   FocusNode _paperAmountFocus = FocusNode();
   bool _paperAmountError = false;
