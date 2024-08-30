@@ -46,7 +46,7 @@ class SignupEmailRestApiService {
     try {
       var accessToken = await _generateToken;
 
-      var url = Uri.parse("$baseUrl/emailverify/${verifyEmailOtpRequest.otp}");
+      var url = Uri.parse("${baseUrl}emailverify/${verifyEmailOtpRequest.otp}");
       var response = await http.patch(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,

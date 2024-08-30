@@ -75,9 +75,9 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
       FocusScope.of(context).requestFocus(pinFocusNode);
     });
 
-    if (widget.fetchUserData) {
-      callInitialApi();
-    }
+    // if (widget.fetchUserData) {
+    //   callInitialApi();
+    // }
   }
 
   Future<void> callInitialApi() async {

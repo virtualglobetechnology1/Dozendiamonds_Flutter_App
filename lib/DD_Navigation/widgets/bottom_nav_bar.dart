@@ -44,6 +44,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
   List get pages => [
         AddFunds(
           updateIndex: _onItemTapped,
+          isAuthenticationPresent: true,
         ),
         SearchPage(updateIndex: () {}, refreshProviderState: true),
 

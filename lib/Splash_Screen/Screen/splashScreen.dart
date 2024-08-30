@@ -56,7 +56,12 @@ class _SplashScreenState extends State<SplashScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       FocusScope.of(context).requestFocus(pinFocusNode);
     });
-    callInitialApi();
+    Future.delayed(Duration(seconds: 3), () {
+      Navigator.of(context).pushReplacement(MaterialPageRoute(
+        builder: (_) => const LoginPage(),
+      ));
+    });
+    // callInitialApi();
   }
 
   Future<void> callInitialApi() async {
