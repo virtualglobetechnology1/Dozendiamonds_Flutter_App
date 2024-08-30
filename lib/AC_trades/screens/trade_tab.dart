@@ -462,14 +462,14 @@ class _TradesTabState extends State<TradesTab> {
                                 child: RichText(
                                   textAlign: TextAlign.end,
                                   text: TextSpan(
-                                      text: "${tradeData.tradeRupeeAway}",
+                                      text: "${tradeData.priceChange}",
                                       style: TextStyle(
-                                        color: double.parse(tradeData
-                                                    .tradeRupeeAway!) ==
+                                        color: double.parse(
+                                                    tradeData.priceChange!) ==
                                                 0
                                             ? Colors.white
                                             : double.parse(tradeData
-                                                        .tradeRupeeAway!) <
+                                                        .priceChange!) <
                                                     0
                                                 ? Colors.red
                                                 : Colors.green,
@@ -488,14 +488,14 @@ class _TradesTabState extends State<TradesTab> {
                                   textAlign: TextAlign.end,
                                   text: TextSpan(
                                       text:
-                                          "${numToCurrency(double.parse(tradeData.tradeRupeeAway ?? "0.0") * (tradeData.tradeUnit ?? 0))}",
+                                          "${numToCurrency(double.parse(tradeData.priceChange ?? "0.0") * (tradeData.tradeUnit ?? 0))}",
                                       style: TextStyle(
-                                        color: double.parse(tradeData
-                                                    .tradeRupeeAway!) ==
+                                        color: double.parse(
+                                                    tradeData.priceChange!) ==
                                                 0
                                             ? Colors.white
                                             : double.parse(tradeData
-                                                        .tradeRupeeAway!) <
+                                                        .priceChange!) <
                                                     0
                                                 ? Colors.red
                                                 : Colors.green,

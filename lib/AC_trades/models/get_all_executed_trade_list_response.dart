@@ -41,7 +41,7 @@ class Data implements ApiRequestResponse {
   String? tradeType;
   int? tradeDelete;
   int? tradeStatus;
-  String? tradeRupeeAway;
+  String? priceChange;
   String? tradeTicketNum;
   bool? isReplicatedTrade;
   int? ladId;
@@ -63,7 +63,7 @@ class Data implements ApiRequestResponse {
       this.tradeType,
       this.tradeDelete,
       this.tradeStatus,
-      this.tradeRupeeAway,
+      this.priceChange,
       this.tradeTicketNum,
       this.isReplicatedTrade,
       this.ladId,
@@ -85,7 +85,7 @@ class Data implements ApiRequestResponse {
     tradeType = json['trade_type'];
     tradeDelete = json['trade_delete'];
     tradeStatus = json['trade_status'];
-    tradeRupeeAway = json['trade_rupee_away'];
+    priceChange = json['price_change'];
     tradeTicketNum = json['trade_ticket_num'];
     isReplicatedTrade = json['is_replicated_trade'];
     ladId = json['lad_id'];
@@ -111,7 +111,7 @@ class Data implements ApiRequestResponse {
     data['trade_type'] = this.tradeType;
     data['trade_delete'] = this.tradeDelete;
     data['trade_status'] = this.tradeStatus;
-    data['trade_rupee_away'] = this.tradeRupeeAway;
+    data['trade_rupee_away'] = this.priceChange;
     data['trade_ticket_num'] = this.tradeTicketNum;
     data['is_replicated_trade'] = this.isReplicatedTrade;
     data['lad_id'] = this.ladId;
