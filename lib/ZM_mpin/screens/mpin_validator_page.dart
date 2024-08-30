@@ -84,7 +84,6 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
 
   Future<void> callInitialApi() async {
     try {
-      await _fundsProvider!.getAccountDetail();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
       await _customHomeAppBarProvider!.getAppPackageInfo();
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();

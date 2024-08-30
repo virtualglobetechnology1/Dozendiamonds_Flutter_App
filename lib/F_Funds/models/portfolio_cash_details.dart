@@ -1,4 +1,4 @@
-class PortfolioCasDetails {
+class PortfolioCashDetails {
   double unallocatedCashLeftForTrading;
   double cashLeftInActiveLadders;
   double cashNeededForActiveLadders;
@@ -8,7 +8,7 @@ class PortfolioCasDetails {
   double fundsInplay;
   double totalCashGain;
 
-  PortfolioCasDetails({
+  PortfolioCashDetails({
     this.cashForNewLadders = 0.0,
     this.cashLeft = 0.0,
     this.cashLeftInActiveLadders = 0.0,

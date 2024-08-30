@@ -840,7 +840,7 @@ class _ActivityTabState extends State<ActivityTab> {
           : state.activities!.data!.isEmpty
               ? Center(
                   child: Text(
-                    "No open orders",
+                    "No activities",
                     style: TextStyle(fontSize: 18),
                   ),
                 )
