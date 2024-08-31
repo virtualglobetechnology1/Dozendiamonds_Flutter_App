@@ -553,9 +553,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   }
 
   Widget unallocatedCashAvailableForLadder() {
-    PortfolioCasDetails portfolioCasDetails = _fundsProvider!
-        .calculatePortfolioCashDetails(Provider.of<LadderProvider>(context),
-            Provider.of<CustomHomeAppBarProvider>(context));
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -569,17 +566,14 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           child: Container(
               alignment: Alignment.centerRight,
               margin: EdgeInsets.only(right: 15),
-              child: Text(amountToInrFormat(
-                  portfolioCasDetails.unallocatedCashLeftForTrading))),
+              child: Text(amountToInrFormat(_fundsProvider!
+                  .portfolioCashDetails.unallocatedCashLeftForTrading))),
         ),
       ],
     );
   }
 
   Widget extraCashAvailableForLadder() {
-    PortfolioCasDetails portfolioCasDetails = _fundsProvider!
-        .calculatePortfolioCashDetails(Provider.of<LadderProvider>(context),
-            Provider.of<CustomHomeAppBarProvider>(context));
     return Row(
       children: [
         Expanded(
@@ -592,7 +586,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 alignment: Alignment.centerRight,
                 margin: EdgeInsets.only(right: 15),
                 child: Text(
-                    "${amountToInrFormat(portfolioCasDetails.extraCashLeft)}/${amountToInrFormat(portfolioCasDetails.extraCashLeft)}"))),
+                    "${amountToInrFormat(_fundsProvider!.portfolioCashDetails.extraCashLeft)}/${amountToInrFormat(_fundsProvider!.portfolioCashDetails.extraCashLeft)}"))),
       ],
     );
   }
