@@ -45,7 +45,8 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
       Navigator.of(context).pop();
       await showCustomAlertDialogFromHelper(context, result?.msg ?? "");
     } else {
-      await showCustomAlertDialogFromHelper(context, result?.msg ?? "");
+      await showCustomAlertDialogFromHelper(
+          context, result?.msg ?? "Successfully reseted");
     }
   }
 

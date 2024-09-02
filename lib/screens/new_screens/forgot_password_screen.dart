@@ -146,7 +146,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 width: 280,
                 height: 150,
                 child: Image.asset(
-                  "lib/assets/logos/dozendiamond_logo.png",
+                  "lib/assets/logos/dozendiamond_logo.jpeg",
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) {
                     return Container(

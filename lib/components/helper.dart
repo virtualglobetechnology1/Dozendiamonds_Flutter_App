@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/screens/login_page.dart';
 import 'package:flutter/material.dart';
 
 Future<void> progressbar(BuildContext context) async {
@@ -53,8 +54,12 @@ Future<void> showCustomAlertDialogFromHelper(BuildContext context, String msg,
                   Expanded(
                     child: TextButton(
                       onPressed: () {
-                        Navigator.of(context).pop();
-                        debugPrint("horse");
+                        Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              // PlanBuy()
+                              builder: (context) => const LoginPage(),
+                            ));
                         if (action != null) {
                           action();
                         }
