@@ -18,11 +18,11 @@ import '../../ZI_search/models/sector_stock_selected_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/get_user_stock_draft_request.dart';
-import '../models/get_user_stock_draft_response.dart';
+import '../models/selected_stock_list_request.dart';
+import '../models/selected_stock_list_respone.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
-import '../models/add_user_stocks_draft_request.dart';
+import '../models/add_stocks_to_selected_stock_list_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
 import '../services/search_rest_api_service.dart';
 import '../widgets/stock_add_query_dialog.dart';
@@ -61,7 +61,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   int currentPage = 0;
   int currentPage1 = 0;
   List<int> stockIdList = [];
-  GetUserStockDraftResponse? _selectedStockList;
+  SelectedStockListResponse? _selectedStockList;
 
   @override
   void initState() {
@@ -264,8 +264,8 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       // isLoading = true;
       SharedPreferences pref = await SharedPreferences.getInstance();
 
-      GetUserStockDraftResponse? value = await SearchRestApiService()
-          .getUserStocksDraftList(GetUserStockDraftRequest(
+      SelectedStockListResponse? value = await SearchRestApiService()
+          .getSelectedStockList(SelectedStockListRequest(
         regId: pref.getInt("reg_id").toString(),
       ));
 
@@ -342,7 +342,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       if (await getHistoricalData(
           _socketProvider(listen: false).stockList[index].symSecurityId)) {
         await SearchRestApiService()
-            .addUserStocksDraftList(AddUserStocksDraftRequest(
+            .addStockToSelectedStockList(AddStocksToSelectedStockListRequest(
           regId: pref.getInt("reg_id").toString(),
           stockList: [_socketProvider(listen: false).stockList[index].symId],
         ));

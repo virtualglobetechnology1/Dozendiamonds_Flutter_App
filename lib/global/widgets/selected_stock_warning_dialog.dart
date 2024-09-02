@@ -1,8 +1,8 @@
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZI_Search/models/delete_user_stocks_draft_request.dart';
-import 'package:dozen_diamond/ZI_Search/models/get_user_stock_draft_request.dart';
-import 'package:dozen_diamond/ZI_Search/models/get_user_stock_draft_response.dart';
+import 'package:dozen_diamond/ZI_Search/models/selected_stock_list_request.dart';
+import 'package:dozen_diamond/ZI_Search/models/selected_stock_list_respone.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -35,7 +35,7 @@ class _SelectedStockWarningDialogState
     extends State<SelectedStockWarningDialog> {
   CustomHomeAppBarProvider? appBarProvider;
   SocketProvider? _socketProviderWithoutListener;
-  GetUserStockDraftResponse? _selectedStockList;
+  SelectedStockListResponse? _selectedStockList;
 
   @override
   void initState() {
@@ -75,7 +75,7 @@ class _SelectedStockWarningDialogState
   Future<void> getSelectedStockList() async {
     SharedPreferences.getInstance().then((pref) {
       SearchRestApiService()
-          .getUserStocksDraftList(GetUserStockDraftRequest(
+          .getSelectedStockList(SelectedStockListRequest(
         regId: pref.getInt("reg_id").toString(),
       ))
           .then((value) {
@@ -105,7 +105,7 @@ class _SelectedStockWarningDialogState
             //       color: Colors.red,
             //     )),
             Padding(
-              padding: const EdgeInsets.only(top: 15.0,left: 7.5, right: 7.5),
+              padding: const EdgeInsets.only(top: 15.0, left: 7.5, right: 7.5),
               child: Container(
                 child: Text(
                   widget.warningMessage ?? "Something went wrong",
@@ -155,7 +155,6 @@ class _SelectedStockWarningDialogState
                                   // Navigator.pop(context);
                                 },
                                 child: Text("De-Active all the ladders")),
-                            
                             ElevatedButton(
                                 onPressed: () {
                                   Navigator.pop(context);

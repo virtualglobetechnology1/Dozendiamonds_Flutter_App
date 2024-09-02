@@ -78,7 +78,7 @@ class FundsRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl_v2$userId/account/fetch");
+      var url = Uri.parse("$baseUrl_v2$userId/account-cash-details/fetch");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,

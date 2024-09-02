@@ -22,11 +22,11 @@ import '../../ZI_search/models/add_sector_wise_stock_list.dart';
 import '../models/delete_user_stocks_draft_response.dart';
 import '../models/get_searching_stocks_by_name_request.dart';
 import '../models/get_sector_wise_stock_list_response.dart';
-import '../models/get_user_stock_draft_request.dart';
-import '../models/get_user_stock_draft_response.dart';
+import '../models/selected_stock_list_request.dart';
+import '../models/selected_stock_list_respone.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
-import '../models/add_user_stocks_draft_request.dart';
+import '../models/add_stocks_to_selected_stock_list_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
 import '../services/search_rest_api_service.dart';
 
@@ -59,8 +59,8 @@ class _SearchPageState extends State<SearchPage> {
   FocusNode _searchBarFocus = FocusNode();
   final textEditingController = TextEditingController();
   bool _isBtnClicked = false;
-  GetUserStockDraftResponse _selectedStockList =
-      GetUserStockDraftResponse(data: []);
+  SelectedStockListResponse _selectedStockList =
+      SelectedStockListResponse(data: []);
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
   }
@@ -416,7 +416,7 @@ class _SearchPageState extends State<SearchPage> {
       if (await getHistoricalData(
           _socketProvider!.stockList[index].symSecurityId)) {
         await SearchRestApiService()
-            .addUserStocksDraftList(AddUserStocksDraftRequest(
+            .addStockToSelectedStockList(AddStocksToSelectedStockListRequest(
           regId: pref.getInt("reg_id").toString(),
           stockList: [_socketProvider!.stockList[index].symId],
         ));
@@ -444,8 +444,8 @@ class _SearchPageState extends State<SearchPage> {
     try {
       SharedPreferences pref = await SharedPreferences.getInstance();
 
-      GetUserStockDraftResponse? value = await SearchRestApiService()
-          .getUserStocksDraftList(GetUserStockDraftRequest(
+      SelectedStockListResponse? value = await SearchRestApiService()
+          .getSelectedStockList(SelectedStockListRequest(
         regId: pref.getInt("reg_id").toString(),
       ));
       print("the await function is executed");
