@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

@@ -425,7 +425,7 @@ class _AddFundsState extends State<AddFunds> {
     );
   }
 
-  Widget addWithdrawFundsBtn(double width) {
+  Widget addWithdrawFundsBtn() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
@@ -447,8 +447,7 @@ class _AddFundsState extends State<AddFunds> {
               onPressed: () {
                 showDialog(
                   context: context,
-                  builder: (context) =>
-                      WithdrawalOptionDialogBox(widthOfWidget: width),
+                  builder: (context) => const WithdrawalOptionDialogBox(),
                 );
               },
               style: ElevatedButton.styleFrom(
@@ -582,14 +581,12 @@ class _AddFundsState extends State<AddFunds> {
                       Consumer<ThemeProvider>(builder: (context, value, child) {
                         return Card(
                           elevation: 20,
-                          color: value.defaultTheme
-                              ? Color(0XFF2c3e50)
-                              : Colors.black,
+                          color:
+                              value.defaultTheme ? Color(0XFF2c3e50) : Colors.black,
                           child: Column(
                             children: [
                               Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Row(
                                     mainAxisSize: MainAxisSize.min,
@@ -613,8 +610,7 @@ class _AddFundsState extends State<AddFunds> {
                                           decoration: BoxDecoration(
                                             shape: BoxShape.circle,
                                             border: Border.all(
-                                              color:
-                                                  Colors.white, // Border color
+                                              color: Colors.white, // Border color
                                               width: 0.75, // Border width
                                             ),
                                           ),
@@ -631,13 +627,17 @@ class _AddFundsState extends State<AddFunds> {
                                     ],
                                   ),
                                   state.isLoading
-                                      ? CircularProgressIndicator(
-                                          strokeWidth: 2,
+                                      ? Padding(
+                                          padding:
+                                              const EdgeInsets.only(right: 8.0),
+                                          child: Text(
+                                            "N/A",
+                                            style: TextStyle(fontSize: 20),
+                                          ),
                                         )
                                       : Text(
                                           amountToInrFormat(_fundsProvider!
-                                                  .portfolioCashDetails
-                                                  .cashLeft) ??
+                                                  .portfolioCashDetails.cashLeft) ??
                                               "N/A",
                                           style: TextStyle(
                                             fontSize: 18,
@@ -652,14 +652,12 @@ class _AddFundsState extends State<AddFunds> {
                         );
                       }),
                       Container(
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 5, vertical: 12),
+                        padding: EdgeInsets.symmetric(horizontal: 5, vertical: 12),
                         decoration: BoxDecoration(
                             color: Color.fromARGB(255, 23, 21, 13),
                             border: Border.all(
                                 width: 1.5,
-                                color:
-                                    const Color.fromARGB(255, 224, 206, 206)),
+                                color: const Color.fromARGB(255, 224, 206, 206)),
                             borderRadius: BorderRadius.circular(10.0)),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -708,8 +706,7 @@ class _AddFundsState extends State<AddFunds> {
                                 child: Text(
                                   "Add paper cash",
                                   style: TextStyle(
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.w500),
+                                      fontSize: 17, fontWeight: FontWeight.w500),
                                 ),
                                 onPressed: paperFundsAmount.text == "" &&
                                         paperFundsAmount.text.isEmpty
@@ -718,8 +715,7 @@ class _AddFundsState extends State<AddFunds> {
                                         if (!_isBtnClicked) {
                                           _isBtnClicked = true;
                                           if (paperFundsAmount.text != "" &&
-                                              paperFundsAmount
-                                                  .text.isNotEmpty &&
+                                              paperFundsAmount.text.isNotEmpty &&
                                               _paperAmount.currentState!
                                                   .validate()) {
                                             addPaperFunds();
@@ -730,8 +726,7 @@ class _AddFundsState extends State<AddFunds> {
                                   backgroundColor:
                                       MaterialStateProperty.resolveWith<Color>(
                                     (Set<MaterialState> states) {
-                                      if (states
-                                          .contains(MaterialState.disabled)) {
+                                      if (states.contains(MaterialState.disabled)) {
                                         return Colors
                                             .grey; // Color for disabled state
                                       }
@@ -747,22 +742,19 @@ class _AddFundsState extends State<AddFunds> {
                           ],
                         ),
                       ),
-                      state.isLoading
-                          ? Center(
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
-                            )
-                          : Expanded(
-                              flex: 4,
-                              child: accountDetailsWidget(
-                                  value: state,
-                                  accountData: state.accountDetails!.data!,
-                                  portfolioCashDetails:
-                                      _fundsProvider!.portfolioCashDetails),
-                            ),
+                      Expanded(
+                        flex: 4,
+                        child: accountDetailsWidget(
+                          value: state ?? FundsProvider(),
+                          accountData: state.accountDetails?.data ??
+                              Data(), // Provide a default Data instance
+                          portfolioCashDetails: _fundsProvider
+                                  ?.portfolioCashDetails ??
+                              PortfolioCashDetails(), // Provide a default PortfolioCashDetails instance
+                        ),
+                      ),
                       SizedBox(height: 15),
-                      Expanded(child: addWithdrawFundsBtn(screenWidth)),
+                      Expanded(child: addWithdrawFundsBtn()),
                     ],
                   ),
                 ),
