@@ -1,5 +1,4 @@
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../models/multiple_ladder_support_request.dart';
@@ -14,7 +13,6 @@ class MultipleLadderCreation extends StatefulWidget {
 
 class _MultipleLadderCreationState extends State<MultipleLadderCreation> {
   var switchOnOff = false;
-  ApiStateProvider? _apiStateProvider;
   @override
   void initState() {
     super.initState();
@@ -24,7 +22,6 @@ class _MultipleLadderCreationState extends State<MultipleLadderCreation> {
   Future<void> getUserLadderSupportSettings() async {
     try {
       await SettingRestApiService().getMultipleLadderSupport().then((res) {
-        ApiStateProvider().resetApiRetry();
         if (res?.status == true) {
           setState(() {
             switchOnOff = res?.data?.regMultipleLadderSupport ?? false;
@@ -32,10 +29,7 @@ class _MultipleLadderCreationState extends State<MultipleLadderCreation> {
         }
       });
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context,
-          error: err,
-          action: getUserLadderSupportSettings,
-          apiState: _apiStateProvider!);
+      print(err.errorTitle);
     }
   }
 
@@ -46,7 +40,6 @@ class _MultipleLadderCreationState extends State<MultipleLadderCreation> {
         regMultipleLadderSupport: switchOnOff,
       ))
           .then((res) {
-        ApiStateProvider().resetApiRetry();
         if (res?.status == true) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -58,8 +51,7 @@ class _MultipleLadderCreationState extends State<MultipleLadderCreation> {
         }
       });
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context,
-          error: err, action: userLadderSetting, apiState: _apiStateProvider!);
+      print(err.errorTitle);
     }
   }
 

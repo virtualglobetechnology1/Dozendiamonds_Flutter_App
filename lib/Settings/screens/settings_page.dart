@@ -6,7 +6,6 @@ import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_p
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-import '../../global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 
 import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
@@ -22,32 +21,25 @@ class _SettingPageState extends State<SettingPage> {
   var switchOnOff = false;
   ThemeProvider? _themeProvider;
   TradeMainProvider? _tradeMainProvider;
-  ApiStateProvider? _apiStateProvider;
   TextStyle checkerFont = TextStyle(fontSize: 16);
   //
   void initState() {
     super.initState();
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
-    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   void callInitialApi() async {
     try {
       _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        apiState: _apiStateProvider!,
-      );
+      print(err.errorTitle);
     }
   }
 
   Future<void> getUserLadderSupportSettings() async {
     try {
       await SettingRestApiService().getMultipleLadderSupport().then((res) {
-        ApiStateProvider().resetApiRetry();
         if (res?.status == true) {
           setState(() {
             switchOnOff = res?.data?.regMultipleLadderSupport ?? false;
@@ -55,10 +47,7 @@ class _SettingPageState extends State<SettingPage> {
         }
       });
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context,
-          error: err,
-          action: getUserLadderSupportSettings,
-          apiState: _apiStateProvider!);
+      print(err.errorTitle);
     }
   }
 
@@ -69,7 +58,6 @@ class _SettingPageState extends State<SettingPage> {
         regMultipleLadderSupport: switchOnOff,
       ))
           .then((res) {
-        ApiStateProvider().resetApiRetry();
         if (res?.status == true) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -81,8 +69,7 @@ class _SettingPageState extends State<SettingPage> {
         }
       });
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context,
-          error: err, action: userLadderSetting, apiState: _apiStateProvider!);
+      print(err.errorTitle);
     }
   }
 

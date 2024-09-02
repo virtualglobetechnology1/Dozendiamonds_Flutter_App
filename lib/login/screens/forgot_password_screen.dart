@@ -2,7 +2,6 @@ import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 
 import '../../global/functions/helper.dart';
-import '../../global/widgets/error_dialog.dart';
 
 import '../../login/screens/login_page.dart';
 import '../../ZL_register/screens/signup_page.dart';
@@ -22,7 +21,6 @@ class ForgotPasswordScreen extends StatefulWidget {
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
-  ApiStateProvider? _apiStateProvider;
   final emailController = TextEditingController();
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
@@ -31,7 +29,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   Future<void> forgotPassword() async {
@@ -39,7 +36,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       await LoginRestApiService().forgotPassword(ForgotPasswordRequest(
         email: emailController.text.toString(),
       ));
-      ApiStateProvider().resetApiRetry();
       if (mounted) {
         Fluttertoast.showToast(
             msg:
@@ -54,8 +50,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       }
     } on HttpApiException catch (err) {
       emailController.clear();
-      restApiErrorDialog(context,
-          error: err, action: forgotPassword, apiState: _apiStateProvider!);
+      print(err.errorTitle);
     }
   }
 

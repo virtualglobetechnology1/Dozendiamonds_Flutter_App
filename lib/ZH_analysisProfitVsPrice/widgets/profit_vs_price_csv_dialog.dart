@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZH_analysisProfitVsPrice/models/profit_vs_price_analytics_csv_request.dart';
@@ -18,12 +17,9 @@ class ProfitVsPriceCsvDialog extends StatefulWidget {
 }
 
 class _ProfitVsPriceCsvDialogState extends State<ProfitVsPriceCsvDialog> {
-  ApiStateProvider? _apiStateProvider;
-
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   @override
@@ -66,8 +62,7 @@ class _ProfitVsPriceCsvDialogState extends State<ProfitVsPriceCsvDialog> {
                       .then((value) {
                     Fluttertoast.showToast(msg: value!.message!);
                   }).catchError((err) {
-                    restApiErrorDialog(context,
-                        error: err, apiState: _apiStateProvider!);
+                    print(err);
                   });
                 },
                 child: Text('OK', style: TextStyle(fontSize: 18)),

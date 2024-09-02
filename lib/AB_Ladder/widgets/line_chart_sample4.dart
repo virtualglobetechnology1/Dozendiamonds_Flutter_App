@@ -9,8 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-import '../../global/widgets/error_dialog.dart';
-
 class LineChartSample4 extends StatefulWidget {
   final double currentStepSize;
   final double currentStockPrice;
@@ -74,7 +72,6 @@ class _LineChartSample4State extends State<LineChartSample4> {
   final List<Color> _dotColors = [];
   final List<Color> _strokeColor = [];
   BuySellProvider? _buySellProvider;
-  ApiStateProvider? _apiStateProvider;
   StockHistoricalDataResponse? _stockHistoricalData;
   LineChartData? _lineChartData;
 
@@ -82,7 +79,6 @@ class _LineChartSample4State extends State<LineChartSample4> {
   void initState() {
     super.initState();
     _buySellProvider = Provider.of(context, listen: false);
-    _apiStateProvider = Provider.of(context, listen: false);
     getHistoricalData();
   }
 
@@ -113,12 +109,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
         _symbolDataAvailable = false;
         _updateState();
       } else {
-        restApiErrorDialog(
-          context,
-          error: err,
-          errorAction: ErrorAction.closeDialog,
-          apiState: _apiStateProvider!,
-        );
+        print(err);
       }
     }
   }

@@ -2,7 +2,6 @@ import 'package:dozen_diamond/AB_Ladder/constants/ladder_data.dart';
 import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_response.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 
 import '../../global/services/num_formatting.dart';
 import '../models/create_ladder_request.dart';
@@ -77,7 +76,6 @@ class EditRecommendedDialog extends StatefulWidget {
 class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   final CurrentStepSize _currentStepSize = CurrentStepSize();
   ScrollController _dialogBoxScrollController = ScrollController();
-  ApiStateProvider? _apiStateProvider;
   BuySellProvider? _buySellProvider;
   var graphicalModeEnable = false;
   final iBQTEditingContoller = TextEditingController();
@@ -126,7 +124,6 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of(context, listen: false);
     _buySellProvider = Provider.of(context, listen: false);
     getHistoricalData();
     assignInitialValuesToVariables();
@@ -288,12 +285,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         _symbolDataAvailable = false;
         _updateState();
       } else {
-        restApiErrorDialog(
-          context,
-          error: err,
-          errorAction: ErrorAction.closeDialog,
-          apiState: _apiStateProvider!,
-        );
+        print(err);
       }
     }
   }
@@ -540,12 +532,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       Navigator.pop(context);
       widget.updateLadderList!();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     }
   }
 
@@ -578,12 +565,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       Fluttertoast.showToast(msg: res!.msg!);
       widget.updateLadderList!();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     }
   }
 
@@ -617,12 +599,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
 
       Fluttertoast.showToast(msg: res!.message!);
     } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     }
   }
 

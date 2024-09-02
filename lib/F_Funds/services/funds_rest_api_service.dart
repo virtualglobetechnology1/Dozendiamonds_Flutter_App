@@ -17,6 +17,7 @@ import '../models/total_cash_available_response.dart';
 class FundsRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl_v2 = ApiConstant.baseUrl1_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -50,7 +51,7 @@ class FundsRestApiService {
       var accessToken = await _generateToken;
 
       var userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/addfund/");
+      var url = Uri.parse("$baseUrl_v2$userId/addfunds");
       var payload = json.encode(requestBody);
       var response = await http.post(
         url,
@@ -72,38 +73,12 @@ class FundsRestApiService {
     }
   }
 
-  Future<AccountDetailResponse?> accountDetails() async {
-    try {
-      var accessToken = await _generateToken;
-
-      final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/total-cash-active-ladders");
-
-      var response = await http.get(
-        url,
-        headers: {
-          "Content-Type": "application/json",
-          ApiConstant.authorizationHeaderKeyName: accessToken,
-        },
-      );
-      // http.Response response = http.Response("{}", 408);
-      if (httpStatusChecker(response)) {
-        dynamic apiResponse = jsonDecode(response.body);
-        return AccountDetailResponse().fromJson(apiResponse);
-      } else {
-        throw HttpApiException(errorCode: 404);
-      }
-    } catch (e) {
-      throw e;
-    }
-  }
-
   Future<GetUserAccountDetailsResponse?> getUserAccountDetails() async {
     try {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/account");
+      var url = Uri.parse("$baseUrl_v2$userId/account/fetch");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,

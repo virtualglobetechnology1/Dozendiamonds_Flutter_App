@@ -2,16 +2,11 @@ import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dar
 import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 
 import '../../AA_positions/models/close_position_request.dart';
 import 'package:flutter/material.dart';
 
-import '../../AB_Ladder/models/delete_ladder_request.dart';
-import '../../AB_Ladder/models/toggle_laddder_activation_status_request.dart';
-import '../../AB_Ladder/services/ladder_rest_api_service.dart';
-import '../../global/models/http_api_exception.dart';
 import '../../global/services/num_formatting.dart';
 import '../../AA_positions/models/get_all_position_response.dart';
 import '../services/positions_rest_api_service.dart';
@@ -29,7 +24,6 @@ class _PositionsTabState extends State<PositionsTab> {
   bool isError = false;
   GetAllPositionResponse? getAllPositionResponse;
   PositionProvider? _positionProvider;
-  ApiStateProvider? _apiStateProvider;
   TradeMainProvider? _tradeMainProvider;
   ClosePositionRequest? closePositionReq;
   LadderProvider? _ladderProvider;
@@ -40,30 +34,19 @@ class _PositionsTabState extends State<PositionsTab> {
     super.initState();
     _positionProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
-    _apiStateProvider = Provider.of(context, listen: false);
     _ladderProvider = Provider.of(context, listen: false);
     getPosition();
   }
 
   void getPosition() {
-    _positionProvider!.fetchPositions().then((value) {
-      if (value) {
-        _apiStateProvider!.resetApiRetry();
-      }
-    }).catchError((err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: getPosition,
-        apiState: _apiStateProvider!,
-      );
+    _positionProvider!.fetchPositions().then((value) {}).catchError((err) {
+      print(err);
     });
   }
 
   void closePositionRequest() async {
     await PositionRestApiService().closePosition(closePositionReq!).then((res) {
       if (res.status!) {
-        _apiStateProvider!.resetApiRetry();
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -73,12 +56,7 @@ class _PositionsTabState extends State<PositionsTab> {
         }
       }
     }).catchError((err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: closePositionRequest,
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     });
     _positionProvider!.fetchPositions();
   }
@@ -391,26 +369,37 @@ class _PositionsTabState extends State<PositionsTab> {
   @override
   Widget build(BuildContext context) {
     return Consumer<PositionProvider>(builder: (_, state, __) {
-      return state.isLoading
-          ? Center(
-              child: const CircularProgressIndicator(),
-            )
-          : state.positions!.data!.isEmpty
-              ? Center(
-                  child: Text(
-                    "No positions",
-                    style: TextStyle(fontSize: 18),
-                  ),
-                )
-              : ListView.builder(
-                  itemBuilder: (context, index) {
-                    return positionUI(
-                      position: state.positions!.data![index],
-                      index: index,
-                    );
-                  },
-                  itemCount: state.positions?.data?.length ?? 0,
-                );
+      // Checking if loading is required
+      if (state.isLoading) {
+        return FutureBuilder(
+          future: Future.delayed(Duration(seconds: 5)),
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.done) {
+              return Center(child: Text("N/A"));
+            } else {
+              return Center(child: CircularProgressIndicator());
+            }
+          },
+        );
+      } else {
+        // If not loading, display positions or "No positions" message
+        return state.positions!.data!.isEmpty
+            ? Center(
+                child: Text(
+                  "No positions",
+                  style: TextStyle(fontSize: 18),
+                ),
+              )
+            : ListView.builder(
+                itemBuilder: (context, index) {
+                  return positionUI(
+                    position: state.positions!.data![index],
+                    index: index,
+                  );
+                },
+                itemCount: state.positions?.data?.length ?? 0,
+              );
+      }
     });
   }
 }
