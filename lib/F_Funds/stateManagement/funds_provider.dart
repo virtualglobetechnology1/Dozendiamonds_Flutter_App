@@ -40,7 +40,7 @@ class FundsProvider extends ChangeNotifier {
       GetUserAccountDetailsResponse _getUserAccountDetails) {
     double cashLeftInActiveLadders = 0.0;
     double unallocatedCashLeftForTrading = double.tryParse(
-            _getUserAccountDetails!.data!.userAccntDeposite ?? "0.0") ??
+            _getUserAccountDetails!.data!.accountCashDeposite ?? "0.0") ??
         0.0;
     double extraCashLeft = 0;
     double totalCashNeededByActiveLadders = 0.0;
