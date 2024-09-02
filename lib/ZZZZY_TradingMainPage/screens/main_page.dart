@@ -1072,21 +1072,7 @@ class _MainPageState extends State<MainPage>
                 backgroundColor: const Color(0xff2596be),
                 elevation: 20,
                 onPressed: () {
-                  if (widget.enableBackButton == false &&
-                      widget.enableMenuButton == true) {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const BottomNavigationbar(
-                          bottomNavigatonIndex: 1,
-                        ),
-                      ),
-                    );
-                  }
-                  if (widget.enableBackButton == true &&
-                      widget.enableMenuButton == false) {
-                    Navigator.of(context).pop("Home");
-                  }
+                  widget.updateIndex!(1);
                 },
               )
             : null);

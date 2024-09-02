@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/F_Funds/models/account_detail_response.dart';
 import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';
 import 'package:dozen_diamond/F_Funds/screens/aboutPaperCash.dart';
@@ -16,7 +15,6 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/constants/custom_colors_light.dart';
 
 import '../../global/services/num_formatting.dart';
-import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import '../models/add_funds_to_user_account_request.dart';
 
@@ -437,21 +435,8 @@ class _AddFundsState extends State<AddFunds> {
               "Skip adding funds",
               style: TextStyle(fontSize: 15),
             ),
-            onPressed: () async {
-              final result = await Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => BottomNavigationbar(
-                      enableBackButton: false,
-                      enableMenuButton: true,
-                      bottomNavigatonIndex: 2,
-                      goToIndex: 1,
-                    ),
-                  ));
-              if (result == "Home") {
-                widget.updateIndex(0,
-                    displayFilterDialogInPortfolioPage: false);
-              }
+            onPressed: () {
+              widget.updateIndex(1);
             },
           ),
         ),
