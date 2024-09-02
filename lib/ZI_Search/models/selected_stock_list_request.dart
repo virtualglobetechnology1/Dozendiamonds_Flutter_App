@@ -1,12 +1,12 @@
 import '../../global/models/api_request_response.dart';
 
-class GetUserStockDraftRequest implements ApiRequestResponse {
+class SelectedStockListRequest implements ApiRequestResponse {
   String? regId;
 
-  GetUserStockDraftRequest({this.regId});
+  SelectedStockListRequest({this.regId});
 
   @override
-  GetUserStockDraftRequest fromJson(Map<String, dynamic> json) {
+  SelectedStockListRequest fromJson(Map<String, dynamic> json) {
     regId = json['reg_id'];
     return this;
   }

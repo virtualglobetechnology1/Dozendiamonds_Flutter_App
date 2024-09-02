@@ -7,7 +7,6 @@ import '../../ZI_search/screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 
 import '../../global/models/http_api_exception.dart';
-import '../../global/widgets/error_dialog.dart';
 import '../models/get_sector_wise_stock_list_response.dart';
 import '../services/search_rest_api_service.dart';
 
@@ -26,13 +25,11 @@ class SectorWiseStockListDialog extends StatefulWidget {
 
 class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
   final List<SectorWiseStockListModel> sectorWiseStockList = [];
-  ApiStateProvider? _apiStateProvider;
   bool isLoading = true;
 
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of(context, listen: false);
     _sectorWiseStock();
   }
 
@@ -59,7 +56,7 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
         );
       }
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
     }
   }
 
@@ -113,9 +110,7 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
             Flexible(
               child: isLoading
                   ? const Center(
-                      child: CircularProgressIndicator(
-                        color: Colors.white,
-                      ),
+                      child: Text("N/A"),
                     )
                   : ClipRRect(
                       borderRadius:

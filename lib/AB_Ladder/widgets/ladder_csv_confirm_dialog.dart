@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
-import '../../global/widgets/error_dialog.dart';
 import '../services/ladder_rest_api_service.dart';
 
 class LadderCsvConfirmDialog extends StatefulWidget {
@@ -12,11 +11,9 @@ class LadderCsvConfirmDialog extends StatefulWidget {
 }
 
 class _LadderCsvConfirmDialogState extends State<LadderCsvConfirmDialog> {
-  ApiStateProvider? _apiStateProvider;
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   void sendLadderDownloadCsvEmail() {
@@ -25,12 +22,7 @@ class _LadderCsvConfirmDialogState extends State<LadderCsvConfirmDialog> {
       Fluttertoast.showToast(msg: value!.message!);
     }).catchError((err) {
       Navigator.pop(context);
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: sendLadderDownloadCsvEmail,
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     });
   }
 

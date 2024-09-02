@@ -2,14 +2,9 @@ import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with
 import 'package:dozen_diamond/ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import 'package:dozen_diamond/ZH_analysis/models/analysis_type.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/plotGraphData.dart';
-import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/priceVsValueVsNOSRequest.dart';
-import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/priceVsValueVsNOSResponse.dart';
-import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/services/priceVsValueVsNOSService.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/stateManagement/analyticsDateProvider.dart';
-import 'package:dozen_diamond/ZH_analysisProfitVsPrice/widgets/profit_vs_price_csv_dialog.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -46,15 +41,12 @@ class _AnalysisPriceVsNumberOfStocksState
   ];
   final formatter = NumberFormat.compact(locale: "en_US", explicitSign: false);
   bool _graphDataAvailable = false;
-  ApiStateProvider? _apiStateProvider;
-
   @override
   void initState() {
     super.initState();
     _dateTimeState = Provider.of<DateTimeProvider>(context, listen: false);
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     _dateTimeState!.getGraphData(_selectedStock);
     getProfitVsPriceGraphData(_dateTimeState!.graphData);
     // getSelectedStockList();
@@ -156,7 +148,7 @@ class _AnalysisPriceVsNumberOfStocksState
       ));
       _graphDataAvailable = selectedGraphData.length > 0;
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print("getProfitVsPriceGraphData function $err");
     }
 
     _updateState();

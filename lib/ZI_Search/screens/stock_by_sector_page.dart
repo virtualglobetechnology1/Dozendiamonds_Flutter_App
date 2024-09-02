@@ -13,7 +13,6 @@ import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:dozen_diamond/login/constants/loginStyleConstants.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/functions/debouncer.dart';
-import '../../global/widgets/error_dialog.dart';
 import '../models/delete_user_stocks_draft_response.dart';
 import '../models/get_searching_stocks_by_name_response.dart';
 import '../models/get_stock_name_list_request.dart';
@@ -21,11 +20,11 @@ import '../../ZI_search/models/sector_stock_selected_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/get_user_stock_draft_request.dart';
-import '../models/get_user_stock_draft_response.dart';
+import '../models/selected_stock_list_request.dart';
+import '../models/selected_stock_list_respone.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
-import '../models/add_user_stocks_draft_request.dart';
+import '../models/add_stocks_to_selected_stock_list_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
 import '../services/search_rest_api_service.dart';
 import '../widgets/stock_add_query_dialog.dart';
@@ -52,7 +51,6 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   SocketProvider? _socketProviderWithoutListener;
   CreateLadderProvider? _createLadderProvider;
   StockPriceListener? _stockPriceListener;
-  ApiStateProvider? _apiStateProvider;
   BuySellProvider? _buySellProvider;
   FocusNode _searchBarFocus = FocusNode();
   bool _isBtnClicked = false;
@@ -65,12 +63,12 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   int currentPage = 0;
   int currentPage1 = 0;
   List<int> stockIdList = [];
-  GetUserStockDraftResponse? _selectedStockList;
+  SelectedStockListResponse? _selectedStockList;
 
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of(context, listen: false);
+
     _buySellProvider = Provider.of(context, listen: false);
     _socketProviderWithoutListener = Provider.of(context, listen: false);
     _stockPriceListener = Provider.of(context, listen: false);
@@ -82,14 +80,18 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   void callInitialApi() async {
     try {
       await getSelectedStockList();
+      print("the await function is executed");
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
+    } finally {
+      print("in the finally block");
     }
   }
 
   Future<bool> getHistoricalData(String stockName) async {
     try {
       await _buySellProvider!.getHistoricalDataOfStock(stockName);
+      print("await function is exceuted");
       return true;
     } on HttpApiException catch (err) {
       _isBtnClicked = false;
@@ -103,14 +105,10 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                 StockAddQueryDialog(warningMessage: warningMessage));
         return userDecision ?? false;
       } else {
-        restApiErrorDialog(
-          context,
-          error: err,
-          errorAction: ErrorAction.closeDialog,
-          apiState: _apiStateProvider!,
-        );
         return false;
       }
+    } finally {
+      print("in the finally block");
     }
   }
 
@@ -121,6 +119,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
               pageNumber: pageNumber,
               stockName: query,
               sector: widget.selectedSector));
+      print("await block is exceuted");
       final List<SectorStockSelectedModel> searchByName = [];
       for (var i = 0; i < res!.data!.length; i++) {
         bool _isSelected = false;
@@ -155,7 +154,9 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       }
     } on HttpApiException catch (err) {
       _isBtnClicked = false;
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
+    } finally {
+      print("in the finally block");
     }
   }
 
@@ -198,9 +199,12 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
           }
         }
       });
+      print("await operation performed");
     } on HttpApiException catch (err) {
       _isBtnClicked = false;
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
+    } finally {
+      print("in the finally block");
     }
   }
 
@@ -213,8 +217,11 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
           MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
       _isBtnClicked = false;
       await searchingStocKByName(0);
+      print("await operations done");
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
+    } finally {
+      print("in the finally block");
     }
   }
 
@@ -228,6 +235,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
         stockList: [_socketProvider().stockList[index].symId],
         forceDelete: false,
       ));
+      print("sync operation done");
 
       if (value!.status!) {
         await getSelectedStockList();
@@ -247,7 +255,9 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       }
     } on HttpApiException catch (err) {
       _isBtnClicked = false;
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
+    } finally {
+      print("in the finally block");
     }
   }
 
@@ -256,8 +266,8 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       // isLoading = true;
       SharedPreferences pref = await SharedPreferences.getInstance();
 
-      GetUserStockDraftResponse? value = await SearchRestApiService()
-          .getUserStocksDraftList(GetUserStockDraftRequest(
+      SelectedStockListResponse? value = await SearchRestApiService()
+          .getSelectedStockList(SelectedStockListRequest(
         regId: pref.getInt("reg_id").toString(),
       ));
 
@@ -265,9 +275,9 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       // await _bseStockNameList(currentPage);
       await searchingStocKByName(currentPage,
           query: textEditingController.text);
-    } on HttpApiException catch (err) {
+    } catch (err) {
       _isBtnClicked = false;
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
     }
   }
 
@@ -285,6 +295,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
         pageNumber: pageNumber,
       ));
 
+      print("the await function is executed");
       final List<SectorStockSelectedModel> stockListTemp = [];
       for (var i = 0; i < res!.data!.length; i++) {
         bool _isSelected = false;
@@ -320,7 +331,9 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
         }
       });
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
+    } finally {
+      print("In the finally block");
     }
   }
 
@@ -331,16 +344,18 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       if (await getHistoricalData(
           _socketProvider(listen: false).stockList[index].symSecurityId)) {
         await SearchRestApiService()
-            .addUserStocksDraftList(AddUserStocksDraftRequest(
+            .addStockToSelectedStockList(AddStocksToSelectedStockListRequest(
           regId: pref.getInt("reg_id").toString(),
           stockList: [_socketProvider(listen: false).stockList[index].symId],
         ));
-
+        print("all the await is executed");
         _socketProvider(listen: false).updateSelectedStock(index, true);
         _isBtnClicked = false;
       }
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
+    } finally {
+      print("In the finally block");
     }
   }
 
@@ -355,6 +370,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
         sector: widget.selectedSector,
         pageNumber: pageNunmber,
       ));
+      print("got the awaitted res");
       if (mounted) {
         setState(() {
           // isLoading = false;
@@ -388,7 +404,9 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       }
       _socketProvider(listen: false).updateSectorList(stockListTemp);
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
+    } finally {
+      print("in the finally block");
     }
   }
 

@@ -1,7 +1,6 @@
 import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 
 import '../services/ladder_rest_api_service.dart';
@@ -85,7 +84,6 @@ class LadderProvider extends ChangeNotifier {
   Future<bool> fetchAllLadder() async {
     try {
       GetLadderResponse? res = await LadderRestApiService().getLadder();
-      ApiStateProvider().resetApiRetry();
       if (res?.status == true && res?.data != null) {
         initializeExpansionTileControllers = res!.data!.length;
         _isLoading = false;

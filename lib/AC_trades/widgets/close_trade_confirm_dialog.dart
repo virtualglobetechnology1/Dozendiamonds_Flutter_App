@@ -1,8 +1,15 @@
+import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
+import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
+import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
+import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
+import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+
 import '../../AC_trades/models/close_trade_request.dart';
 import 'package:flutter/material.dart';
 import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
 
-import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../services/trades_rest_api_service.dart';
 
 class CloseTradeConfirmDialog extends StatefulWidget {
@@ -32,6 +39,26 @@ class CloseTradeConfirmDialog extends StatefulWidget {
 }
 
 class _CloseTradeConfirmDialogState extends State<CloseTradeConfirmDialog> {
+  TradesProvider? _tradesProvider;
+  OrderProvider? _orderProvider;
+  PositionProvider? _positionProvider;
+  LadderProvider? _ladderProvider;
+  ActivityProvider? _activityProvider;
+  CustomHomeAppBarProvider? _customHomeAppBarProvider;
+
+  Future<void> refreshDataAfterCloseTrade() async {
+    try {
+      await _tradesProvider!.fetchTrades();
+      await _orderProvider!.fetchOrders();
+      await _positionProvider!.fetchPositions();
+      await _ladderProvider!.fetchAllLadder();
+      await _activityProvider!.fetchActivities();
+      await _customHomeAppBarProvider!.fetchUserAccountDetails();
+    } on HttpApiException catch (err) {
+      print(err);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     String? stockName = widget.tradeData.tradeStockName;
@@ -180,7 +207,7 @@ class _CloseTradeConfirmDialogState extends State<CloseTradeConfirmDialog> {
                       .closeTradeById(CloseTradeRequest(
                           tradeId: widget.tradeData.tradeId,
                           repurchaseAfterSale: widget.repurchaseAfterSale))
-                      .then((value) {
+                      .then((value) async {
                     if (value!.status!) {
                       Navigator.pop(context);
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -189,14 +216,7 @@ class _CloseTradeConfirmDialogState extends State<CloseTradeConfirmDialog> {
                               "$stockName $reduceTradeUnit units sold successfully at $reduceOrderPrice."),
                         ),
                       );
-                      Navigator.of(context).pushReplacement(MaterialPageRoute(
-                        builder: (context) => BottomNavigationbar(
-                          enableBackButton: false,
-                          enableMenuButton: true,
-                          bottomNavigatonIndex: 3,
-                          goToIndex: 1,
-                        ),
-                      ));
+                      await refreshDataAfterCloseTrade();
                     } else {
                       Navigator.pop(context);
                       ScaffoldMessenger.of(context).showSnackBar(

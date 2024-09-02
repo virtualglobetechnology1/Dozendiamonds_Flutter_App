@@ -10,7 +10,6 @@ import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_p
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/socket_manager.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:dozen_diamond/login/screens/login_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -33,13 +32,11 @@ class _SplashScreenState extends State<SplashScreen> {
   TradesProvider? _tradesProvider;
   final textEditingController = TextEditingController();
   TradeMainProvider? _tradeMainProvider;
-  ApiStateProvider? _apiStateProvider;
   FundsProvider? _fundsProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
 
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
     _ladderProvider = Provider.of(context, listen: false);
     _orderProvider = Provider.of(context, listen: false);
@@ -95,8 +92,7 @@ class _SplashScreenState extends State<SplashScreen> {
         });
       }
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context,
-          error: err, apiState: _apiStateProvider!, action: callInitialApi);
+      print(err.errorTitle);
     }
   }
 

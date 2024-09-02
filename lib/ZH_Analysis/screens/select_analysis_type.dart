@@ -15,7 +15,6 @@ import 'package:dozen_diamond/ZH_analysisTradeAnalytics/screens/analysis_trade_a
 import 'package:dozen_diamond/ZH_analysisUnsettledClosestBuy/screens/analysis_unsettled_closest_buy.dart';
 import 'package:dozen_diamond/ZH_analysisUnsettledRecentBuy/screens/analysis_unsettled_recent_buy.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -83,14 +82,12 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   String? _selectedStock;
   String? _selectedStockDropdownPlaceholder = "";
   String? warningMessage = "";
-  ApiStateProvider? _apiStateProvider;
 
   @override
   void initState() {
     super.initState();
     warningMessage = "Please select ticker";
     getSelectedStockList();
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     _dateTimeState = Provider.of<DateTimeProvider>(context, listen: false);
   }
 
@@ -107,8 +104,6 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   Future<void> getSelectedStockList() async {
     SharedPreferences.getInstance().then((pref) {
       AnalyticsRestApiService().tradeAnalyticStockList().then((value) {
-        ApiStateProvider().resetApiRetry();
-
         _stockListApiCall = true;
         selectedStockList = value!.data!;
         selectedStockList.insert(0, 'Tickers');
@@ -120,10 +115,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
         }
         _updateState();
       }).catchError((err) {
-        restApiErrorDialog(context,
-            error: err,
-            action: getSelectedStockList,
-            apiState: _apiStateProvider!);
+        print("Error in getSelectStockList $err");
       });
     });
   }

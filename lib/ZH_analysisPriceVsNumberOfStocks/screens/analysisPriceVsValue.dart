@@ -12,7 +12,6 @@ import 'package:dozen_diamond/ZH_analysisProfitVsPrice/models/analytics_profit_v
 import 'package:dozen_diamond/ZH_analysisProfitVsPrice/services/analysis_profit_vs_price_rest_api_service.dart';
 import 'package:dozen_diamond/ZH_analysisProfitVsPrice/widgets/profit_vs_price_csv_dialog.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -49,14 +48,12 @@ class _AnalysisPriceVsNumberOfStocksState extends State<AnalysisPriceVsValue> {
   ];
   final formatter = NumberFormat.compact(locale: "en_US", explicitSign: false);
   bool _graphDataAvailable = false;
-  ApiStateProvider? _apiStateProvider;
 
   @override
   void initState() {
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     _dateTimeState = Provider.of<DateTimeProvider>(context, listen: false);
     _dateTimeState!.getGraphData(_selectedStock);
     getProfitVsPriceGraphData(_dateTimeState!.graphData);
@@ -156,7 +153,7 @@ class _AnalysisPriceVsNumberOfStocksState extends State<AnalysisPriceVsValue> {
       ));
       _graphDataAvailable = selectedGraphData.length > 0;
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print("getProfitVsPriceGraphData function $err");
     }
 
     _updateState();

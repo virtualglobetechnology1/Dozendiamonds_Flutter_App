@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZH_analysisTradeAnalytics/models/all_trade_analytics_csv_request.dart';
@@ -18,13 +17,10 @@ class AllTradeCsvDialog extends StatefulWidget {
 }
 
 class _AllTradeCsvDialogState extends State<AllTradeCsvDialog> {
-  ApiStateProvider? _apiStateProvider;
-
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
   }
 
   @override
@@ -65,8 +61,7 @@ class _AllTradeCsvDialogState extends State<AllTradeCsvDialog> {
                       .then((value) {
                     Fluttertoast.showToast(msg: value!.msg!);
                   }).catchError((err) {
-                    restApiErrorDialog(context,
-                        error: err, apiState: _apiStateProvider!);
+                    print("Error in the build widget of all trade csv $err");
                   });
                 },
                 child: Text('OK', style: TextStyle(fontSize: 18)),

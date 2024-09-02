@@ -3,7 +3,6 @@ import 'package:dozen_diamond/F_Funds/models/get_user_account_details_respone_ad
 import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';
 import 'package:dozen_diamond/F_Funds/services/funds_rest_api_service.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -15,7 +14,7 @@ class FundsProvider extends ChangeNotifier {
   GetUserAccountDetailsResponse? _getUserAccountDetails;
   bool _isLoading = true;
   List<bool> _ladderExpansionControllers = [];
-  AccountDetailResponse? _accountDetails;
+  AccountDetailResponse _accountDetails = AccountDetailResponse();
   PortfolioCashDetails _portfolioCashDetails = PortfolioCashDetails();
 
   PortfolioCashDetails get portfolioCashDetails => _portfolioCashDetails;
@@ -41,7 +40,7 @@ class FundsProvider extends ChangeNotifier {
       GetUserAccountDetailsResponse _getUserAccountDetails) {
     double cashLeftInActiveLadders = 0.0;
     double unallocatedCashLeftForTrading = double.tryParse(
-            _getUserAccountDetails!.data!.userAccntDeposite ?? "0.0") ??
+            _getUserAccountDetails!.data!.accountCashDeposite ?? "0.0") ??
         0.0;
     double extraCashLeft = 0;
     double totalCashNeededByActiveLadders = 0.0;
@@ -110,7 +109,6 @@ class FundsProvider extends ChangeNotifier {
   Future<bool> fetchAllLadderForAddFunds() async {
     try {
       GetLadderResponse? res = await FundsRestApiService().getLadder();
-      ApiStateProvider().resetApiRetry();
       if (res?.status == true && res?.data != null) {
         initializeExpansionTileControllers = res!.data!.length;
         _isLoading = false;
@@ -184,7 +182,6 @@ class FundsProvider extends ChangeNotifier {
     try {
       _getUserAccountDetails =
           await FundsRestApiService().getUserAccountDetails();
-      ApiStateProvider().resetApiRetry();
       notifyListeners();
       if (_getUserAccountDetails!.status!) {
         return true;

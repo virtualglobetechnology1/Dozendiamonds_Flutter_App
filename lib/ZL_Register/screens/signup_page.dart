@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 
 import '../../global/constants/custom_colors_light.dart';
 import '../../global/functions/helper.dart';
-import '../../global/widgets/error_dialog.dart';
 
 import '../../login/screens/login_page.dart';
 import '../../ZL_register/widgets/custom_drop_down.dart';
@@ -26,7 +25,6 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SingUpPageState extends State<SignUpPage> {
-  ApiStateProvider? _apiStateProvider;
   TextEditingController firstNameController = TextEditingController();
   TextEditingController lastNameController = TextEditingController();
 
@@ -48,7 +46,6 @@ class _SingUpPageState extends State<SignUpPage> {
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   void _registerUser() async {
@@ -68,7 +65,7 @@ class _SingUpPageState extends State<SignUpPage> {
             context, MaterialPageRoute(builder: (context) => LoginPage()));
       });
     }).catchError((err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print("error in the regiseter user $err");
     });
   }
 

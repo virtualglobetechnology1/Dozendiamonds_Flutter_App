@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/F_Funds/models/account_detail_response.dart';
 import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';
 import 'package:dozen_diamond/F_Funds/screens/aboutPaperCash.dart';
@@ -17,8 +16,6 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/constants/custom_colors_light.dart';
 
 import '../../global/services/num_formatting.dart';
-import '../../global/widgets/error_dialog.dart';
-import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import '../models/add_funds_to_user_account_request.dart';
 
@@ -48,7 +45,6 @@ class _AddFundsState extends State<AddFunds> {
   TextEditingController paperFundsAmount = TextEditingController();
   bool showFloatingActionBtn = false;
   FundsProvider? _fundsProvider;
-  ApiStateProvider? _apiStateProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
   bool _isBtnClicked = false;
   ScrollController portfolioCashDetailsScrollcontroller = ScrollController();
@@ -62,24 +58,10 @@ class _AddFundsState extends State<AddFunds> {
     super.initState();
     _fundsProvider = Provider.of(context, listen: false);
 
-    _apiStateProvider = Provider.of(context, listen: false);
     _customHomeAppBarProvider = Provider.of(context, listen: false);
     _paperAmountFocus.addListener(_handlePaperAmountFocus);
     paperFundsAmount.addListener(_updateButtonState);
     // callInitialApi();
-  }
-
-  Future<void> callInitialApi() async {
-    try {
-      ApiStateProvider().resetApiRetry();
-    } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: callInitialApi,
-        apiState: _apiStateProvider!,
-      );
-    }
   }
 
   void _updateButtonState() {
@@ -103,362 +85,344 @@ class _AddFundsState extends State<AddFunds> {
       {required FundsProvider value,
       required Data accountData,
       PortfolioCashDetails? portfolioCashDetails}) {
-    return value.isLoading
-        ? Container(
-            child: Center(
-              child: CircularProgressIndicator(),
-            ),
-          )
-        : Container(
-            height: MediaQuery.of(context).size.height * 0.55,
-            child: Scrollbar(
-              controller: portfolioCashDetailsScrollcontroller,
-              thumbVisibility: true,
-              child: SingleChildScrollView(
-                controller: portfolioCashDetailsScrollcontroller,
-                child: Column(
-                  children: [
-                    SizedBox(
-                      height: 15,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SizedBox(
-                          width: 15,
-                        ),
-                        Checkbox(
-                            value:
-                                Provider.of<CustomHomeAppBarProvider>(context)
-                                    .accountInfoBarFieldVisibility
-                                    .showUnallocatedCashLeftForTrading,
-                            onChanged: (bool? checked) {
-                              _customHomeAppBarProvider!
-                                  .accountInfoBarFieldVisibility
-                                  .showUnallocatedCashLeftForTrading = checked!;
-                              _customHomeAppBarProvider!
-                                  .updateAccountInfoBarFieldVisibility(
-                                      _customHomeAppBarProvider!
-                                          .accountInfoBarFieldVisibility);
-                            },
-                            fillColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.blue)),
-                        Expanded(
-                          child: const Text(
-                            "(a)Unallocated cash left for trading",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: Text(
-                            amountToInrFormat(portfolioCashDetails!
-                                .unallocatedCashLeftForTrading),
-                            textAlign: TextAlign.end,
-                            style: TextStyle(
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 15,
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SizedBox(
-                          width: 15,
-                        ),
-                        Checkbox(
-                            value:
-                                Provider.of<CustomHomeAppBarProvider>(context)
-                                    .accountInfoBarFieldVisibility
-                                    .showCashLeftInActiveLadders,
-                            onChanged: (bool? checked) {
-                              _customHomeAppBarProvider!
-                                  .accountInfoBarFieldVisibility
-                                  .showCashLeftInActiveLadders = checked!;
-                              _customHomeAppBarProvider!
-                                  .updateAccountInfoBarFieldVisibility(
-                                      _customHomeAppBarProvider!
-                                          .accountInfoBarFieldVisibility);
-                            },
-                            fillColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.blue)),
-                        Expanded(
-                          child: const Text(
-                            "(b)Cash left in active ladders",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: Text(
-                            amountToInrFormat(
-                                portfolioCashDetails.cashLeftInActiveLadders),
-                            textAlign: TextAlign.end,
-                            style: TextStyle(
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 15,
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SizedBox(
-                          width: 15,
-                        ),
-                        Checkbox(
-                            value:
-                                Provider.of<CustomHomeAppBarProvider>(context)
-                                    .accountInfoBarFieldVisibility
-                                    .showCashNeededForActiveLadders,
-                            onChanged: (bool? checked) {
-                              _customHomeAppBarProvider!
-                                  .accountInfoBarFieldVisibility
-                                  .showCashNeededForActiveLadders = checked!;
-
-                              _customHomeAppBarProvider!
-                                  .updateAccountInfoBarFieldVisibility(
-                                      _customHomeAppBarProvider!
-                                          .accountInfoBarFieldVisibility);
-                            },
-                            fillColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.blue)),
-                        Expanded(
-                          flex: 3,
-                          child: const Text(
-                            "(c)Cash needed for active ladders",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            amountToInrFormat(portfolioCashDetails
-                                .cashNeededForActiveLadders),
-                            textAlign: TextAlign.end,
-                            style: TextStyle(
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 15,
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SizedBox(
-                          width: 15,
-                        ),
-                        Checkbox(
-                            value:
-                                Provider.of<CustomHomeAppBarProvider>(context)
-                                    .accountInfoBarFieldVisibility
-                                    .showExtraCash,
-                            onChanged: (bool? checked) {
-                              _customHomeAppBarProvider!
-                                  .accountInfoBarFieldVisibility
-                                  .showExtraCash = checked!;
-
-                              _customHomeAppBarProvider!
-                                  .updateAccountInfoBarFieldVisibility(
-                                      _customHomeAppBarProvider!
-                                          .accountInfoBarFieldVisibility);
-                            },
-                            fillColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.blue)),
-                        Expanded(
-                          flex: 3,
-                          child: const Text(
-                            "Extra cash (d)left(b-c)/\n(e)generated",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            "${amountToInrFormat(portfolioCashDetails.extraCashLeft)}/\n${amountToInrFormat(portfolioCashDetails.extraCashLeft)}",
-                            textAlign: TextAlign.end,
-                            style: TextStyle(
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 15,
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SizedBox(
-                          width: 15,
-                        ),
-                        Checkbox(
-                            value:
-                                Provider.of<CustomHomeAppBarProvider>(context)
-                                    .accountInfoBarFieldVisibility
-                                    .showCashForNewLadders,
-                            onChanged: (bool? checked) {
-                              _customHomeAppBarProvider!
-                                  .accountInfoBarFieldVisibility
-                                  .showCashForNewLadders = checked!;
-
-                              _customHomeAppBarProvider!
-                                  .updateAccountInfoBarFieldVisibility(
-                                      _customHomeAppBarProvider!
-                                          .accountInfoBarFieldVisibility);
-                            },
-                            fillColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.blue)),
-                        Expanded(
-                          flex: 3,
-                          child: const Text(
-                            "Cash for new ladders(a+d)",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            "${amountToInrFormat(portfolioCashDetails.cashForNewLadders)}",
-                            textAlign: TextAlign.end,
-                            style: TextStyle(
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 15,
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SizedBox(
-                          width: 15,
-                        ),
-                        Checkbox(
-                            value:
-                                Provider.of<CustomHomeAppBarProvider>(context)
-                                    .accountInfoBarFieldVisibility
-                                    .showCashLeft,
-                            onChanged: (bool? checked) {
-                              _customHomeAppBarProvider!
-                                  .accountInfoBarFieldVisibility
-                                  .showCashLeft = checked!;
-
-                              _customHomeAppBarProvider!
-                                  .updateAccountInfoBarFieldVisibility(
-                                      _customHomeAppBarProvider!
-                                          .accountInfoBarFieldVisibility);
-                            },
-                            fillColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.blue)),
-                        Expanded(
-                          flex: 3,
-                          child: const Text(
-                            "Cash left(a+b)",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            amountToInrFormat(portfolioCashDetails.cashLeft),
-                            textAlign: TextAlign.end,
-                            style: TextStyle(
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 15,
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SizedBox(
-                          width: 15,
-                        ),
-                        Checkbox(
-                            value:
-                                Provider.of<CustomHomeAppBarProvider>(context)
-                                    .accountInfoBarFieldVisibility
-                                    .showFundsInPlay,
-                            onChanged: (bool? checked) {
-                              _customHomeAppBarProvider!
-                                  .accountInfoBarFieldVisibility
-                                  .showFundsInPlay = checked!;
-
-                              _customHomeAppBarProvider!
-                                  .updateAccountInfoBarFieldVisibility(
-                                      _customHomeAppBarProvider!
-                                          .accountInfoBarFieldVisibility);
-                            },
-                            fillColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.blue)),
-                        Expanded(
-                          flex: 3,
-                          child: const Text(
-                            "Funds in play",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            amountToInrFormat(portfolioCashDetails.fundsInplay),
-                            textAlign: TextAlign.end,
-                            style: TextStyle(
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 15,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+    portfolioCashDetails ??= PortfolioCashDetails();
+    return Container(
+      height: MediaQuery.of(context).size.height * 0.55,
+      child: Scrollbar(
+        controller: portfolioCashDetailsScrollcontroller,
+        thumbVisibility: true,
+        child: SingleChildScrollView(
+          controller: portfolioCashDetailsScrollcontroller,
+          child: Column(
+            children: [
+              SizedBox(
+                height: 15,
               ),
-            ),
-          );
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SizedBox(
+                    width: 15,
+                  ),
+                  Checkbox(
+                      value: Provider.of<CustomHomeAppBarProvider>(context)
+                          .accountInfoBarFieldVisibility
+                          .showUnallocatedCashLeftForTrading,
+                      onChanged: (bool? checked) {
+                        _customHomeAppBarProvider!.accountInfoBarFieldVisibility
+                            .showUnallocatedCashLeftForTrading = checked!;
+                        _customHomeAppBarProvider!
+                            .updateAccountInfoBarFieldVisibility(
+                                _customHomeAppBarProvider!
+                                    .accountInfoBarFieldVisibility);
+                      },
+                      fillColor: MaterialStateColor.resolveWith(
+                          (states) => Colors.blue)),
+                  Expanded(
+                    child: const Text(
+                      "(a)Unallocated cash left for trading",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      amountToInrFormat(portfolioCashDetails
+                              .unallocatedCashLeftForTrading) ??
+                          "N/A",
+                      textAlign: TextAlign.end,
+                      style: TextStyle(
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 15,
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SizedBox(
+                    width: 15,
+                  ),
+                  Checkbox(
+                      value: Provider.of<CustomHomeAppBarProvider>(context)
+                          .accountInfoBarFieldVisibility
+                          .showCashLeftInActiveLadders,
+                      onChanged: (bool? checked) {
+                        _customHomeAppBarProvider!.accountInfoBarFieldVisibility
+                            .showCashLeftInActiveLadders = checked!;
+                        _customHomeAppBarProvider!
+                            .updateAccountInfoBarFieldVisibility(
+                                _customHomeAppBarProvider!
+                                    .accountInfoBarFieldVisibility);
+                      },
+                      fillColor: MaterialStateColor.resolveWith(
+                          (states) => Colors.blue)),
+                  Expanded(
+                    child: const Text(
+                      "(b)Cash left in active ladders",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      amountToInrFormat(
+                              portfolioCashDetails.cashLeftInActiveLadders) ??
+                          "N/A",
+                      textAlign: TextAlign.end,
+                      style: TextStyle(
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 15,
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SizedBox(
+                    width: 15,
+                  ),
+                  Checkbox(
+                      value: Provider.of<CustomHomeAppBarProvider>(context)
+                          .accountInfoBarFieldVisibility
+                          .showCashNeededForActiveLadders,
+                      onChanged: (bool? checked) {
+                        _customHomeAppBarProvider!.accountInfoBarFieldVisibility
+                            .showCashNeededForActiveLadders = checked!;
+                        _customHomeAppBarProvider!
+                            .updateAccountInfoBarFieldVisibility(
+                                _customHomeAppBarProvider!
+                                    .accountInfoBarFieldVisibility);
+                      },
+                      fillColor: MaterialStateColor.resolveWith(
+                          (states) => Colors.blue)),
+                  Expanded(
+                    flex: 3,
+                    child: const Text(
+                      "(c)Cash needed for active ladders",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      amountToInrFormat(portfolioCashDetails
+                              .cashNeededForActiveLadders) ??
+                          "N/A",
+                      textAlign: TextAlign.end,
+                      style: TextStyle(
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 15,
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SizedBox(
+                    width: 15,
+                  ),
+                  Checkbox(
+                      value: Provider.of<CustomHomeAppBarProvider>(context)
+                          .accountInfoBarFieldVisibility
+                          .showExtraCash,
+                      onChanged: (bool? checked) {
+                        _customHomeAppBarProvider!.accountInfoBarFieldVisibility
+                            .showExtraCash = checked!;
+                        _customHomeAppBarProvider!
+                            .updateAccountInfoBarFieldVisibility(
+                                _customHomeAppBarProvider!
+                                    .accountInfoBarFieldVisibility);
+                      },
+                      fillColor: MaterialStateColor.resolveWith(
+                          (states) => Colors.blue)),
+                  Expanded(
+                    flex: 3,
+                    child: const Text(
+                      "Extra cash (d)left(b-c)/\n(e)generated",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      "${amountToInrFormat(portfolioCashDetails.extraCashLeft) ?? "N/A"}/\n${amountToInrFormat(portfolioCashDetails.extraCashLeft) ?? "N/A"}",
+                      textAlign: TextAlign.end,
+                      style: TextStyle(
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 15,
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SizedBox(
+                    width: 15,
+                  ),
+                  Checkbox(
+                      value: Provider.of<CustomHomeAppBarProvider>(context)
+                          .accountInfoBarFieldVisibility
+                          .showCashForNewLadders,
+                      onChanged: (bool? checked) {
+                        _customHomeAppBarProvider!.accountInfoBarFieldVisibility
+                            .showCashForNewLadders = checked!;
+                        _customHomeAppBarProvider!
+                            .updateAccountInfoBarFieldVisibility(
+                                _customHomeAppBarProvider!
+                                    .accountInfoBarFieldVisibility);
+                      },
+                      fillColor: MaterialStateColor.resolveWith(
+                          (states) => Colors.blue)),
+                  Expanded(
+                    flex: 3,
+                    child: const Text(
+                      "Cash for new ladders(a+d)",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      amountToInrFormat(
+                              portfolioCashDetails.cashForNewLadders) ??
+                          "N/A",
+                      textAlign: TextAlign.end,
+                      style: TextStyle(
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 15,
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SizedBox(
+                    width: 15,
+                  ),
+                  Checkbox(
+                      value: Provider.of<CustomHomeAppBarProvider>(context)
+                          .accountInfoBarFieldVisibility
+                          .showCashLeft,
+                      onChanged: (bool? checked) {
+                        _customHomeAppBarProvider!.accountInfoBarFieldVisibility
+                            .showCashLeft = checked!;
+                        _customHomeAppBarProvider!
+                            .updateAccountInfoBarFieldVisibility(
+                                _customHomeAppBarProvider!
+                                    .accountInfoBarFieldVisibility);
+                      },
+                      fillColor: MaterialStateColor.resolveWith(
+                          (states) => Colors.blue)),
+                  Expanded(
+                    flex: 3,
+                    child: const Text(
+                      "Cash left(a+b)",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      amountToInrFormat(portfolioCashDetails.cashLeft) ?? "N/A",
+                      textAlign: TextAlign.end,
+                      style: TextStyle(
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 15,
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SizedBox(
+                    width: 15,
+                  ),
+                  Checkbox(
+                      value: Provider.of<CustomHomeAppBarProvider>(context)
+                          .accountInfoBarFieldVisibility
+                          .showFundsInPlay,
+                      onChanged: (bool? checked) {
+                        _customHomeAppBarProvider!.accountInfoBarFieldVisibility
+                            .showFundsInPlay = checked!;
+                        _customHomeAppBarProvider!
+                            .updateAccountInfoBarFieldVisibility(
+                                _customHomeAppBarProvider!
+                                    .accountInfoBarFieldVisibility);
+                      },
+                      fillColor: MaterialStateColor.resolveWith(
+                          (states) => Colors.blue)),
+                  Expanded(
+                    flex: 3,
+                    child: const Text(
+                      "Funds in play(b+c)",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      amountToInrFormat(portfolioCashDetails.fundsInplay) ??
+                          "N/A",
+                      textAlign: TextAlign.end,
+                      style: TextStyle(
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 15,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Widget addWithdrawFundsBtn(double width) {
@@ -472,21 +436,8 @@ class _AddFundsState extends State<AddFunds> {
               "Skip adding funds",
               style: TextStyle(fontSize: 15),
             ),
-            onPressed: () async {
-              final result = await Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => BottomNavigationbar(
-                      enableBackButton: false,
-                      enableMenuButton: true,
-                      bottomNavigatonIndex: 2,
-                      goToIndex: 1,
-                    ),
-                  ));
-              if (result == "Home") {
-                widget.updateIndex(0,
-                    displayFilterDialogInPortfolioPage: false);
-              }
+            onPressed: () {
+              widget.updateIndex(1);
             },
           ),
         ),
@@ -536,12 +487,7 @@ class _AddFundsState extends State<AddFunds> {
       _paperAmountFocus.unfocus();
       paperFundsAmount.clear();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
+      print(err.errorTitle);
     }
   }
 
@@ -690,7 +636,9 @@ class _AddFundsState extends State<AddFunds> {
                                         )
                                       : Text(
                                           amountToInrFormat(_fundsProvider!
-                                              .portfolioCashDetails.cashLeft),
+                                                  .portfolioCashDetails
+                                                  .cashLeft) ??
+                                              "N/A",
                                           style: TextStyle(
                                             fontSize: 18,
                                             fontWeight: FontWeight.bold,

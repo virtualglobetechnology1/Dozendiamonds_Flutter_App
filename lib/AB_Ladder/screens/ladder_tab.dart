@@ -6,7 +6,6 @@ import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
 import '../../global/functions/helper.dart';
-import '../../global/widgets/error_dialog.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
 // import 'package:dozen_diamond/screens/addFunds.dart';
 import '../widgets/edit_recommended_dialog1.dart';
@@ -40,14 +39,12 @@ class _LadderTabState extends State<LadderTab> {
   bool isError = false;
   LadderProvider? _ladderProvider;
   TradeMainProvider? _tradeMainProvider;
-  ApiStateProvider? _apiStateProvider;
   bool modifyBtnClick = false;
 
   @override
   void initState() {
     super.initState();
     _ladderProvider = Provider.of<LadderProvider>(context, listen: false);
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
     callInitialApi();
   }
@@ -59,12 +56,7 @@ class _LadderTabState extends State<LadderTab> {
 
   void callInitialApi() {
     _ladderProvider!.fetchAllLadder().then((value) {}).catchError((err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: callInitialApi,
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     });
   }
 
@@ -85,12 +77,7 @@ class _LadderTabState extends State<LadderTab> {
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
     } on HttpApiException catch (err) {
       Navigator.pop(context);
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: () => toggleLadderActivation(ladderInfo, isInActive),
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     }
   }
 
@@ -227,10 +214,7 @@ class _LadderTabState extends State<LadderTab> {
         );
       }
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context,
-          error: err,
-          action: () => deleteLadder(ladderId),
-          apiState: _apiStateProvider!);
+      print(err);
     }
   }
 
@@ -917,8 +901,15 @@ class _LadderTabState extends State<LadderTab> {
     return Consumer<ThemeProvider>(builder: (context, value, child) {
       return Consumer<LadderProvider>(builder: (_, state, __) {
         return state.isLoading
-            ? Center(
-                child: const CircularProgressIndicator(),
+            ? FutureBuilder(
+                future: Future.delayed(Duration(seconds: 5)),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.done) {
+                    return Center(child: Text("N/A"));
+                  } else {
+                    return Center(child: CircularProgressIndicator());
+                  }
+                },
               )
             : state.stockLadders.isEmpty
                 ? Center(

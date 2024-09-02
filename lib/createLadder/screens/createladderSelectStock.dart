@@ -14,7 +14,6 @@ import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 
-import '../../global/widgets/error_dialog.dart';
 import './createladder_step2.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -35,7 +34,6 @@ class CreateLadderSelectStock extends StatefulWidget {
 class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   CreateLadderProvider? stateProvider;
-  ApiStateProvider? _apiStateProvider;
   FundsProvider? _fundsProvider;
 
   StockPriceListener? _stockPriceListener;
@@ -55,7 +53,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   void initState() {
     super.initState();
     stateProvider = Provider.of(context, listen: false);
-    _apiStateProvider = Provider.of(context, listen: false);
     _fundsProvider = Provider.of(context, listen: false);
 
     _stockPriceListener = Provider.of(context, listen: false);
@@ -71,12 +68,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         Navigator.pop(context);
       }
     } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
+      print(err.errorTitle);
     }
   }
 
@@ -93,10 +85,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           await RestApiService().getLadderDetails(ladderDetailsRequest);
       ladderDetails = value.laddersDetail;
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context,
-          error: err,
-          action: () => _getLadderDetails(ladderDetailsRequest),
-          apiState: _apiStateProvider!);
+      print(err.errorTitle);
     }
   }
 
@@ -108,25 +97,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           msg: "Stock excluded from ladder creation process");
       callInitialApi();
     }).catchError((err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: () => _deleteUserStockFromCreationStockList(userClipID),
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     });
   }
-
-  // Future<void> _copyLadderParameter(CopyLadderRequest copyLadderRequest) async {
-  //   await restApiService.copyLadderParameters(copyLadderRequest).then((value) {
-  //     if (value.status!) {
-  //       print("Success in updating the ladder parameters");
-  //       _getUserStockAndLadder();
-  //     } else {
-  //       print("error in copy Ladder Parameters ${value.msg}");
-  //     }
-  //   });
-  // }
 
   Widget listWidget(
       BuildContext context, bool themeValue, LaddersDetail ladderDetails) {
@@ -232,12 +205,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               },
             ))
         .catchError((err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: () => displayDialog(context, ladderDetailsRequest, stockId),
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     });
   }
 
@@ -567,7 +535,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               alignment: Alignment.centerRight,
               margin: EdgeInsets.only(right: 15),
               child: Text(amountToInrFormat(_fundsProvider!
-                  .portfolioCashDetails.unallocatedCashLeftForTrading))),
+                      .portfolioCashDetails.unallocatedCashLeftForTrading) ??
+                  "N/A")),
         ),
       ],
     );

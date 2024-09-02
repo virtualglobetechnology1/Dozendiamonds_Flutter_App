@@ -17,7 +17,6 @@ import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
-import '../../global/widgets/error_dialog.dart';
 import '../../AB_ladder/widgets/ladder_csv_confirm_dialog.dart';
 import '../../AD_orders/widgets/order_csv_confirm_dialog.dart';
 import '../../AA_positions/widgets/position_csv_confirm_dialog.dart';
@@ -82,7 +81,6 @@ class _MainPageState extends State<MainPage>
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
 
   TextEditingController _multiplierController = TextEditingController();
-  ApiStateProvider? _apiStateProvider;
   VoidCallback? _getLadderDataRequest;
 
   String dropdownvalue = 'Sort by Date';
@@ -126,7 +124,6 @@ class _MainPageState extends State<MainPage>
     _positionProvider = Provider.of(context, listen: false);
     _activityProvider = Provider.of(context, listen: false);
     _tradesProvider = Provider.of(context, listen: false);
-    _apiStateProvider = Provider.of(context, listen: false);
     _customHomeAppBarProvider = Provider.of(context, listen: false);
     _fundsProvider = Provider.of(context, listen: false);
 
@@ -159,7 +156,6 @@ class _MainPageState extends State<MainPage>
 
   Future<void> _activityDownloadCsv() async {
     await TradeMainRestApiService().activityDownloadCsv().then((res) {
-      ApiStateProvider().resetApiRetry();
       if (res?.status == true) {
         Navigator.of(context).pop();
         Fluttertoast.showToast(
@@ -171,12 +167,7 @@ class _MainPageState extends State<MainPage>
       }
     }).catchError((err) {
       Navigator.of(context).pop();
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: _activityDownloadCsv,
-        apiState: _apiStateProvider!,
-      );
+      print("activity download csv $err");
     });
   }
 
@@ -190,16 +181,10 @@ class _MainPageState extends State<MainPage>
       ),
     )
         .then((res) async {
-      ApiStateProvider().resetApiRetry();
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
       await refreshDataAtSimulation();
     }).catchError((err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: _startTrading,
-        apiState: _apiStateProvider!,
-      );
+      print("start trading function err $err");
     });
   }
 
@@ -213,7 +198,6 @@ class _MainPageState extends State<MainPage>
       // await _tradeMainProvider!.fetchTradingStatus();
       bool ladderLoaded =
           await _tradeMainProvider!.initialGetLadderData().then((value) {
-        _apiStateProvider!.resetApiRetry();
         return value;
       });
       if (ladderLoaded && mounted) {
@@ -222,12 +206,7 @@ class _MainPageState extends State<MainPage>
         });
       }
     } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     }
   }
 
@@ -240,12 +219,7 @@ class _MainPageState extends State<MainPage>
       await _activityProvider!.fetchActivities();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: refreshDataAtSimulation,
-        apiState: _apiStateProvider!,
-      );
+      print("refreshDataAtSimulation function $err");
     }
   }
 
@@ -450,12 +424,7 @@ class _MainPageState extends State<MainPage>
                 Text("Target price reached all stocks sold successfully")));
       }
     }).catchError((err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
+      print("simulation function error $err");
     });
   }
 
@@ -1106,21 +1075,7 @@ class _MainPageState extends State<MainPage>
                 backgroundColor: const Color(0xff2596be),
                 elevation: 20,
                 onPressed: () {
-                  if (widget.enableBackButton == false &&
-                      widget.enableMenuButton == true) {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const BottomNavigationbar(
-                          bottomNavigatonIndex: 1,
-                        ),
-                      ),
-                    );
-                  }
-                  if (widget.enableBackButton == true &&
-                      widget.enableMenuButton == false) {
-                    Navigator.of(context).pop("Home");
-                  }
+                  widget.updateIndex!(1);
                 },
               )
             : null);

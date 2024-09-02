@@ -1,6 +1,5 @@
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -38,14 +37,11 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
   List<FlSpot> hiddenAlphaGainGraphData = [];
   final formatter = NumberFormat.compact(locale: "en_US", explicitSign: false);
 
-  ApiStateProvider? _apiStateProvider;
-
   @override
   void initState() {
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
 
     getActualVsComputedAlpha();
     // getSelectedStockList();
@@ -123,7 +119,7 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
             "Insufficient trade record for analysis";
       }
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print("error in the getActualVsComputedAlpha ${err.errorTitle}");
     }
 
     _updateState();

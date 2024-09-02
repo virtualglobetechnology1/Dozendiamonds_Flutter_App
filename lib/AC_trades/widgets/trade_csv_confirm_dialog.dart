@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
@@ -13,12 +12,9 @@ class TradeCsvConfirmDialog extends StatefulWidget {
 }
 
 class _TradeCsvConfirmDialogState extends State<TradeCsvConfirmDialog> {
-  ApiStateProvider? _apiStateProvider;
   @override
   void initState() {
     super.initState();
-
-    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   void sendTradeDownloadCsvEmail() {
@@ -27,12 +23,7 @@ class _TradeCsvConfirmDialogState extends State<TradeCsvConfirmDialog> {
       Fluttertoast.showToast(msg: value!.message!);
     }).catchError((err) {
       Navigator.pop(context);
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: sendTradeDownloadCsvEmail,
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     });
   }
 

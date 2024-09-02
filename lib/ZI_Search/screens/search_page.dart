@@ -13,7 +13,6 @@ import 'package:dozen_diamond/global/widgets/responsive_widget.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/constants/custom_colors_light.dart';
 import '../../global/functions/debouncer.dart';
-import '../../global/widgets/error_dialog.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../../ZI_search/screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
@@ -25,11 +24,11 @@ import '../../ZI_search/models/add_sector_wise_stock_list.dart';
 import '../models/delete_user_stocks_draft_response.dart';
 import '../models/get_searching_stocks_by_name_request.dart';
 import '../models/get_sector_wise_stock_list_response.dart';
-import '../models/get_user_stock_draft_request.dart';
-import '../models/get_user_stock_draft_response.dart';
+import '../models/selected_stock_list_request.dart';
+import '../models/selected_stock_list_respone.dart';
 import '../../ZI_search/models/sector_stock_selected_model.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
-import '../models/add_user_stocks_draft_request.dart';
+import '../models/add_stocks_to_selected_stock_list_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
 import '../services/search_rest_api_service.dart';
 
@@ -59,12 +58,11 @@ class _SearchPageState extends State<SearchPage> {
   StockPriceListener? _stockPriceListener;
   CreateLadderProvider? _createLadderProvider;
   BuySellProvider? _buySellProvider;
-  ApiStateProvider? _apiStateProvider;
   FocusNode _searchBarFocus = FocusNode();
   final textEditingController = TextEditingController();
   bool _isBtnClicked = false;
-  GetUserStockDraftResponse _selectedStockList =
-      GetUserStockDraftResponse(data: []);
+  SelectedStockListResponse _selectedStockList =
+      SelectedStockListResponse(data: []);
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
   }
@@ -86,7 +84,6 @@ class _SearchPageState extends State<SearchPage> {
     appBarProvider = Provider.of(context, listen: false);
     _buySellProvider = Provider.of(context, listen: false);
     _stockPriceListener = Provider.of(context, listen: false);
-    _apiStateProvider = Provider.of(context, listen: false);
     _createLadderProvider = Provider.of(context, listen: false);
     _themeProvider = Provider.of(context, listen: false);
     _sectorWiseStock();
@@ -121,6 +118,7 @@ class _SearchPageState extends State<SearchPage> {
   Future<bool> getHistoricalData(String stockName) async {
     try {
       await _buySellProvider!.getHistoricalDataOfStock(stockName);
+      print("await statment is executed");
       return true;
     } on HttpApiException catch (err) {
       _isBtnClicked = false;
@@ -134,14 +132,11 @@ class _SearchPageState extends State<SearchPage> {
                 StockAddQueryDialog(warningMessage: warningMessage));
         return userDecision ?? false;
       } else {
-        restApiErrorDialog(
-          context,
-          error: err,
-          errorAction: ErrorAction.closeDialog,
-          apiState: _apiStateProvider!,
-        );
+        print(err);
         return false;
       }
+    } finally {
+      print("finally is executed");
     }
   }
 
@@ -154,8 +149,11 @@ class _SearchPageState extends State<SearchPage> {
       await Navigator.of(context).push(
           MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
       await searchingStocKByName(currentPage);
+      print("all the await functions is executed");
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
+    } finally {
+      print("In the finally statement");
     }
     _isBtnClicked = false;
   }
@@ -177,7 +175,9 @@ class _SearchPageState extends State<SearchPage> {
       }
       _updateState();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
+    } finally {
+      print("In the finally statement");
     }
   }
 
@@ -349,11 +349,9 @@ class _SearchPageState extends State<SearchPage> {
                 ),
                 Flexible(
                   child: sectorWiseStockList.isEmpty
-                      ? const Center(
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                          ),
-                        )
+                      ? Center(
+                          child:
+                              const Text("N/A", style: TextStyle(fontSize: 20)))
                       : ClipRRect(
                           borderRadius: BorderRadius.vertical(
                               bottom: Radius.circular(20)),
@@ -422,7 +420,7 @@ class _SearchPageState extends State<SearchPage> {
       if (await getHistoricalData(
           _socketProvider!.stockList[index].symSecurityId)) {
         await SearchRestApiService()
-            .addUserStocksDraftList(AddUserStocksDraftRequest(
+            .addStockToSelectedStockList(AddStocksToSelectedStockListRequest(
           regId: pref.getInt("reg_id").toString(),
           stockList: [_socketProvider!.stockList[index].symId],
         ));
@@ -436,10 +434,13 @@ class _SearchPageState extends State<SearchPage> {
         await searchingStocKByName(currentPage,
             query: textEditingController.text);
         _isBtnClicked = false;
+        print("all the await functions executed");
       }
     } on HttpApiException catch (err) {
       _isBtnClicked = false;
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
+    } finally {
+      print("In the finally statement");
     }
   }
 
@@ -447,14 +448,17 @@ class _SearchPageState extends State<SearchPage> {
     try {
       SharedPreferences pref = await SharedPreferences.getInstance();
 
-      GetUserStockDraftResponse? value = await SearchRestApiService()
-          .getUserStocksDraftList(GetUserStockDraftRequest(
+      SelectedStockListResponse? value = await SearchRestApiService()
+          .getSelectedStockList(SelectedStockListRequest(
         regId: pref.getInt("reg_id").toString(),
       ));
+      print("the await function is executed");
       _selectedStockList = value!;
       _updateState();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
+    } finally {
+      print("in the finally block");
     }
   }
 
@@ -463,7 +467,6 @@ class _SearchPageState extends State<SearchPage> {
       final res = await SearchRestApiService().getSearchingStocksByName(
           GetSearchingStocksByNameRequest(
               pageNumber: pageNumber, stockName: query));
-
       final List<SectorStockSelectedModel> searchByName = [];
       for (var i = 0; i < res!.data!.length; i++) {
         bool _isSelected = false;
@@ -498,7 +501,9 @@ class _SearchPageState extends State<SearchPage> {
         }
       }
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
+    } finally {
+      print("In the finally block");
     }
   }
 
@@ -516,22 +521,18 @@ class _SearchPageState extends State<SearchPage> {
       await searchingStocKByName(currentPage,
           query: textEditingController.text);
       await appBarProvider!.fetchUserAccountDetails();
+      print("all function awaitting is executed");
       _socketProviderWithoutListener!.updateSelectedStock(index, false);
     } on HttpApiException catch (err) {
       if (err.runtimeType == HttpApiException &&
           err.errorCode == 400 &&
           err.errorTitle ==
               "Funds are allocated to the ladders associated with the requested stock.") {
-        restApiErrorDialog(context,
-            error: HttpApiException(
-                errorCode: 400,
-                errorSuggestion:
-                    "Deallocate funds from the associated ladders to remove the stock.",
-                errorTitle: ""),
-            apiState: _apiStateProvider!);
       } else {
-        restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+        print(err);
       }
+    } finally {
+      print("in the finally block");
     }
   }
 
@@ -543,6 +544,7 @@ class _SearchPageState extends State<SearchPage> {
         regId: pref.getInt("reg_id").toString(),
         stockList: [symId],
       ));
+      print("await functions is successfully executed");
 
       if (value!.status!) {
         await getSelectedStockList();
@@ -576,20 +578,9 @@ class _SearchPageState extends State<SearchPage> {
         }
       }
     } on HttpApiException catch (err) {
-      if (err.runtimeType == HttpApiException &&
-          err.errorCode == 400 &&
-          err.errorTitle ==
-              "Funds are allocated to the ladders associated with the requested stock.") {
-        restApiErrorDialog(context,
-            error: HttpApiException(
-                errorCode: 400,
-                errorSuggestion:
-                    "Deallocate funds from the associated ladders to remove the stock.",
-                errorTitle: ""),
-            apiState: _apiStateProvider!);
-      } else {
-        restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
-      }
+      print(err);
+    } finally {
+      print("finally block of code");
     }
   }
 

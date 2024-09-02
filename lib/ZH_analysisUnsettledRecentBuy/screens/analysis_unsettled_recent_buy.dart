@@ -1,5 +1,3 @@
-import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -31,7 +29,6 @@ class _AnalysisUnsettledRecentBuyState
   AnalysisType? _selectedAnalysisType;
   String? _selectedStock;
   String? warningMessage = "";
-  ApiStateProvider? _apiStateProvider;
   List<SortToggleButton> unsettledBuyRecentTableTitle = [
     SortToggleButton(0, '#', true, true),
     SortToggleButton(1, 'Price', false, false),
@@ -43,7 +40,6 @@ class _AnalysisUnsettledRecentBuyState
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     getUnsettledBuysRecentData();
     // getSelectedStockList();
   }
@@ -236,7 +232,8 @@ class _AnalysisUnsettledRecentBuyState
                                                 vertical: 5, horizontal: 5),
                                             child: Text(
                                               amountToInrFormat(double.parse(
-                                                  tableData.price!)),
+                                                      tableData.price!)) ??
+                                                  "N/A",
                                               textAlign: TextAlign.center,
                                             )),
                                         Container(
@@ -254,8 +251,10 @@ class _AnalysisUnsettledRecentBuyState
                                                     0
                                                 ? Text(
                                                     amountToInrFormat(
-                                                        double.parse(
-                                                            tableData.gain!)),
+                                                            double.parse(
+                                                                tableData
+                                                                    .gain!)) ??
+                                                        "N/A",
                                                     textAlign: TextAlign.center,
                                                   )
                                                 : Text(
@@ -301,7 +300,8 @@ class _AnalysisUnsettledRecentBuyState
             children: [
               Text('Unsettled stocks cost'),
               Text(amountToInrFormat(
-                  double.parse(unsettledBuyRecent!.unsettledCash!))),
+                      double.parse(unsettledBuyRecent!.unsettledCash!)) ??
+                  "N/A"),
             ],
           ),
           SizedBox(
@@ -321,8 +321,9 @@ class _AnalysisUnsettledRecentBuyState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Average unsettled cost'),
-              Text(amountToInrFormat(
-                  double.parse(unsettledBuyRecent!.averageUnsettledCost!))),
+              Text(amountToInrFormat(double.parse(
+                      unsettledBuyRecent!.averageUnsettledCost!)) ??
+                  "N/A"),
             ],
           ),
           SizedBox(
@@ -332,8 +333,9 @@ class _AnalysisUnsettledRecentBuyState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Current price'),
-              Text(amountToInrFormat(
-                  double.parse(unsettledBuyRecent!.currentPrice ?? "0.0"))),
+              Text(amountToInrFormat(double.parse(
+                      unsettledBuyRecent!.currentPrice ?? "0.0")) ??
+                  "N/A"),
             ],
           ),
         ],
@@ -358,7 +360,7 @@ class _AnalysisUnsettledRecentBuyState
         warningMessage = "No records available";
       }
     }).catchError((err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print("error in getUnsetteledRecentBuy $err");
     });
   }
 

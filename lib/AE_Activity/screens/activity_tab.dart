@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-import '../../global/widgets/error_dialog.dart';
 import '../models/get_new_user_activity_response.dart';
 
 class ActivityTab extends StatefulWidget {
@@ -20,14 +19,12 @@ class _ActivityTabState extends State<ActivityTab> {
   // GetUserActivityResponse? getUserActivityResponse;
   GetNewUserActivityResponse? getUserNewActivityResponse;
   ActivityProvider? _activityProvider;
-  ApiStateProvider? _apiStateProvider;
   bool isError = false;
 
   @override
   void initState() {
     super.initState();
     _activityProvider = Provider.of(context, listen: false);
-    _apiStateProvider = Provider.of(context, listen: false);
     callInitialApi();
   }
 
@@ -35,12 +32,7 @@ class _ActivityTabState extends State<ActivityTab> {
     try {
       await _activityProvider!.fetchActivities();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: callInitialApi,
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     }
   }
 
@@ -834,8 +826,15 @@ class _ActivityTabState extends State<ActivityTab> {
   Widget build(BuildContext context) {
     return Consumer<ActivityProvider>(builder: (_, state, __) {
       return state.isLoading
-          ? Center(
-              child: const CircularProgressIndicator(),
+          ? FutureBuilder(
+              future: Future.delayed(Duration(seconds: 5)),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.done) {
+                  return Center(child: Text("N/A"));
+                } else {
+                  return Center(child: CircularProgressIndicator());
+                }
+              },
             )
           : state.activities!.data!.isEmpty
               ? Center(
