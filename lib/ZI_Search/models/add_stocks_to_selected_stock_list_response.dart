@@ -1,13 +1,14 @@
 import '../../global/models/api_request_response.dart';
 
-class AddUserStocksDraftResponse implements ApiRequestResponse {
+class AddStocksToSelectedStockListResponse implements ApiRequestResponse {
   bool? status;
   String? message;
   Success? success;
 
-  AddUserStocksDraftResponse({this.status, this.message, this.success});
+  AddStocksToSelectedStockListResponse(
+      {this.status, this.message, this.success});
   @override
-  AddUserStocksDraftResponse fromJson(Map<String, dynamic> json) {
+  AddStocksToSelectedStockListResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
     success = json['success'] != null
