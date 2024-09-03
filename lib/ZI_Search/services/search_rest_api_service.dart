@@ -41,7 +41,6 @@ class SearchRestApiService {
       var userId = await _getUserID;
       var url = Uri.parse("$baseUrl1_v2$userId/selected-stock/add");
       var payload = json.encode({
-        "reg_id": addStocksToSelectedStockListRequest.regId,
         "stockList": addStocksToSelectedStockListRequest.stockList,
       });
       var response = await http.post(
@@ -91,19 +90,19 @@ class SearchRestApiService {
     }
   }
 
-  Future<DeleteUserStocksDraftResponse?> deleteUserStocksDraftList(
-      DeleteUserStocksDraftRequest deleteUserStocksDraftRequest) async {
+  Future<DeleteStockFromSelectedStockListResponse?>
+      deleteStockFromSelectedStockList(
+          DeleteStockFromSelectedStockListRequest
+              deleteUserStocksDraftRequest) async {
     try {
       var accessToken = await _generateToken;
 
       var userId = await _getUserID;
       var url = Uri.parse("$baseUrl1_v2$userId/selected-stock/remove");
       var payload = json.encode({
-        "reg_id": deleteUserStocksDraftRequest.regId,
-        "stockList": deleteUserStocksDraftRequest.stockList,
-        "forceDelete": deleteUserStocksDraftRequest.forceDelete
+        "stock_id": deleteUserStocksDraftRequest.stockId,
       });
-      var response = await http.post(
+      var response = await http.delete(
         url,
         body: payload,
         headers: {
@@ -113,7 +112,7 @@ class SearchRestApiService {
       );
       if (httpStatusChecker(response)) {
         final apiResponse = json.decode(response.body);
-        return DeleteUserStocksDraftResponse().fromJson(apiResponse);
+        return DeleteStockFromSelectedStockListResponse().fromJson(apiResponse);
       } else {
         throw HttpApiException(errorCode: 404);
       }

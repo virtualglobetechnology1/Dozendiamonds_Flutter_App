@@ -1,14 +1,15 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
-class DeleteUserStocksDraftResponse implements ApiRequestResponse {
+class DeleteStockFromSelectedStockListResponse implements ApiRequestResponse {
   bool? status;
   String? message;
   Data? data;
 
-  DeleteUserStocksDraftResponse({this.status, this.message, this.data});
+  DeleteStockFromSelectedStockListResponse(
+      {this.status, this.message, this.data});
 
   @override
-  DeleteUserStocksDraftResponse fromJson(Map<String, dynamic> json) {
+  DeleteStockFromSelectedStockListResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
     data = json['data'] != null ? new Data().fromJson(json['data']) : null;

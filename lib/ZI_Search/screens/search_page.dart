@@ -411,13 +411,10 @@ class _SearchPageState extends State<SearchPage> {
 
   Future<void> updateSelectedStockList(int index) async {
     try {
-      final pref = await SharedPreferences.getInstance();
-
       if (await getHistoricalData(
           _socketProvider!.stockList[index].symSecurityId)) {
         await SearchRestApiService()
             .addStockToSelectedStockList(AddStocksToSelectedStockListRequest(
-          regId: pref.getInt("reg_id").toString(),
           stockList: [_socketProvider!.stockList[index].symId],
         ));
 
@@ -506,13 +503,13 @@ class _SearchPageState extends State<SearchPage> {
   Future<void> _deleteStockDraftList(
       int symId, String symSecurityId, int index) async {
     try {
-      final pref = await SharedPreferences.getInstance();
-      await SearchRestApiService()
-          .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
-        regId: pref.getInt("reg_id").toString(),
-        stockList: [_socketProvider!.stockList[index].symId],
-        forceDelete: false,
-      ));
+      // final pref = await SharedPreferences.getInstance();
+      await SearchRestApiService().deleteStockFromSelectedStockList(
+          DeleteStockFromSelectedStockListRequest(stockId: symId
+              // regId: pref.getInt("reg_id").toString(),
+              // stockList: [_socketProvider!.stockList[index].symId],
+              // forceDelete: false,
+              ));
       await getSelectedStockList();
       await searchingStocKByName(currentPage,
           query: textEditingController.text);
@@ -534,12 +531,13 @@ class _SearchPageState extends State<SearchPage> {
 
   Future<void> _removeSelectedStock(int symId, String symSecurityId) async {
     try {
-      final pref = await SharedPreferences.getInstance();
-      DeleteUserStocksDraftResponse? value = await SearchRestApiService()
-          .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
-        regId: pref.getInt("reg_id").toString(),
-        stockList: [symId],
-      ));
+      // final pref = await SharedPreferences.getInstance();
+      DeleteStockFromSelectedStockListResponse? value =
+          await SearchRestApiService().deleteStockFromSelectedStockList(
+              DeleteStockFromSelectedStockListRequest(stockId: symId
+                  // regId: pref.getInt("reg_id").toString(),
+                  // stockList: [symId],
+                  ));
       print("await functions is successfully executed");
 
       if (value!.status!) {
