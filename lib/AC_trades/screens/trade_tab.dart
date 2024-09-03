@@ -651,16 +651,7 @@ class _TradesTabState extends State<TradesTab> {
   Widget build(BuildContext context) {
     return Consumer<TradesProvider>(builder: (_, state, __) {
       return state.isLoading
-          ? FutureBuilder(
-              future: Future.delayed(Duration(seconds: 5)),
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.done) {
-                  return Center(child: Text("N/A"));
-                } else {
-                  return Center(child: CircularProgressIndicator());
-                }
-              },
-            )
+          ? Center(child: Text("N/A"))
           : state.trades!.data!.isEmpty
               ? Center(
                   child: Text(

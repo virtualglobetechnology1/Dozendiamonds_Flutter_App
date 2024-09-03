@@ -1,26 +1,20 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
-class DeleteUserStocksDraftRequest implements ApiRequestResponse {
-  String? regId;
-  List<int>? stockList;
-  bool? forceDelete;
+class DeleteStockFromSelectedStockListRequest implements ApiRequestResponse {
+  int? stockId;
 
-  DeleteUserStocksDraftRequest({this.regId, this.stockList, this.forceDelete});
+  DeleteStockFromSelectedStockListRequest({this.stockId});
 
   @override
-  DeleteUserStocksDraftRequest fromJson(Map<String, dynamic> json) {
-    regId = json['reg_id'];
-    stockList = json['stockList'].cast<int>();
-    forceDelete = json['forceDelete'];
+  DeleteStockFromSelectedStockListRequest fromJson(Map<String, dynamic> json) {
+    stockId = json['stock_id'];
     return this;
   }
 
   @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['reg_id'] = this.regId;
-    data['stockList'] = this.stockList;
-    data['forceDelete'] = this.forceDelete;
+    data['stock_id'] = this.stockId;
     return data;
   }
 }

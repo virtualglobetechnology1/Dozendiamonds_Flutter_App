@@ -1,5 +1,4 @@
 import '../../AC_trades/models/replicate_trade_request.dart';
-import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
 
 import '../services/trades_rest_api_service.dart';
@@ -206,14 +205,7 @@ class _ReplicateTradeReviewDialogState
                               "$stockName buy open order placed successfully at $tradeExecutionPrice for $tradeUnit units"),
                         ),
                       );
-                      Navigator.of(context).pushReplacement(MaterialPageRoute(
-                        builder: (context) => BottomNavigationbar(
-                          enableBackButton: false,
-                          enableMenuButton: true,
-                          bottomNavigatonIndex: 3,
-                          goToIndex: 2,
-                        ),
-                      ));
+                      // bottomNavigationBar
                     } else {
                       Navigator.pop(context);
                       ScaffoldMessenger.of(context)

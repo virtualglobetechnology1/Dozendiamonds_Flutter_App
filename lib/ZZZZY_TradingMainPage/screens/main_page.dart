@@ -5,6 +5,7 @@ import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
@@ -27,7 +28,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../../ZS_simulate/models/simulate_stock_request.dart';
-import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../AB_ladder/screens/ladder_tab.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
 import 'package:flutter_advanced_switch/flutter_advanced_switch.dart';
@@ -82,6 +82,8 @@ class _MainPageState extends State<MainPage>
 
   TextEditingController _multiplierController = TextEditingController();
   VoidCallback? _getLadderDataRequest;
+
+  late NavigationProvider navigationProvider;
 
   String dropdownvalue = 'Sort by Date';
   List<String> list = <String>[
@@ -352,15 +354,7 @@ class _MainPageState extends State<MainPage>
                                   Fluttertoast.showToast(msg: value.message!);
                                   _tradeMainProvider!
                                       .getActiveLadderTickers(context);
-                                  Navigator.of(context).pushReplacement(
-                                      MaterialPageRoute(builder: (context) {
-                                    return BottomNavigationbar(
-                                      enableBackButton: false,
-                                      enableMenuButton: true,
-                                      bottomNavigatonIndex: 2,
-                                      goToIndex: _tabController.index,
-                                    );
-                                  }));
+                                  // bottom navigation bar navigator.push
                                 });
                               }
                             : () {
@@ -371,15 +365,7 @@ class _MainPageState extends State<MainPage>
                                   Fluttertoast.showToast(msg: value!.message!);
                                   _tradeMainProvider!
                                       .getActiveLadderTickers(context);
-                                  Navigator.of(context).pushReplacement(
-                                      MaterialPageRoute(builder: (context) {
-                                    return BottomNavigationbar(
-                                      enableBackButton: false,
-                                      enableMenuButton: true,
-                                      bottomNavigatonIndex: 2,
-                                      goToIndex: _tabController.index,
-                                    );
-                                  }));
+                                  // bottom navigation bar navigator.push
                                 });
                               },
                         child: const Text(
@@ -1075,7 +1061,7 @@ class _MainPageState extends State<MainPage>
                 backgroundColor: const Color(0xff2596be),
                 elevation: 20,
                 onPressed: () {
-                  widget.updateIndex!(1);
+                  navigationProvider.selectedIndex = 1;
                 },
               )
             : null);

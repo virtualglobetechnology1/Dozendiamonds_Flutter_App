@@ -1,7 +1,6 @@
 import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/widgets/responsive_widget.dart';
-import 'package:provider/provider.dart';
 
 import '../../ZG_signupEmail/services/signup_email_rest_api_service.dart';
 import '../../login/models/login_user_request.dart';

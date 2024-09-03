@@ -4,6 +4,7 @@ import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/Splash_Screen/Screen/splashScreen.dart';
@@ -98,6 +99,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: TradeMainProvider()),
         ChangeNotifierProvider.value(value: FundsProvider()),
         ChangeNotifierProvider.value(value: DateTimeProvider()),
+        ChangeNotifierProvider.value(value: NavigationProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

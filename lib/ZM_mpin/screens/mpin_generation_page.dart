@@ -1,4 +1,3 @@
-import 'package:provider/provider.dart';
 
 import '../../ZM_mpin/models/get_mpin_request.dart';
 import '../../ZM_mpin/screens/mpin_validator_page.dart';

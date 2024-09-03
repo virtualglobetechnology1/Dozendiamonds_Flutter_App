@@ -54,13 +54,13 @@ class _SelectedStockWarningDialogState
 
 //deleteLaddersAndStock
   Future<void> _deleteLaddersAndStock() async {
-    final pref = await SharedPreferences.getInstance();
-
     await SearchRestApiService()
-        .deleteUserStocksDraftList(DeleteUserStocksDraftRequest(
-          forceDelete: true,
-          regId: pref.getInt("reg_id").toString(),
-          stockList: [widget.symId!],
+        .deleteStockFromSelectedStockList(
+            DeleteStockFromSelectedStockListRequest(
+          stockId: widget.symId,
+          // forceDelete: true,
+          // regId: pref.getInt("reg_id").toString(),
+          // stockList: [widget.symId!],
         ))
         .then((value) => {
               print("deleteLaddersAndStock message ${value!.message}"),

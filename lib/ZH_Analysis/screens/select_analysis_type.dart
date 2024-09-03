@@ -373,59 +373,59 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   }
 
   Widget stockListDropdown() {
-    return _stockListApiCall
-        ? stockListDropdownButton()
-        : Container(
-            child: CircularProgressIndicator(),
-            margin: EdgeInsets.symmetric(horizontal: 25, vertical: 10),
-          );
+    return stockListDropdownButton(_stockListApiCall);
   }
 
-  Widget stockListDropdownButton() {
+  Widget stockListDropdownButton(bool stocksPresent) {
     return Consumer<ThemeProvider>(builder: (context, value, child) {
       return Container(
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: value.defaultTheme ? Colors.black : Colors.white,
+          ),
+          borderRadius: BorderRadius.circular(5),
+        ),
+        padding: EdgeInsets.symmetric(horizontal: 10),
+        height: 45,
+        margin: EdgeInsets.symmetric(horizontal: 25, vertical: 10),
         child: DropdownButtonHideUnderline(
           child: DropdownButton<String>(
             padding: EdgeInsets.zero,
             iconSize:
                 _stockListApiCall && selectedStockList.isEmpty ? 0.0 : 24.0,
             hint: Text(
-              _selectedStockDropdownPlaceholder!,
+              !stocksPresent
+                  ? "Select Ticker"
+                  : _selectedStockDropdownPlaceholder ?? '',
               style: TextStyle(color: Colors.white),
             ),
-            value: _selectedStock,
+            value: !stocksPresent ? null : _selectedStock,
             onChanged: (value) {
-              _selectedStock = value;
-              if (value == "Tickers") {
-                warningMessage = "Please select ticker for analysis and Date";
-              } else if (_dateTimeState!.startDateTimeController.text == '' ||
-                  _dateTimeState!.endDateTimeController.text == '') {
-                warningMessage = "please select analysis type and Date";
+              if (!stocksPresent) {
               } else {
-                warningMessage = "Please select analysis type";
+                _selectedStock = value;
+                if (value == "Tickers") {
+                  warningMessage = "Please select ticker for analysis and Date";
+                } else if (_dateTimeState?.startDateTimeController.text == '' ||
+                    _dateTimeState?.endDateTimeController.text == '') {
+                  warningMessage = "Please select analysis type and Date";
+                } else {
+                  warningMessage = "Please select analysis type";
+                }
+                _updateState();
               }
-              _updateState();
             },
             dropdownColor: value.defaultTheme ? Colors.white : Colors.black,
             items: selectedStockList
                 .map(
                   (String? stock) => DropdownMenuItem<String>(
-                    child: Text(
-                      stock!,
-                    ),
+                    child: Text(stock!),
                     value: stock,
                   ),
                 )
                 .toList(),
           ),
         ),
-        decoration: BoxDecoration(
-            border: Border.all(
-                color: value.defaultTheme ? Colors.black : Colors.white),
-            borderRadius: BorderRadius.circular(5)),
-        padding: EdgeInsets.symmetric(horizontal: 10),
-        height: 45,
-        margin: EdgeInsets.symmetric(horizontal: 25, vertical: 10),
       );
     });
   }
