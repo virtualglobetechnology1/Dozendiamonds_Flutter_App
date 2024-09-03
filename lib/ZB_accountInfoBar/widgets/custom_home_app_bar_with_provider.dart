@@ -329,12 +329,12 @@ class _CustomHomeAppBarWithProviderState
                     false),
                 _rowElement(
                     "Trades",
-                    getUserAccountDetails?.data?.usrAccuntTrade.toString() ??
+                    getUserAccountDetails?.data?.accountUnsettledTradesCount.toString() ??
                         "0",
                     false),
                 _rowElement(
                     "Orders",
-                    getUserAccountDetails?.data?.usrAccuntOrders.toString() ??
+                    getUserAccountDetails?.data?.accountOpenOrdersCount.toString() ??
                         "0",
                     false),
               ],
