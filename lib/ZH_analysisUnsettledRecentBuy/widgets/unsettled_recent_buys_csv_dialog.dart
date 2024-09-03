@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZH_analysisUnsettledClosestBuy/models/unsettled_closest_buy_csv_request.dart';
@@ -19,12 +18,10 @@ class UnsettledRecentBuysCsvDialog extends StatefulWidget {
 
 class _UnsettledRecenttBuysCsvDialogState
     extends State<UnsettledRecentBuysCsvDialog> {
-  ApiStateProvider? _apiStateProvider;
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
   }
 
   @override
@@ -66,8 +63,8 @@ class _UnsettledRecenttBuysCsvDialogState
                       .then((value) {
                     Fluttertoast.showToast(msg: value.msg!);
                   }).catchError((err) {
-                    restApiErrorDialog(context,
-                        error: err, apiState: _apiStateProvider!);
+                    print(
+                        "error in the build widget of the unsettledRecentBuysCsvDialog $err");
                   });
                 },
                 child: Text('OK', style: TextStyle(fontSize: 18)),

@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -31,7 +30,6 @@ class _AnalysisSettledClosestTradeState
   AnalysisType? _selectedAnalysisType;
   String? _selectedStock;
   String? warningMessage = "";
-  ApiStateProvider? _apiStateProvider;
 
   List<SortToggleButton> settledTradeTableTitle = [
     SortToggleButton(0, 'Purchase pr', true, true),
@@ -45,7 +43,6 @@ class _AnalysisSettledClosestTradeState
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     getSettledClosestTradeData();
     // getSelectedStockList();
   }
@@ -158,15 +155,17 @@ class _AnalysisSettledClosestTradeState
                                           vertical: 5, horizontal: 5),
                                       child: Text(
                                         amountToInrFormat(double.parse(
-                                            tableData.purchasePrice!)),
+                                                tableData.purchasePrice!)) ??
+                                            "N/A",
                                         textAlign: TextAlign.center,
                                       )),
                                   Container(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
                                       child: Text(
-                                        amountToInrFormat(
-                                            double.parse(tableData.salePrice!)),
+                                        amountToInrFormat(double.parse(
+                                                tableData.salePrice!)) ??
+                                            "N/A",
                                         textAlign: TextAlign.center,
                                       )),
                                   Container(
@@ -183,7 +182,8 @@ class _AnalysisSettledClosestTradeState
                                               0
                                           ? Text(
                                               amountToInrFormat(double.parse(
-                                                  tableData.profit!)),
+                                                      tableData.profit!)) ??
+                                                  "N/A",
                                               textAlign: TextAlign.center,
                                             )
                                           : Text(
@@ -314,7 +314,7 @@ class _AnalysisSettledClosestTradeState
       }
       _updateState();
     }).catchError((err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print("getSettledClosestTradeData error as $err");
     });
   }
 

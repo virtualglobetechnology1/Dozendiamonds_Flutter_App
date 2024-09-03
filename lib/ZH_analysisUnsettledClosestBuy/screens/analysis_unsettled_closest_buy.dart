@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -31,7 +30,6 @@ class _AnalysisUnsettledClosestBuyState
   unsettledBuyModel.AnalyticsUnsettledClosestBuyTableResponse? unsettledBuy;
   String? _selectedStock;
   String? warningMessage = "";
-  ApiStateProvider? _apiStateProvider;
 
   List<SortToggleButton> unsettledBuyTableTitle = [
     SortToggleButton(0, '#', true, true),
@@ -45,7 +43,6 @@ class _AnalysisUnsettledClosestBuyState
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     getUnsettledBuysData();
     // getSelectedStockList();
   }
@@ -63,7 +60,7 @@ class _AnalysisUnsettledClosestBuyState
         warningMessage = "No records available";
       }
     }).catchError((err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print("Error from the getUnsettledBuyData $err");
     });
   }
 
@@ -249,8 +246,9 @@ class _AnalysisUnsettledClosestBuyState
                                         padding: EdgeInsets.symmetric(
                                             vertical: 5, horizontal: 5),
                                         child: Text(
-                                          amountToInrFormat(
-                                              double.parse(tableData.price!)),
+                                          amountToInrFormat(double.parse(
+                                                  tableData.price!)) ??
+                                              "N/A",
                                           textAlign: TextAlign.center,
                                         )),
                                     Container(
@@ -266,11 +264,14 @@ class _AnalysisUnsettledClosestBuyState
                                         child: double.parse(tableData.gain!) > 0
                                             ? Text(
                                                 amountToInrFormat(double.parse(
-                                                    tableData.gain!)),
+                                                        tableData.gain!)) ??
+                                                    "N/A",
                                                 textAlign: TextAlign.center,
                                               )
                                             : Text(
-                                                "{ ${amountToInrFormat(double.parse(tableData.gain!))} }",
+                                                amountToInrFormat(double.parse(
+                                                        tableData.gain!)) ??
+                                                    "N/A",
                                                 textAlign: TextAlign.center,
                                                 style: TextStyle(
                                                     color: Colors.orange),
@@ -317,7 +318,8 @@ class _AnalysisUnsettledClosestBuyState
             children: [
               Text('Unsettled stocks cost'),
               Text(amountToInrFormat(
-                  double.parse(unsettledBuy!.unsettledCash!))),
+                      double.parse(unsettledBuy!.unsettledCash!)) ??
+                  "N/A"),
             ],
           ),
           SizedBox(
@@ -338,7 +340,8 @@ class _AnalysisUnsettledClosestBuyState
             children: [
               Text('Average unsettled cost'),
               Text(amountToInrFormat(
-                  double.parse(unsettledBuy!.averageUnsettledCost!))),
+                      double.parse(unsettledBuy!.averageUnsettledCost!)) ??
+                  "N/A"),
             ],
           ),
           SizedBox(
@@ -349,7 +352,8 @@ class _AnalysisUnsettledClosestBuyState
             children: [
               Text('Current price '),
               Text(amountToInrFormat(
-                  double.parse(unsettledBuy!.currentPrice ?? "0.0"))),
+                      double.parse(unsettledBuy!.currentPrice ?? "0.0")) ??
+                  "N/A"),
             ],
           ),
         ],

@@ -14,7 +14,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import '../../global/services/num_formatting.dart';
 import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
-import '../../global/widgets/error_dialog.dart';
 import '../services/trades_rest_api_service.dart';
 
 class TradesTab extends StatefulWidget {
@@ -36,7 +35,6 @@ class _TradesTabState extends State<TradesTab> {
   final _tradeUnitController = TextEditingController();
 
   TradeMainProvider? _tradeMainProvider;
-  ApiStateProvider? _apiStateProvider;
   ScrollController _scrollController = ScrollController();
 
   @override
@@ -44,7 +42,6 @@ class _TradesTabState extends State<TradesTab> {
     super.initState();
     _tradesProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
-    _apiStateProvider = Provider.of(context, listen: false);
     callInitialApi();
   }
 
@@ -57,12 +54,7 @@ class _TradesTabState extends State<TradesTab> {
     try {
       await _tradesProvider!.fetchTrades();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     }
   }
 
@@ -659,8 +651,15 @@ class _TradesTabState extends State<TradesTab> {
   Widget build(BuildContext context) {
     return Consumer<TradesProvider>(builder: (_, state, __) {
       return state.isLoading
-          ? Center(
-              child: const CircularProgressIndicator(),
+          ? FutureBuilder(
+              future: Future.delayed(Duration(seconds: 5)),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.done) {
+                  return Center(child: Text("N/A"));
+                } else {
+                  return Center(child: CircularProgressIndicator());
+                }
+              },
             )
           : state.trades!.data!.isEmpty
               ? Center(

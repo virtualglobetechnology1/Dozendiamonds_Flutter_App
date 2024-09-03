@@ -35,7 +35,10 @@ String amountStringSplittedFormatted(String? input) {
   return formattedString;
 }
 
-String amountToInrFormat(double amount) {
+String? amountToInrFormat(double? amount) {
+  if (amount == null) {
+    return null;
+  }
   return NumberFormat.currency(locale: 'en_IN', symbol: "₹").format(amount);
 }
 

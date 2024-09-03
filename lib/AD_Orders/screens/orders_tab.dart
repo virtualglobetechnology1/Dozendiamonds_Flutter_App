@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../global/services/num_formatting.dart';
-import '../../global/widgets/error_dialog.dart';
 import '../models/close_order_request.dart';
 import '../services/orders_rest_api_service.dart';
 
@@ -26,7 +25,6 @@ class _OrdersTabState extends State<OrdersTab> {
   bool isError = false;
   GetAllStockOrderListResponse? getAllStockOrderListResponse;
   OrderProvider? _orderProvider;
-  ApiStateProvider? _apiStateProvider;
 
   TradeMainProvider? _tradeMainProvider;
   @override
@@ -35,14 +33,12 @@ class _OrdersTabState extends State<OrdersTab> {
 
     _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
     _orderProvider = Provider.of<OrderProvider>(context, listen: false);
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     callInitialApi();
   }
 
   void closeOrder(
       CloseOrderRequest closeOrderReq, String stockName, String orderType) {
     OrdersRestApiService().closeOrder(closeOrderReq).then((res) {
-      ApiStateProvider().resetApiRetry();
       if (res.status!) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -54,12 +50,7 @@ class _OrdersTabState extends State<OrdersTab> {
       _orderProvider!.fetchOrders();
     }).catchError((err) {
       Navigator.pop(context);
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: () => closeOrder(closeOrderReq, stockName, orderType),
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     });
   }
 
@@ -67,12 +58,7 @@ class _OrdersTabState extends State<OrdersTab> {
     try {
       await _orderProvider!.fetchOrders();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        errorAction: ErrorAction.closeDialog,
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     }
   }
 
@@ -511,8 +497,15 @@ class _OrdersTabState extends State<OrdersTab> {
   Widget build(BuildContext context) {
     return Consumer<OrderProvider>(builder: (_, state, __) {
       return state.isLoading
-          ? Center(
-              child: const CircularProgressIndicator(),
+          ? FutureBuilder(
+              future: Future.delayed(Duration(seconds: 5)),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.done) {
+                  return Center(child: Text("N/A"));
+                } else {
+                  return Center(child: CircularProgressIndicator());
+                }
+              },
             )
           : state.orders!.data!.isEmpty
               ? Center(

@@ -14,7 +14,6 @@ import '../../AB_ladder/widgets/edit_recommended_dialog1.dart';
 import '../../DD_Navigation/widgets/bottom_nav_bar.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/services/num_formatting.dart';
-import '../../global/widgets/error_dialog.dart';
 import '../stateManagement/create_ladder_provider.dart';
 
 class CreateLadder4 extends StatefulWidget {
@@ -33,7 +32,6 @@ class _CreateLadder4State extends State<CreateLadder4> {
   CreateLadderProvider? _stateProvider;
   ThemeProvider? _themeProvider;
   TradeMainProvider? _tradeMainProvider;
-  ApiStateProvider? _apiStateProvider;
   LadderProvider? _ladderProvider;
   ActivityProvider? _activityProvider;
   bool _isBtnClicked = false;
@@ -44,7 +42,6 @@ class _CreateLadder4State extends State<CreateLadder4> {
     super.initState();
     _stateProvider = Provider.of(context, listen: false);
     _themeProvider = Provider.of(context, listen: false);
-    _apiStateProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
     _ladderProvider = Provider.of(context, listen: false);
     _activityProvider = Provider.of(context, listen: false);
@@ -687,12 +684,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 }
               }
             }).catchError((err) {
-              restApiErrorDialog(
-                context,
-                error: err,
-                errorAction: ErrorAction.closeDialog,
-                apiState: _apiStateProvider!,
-              );
+              print(err);
             });
           }
         },

@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZH_analysisAlpha/models/actual_vs_computed_alpha_csv_request.dart';
@@ -18,13 +17,10 @@ class ActualVsComputedAlphaCsvDialog extends StatefulWidget {
 
 class _ActualVsComputedAlphaCsvDialogState
     extends State<ActualVsComputedAlphaCsvDialog> {
-  ApiStateProvider? _apiStateProvider;
-
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
   }
 
   @override
@@ -65,8 +61,7 @@ class _ActualVsComputedAlphaCsvDialogState
                       .then((value) {
                     Fluttertoast.showToast(msg: value!.msg!);
                   }).catchError((err) {
-                    restApiErrorDialog(context,
-                        error: err, apiState: _apiStateProvider!);
+                    print(err);
                   });
                 },
                 child: Text('OK', style: TextStyle(fontSize: 18)),

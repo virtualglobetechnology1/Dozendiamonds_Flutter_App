@@ -5,7 +5,6 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
 
 import '../../global/functions/helper.dart';
-import '../../global/widgets/error_dialog.dart';
 
 import '../../login/models/reset_password_link_request.dart';
 import '../services/login_rest_api_service.dart';
@@ -21,7 +20,6 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
   final otpController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
-  ApiStateProvider? _apiStateProvider;
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
 
   bool _isObscure = true;
@@ -29,7 +27,6 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   @override
@@ -49,15 +46,13 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
         confirmPassword: confirmPasswordController.text,
         otp: otpController.text,
       ));
-      ApiStateProvider().resetApiRetry();
 
       Navigator.of(context).pop();
       Navigator.of(context).pop();
       Navigator.of(context).pop();
       await showCustomAlertDialogFromHelper(context, result?.message ?? "");
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context,
-          error: err, action: resetPassword, apiState: _apiStateProvider!);
+      print(err.errorTitle);
     }
   }
 

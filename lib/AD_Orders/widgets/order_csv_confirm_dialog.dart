@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
-import '../../global/widgets/error_dialog.dart';
 import '../services/orders_rest_api_service.dart';
 
 class OrderCsvConfirmDialog extends StatefulWidget {
@@ -13,12 +12,9 @@ class OrderCsvConfirmDialog extends StatefulWidget {
 }
 
 class _OrderCsvConfirmDialogState extends State<OrderCsvConfirmDialog> {
-  ApiStateProvider? _apiStateProvider;
-
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   void sendOrderDownloadCsvEmail() {
@@ -27,12 +23,7 @@ class _OrderCsvConfirmDialogState extends State<OrderCsvConfirmDialog> {
       Fluttertoast.showToast(msg: value!.message!);
     }).catchError((err) {
       Navigator.pop(context);
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: sendOrderDownloadCsvEmail,
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     });
   }
 

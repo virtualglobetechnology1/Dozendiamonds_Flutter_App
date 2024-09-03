@@ -1,5 +1,4 @@
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -43,7 +42,6 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
   ];
   final formatter = NumberFormat.compact(locale: "en_US", explicitSign: false);
   bool _graphDataAvailable = false;
-  ApiStateProvider? _apiStateProvider;
 
   @override
   void initState() {
@@ -51,7 +49,6 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
     _selectedTimePeriod = timePeriodOptions[timePeriodOptions.length - 1];
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     getProfitVsPriceGraphData();
     // getSelectedStockList();
   }
@@ -277,7 +274,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
         _graphDataAvailable = selectedGraphData.length > 0;
       }
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print("getProfitVsPriceGraphData function $err");
     }
 
     _updateState();

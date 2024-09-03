@@ -11,6 +11,7 @@ import '../models/get_account_details_response.dart';
 class AccountInfoBarRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl1_v2 = ApiConstant.baseUrl1_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -23,7 +24,7 @@ class AccountInfoBarRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/account");
+      var url = Uri.parse("$baseUrl1_v2$userId/account-cash-details/fetch");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,

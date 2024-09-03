@@ -9,8 +9,8 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 
-import '../models/add_user_stocks_draft_Response.dart';
-import '../models/add_user_stocks_draft_request.dart';
+import '../models/add_stocks_to_selected_stock_list_response.dart';
+import '../models/add_stocks_to_selected_stock_list_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
 import '../models/delete_user_stocks_draft_response.dart';
 import '../models/get_searching_stocks_by_name_request.dart';
@@ -18,12 +18,13 @@ import '../models/get_searching_stocks_by_name_response.dart';
 import '../models/get_sector_wise_stock_list_response.dart';
 import '../models/get_stock_name_list_request.dart';
 import '../models/get_stock_name_list_response.dart';
-import '../models/get_user_stock_draft_request.dart';
-import '../models/get_user_stock_draft_response.dart';
+import '../models/selected_stock_list_request.dart';
+import '../models/selected_stock_list_respone.dart';
 
 class SearchRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl1_v2 = ApiConstant.baseUrl1_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -31,15 +32,17 @@ class SearchRestApiService {
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<AddUserStocksDraftResponse?> addUserStocksDraftList(
-      AddUserStocksDraftRequest addUserStocksDraftRequest) async {
+  Future<AddStocksToSelectedStockListResponse?> addStockToSelectedStockList(
+      AddStocksToSelectedStockListRequest
+          addStocksToSelectedStockListRequest) async {
     try {
       var accessToken = await _generateToken;
 
-      var url = Uri.parse("${baseUrl}addUserStocksDraft/");
+      var userId = await _getUserID;
+      var url = Uri.parse("$baseUrl1_v2$userId/selected-stock/add");
       var payload = json.encode({
-        "reg_id": addUserStocksDraftRequest.regId,
-        "stockList": addUserStocksDraftRequest.stockList,
+        "reg_id": addStocksToSelectedStockListRequest.regId,
+        "stockList": addStocksToSelectedStockListRequest.stockList,
       });
       var response = await http.post(
         url,
@@ -51,7 +54,7 @@ class SearchRestApiService {
       );
       if (httpStatusChecker(response)) {
         final apiResponse = json.decode(response.body);
-        return AddUserStocksDraftResponse().fromJson(apiResponse);
+        return AddStocksToSelectedStockListResponse().fromJson(apiResponse);
       } else {
         throw HttpApiException(errorCode: 404);
       }
@@ -60,13 +63,14 @@ class SearchRestApiService {
     }
   }
 
-  Future<GetUserStockDraftResponse?> getUserStocksDraftList(
-      GetUserStockDraftRequest getUserStockDraftRequest) async {
+  Future<SelectedStockListResponse?> getSelectedStockList(
+      SelectedStockListRequest selectedStockListRequest) async {
     try {
       var accessToken = await _generateToken;
 
-      var url = Uri.parse("${baseUrl}getUserStocksDraft/");
-      var payload = json.encode({"reg_id": getUserStockDraftRequest.regId});
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl1_v2$userId/selected-stock/fetch/");
+      var payload = json.encode({"reg_id": selectedStockListRequest.regId});
       var response = await http.post(
         url,
         body: payload,
@@ -78,7 +82,7 @@ class SearchRestApiService {
       if (httpStatusChecker(response)) {
         dynamic apiResponse = json.decode(response.body);
 
-        return GetUserStockDraftResponse.fromJson(apiResponse);
+        return SelectedStockListResponse.fromJson(apiResponse);
       } else {
         throw HttpApiException(errorCode: 404);
       }
@@ -92,7 +96,8 @@ class SearchRestApiService {
     try {
       var accessToken = await _generateToken;
 
-      var url = Uri.parse("${baseUrl}deleteUserStocksDraft/");
+      var userId = await _getUserID;
+      var url = Uri.parse("$baseUrl1_v2$userId/selected-stock/remove");
       var payload = json.encode({
         "reg_id": deleteUserStocksDraftRequest.regId,
         "stockList": deleteUserStocksDraftRequest.stockList,

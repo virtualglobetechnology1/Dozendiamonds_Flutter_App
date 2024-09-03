@@ -16,7 +16,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../global/functions/helper.dart';
-import '../../global/widgets/error_dialog.dart';
 import '../../settings/screens/settings_page.dart';
 import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 
@@ -39,7 +38,6 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   TradeMainProvider? _tradeMainProvider;
   FundsProvider? _fundsProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
-  ApiStateProvider? _apiStateProvider;
   void _updateState() {
     if (mounted) {
       setState(() {});
@@ -49,7 +47,6 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
     _ladderProvider = Provider.of(context, listen: false);
     _orderProvider = Provider.of(context, listen: false);
@@ -528,7 +525,6 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   void resetSimulationAccountRequest() async {
     try {
       await DrawerRestApiService().resetCompleteSimulation();
-      await _fundsProvider!.getAccountDetail();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
       await _customHomeAppBarProvider!.getAppPackageInfo();
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
@@ -541,10 +537,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
       await _activityProvider!.fetchActivities();
       Scaffold.of(context).closeDrawer();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context,
-          error: err,
-          action: resetSimulationAccountRequest,
-          apiState: _apiStateProvider!);
+      print(err.errorTitle);
     }
   }
 }

@@ -7,7 +7,6 @@ import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
@@ -49,13 +48,11 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
   TradeMainProvider? _tradeMainProvider;
   final textEditingController = TextEditingController();
 
-  ApiStateProvider? _apiStateProvider;
   bool _isObscure = true;
 
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
     _ladderProvider = Provider.of(context, listen: false);
     _orderProvider = Provider.of(context, listen: false);
@@ -82,7 +79,6 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
 
   Future<void> callInitialApi() async {
     try {
-      await _fundsProvider!.getAccountDetail();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
       await _customHomeAppBarProvider!.getAppPackageInfo();
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
@@ -94,7 +90,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
       await _positionProvider!.fetchPositions();
       await _activityProvider!.fetchActivities();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err.errorTitle);
     }
   }
 
@@ -124,7 +120,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
     }).catchError((err) {
       textEditingController.clear();
       Navigator.pop(context);
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print(err);
     });
   }
 

@@ -1,12 +1,12 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
-class GetUserAccountDetailsResponse implements ApiRequestResponse {
+class GetUserAccountDetailsResponse extends ApiRequestResponse {
   bool? status;
   String? message;
   Data? data;
 
   GetUserAccountDetailsResponse({this.status, this.message, this.data});
-  @override
+
   GetUserAccountDetailsResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
@@ -14,7 +14,6 @@ class GetUserAccountDetailsResponse implements ApiRequestResponse {
     return this;
   }
 
-  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['status'] = this.status;
@@ -26,7 +25,7 @@ class GetUserAccountDetailsResponse implements ApiRequestResponse {
   }
 }
 
-class Data implements ApiRequestResponse {
+class Data extends ApiRequestResponse {
   int? accountId;
   String? accountRealizedProfit;
   int? accountUnsettledTradesCount;
@@ -51,7 +50,7 @@ class Data implements ApiRequestResponse {
       this.createdAt,
       this.updatedAt,
       this.accountFundsInPlay});
-  @override
+
   Data fromJson(Map<String, dynamic> json) {
     accountId = json['account_id'];
     accountRealizedProfit = json['account_realized_profit'];
@@ -66,7 +65,7 @@ class Data implements ApiRequestResponse {
     accountFundsInPlay = json['account_funds_in_play'];
     return this;
   }
-@override
+
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['account_id'] = this.accountId;

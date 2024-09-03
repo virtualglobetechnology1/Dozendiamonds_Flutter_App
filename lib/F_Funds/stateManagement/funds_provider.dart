@@ -1,88 +1,90 @@
-import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/F_Funds/models/account_detail_response.dart';
+import 'package:dozen_diamond/F_Funds/models/get_user_account_details_respone_addFunds.dart';
 import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';
-import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/F_Funds/services/funds_rest_api_service.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../AB_Ladder/models/ladder_list_model.dart';
-import '../../global/functions/helper.dart';
-import '../services/funds_rest_api_service.dart';
+import '../models/get_ladder_response.dart';
 
 class FundsProvider extends ChangeNotifier {
+  List<LadderListModel> _stockLadders = [];
+  GetUserAccountDetailsResponse? _getUserAccountDetails;
   bool _isLoading = true;
-  AccountDetailResponse? _accountDetails;
-  PortfolioCasDetails _portfolioCashDetails = PortfolioCasDetails();
+  List<bool> _ladderExpansionControllers = [];
+  AccountDetailResponse _accountDetails = AccountDetailResponse();
+  PortfolioCashDetails _portfolioCashDetails = PortfolioCashDetails();
 
-  PortfolioCasDetails get portfolioCasDetails => _portfolioCashDetails;
+  PortfolioCashDetails get portfolioCashDetails => _portfolioCashDetails;
 
-  set updatePortfolioCashDetails(PortfolioCasDetails newValues) {
+  List<LadderListModel> get stockLadders => _stockLadders;
+
+  GetUserAccountDetailsResponse? get getUserAccountDetails =>
+      _getUserAccountDetails;
+
+  set updatePortfolioCashDetails(PortfolioCashDetails newValues) {
     _portfolioCashDetails = newValues;
     notifyListeners();
   }
 
-  PortfolioCasDetails calculatePortfolioCashDetails(
-      LadderProvider ladderProvider,
-      CustomHomeAppBarProvider customHomeAppBarProvider) {
+  set initializeExpansionTileControllers(int i) {
+    _ladderExpansionControllers.clear();
+    for (int j = 0; j < i; j++) {
+      _ladderExpansionControllers.add(true);
+    }
+  }
+
+  void calculatePortfolioCashDetails(List<LadderListModel> _stockLadders,
+      GetUserAccountDetailsResponse _getUserAccountDetails) {
     double cashLeftInActiveLadders = 0.0;
     double unallocatedCashLeftForTrading = double.tryParse(
-            customHomeAppBarProvider
-                    .getUserAccountDetails!.data!.userAccntDeposite ??
-                "0.0") ??
+            _getUserAccountDetails!.data!.accountCashDeposite ?? "0.0") ??
         0.0;
     double extraCashLeft = 0;
     double totalCashNeededByActiveLadders = 0.0;
     double totalCashGain = 0.0;
 
-    for (int i = 0; i < ladderProvider.stockLadders.length; i++) {
-      for (int j = 0; j < ladderProvider.stockLadders[i].ladders.length; j++) {
-        if (ladderProvider.stockLadders[i].ladders[j].status ==
-            FilterOption.active) {
-          double tempStepSize =
-              (ladderProvider.stockLadders[i].ladders[j].targetPrice -
-                      ladderProvider
-                          .stockLadders[i].ladders[j].initialPurchasePrice) /
-                  ladderProvider.stockLadders[i].ladders[j]
-                      .numberOfStepAboveInitialPurchase;
+    for (int i = 0; i < _stockLadders.length; i++) {
+      for (int j = 0; j < _stockLadders[i].ladders.length; j++) {
+        if (_stockLadders[i].ladders[j].status == FilterOption.active) {
+          double tempStepSize = (_stockLadders[i].ladders[j].targetPrice -
+                  _stockLadders[i].ladders[j].initialPurchasePrice) /
+              _stockLadders[i].ladders[j].numberOfStepAboveInitialPurchase;
           double lastTradePrice = 0.0;
-          lastTradePrice =
-              ladderProvider.stockLadders[i].ladders[j].ladLastStepPrice != null
-                  ? ladderProvider.stockLadders[i].ladders[j].ladLastStepPrice!
-                  : ladderProvider
-                      .stockLadders[i].ladders[j].initialPurchasePrice;
+          lastTradePrice = _stockLadders[i].ladders[j].ladLastStepPrice != null
+              ? _stockLadders[i].ladders[j].ladLastStepPrice!
+              : _stockLadders[i].ladders[j].initialPurchasePrice;
 
           double cashNeeded = 0.0;
           double averagePurchasePrice = lastTradePrice / 2;
           double numberOfStepsTillMinimumPriceFromCurrentPrice =
               (lastTradePrice / tempStepSize);
           cashNeeded = numberOfStepsTillMinimumPriceFromCurrentPrice *
-              ladderProvider.stockLadders[i].ladders[j].defaultBuySellQty *
+              _stockLadders[i].ladders[j].defaultBuySellQty *
               averagePurchasePrice;
-          if (ladderProvider.stockLadders[i].ladders[j].ladCurrentQuantiy ==
-              0) {
-            cashNeeded += ladderProvider.stockLadders[i].ladders[j].iBq *
-                ladderProvider.stockLadders[i].ladders[j].initialPurchasePrice;
+          if (_stockLadders[i].ladders[j].ladCurrentQuantiy == 0) {
+            cashNeeded += _stockLadders[i].ladders[j].iBq *
+                _stockLadders[i].ladders[j].initialPurchasePrice;
           }
           totalCashNeededByActiveLadders += cashNeeded;
-          double cashLeft = ladderProvider
-                  .stockLadders[i].ladders[j].ladMaxPurchaseCashGain +
+          double cashLeft = _stockLadders[i].ladders[j].ladMaxPurchaseCashGain +
               (double.tryParse(
-                      ladderProvider.stockLadders[i].ladders[j].ladCashGain ??
-                          "0.0") ??
+                      _stockLadders[i].ladders[j].ladCashGain ?? "0.0") ??
                   0.0);
           extraCashLeft += cashLeft - cashNeeded;
           totalCashGain += double.tryParse(
-                  ladderProvider.stockLadders[i].ladders[j].ladCashGain ??
-                      "0.0") ??
+                  _stockLadders[i].ladders[j].ladCashGain ?? "0.0") ??
               0.0;
           print("paneer ${totalCashGain}");
           unallocatedCashLeftForTrading -=
-              ladderProvider.stockLadders[i].ladders[j].ladMaxPurchaseCashGain;
+              _stockLadders[i].ladders[j].ladMaxPurchaseCashGain;
           cashLeftInActiveLadders += cashLeft;
         }
       }
     }
-    return PortfolioCasDetails(
+    updatePortfolioCashDetails = PortfolioCashDetails(
       cashForNewLadders: unallocatedCashLeftForTrading + extraCashLeft,
       cashLeft: unallocatedCashLeftForTrading + cashLeftInActiveLadders,
       cashLeftInActiveLadders: cashLeftInActiveLadders,
@@ -104,17 +106,97 @@ class FundsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> getAccountDetail() async {
+  Future<bool> fetchAllLadderForAddFunds() async {
     try {
-      AccountDetailResponse? value =
-          await FundsRestApiService().accountDetails();
-      if (value!.status!) {
-        _accountDetails = value;
-        updateApiStatus = false;
+      GetLadderResponse? res = await FundsRestApiService().getLadder();
+      if (res?.status == true && res?.data != null) {
+        initializeExpansionTileControllers = res!.data!.length;
+        _isLoading = false;
+        List<LadderListModel> stockLadders = [];
+        for (var i in res.data!) {
+          List<Ladder> ladders = [];
+          if (i.ladderData != null) {
+            for (var j in i.ladderData!) {
+              ladders.add(Ladder(
+                initialPurchasePrice:
+                    double.tryParse(j.initialPurchasePrice ?? "0.0") ?? 0.0,
+                numberOfStepAboveInitialPurchase:
+                    j.ladNumOfStepsAboveInitial ?? 0,
+                ladCostForAllStock:
+                    double.tryParse(j.ladCashGainForAllStock ?? "0.0") ?? 0.0,
+                ladCashGainForNewStock:
+                    double.tryParse(j.ladCashGainForNewStock ?? "0.0") ?? 0.0,
+                ladName: j.ladLadderName.toString(),
+                ladStockName: j.ladStockName.toString(),
+                stockBoughtAfterInitialPurchase:
+                    j.ladStocksBoughtAfterInitalPurchase ?? 0,
+                ladderId: j.ladId ?? 0,
+                title: j.ladStockName.toString(),
+                status: j.ladStatus.toString() == "INACTIVE"
+                    ? FilterOption.inactive
+                    : FilterOption.active,
+                subTitle: j.ladLadderName.toString(),
+                trailingcolor: Colors.green,
+                ladCashInitialAllocated:
+                    double.tryParse(j.ladCashInitialAllocated ?? "0.0") ?? 0.0,
+                currentPrice: double.tryParse(j.currentPrice ?? "0.0") ?? 0.0,
+                defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
+                iBq: j.ladInitialBuyQuantity ?? 0,
+                ladMaxPurchaseCashGain:
+                    double.tryParse(j.ladMaxPurchaseCashGain ?? "0.0") ?? 0.0,
+                minimumPrice:
+                    double.tryParse(j.ladMinimumPrice ?? "0.0") ?? 0.0,
+                targetPrice: double.tryParse(j.ladTargetPrice ?? "0.0") ?? 0.0,
+                stepSize: double.tryParse(j.ladStepSize ?? "0.0") ?? 0.0,
+                reinvestProfit: j.ladReinvestProfit ?? false,
+                isVisible: false,
+                marketOrder: j.ladMarketOrder ?? false,
+                ladCashNeeded: j.ladCashNeeded ?? "",
+                ladCashAllocated: j.ladCashAllocated,
+                ladCashGain: j.ladCashGain ?? "0.0",
+                ladCurrentQuantiy: j.ladCurrentQuantity ?? 0,
+                ladCashAvailable: j.ladAvailableCash ?? "0.0",
+                ladExtraCash: j.ladExtraCash ?? "0.0",
+                ladLastStepPrice: double.tryParse(j.ladLastStepPrice ?? "null"),
+                ladLastTradePrice:
+                    double.tryParse(j.ladLastTradePrice ?? "null"),
+              ));
+              print("test 1");
+            }
+            stockLadders
+                .add(LadderListModel(ladders: ladders, stockName: i.stockName));
+          }
+        }
+        _stockLadders = stockLadders;
         notifyListeners();
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
       throw e;
     }
+  }
+
+  Future<bool> fetchUserAccountDetailsForAddFunds() async {
+    try {
+      _getUserAccountDetails =
+          await FundsRestApiService().getUserAccountDetails();
+      notifyListeners();
+      if (_getUserAccountDetails!.status!) {
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<void> getAllDetailsForFunds() async {
+    await fetchAllLadderForAddFunds();
+    await fetchUserAccountDetailsForAddFunds();
+    return calculatePortfolioCashDetails(
+        _stockLadders, _getUserAccountDetails!);
   }
 }

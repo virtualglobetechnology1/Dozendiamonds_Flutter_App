@@ -1,5 +1,4 @@
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -31,7 +30,6 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
   String? _selectedStock;
   TradeAnalyticsTimeDropdown? selectedTimeForAllTrade;
   allTradeAlias.AllTradeAnalyticsResponse? allTrade;
-  ApiStateProvider? _apiStateProvider;
 
   List<SortToggleButton> allTradeTableTitle = [
     SortToggleButton(0, '#', true, true),
@@ -55,7 +53,6 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     selectedTimeForAllTrade =
         timePeriodOptionsForAllTrade[timePeriodOptionsForAllTrade.length - 1];
     getAllTradeData();
@@ -376,7 +373,8 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                                                 vertical: 5, horizontal: 5),
                                             child: Text(
                                               amountToInrFormat(double.parse(
-                                                  tableData.price!)),
+                                                      tableData.price!)) ??
+                                                  "N/A",
                                               textAlign: TextAlign.center,
                                             )),
                                         Container(
@@ -387,8 +385,10 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                                                     0
                                                 ? Text(
                                                     amountToInrFormat(
-                                                        double.parse(
-                                                            tableData.cost!)),
+                                                            double.parse(
+                                                                tableData
+                                                                    .cost!)) ??
+                                                        "N/A",
                                                     textAlign: TextAlign.center,
                                                   )
                                                 : Text(
@@ -404,9 +404,10 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                                                         tableData.profit!) >=
                                                     0
                                                 ? Text(
-                                                    amountToInrFormat(
-                                                        double.parse(
-                                                            tableData.profit!)),
+                                                    amountToInrFormat(double
+                                                            .parse(tableData
+                                                                .profit!)) ??
+                                                        "N/A",
                                                     textAlign: TextAlign.center,
                                                   )
                                                 : Text(
@@ -498,11 +499,7 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
 
       _updateState();
     } on HttpApiException catch (err) {
-      restApiErrorDialog(
-        context,
-        error: err,
-        apiState: _apiStateProvider!,
-      );
+      print("error in the getAllTradeData ${err.errorTitle}");
     }
   }
 

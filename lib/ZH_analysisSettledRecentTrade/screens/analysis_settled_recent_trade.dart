@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -31,7 +30,6 @@ class _AnalysisSettledRecentTradeState
   String? _selectedStock;
   String? warningMessage = "";
   settledTradeModel.SettledRecentTradeTableResponse? settledTradeRecent;
-  ApiStateProvider? _apiStateProvider;
   List<SortToggleButton> settledTradeRecentTableTitle = [
     SortToggleButton(0, 'Purchase pr', true, true),
     SortToggleButton(1, 'Sell pr', false, false),
@@ -44,7 +42,6 @@ class _AnalysisSettledRecentTradeState
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
     getSettledTradeRecentData();
     // getSelectedStockList();
   }
@@ -68,7 +65,7 @@ class _AnalysisSettledRecentTradeState
       }
       _updateState();
     }).catchError((err) {
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      print("Error from getSettledTradeRecentData $err");
     });
   }
 
@@ -248,15 +245,17 @@ class _AnalysisSettledRecentTradeState
                                           vertical: 5, horizontal: 5),
                                       child: Text(
                                         amountToInrFormat(double.parse(
-                                            tableData.purchasePrice!)),
+                                                tableData.purchasePrice!)) ??
+                                            "N/A",
                                         textAlign: TextAlign.center,
                                       )),
                                   Container(
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
                                       child: Text(
-                                        amountToInrFormat(
-                                            double.parse(tableData.salePrice!)),
+                                        amountToInrFormat(double.parse(
+                                                tableData.salePrice!)) ??
+                                            "N/A",
                                         textAlign: TextAlign.center,
                                       )),
                                   Container(
@@ -272,7 +271,8 @@ class _AnalysisSettledRecentTradeState
                                       child: double.parse(tableData.profit!) > 0
                                           ? Text(
                                               amountToInrFormat(double.parse(
-                                                  tableData.profit!)),
+                                                      tableData.profit!)) ??
+                                                  "N/A",
                                               textAlign: TextAlign.center,
                                             )
                                           : Text(

@@ -2,8 +2,6 @@ import 'package:dozen_diamond/F_Funds/services/funds_rest_api_service.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/global/constants/custom_colors_light.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:dozen_diamond/global/services/num_formatting.dart';
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 
 import '../../ZR_allocation/models/get_stocks_allocated_amount_request.dart';
 import '../../ZR_allocation/models/get_user_remaining_amount_request.dart';
@@ -34,7 +32,6 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
   bool fetchingTotalCashAvailable = true;
   String remainingAmount = '0';
   bool amountExceedingTotalCash = false;
-  ApiStateProvider? _apiStateProvider;
 
   List<FocusNode> focusNodes = [];
 
@@ -80,7 +77,6 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
       stockAmountController.clear();
       _stockLister.clear();
       FundsRestApiService().totalCashAvailable().then((value) {
-        ApiStateProvider().resetApiRetry();
         totalAllocatedAmount =
             double.parse(value.data!.usrAccuntCashAvailable ?? "0");
         if (totalAllocatedAmount <= 0) {
@@ -91,10 +87,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
         _updateState();
       });
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context,
-          error: err,
-          action: getTotalCashAvailable,
-          apiState: _apiStateProvider!);
+      print(err.errorTitle);
     }
   }
 
@@ -141,10 +134,7 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
         });
       });
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context,
-          error: err,
-          action: _getStocksAllocatedAmountList,
-          apiState: _apiStateProvider!);
+      print(err.errorTitle);
     }
   }
 
@@ -155,17 +145,13 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
           .updateStockAllocatedAmount(
               UpdateStockAllocatedAmountRequest(data: listOfAllocatedAmount))
           .then((value) {
-        ApiStateProvider().resetApiRetry();
         if (value.message == "allocate amount updated") {
         } else {
           Fluttertoast.showToast(msg: "Something went wrong try again");
         }
       });
     } on HttpApiException catch (err) {
-      restApiErrorDialog(context,
-          error: err,
-          action: () => _updateStockAllocatedAmount(listOfAllocatedAmount),
-          apiState: _apiStateProvider!);
+      print(err.errorTitle);
     }
   }
 

@@ -1,13 +1,13 @@
-class GetUserStockDraftResponse {
+class SelectedStockListResponse {
   bool? status;
   String? message;
   Success? success;
   List<Data>? data;
 
-  GetUserStockDraftResponse(
+  SelectedStockListResponse(
       {this.status, this.message, this.success, this.data});
 
-  GetUserStockDraftResponse.fromJson(Map<String, dynamic> json) {
+  SelectedStockListResponse.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
     success =

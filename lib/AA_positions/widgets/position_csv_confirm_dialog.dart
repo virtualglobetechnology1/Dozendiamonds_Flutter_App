@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
-import '../../global/widgets/error_dialog.dart';
 import '../services/positions_rest_api_service.dart';
 
 class PositionCsvConfirmDialog extends StatefulWidget {
@@ -13,11 +12,9 @@ class PositionCsvConfirmDialog extends StatefulWidget {
 }
 
 class _PositionCsvConfirmDialogState extends State<PositionCsvConfirmDialog> {
-  ApiStateProvider? _apiStateProvider;
   @override
   void initState() {
     super.initState();
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
   }
 
   void sendEmail() {
@@ -26,12 +23,7 @@ class _PositionCsvConfirmDialogState extends State<PositionCsvConfirmDialog> {
       Fluttertoast.showToast(msg: value!.message!);
     }).catchError((err) {
       Navigator.pop(context);
-      restApiErrorDialog(
-        context,
-        error: err,
-        action: sendEmail,
-        apiState: _apiStateProvider!,
-      );
+      print(err);
     });
   }
 

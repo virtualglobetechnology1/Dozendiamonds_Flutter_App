@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
@@ -17,13 +16,10 @@ class UnsettledClosestBuysCsvDialog extends StatefulWidget {
 
 class _UnsettledClosestBuysCsvDialogState
     extends State<UnsettledClosestBuysCsvDialog> {
-  ApiStateProvider? _apiStateProvider;
-
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    _apiStateProvider = Provider.of<ApiStateProvider>(context, listen: false);
   }
 
   @override
@@ -65,8 +61,8 @@ class _UnsettledClosestBuysCsvDialogState
                       .then((value) {
                     Fluttertoast.showToast(msg: value.msg!);
                   }).catchError((err) {
-                    restApiErrorDialog(context,
-                        error: err, apiState: _apiStateProvider!);
+                    print(
+                        "error in the build widget of unsettled closest buy $err}");
                   });
                 },
                 child: Text('OK', style: TextStyle(fontSize: 18)),
