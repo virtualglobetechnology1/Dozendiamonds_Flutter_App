@@ -1,8 +1,5 @@
-import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
-import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
-import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_screen1.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
@@ -18,7 +15,6 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
-import '../models/stock_ladder_name_model.dart';
 import '../services/rest_api_service.dart';
 import '../models/ladder_details_response.dart';
 

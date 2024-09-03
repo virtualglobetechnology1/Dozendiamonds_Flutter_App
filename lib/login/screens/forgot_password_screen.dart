@@ -1,5 +1,4 @@
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:provider/provider.dart';
 
 import '../../global/functions/helper.dart';
 

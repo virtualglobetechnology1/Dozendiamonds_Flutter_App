@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:provider/provider.dart';
 
 import '../models/unsettled_closest_buy_csv_request.dart';
 import '../services/analysis_unsettled_closest_buy_rest_api_service.dart';

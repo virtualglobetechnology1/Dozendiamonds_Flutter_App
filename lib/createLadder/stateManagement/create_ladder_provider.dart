@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../../global/services/num_formatting.dart';
 import '../models/ladder_model.dart';
-import '../models/stock_ladder_name_model.dart';
 
 import '../models/ladder_creation_stock_list_with_parameters.dart';
 

@@ -1,0 +1,1 @@
+// Content in this file will added once API for ladders fund info is ready
