@@ -3,6 +3,7 @@ import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
@@ -23,7 +24,6 @@ import 'package:local_auth/local_auth.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../login/widgets/background_image.dart';
-import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../login/screens/login_page.dart';
 import '../services/mpin_rest_api_service.dart';
 
@@ -110,11 +110,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
       if (value!.status!) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(
-            builder: (context) => const BottomNavigationbar(
-              bottomNavigatonIndex: 0,
-            ),
-          ),
+          MaterialPageRoute(builder: (context) => const CommonScreen()),
         );
       }
     }).catchError((err) {
@@ -259,11 +255,8 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
                                 Navigator.pushReplacement(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) =>
-                                        const BottomNavigationbar(
-                                      bottomNavigatonIndex: 0,
-                                    ),
-                                  ),
+                                      builder: (context) =>
+                                          const CommonScreen()),
                                 );
                               }
                             },
