@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/F_Funds/models/account_detail_response.dart';
 import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';
 import 'package:dozen_diamond/F_Funds/screens/aboutPaperCash.dart';
@@ -52,14 +53,15 @@ class _AddFundsState extends State<AddFunds> {
     _key.currentState!.openDrawer();
   }
 
+  late NavigationProvider navigationProvider;
   @override
   void initState() {
     super.initState();
     _fundsProvider = Provider.of(context, listen: false);
-
-    _customHomeAppBarProvider = Provider.of(context, listen: false);
+    _fundsProvider!.getAllDetailsForFunds();
     _paperAmountFocus.addListener(_handlePaperAmountFocus);
     paperFundsAmount.addListener(_updateButtonState);
+
     // callInitialApi();
   }
 
@@ -425,6 +427,7 @@ class _AddFundsState extends State<AddFunds> {
   }
 
   Widget addWithdrawFundsBtn() {
+    navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
@@ -436,7 +439,7 @@ class _AddFundsState extends State<AddFunds> {
               style: TextStyle(fontSize: 15),
             ),
             onPressed: () {
-              widget.updateIndex(1);
+              navigationProvider.selectedIndex = 1;
             },
           ),
         ),

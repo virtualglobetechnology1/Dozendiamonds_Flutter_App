@@ -1,15 +1,63 @@
-import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+// import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+// import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/F_Funds/screens/addFunds.dart';
+import 'package:dozen_diamond/ZH_Analysis/screens/select_analysis_type.dart';
+import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:provider/provider.dart';
 
-import '../../F_funds/screens/addFunds.dart';
-// import '../../ZZZZZ_notUsed/screens/create_portfolio1.dart';
-import '../../ZH_analysis/screens/select_analysis_type.dart';
-import '../../ZZZZY_tradingMainPage/screens/main_page.dart';
-import '../../ZI_search/screens/search_page.dart';
-// import '../../ZZZZZ_notUsed/screens/selected_stocks.dart';
+// import '../../AA_positions/screens/position_tab.dart';
+// import '../../AB_Ladder/screens/ladder_tab.dart';
+// import '../../AC_trades/screens/modify_trade.dart';
+// import '../../AC_trades/screens/trade_tab.dart';
+// import '../../AD_Orders/screens/modify_orders.dart';
+// import '../../AD_Orders/screens/orders_tab.dart';
+// import '../../AE_Activity/screens/activity_tab.dart';
+// import '../../createLadder/screens/createladderSelectStock.dart';
+// import '../../createLadder/screens/createladder_step2.dart';
+// import '../../createLadder/screens/createladder_step3.dart';
+// import '../../createLadder/screens/createladder_step4.dart';
+// import '../../F_Funds/screens/aboutPaperCash.dart';
+// import '../../F_Funds/screens/addFunds.dart';
+// import '../../F_Funds/screens/withdrawFunds.dart';
+// import '../../login/screens/forgot_password_screen.dart';
+// import '../../login/screens/login_page.dart';
+// import '../../Settings/screens/multiple_ladder_creation_setting.dart';
+// import '../../Settings/screens/notification_page1.dart';
+// import '../../Settings/screens/push_notification_page.dart';
+// import '../../Settings/screens/settings_page.dart';
+// import '../../Settings/screens/support_app_page.dart';
+// import '../../Settings/screens/switch_trade_options.dart';
+// import '../../Settings/screens/theme_screen.dart';
+// import '../../Settings/screens/trading_options_info.dart';
+// import '../../Settings/screens/unused_code_old.dart';
+// import '../../ZH_Analysis/screens/select_analysis_type.dart';
+// import '../../ZH_analysisAlpha/screens/analysis_alpha.dart';
+// import '../../ZH_analysisPriceVsNumberOfStocks/screens/analysisDifferentialCostVsNOS.dart';
+// import '../../ZH_analysisPriceVsNumberOfStocks/screens/analysisPriceVsNOS.dart';
+// import '../../ZH_analysisPriceVsNumberOfStocks/screens/analysisPriceVsValue.dart';
+// import '../../ZH_analysisPriceVsNumberOfStocks/screens/analysisValueVsNOS.dart';
+// import '../../ZH_analysisPriceVsNumberOfStocks/screens/averageCostVsNOS.dart';
+// import '../../ZH_analysisPriceVsNumberOfStocks/screens/averageCostVsPrice.dart';
+// import '../../ZH_analysisPriceVsNumberOfStocks/screens/extraCashVsPrice.dart';
+// import '../../ZH_analysisProfitVsPrice/screens/analysis_profit_vs_price.dart';
+// import '../../ZH_analysisSettledClosestTrade/screens/analysis_settled_closest_trade.dart';
+// import '../../ZH_analysisSettledRecentTrade/screens/analysis_settled_recent_trade.dart';
+// import '../../ZH_analysisTradeAnalytics/screens/analysis_trade_analytics.dart';
+// import '../../ZH_analysisUnsettledClosestBuy/screens/analysis_unsettled_closest_buy.dart';
+// import '../../ZH_analysisUnsettledRecentBuy/screens/analysis_unsettled_recent_buy.dart';
+// import '../../ZI_Search/screens/search_page.dart';
+// import '../../ZI_Search/screens/sector_wise_stock_dialog.dart';
+// import '../../ZI_Search/screens/stock_by_sector_page.dart';
+// import '../../ZL_Register/screens/signup_page.dart';
+// import '../../ZM_mpin/screens/mpin_generation_page.dart';
+// import '../../ZM_mpin/screens/mpin_validator_page.dart';
+import '../../ZZZZY_TradingMainPage/screens/main_page.dart';
+
 import 'package:flutter/material.dart';
 
 import './bottom_nav_bar.dart';
+import './nav_drawer.dart';
 
 class CommonScreen extends StatefulWidget {
   final int? bottomNavigatonIndex;
@@ -40,45 +88,43 @@ class _CommonScreenState extends State<CommonScreen> {
 
   bool displayFilterDialog = true;
 
+  late NavigationProvider navigationProvider;
+
   List get pages => [
         AddFunds(
-          updateIndex: _onItemTapped,
+          updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
         ),
+
         SearchPage(updateIndex: () {}, refreshProviderState: true),
 
         MainPage(
           enableBackButton: false,
           enableMenuButton: true,
-          updateIndex: _onItemTapped,
+          updateIndex: navigationProvider.onItemTapped,
           goToIndex: widget.goToIndex,
           initiallyExpanded: widget.initiallyExpanded,
           selectedTicker: widget.selectedTicker,
         ),
+
         SelectAnalysisType()
         // FinalPage(
-        //   updateIndex: _onItemTapped,
+        //   updateIndex: navigationProvider.onItemTapped,
         // ),
       ];
-
-  void _onItemTapped(int index,
-      {bool displayFilterDialogInPortfolioPage = true}) {
-    displayFilterDialog = displayFilterDialogInPortfolioPage;
-    setState(() {
-      selectedIndex = index;
-    });
-  }
 
   @override
   void initState() {
     super.initState();
-    if (widget.bottomNavigatonIndex != null) {
-      _onItemTapped(widget.bottomNavigatonIndex!);
-    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return BottomNavigationbar();
+    navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
+    return Scaffold(
+      drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+      bottomNavigationBar: const BottomNavigationbar(),
+      body: pages[navigationProvider.selectedIndex],
+    );
   }
 }
