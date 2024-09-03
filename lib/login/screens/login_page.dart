@@ -1,5 +1,4 @@
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:provider/provider.dart';
 
 import '../../ZG_signupEmail/services/signup_email_rest_api_service.dart';
 import '../../login/models/login_user_request.dart';

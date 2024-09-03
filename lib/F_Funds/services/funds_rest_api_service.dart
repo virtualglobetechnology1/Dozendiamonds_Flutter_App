@@ -9,7 +9,6 @@ import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
-import '../models/account_detail_response.dart';
 import '../models/add_funds_to_user_account_request.dart';
 import '../models/add_funds_to_user_account_response.dart';
 import '../models/total_cash_available_response.dart';

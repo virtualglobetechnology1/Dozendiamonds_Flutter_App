@@ -486,7 +486,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   // }
 
   void _updateLadder(
-      {bool updateLadder = false, bool useDefaultBuySellQty = true}) {
+      {bool useDefaultBuySellQty = true}) {
     _ladderLinesValueAboveCP.clear();
     _ladderLinesValueBelowCP.clear();
     _stoocksBoughtSoldQtyAboveCp.clear();

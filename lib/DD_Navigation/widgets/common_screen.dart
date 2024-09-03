@@ -1,5 +1,3 @@
-import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
-import 'package:provider/provider.dart';
 
 import '../../F_funds/screens/addFunds.dart';
 // import '../../ZZZZZ_notUsed/screens/create_portfolio1.dart';

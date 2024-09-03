@@ -1,6 +1,5 @@
 import 'package:dozen_diamond/ZL_Register/constants/countryCodeFlags.dart';
 import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart';
-import 'package:provider/provider.dart';
 
 import '../../global/constants/custom_colors_light.dart';
 import '../../global/functions/helper.dart';

@@ -4,7 +4,6 @@ import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';
 import 'package:dozen_diamond/F_Funds/services/funds_rest_api_service.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../AB_Ladder/models/ladder_list_model.dart';
 import '../models/get_ladder_response.dart';
@@ -40,7 +39,7 @@ class FundsProvider extends ChangeNotifier {
       GetUserAccountDetailsResponse _getUserAccountDetails) {
     double cashLeftInActiveLadders = 0.0;
     double unallocatedCashLeftForTrading = double.tryParse(
-            _getUserAccountDetails!.data!.accountCashDeposite ?? "0.0") ??
+            _getUserAccountDetails.data!.accountCashDeposite ?? "0.0") ??
         0.0;
     double extraCashLeft = 0;
     double totalCashNeededByActiveLadders = 0.0;
@@ -77,7 +76,7 @@ class FundsProvider extends ChangeNotifier {
           totalCashGain += double.tryParse(
                   _stockLadders[i].ladders[j].ladCashGain ?? "0.0") ??
               0.0;
-          print("paneer ${totalCashGain}");
+          print("paneer $totalCashGain");
           unallocatedCashLeftForTrading -=
               _stockLadders[i].ladders[j].ladMaxPurchaseCashGain;
           cashLeftInActiveLadders += cashLeft;

@@ -59,15 +59,15 @@ class _AnalysisPriceVsNumberOfStocksState
 
   Future<void> getProfitVsPriceGraphData(PlotGraphData graphData) async {
     try {
-      for (var i = 0; i < graphData!.orders!.length; i++) {
+      for (var i = 0; i < graphData.orders!.length; i++) {
         hiddenGraphData.add(FlSpot(
-            double.parse((graphData!.orders![i].totalUnits!).toString()),
+            double.parse((graphData.orders![i].totalUnits!).toString()),
             double.tryParse((graphData.orders![i].totalUnits).toString()) ??
                 0));
         selectedGraphData.add(LineChartBarData(
           spots: [
             FlSpot(
-                double.parse((graphData!.orders![i].totalUnits!).toString()),
+                double.parse((graphData.orders![i].totalUnits!).toString()),
                 double.tryParse((graphData.orders![i].totalUnits).toString()) ??
                     0)
           ],
@@ -79,7 +79,7 @@ class _AnalysisPriceVsNumberOfStocksState
                 if (i == 0) {
                   return FlDotCrossPainter(
                       color: Color.fromARGB(255, 0, 255, 34), size: 12);
-                } else if (i == graphData!.orders!.length - 1) {
+                } else if (i == graphData.orders!.length - 1) {
                   return FlDotSquarePainter(
                       color: Color.fromARGB(255, 0, 255, 34), size: 8);
                 } else {
@@ -115,22 +115,22 @@ class _AnalysisPriceVsNumberOfStocksState
               if (p0.x == graphData.orders![i].totalUnits! &&
                   p0.y ==
                       double.parse((graphData.orders![i].value!).toString())) {
-                if (graphData!.orders![i].tradeType == 'BUY') {
+                if (graphData.orders![i].tradeType == 'BUY') {
                   if (i == 0) {
                     return FlDotCrossPainter(
                         color: Color.fromARGB(255, 0, 255, 34), size: 12);
-                  } else if (i == graphData!.orders!.length - 1) {
+                  } else if (i == graphData.orders!.length - 1) {
                     return FlDotSquarePainter(
                         color: Color.fromARGB(255, 0, 255, 34), size: 8);
                   } else {
                     return FlDotCirclePainter(
                         color: Color.fromARGB(255, 0, 255, 34));
                   }
-                } else if (graphData!.orders![i].tradeType == 'SELL') {
+                } else if (graphData.orders![i].tradeType == 'SELL') {
                   if (i == 0) {
                     return FlDotCrossPainter(
                         color: const Color.fromARGB(255, 255, 0, 0), size: 12);
-                  } else if (i == graphData!.orders!.length - 1) {
+                  } else if (i == graphData.orders!.length - 1) {
                     return FlDotSquarePainter(
                         color: const Color.fromARGB(255, 255, 0, 0), size: 8);
                   } else {

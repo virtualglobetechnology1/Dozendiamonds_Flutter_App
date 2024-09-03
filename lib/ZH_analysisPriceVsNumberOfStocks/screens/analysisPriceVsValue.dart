@@ -2,14 +2,7 @@ import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with
 import 'package:dozen_diamond/ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import 'package:dozen_diamond/ZH_analysis/models/analysis_type.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/plotGraphData.dart';
-import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/priceVsValueVsNOSRequest.dart';
-import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/priceVsValueVsNOSResponse.dart';
-import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/services/priceVsValueVsNOSService.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/stateManagement/analyticsDateProvider.dart';
-import 'package:dozen_diamond/ZH_analysisProfitVsPrice/models/analytics_profit_vs_price_graph_request.dart';
-import 'package:dozen_diamond/ZH_analysisProfitVsPrice/models/analytics_profit_vs_price_graph_response.dart';
-import 'package:dozen_diamond/ZH_analysisProfitVsPrice/services/analysis_profit_vs_price_rest_api_service.dart';
-import 'package:dozen_diamond/ZH_analysisProfitVsPrice/widgets/profit_vs_price_csv_dialog.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -68,12 +61,12 @@ class _AnalysisPriceVsNumberOfStocksState extends State<AnalysisPriceVsValue> {
 
   Future<void> getProfitVsPriceGraphData(PlotGraphData graphData) async {
     try {
-      for (var i = 0; i < graphData!.orders!.length; i++) {
-        hiddenGraphData.add(FlSpot(graphData!.orders![i].executionPrice!,
+      for (var i = 0; i < graphData.orders!.length; i++) {
+        hiddenGraphData.add(FlSpot(graphData.orders![i].executionPrice!,
             double.tryParse((graphData.orders![i].value).toString()) ?? 0));
         selectedGraphData.add(LineChartBarData(
           spots: [
-            FlSpot(graphData!.orders![i].executionPrice!,
+            FlSpot(graphData.orders![i].executionPrice!,
                 double.tryParse((graphData.orders![i].value).toString()) ?? 0)
           ],
           barWidth: 10,
@@ -84,7 +77,7 @@ class _AnalysisPriceVsNumberOfStocksState extends State<AnalysisPriceVsValue> {
                 if (i == 0) {
                   return FlDotCrossPainter(
                       color: Color.fromARGB(255, 0, 255, 34), size: 12);
-                } else if (i == graphData!.orders!.length - 1) {
+                } else if (i == graphData.orders!.length - 1) {
                   return FlDotSquarePainter(
                       color: Color.fromARGB(255, 0, 255, 34), size: 8);
                 } else {
@@ -120,22 +113,22 @@ class _AnalysisPriceVsNumberOfStocksState extends State<AnalysisPriceVsValue> {
               if (p0.x == graphData.orders![i].executionPrice! &&
                   p0.y ==
                       double.parse((graphData.orders![i].value!).toString())) {
-                if (graphData!.orders![i].tradeType == 'BUY') {
+                if (graphData.orders![i].tradeType == 'BUY') {
                   if (i == 0) {
                     return FlDotCrossPainter(
                         color: Color.fromARGB(255, 0, 255, 34), size: 12);
-                  } else if (i == graphData!.orders!.length - 1) {
+                  } else if (i == graphData.orders!.length - 1) {
                     return FlDotSquarePainter(
                         color: Color.fromARGB(255, 0, 255, 34), size: 8);
                   } else {
                     return FlDotCirclePainter(
                         color: Color.fromARGB(255, 0, 255, 34));
                   }
-                } else if (graphData!.orders![i].tradeType == 'SELL') {
+                } else if (graphData.orders![i].tradeType == 'SELL') {
                   if (i == 0) {
                     return FlDotCrossPainter(
                         color: const Color.fromARGB(255, 255, 0, 0), size: 12);
-                  } else if (i == graphData!.orders!.length - 1) {
+                  } else if (i == graphData.orders!.length - 1) {
                     return FlDotSquarePainter(
                         color: const Color.fromARGB(255, 255, 0, 0), size: 8);
                   } else {
