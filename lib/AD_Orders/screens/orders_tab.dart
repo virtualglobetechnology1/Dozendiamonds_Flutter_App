@@ -497,16 +497,7 @@ class _OrdersTabState extends State<OrdersTab> {
   Widget build(BuildContext context) {
     return Consumer<OrderProvider>(builder: (_, state, __) {
       return state.isLoading
-          ? FutureBuilder(
-              future: Future.delayed(Duration(seconds: 5)),
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.done) {
-                  return Center(child: Text("N/A"));
-                } else {
-                  return Center(child: CircularProgressIndicator());
-                }
-              },
-            )
+          ? Center(child: Text("N/A"))
           : state.orders!.data!.isEmpty
               ? Center(
                   child: Text(

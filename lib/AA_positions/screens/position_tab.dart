@@ -371,16 +371,7 @@ class _PositionsTabState extends State<PositionsTab> {
     return Consumer<PositionProvider>(builder: (_, state, __) {
       // Checking if loading is required
       if (state.isLoading) {
-        return FutureBuilder(
-          future: Future.delayed(Duration(seconds: 5)),
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.done) {
-              return Center(child: Text("N/A"));
-            } else {
-              return Center(child: CircularProgressIndicator());
-            }
-          },
-        );
+        return Center(child: Text("N/A"));
       } else {
         // If not loading, display positions or "No positions" message
         return state.positions!.data!.isEmpty
