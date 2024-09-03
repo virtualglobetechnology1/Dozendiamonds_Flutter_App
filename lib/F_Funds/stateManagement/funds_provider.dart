@@ -6,7 +6,6 @@ import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
 import '../../AB_Ladder/models/ladder_list_model.dart';
-import '../models/get_ladder_response.dart';
 
 class FundsProvider extends ChangeNotifier {
   List<LadderListModel> _stockLadders = [];
