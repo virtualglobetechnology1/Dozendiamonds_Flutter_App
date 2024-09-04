@@ -51,6 +51,8 @@ class _SplashScreenState extends State<SplashScreen> {
           .updateSocketConnection = socketManager.socket;
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _customHomeAppBarProvider!.callInitialApi();
+      _customHomeAppBarProvider!.getUserAccountDetails;
       FocusScope.of(context).requestFocus(pinFocusNode);
     });
     Future.delayed(Duration(seconds: 3), () {
@@ -100,18 +102,13 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         body: Container(
-      child: Center(
-          child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Image.asset('lib/Splash_Screen/assets/dozen-unscreen.gif',
-              height: 200, width: 200),
-          // Align(
-          //     alignment: Alignment.bottomCenter,
-          //     child: Text("Dozen Diamonds",
-          //         style: TextStyle(color: Colors.white))),
-        ],
-      )),
-    ));
+            child: Center(
+                child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+          Image.asset('lib/global/assets/logos/dozendiamond_logo.jpeg',
+              height: 100, width: 100),
+          // Text("", style: TextStyle(color: Colors.white)),
+        ]))));
   }
 }
