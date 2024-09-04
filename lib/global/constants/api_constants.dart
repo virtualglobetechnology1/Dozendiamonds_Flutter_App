@@ -1,8 +1,8 @@
 class ApiConstant {
   // https://dduat.virtualglobetechnology.com
   // static const baseUrl = "https://uatdd.virtualglobetechnology.com/user/";
-  static const baseUrl1_v2 =
-      "https://uatdd.virtualglobetechnology.com/api/v1/user";
+  static const baseUrl_v2 =
+      "https://uatdd.virtualglobetechnology.com/api/v1/user/";
   static const baseUrl = "https://uatdd.virtualglobetechnology.com/user/";
   static const baseUrl1 = "https://uatdd.virtualglobetechnology.com/stocks/";
   static const baseUrl2 =
