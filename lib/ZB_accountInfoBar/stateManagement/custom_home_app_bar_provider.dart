@@ -28,6 +28,14 @@ class CustomHomeAppBarProvider extends ChangeNotifier {
 
   bool? get isExpanded => _isExpanded;
 
+  String _frontendVersion = "";
+  String _backendVersion = "";
+  String _databaseVersion = "";
+
+  String get frontendVersion => _frontendVersion;
+  String get backendVersion => _backendVersion;
+  String get databaseVersion => _databaseVersion;
+
   PackageInfo get packageInfo => _packageInfo;
 
   AccountInfoBarFieldVisibility get accountInfoBarFieldVisibility =>
@@ -35,6 +43,18 @@ class CustomHomeAppBarProvider extends ChangeNotifier {
 
   AccountInfoBarRestApiService _accountInfoBarRestApiService =
       AccountInfoBarRestApiService();
+
+  Future<void> callInitialApi() async {
+    try {
+      _frontendVersion = "1";
+      _backendVersion = "2";
+      _databaseVersion = "2";
+      await fetchUserAccountDetails();
+      await getAppPackageInfo();
+    } on HttpApiException catch (err) {
+      print(err.errorTitle);
+    }
+  }
 
   void getFieldVisibilityOfAccountInfoBar() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -86,6 +106,7 @@ class CustomHomeAppBarProvider extends ChangeNotifier {
     try {
       _getUserAccountDetails =
           await _accountInfoBarRestApiService.getUserAccountDetails();
+      print("here is the varaible stored $_getUserAccountDetails");
       notifyListeners();
       if (_getUserAccountDetails!.status!) {
         return true;
