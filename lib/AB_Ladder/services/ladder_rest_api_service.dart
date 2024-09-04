@@ -23,6 +23,7 @@ import '../models/user_ladder_download_csv_response.dart';
 class LadderRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl_v1 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -130,7 +131,7 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl2$userId/ladder");
+      var url = Uri.parse("$baseUrl_v1$userId/ladder/update-status");
       var payload = json.encode(toggleLadderActivationStatusRequest.toJson());
       var response = await http.patch(url, body: payload, headers: {
         "Content-Type": "application/json",

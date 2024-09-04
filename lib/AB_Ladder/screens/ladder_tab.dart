@@ -64,11 +64,9 @@ class _LadderTabState extends State<LadderTab> {
     try {
       await LadderRestApiService()
           .toggleLadderActivationStatus(ToggleLadderActivationStatusRequest(
-        ladLadderName: ladderInfo.ladName,
         ladId: ladderInfo.ladderId,
         ladStatus: isInActive ? "ACTIVE" : "INACTIVE",
         ladReinvestProfit: ladderInfo.reinvestProfit,
-        ladStockName: ladderInfo.ladStockName,
       ));
       // While Deactivating a single ladder due to pop black screen was appearing
       if (isInActive) Navigator.pop(context);

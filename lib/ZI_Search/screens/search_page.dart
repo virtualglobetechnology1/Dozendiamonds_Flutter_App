@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 
 import '../../ZI_search/screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +38,6 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
-
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   late SearchProvider searchProvider;
 
@@ -50,7 +50,6 @@ class _SearchPageState extends State<SearchPage> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-
       searchProvider = Provider.of<SearchProvider>(context, listen: false);
       searchProvider.getSelectedStockList().then((value) {
         searchProvider.searchingStocKByName(searchProvider.currentPage);
@@ -64,7 +63,6 @@ class _SearchPageState extends State<SearchPage> {
             barrierDismissible: false);
       });
     });
-
   }
 
   @override
@@ -106,11 +104,11 @@ class _SearchPageState extends State<SearchPage> {
                   ...selectedStockListing(),
               ],
             ),
-            // CustomHomeAppBarWithProvider(
-            //   backButton: false,
-            //   leadingAction:
-            //       _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
-            // ),
+            CustomHomeAppBarWithProvider(
+              backButton: false,
+              leadingAction:
+                  _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
+            ),
           ],
         ),
       ),
@@ -124,7 +122,8 @@ class _SearchPageState extends State<SearchPage> {
         padding: const EdgeInsets.only(bottom: 5),
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Color(0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+          color: Color(
+              0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: Colors.white54,
@@ -156,70 +155,68 @@ class _SearchPageState extends State<SearchPage> {
               children: searchProvider.filterList
                   .map(
                     (e) => Column(
-                  children: [
-                    Container(
-                      margin: EdgeInsets.zero,
-                      color: Colors.transparent,
-                      child: ListTile(
-                        dense: true,
-                        trailing: Icon(
-                          e == 'Select stocks by sector' ||
-                              e == "Select stocks by Name/Ticker"
-                              ? Icons.arrow_forward_ios_rounded
-                              : Icons.lock,
-                          size: 18,
-                          color:
-                          false // value.defaultTheme
-                              ? Colors.black
-                              : Colors.white,
-                        ),
-                        title: Text(
-                          e,
-                          style: TextStyle(
+                      children: [
+                        Container(
+                          margin: EdgeInsets.zero,
+                          color: Colors.transparent,
+                          child: ListTile(
+                            dense: true,
+                            trailing: Icon(
+                              e == 'Select stocks by sector' ||
+                                      e == "Select stocks by Name/Ticker"
+                                  ? Icons.arrow_forward_ios_rounded
+                                  : Icons.lock,
+                              size: 18,
                               color: false // value.defaultTheme
-                                  ? e != 'Select stocks by sector'
-                                  ? Colors.grey
-                                  : Colors.black
-                                  : e == 'Select stocks by sector' ||
-                                  e ==
-                                      "Select stocks by Name/Ticker"
-                                  ? Colors.white
-                                  : Colors.grey,
-                              fontSize: 16),
-                        ),
-                        onTap: () async {
-                          switch (e) {
-                            case "Select stocks by sector":
-                              {
-                                Navigator.pop(context);
-                                showDialog(
-                                    context: context,
-                                    builder: (ctx) =>
-                                        sectorListDialogBox());
-                                break;
-                              }
+                                  ? Colors.black
+                                  : Colors.white,
+                            ),
+                            title: Text(
+                              e,
+                              style: TextStyle(
+                                  color: false // value.defaultTheme
+                                      ? e != 'Select stocks by sector'
+                                          ? Colors.grey
+                                          : Colors.black
+                                      : e == 'Select stocks by sector' ||
+                                              e ==
+                                                  "Select stocks by Name/Ticker"
+                                          ? Colors.white
+                                          : Colors.grey,
+                                  fontSize: 16),
+                            ),
+                            onTap: () async {
+                              switch (e) {
+                                case "Select stocks by sector":
+                                  {
+                                    Navigator.pop(context);
+                                    showDialog(
+                                        context: context,
+                                        builder: (ctx) =>
+                                            sectorListDialogBox());
+                                    break;
+                                  }
 
-                            case "Select stocks by Name/Ticker":
-                              {
-                                Navigator.pop(context);
-                                break;
+                                case "Select stocks by Name/Ticker":
+                                  {
+                                    Navigator.pop(context);
+                                    break;
+                                  }
+                                default:
+                                  {
+                                    Fluttertoast.showToast(
+                                        msg: 'This feature will unlock soon!');
+                                  }
                               }
-                            default:
-                              {
-                                Fluttertoast.showToast(
-                                    msg:
-                                    'This feature will unlock soon!');
-                              }
-                          }
-                        },
-                      ),
+                            },
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 0,
+                        ),
+                      ],
                     ),
-                    const SizedBox(
-                      height: 0,
-                    ),
-                  ],
-                ),
-              )
+                  )
                   .toList(),
             ),
           ],
@@ -318,15 +315,21 @@ class _SearchPageState extends State<SearchPage> {
                                               await Navigator.of(context).push(
                                                 MaterialPageRoute(
                                                   builder: (_) {
-                                                    searchProvider.currentPage = 0;
-                                                    searchProvider.isLoading = true;
+                                                    searchProvider.currentPage =
+                                                        0;
+                                                    searchProvider.isLoading =
+                                                        true;
                                                     return e.route;
                                                   },
                                                 ),
                                               );
-                                              searchProvider.getSelectedStockList().then((value) {
-                                                searchProvider.searchingStocKByName(
-                                                    searchProvider.currentPage);
+                                              searchProvider
+                                                  .getSelectedStockList()
+                                                  .then((value) {
+                                                searchProvider
+                                                    .searchingStocKByName(
+                                                        searchProvider
+                                                            .currentPage);
                                               });
                                             },
                                           ),
@@ -347,8 +350,6 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-
-
   List<Widget> _selectedStockTag() {
     return searchProvider.selectedStockList.data!.map((selectedStock) {
       return Container(
@@ -361,7 +362,8 @@ class _SearchPageState extends State<SearchPage> {
           borderRadius: BorderRadius.circular(7),
           border: Border.all(
               color: false // value.defaultTheme
-                  ? Colors.black : Colors.white),
+                  ? Colors.black
+                  : Colors.white),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -388,11 +390,13 @@ class _SearchPageState extends State<SearchPage> {
                     }
                   }
                   if (_stockInListExist) {
-                    await searchProvider.deleteStockDraftList(selectedStock.symId!,
-                        selectedStock.symSecurityId!, indexIfExist!);
+                    await searchProvider.deleteStockDraftList(
+                        selectedStock.symId!,
+                        selectedStock.symSecurityId!,
+                        indexIfExist!);
                   } else {
-                    searchProvider.removeSelectedStock(
-                        selectedStock.symId!, selectedStock.symSecurityId!, context);
+                    searchProvider.removeSelectedStock(selectedStock.symId!,
+                        selectedStock.symSecurityId!, context);
                   }
                 },
                 icon: Icon(
@@ -431,7 +435,8 @@ class _SearchPageState extends State<SearchPage> {
 
                     searchProvider.currentPage -= 1;
 
-                    searchProvider.searchingStocKByName(searchProvider.currentPage,
+                    searchProvider.searchingStocKByName(
+                        searchProvider.currentPage,
                         query: searchProvider.textEditingController.text);
                   }
                 },
@@ -452,7 +457,8 @@ class _SearchPageState extends State<SearchPage> {
                   searchProvider.isLoading = true;
                   searchProvider.currentPage += 1;
 
-                  searchProvider.searchingStocKByName(searchProvider.currentPage,
+                  searchProvider.searchingStocKByName(
+                      searchProvider.currentPage,
                       query: searchProvider.textEditingController.text);
                 },
               ),
@@ -538,15 +544,10 @@ class _SearchPageState extends State<SearchPage> {
             Container(
               height: 22,
               width: 22,
-              color: Colors.red,
+              color: false // _themeProvider!.defaultTheme
+                  ? Colors.black
+                  : Colors.white,
             ),
-            // Image.asset(
-            //   "lib/global/assets/icons/filter.png",
-            //   height: 22,
-            //   width: 22,
-            //   color: true // _themeProvider!.defaultTheme
-            //       ? Colors.black : Colors.white,
-            // ),
             const SizedBox(
               width: 5,
             ),
@@ -629,8 +630,9 @@ class _SearchPageState extends State<SearchPage> {
                                         onPressed: () async {
                                           if (searchProvider.isBtnClicked) {
                                             searchProvider.isBtnClicked = true;
-                                            await searchProvider.updateSelectedStockList(
-                                                index, context);
+                                            await searchProvider
+                                                .updateSelectedStockList(
+                                                    index, context);
                                           }
                                         },
                                         icon: Icon(
@@ -665,7 +667,8 @@ class _SearchPageState extends State<SearchPage> {
               'Selected stocks',
               style: TextStyle(
                   color: false // value.defaultTheme
-                      ? Colors.blue : Color(0xFF0099CC),
+                      ? Colors.blue
+                      : Color(0xFF0099CC),
                   fontSize: 17),
             ),
           ),
@@ -703,7 +706,6 @@ class _SearchPageState extends State<SearchPage> {
                     searchProvider.isBtnClicked = true;
                     searchProvider.searchBarFocus.unfocus();
                     searchProvider.textEditingController.clear();
-
                   }
                 },
                 style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
@@ -714,6 +716,4 @@ class _SearchPageState extends State<SearchPage> {
       ),
     ];
   }
-
-
 }

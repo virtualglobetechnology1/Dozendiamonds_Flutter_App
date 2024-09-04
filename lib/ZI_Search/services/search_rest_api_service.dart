@@ -24,7 +24,7 @@ import '../models/selected_stock_list_respone.dart';
 class SearchRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
-  static const baseUrl1_v2 = ApiConstant.baseUrl1_v2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -41,7 +41,7 @@ class SearchRestApiService {
       var accessToken = await _generateToken;
 
       var userId = await _getUserID;
-      var url = Uri.parse("$baseUrl1_v2$userId/selected-stock/add");
+      var url = Uri.parse("$baseUrl_v2$userId/selected-stock/add");
       var payload = json.encode({
         "stockList": addStocksToSelectedStockListRequest.stockList,
       });
@@ -70,7 +70,7 @@ class SearchRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl1_v2$userId/selected-stock/fetch/");
+      var url = Uri.parse("$baseUrl_v2$userId/selected-stock/fetch/");
       var payload = json.encode({"reg_id": selectedStockListRequest.regId});
       var response = await http.post(
         url,
@@ -100,7 +100,7 @@ class SearchRestApiService {
       var accessToken = await _generateToken;
 
       var userId = await _getUserID;
-      var url = Uri.parse("$baseUrl1_v2$userId/selected-stock/remove");
+      var url = Uri.parse("$baseUrl_v2$userId/selected-stock/remove");
       var payload =
           json.encode({"stock_id": deleteUserStocksDraftRequest.stockId});
       var response = await http.post(

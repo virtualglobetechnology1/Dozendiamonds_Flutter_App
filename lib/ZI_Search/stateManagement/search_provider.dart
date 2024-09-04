@@ -285,7 +285,6 @@ class SearchProvider extends ChangeNotifier {
   Future<void> deleteStockDraftList(
       int symId, String symSecurityId, int index) async {
     try {
-      final pref = await SharedPreferences.getInstance();
       await SearchRestApiService().deleteStockFromSelectedStockList(
           DeleteStockFromSelectedStockListRequest(stockId: symId));
       await getSelectedStockList();

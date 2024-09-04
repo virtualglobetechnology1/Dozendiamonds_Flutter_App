@@ -1,6 +1,5 @@
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
-import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_screen1.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
@@ -205,18 +204,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     });
   }
 
-//these function navigates to the SearchPage, it is used and called when there are no  data available.
-  void navigateToSearchPage(BuildContext context) {
-    Navigator.of(context).push(MaterialPageRoute(
-      builder: (context) {
-        return SearchPage(
-          updateIndex: () {},
-          refreshProviderState: true,
-        );
-      },
-    ));
-  }
-
   Widget stockAndLadderBuilder(
       List<LadderCreationScreen1> listofData,
       LadderCreationScreen1 stockLadderProvData,
@@ -312,55 +299,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                             SizedBox(
                               width: 10,
                             ),
-                            // Text('      Copy ladder parameters'),
-                            // Checkbox(
-                            //   shape: CircleBorder(),
-                            //   side: MaterialStateBorderSide.resolveWith(
-                            //     (states) => BorderSide(
-                            //         width: 2.0,
-                            //         color: themeValue.defaultTheme
-                            //             ? Colors.black54
-                            //             : Colors.grey),
-                            //   ),
-                            //   value: stockLadderProvData
-                            //           .stockLadders?[i].copyCheckbox ??
-                            //       false,
-                            //   onChanged: (bool? value) {
-                            //     print(
-                            //         "these is the value in the onChanged Parameter $value");
-                            //     // Update the state variable when the checkbox is changed
-                            //     for (int j = 0;
-                            //         j <
-                            //             stockLadderProvData
-                            //                 .stockLadders!.length;
-                            //         j++) {
-                            //       if (i == j) {
-                            //         valueIndex = stockListIndex;
-
-                            //         stockLadderProvData
-                            //             .stockLadders?[i].copyCheckbox = value;
-
-                            //         if (stockLadderProvData
-                            //                 .stockLadders?[i].copyCheckbox ??
-                            //             false) {
-                            //           _copyLadderParameter(CopyLadderRequest(
-                            //               clpId: stockLadderProvData.clpId,
-                            //               ladId: stockLadderProvData
-                            //                   .stockLadders?[i].ladId));
-                            //         } else {
-                            //           _copyLadderParameter(CopyLadderRequest(
-                            //               clpId: stockLadderProvData.clpId,
-                            //               ladId: null));
-                            //         }
-                            //         _getUserStockAndLadder();
-                            //       } else {
-                            //         stockLadderProvData
-                            //             .stockLadders?[j].copyCheckbox = false;
-                            //       }
-                            //     }
-                            //     setState(() {});
-                            //   },
-                            // ),
                           ],
                         ),
                       ],

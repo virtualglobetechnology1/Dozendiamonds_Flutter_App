@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/ZZZZZZYY_archive/ladder_data.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
@@ -73,6 +74,7 @@ class EditRecommendedDialog extends StatefulWidget {
 }
 
 class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
+  late TradeMainProvider tradeMainProvider;
   final CurrentStepSize _currentStepSize = CurrentStepSize();
   ScrollController _dialogBoxScrollController = ScrollController();
   BuySellProvider? _buySellProvider;
@@ -485,8 +487,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   //   calculate();
   // }
 
-  void _updateLadder(
-      {bool useDefaultBuySellQty = true}) {
+  void _updateLadder({bool useDefaultBuySellQty = true}) {
     _ladderLinesValueAboveCP.clear();
     _ladderLinesValueBelowCP.clear();
     _stoocksBoughtSoldQtyAboveCp.clear();
@@ -516,10 +517,8 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       if (widget.ladStatus == "ACTIVE") {
         await LadderRestApiService().toggleLadderActivationStatus(
           ToggleLadderActivationStatusRequest(
-              ladLadderName: widget.ladderName,
               ladId: widget.ladderId,
               ladStatus: "INACTIVE",
-              ladStockName: widget.stockName,
               ladReinvestProfit: false),
         );
       }
@@ -536,6 +535,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   }
 
   Future<void> updateLadderRequest() async {
+    tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
     try {
       UpdateLadderResponse? res = await LadderRestApiService().updateLadder(
         UpdateLadderRequest(
@@ -572,27 +572,36 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     try {
       CreateLadderResponse? res = await LadderRestApiService().createLadder(
         CreateLadderRequest(
-            ladDefaultBuySellQuantity: defaultBuySellQty,
-            ladInitialBuyQuantity: _initialBuyQty,
-            ladInitialPurchasePrice: _firstPurchasePrice,
-            ladMinimumPrice: minimumPrice,
-            ladTargetPrice:
-                (double.tryParse(targetPriceEditingController.text) ?? 0.0),
-            ladStockName: widget.symSecurityId,
-            ladAvailableCash: widget.allocatedCash,
-            ladMaxPurchaseCashGain: _maxPurchaseCashGain,
-            ladStocksBoughtAfterInitalPurchase:
-                _noOfStocksBoughtAfterFirstPurchase,
-            ladCashNeeded: _cashGainAfterInitialPurchase,
-            ladCashGainForNewStock: double.tryParse(
-                    _cashGainAfterInitialPurchase.toStringAsFixed(2)) ??
-                0.0,
-            ladCashGainForAllStock: _maxPurchaseCashGain,
-            ladCashGainForInitialPurchase: _initialPurchaseCashGain,
-            ladStepSize: _stepSize,
-            ladMarketOrder: marketOrder,
-            ladNumOfStepsAboveInitial: _noOfStepsAboveInitialPurchasePrice,
-            securityCode: widget.symSecurityCode),
+          ladDefaultBuySellQuantity: defaultBuySellQty,
+          ladInitailBuyQuantity: _initialBuyQty,
+
+          ladInitailBuyPrice: _firstPurchasePrice,
+          ladMinimumPrice: (minimumPrice).toString(),
+          ladTargetPrice: (targetPriceEditingController.text),
+
+          ladCashAllocated: (widget.allocatedCash).toString(),
+          ladCashNeeded: (_cashGainAfterInitialPurchase).toString(),
+          ladCashGain: 0,
+          ladCashLeft:
+              1, // need to find the cash left using the values from the funds page
+
+          ladStatus: "InActive",
+          ladTradingMode: tradeMainProvider.tradingOptions.name,
+
+          ladSymId:
+              1, // figuring out from where ladder/ stock sym id will be fetched
+
+          ladNumOfStepsAbove: _noOfStepsAboveInitialPurchasePrice,
+          ladNumOfStepsBelow: _noOfStepsBelowPurchasePrice,
+
+          // ladCashGainForNewStock: double.tryParse(
+          //         _cashGainAfterInitialPurchase.toStringAsFixed(2)) ??
+          //     0.0,
+          // ladCashGainForAllStock: _maxPurchaseCashGain,
+          // ladCashGainForInitialPurchase: _initialPurchaseCashGain,
+          // ladStepSize: _stepSize,
+          // ladMarketOrder: marketOrder,
+        ),
       );
       Navigator.of(context).pop("ladderCreated");
 
