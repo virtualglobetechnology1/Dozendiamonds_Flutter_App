@@ -1,36 +1,38 @@
 import 'dart:convert';
-import 'package:dozen_diamond/ZI_Search/models/get_bse_stock_name_by_sector_request.dart';
-import 'package:dozen_diamond/createLadder/models/reset_creation_stock_list.dart';
-import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
-import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
-import '../../global/constants/app_modules.dart';
-import '../../authentication/services/authentication_rest_api_service.dart';
-import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 
+import '../../authentication/services/authentication_rest_api_service.dart';
+import '../../global/constants/api_constants.dart';
+import '../../global/constants/app_modules.dart';
+import '../../global/functions/http_api_helpers.dart';
+import '../../global/models/http_api_exception.dart';
 import '../models/add_stocks_to_selected_stock_list_response.dart';
 import '../models/add_stocks_to_selected_stock_list_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
 import '../models/delete_user_stocks_draft_response.dart';
+import '../models/get_bse_stock_name_by_sector_request.dart';
 import '../models/get_searching_stocks_by_name_request.dart';
 import '../models/get_searching_stocks_by_name_response.dart';
 import '../models/get_sector_wise_stock_list_response.dart';
 import '../models/get_stock_name_list_request.dart';
 import '../models/get_stock_name_list_response.dart';
+import '../models/reset_creation_stock_list_response.dart';
 import '../models/selected_stock_list_request.dart';
 import '../models/selected_stock_list_respone.dart';
 
 class SearchRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
-  static const baseUrl1_v2 = ApiConstant.baseUrl1_v2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
 
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
+
+  // get authentication => null;
 
   Future<AddStocksToSelectedStockListResponse?> addStockToSelectedStockList(
       AddStocksToSelectedStockListRequest
@@ -39,7 +41,7 @@ class SearchRestApiService {
       var accessToken = await _generateToken;
 
       var userId = await _getUserID;
-      var url = Uri.parse("$baseUrl1_v2$userId/selected-stock/add");
+      var url = Uri.parse("$baseUrl_v2$userId/selected-stock/add");
       var payload = json.encode({
         "stockList": addStocksToSelectedStockListRequest.stockList,
       });
@@ -68,7 +70,7 @@ class SearchRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl1_v2$userId/selected-stock/fetch/");
+      var url = Uri.parse("$baseUrl_v2$userId/selected-stock/fetch/");
       var payload = json.encode({"reg_id": selectedStockListRequest.regId});
       var response = await http.post(
         url,
@@ -98,11 +100,10 @@ class SearchRestApiService {
       var accessToken = await _generateToken;
 
       var userId = await _getUserID;
-      var url = Uri.parse("$baseUrl1_v2$userId/selected-stock/remove");
-      var payload = json.encode({
-        "stock_id": deleteUserStocksDraftRequest.stockId,
-      });
-      var response = await http.delete(
+      var url = Uri.parse("$baseUrl_v2$userId/selected-stock/remove");
+      var payload =
+          json.encode({"stock_id": deleteUserStocksDraftRequest.stockId});
+      var response = await http.post(
         url,
         body: payload,
         headers: {
@@ -199,6 +200,8 @@ class SearchRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         },
       );
+      print("below is response");
+      // print(response.);
       if (httpStatusChecker(response)) {
         final List<GetSectorWiseStockListResponse> sectorList = [];
         List apiResponse = json.decode(response.body);
@@ -211,6 +214,8 @@ class SearchRestApiService {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
+      print("below is error");
+      // print(e.toJson());
       throw e;
     }
   }
@@ -226,7 +231,7 @@ class SearchRestApiService {
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
       if (httpStatusChecker(response)) {
-        return ResetCreationStockList().fromJson(jsonDecode(response.body));
+        return ResetCreationStockList.fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

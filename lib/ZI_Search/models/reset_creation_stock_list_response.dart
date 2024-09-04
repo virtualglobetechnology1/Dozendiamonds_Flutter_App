@@ -1,7 +1,7 @@
 class ResetCreationStockList {
   String? msg;
   bool? status;
-  Null data;
+  Null? data;
 
   ResetCreationStockList({this.msg, this.status, this.data});
 

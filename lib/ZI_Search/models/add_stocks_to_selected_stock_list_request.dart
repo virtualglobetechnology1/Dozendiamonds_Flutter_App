@@ -1,3 +1,5 @@
+
+
 import '../../global/models/api_request_response.dart';
 
 class AddStocksToSelectedStockListRequest implements ApiRequestResponse {

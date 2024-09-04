@@ -1,3 +1,4 @@
+import 'package:provider/provider.dart';
 
 import '../../ZI_search/models/add_sector_wise_stock_list.dart';
 import '../../ZI_search/screens/stock_by_sector_page.dart';
