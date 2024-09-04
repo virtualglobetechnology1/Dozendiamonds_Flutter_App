@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/F_Funds/models/get_ladders_funds_info_response.dart';
 import 'package:dozen_diamond/F_Funds/models/account_detail_response.dart';
 import 'package:dozen_diamond/F_Funds/models/get_user_account_details_respone_addFunds.dart';
 import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';

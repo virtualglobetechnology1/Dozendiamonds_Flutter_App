@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dozen_diamond/F_Funds/models/get_ladders_funds_info_response.dart';
 import 'package:dozen_diamond/F_Funds/models/get_user_account_details_respone_addFunds.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
@@ -84,6 +85,27 @@ class FundsRestApiService {
       if (httpStatusChecker(response)) {
         return GetUserAccountDetailsResponse()
             .fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<GetLadderResponse?> getLadder() async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl2$userId/ladder");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      if (httpStatusChecker(response)) {
+        return GetLadderResponse().fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

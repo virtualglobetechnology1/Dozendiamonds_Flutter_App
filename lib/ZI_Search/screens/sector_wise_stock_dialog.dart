@@ -1,5 +1,3 @@
-import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
-
 import 'package:provider/provider.dart';
 
 import '../../ZI_search/models/add_sector_wise_stock_list.dart';
@@ -66,7 +64,7 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       backgroundColor: const Color(0xff1c1c1c),
       child: Container(
-        width: DeviceAspectRatio(context: context).largeScreenWidth,
+        width: double.infinity,
         decoration: BoxDecoration(
           color: const Color(0xff1c1c1c),
           borderRadius: BorderRadius.circular(20),

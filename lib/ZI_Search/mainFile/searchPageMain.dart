@@ -1,13 +1,14 @@
-import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../ZI_Search/stateManagement/search_provider.dart';
 import 'dart:io';
 
-import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
 
-import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
-import '../../ZI_search/stateManagement/socketProvider.dart';
+
+
+import '../screens/search_page.dart';
 
 const appTextStyle =
     TextStyle(color: Colors.white, fontFamily: "Roboto_Condensed");
@@ -21,14 +22,14 @@ class MyHttpOverrides extends HttpOverrides {
   }
 }
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-  ]);
-  HttpOverrides.global = MyHttpOverrides();
-  runApp(const LoginMain());
-}
+// void main() async {
+//   WidgetsFlutterBinding.ensureInitialized();
+//   await SystemChrome.setPreferredOrientations([
+//     DeviceOrientation.portraitUp,
+//   ]);
+//   HttpOverrides.global = MyHttpOverrides();
+//   runApp(const LoginMain());
+// }
 
 class LoginMain extends StatefulWidget {
   const LoginMain({Key? key}) : super(key: key);
@@ -47,9 +48,7 @@ class _LoginMainState extends State<LoginMain> {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider.value(value: BuySellProvider()),
-        ChangeNotifierProvider.value(value: SocketProvider()),
-        ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
+        ChangeNotifierProvider.value(value: SearchProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
