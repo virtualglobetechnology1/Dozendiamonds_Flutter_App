@@ -28,41 +28,59 @@ class GetUserAccountDetailsResponse extends ApiRequestResponse {
 class Data extends ApiRequestResponse {
   int? accountId;
   String? accountRealizedProfit;
-  int? accountUnsettledTradesCount;
-  int? accountOpenOrdersCount;
   int? accountUserId;
   String? accountCashLeft;
-  String? accountCashDeposite;
+  String? accountCashDeposit;
   String? accountCashGain;
   String? createdAt;
   String? updatedAt;
   String? accountFundsInPlay;
+  String? accountUnallocatedCashLeftForTrading;
+  String? accountCashLeftInActiveLadders;
+  String? accountCashNeededForActiveLadders;
+  String? accountExtraCashLeft;
+  String? accountExtraCashGenerated;
+  String? accountCashLeftForNewLadders;
+  String? accountUnsoldStocksCashGain;
 
   Data(
       {this.accountId,
       this.accountRealizedProfit,
-      this.accountUnsettledTradesCount,
-      this.accountOpenOrdersCount,
       this.accountUserId,
       this.accountCashLeft,
-      this.accountCashDeposite,
+      this.accountCashDeposit,
       this.accountCashGain,
       this.createdAt,
       this.updatedAt,
-      this.accountFundsInPlay});
+      this.accountFundsInPlay,
+      this.accountUnallocatedCashLeftForTrading,
+      this.accountCashLeftInActiveLadders,
+      this.accountCashNeededForActiveLadders,
+      this.accountExtraCashLeft,
+      this.accountExtraCashGenerated,
+      this.accountCashLeftForNewLadders,
+      this.accountUnsoldStocksCashGain});
 
   Data fromJson(Map<String, dynamic> json) {
     accountId = json['account_id'];
     accountRealizedProfit = json['account_realized_profit'];
-    accountUnsettledTradesCount = json['account_unsettled_trades_count'];
-    accountOpenOrdersCount = json['account_open_orders_count'];
     accountUserId = json['account_user_id'];
     accountCashLeft = json['account_cash_left'];
-    accountCashDeposite = json['account_cash_deposite'];
+    accountCashDeposit = json['account_cash_deposit'];
     accountCashGain = json['account_cash_gain'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     accountFundsInPlay = json['account_funds_in_play'];
+    accountUnallocatedCashLeftForTrading =
+        json['account_unallocated_cash_left_for_trading'];
+    accountCashLeftInActiveLadders =
+        json['account_cash_left_in_active_ladders'];
+    accountCashNeededForActiveLadders =
+        json['account_cash_needed_for_active_ladders'];
+    accountExtraCashLeft = json['account_extra_cash_left'];
+    accountExtraCashGenerated = json['account_extra_cash_generated'];
+    accountCashLeftForNewLadders = json['account_cash_left_for_new_ladders'];
+    accountUnsoldStocksCashGain = json['account_unsold_stocks_cash_gain'];
     return this;
   }
 
@@ -70,15 +88,24 @@ class Data extends ApiRequestResponse {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['account_id'] = this.accountId;
     data['account_realized_profit'] = this.accountRealizedProfit;
-    data['account_unsettled_trades_count'] = this.accountUnsettledTradesCount;
-    data['account_open_orders_count'] = this.accountOpenOrdersCount;
     data['account_user_id'] = this.accountUserId;
     data['account_cash_left'] = this.accountCashLeft;
-    data['account_cash_deposite'] = this.accountCashDeposite;
+    data['account_cash_deposit'] = this.accountCashDeposit;
     data['account_cash_gain'] = this.accountCashGain;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     data['account_funds_in_play'] = this.accountFundsInPlay;
+    data['account_unallocated_cash_left_for_trading'] =
+        this.accountUnallocatedCashLeftForTrading;
+    data['account_cash_left_in_active_ladders'] =
+        this.accountCashLeftInActiveLadders;
+    data['account_cash_needed_for_active_ladders'] =
+        this.accountCashNeededForActiveLadders;
+    data['account_extra_cash_left'] = this.accountExtraCashLeft;
+    data['account_extra_cash_generated'] = this.accountExtraCashGenerated;
+    data['account_cash_left_for_new_ladders'] =
+        this.accountCashLeftForNewLadders;
+    data['account_unsold_stocks_cash_gain'] = this.accountUnsoldStocksCashGain;
     return data;
   }
 }
