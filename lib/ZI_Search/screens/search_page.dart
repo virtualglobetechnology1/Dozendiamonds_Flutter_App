@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 
 import '../../ZI_search/screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
@@ -78,6 +79,7 @@ class _SearchPageState extends State<SearchPage> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     searchProvider = Provider.of<SearchProvider>(context, listen: true);
     return Scaffold(
       key: _key,
@@ -87,22 +89,28 @@ class _SearchPageState extends State<SearchPage> {
       body: SafeArea(
         child: Stack(
           children: [
-            Column(
-              children: [
-                SizedBox(
-                  height: AppBar().preferredSize.height * 1.2,
-                ),
-                Row(
+            Center(
+              child: Container(
+                width: screenWidth,
+                child: Column(
                   children: [
-                    searchBar(),
-                    stockFilterDialogBoxBtn(),
+                    SizedBox(
+                      height: AppBar().preferredSize.height * 1.2,
+                    ),
+                    Row(
+                      children: [
+                        searchBar(),
+                        stockFilterDialogBoxBtn(),
+                      ],
+                    ),
+                    searchedStockListing(),
+                    if (!searchProvider.isLoading)
+                      searchedStockPaginationBtns(),
+                    if (searchProvider.selectedStockList.data!.isNotEmpty)
+                      ...selectedStockListing(),
                   ],
                 ),
-                searchedStockListing(),
-                if (!searchProvider.isLoading) searchedStockPaginationBtns(),
-                if (searchProvider.selectedStockList.data!.isNotEmpty)
-                  ...selectedStockListing(),
-              ],
+              ),
             ),
             CustomHomeAppBarWithProvider(
               backButton: false,
