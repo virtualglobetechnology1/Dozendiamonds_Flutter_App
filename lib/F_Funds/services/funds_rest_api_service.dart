@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:dozen_diamond/F_Funds/models/account_cash_details_response.dart';
+import 'package:dozen_diamond/F_Funds/models/get_ladders_funds_info_response.dart';
 import 'package:dozen_diamond/F_Funds/models/get_user_account_details_respone_addFunds.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
@@ -15,33 +17,13 @@ import '../models/total_cash_available_response.dart';
 class FundsRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
-  static const baseUrl_v2 = ApiConstant.baseUrl1_v2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
 
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
-
-  Future<TotalCashAvailableResponse> totalCashAvailable() async {
-    try {
-      var accessToken = await _generateToken;
-
-      final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/useraccounttcavalue");
-      var response = await http.get(url, headers: {
-        "Content-Type": "application/json",
-        ApiConstant.authorizationHeaderKeyName: accessToken,
-      });
-      if (httpStatusChecker(response)) {
-        return TotalCashAvailableResponse().fromJson(jsonDecode(response.body));
-      } else {
-        throw HttpApiException(errorCode: 404);
-      }
-    } catch (e) {
-      throw e;
-    }
-  }
 
   Future<AddFundsToUserAccountResponse?> addFundsToUserPaperAccount(
       AddFundsToUserAccountRequest requestBody) async {
@@ -89,6 +71,50 @@ class FundsRestApiService {
       }
     } catch (e) {
       throw e;
+    }
+  }
+
+  Future<GetLadderResponse?> getLadder() async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl2$userId/ladder");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      if (httpStatusChecker(response)) {
+        return GetLadderResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<AccountCashDetailsResponse?> getAccountCashDetails() async {
+    try {
+      var accessToken = await _generateToken;
+      var userId = await _getUserID;
+
+      var url = Uri.parse("$baseUrl_v2$userId/account-cash-details/fetch");
+
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      if (httpStatusChecker(response)) {
+        return AccountCashDetailsResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: response.statusCode);
+      }
+    } catch (err) {
+      print(
+          "Error in the getAccountCashDetails function in the funds rest api service $err");
     }
   }
 }
