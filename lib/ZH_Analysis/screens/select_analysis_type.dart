@@ -394,7 +394,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                 _stockListApiCall && selectedStockList.isEmpty ? 0.0 : 24.0,
             hint: Text(
               !stocksPresent
-                  ? "Select Ticker"
+                  ? "No Stocks"
                   : _selectedStockDropdownPlaceholder ?? '',
               style: TextStyle(color: Colors.white),
             ),
