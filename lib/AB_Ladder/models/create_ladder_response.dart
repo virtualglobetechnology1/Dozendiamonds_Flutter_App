@@ -3,16 +3,12 @@ import '../../global/models/api_request_response.dart';
 class CreateLadderResponse implements ApiRequestResponse {
   bool? status;
   String? message;
-  Success? success;
 
-  CreateLadderResponse({this.status, this.message, this.success});
+  CreateLadderResponse({this.status, this.message});
   @override
   CreateLadderResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    success = json['success'] != null
-        ? new Success().fromJson(json['success'])
-        : null;
     return this;
   }
 
@@ -21,9 +17,6 @@ class CreateLadderResponse implements ApiRequestResponse {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['status'] = this.status;
     data['message'] = this.message;
-    if (this.success != null) {
-      data['success'] = this.success!.toJson();
-    }
     return data;
   }
 }
