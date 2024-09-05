@@ -1,3 +1,5 @@
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_screen1.dart';
@@ -9,7 +11,6 @@ import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 
-import './createladder_step2.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
@@ -28,7 +29,7 @@ class CreateLadderSelectStock extends StatefulWidget {
 class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   CreateLadderProvider? stateProvider;
   FundsProvider? _fundsProvider;
-
+  late NavigationProvider _navigationProvider;
   StockPriceListener? _stockPriceListener;
   RestApiService restApiService = RestApiService();
   bool isListReorderable = false;
@@ -43,7 +44,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     super.initState();
     stateProvider = Provider.of(context, listen: false);
     _fundsProvider = Provider.of(context, listen: false);
-
+    _navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: false);
     _stockPriceListener = Provider.of(context, listen: false);
     stateProvider!.index = 0;
     callInitialApi();
@@ -241,7 +243,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 child: IconButton(
                   onPressed: () async {
                     await _deleteUserStockFromCreationStockList(
-                        stockLadderProvData.clpId);
+                        stockLadderProvData.ladId);
                   },
                   icon: Icon(
                     Icons.remove_circle_outline,
@@ -264,7 +266,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          " ${stockLadderProvData.clpStockName} ${stockLadderProvData.stockLadders?[i].ladderName} - ${stockLadderProvData.stockLadders?[i].ladderStatus}",
+                          " ${stockLadderProvData.clpStockName} ${stockLadderProvData.stockLadders?[i].ladId} - ${stockLadderProvData.stockLadders?[i].ladStatus}",
                           style: TextStyle(fontSize: 15),
                         ),
                         Row(
@@ -372,22 +374,14 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             child: ElevatedButton(
               onPressed: () {
                 if (!_isBtnClicked) {
-                  Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) => CreateLadder2(
-                          value.ladderCreationScreen1[value.index].clpId,
-                          value.ladderCreationScreen1[value.index].clpStockName,
-                          value.ladderCreationScreen1[value.index].stockLadders
-                                      ?.isNotEmpty ??
-                                  false
-                              ? value.ladderCreationScreen1[value.index]
-                                      .stockLadders![0].ladderName ??
-                                  ""
-                              : "",
-                          0)));
+                  _navigationProvider.selectedIndex = 5;
+                  CommonScreen();
+                  // Navigator.of(context).push(
+                  //     MaterialPageRoute(builder: (context) => CreateLadder2()));
                 }
               },
               child: Text(
-                  "Select ${value.ladderCreationScreen1[value.index].clpStockName} Parameters"),
+                  "Select ${value.ladderCreationParametersScreen1.clpStockName} Parameters"),
             ),
           );
         },
@@ -490,40 +484,69 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SizedBox(
-                  height: AppBar().preferredSize.height * 1.2,
-                ),
-                buildLadderTitle(),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    selectSequenceTitle(),
-                    checkboxToToggleReordering(),
-                  ],
-                ),
-                unallocatedCashAvailableForLadder(),
-                SizedBox(
-                  height: 7,
-                ),
-                extraCashAvailableForLadder(),
-                Expanded(flex: 4, child: stockListing()),
-                Expanded(child: selectLadderParameterBtn())
-              ],
-            ),
-            CustomHomeAppBarWithProvider(backButton: true),
-          ],
+    return WillPopScope(
+      onWillPop: () async {
+        _navigationProvider.selectedIndex =
+            _navigationProvider.previousSelectedIndex;
+        CommonScreen();
+        return false;
+      },
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        body: SafeArea(
+          child: Stack(
+            children: [
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    height: AppBar().preferredSize.height * 1.2,
+                  ),
+                  Container(
+                    margin: const EdgeInsets.symmetric(vertical: 5),
+                    color: const Color.fromARGB(255, 45, 44, 44),
+                    width: double.infinity,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 10),
+                          child: const Text(
+                            'Review Stock Cash Allocation',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 17.5,
+                              fontWeight: FontWeight.w100,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      selectSequenceTitle(),
+                      checkboxToToggleReordering(),
+                    ],
+                  ),
+                  unallocatedCashAvailableForLadder(),
+                  SizedBox(
+                    height: 7,
+                  ),
+                  extraCashAvailableForLadder(),
+                  Expanded(flex: 4, child: stockListing()),
+                  Expanded(child: selectLadderParameterBtn())
+                ],
+              ),
+              CustomHomeAppBarWithProvider(backButton: true),
+            ],
+          ),
         ),
+        // ),
       ),
-      // ),
     );
   }
 }

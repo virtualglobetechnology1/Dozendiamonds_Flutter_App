@@ -3,11 +3,20 @@ import 'package:provider/provider.dart';
 
 class NavigationProvider extends ChangeNotifier {
   int _selectedIndex = 0;
+  int _previousSelectedIndex = 0;
 
   int get selectedIndex => _selectedIndex;
+  int get previousSelectedIndex => _previousSelectedIndex;
 
   set selectedIndex(int value) {
+    print("here is the value in the selectedIndex $value");
+    previousSelectedIndex = selectedIndex;
     _selectedIndex = value;
+    notifyListeners();
+  }
+
+  set previousSelectedIndex(int index) {
+    _previousSelectedIndex = index;
     notifyListeners();
   }
 
@@ -23,6 +32,7 @@ class NavigationProvider extends ChangeNotifier {
   void onItemTapped(int index,
       {bool displayFilterDialogInPortfolioPage = true}) {
     displayFilterDialog = displayFilterDialogInPortfolioPage;
+    previousSelectedIndex = selectedIndex;
     selectedIndex = index;
     notifyListeners();
   }
