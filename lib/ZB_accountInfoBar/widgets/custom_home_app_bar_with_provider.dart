@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +24,7 @@ class CustomHomeAppBarWithProvider extends StatefulWidget {
 class _CustomHomeAppBarWithProviderState
     extends State<CustomHomeAppBarWithProvider> {
   late CustomHomeAppBarProvider customHomeAppBarProvider;
+  late NavigationProvider navigationProvider;
   FundsProvider? _fundsProvider;
 
   @override
@@ -34,6 +36,8 @@ class _CustomHomeAppBarWithProviderState
           Provider.of<CustomHomeAppBarProvider>(context, listen: false);
       customHomeAppBarProvider.callInitialApi();
     });
+    navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: false);
   }
 
   Widget _extraCashWidget(
@@ -84,7 +88,8 @@ class _CustomHomeAppBarWithProviderState
         widget.backButton
             ? IconButton(
                 onPressed: () {
-                  Navigator.pop(context);
+                  navigationProvider.selectedIndex =
+                      navigationProvider.previousSelectedIndex;
                 },
                 icon: const Icon(
                   Icons.arrow_back_ios,
