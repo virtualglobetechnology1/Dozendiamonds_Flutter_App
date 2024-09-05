@@ -5,8 +5,9 @@ import '../../ZI_search/screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 
 import '../../global/models/http_api_exception.dart';
-import '../models/get_sector_wise_stock_list_response.dart';
+import '../models/sector_response.dart';
 import '../services/search_rest_api_service.dart';
+import '../stateManagement/search_provider.dart';
 
 class SectorWiseStockListDialog extends StatefulWidget {
   final BuildContext activityContext;
@@ -22,44 +23,25 @@ class SectorWiseStockListDialog extends StatefulWidget {
 }
 
 class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
-  final List<SectorWiseStockListModel> sectorWiseStockList = [];
-  bool isLoading = true;
+
+  late SearchProvider searchProvider;
 
   @override
   void initState() {
     super.initState();
-    _sectorWiseStock();
+
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      searchProvider = Provider.of<SearchProvider>(context, listen: false);
+      searchProvider.getSectorList();
+    });
+
   }
 
-  void _sectorWiseStock() async {
-    try {
-      List<GetSectorWiseStockListResponse>? res =
-          await SearchRestApiService().getSectorWiseStockList();
 
-      if (mounted) {
-        setState(() {
-          isLoading = false;
-        });
-      }
-      for (var i = 0; i < res!.length; i++) {
-        sectorWiseStockList.add(
-          SectorWiseStockListModel(
-            stockName: res[i].secName!,
-            route: StockBySectorPage(
-                refreshProviderState: true,
-                selectedSector: res[i].secName!,
-                updateIndex: widget.updateIndex),
-            // BankingSectorStockSelectedPage(),
-          ),
-        );
-      }
-    } on HttpApiException catch (err) {
-      print(err);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
+    searchProvider = Provider.of<SearchProvider>(context, listen: true);
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       backgroundColor: const Color(0xff1c1c1c),
@@ -106,7 +88,7 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
               ],
             ),
             Flexible(
-              child: isLoading
+              child: searchProvider.isLoading
                   ? const Center(
                       child: Text("N/A"),
                     )
@@ -116,7 +98,7 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
                       child: SingleChildScrollView(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
-                          children: sectorWiseStockList
+                          children: searchProvider.sectorList
                               .map(
                                 (e) => Column(
                                   children: [

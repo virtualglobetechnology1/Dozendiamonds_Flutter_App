@@ -1,28 +1,14 @@
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-
-import '../../ZI_search/screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../ZI_search/models/add_sector_wise_stock_list.dart';
 import '../../global/constants/custom_colors_light.dart';
-import '../../global/functions/debouncer.dart';
-import '../../global/models/http_api_exception.dart';
-import '../../global/services/stock_price_listener.dart';
-import '../../global/widgets/selected_stock_warning_dialog.dart';
-import '../models/delete_user_stocks_draft_response.dart';
-import '../models/get_searching_stocks_by_name_request.dart';
-import '../models/get_sector_wise_stock_list_response.dart';
-import '../models/selected_stock_list_request.dart';
-import '../models/selected_stock_list_respone.dart';
-import '../../ZI_search/models/sector_stock_selected_model.dart';
-import '../models/add_stocks_to_selected_stock_list_request.dart';
-import '../models/delete_user_stocks_draft_request.dart';
-import '../services/search_rest_api_service.dart';
+import '../models/ticker_model.dart';
 import '../stateManagement/search_provider.dart';
-import '../widgets/stock_add_query_dialog.dart';
 
 class SearchPage extends StatefulWidget {
   final Function updateIndex;
@@ -40,7 +26,7 @@ class SearchPage extends StatefulWidget {
 class _SearchPageState extends State<SearchPage> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   late SearchProvider searchProvider;
-
+  late NavigationProvider navigationProvider;
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
   }
@@ -50,18 +36,23 @@ class _SearchPageState extends State<SearchPage> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      searchProvider = Provider.of<SearchProvider>(context, listen: false);
-      searchProvider.getSelectedStockList().then((value) {
-        searchProvider.searchingStocKByName(searchProvider.currentPage);
-      });
+      prepareScreen();
+    });
+    navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: false);
+  }
 
-      searchProvider.sectorWiseStock(widget.updateIndex);
-      Future.delayed(Duration.zero).then((value) async {
-        await showDialog(
-            context: context,
-            builder: (ctx) => filterDialogbox(),
-            barrierDismissible: false);
-      });
+  Future<void> prepareScreen() async {
+    searchProvider = Provider.of<SearchProvider>(context, listen: false);
+    await searchProvider.getSelectedStockList();
+    searchProvider.searchingStockByNameNew(searchProvider.currentPage);
+    searchProvider.getSectorList();
+
+    Future.delayed(Duration.zero).then((value) async {
+      await showDialog(
+          context: context,
+          builder: (ctx) => filterDialogbox(),
+          barrierDismissible: false);
     });
   }
 
@@ -70,12 +61,6 @@ class _SearchPageState extends State<SearchPage> {
     super.didChangeDependencies();
   }
 
-  // void _updateState() {
-  //   if (mounted) {
-  //     setState(() {});
-  //   }
-  // }
-
   @override
   Widget build(BuildContext context) {
     searchProvider = Provider.of<SearchProvider>(context, listen: true);
@@ -83,7 +68,7 @@ class _SearchPageState extends State<SearchPage> {
       key: _key,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       resizeToAvoidBottomInset: false,
-      // drawer: const NavigationDrawerWidget(),
+      drawer: const NavigationDrawerWidget(),
       body: SafeArea(
         child: Stack(
           children: [
@@ -99,8 +84,11 @@ class _SearchPageState extends State<SearchPage> {
                   ],
                 ),
                 searchedStockListing(),
-                if (!searchProvider.isLoading) searchedStockPaginationBtns(),
-                if (searchProvider.selectedStockList.data!.isNotEmpty)
+                (!searchProvider.isLoading)
+                    ? searchedStockPaginationBtns()
+                    : Container(),
+                if (searchProvider.selectedStockList.data != null &&
+                    searchProvider.selectedStockList.data!.isNotEmpty)
                   ...selectedStockListing(),
               ],
             ),
@@ -228,8 +216,8 @@ class _SearchPageState extends State<SearchPage> {
   Widget sectorListDialogBox() {
     return StatefulBuilder(
       builder: (context, _localState) {
-        if (searchProvider.sectorWiseStockList.isEmpty) {
-          searchProvider.sectorWiseStock(widget.updateIndex).then((value) {
+        if (searchProvider.sectorList.isEmpty) {
+          searchProvider.getSectorList().then((value) {
             _localState(() {});
           });
         }
@@ -280,7 +268,7 @@ class _SearchPageState extends State<SearchPage> {
                   ],
                 ),
                 Flexible(
-                  child: searchProvider.sectorWiseStockList.isEmpty
+                  child: searchProvider.sectorList.isEmpty
                       ? Center(
                           child:
                               const Text("N/A", style: TextStyle(fontSize: 20)))
@@ -290,7 +278,7 @@ class _SearchPageState extends State<SearchPage> {
                           child: SingleChildScrollView(
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
-                              children: searchProvider.sectorWiseStockList
+                              children: searchProvider.sectorList
                                   .map(
                                     (e) => Column(
                                       children: [
@@ -312,13 +300,11 @@ class _SearchPageState extends State<SearchPage> {
                                             ),
                                             onTap: () async {
                                               Navigator.pop(context);
+                                              searchProvider.currentPage = 0;
+                                              searchProvider.isLoading = true;
                                               await Navigator.of(context).push(
                                                 MaterialPageRoute(
                                                   builder: (_) {
-                                                    searchProvider.currentPage =
-                                                        0;
-                                                    searchProvider.isLoading =
-                                                        true;
                                                     return e.route;
                                                   },
                                                 ),
@@ -368,7 +354,7 @@ class _SearchPageState extends State<SearchPage> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(selectedStock.symSecurityId!),
+            Text(selectedStock.ssTicker),
             SizedBox(
               width: 2,
             ),
@@ -377,27 +363,31 @@ class _SearchPageState extends State<SearchPage> {
                     maxHeight: 35, minHeight: 35, minWidth: 30, maxWidth: 30),
                 padding: EdgeInsets.zero,
                 onPressed: () async {
-                  bool _stockInListExist = false;
-                  int? indexIfExist;
+                  // bool _stockInListExist = false;
+                  // int? indexIfExist;
+                  //
+                  // List<TickerModel> stockList =
+                  //     searchProvider.tickerList;
+                  //
+                  // for (int i = 0; i < stockList.length; i++) {
+                  //   if (stockList[i].tickerId == selectedStock.ssTickerId) {
+                  //     _stockInListExist = true;
+                  //     indexIfExist = i;
+                  //   }
+                  // }
+                  // if (_stockInListExist) {
+                  //   await searchProvider.deleteStockDraftList(selectedStock.ssTickerId,
+                  //       selectedStock.ssTicker, indexIfExist!, context);
+                  // } else {
+                  //   searchProvider.removeSelectedStock(
+                  //       selectedStock.ssTickerId, selectedStock.ssTicker, context);
+                  // }
 
-                  List<SectorStockSelectedModel> stockList =
-                      searchProvider.stockList;
-
-                  for (int i = 0; i < stockList.length; i++) {
-                    if (stockList[i].symId == selectedStock.symId) {
-                      _stockInListExist = true;
-                      indexIfExist = i;
-                    }
-                  }
-                  if (_stockInListExist) {
-                    await searchProvider.deleteStockDraftList(
-                        selectedStock.symId!,
-                        selectedStock.symSecurityId!,
-                        indexIfExist!);
-                  } else {
-                    searchProvider.removeSelectedStock(selectedStock.symId!,
-                        selectedStock.symSecurityId!, context);
-                  }
+                  searchProvider.removeSelectedStockNew(
+                      selectedStock.ssTickerId,
+                      selectedStock.ssTicker,
+                      context,
+                      selectedStock);
                 },
                 icon: Icon(
                   Icons.remove_circle_outline,
@@ -435,7 +425,7 @@ class _SearchPageState extends State<SearchPage> {
 
                     searchProvider.currentPage -= 1;
 
-                    searchProvider.searchingStocKByName(
+                    searchProvider.searchingStockByNameNew(
                         searchProvider.currentPage,
                         query: searchProvider.textEditingController.text);
                   }
@@ -444,7 +434,7 @@ class _SearchPageState extends State<SearchPage> {
             )
           else
             const SizedBox(),
-          if (searchProvider.stockList.length >= 50)
+          if (searchProvider.tickerList.length >= 50)
             Container(
               margin: const EdgeInsets.only(right: 40, bottom: 0),
               child: InkWell(
@@ -457,7 +447,7 @@ class _SearchPageState extends State<SearchPage> {
                   searchProvider.isLoading = true;
                   searchProvider.currentPage += 1;
 
-                  searchProvider.searchingStocKByName(
+                  searchProvider.searchingStockByNameNew(
                       searchProvider.currentPage,
                       query: searchProvider.textEditingController.text);
                 },
@@ -541,6 +531,11 @@ class _SearchPageState extends State<SearchPage> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
+            // Container(
+            //   height: 22,
+            //   width: 22,
+            //   color: Colors.red,
+            // ),
             Image.asset(
               "lib/global/assets/icons/filter.png",
               height: 22,
@@ -560,7 +555,7 @@ class _SearchPageState extends State<SearchPage> {
 
   Widget searchedStockListing() {
     return Expanded(
-      child: searchProvider.stockList.isEmpty
+      child: searchProvider.tickerList.isEmpty
           ? Container(
               margin: EdgeInsets.only(
                   top: MediaQuery.of(context).size.height * 0.25),
@@ -595,7 +590,7 @@ class _SearchPageState extends State<SearchPage> {
                                     ),
                                     child: Text(
                                       searchProvider
-                                          .stockList[index].symExchange,
+                                          .tickerList[index].tickerExchange,
                                       style: const TextStyle(
                                           color:
                                               Color.fromARGB(255, 20, 24, 228)),
@@ -603,8 +598,7 @@ class _SearchPageState extends State<SearchPage> {
                                   ),
                                   const SizedBox(width: 20),
                                   Text(
-                                    searchProvider
-                                        .stockList[index].symSecurityId,
+                                    searchProvider.tickerList[index].ticker,
                                     style: const TextStyle(
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -613,7 +607,7 @@ class _SearchPageState extends State<SearchPage> {
                                   Expanded(
                                     child: Text(
                                       searchProvider
-                                          .stockList[index].symIssuerName,
+                                          .tickerList[index].tickerIssuerName,
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
@@ -625,14 +619,16 @@ class _SearchPageState extends State<SearchPage> {
                                 data: ThemeData(
                                     unselectedWidgetColor: Colors.white),
                                 child: searchProvider
-                                        .stockList[index].isSelected
+                                        .tickerList[index].isSelected
                                     ? SizedBox(height: 45)
                                     : IconButton(
                                         onPressed: () async {
-                                          if (searchProvider.isBtnClicked) {
+                                          print("tap");
+                                          print(searchProvider.isBtnClicked);
+                                          if (!searchProvider.isBtnClicked) {
                                             searchProvider.isBtnClicked = true;
                                             await searchProvider
-                                                .updateSelectedStockList(
+                                                .updateSelectedStockListNew(
                                                     index, context);
                                           }
                                         },
@@ -646,7 +642,7 @@ class _SearchPageState extends State<SearchPage> {
                           ],
                         );
                       },
-                      itemCount: searchProvider.stockList.length,
+                      itemCount: searchProvider.tickerList.length,
                       separatorBuilder: (context, index) => const Divider(
                         color: Colors.white24,
                         height: 0,
@@ -707,11 +703,13 @@ class _SearchPageState extends State<SearchPage> {
                     searchProvider.isBtnClicked = true;
                     searchProvider.searchBarFocus.unfocus();
                     searchProvider.textEditingController.clear();
+                    navigationProvider.selectedIndex = 4;
+                    searchProvider.isBtnClicked = false;
+                    CommonScreen();
                   }
                 },
                 style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
-                child: Text('Next',
-                    style: TextStyle(color: Colors.white, fontSize: 17))),
+                child: Text('Next', style: TextStyle(fontSize: 17))),
           ),
         ],
       ),

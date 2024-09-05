@@ -3,20 +3,20 @@
 import '../../global/models/api_request_response.dart';
 
 class AddStocksToSelectedStockListRequest implements ApiRequestResponse {
-  List<int>? stockList;
+  int tickerId;
 
-  AddStocksToSelectedStockListRequest({this.stockList});
+  AddStocksToSelectedStockListRequest({required this.tickerId});
 
   @override
   AddStocksToSelectedStockListRequest fromJson(Map<String, dynamic> json) {
-    stockList = json['stockList'].cast<int>();
+    tickerId = json['ticker_id'];
     return this;
   }
 
   @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['stockList'] = stockList;
+    data['tickerId'] = tickerId;
     return data;
   }
 }

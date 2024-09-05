@@ -1,35 +1,17 @@
-import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import 'package:dozen_diamond/ZI_Search/models/ticker_model.dart';
 
 import '../../global/constants/custom_colors_light.dart';
-import '../../global/functions/debouncer.dart';
-import '../../global/models/http_api_exception.dart';
-import '../../global/services/stock_price_listener.dart';
-import '../models/delete_user_stocks_draft_response.dart';
-import '../models/get_bse_stock_name_by_sector_request.dart';
-import '../models/get_searching_stocks_by_name_response.dart';
-import '../models/get_stock_name_list_request.dart';
-import '../../ZI_search/models/sector_stock_selected_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import '../models/selected_stock_list_request.dart';
-import '../models/selected_stock_list_respone.dart';
-import '../../global/widgets/selected_stock_warning_dialog.dart';
-import '../models/add_stocks_to_selected_stock_list_request.dart';
-import '../models/delete_user_stocks_draft_request.dart';
-import '../services/search_rest_api_service.dart';
 import '../stateManagement/search_provider.dart';
-import '../widgets/stock_add_query_dialog.dart';
 
 class StockBySectorPage extends StatefulWidget {
   final String selectedSector;
   final bool refreshProviderState;
 
-  final Function updateIndex;
   const StockBySectorPage(
       {Key? key,
       required this.selectedSector,
-      required this.updateIndex,
       required this.refreshProviderState})
       : super(key: key);
 
@@ -38,363 +20,131 @@ class StockBySectorPage extends StatefulWidget {
 }
 
 class _SelectedStockPageState extends State<StockBySectorPage> {
-  Debouncer debouncer = Debouncer(milliSeconds: 500);
-  // CustomHomeAppBarProvider? appBarProvider;
-  SearchProvider? _socketProviderWithoutListener;
-  // CreateLadderProvider? _createLadderProvider;
-  StockPriceListener? _stockPriceListener;
-  // BuySellProvider? _buySellProvider;
-  FocusNode _searchBarFocus = FocusNode();
-  bool _isBtnClicked = false;
-  SearchProvider _socketProvider({bool listen = true}) {
-    return Provider.of<SearchProvider>(context, listen: false);
-  }
-
-  final textEditingController = TextEditingController();
-  bool isLoading = true;
-  int currentPage = 0;
-  int currentPage1 = 0;
-  List<int> stockIdList = [];
-  SelectedStockListResponse? _selectedStockList;
+  late SearchProvider searchProvider;
 
   @override
   void initState() {
     super.initState();
 
-    // _buySellProvider = Provider.of(context, listen: false);
-    _socketProviderWithoutListener = Provider.of(context, listen: false);
-    _stockPriceListener = Provider.of(context, listen: false);
-    // appBarProvider = Provider.of(context, listen: false);
-    // _createLadderProvider = Provider.of(context, listen: false);
-    callInitialApi();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      searchProvider = Provider.of<SearchProvider>(context, listen: false);
+      searchProvider.callInitialApi();
+    });
   }
 
-  void callInitialApi() async {
-    try {
-      await getSelectedStockList();
-      print("the await function is executed");
-    } on HttpApiException catch (err) {
-      print(err);
-    } finally {
-      print("in the finally block");
-    }
-  }
-
-  Future<bool> getHistoricalData(String stockName) async {
-    try {
-      // await _buySellProvider!.getHistoricalDataOfStock(stockName);
-      print("await function is exceuted");
-      return true;
-    } on HttpApiException catch (err) {
-      _isBtnClicked = false;
-      if (err.errorCode == 404 &&
-          err.errorTitle == "The symbol name is not found.") {
-        String warningMessage =
-            "We're sorry, but the historical data for $stockName is currently unavailable.";
-        bool? userDecision = await showDialog(
-            context: context,
-            builder: (ctx) =>
-                StockAddQueryDialog(warningMessage: warningMessage));
-        return userDecision ?? false;
-      } else {
-        return false;
-      }
-    } finally {
-      print("in the finally block");
-    }
-  }
-
-  Future<void> searchingStocKByName(int pageNumber, {String query = ""}) async {
-    try {
-      final res = await SearchRestApiService().getBseStockNameBySector(
-          GetBseStockNameBySectorRequest(
-              pageNumber: pageNumber,
-              stockName: query,
-              sector: widget.selectedSector));
-      print("await block is exceuted");
-      final List<SectorStockSelectedModel> searchByName = [];
-      for (var i = 0; i < res!.data!.length; i++) {
-        bool _isSelected = false;
-        if (_selectedStockList!.data!.isNotEmpty) {
-          for (int j = 0; j < _selectedStockList!.data!.length; j++) {
-            if (_selectedStockList!.data![j].symId == res.data![i].symId) {
-              _isSelected = true;
-            }
-          }
+  @override
+  Widget build(BuildContext context) {
+    searchProvider = Provider.of<SearchProvider>(context, listen: true);
+    return WillPopScope(
+      onWillPop: () async {
+        if (widget.refreshProviderState == true) {
+          await searchProvider.getTickerList(
+              searchProvider.currentPage, widget.selectedSector);
         }
-        searchByName.add(SectorStockSelectedModel(
-          changeInValue: "",
-          currentValue: "",
-          percentVariation: "",
-          stockName: res.data![i].symIssuerName!,
-          subStockDetail: res.data![i].symSecurityName!,
-          symSymbol: res.data![i].symSecurityId!,
-          isInProfit: false,
-          isSelected: _isSelected,
-          symId: int.tryParse(res.data![i].symId.toString()) ?? 0,
-          symExchange: res.data![i].symExchange ?? "",
-          symGroup: res.data![i].symGroup ?? "",
-          symIssuerName: res.data![i].symIssuerName ?? "",
-          symSecurityId: res.data![i].symSecurityId ?? "",
-        ));
-      }
-      _socketProvider(listen: false).updateSectorList(searchByName);
-      if (mounted) {
-        setState(() {
-          isLoading = false;
-        });
-      }
-    } on HttpApiException catch (err) {
-      _isBtnClicked = false;
-      print(err);
-    } finally {
-      print("in the finally block");
-    }
-  }
-
-  Future<void> _removeSelectedStock(int symId, String symSecurityId) async {
-    try {
-      await SearchRestApiService()
-          .deleteStockFromSelectedStockList(
-              DeleteStockFromSelectedStockListRequest(stockId: symId))
-          .then((value) {
-        if (value!.status!) {
-          getSelectedStockList();
-          // appBarProvider!.fetchUserAccountDetails();
-        } else {
-          if (value.data?.anyLadderActive ?? false) {
-            showDialog(
-                context: context,
-                builder: (context) {
-                  return SelectedStockWarningDialog(
-                      warningMessage: value.message!,
-                      ladderName: value.data?.ladders,
-                      stockName: symSecurityId,
-                      isForWarning: true,
-                      symId: symId);
-                });
-          } else {
-            showDialog(
-                context: context,
-                builder: (context) {
-                  return SelectedStockWarningDialog(
-                    warningMessage: value.message!,
-                    ladderName: value.data?.ladders,
-                    stockName: symSecurityId,
-                    isForWarning: false,
-                    symId: symId,
-                  );
-                });
-          }
-        }
-      });
-      print("await operation performed");
-    } on HttpApiException catch (err) {
-      _isBtnClicked = false;
-      print(err);
-    } finally {
-      print("in the finally block");
-    }
-  }
-
-  Future<void> _resetCreationStockList() async {
-    try {
-      await SearchRestApiService().resetCreationStockList();
-
-      // await _createLadderProvider!.getUserStockAndLadder(_stockPriceListener!);
-      // await Navigator.of(context).push(
-      //     MaterialPageRoute(builder: (context) => CreateLadderSelectStock()));
-      _isBtnClicked = false;
-      await searchingStocKByName(0);
-      print("await operations done");
-    } on HttpApiException catch (err) {
-      print(err);
-    } finally {
-      print("in the finally block");
-    }
-  }
-
-  Future<void> _deleteStockDraftList(
-      int symId, String symSecurityId, int index) async {
-    try {
-      final pref = await SharedPreferences.getInstance();
-      DeleteStockFromSelectedStockListResponse? value =
-          await SearchRestApiService().deleteStockFromSelectedStockList(
-              DeleteStockFromSelectedStockListRequest(stockId: symId));
-      print("sync operation done");
-
-      if (value!.status!) {
-        await getSelectedStockList();
-        // await appBarProvider!.fetchUserAccountDetails();
-        _socketProviderWithoutListener!.updateSelectedStock(index, false);
-      } else {
-        showDialog(
-            context: context,
-            builder: (context) {
-              return SelectedStockWarningDialog(
-                  warningMessage: value.message!,
-                  ladderName: value.data?.ladders,
-                  stockName: symSecurityId,
-                  isForWarning: value.data?.anyLadderActive,
-                  symId: symId);
-            });
-      }
-    } on HttpApiException catch (err) {
-      _isBtnClicked = false;
-      print(err);
-    } finally {
-      print("in the finally block");
-    }
-  }
-
-  Future<void> getSelectedStockList() async {
-    try {
-      // isLoading = true;
-      SharedPreferences pref = await SharedPreferences.getInstance();
-
-      SelectedStockListResponse? value = await SearchRestApiService()
-          .getSelectedStockList(SelectedStockListRequest(
-        regId: pref.getInt("reg_id").toString(),
-      ));
-
-      _selectedStockList = value!;
-      // await _bseStockNameList(currentPage);
-      await searchingStocKByName(currentPage,
-          query: textEditingController.text);
-    } catch (err) {
-      _isBtnClicked = false;
-      print(err);
-    }
-  }
-
-  Future<void> _bseStockNameList(int pageNumber) async {
-    try {
-      if (mounted) {
-        setState(() {
-          // isLoading = true;
-        });
-      }
-      GetSearchingStocksByNameResponse? res = await SearchRestApiService()
-          .getBseStockNameBySector(GetBseStockNameBySectorRequest(
-        stockName: "",
-        sector: widget.selectedSector,
-        pageNumber: pageNumber,
-      ));
-
-      print("the await function is executed");
-      final List<SectorStockSelectedModel> stockListTemp = [];
-      for (var i = 0; i < res!.data!.length; i++) {
-        bool _isSelected = false;
-        if (_selectedStockList!.data!.isNotEmpty) {
-          for (int j = 0; j < _selectedStockList!.data!.length; j++) {
-            if (_selectedStockList!.data![j].symId == res.data![i].symId) {
-              _isSelected = true;
-            }
-          }
-        }
-        stockListTemp.add(
-          SectorStockSelectedModel(
-            symExchange: res.data![i].symExchange!,
-            symGroup: res.data![i].symGroup!,
-            symSecurityId: res.data![i].symSecurityId!,
-            symId: res.data![i].symId!,
-            currentValue: "",
-            changeInValue: "",
-            percentVariation: "",
-            symSymbol: res.data![i].symSecurityId!,
-            stockName: res.data![i].symIssuerName!,
-            subStockDetail: res.data![i].symSecurityName!,
-            isSelected: _isSelected,
+        Navigator.of(context).pop();
+        return true;
+      },
+      child: Scaffold(
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        resizeToAvoidBottomInset: false,
+        // drawer: const NavigationDrawerWidget(),
+        body: SafeArea(
+          child: Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 60.0),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Column(children: [
+                        _selectStockTitle(),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        _stocksSearchBar(),
+                        searchProvider.tickerList.isEmpty
+                            ? _noStockAvailableUI()
+                            : Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 20),
+                                  child: searchProvider.isLoading
+                                      ? const Center(
+                                          child: CircularProgressIndicator(
+                                            color: Colors.white,
+                                          ),
+                                        )
+                                      : searchProvider.tickerList.isEmpty
+                                          ? _noStockAvailableUI()
+                                          : ListView.separated(
+                                              itemBuilder: (context, index) {
+                                                return _stockUI(
+                                                    searchProvider
+                                                        .tickerList[index],
+                                                    index);
+                                              },
+                                              itemCount: searchProvider
+                                                  .tickerList.length,
+                                              separatorBuilder:
+                                                  (context, index) =>
+                                                      const Divider(
+                                                color: Colors.white24,
+                                                height: 0,
+                                              ),
+                                            ),
+                                ),
+                              )
+                      ]),
+                    ),
+                    if (!searchProvider.isLoading)
+                      Container(
+                        decoration: BoxDecoration(
+                          border: Border(
+                            top: BorderSide(
+                                color: false // value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white),
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            _paginationBtns(),
+                            if (searchProvider
+                                .selectedStockList.data!.isNotEmpty) ...[
+                              _selectedStocksTitle(),
+                              SizedBox(
+                                height: 5,
+                              ),
+                              Container(
+                                constraints: BoxConstraints(
+                                    maxHeight:
+                                        MediaQuery.of(context).size.height *
+                                            0.11),
+                                width: MediaQuery.of(context).size.width * 0.97,
+                                child: SingleChildScrollView(
+                                  padding: EdgeInsets.zero,
+                                  scrollDirection: Axis.vertical,
+                                  child: Wrap(children: _selectedStockTag()),
+                                ),
+                              ),
+                              _createLadderProcessBtn(),
+                            ],
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              // CustomHomeAppBarWithProvider(backButton: true),
+            ],
           ),
-        );
-      }
-      _socketProvider(listen: false).updateSectorList(stockListTemp);
-      Future.delayed(const Duration(milliseconds: 300)).then((value) {
-        if (mounted) {
-          setState(() {
-            // isLoading = false;
-          });
-        }
-      });
-    } on HttpApiException catch (err) {
-      print(err);
-    } finally {
-      print("In the finally block");
-    }
-  }
-
-  Future<void> updateSelectedStockList(int index) async {
-    try {
-      if (await getHistoricalData(
-          _socketProvider(listen: false).stockList[index].symSecurityId)) {
-        await SearchRestApiService()
-            .addStockToSelectedStockList(AddStocksToSelectedStockListRequest(
-          stockList: [_socketProvider(listen: false).stockList[index].symId],
-        ));
-        print("all the await is executed");
-        _socketProvider(listen: false).updateSelectedStock(index, true);
-        _isBtnClicked = false;
-      }
-    } on HttpApiException catch (err) {
-      print(err);
-    } finally {
-      print("In the finally block");
-    }
-  }
-
-  Future<void> getStockList(int pageNunmber) async {
-    try {
-      setState(() {
-        // isLoading = true;
-      });
-      getSelectedStockList();
-      final res =
-          await SearchRestApiService().getStockNameList(GetStockNameListRequest(
-        sector: widget.selectedSector,
-        pageNumber: pageNunmber,
-      ));
-      print("got the awaitted res");
-      if (mounted) {
-        setState(() {
-          // isLoading = false;
-        });
-      }
-      final List<SectorStockSelectedModel> stockListTemp = [];
-      for (var i = 0; i < res!.length; i++) {
-        bool _isSelected = false;
-        if (_selectedStockList!.data!.isNotEmpty) {
-          for (int j = 0; j < _selectedStockList!.data!.length; j++) {
-            if (_selectedStockList!.data![j].symId == res[i].symId) {
-              _isSelected = true;
-            }
-          }
-        }
-        stockListTemp.add(
-          SectorStockSelectedModel(
-            symExchange: res[i].symExchange!,
-            symGroup: res[i].symGroup!,
-            symSecurityId: res[i].symSecurityId!,
-            symId: res[i].symId!,
-            currentValue: "",
-            changeInValue: "",
-            percentVariation: "",
-            symSymbol: res[i].symSymbol!,
-            stockName: res[i].symIssuerName!,
-            subStockDetail: res[i].symSecurityName!,
-            isSelected: _isSelected,
-          ),
-        );
-      }
-      _socketProvider(listen: false).updateSectorList(stockListTemp);
-    } on HttpApiException catch (err) {
-      print(err);
-    } finally {
-      print("in the finally block");
-    }
+        ),
+      ),
+    );
   }
 
   List<Widget> _selectedStockTag() {
-    return _selectedStockList!.data!.map((selectedStock) {
+    return searchProvider.selectedStockList.data!.map((selectedStock) {
       return Container(
         margin: EdgeInsets.symmetric(vertical: 3, horizontal: 3),
         padding: EdgeInsets.symmetric(horizontal: 5),
@@ -412,7 +162,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(selectedStock.symSecurityId!),
+            Text(selectedStock.ssTicker),
             SizedBox(
               width: 10,
             ),
@@ -424,21 +174,23 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                   bool _stockInListExist = false;
                   int? indexIfExist;
 
-                  List<SectorStockSelectedModel> stockList =
-                      _socketProvider(listen: false).stockList;
+                  List<TickerModel> stockList = searchProvider.tickerList;
 
                   for (int i = 0; i < stockList.length; i++) {
-                    if (stockList[i].symId == selectedStock.symId) {
+                    if (stockList[i].tickerId == selectedStock.ssTickerId) {
                       _stockInListExist = true;
                       indexIfExist = i;
                     }
                   }
                   if (_stockInListExist) {
-                    await _deleteStockDraftList(selectedStock.symId ?? 0,
-                        selectedStock.symSecurityId ?? "", indexIfExist ?? 0);
+                    await searchProvider.deleteStockDraftList(
+                        selectedStock.ssTickerId ?? 0,
+                        selectedStock.ssTicker ?? "",
+                        indexIfExist ?? 0,
+                        context);
                   } else {
-                    _removeSelectedStock(
-                        selectedStock.symId!, selectedStock.symSecurityId!);
+                    searchProvider.removeSelectedStock(selectedStock.ssTickerId,
+                        selectedStock.ssTicker, context);
                   }
                 },
                 icon: Icon(
@@ -471,15 +223,16 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       padding: const EdgeInsets.only(left: 16.0, right: 16, bottom: 8.0),
       child: TextField(
         onChanged: (value) {
-          debouncer.run(() {
-            currentPage = 0;
-            searchingStocKByName(currentPage,
-                query: textEditingController.text);
+          searchProvider.debouncer.run(() {
+            searchProvider.currentSectorPage = 0;
+            searchProvider.searchingStocKByName(
+                searchProvider.currentSectorPage,
+                query: searchProvider.textEditingController.text);
           });
         },
-        focusNode: _searchBarFocus,
+        focusNode: searchProvider.searchBarFocus,
         textInputAction: TextInputAction.search,
-        controller: textEditingController,
+        controller: searchProvider.textEditingController,
         decoration: InputDecoration(
           enabledBorder: OutlineInputBorder(
             borderSide: BorderSide(
@@ -529,7 +282,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     );
   }
 
-  Widget _stockUI(SectorStockSelectedModel stockData, int index) {
+  Widget _stockUI(TickerModel stockData, int index) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -544,7 +297,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                     borderRadius: BorderRadius.circular(2),
                     color: Color.fromARGB(90, 4, 7, 170)),
                 child: Text(
-                  stockData.symExchange,
+                  stockData.tickerExchange,
                   style:
                       const TextStyle(color: Color.fromARGB(255, 20, 24, 228)),
                 ),
@@ -553,7 +306,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                 width: 20,
               ),
               Text(
-                stockData.symSecurityId,
+                stockData.ticker,
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                 ),
@@ -563,7 +316,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
               ),
               Expanded(
                   child: Text(
-                stockData.stockName,
+                stockData.tickerIssuerName,
                 style: TextStyle(overflow: TextOverflow.ellipsis),
               )),
             ],
@@ -576,10 +329,11 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                 ? SizedBox(height: 45)
                 : IconButton(
                     onPressed: () async {
-                      if (!_isBtnClicked) {
-                        _isBtnClicked = true;
-                        await updateSelectedStockList(index);
-                        getSelectedStockList();
+                      if (!searchProvider.isBtnClicked) {
+                        searchProvider.isBtnClicked = true;
+                        await searchProvider.updateSelectedStockList(
+                            index, context);
+                        searchProvider.getSelectedStockList();
                       }
                     },
                     icon: Icon(
@@ -597,7 +351,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        if (currentPage >= 1)
+        if (searchProvider.currentPage >= 1)
           Container(
             margin: const EdgeInsets.only(left: 40, bottom: 0),
             child: InkWell(
@@ -608,17 +362,17 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                 size: 40,
               ),
               onTap: () async {
-                if (currentPage >= 1) {
-                  currentPage -= 1;
+                if (searchProvider.currentPage >= 1) {
+                  searchProvider.currentPage -= 1;
 
-                  getSelectedStockList();
+                  searchProvider.getSelectedStockList();
                 }
               },
             ),
           )
         else
           const SizedBox(),
-        if (_socketProvider(listen: false).stockList.length >= 10)
+        if (searchProvider.tickerList.length >= 10)
           Container(
             margin: const EdgeInsets.only(right: 40, bottom: 0),
             child: InkWell(
@@ -628,9 +382,9 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                 size: 40,
               ),
               onTap: () async {
-                currentPage += 1;
+                searchProvider.currentSectorPage += 1;
 
-                getSelectedStockList();
+                searchProvider.getSelectedStockList();
               },
             ),
           )
@@ -662,127 +416,15 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       alignment: Alignment.centerRight,
       child: ElevatedButton(
           onPressed: () async {
-            _searchBarFocus.unfocus();
-            textEditingController.clear();
-            if (!_isBtnClicked) {
-              _isBtnClicked = true;
-
-              _resetCreationStockList();
+            searchProvider.searchBarFocus.unfocus();
+            searchProvider.textEditingController.clear();
+            if (!searchProvider.isBtnClicked) {
+              searchProvider.isBtnClicked = true;
             }
           },
           style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
           child: Text('Next',
               style: TextStyle(color: Colors.white, fontSize: 17))),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
-        if (widget.refreshProviderState == true) {
-          await getStockList(currentPage1);
-        }
-        Navigator.of(context).pop();
-        return true;
-      },
-      child: Scaffold(
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        resizeToAvoidBottomInset: false,
-        // drawer: const NavigationDrawerWidget(),
-        body: SafeArea(
-          child: Stack(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 60.0),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Column(children: [
-                        _selectStockTitle(),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        _stocksSearchBar(),
-                        _socketProvider(listen: false).stockList.isEmpty
-                            ? _noStockAvailableUI()
-                            : Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 20),
-                                  child: isLoading
-                                      ? const Center(
-                                          child: CircularProgressIndicator(
-                                            color: Colors.white,
-                                          ),
-                                        )
-                                      : _socketProvider().stockList.isEmpty
-                                          ? _noStockAvailableUI()
-                                          : ListView.separated(
-                                              itemBuilder: (context, index) {
-                                                return _stockUI(
-                                                    _socketProvider()
-                                                        .stockList[index],
-                                                    index);
-                                              },
-                                              itemCount: _socketProvider()
-                                                  .stockList
-                                                  .length,
-                                              separatorBuilder:
-                                                  (context, index) =>
-                                                      const Divider(
-                                                color: Colors.white24,
-                                                height: 0,
-                                              ),
-                                            ),
-                                ),
-                              )
-                      ]),
-                    ),
-                    if (!isLoading)
-                      Container(
-                        decoration: BoxDecoration(
-                          border: Border(
-                            top: BorderSide(
-                                color: false // value.defaultTheme
-                                    ? Colors.black
-                                    : Colors.white),
-                          ),
-                        ),
-                        child: Column(
-                          children: [
-                            _paginationBtns(),
-                            if (_selectedStockList != null &&
-                                _selectedStockList!.data!.isNotEmpty) ...[
-                              _selectedStocksTitle(),
-                              SizedBox(
-                                height: 5,
-                              ),
-                              Container(
-                                constraints: BoxConstraints(
-                                    maxHeight:
-                                        MediaQuery.of(context).size.height *
-                                            0.11),
-                                width: MediaQuery.of(context).size.width * 0.97,
-                                child: SingleChildScrollView(
-                                  padding: EdgeInsets.zero,
-                                  scrollDirection: Axis.vertical,
-                                  child: Wrap(children: _selectedStockTag()),
-                                ),
-                              ),
-                              _createLadderProcessBtn(),
-                            ],
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              CustomHomeAppBarWithProvider(backButton: true),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
