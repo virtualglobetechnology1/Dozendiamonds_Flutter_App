@@ -4,6 +4,8 @@ import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/services/drawer_rest_api_service.dart';
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
@@ -37,6 +39,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   TradesProvider? _tradesProvider;
   TradeMainProvider? _tradeMainProvider;
   FundsProvider? _fundsProvider;
+  late NavigationProvider _navigationProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
   void _updateState() {
     if (mounted) {
@@ -61,6 +64,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
         username = value.getString("reg_user") ?? "";
       });
     });
+    _navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: false);
   }
 
   @override
@@ -264,16 +269,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   child: ListTile(
                     onTap: () {
                       Navigator.of(context).pop();
-                      Navigator.of(context).pushReplacement(MaterialPageRoute(
-                        builder: (context) {
-                          return BottomNavigationbar(
-                            enableBackButton: false,
-                            enableMenuButton: true,
-                            bottomNavigatonIndex: 2,
-                            goToIndex: 1,
-                          );
-                        },
-                      ));
+                      _navigationProvider.selectedIndex = 2;
+                      CommonScreen();
                     },
                     leading: Image.asset(
                       "lib/global/assets/icons/suitcase.png",
@@ -294,14 +291,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   child: ListTile(
                     onTap: () {
                       Navigator.of(context).pop();
-                      Navigator.of(context).pushReplacement(
-                          MaterialPageRoute(builder: (context) {
-                        return BottomNavigationbar(
-                          enableBackButton: false,
-                          enableMenuButton: true,
-                          bottomNavigatonIndex: 3,
-                        );
-                      }));
+                      _navigationProvider.selectedIndex = 3;
+                      CommonScreen();
                     },
                     leading: Image.asset(
                       "lib/global/assets/icons/data-analytics-icon.png",

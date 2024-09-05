@@ -5,8 +5,6 @@ import 'package:provider/provider.dart';
 import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
 import '../../ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 
-import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
-import '../../ZI_search/stateManagement/socketProvider.dart';
 import 'dart:io';
 
 const appTextStyle =
@@ -48,9 +46,7 @@ class _MyAppState extends State<MyApp> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: BuySellProvider()),
-        ChangeNotifierProvider.value(value: SocketProvider()),
         ChangeNotifierProvider.value(value: CustomHomeAppBarProvider()),
-        ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

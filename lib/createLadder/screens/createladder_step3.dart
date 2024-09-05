@@ -1,3 +1,5 @@
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
@@ -8,15 +10,10 @@ import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../stateManagement/create_ladder_provider.dart';
-import './createladder_step4.dart';
 import 'package:flutter/material.dart';
 
 class CreateLadder3 extends StatefulWidget {
-  final String? stockName;
-  final String? ladStockName; // Declare the stockName parameter
-
-  const CreateLadder3(this.stockName, this.ladStockName, {Key? key})
-      : super(key: key);
+  const CreateLadder3({Key? key}) : super(key: key);
   @override
   State<CreateLadder3> createState() => _CreateLadder3State();
 }
@@ -24,19 +21,20 @@ class CreateLadder3 extends StatefulWidget {
 class _CreateLadder3State extends State<CreateLadder3> {
   CreateLadderProvider? _stateProvider;
   ThemeProvider? _themeProvider;
+  late NavigationProvider _navigationProvider;
   bool cashLessWarning = false;
   final FocusNode _focusNode = FocusNode();
   final FocusNode _initialBuyQtyFocus = FocusNode();
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
   bool _isBtnClicked = false;
-  bool _isKeyboardVisible = false;
 
   @override
   void initState() {
     super.initState();
     _stateProvider = Provider.of(context, listen: false);
     _themeProvider = Provider.of(context, listen: false);
-
+    _navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: false);
     _initialBuyQtyFocus.addListener(() {
       if (!_initialBuyQtyFocus.hasFocus) {
         _stateProvider!.resetIbqToEstInitialBuyCashQty();
@@ -492,7 +490,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
   Widget backBtn() {
     return ElevatedButton(
       onPressed: () {
-        Navigator.pop(context);
+        _navigationProvider.selectedIndex = 5;
       },
       child: Text("Back"),
     );
@@ -505,11 +503,13 @@ class _CreateLadder3State extends State<CreateLadder3> {
             if (_stateProvider!.cashAllocatedWarning.length == 0 &&
                 _stateProvider!.initialBuyQtyWarning.length == 0) {
               _isBtnClicked = true;
-              Navigator.of(context).push(MaterialPageRoute(builder: ((context) {
-                _isBtnClicked = false;
-                _stateProvider!.updateLimitCashNeeded(false);
-                return CreateLadder4(widget.stockName, widget.ladStockName);
-              })));
+              _navigationProvider.selectedIndex = 6;
+              CommonScreen();
+              // Navigator.of(context).push(MaterialPageRoute(builder: ((context) {
+              //   _isBtnClicked = false;
+              //   _stateProvider!.updateLimitCashNeeded(false);
+              //   return CreateLadder4();
+              // })));
             }
           }
         },
@@ -521,7 +521,8 @@ class _CreateLadder3State extends State<CreateLadder3> {
       margin: EdgeInsets.all(20),
       child: Column(
         children: [
-          Text("Select initial buy for ${widget.stockName} ladder",
+          Text(
+              "Select initial buy for ${_stateProvider!.ladderCreationParametersScreen1.clpStockName} ladder",
               style: TextStyle(fontSize: 20)),
         ],
       ),

@@ -5,16 +5,16 @@ import '../../global/models/api_request_response.dart';
 class DeleteStockFromSelectedStockListResponse implements ApiRequestResponse {
   bool? status;
   String? message;
-  Data? data;
+  // Data? data;
 
   DeleteStockFromSelectedStockListResponse(
-      {this.status, this.message, this.data});
+      {this.status, this.message}); //, this.data});
 
   @override
   DeleteStockFromSelectedStockListResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    data = json['data'] != null ? new Data().fromJson(json['data']) : null;
+    // data = json['data'] != null ? new Data().fromJson(json['data']) : null;
     return this;
   }
 
@@ -23,9 +23,9 @@ class DeleteStockFromSelectedStockListResponse implements ApiRequestResponse {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['status'] = this.status;
     data['message'] = this.message;
-    if (this.data != null) {
-      data['data'] = this.data!.toJson();
-    }
+    // if (this.data != null) {
+    //   data['data'] = this.data!.toJson();
+    // }
     return data;
   }
 }

@@ -1,3 +1,5 @@
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
@@ -10,17 +12,10 @@ import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.da
 import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-import './createladder_step3.dart';
 import 'package:flutter/material.dart';
 
 class CreateLadder2 extends StatefulWidget {
-  final String? stockName;
-  final String? ladStockName;
-  final int? clpId;
-  final int? index;
-  const CreateLadder2(this.clpId, this.stockName, this.ladStockName, this.index,
-      {Key? key})
-      : super(key: key);
+  const CreateLadder2({Key? key}) : super(key: key);
   @override
   State<CreateLadder2> createState() => _CreateLadder2State();
 }
@@ -28,13 +23,13 @@ class CreateLadder2 extends StatefulWidget {
 class _CreateLadder2State extends State<CreateLadder2> {
   CreateLadderProvider? _stateProvider;
   ThemeProvider? _themeProvider;
+  late NavigationProvider _navigationProvider;
   RestApiService restApiService = RestApiService();
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
   bool properPricingCheck = false;
   String warningMessage = "";
   Data? ladderCreationParametersValues;
   final FocusNode _focusNode = FocusNode();
-  final FocusNode _minimumPriceFocusNode = FocusNode();
   bool minimumPriceCheck = true;
   bool targetPriceCheck = true;
   bool _isBtnClicked = false;
@@ -43,6 +38,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
     super.initState();
     _stateProvider = Provider.of(context, listen: false);
     _themeProvider = Provider.of(context, listen: false);
+    _navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: false);
     // _stateProvider!.listenLtpOfStock(context);
   }
 
@@ -295,10 +292,12 @@ class _CreateLadder2State extends State<CreateLadder2> {
           if (_stateProvider!.minimumPriceWarning.length == 0 &&
               _stateProvider!.targetPriceWarning.length == 0) {
             _isBtnClicked = true;
-            Navigator.of(context).push(MaterialPageRoute(builder: (context) {
-              _isBtnClicked = false;
-              return CreateLadder3(widget.stockName, widget.ladStockName);
-            }));
+            _navigationProvider.selectedIndex = 5;
+            CommonScreen();
+            // Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+            //   _isBtnClicked = false;
+            //   return CreateLadder3();
+            // }));
           }
         }
       },
@@ -309,7 +308,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
   Widget backBtn() {
     return ElevatedButton(
       onPressed: () {
-        Navigator.pop(context);
+        _navigationProvider.selectedIndex = 4;
+        CommonScreen();
       },
       child: Text("Back"),
     );
@@ -318,7 +318,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
   Widget headingUi() {
     return Container(
       margin: EdgeInsets.all(20),
-      child: Text("Select Price for ${widget.stockName} ladder",
+      child: Text(
+          "Select Price for ${_stateProvider!.ladderCreationParametersScreen1.clpStockName} ladder",
           style: TextStyle(fontSize: 20)),
     );
   }

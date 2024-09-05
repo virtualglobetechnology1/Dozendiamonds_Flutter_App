@@ -4,6 +4,10 @@ import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.
 import 'package:dozen_diamond/F_Funds/screens/addFunds.dart';
 import 'package:dozen_diamond/ZH_Analysis/screens/select_analysis_type.dart';
 import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
+import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
+import 'package:dozen_diamond/createLadder/screens/createladder_step2.dart';
+import 'package:dozen_diamond/createLadder/screens/createladder_step3.dart';
+import 'package:dozen_diamond/createLadder/screens/createladder_step4.dart';
 import 'package:provider/provider.dart';
 
 // import '../../AA_positions/screens/position_tab.dart';
@@ -95,9 +99,7 @@ class _CommonScreenState extends State<CommonScreen> {
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
         ),
-
         SearchPage(updateIndex: () {}, refreshProviderState: true),
-
         MainPage(
           enableBackButton: false,
           enableMenuButton: true,
@@ -106,11 +108,11 @@ class _CommonScreenState extends State<CommonScreen> {
           initiallyExpanded: widget.initiallyExpanded,
           selectedTicker: widget.selectedTicker,
         ),
-
-        SelectAnalysisType()
-        // FinalPage(
-        //   updateIndex: navigationProvider.onItemTapped,
-        // ),
+        SelectAnalysisType(),
+        CreateLadderSelectStock(),
+        CreateLadder2(),
+        CreateLadder3(),
+        CreateLadder4(),
       ];
 
   @override

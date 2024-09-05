@@ -1,9 +1,10 @@
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
-import 'package:dozen_diamond/createLadder/screens/createladder_step2.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
@@ -18,11 +19,9 @@ import '../../global/services/num_formatting.dart';
 import '../stateManagement/create_ladder_provider.dart';
 
 class CreateLadder4 extends StatefulWidget {
-  final String? stockName;
-  final String? ladStockName; // Declare the stockName parameter
+  // Declare the stockName parameter
 
-  const CreateLadder4(this.stockName, this.ladStockName, {Key? key})
-      : super(key: key);
+  const CreateLadder4({Key? key}) : super(key: key);
 
   @override
   State<CreateLadder4> createState() => _CreateLadder4State();
@@ -35,6 +34,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
   TradeMainProvider? _tradeMainProvider;
   LadderProvider? _ladderProvider;
   ActivityProvider? _activityProvider;
+  late NavigationProvider _navigationProvider;
   bool _isBtnClicked = false;
 
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
@@ -46,6 +46,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
     _tradeMainProvider = Provider.of(context, listen: false);
     _ladderProvider = Provider.of(context, listen: false);
     _activityProvider = Provider.of(context, listen: false);
+    _navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: false);
   }
 
   Widget stepsizeUi() {
@@ -508,7 +510,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Select steps for ${widget.stockName} ladder",
+                "Select steps for ${_stateProvider!.ladderCreationParametersScreen1.clpStockName} ladder",
                 style: TextStyle(fontSize: 20),
               ),
               Text(
@@ -584,7 +586,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
   Widget backBtn() {
     return ElevatedButton(
       onPressed: () {
-        Navigator.pop(context);
+        _navigationProvider.selectedIndex = 6;
+        CommonScreen();
       },
       child: Text("Back"),
     );
@@ -657,31 +660,13 @@ class _CreateLadder4State extends State<CreateLadder4> {
 
                   Navigator.pop(context);
                   Navigator.pop(context);
-                  Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(
-                      builder: (context) => CreateLadder2(
-                        _stateProvider!
-                            .ladderCreationScreen1[_stateProvider!.index].clpId,
-                        _stateProvider!
-                            .ladderCreationScreen1[_stateProvider!.index]
-                            .clpStockName,
-                        _stateProvider!
-                                    .ladderCreationScreen1[
-                                        _stateProvider!.index]
-                                    .stockLadders
-                                    ?.isNotEmpty ??
-                                false
-                            ? _stateProvider!
-                                    .ladderCreationScreen1[
-                                        _stateProvider!.index]
-                                    .stockLadders![0]
-                                    .ladderName ??
-                                ""
-                            : "",
-                        _stateProvider!.index,
-                      ),
-                    ),
-                  );
+                  _navigationProvider.selectedIndex = 5;
+                  CommonScreen();
+                  // Navigator.of(context).pushReplacement(
+                  //   MaterialPageRoute(
+                  //     builder: (context) => CreateLadder2(),
+                  //   ),
+                  // );
                 }
               }
             }).catchError((err) {

@@ -1,6 +1,6 @@
 import '../../global/models/api_request_response.dart';
 
-class GetSectorWiseStockListResponse implements ApiRequestResponse {
+class SectorResponse implements ApiRequestResponse {
   int? secId;
   bool? error;
   String? secName;
@@ -8,7 +8,7 @@ class GetSectorWiseStockListResponse implements ApiRequestResponse {
   String? message;
   String? expiredAt;
 
-  GetSectorWiseStockListResponse({
+  SectorResponse({
     this.secId,
     this.secName,
     this.name,
@@ -18,7 +18,7 @@ class GetSectorWiseStockListResponse implements ApiRequestResponse {
   });
 
   @override
-  GetSectorWiseStockListResponse fromJson(Map<String, dynamic> json) {
+  SectorResponse fromJson(Map<String, dynamic> json) {
     error = json['error'];
     name = json['name'];
     message = json['message'];

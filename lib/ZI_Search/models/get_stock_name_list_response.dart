@@ -1,50 +1,50 @@
 import '../../global/models/api_request_response.dart';
 
 class GetStockNameListResponse implements ApiRequestResponse {
-  String? symIssuerName;
-  String? symSecurityId;
-  String? symGroup;
-  String? symExchange;
-  String? symSymbol;
-  int? symId;
-  String? symSecurityName;
-  String? symSectorName;
+  String? tickerIssuerName;
+  String? ticker;
+  String? tickerGroup;
+  String? tickerExchange;
+  String? tickerSymbol;
+  int? tickerId;
+  String? tickerSecurityName;
+  String? tickerSectorName;
 
   GetStockNameListResponse({
-    this.symIssuerName,
-    this.symSecurityId,
-    this.symGroup,
-    this.symId,
-    this.symSymbol,
-    this.symExchange,
-    this.symSecurityName,
-    this.symSectorName,
+    this.tickerIssuerName,
+    this.ticker,
+    this.tickerGroup,
+    this.tickerId,
+    this.tickerSymbol,
+    this.tickerExchange,
+    this.tickerSecurityName,
+    this.tickerSectorName,
   });
 
   @override
   GetStockNameListResponse fromJson(Map<String, dynamic> json) {
-    symIssuerName = json['sym_issuer_name'];
-    symSecurityId = json['sym_security_id'];
-    symGroup = json['sym_group'];
-    symId = json['sym_id'];
-    symSymbol = json['sym_symbol'];
-    symExchange = json['sym_exchange'];
-    symSecurityName = json['sym_security_name'];
-    symSectorName = json['sym_sector_name'];
+    tickerIssuerName = json['ticker_issuer_name'];
+    ticker = json['ticker_id'];
+    tickerGroup = json['ticker_group'];
+    tickerId = json['ticker_id'];
+    tickerSymbol = json['ticker_symbol'];
+    tickerExchange = json['ticker_exchange'];
+    tickerSecurityName = json['ticker_security_name'];
+    tickerSectorName = json['ticker_sector_name'];
     return this;
   }
 
   @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['sym_issuer_name'] = symIssuerName;
-    data['sym_security_id'] = symSecurityId;
-    data['sym_id'] = symId;
-    data['sym_group'] = symGroup;
-    data['sym_symbol'] = symSymbol;
-    data['sym_exchange'] = symExchange;
-    data['sym_security_name'] = symSecurityName;
-    data['sym_sector_name'] = symSectorName;
+    data['ticker_issuer_name'] = tickerIssuerName;
+    data['ticker_id'] = ticker;
+    data['ticker_id'] = tickerId;
+    data['ticker_group'] = tickerGroup;
+    data['ticker_symbol'] = tickerSymbol;
+    data['ticker_exchange'] = tickerExchange;
+    data['ticker_security_name'] = tickerSecurityName;
+    data['ticker_sector_name'] = tickerSectorName;
     return data;
   }
 }
