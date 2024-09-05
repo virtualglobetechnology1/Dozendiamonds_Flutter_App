@@ -1,0 +1,189 @@
+import 'package:dozen_diamond/global/models/api_request_response.dart';
+
+class LadderCreationTickerResponse extends ApiRequestResponse {
+  bool? status;
+  String? message;
+  Data? data;
+
+  LadderCreationTickerResponse({this.status, this.message, this.data});
+
+  LadderCreationTickerResponse fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    message = json['message'];
+    data = json['data'] != null ? new Data().fromJson(json['data']) : null;
+    return this;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['message'] = this.message;
+    if (this.data != null) {
+      data['data'] = this.data!.toJson();
+    }
+    return data;
+  }
+}
+
+class Data extends ApiRequestResponse {
+  List<LadderCreationTickerList>? ladderCreationTickerList;
+  String? accountCashLeft;
+
+  Data({this.ladderCreationTickerList, this.accountCashLeft});
+
+  Data fromJson(Map<String, dynamic> json) {
+    if (json['ladder_creation_ticker_list'] != null) {
+      ladderCreationTickerList = <LadderCreationTickerList>[];
+      json['ladder_creation_ticker_list'].forEach((v) {
+        ladderCreationTickerList!
+            .add(new LadderCreationTickerList().fromJson(v));
+      });
+    }
+    accountCashLeft = json['account_cash_left'];
+    return this;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    if (this.ladderCreationTickerList != null) {
+      data['ladder_creation_ticker_list'] =
+          this.ladderCreationTickerList!.map((v) => v.toJson()).toList();
+    }
+    data['account_cash_left'] = this.accountCashLeft;
+    return data;
+  }
+}
+
+class LadderCreationTickerList extends ApiRequestResponse {
+  int? ssId;
+  int? ssRegId;
+  int? ssTickerId;
+  String? ssTicker;
+  String? ssSimulatedPrice;
+  String? ssExchange;
+  String? ssCashAllocated;
+  List<LadderDetails>? ladderDetails;
+
+  LadderCreationTickerList(
+      {this.ssId,
+      this.ssRegId,
+      this.ssTickerId,
+      this.ssTicker,
+      this.ssSimulatedPrice,
+      this.ssExchange,
+      this.ladderDetails,
+      this.ssCashAllocated});
+
+  LadderCreationTickerList fromJson(Map<String, dynamic> json) {
+    ssId = json['ss_id'];
+    ssRegId = json['ss_reg_id'];
+    ssTickerId = json['ss_ticker_id'];
+    ssTicker = json['ss_ticker'];
+    ssSimulatedPrice = json['ss_simulated_price'];
+    ssExchange = json['ss_exchange'];
+    if (json['ladder_details'] != null) {
+      ladderDetails = <LadderDetails>[];
+      json['ladder_details'].forEach((v) {
+        ladderDetails!.add(new LadderDetails().fromJson(v));
+      });
+    }
+    return this;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['ss_id'] = this.ssId;
+    data['ss_reg_id'] = this.ssRegId;
+    data['ss_ticker_id'] = this.ssTickerId;
+    data['ss_ticker'] = this.ssTicker;
+    data['ss_simulated_price'] = this.ssSimulatedPrice;
+    data['ss_exchange'] = this.ssExchange;
+    if (this.ladderDetails != null) {
+      data['ladder_details'] =
+          this.ladderDetails!.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
+
+class LadderDetails extends ApiRequestResponse {
+  int? ladId;
+  int? ladUserId;
+  String? ladTicker;
+  String? ladName;
+  String? ladStatus;
+  int? ladTickerId;
+  String? ladExchange;
+  String? ladCashAllocated;
+  String? ladMinimumPrice;
+  String? ladExtraCashGenerated;
+  String? ladExtraCashLeft;
+  int? ladInitailBuyQuantity;
+  int? ladDefaultBuySellQuantity;
+  String? ladTargetPrice;
+  String? ladInitailBuyPrice;
+  int? ladDefinitionId;
+  int? ladNumOfStepsAbove;
+
+  LadderDetails(
+      {this.ladId,
+      this.ladUserId,
+      this.ladTicker,
+      this.ladName,
+      this.ladStatus,
+      this.ladTickerId,
+      this.ladExchange,
+      this.ladCashAllocated,
+      this.ladMinimumPrice,
+      this.ladExtraCashGenerated,
+      this.ladExtraCashLeft,
+      this.ladInitailBuyQuantity,
+      this.ladDefaultBuySellQuantity,
+      this.ladTargetPrice,
+      this.ladInitailBuyPrice,
+      this.ladDefinitionId,
+      this.ladNumOfStepsAbove});
+
+  LadderDetails fromJson(Map<String, dynamic> json) {
+    ladId = json['lad_id'];
+    ladUserId = json['lad_user_id'];
+    ladTicker = json['lad_ticker'];
+    ladName = json['lad_name'];
+    ladStatus = json['lad_status'];
+    ladTickerId = json['lad_ticker_id'];
+    ladExchange = json['lad_exchange'];
+    ladCashAllocated = json['lad_cash_allocated'];
+    ladMinimumPrice = json['lad_minimum_price'];
+    ladExtraCashGenerated = json['lad_extra_cash_generated'];
+    ladExtraCashLeft = json['lad_extra_cash_left'];
+    ladInitailBuyQuantity = json['lad_initail_buy_quantity'];
+    ladDefaultBuySellQuantity = json['lad_default_buy_sell_quantity'];
+    ladTargetPrice = json['lad_target_price'];
+    ladInitailBuyPrice = json['lad_initail_buy_price'];
+    ladDefinitionId = json['lad_definition_id'];
+    ladNumOfStepsAbove = json['lad_num_of_steps_above'];
+    return this;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['lad_id'] = this.ladId;
+    data['lad_user_id'] = this.ladUserId;
+    data['lad_ticker'] = this.ladTicker;
+    data['lad_name'] = this.ladName;
+    data['lad_status'] = this.ladStatus;
+    data['lad_ticker_id'] = this.ladTickerId;
+    data['lad_exchange'] = this.ladExchange;
+    data['lad_cash_allocated'] = this.ladCashAllocated;
+    data['lad_minimum_price'] = this.ladMinimumPrice;
+    data['lad_extra_cash_generated'] = this.ladExtraCashGenerated;
+    data['lad_extra_cash_left'] = this.ladExtraCashLeft;
+    data['lad_initail_buy_quantity'] = this.ladInitailBuyQuantity;
+    data['lad_default_buy_sell_quantity'] = this.ladDefaultBuySellQuantity;
+    data['lad_target_price'] = this.ladTargetPrice;
+    data['lad_initail_buy_price'] = this.ladInitailBuyPrice;
+    data['lad_definition_id'] = this.ladDefinitionId;
+    data['lad_num_of_steps_above'] = this.ladNumOfStepsAbove;
+    return data;
+  }
+}

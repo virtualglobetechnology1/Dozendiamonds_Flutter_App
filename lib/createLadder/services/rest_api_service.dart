@@ -16,12 +16,14 @@ import '../models/copy_ladder_request.dart';
 import '../models/copy_ladder_response.dart';
 import '../models/ladder_creation_parameter_values_request.dart';
 import '../models/ladder_creation_stock_list_with_parameters.dart';
+import '../models/ladder_creation_tickers_response.dart';
 import '../models/ladder_details_request.dart';
 import '../models/ladder_details_response.dart';
 
 class RestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl_v1 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -187,6 +189,30 @@ class RestApiService {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<LadderCreationTickerResponse> fetchLadderCreationTickers() async {
+    try {
+      var accessToken = await _generateToken;
+
+      var userId = await getUserID();
+
+      var url = Uri.parse("$baseUrl_v1$userId/ladder-creation-ticker/fetch");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      print("response of the fetch ladder creation $response");
+      if (httpStatusChecker(response)) {
+        return LadderCreationTickerResponse()
+            .fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      print("Error in the fetchLadderCreationTickers function $e");
       throw e;
     }
   }

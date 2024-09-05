@@ -7,7 +7,7 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../../global/services/num_formatting.dart';
 import '../models/ladder_model.dart';
 
-import '../models/ladder_creation_stock_list_with_parameters.dart';
+import '../models/ladder_creation_tickers_response.dart';
 
 import '../models/ladder_creation_screen1.dart';
 import '../models/ladder_creation_screen2.dart';
@@ -810,9 +810,7 @@ class CreateLadderProvider extends ChangeNotifier {
     // Print each item in _ladderCreationScreen1
     for (var screen1 in _ladderCreationScreen1) {
       print('clpStockName: ${screen1.clpStockName}');
-      print('clpId: ${screen1.clpId}');
       print('clpStockId: ${screen1.clpStockId}');
-      print('isLadderCreated: ${screen1.isLadderCreated}');
       print(
           'clpInitialPurchasePrice: ${screen1.clpInitialPurchasePrice?.text}');
       print('targetPriceMultiplier: ${screen1.targetPriceMultiplier?.text}');
@@ -878,24 +876,23 @@ class CreateLadderProvider extends ChangeNotifier {
   Future<bool> getUserStockAndLadder(
       StockPriceListener stockPriceListener) async {
     try {
-      List<Data>? stockNameAndLadder;
-      LadderCreationStockListWithParameters? value =
-          await RestApiService().getUserStockAndLadderWithParameters();
+      LadderCreationTickerResponse? value =
+          await RestApiService().fetchLadderCreationTickers();
 
-      stockNameAndLadder = value!.data;
-
-      if (value.data != null && value.data!.isNotEmpty) {
+      if (value.data!.ladderCreationTickerList != null &&
+          value.data!.ladderCreationTickerList!.isNotEmpty) {
         List<LadderCreationScreenBundle> ladderCreationBundleTemp = [];
-        for (var stockAndLadderData in value.data!) {
+        for (var tickerAndLadderData in value.data!.ladderCreationTickerList!) {
           int numberOfStepsAbove = 40;
           double targetPriceMultiplier = 2;
-          double initialBuyPrice = double.tryParse(
-                  stockAndLadderData.clpInitialPurchasePrice ?? "0.0") ??
-              0.0;
+          double initialBuyPrice =
+              double.tryParse(tickerAndLadderData.ssSimulatedPrice ?? "0.0") ??
+                  0.0;
+          double minimumPrice = 0.0;
           double targetPrice = (targetPriceMultiplier * (initialBuyPrice));
           double k = targetPrice / initialBuyPrice;
           double cashAllocated =
-              double.tryParse(stockAndLadderData.clpCashAllocated ?? "0.0") ??
+              double.tryParse(tickerAndLadderData.ssCashAllocated ?? "0.0") ??
                   0.0;
           double initialBuyCash =
               (((2 * k) - 2) / ((2 * k) - 1)) * cashAllocated;
@@ -917,42 +914,39 @@ class CreateLadderProvider extends ChangeNotifier {
 
           // Create LadderCreationScreen1 instance
           LadderCreationScreen1 screen1 = LadderCreationScreen1(
-            clpStockName: stockAndLadderData.clpStockName,
-            stockLadders: stockAndLadderData.ladderName?.map((ladderData) {
-              return LadderModel(
+            clpStockName: tickerAndLadderData.ssTicker,
+            stockLadders: tickerAndLadderData.ladderDetails?.map((ladderData) {
+              return LadderDetails(
                   ladId: ladderData.ladId,
-                  ladderName: ladderData.ladLadderName,
-                  ladderStatus: ladderData.ladStatus);
+                  ladName: ladderData.ladName,
+                  ladStatus: ladderData.ladStatus);
             }).toList(),
-            clpId: stockAndLadderData.clpId,
-            clpStockId: stockAndLadderData.clpStockId,
-            isLadderCreated: stockAndLadderData.isLadderCreated,
+            clpStockId: tickerAndLadderData.ssId,
             clpInitialPurchasePrice: TextEditingController(
                 text: amountStringSplittedFormatted(
-                    stockAndLadderData.clpInitialPurchasePrice)),
+                    tickerAndLadderData.ssSimulatedPrice)),
             targetPriceMultiplier: TextEditingController(text: "2.00"),
             clpTargetPrice: TextEditingController(
                 text: amountStringSplittedFormatted(
                     targetPrice.toStringAsFixed(2))),
             clpMinimumPrice: TextEditingController(
-                text: amountStringSplittedFormatted(
-                    stockAndLadderData.clpMinimumPrice)),
-            symSecurityCode: stockAndLadderData.symSecurityCode,
-            ladId: stockAndLadderData.ladId,
+                text: amountStringSplittedFormatted(minimumPrice.toString())),
+            symSecurityCode: tickerAndLadderData.ladderDetails![0].ladTickerId,
+            ladId: tickerAndLadderData.ladderDetails![0].ladId,
           );
 
           // Create LadderCreationScreen2 instance
           LadderCreationScreen2 screen2 = LadderCreationScreen2(
             initialPurchasePrice: TextEditingController(
                 text: amountStringSplittedFormatted(
-                    stockAndLadderData.clpInitialPurchasePrice)),
+                    tickerAndLadderData.ssSimulatedPrice)),
             targetPrice: TextEditingController(
                 text: amountStringSplittedFormatted(
                     targetPrice.toStringAsFixed(2))),
             targetPriceMultiplier: TextEditingController(text: "2.00"),
             clpCashAllocated: TextEditingController(
                 text: amountStringSplittedFormatted(
-                    stockAndLadderData.clpCashAllocated)),
+                    tickerAndLadderData.ssCashAllocated)),
             initialBuyCash: TextEditingController(
                 text: amountStringSplittedFormatted(
                     initialBuyCash.toStringAsFixed(2))),
