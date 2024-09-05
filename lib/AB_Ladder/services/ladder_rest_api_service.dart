@@ -11,7 +11,7 @@ import '../../global/functions/http_api_helpers.dart';
 import '../models/create_ladder_request.dart';
 import '../models/create_ladder_response.dart';
 import '../models/delete_ladder_request.dart';
-import '../models/get_ladder_response.dart';
+import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import '../models/get_position_by_id_response.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
 import '../models/toggle_laddder_activation_status_response.dart';

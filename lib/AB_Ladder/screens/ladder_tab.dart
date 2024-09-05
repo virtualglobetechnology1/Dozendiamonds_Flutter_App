@@ -1,19 +1,16 @@
 import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
-import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
-import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import '../../Settings/stateManagement/theme_provider.dart';
+import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import '../../global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
 import '../../global/functions/helper.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
-// import 'package:dozen_diamond/screens/addFunds.dart';
 import '../widgets/edit_recommended_dialog1.dart';
 import 'package:flutter/material.dart';
 
 import '../../global/services/num_formatting.dart';
-import '../models/delete_ladder_request.dart';
-import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../services/ladder_rest_api_service.dart';
 
 class LadderTab extends StatefulWidget {
@@ -177,55 +174,12 @@ class _LadderTabState extends State<LadderTab> {
       showCustomAlertDialogFromHelper(context, dialogMessage, () async {
         toggleLadderActivation(ladderInfo, false);
       });
-      // LadderRestApiService()
-      //     .getPositionById(ladderInfo.ladderId)
-      //     .then((response) {
-      // }).catchError((err) {
-      //   restApiErrorDialog(context,
-      //       error: err,
-      //       // action: () => deleteLadder(ladderId),
-      //       apiState: _apiStateProvider!);
-      // });
-    }
-  }
-
-  void deleteLadder(int ladderId) async {
-    try {
-      final res = await LadderRestApiService().deleteLadder(DeleteLadderRequest(
-        ladId: ladderId,
-      ));
-      Navigator.of(context).pushReplacement(MaterialPageRoute(
-        builder: (context) => BottomNavigationbar(
-          enableBackButton: false,
-          enableMenuButton: true,
-          bottomNavigatonIndex: 2,
-          goToIndex: 1,
-        ),
-      ));
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              res,
-            ),
-          ),
-        );
-      }
-    } on HttpApiException catch (err) {
-      print(err);
     }
   }
 
   void refreshAfterDeleteLddr() {
     if (mounted) {
-      Navigator.of(context).pushReplacement(MaterialPageRoute(
-        builder: (context) => BottomNavigationbar(
-          enableBackButton: false,
-          enableMenuButton: true,
-          bottomNavigatonIndex: 2,
-          goToIndex: 1,
-        ),
-      ));
+      callInitialApi();
     }
   }
 
