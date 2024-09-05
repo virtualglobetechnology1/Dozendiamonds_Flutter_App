@@ -3,6 +3,7 @@ import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
@@ -44,6 +45,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
   FundsProvider? _fundsProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
   TradeMainProvider? _tradeMainProvider;
+  late NavigationProvider _navigationProvider;
   final textEditingController = TextEditingController();
 
   bool _isObscure = true;
@@ -69,7 +71,8 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       FocusScope.of(context).requestFocus(pinFocusNode);
     });
-
+    _navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: false);
     // if (widget.fetchUserData) {
     //   callInitialApi();
     // }
@@ -250,12 +253,8 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
                                 ),
                               );
                               if (result && mounted) {
-                                Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) =>
-                                          const CommonScreen()),
-                                );
+                                _navigationProvider.selectedIndex = 0;
+                                CommonScreen();
                               }
                             },
                             child: const Text(

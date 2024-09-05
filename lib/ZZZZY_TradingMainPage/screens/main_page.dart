@@ -6,7 +6,6 @@ import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
-import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
@@ -106,7 +105,6 @@ class _MainPageState extends State<MainPage>
   PositionProvider? _positionProvider;
   TradesProvider? _tradesProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
-  FundsProvider? _fundsProvider;
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -125,7 +123,6 @@ class _MainPageState extends State<MainPage>
     _activityProvider = Provider.of(context, listen: false);
     _tradesProvider = Provider.of(context, listen: false);
     _customHomeAppBarProvider = Provider.of(context, listen: false);
-    _fundsProvider = Provider.of(context, listen: false);
 
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _tradeMainProvider!.tabBarIndex);
@@ -150,6 +147,7 @@ class _MainPageState extends State<MainPage>
       },
     );
     callInitialApi();
+    print("InitState is called of main_page");
   }
 
   List<Function> tabsButtonVisibility = [];
@@ -221,81 +219,6 @@ class _MainPageState extends State<MainPage>
     } on HttpApiException catch (err) {
       print("refreshDataAtSimulation function $err");
     }
-  }
-
-  Future<void> tradingStatusDialog(
-      String? msg, String? buttonMsg, bool? forDeactivating) async {
-    return showDialog(
-      barrierDismissible: false,
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          backgroundColor: Colors.transparent,
-          content: Container(
-            padding: const EdgeInsets.only(
-              top: 20,
-              bottom: 10,
-              left: 20,
-              right: 20,
-            ),
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: Colors.black,
-              borderRadius: BorderRadius.circular(
-                20,
-              ),
-              border: Border.all(
-                color: Colors.white,
-              ),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  msg!,
-                  style: const TextStyle(
-                    color: Colors.white,
-                  ),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Expanded(
-                      flex: 2,
-                      child: TextButton(
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                          activateAllLadderDialog(context, forDeactivating);
-                        },
-                        child: Text(
-                          buttonMsg!,
-                          style:
-                              TextStyle(color: Color(0xFF0099CC), fontSize: 16),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: TextButton(
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                        },
-                        child: const Text(
-                          "Go Back",
-                          style: TextStyle(color: Colors.white, fontSize: 16),
-                        ),
-                      ),
-                    ),
-                  ],
-                )
-              ],
-            ),
-          ),
-        );
-      },
-    );
   }
 
   Future<void> activateAllLadderDialog(
@@ -520,37 +443,6 @@ class _MainPageState extends State<MainPage>
     _tabController.dispose();
     simulationTimmer?.cancel();
     super.dispose();
-  }
-
-  Widget sellBuyContainer(String info, String text) {
-    return Row(
-      children: [
-        Container(
-          margin: const EdgeInsets.only(right: 5),
-          padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-          decoration: BoxDecoration(
-            color: (info == "SELL")
-                ? const Color.fromARGB(255, 228, 40, 27)
-                : const Color.fromARGB(255, 1, 182, 7),
-            borderRadius: const BorderRadius.all(
-              Radius.circular(5),
-            ),
-          ),
-          child: Text(
-            info,
-            style: const TextStyle(
-              color: Colors.white,
-            ),
-          ),
-        ),
-        Text(
-          text,
-          style: const TextStyle(
-            color: Colors.white,
-          ),
-        ),
-      ],
-    );
   }
 
   bool ladderDataNotLoaded = true;
