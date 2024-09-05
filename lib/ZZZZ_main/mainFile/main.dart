@@ -11,8 +11,6 @@ import 'package:dozen_diamond/Splash_Screen/Screen/splashScreen.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/stateManagement/analyticsDateProvider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/search_provider.dart';
-import 'package:dozen_diamond/ZI_Search/stateManagement/selected_stock_socket_provider.dart';
-import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/firebase_options.dart';
@@ -87,9 +85,7 @@ class _MyAppState extends State<MyApp> {
       providers: [
         ChangeNotifierProvider.value(value: ThemeProvider()),
         ChangeNotifierProvider.value(value: BuySellProvider()),
-        ChangeNotifierProvider.value(value: SocketProvider()),
         ChangeNotifierProvider.value(value: CustomHomeAppBarProvider()),
-        ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
         ChangeNotifierProvider.value(value: CreateLadderProvider()),
         ChangeNotifierProvider.value(value: StockPriceListener()),
         ChangeNotifierProvider.value(value: PositionProvider()),
