@@ -5,9 +5,6 @@ import 'dart:io';
 
 import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
 
-import '../../ZI_search/stateManagement/selected_stock_socket_provider.dart';
-import '../../ZI_search/stateManagement/socketProvider.dart';
-
 const appTextStyle =
     TextStyle(color: Colors.white, fontFamily: "Roboto_Condensed");
 
@@ -47,8 +44,6 @@ class _LoginMainState extends State<LoginMain> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: BuySellProvider()),
-        ChangeNotifierProvider.value(value: SocketProvider()),
-        ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
