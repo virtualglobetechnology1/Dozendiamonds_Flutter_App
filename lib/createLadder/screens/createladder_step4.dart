@@ -509,7 +509,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Select steps for ${_stateProvider!.ladderCreationParametersScreen1.clpStockName} ladder",
+                "Select steps for ${_stateProvider!.ladderCreationParametersScreen1.clpTicker} ladder",
                 style: TextStyle(fontSize: 20),
               ),
               Text(
@@ -626,7 +626,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   setDefaultBuySellQty: _stateProvider!.buySellQty,
                   newLadder: true,
                   symSecurityCode: _stateProvider!
-                      .ladderCreationParametersScreen1.symSecurityCode,
+                      .ladderCreationParametersScreen1.clpTickerId,
                   stepSize: _stateProvider!.stepSize,
                 );
               },

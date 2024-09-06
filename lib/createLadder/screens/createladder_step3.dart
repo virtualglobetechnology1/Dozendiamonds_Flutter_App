@@ -521,7 +521,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
       child: Column(
         children: [
           Text(
-              "Select initial buy for ${_stateProvider!.ladderCreationParametersScreen1.clpStockName} ladder",
+              "Select initial buy for ${_stateProvider!.ladderCreationParametersScreen1.clpTicker} ladder",
               style: TextStyle(fontSize: 20)),
         ],
       ),
