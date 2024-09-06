@@ -46,12 +46,15 @@ class _LoginMainState extends State<LoginMain> {
 
   @override
   Widget build(BuildContext context) {
+
+    GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider.value(value: SearchProvider()),
+        ChangeNotifierProvider.value(value: SearchProvider(navigatorKey)),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
+        navigatorKey: navigatorKey,
         title: 'Flutter LoginPage',
         theme: ThemeData(
           scaffoldBackgroundColor: const Color(0xFF15181F),
