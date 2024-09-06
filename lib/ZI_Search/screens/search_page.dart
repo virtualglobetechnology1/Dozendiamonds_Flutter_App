@@ -703,9 +703,7 @@ class _SearchPageState extends State<SearchPage> {
                     searchProvider.isBtnClicked = true;
                     searchProvider.searchBarFocus.unfocus();
                     searchProvider.textEditingController.clear();
-                    navigationProvider.selectedIndex = 4;
-                    searchProvider.isBtnClicked = false;
-                    CommonScreen();
+                    
                   }
                 },
                 style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
