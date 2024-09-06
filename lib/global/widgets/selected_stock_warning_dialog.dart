@@ -73,7 +73,7 @@ class _SelectedStockWarningDialogState
     print("Not Executing"); // remove from selectedStockList
     // appBarProvider!.fetchUserAccountDetails();
     _socketProviderWithoutListener!
-        .updateSelectedStock(widget.index!, false); // remove from SearchList
+        .updateTicker(widget.index!, false); // remove from SearchList
   }
 
   Future<void> getSelectedStockList() async {

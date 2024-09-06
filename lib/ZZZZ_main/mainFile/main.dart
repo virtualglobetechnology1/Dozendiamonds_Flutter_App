@@ -81,6 +81,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: ThemeProvider()),
@@ -97,7 +98,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: FundsProvider()),
         ChangeNotifierProvider.value(value: DateTimeProvider()),
         ChangeNotifierProvider.value(value: NavigationProvider()),
-        ChangeNotifierProvider.value(value: SearchProvider()),
+        ChangeNotifierProvider.value(value: SearchProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

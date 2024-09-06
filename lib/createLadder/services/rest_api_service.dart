@@ -204,10 +204,18 @@ class RestApiService {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
-      print("response of the fetch ladder creation $response");
+      var result =
+          LadderCreationTickerResponse().fromJson(jsonDecode(response.body));
+      for (int i = 0; i < result.data!.ladderCreationTickerList!.length; i++) {
+        var tickerData = result.data!.ladderCreationTickerList;
+        tickerData?[i].ssCashAllocated = ((double.tryParse(
+                        result.data?.accountCashLeftForNewLadders ?? "0.0") ??
+                    0.0) /
+                (tickerData.length))
+            .toStringAsFixed(2);
+      }
       if (httpStatusChecker(response)) {
-        return LadderCreationTickerResponse()
-            .fromJson(jsonDecode(response.body));
+        return result;
       } else {
         throw HttpApiException(errorCode: 404);
       }

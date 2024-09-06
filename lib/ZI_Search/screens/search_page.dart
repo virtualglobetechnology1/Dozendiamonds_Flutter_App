@@ -1,16 +1,13 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
-import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
-
-import '../../ZI_search/screens/stock_by_sector_page.dart';
+import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../../global/constants/custom_colors_light.dart';
-import '../models/ticker_model.dart';
 import '../stateManagement/search_provider.dart';
 
 class SearchPage extends StatefulWidget {
@@ -29,7 +26,8 @@ class SearchPage extends StatefulWidget {
 class _SearchPageState extends State<SearchPage> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   late SearchProvider searchProvider;
-  late NavigationProvider navigationProvider;
+  late NavigationProvider _navigationProvider;
+
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
   }
@@ -41,8 +39,6 @@ class _SearchPageState extends State<SearchPage> {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       prepareScreen();
     });
-    navigationProvider =
-        Provider.of<NavigationProvider>(context, listen: false);
   }
 
   Future<void> prepareScreen() async {
@@ -50,6 +46,8 @@ class _SearchPageState extends State<SearchPage> {
     await searchProvider.getSelectedStockList();
     searchProvider.searchingStockByNameNew(searchProvider.currentPage);
     searchProvider.getSectorList();
+    _navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: false);
 
     Future.delayed(Duration.zero).then((value) async {
       await showDialog(
@@ -76,30 +74,25 @@ class _SearchPageState extends State<SearchPage> {
       body: SafeArea(
         child: Stack(
           children: [
-            Center(
-              child: Container(
-                width: screenWidth,
-                child: Column(
+            Column(
+              children: [
+                SizedBox(
+                  height: AppBar().preferredSize.height * 1.2,
+                ),
+                Row(
                   children: [
-                    SizedBox(
-                      height: AppBar().preferredSize.height * 1.2,
-                    ),
-                    Row(
-                      children: [
-                        searchBar(),
-                        stockFilterDialogBoxBtn(),
-                      ],
-                    ),
-                    searchedStockListing(),
-                    (!searchProvider.isLoading)
-                        ? searchedStockPaginationBtns()
-                        : Container(),
-                    if (searchProvider.selectedStockList.data != null &&
-                        searchProvider.selectedStockList.data!.isNotEmpty)
-                      ...selectedStockListing(),
+                    searchBar(),
+                    stockFilterDialogBoxBtn(),
                   ],
                 ),
-              ),
+                searchedStockListing(),
+                (!searchProvider.isLoading)
+                    ? searchedStockPaginationBtns()
+                    : Container(),
+                if (searchProvider.selectedStockList.data != null &&
+                    searchProvider.selectedStockList.data!.isNotEmpty)
+                  ...selectedStockListing(),
+              ],
             ),
             CustomHomeAppBarWithProvider(
               backButton: false,
@@ -311,6 +304,8 @@ class _SearchPageState extends State<SearchPage> {
                                               Navigator.pop(context);
                                               searchProvider.currentPage = 0;
                                               searchProvider.isLoading = true;
+                                              searchProvider.selectedSector =
+                                                  e.stockName;
                                               await Navigator.of(context).push(
                                                 MaterialPageRoute(
                                                   builder: (_) {
@@ -318,14 +313,10 @@ class _SearchPageState extends State<SearchPage> {
                                                   },
                                                 ),
                                               );
-                                              searchProvider
-                                                  .getSelectedStockList()
-                                                  .then((value) {
-                                                searchProvider
-                                                    .searchingStocKByName(
-                                                        searchProvider
-                                                            .currentPage);
-                                              });
+                                              // searchProvider.getSelectedStockList().then((value) {
+                                              //   searchProvider.searchingStocKByName(
+                                              //       searchProvider.currentPage);
+                                              // });
                                             },
                                           ),
                                         ),
@@ -483,7 +474,10 @@ class _SearchPageState extends State<SearchPage> {
             onChanged: (value) {
               searchProvider.debouncer.run(() {
                 searchProvider.currentPage = 0;
-                searchProvider.searchingStocKByName(searchProvider.currentPage,
+                // searchProvider.searchingStocKByName(searchProvider.currentPage,
+                //     query: searchProvider.textEditingController.text);
+                searchProvider.searchingStockByNameNew(
+                    searchProvider.currentPage,
                     query: searchProvider.textEditingController.text);
               });
             },
@@ -712,7 +706,8 @@ class _SearchPageState extends State<SearchPage> {
                     searchProvider.isBtnClicked = true;
                     searchProvider.searchBarFocus.unfocus();
                     searchProvider.textEditingController.clear();
-                    navigationProvider.selectedIndex = 4;
+
+                    _navigationProvider.selectedIndex = 4;
                     searchProvider.isBtnClicked = false;
                     CommonScreen();
                   }

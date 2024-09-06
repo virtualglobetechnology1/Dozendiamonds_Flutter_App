@@ -21,6 +21,7 @@ import '../models/get_stock_name_list_response.dart';
 import '../models/reset_creation_stock_list_response.dart';
 import '../models/selected_stock_list_request.dart';
 import '../models/selected_stock_list_respone.dart';
+import '../utility/utils.dart';
 
 class SearchRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -57,13 +58,28 @@ class SearchRestApiService {
       print(response.body);
       print(url);
       print(payload);
+      print(json.decode(response.body)['message']);
+      if (json.decode(response.body)['message'] != null) {
+        print("in if");
+      }
+
       if (httpStatusChecker(response)) {
         final apiResponse = json.decode(response.body);
+
         return AddStocksToSelectedStockListResponse().fromJson(apiResponse);
       } else {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
+      print("below is snack bar");
+
+      if (e is HttpApiException) {
+        // Handle the HttpApiException
+        print('Exception caught: ${e.errorTitle}');
+      } else {
+        // Handle other exceptions
+        print('An unexpected error occurred: $e');
+      }
       throw e;
     }
   }

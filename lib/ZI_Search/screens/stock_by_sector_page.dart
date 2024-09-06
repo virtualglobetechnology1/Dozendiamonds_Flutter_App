@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/ZI_Search/models/ticker_model.dart';
 
 import '../../global/constants/custom_colors_light.dart';
@@ -6,12 +7,12 @@ import 'package:provider/provider.dart';
 import '../stateManagement/search_provider.dart';
 
 class StockBySectorPage extends StatefulWidget {
-  final String selectedSector;
+  // final String selectedSector;
   final bool refreshProviderState;
 
   const StockBySectorPage(
       {Key? key,
-      required this.selectedSector,
+      // required this.selectedSector,
       required this.refreshProviderState})
       : super(key: key);
 
@@ -28,7 +29,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       searchProvider = Provider.of<SearchProvider>(context, listen: false);
-      searchProvider.callInitialApi();
+      searchProvider.callInitialApi(searchProvider.selectedSector);
     });
   }
 
@@ -38,8 +39,9 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     return WillPopScope(
       onWillPop: () async {
         if (widget.refreshProviderState == true) {
-          await searchProvider.getTickerList(
-              searchProvider.currentPage, widget.selectedSector);
+          await searchProvider.searchingStockByNameNew(
+              searchProvider.currentSectorPage,
+              sectorName: searchProvider.selectedSector);
         }
         Navigator.of(context).pop();
         return true;
@@ -62,7 +64,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                           height: 10,
                         ),
                         _stocksSearchBar(),
-                        searchProvider.tickerList.isEmpty
+                        searchProvider.sectorTickerList.isEmpty
                             ? _noStockAvailableUI()
                             : Expanded(
                                 child: Padding(
@@ -74,17 +76,18 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                                             color: Colors.white,
                                           ),
                                         )
-                                      : searchProvider.tickerList.isEmpty
+                                      : searchProvider.sectorTickerList.isEmpty
                                           ? _noStockAvailableUI()
                                           : ListView.separated(
                                               itemBuilder: (context, index) {
                                                 return _stockUI(
                                                     searchProvider
-                                                        .tickerList[index],
+                                                            .sectorTickerList[
+                                                        index],
                                                     index);
                                               },
                                               itemCount: searchProvider
-                                                  .tickerList.length,
+                                                  .sectorTickerList.length,
                                               separatorBuilder:
                                                   (context, index) =>
                                                       const Divider(
@@ -135,7 +138,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                   ],
                 ),
               ),
-              // CustomHomeAppBarWithProvider(backButton: true),
+              CustomHomeAppBarWithProvider(backButton: true),
             ],
           ),
         ),
@@ -171,27 +174,31 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                     maxHeight: 35, minHeight: 35, minWidth: 30, maxWidth: 30),
                 padding: EdgeInsets.zero,
                 onPressed: () async {
-                  bool _stockInListExist = false;
-                  int? indexIfExist;
+                  // bool _stockInListExist = false;
+                  // int? indexIfExist;
+                  //
+                  // List<TickerModel> stockList =
+                  //     searchProvider.tickerList;
+                  //
+                  // for (int i = 0; i < stockList.length; i++) {
+                  //   if (stockList[i].tickerId == selectedStock.ssTickerId) {
+                  //     _stockInListExist = true;
+                  //     indexIfExist = i;
+                  //   }
+                  // }
+                  // if (_stockInListExist) {
+                  //   await searchProvider.deleteStockDraftList(selectedStock.ssTickerId ?? 0,
+                  //       selectedStock.ssTicker ?? "", indexIfExist ?? 0, context);
+                  // } else {
+                  //   searchProvider.removeSelectedStock(
+                  //       selectedStock.ssTickerId, selectedStock.ssTicker, context);
+                  // }
 
-                  List<TickerModel> stockList = searchProvider.tickerList;
-
-                  for (int i = 0; i < stockList.length; i++) {
-                    if (stockList[i].tickerId == selectedStock.ssTickerId) {
-                      _stockInListExist = true;
-                      indexIfExist = i;
-                    }
-                  }
-                  if (_stockInListExist) {
-                    await searchProvider.deleteStockDraftList(
-                        selectedStock.ssTickerId ?? 0,
-                        selectedStock.ssTicker ?? "",
-                        indexIfExist ?? 0,
-                        context);
-                  } else {
-                    searchProvider.removeSelectedStock(selectedStock.ssTickerId,
-                        selectedStock.ssTicker, context);
-                  }
+                  searchProvider.removeSelectedStockNew(
+                      selectedStock.ssTickerId,
+                      selectedStock.ssTicker,
+                      context,
+                      selectedStock);
                 },
                 icon: Icon(
                   Icons.remove_circle_outline,
@@ -209,7 +216,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       child: Container(
         margin: const EdgeInsets.fromLTRB(20, 20, 0, 10),
         child: Text(
-          'Select Stocks (${widget.selectedSector})',
+          'Select Stocks (${searchProvider.selectedSector})',
           style: const TextStyle(
             fontSize: 18,
           ),
@@ -223,16 +230,17 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       padding: const EdgeInsets.only(left: 16.0, right: 16, bottom: 8.0),
       child: TextField(
         onChanged: (value) {
-          searchProvider.debouncer.run(() {
+          searchProvider.sectorDebouncer.run(() {
             searchProvider.currentSectorPage = 0;
-            searchProvider.searchingStocKByName(
+            searchProvider.searchingStockByNameNew(
                 searchProvider.currentSectorPage,
-                query: searchProvider.textEditingController.text);
+                query: searchProvider.sectorTextEditingController.text,
+                sectorName: searchProvider.selectedSector);
           });
         },
-        focusNode: searchProvider.searchBarFocus,
+        focusNode: searchProvider.sectorSearchBarFocus,
         textInputAction: TextInputAction.search,
-        controller: searchProvider.textEditingController,
+        controller: searchProvider.sectorTextEditingController,
         decoration: InputDecoration(
           enabledBorder: OutlineInputBorder(
             borderSide: BorderSide(
@@ -331,9 +339,11 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                     onPressed: () async {
                       if (!searchProvider.isBtnClicked) {
                         searchProvider.isBtnClicked = true;
-                        await searchProvider.updateSelectedStockList(
-                            index, context);
-                        searchProvider.getSelectedStockList();
+                        // await searchProvider.updateSelectedStockList(index, context);
+                        // searchProvider.getSelectedStockList();
+                        await searchProvider.updateSelectedStockListNew(
+                            index, context,
+                            isSectorPage: true);
                       }
                     },
                     icon: Icon(
@@ -351,7 +361,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        if (searchProvider.currentPage >= 1)
+        if (searchProvider.currentSectorPage >= 1)
           Container(
             margin: const EdgeInsets.only(left: 40, bottom: 0),
             child: InkWell(
@@ -362,17 +372,22 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                 size: 40,
               ),
               onTap: () async {
-                if (searchProvider.currentPage >= 1) {
-                  searchProvider.currentPage -= 1;
+                if (searchProvider.currentSectorPage >= 1) {
+                  searchProvider.currentSectorPage -= 1;
 
-                  searchProvider.getSelectedStockList();
+                  searchProvider.searchingStockByNameNew(
+                      searchProvider.currentSectorPage,
+                      query: searchProvider.sectorTextEditingController.text,
+                      sectorName: searchProvider.selectedSector);
+
+                  // searchProvider.getSelectedStockList();
                 }
               },
             ),
           )
         else
           const SizedBox(),
-        if (searchProvider.tickerList.length >= 10)
+        if (searchProvider.sectorTickerList.length >= 10)
           Container(
             margin: const EdgeInsets.only(right: 40, bottom: 0),
             child: InkWell(
@@ -384,7 +399,12 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
               onTap: () async {
                 searchProvider.currentSectorPage += 1;
 
-                searchProvider.getSelectedStockList();
+                searchProvider.searchingStockByNameNew(
+                    searchProvider.currentSectorPage,
+                    query: searchProvider.sectorTextEditingController.text,
+                    sectorName: searchProvider.selectedSector);
+
+                // searchProvider.getSelectedStockList();
               },
             ),
           )
@@ -416,8 +436,8 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       alignment: Alignment.centerRight,
       child: ElevatedButton(
           onPressed: () async {
-            searchProvider.searchBarFocus.unfocus();
-            searchProvider.textEditingController.clear();
+            searchProvider.sectorSearchBarFocus.unfocus();
+            searchProvider.sectorTextEditingController.clear();
             if (!searchProvider.isBtnClicked) {
               searchProvider.isBtnClicked = true;
             }

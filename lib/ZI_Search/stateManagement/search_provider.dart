@@ -6,23 +6,27 @@ import '../../global/functions/debouncer.dart';
 import '../../global/models/http_api_exception.dart';
 import '../../global/services/stock_price_listener.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
-import 'package:dozen_diamond/ZI_Search/models/add_sector_wise_stock_list.dart';
-import 'package:dozen_diamond/ZI_Search/models/add_stocks_to_selected_stock_list_request.dart';
-import 'package:dozen_diamond/ZI_Search/models/delete_user_stocks_draft_request.dart';
-import 'package:dozen_diamond/ZI_Search/models/delete_user_stocks_draft_response.dart';
-import 'package:dozen_diamond/ZI_Search/models/get_bse_stock_name_by_sector_request.dart';
-import 'package:dozen_diamond/ZI_Search/models/get_searching_stocks_by_name_request.dart';
-import 'package:dozen_diamond/ZI_Search/models/get_searching_stocks_by_name_response.dart';
-import 'package:dozen_diamond/ZI_Search/models/sector_response.dart';
-import 'package:dozen_diamond/ZI_Search/models/get_stock_name_list_request.dart';
-import 'package:dozen_diamond/ZI_Search/models/selected_stock_list_request.dart';
-import 'package:dozen_diamond/ZI_Search/models/selected_stock_list_respone.dart';
-import 'package:dozen_diamond/ZI_Search/models/selected_stock_model.dart';
-import 'package:dozen_diamond/ZI_Search/screens/stock_by_sector_page.dart';
-import 'package:dozen_diamond/ZI_Search/services/search_rest_api_service.dart';
-import 'package:dozen_diamond/ZI_Search/widgets/stock_add_query_dialog.dart';
+import '../models/add_sector_wise_stock_list.dart';
+import '../models/add_stocks_to_selected_stock_list_request.dart';
+import '../models/delete_user_stocks_draft_request.dart';
+import '../models/delete_user_stocks_draft_response.dart';
+import '../models/get_bse_stock_name_by_sector_request.dart';
+import '../models/get_searching_stocks_by_name_request.dart';
+import '../models/get_searching_stocks_by_name_response.dart';
+import '../models/sector_response.dart';
+import '../models/get_stock_name_list_request.dart';
+import '../models/selected_stock_list_request.dart';
+import '../models/selected_stock_list_respone.dart';
+import '../models/selected_stock_model.dart';
+import '../screens/stock_by_sector_page.dart';
+import '../services/search_rest_api_service.dart';
+import '../utility/utils.dart';
+import '../widgets/stock_add_query_dialog.dart';
 
 class SearchProvider extends ChangeNotifier {
+  SearchProvider(this.navigatorKey);
+  final GlobalKey<NavigatorState> navigatorKey;
+
   List<TickerModel> _tickerList = [];
 
   List<TickerModel> get tickerList => _tickerList;
@@ -47,6 +51,15 @@ class SearchProvider extends ChangeNotifier {
 
   set debouncer(Debouncer value) {
     _debouncer = value;
+    notifyListeners();
+  }
+
+  Debouncer _sectorDebouncer = Debouncer(milliSeconds: 500);
+
+  Debouncer get sectorDebouncer => _sectorDebouncer;
+
+  set sectorDebouncer(Debouncer value) {
+    _sectorDebouncer = value;
     notifyListeners();
   }
 
@@ -87,12 +100,30 @@ class SearchProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  FocusNode _sectorSearchBarFocus = FocusNode();
+
+  FocusNode get sectorSearchBarFocus => _sectorSearchBarFocus;
+
+  set sectorSearchBarFocus(FocusNode value) {
+    _sectorSearchBarFocus = value;
+    notifyListeners();
+  }
+
   final _textEditingController = TextEditingController();
 
   get textEditingController => _textEditingController;
 
   set textEditingController(value) {
     _textEditingController.text = value;
+    notifyListeners();
+  }
+
+  final _sectorTextEditingController = TextEditingController();
+
+  get sectorTextEditingController => _sectorTextEditingController;
+
+  set sectorTextEditingController(value) {
+    _sectorTextEditingController.text = value;
     notifyListeners();
   }
 
@@ -154,25 +185,39 @@ class SearchProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _selectedSector = "";
+
+  String get selectedSector => _selectedSector;
+
+  set selectedSector(String value) {
+    _selectedSector = value;
+    notifyListeners();
+  }
+
   void updateSectorList(List<TickerModel> tempList) {
     tickerList = tempList;
     notifyListeners();
   }
 
-  void updateSelectedStock(int index, bool isStockSelected) {
+  void updateTicker(int index, bool isStockSelected) {
     tickerList[index].isSelected = isStockSelected;
     notifyListeners();
   }
 
-  void removeFromList(int index) {
-    tickerList.removeAt(index);
+  void updateSectorTicker(int index, bool isStockSelected) {
+    sectorTickerList[index].isSelected = isStockSelected;
     notifyListeners();
   }
 
-  void clearList() {
-    tickerList.clear();
-    notifyListeners();
-  }
+  // void removeFromList(int index) {
+  //   tickerList.removeAt(index);
+  //   notifyListeners();
+  // }
+
+  // void clearList() {
+  //   tickerList.clear();
+  //   notifyListeners();
+  // }
 
   Future<void> getSectorList() async {
     try {
@@ -186,7 +231,7 @@ class SearchProvider extends ChangeNotifier {
             stockName: res[i].secName!,
             route: StockBySectorPage(
               refreshProviderState: true,
-              selectedSector: res[i].secName!,
+              // selectedSector: res[i].secName!,
             ),
           ),
         );
@@ -253,35 +298,84 @@ class SearchProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> updateSelectedStockList(int index, BuildContext context) async {
-    try {
-      if (await getHistoricalData(tickerList[index].ticker, context)) {
-        await SearchRestApiService()
-            .addStockToSelectedStockList(AddStocksToSelectedStockListRequest(
-          tickerId: tickerList[index].tickerId,
-        ));
+  Future<void> updateSelectedStockListNew(int index, BuildContext context,
+      {bool isSectorPage = false}) async {
+    print("inside updateSelectedStockListNew");
+    if (selectedStockList.data != null && selectedStockList.data!.length < 12) {
+      try {
+        if (await getHistoricalData(tickerList[index].ticker, context)) {
+          await SearchRestApiService()
+              .addStockToSelectedStockList(AddStocksToSelectedStockListRequest(
+            tickerId: tickerList[index].tickerId,
+          ));
 
-        // Provider.of<StockPriceListener>(context, listen: false)
-        //     .socket!
-        //     .emit('tick');
-        // await appBarProvider!.fetchUserAccountDetails();
-        updateSelectedStock(index, true);
-        // await getSelectedStockList();
-        // await searchingStocKByName(currentPage,
-        //     query: textEditingController.text);
+          // Provider.of<StockPriceListener>(context, listen: false)
+          //     .socket!
+          //     .emit('tick');
+          // await appBarProvider!.fetchUserAccountDetails();
+          if (isSectorPage == true) {
+            updateSectorTicker(index, true);
+          } else {
+            updateTicker(index, true);
+          }
+          // updateSelectedStock(index, true);
 
-        selectedStockList.data!
-            .add(SelectedTickerModel(ssId: tickerList[index].tickerId));
+          selectedStockList.data!.add(SelectedTickerModel(
+              ssTicker: tickerList[index].ticker,
+              ssTickerId: tickerList[index].tickerId));
+          isBtnClicked = false;
+
+          print("all the await functions executed");
+        }
+      } on HttpApiException catch (err) {
         isBtnClicked = false;
-        print("all the await functions executed");
+        print(err);
+      } finally {
+        isBtnClicked = false;
+        print("In the finally statement");
       }
-    } on HttpApiException catch (err) {
       isBtnClicked = false;
-      print(err);
-    } finally {
-      print("In the finally statement");
+    } else {
+      isBtnClicked = false;
+      print("in 12 stock already added condition");
+      Utility().showSnack("12 stock already added",
+          navigatorKey.currentState!.overlay!.context);
     }
   }
+
+  // Future<void> updateSelectedStockList(int index, BuildContext context) async {
+  //   try {
+  //     if (await getHistoricalData(
+  //         tickerList[index].ticker, context)) {
+  //       await SearchRestApiService()
+  //           .addStockToSelectedStockList(AddStocksToSelectedStockListRequest(
+  //         tickerId: tickerList[index].tickerId,
+  //       ));
+  //
+  //       // Provider.of<StockPriceListener>(context, listen: false)
+  //       //     .socket!
+  //       //     .emit('tick');
+  //       // await appBarProvider!.fetchUserAccountDetails();
+  //       updateSelectedStock(index, true);
+  //       // await getSelectedStockList();
+  //       // await searchingStocKByName(currentPage,
+  //       //     query: textEditingController.text);
+  //
+  //       selectedStockList.data!.add(
+  //         SelectedTickerModel(
+  //           ssId: tickerList[index].tickerId
+  //         )
+  //       );
+  //       isBtnClicked = false;
+  //       print("all the await functions executed");
+  //     }
+  //   } on HttpApiException catch (err) {
+  //     isBtnClicked = false;
+  //     print(err);
+  //   } finally {
+  //     print("In the finally statement");
+  //   }
+  // }
 
   Future<void> getSelectedStockList() async {
     try {
@@ -303,8 +397,6 @@ class SearchProvider extends ChangeNotifier {
     }
   }
 
-  // shadaab function starts
-
   Future<List<TickerModel>> determineSelectedAndUnselectedTickers(
       List<TickerModel> tickerList,
       List<SelectedTickerModel> selectedTickerList) async {
@@ -321,9 +413,6 @@ class SearchProvider extends ChangeNotifier {
         }
       }
 
-      // print(_isSelected);
-      // print(tickerList.length);
-      // print(selectedTickerList.length);
       tempTickerList.add(TickerModel(
         isSelected: _isSelected,
         tickerId: int.tryParse(tickerList[i].tickerId.toString()) ?? 0,
@@ -335,10 +424,11 @@ class SearchProvider extends ChangeNotifier {
     return tempTickerList;
   }
 
-  // shadaab function end
-
-  Future<void> searchingStockByNameNew(int pageNumber,
-      {String query = "", String sectorName = ""}) async {
+  Future<void> searchingStockByNameNew(
+    int pageNumber, {
+    String query = "",
+    String sectorName = "",
+  }) async {
     print("inside searchingStockByNameNew");
     isLoading = true;
     try {
@@ -348,12 +438,17 @@ class SearchProvider extends ChangeNotifier {
               stockName: query,
               sectorName: sectorName));
 
-      tickerList = await determineSelectedAndUnselectedTickers(
-          res!.data!, selectedStockList.data ?? []);
-
-      print(tickerList.length);
-
       isLoading = false;
+
+      if (sectorName != "") {
+        print("in side sector section");
+        sectorTickerList = await determineSelectedAndUnselectedTickers(
+            res!.data!, selectedStockList.data ?? []);
+      } else {
+        print("in side section");
+        tickerList = await determineSelectedAndUnselectedTickers(
+            res!.data!, selectedStockList.data ?? []);
+      }
     } on HttpApiException catch (err) {
       print(err);
       isLoading = false;
@@ -362,82 +457,81 @@ class SearchProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> searchingStocKByName(int pageNumber, {String query = ""}) async {
-    try {
-      final res = await SearchRestApiService().getSearchingStocksByName(
-          GetSearchingStocksByNameRequest(
-              pageNumber: pageNumber, stockName: query, sectorName: ""));
-      final List<TickerModel> searchByName = [];
-      for (var i = 0; i < res!.data!.length; i++) {
-        bool _isSelected = false;
-        if (selectedStockList.data!.isNotEmpty) {
-          for (int j = 0; j < selectedStockList.data!.length; j++) {
-            if (selectedStockList.data![j].ssTickerId ==
-                res.data![i].tickerId) {
-              _isSelected = true;
-            }
-          }
-        }
-        searchByName.add(TickerModel(
-          isSelected: _isSelected,
-          tickerId: int.tryParse(res.data![i].tickerId.toString()) ?? 0,
-          tickerExchange: res.data![i].tickerExchange ?? "",
-          tickerIssuerName: res.data![i].tickerIssuerName ?? "",
-          ticker: res.data![i].ticker ?? "",
-        ));
+  // Future<void> searchingStocKByName(int pageNumber, {String query = ""}) async {
+  //   try {
+  //     final res = await SearchRestApiService().getSearchingStocksByName(
+  //         GetSearchingStocksByNameRequest(
+  //             pageNumber: pageNumber, stockName: query, sectorName: ""));
+  //     final List<TickerModel> searchByName = [];
+  //     for (var i = 0; i < res!.data!.length; i++) {
+  //       bool _isSelected = false;
+  //       if (selectedStockList.data!.isNotEmpty) {
+  //         for (int j = 0; j < selectedStockList.data!.length; j++) {
+  //           if (selectedStockList.data![j].ssTickerId == res.data![i].tickerId) {
+  //             _isSelected = true;
+  //           }
+  //         }
+  //       }
+  //       searchByName.add(TickerModel(
+  //         isSelected: _isSelected,
+  //         tickerId: int.tryParse(res.data![i].tickerId.toString()) ?? 0,
+  //         tickerExchange: res.data![i].tickerExchange ?? "",
+  //         tickerIssuerName: res.data![i].tickerIssuerName ?? "",
+  //         ticker: res.data![i].ticker ?? "",
+  //       ));
+  //
+  //       updateSectorList(searchByName);
+  //     }
+  //
+  //   } on HttpApiException catch (err) {
+  //     print(err);
+  //   } finally {
+  //     print("In the finally block");
+  //   }
+  // }
 
-        updateSectorList(searchByName);
-      }
-    } on HttpApiException catch (err) {
-      print(err);
-    } finally {
-      print("In the finally block");
-    }
-  }
-
-  Future<void> deleteStockDraftList(
-      int tickerId, String ticker, int index, BuildContext context) async {
-    try {
-      final pref = await SharedPreferences.getInstance();
-      DeleteStockFromSelectedStockListResponse? value =
-          await SearchRestApiService().deleteStockFromSelectedStockList(
-              DeleteStockFromSelectedStockListRequest(
-        regId: pref.getInt("reg_id").toString(),
-        ticker: tickerList[index].tickerId,
-        forceDelete: false,
-      ));
-      await getSelectedStockList();
-      await searchingStocKByName(currentPage,
-          query: textEditingController.text);
-
-      if (value!.status!) {
-        // await appBarProvider!.fetchUserAccountDetails();
-        print("all function awaitting is executed");
-        updateSelectedStock(index, false);
-      } else {
-        showDialog(
-            context: context,
-            builder: (context) {
-              return SelectedStockWarningDialog(
-                  warningMessage: value.message!,
-                  ladderName: [], // value.data?.ladders,
-                  stockName: ticker,
-                  isForWarning: true, //value.data?.anyLadderActive,
-                  tickerId: tickerId);
-            });
-      }
-    } on HttpApiException catch (err) {
-      if (err.runtimeType == HttpApiException &&
-          err.errorCode == 400 &&
-          err.errorTitle ==
-              "Funds are allocated to the ladders associated with the requested stock.") {
-      } else {
-        print(err);
-      }
-    } finally {
-      print("in the finally block");
-    }
-  }
+  // Future<void> deleteStockDraftList(int tickerId, String ticker, int index, BuildContext context) async {
+  //   try {
+  //     final pref = await SharedPreferences.getInstance();
+  //     DeleteStockFromSelectedStockListResponse? value = await SearchRestApiService().deleteStockFromSelectedStockList(
+  //         DeleteStockFromSelectedStockListRequest(
+  //           regId: pref.getInt("reg_id").toString(),
+  //           ticker: tickerList[index].tickerId,
+  //           forceDelete: false,
+  //         ));
+  //     await getSelectedStockList();
+  //     await searchingStocKByName(currentPage,
+  //         query: textEditingController.text);
+  //
+  //
+  //     if (value!.status!) {
+  //       // await appBarProvider!.fetchUserAccountDetails();
+  //       print("all function awaitting is executed");
+  //       updateSelectedStock(index, false);
+  //     } else {
+  //       showDialog(
+  //           context: context,
+  //           builder: (context) {
+  //             return SelectedStockWarningDialog(
+  //                 warningMessage: value.message!,
+  //                 ladderName: [], // value.data?.ladders,
+  //                 stockName: ticker,
+  //                 isForWarning: true, //value.data?.anyLadderActive,
+  //                 tickerId: tickerId);
+  //           });
+  //     }
+  //   } on HttpApiException catch (err) {
+  //     if (err.runtimeType == HttpApiException &&
+  //         err.errorCode == 400 &&
+  //         err.errorTitle ==
+  //             "Funds are allocated to the ladders associated with the requested stock.") {
+  //     } else {
+  //       print(err);
+  //     }
+  //   } finally {
+  //     print("in the finally block");
+  //   }
+  // }
 
   Future<void> removeSelectedStockNew(int tickerId, String ticker,
       BuildContext context, SelectedTickerModel selectedTicker) async {
@@ -457,6 +551,12 @@ class SearchProvider extends ChangeNotifier {
         selectedStockList.data!.remove(selectedTicker);
         tickerList = await determineSelectedAndUnselectedTickers(
             tickerList, selectedStockList.data ?? []);
+        sectorTickerList = await determineSelectedAndUnselectedTickers(
+            tickerList, selectedStockList.data ?? []);
+
+        print("below is snack bar");
+        Utility().showSnack(
+            value.message!, navigatorKey.currentState!.overlay!.context);
       } else {
         showDialog(
             context: context,
@@ -477,46 +577,50 @@ class SearchProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> removeSelectedStock(
-      int tickerId, String ticker, BuildContext context) async {
-    try {
-      final pref = await SharedPreferences.getInstance();
-      DeleteStockFromSelectedStockListResponse? value =
-          await SearchRestApiService().deleteStockFromSelectedStockList(
-              DeleteStockFromSelectedStockListRequest(
-        regId: pref.getInt("reg_id").toString(),
-        ticker: tickerId,
-      ));
-      print("await functions is successfully executed");
+  // Future<void> removeSelectedStock(int tickerId, String ticker, BuildContext context) async {
+  //   try {
+  //     final pref = await SharedPreferences.getInstance();
+  //     DeleteStockFromSelectedStockListResponse? value =
+  //     await SearchRestApiService().deleteStockFromSelectedStockList(
+  //         DeleteStockFromSelectedStockListRequest(
+  //           regId: pref.getInt("reg_id").toString(),
+  //           ticker: tickerId,
+  //         ));
+  //     print("await functions is successfully executed");
+  //
+  //     if (value!.status!) {
+  //       await getSelectedStockList();
+  //       await searchingStocKByName(currentPage,
+  //           query: textEditingController.text);
+  //       // appBarProvider!.fetchUserAccountDetails();
+  //     } else {
+  //
+  //       showDialog(
+  //           context: context,
+  //           builder: (context) {
+  //             return SelectedStockWarningDialog(
+  //                 warningMessage: value.message!,
+  //                 ladderName: [], //value.data?.ladders,
+  //                 stockName: ticker,
+  //                 isForWarning: true,
+  //                 tickerId: tickerId);
+  //           });
+  //
+  //     }
+  //   } on HttpApiException catch (err) {
+  //     _isBtnClicked = false;
+  //     print(err);
+  //   } finally {
+  //     print("finally block of code");
+  //   }
+  // }
 
-      if (value!.status!) {
-        await getSelectedStockList();
-        await searchingStocKByName(currentPage,
-            query: textEditingController.text);
-        // appBarProvider!.fetchUserAccountDetails();
-      } else {
-        showDialog(
-            context: context,
-            builder: (context) {
-              return SelectedStockWarningDialog(
-                  warningMessage: value.message!,
-                  ladderName: [], //value.data?.ladders,
-                  stockName: ticker,
-                  isForWarning: true,
-                  tickerId: tickerId);
-            });
-      }
-    } on HttpApiException catch (err) {
-      _isBtnClicked = false;
-      print(err);
-    } finally {
-      print("finally block of code");
-    }
-  }
-
-  void callInitialApi() async {
+  void callInitialApi(String selectedSector) async {
     try {
       await getSelectedStockList();
+      searchingStockByNameNew(currentSectorPage,
+          query: "", sectorName: selectedSector);
+      // sectorTickerList = await getTickerListNew(sectorCurrentPage, selectedSector);
       print("the await function is executed");
     } on HttpApiException catch (err) {
       print(err);
@@ -525,78 +629,85 @@ class SearchProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> bseStockNameList(int pageNumber, String selectedSector) async {
-    try {
-      GetSearchingStocksByNameResponse? res = await SearchRestApiService()
-          .getBseStockNameBySector(GetBseStockNameBySectorRequest(
-        stockName: "",
-        sector: selectedSector,
-        pageNumber: pageNumber,
-      ));
+  // Future<void> bseStockNameList(int pageNumber, String selectedSector) async {
+  //   try {
+  //
+  //     GetSearchingStocksByNameResponse? res = await SearchRestApiService()
+  //         .getBseStockNameBySector(GetBseStockNameBySectorRequest(
+  //       stockName: "",
+  //       sector: selectedSector,
+  //       pageNumber: pageNumber,
+  //     ));
+  //
+  //     print("the await function is executed");
+  //     final List<TickerModel> tickerbolListTemp = [];
+  //     for (var i = 0; i < res!.data!.length; i++) {
+  //       bool _isSelected = false;
+  //       if (_selectedStockList!.data!.isNotEmpty) {
+  //         for (int j = 0; j < _selectedStockList.data!.length; j++) {
+  //           if (_selectedStockList.data![j].ssTickerId == res.data![i].tickerId) {
+  //             _isSelected = true;
+  //           }
+  //         }
+  //       }
+  //       tickerbolListTemp.add(
+  //         TickerModel(
+  //           tickerExchange: res.data![i].tickerExchange!,
+  //           ticker: res.data![i].ticker,
+  //           tickerId: res.data![i].tickerId,
+  //           isSelected: _isSelected,
+  //         ),
+  //       );
+  //     }
+  //     updateSectorList(tickerbolListTemp);
+  //
+  //   } on HttpApiException catch (err) {
+  //     print(err);
+  //   } finally {
+  //     print("In the finally block");
+  //   }
+  // }
 
-      print("the await function is executed");
-      final List<TickerModel> tickerbolListTemp = [];
-      for (var i = 0; i < res!.data!.length; i++) {
-        bool _isSelected = false;
-        if (_selectedStockList!.data!.isNotEmpty) {
-          for (int j = 0; j < _selectedStockList.data!.length; j++) {
-            if (_selectedStockList.data![j].ssTickerId ==
-                res.data![i].tickerId) {
-              _isSelected = true;
-            }
-          }
-        }
-        tickerbolListTemp.add(
-          TickerModel(
-            tickerExchange: res.data![i].tickerExchange!,
-            ticker: res.data![i].ticker,
-            tickerId: res.data![i].tickerId,
-            isSelected: _isSelected,
-          ),
-        );
-      }
-      updateSectorList(tickerbolListTemp);
-    } on HttpApiException catch (err) {
-      print(err);
-    } finally {
-      print("In the finally block");
-    }
-  }
-
-  Future<void> getTickerList(int pageNumber, String selectedSector) async {
-    try {
-      getSelectedStockList();
-      final res =
-          await SearchRestApiService().getStockNameList(GetStockNameListRequest(
-        sector: selectedSector,
-        pageNumber: pageNumber,
-      ));
-      print("got the awaitted res");
-
-      final List<TickerModel> tickerbolListTemp = [];
-      for (var i = 0; i < res!.length; i++) {
-        bool _isSelected = false;
-        if (selectedStockList.data!.isNotEmpty) {
-          for (int j = 0; j < selectedStockList.data!.length; j++) {
-            if (selectedStockList.data![j].ssTickerId == res[i].tickerId) {
-              _isSelected = true;
-            }
-          }
-        }
-        tickerbolListTemp.add(
-          TickerModel(
-            tickerExchange: res[i].tickerExchange!,
-            ticker: res[i].ticker!,
-            tickerId: res[i].tickerId!,
-            isSelected: _isSelected,
-          ),
-        );
-      }
-      updateSectorList(tickerbolListTemp);
-    } on HttpApiException catch (err) {
-      print(err);
-    } finally {
-      print("in the finally block");
-    }
-  }
+  //check this
+  // Future<List<TickerModel>> getTickerListNew(int pageNumber, String selectedSector) async {
+  //   try {
+  //
+  //     getSelectedStockList();
+  //     final res =
+  //     await SearchRestApiService().getStockNameList(GetStockNameListRequest(
+  //       sector: selectedSector,
+  //       pageNumber: pageNumber,
+  //     ));
+  //     print("got the awaitted res");
+  //
+  //     final List<TickerModel> tickerListTemp = [];
+  //     for (var i = 0; i < res!.length; i++) {
+  //       bool _isSelected = false;
+  //       if (selectedStockList.data!.isNotEmpty) {
+  //         for (int j = 0; j < selectedStockList.data!.length; j++) {
+  //           if (selectedStockList.data![j].ssTickerId == res[i].tickerId) {
+  //             _isSelected = true;
+  //           }
+  //         }
+  //       }
+  //       tickerListTemp.add(
+  //         TickerModel(
+  //           tickerExchange: res[i].tickerExchange!,
+  //           ticker: res[i].ticker!,
+  //           tickerId: res[i].tickerId!,
+  //           isSelected: _isSelected,
+  //         ),
+  //       );
+  //     }
+  //     // updateSectorList(tickerListTemp);
+  //
+  //     return tickerListTemp;
+  //   } on HttpApiException catch (err) {
+  //     print(err);
+  //   } finally {
+  //     print("in the finally block");
+  //   }
+  //
+  //   return [];
+  // }
 }

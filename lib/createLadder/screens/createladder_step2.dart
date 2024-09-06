@@ -319,7 +319,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
     return Container(
       margin: EdgeInsets.all(20),
       child: Text(
-          "Select Price for ${_stateProvider!.ladderCreationParametersScreen1.clpStockName} ladder",
+          "Select Price for ${_stateProvider!.ladderCreationParametersScreen1.clpTicker} ladder",
           style: TextStyle(fontSize: 20)),
     );
   }
