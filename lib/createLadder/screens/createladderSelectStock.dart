@@ -556,6 +556,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return WillPopScope(
       onWillPop: () async {
         _navigationProvider.selectedIndex =
@@ -568,65 +569,70 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         body: SafeArea(
           child: Stack(
             children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SizedBox(
-                    height: AppBar().preferredSize.height * 1.2,
-                  ),
-                  Container(
-                    margin: const EdgeInsets.symmetric(vertical: 5),
-                    color: const Color.fromARGB(255, 45, 44, 44),
-                    width: double.infinity,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          margin: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 10),
-                          child: const Text(
-                            'Review Stock Cash Allocation',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 17.5,
-                              fontWeight: FontWeight.w100,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+              Center(
+                child: Container(
+                  width: screenWidth,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      selectSequenceTitle(),
-                      checkboxToToggleReordering(),
+                      SizedBox(
+                        height: AppBar().preferredSize.height * 1.2,
+                      ),
+                      Container(
+                        margin: const EdgeInsets.symmetric(vertical: 5),
+                        color: const Color.fromARGB(255, 45, 44, 44),
+                        width: double.infinity,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Container(
+                              margin: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 10),
+                              child: const Text(
+                                'Review Stock Cash Allocation',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 17.5,
+                                  fontWeight: FontWeight.w100,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          selectSequenceTitle(),
+                          checkboxToToggleReordering(),
+                        ],
+                      ),
+                      unallocatedCashAvailableForLadder(),
+                      SizedBox(
+                        height: 7,
+                      ),
+                      extraCashAvailableForLadder(),
+                      Expanded(flex: 4, child: stockListing()),
+                      Consumer<CreateLadderProvider>(
+                        builder: (context, value, child) {
+                          return value.isLimitExceeding
+                              ? Container(
+                                  padding: EdgeInsets.all(
+                                      8), // Add padding if needed
+                                  child: Text(
+                                    "You have allocated more cash than you have",
+                                    style: TextStyle(color: Colors.yellow),
+                                  ),
+                                )
+                              : SizedBox
+                                  .shrink(); // Use SizedBox.shrink() instead of an empty Container
+                        },
+                      ),
+                      Expanded(child: selectLadderParameterBtn())
                     ],
                   ),
-                  unallocatedCashAvailableForLadder(),
-                  SizedBox(
-                    height: 7,
-                  ),
-                  extraCashAvailableForLadder(),
-                  Expanded(flex: 4, child: stockListing()),
-                  Consumer<CreateLadderProvider>(
-                    builder: (context, value, child) {
-                      return value.isLimitExceeding
-                          ? Container(
-                              padding:
-                                  EdgeInsets.all(8), // Add padding if needed
-                              child: Text(
-                                "You have allocated more cash than you have",
-                                style: TextStyle(color: Colors.yellow),
-                              ),
-                            )
-                          : SizedBox
-                              .shrink(); // Use SizedBox.shrink() instead of an empty Container
-                    },
-                  ),
-                  Expanded(child: selectLadderParameterBtn())
-                ],
+                ),
               ),
               CustomHomeAppBarWithProvider(backButton: true),
             ],

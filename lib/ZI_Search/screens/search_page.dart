@@ -1,7 +1,9 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -74,25 +76,30 @@ class _SearchPageState extends State<SearchPage> {
       body: SafeArea(
         child: Stack(
           children: [
-            Column(
-              children: [
-                SizedBox(
-                  height: AppBar().preferredSize.height * 1.2,
-                ),
-                Row(
+            Center(
+              child: Container(
+                width: screenWidth,
+                child: Column(
                   children: [
-                    searchBar(),
-                    stockFilterDialogBoxBtn(),
+                    SizedBox(
+                      height: AppBar().preferredSize.height * 1.2,
+                    ),
+                    Row(
+                      children: [
+                        searchBar(),
+                        stockFilterDialogBoxBtn(),
+                      ],
+                    ),
+                    searchedStockListing(),
+                    (!searchProvider.isLoading)
+                        ? searchedStockPaginationBtns()
+                        : Container(),
+                    if (searchProvider.selectedStockList.data != null &&
+                        searchProvider.selectedStockList.data!.isNotEmpty)
+                      ...selectedStockListing(),
                   ],
                 ),
-                searchedStockListing(),
-                (!searchProvider.isLoading)
-                    ? searchedStockPaginationBtns()
-                    : Container(),
-                if (searchProvider.selectedStockList.data != null &&
-                    searchProvider.selectedStockList.data!.isNotEmpty)
-                  ...selectedStockListing(),
-              ],
+              ),
             ),
             CustomHomeAppBarWithProvider(
               backButton: false,

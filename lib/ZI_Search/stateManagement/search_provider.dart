@@ -269,35 +269,6 @@ class SearchProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> updateSelectedStockListNew(
-      int index, BuildContext context) async {
-    try {
-      if (await getHistoricalData(tickerList[index].ticker, context)) {
-        await SearchRestApiService()
-            .addStockToSelectedStockList(AddStocksToSelectedStockListRequest(
-          tickerId: tickerList[index].tickerId,
-        ));
-
-        // Provider.of<StockPriceListener>(context, listen: false)
-        //     .socket!
-        //     .emit('tick');
-        // await appBarProvider!.fetchUserAccountDetails();
-        updateSelectedStock(index, true);
-
-        selectedStockList.data!.add(SelectedTickerModel(
-            ssTicker: tickerList[index].ticker,
-            ssTickerId: tickerList[index].tickerId));
-        isBtnClicked = false;
-        print("all the await functions executed");
-      }
-    } on HttpApiException catch (err) {
-      isBtnClicked = false;
-      print(err);
-    } finally {
-      print("In the finally statement");
-    }
-  }
-
   Future<void> updateSelectedStockListNew(int index, BuildContext context,
       {bool isSectorPage = false}) async {
     print("inside updateSelectedStockListNew");
