@@ -40,6 +40,22 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   LaddersDetail? ladderDetails;
 
+  InputDecoration cashAllocatedTextFormFieldDecoration = InputDecoration(
+    prefixIcon: Icon(
+      Icons.currency_rupee,
+      color: Colors.white,
+      size: 15,
+    ), // White icon
+    hintText: 'Enter amount',
+    hintStyle: TextStyle(color: Colors.white), // White hint text
+    enabledBorder: OutlineInputBorder(
+      borderSide: BorderSide(color: Colors.white), // White border when enabled
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderSide: BorderSide(color: Colors.white), // White border when focused
+    ),
+    border: OutlineInputBorder(),
+  );
   void initState() {
     super.initState();
     stateProvider = Provider.of(context, listen: false);
@@ -55,10 +71,12 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     try {
       bool stockListEmpty =
           await stateProvider!.getUserStockAndLadder(_stockPriceListener!);
+
       if (stockListEmpty) {
         Navigator.pop(context);
       }
     } on HttpApiException catch (err) {
+      print("something gone wrong");
       print(err.errorTitle);
     }
   }
@@ -227,7 +245,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               Expanded(
                 flex: 3,
                 child: Text(
-                  stockLadderProvData.clpStockName ?? "Stock name NA",
+                  stockLadderProvData.clpTicker ?? "Stock name NA",
                   style: normalHead,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -243,12 +261,64 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 child: IconButton(
                   onPressed: () async {
                     await _deleteUserStockFromCreationStockList(
-                        stockLadderProvData.ladId);
+                        stockLadderProvData.clpStockId);
                   },
                   icon: Icon(
                     Icons.remove_circle_outline,
                     color: Colors.red,
                   ),
+                ),
+              ),
+            ],
+          ),
+          Row(
+            children: [
+              SizedBox(
+                width: 20,
+              ),
+              Text(
+                "Cash Allocated",
+                style: normalHead,
+              ),
+              SizedBox(
+                width: 10,
+              ),
+              Container(
+                height: 50,
+                width: 200, // Adjust the width of the TextFormField here
+                child: TextFormField(
+                  controller: stateProvider
+                      ?.cashAllocatedControllerList[stockListIndex],
+                  keyboardType: TextInputType.number,
+                  style: TextStyle(color: Colors.white), // Text color is white
+                  decoration: cashAllocatedTextFormFieldDecoration,
+                  onChanged: (value) {
+                    double sum = 0;
+
+                    // Loop through all the controllers and sum the values
+                    for (int i = 0;
+                        i < stateProvider!.cashAllocatedControllerList.length;
+                        i++) {
+                      String textValue =
+                          stateProvider?.cashAllocatedControllerList[i].text ??
+                              "0.0";
+                      print("Text value at index $i: ${textValue.runtimeType}");
+
+                      double parsedValue =
+                          double.tryParse(textValue.replaceAll(",", "")) ?? 0.0;
+
+                      sum += parsedValue;
+                      print("Parsed value: $parsedValue");
+                    }
+
+                    // Check if the sum exceeds the limit
+                    if (sum >
+                        (stateProvider?.unAllocatedCashLeftForTrading ?? 0.0)) {
+                      stateProvider!.isLimitExceeding = true;
+                    } else {
+                      stateProvider!.isLimitExceeding = false;
+                    }
+                  },
                 ),
               ),
             ],
@@ -260,13 +330,13 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               return Column(
                 children: [
                   for (int i = 0;
-                      i < stockLadderProvData.stockLadders!.length;
+                      i < stockLadderProvData.ladderDetails!.length;
                       i++)
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          " ${stockLadderProvData.clpStockName} ${stockLadderProvData.stockLadders?[i].ladId} - ${stockLadderProvData.stockLadders?[i].ladStatus}",
+                          " ${stockLadderProvData.clpTicker} ${stockLadderProvData.ladderDetails?[i].ladId} - ${stockLadderProvData.ladderDetails?[i].ladStatus}",
                           style: TextStyle(fontSize: 15),
                         ),
                         Row(
@@ -279,8 +349,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                                     context,
                                     LadderDetailsRequest(
                                         ladId: stockLadderProvData
-                                            .stockLadders?[i].ladId),
-                                    stockLadderProvData.symSecurityCode,
+                                            .ladderDetails?[i].ladId),
+                                    stockLadderProvData.clpTickerId,
                                   );
                                   _isBtnClicked = true;
                                 }
@@ -381,7 +451,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 }
               },
               child: Text(
-                  "Select ${value.ladderCreationParametersScreen1.clpStockName} Parameters"),
+                  "Select ${value.ladderCreationParametersScreen1.clpTicker} Parameters"),
             ),
           );
         },
@@ -456,8 +526,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           child: Container(
               alignment: Alignment.centerRight,
               margin: EdgeInsets.only(right: 15),
-              child: Text(amountToInrFormat(_fundsProvider!
-                      .portfolioCashDetails.unallocatedCashLeftForTrading) ??
+              child: Text(amountToInrFormat(
+                      stateProvider!.unAllocatedCashLeftForTrading) ??
                   "N/A")),
         ),
       ],
@@ -538,6 +608,21 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   ),
                   extraCashAvailableForLadder(),
                   Expanded(flex: 4, child: stockListing()),
+                  Consumer<CreateLadderProvider>(
+                    builder: (context, value, child) {
+                      return value.isLimitExceeding
+                          ? Container(
+                              padding:
+                                  EdgeInsets.all(8), // Add padding if needed
+                              child: Text(
+                                "You have allocated more cash than you have",
+                                style: TextStyle(color: Colors.yellow),
+                              ),
+                            )
+                          : SizedBox
+                              .shrink(); // Use SizedBox.shrink() instead of an empty Container
+                    },
+                  ),
                   Expanded(child: selectLadderParameterBtn())
                 ],
               ),
