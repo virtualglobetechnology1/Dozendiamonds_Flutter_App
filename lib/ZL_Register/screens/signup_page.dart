@@ -1,5 +1,7 @@
 import 'package:dozen_diamond/ZL_Register/constants/countryCodeFlags.dart';
 import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart';
+import 'package:dozen_diamond/ZL_Register/stateManagement/register_common_screen_provider.dart';
+import 'package:provider/provider.dart';
 
 import '../../global/constants/custom_colors_light.dart';
 import '../../global/functions/helper.dart';
@@ -32,6 +34,7 @@ class _SingUpPageState extends State<SignUpPage> {
   TextEditingController genderController = TextEditingController();
   TextEditingController numberController = TextEditingController();
 
+  late RegisterCommonScreenProvider registerCommonScreenProvider;
   bool _isObscure = true;
   bool _isObscure2 = true;
   final bool _isObscure1 = false;
@@ -43,6 +46,8 @@ class _SingUpPageState extends State<SignUpPage> {
   @override
   void initState() {
     super.initState();
+    registerCommonScreenProvider =
+        Provider.of<RegisterCommonScreenProvider>(context, listen: false);
   }
 
   void _registerUser() async {
@@ -58,8 +63,9 @@ class _SingUpPageState extends State<SignUpPage> {
     ))
         .then((res) {
       showCustomAlertDialogFromHelper(context, res!.message.toString(), () {
-        Navigator.pushReplacement(
-            context, MaterialPageRoute(builder: (context) => LoginPage()));
+        registerCommonScreenProvider.selectedIndex = 1;
+        // Navigator.pushReplacement(
+        //     context, MaterialPageRoute(builder: (context) => LoginPage()));
       });
     }).catchError((err) {
       print("error in the regiseter user $err");
@@ -496,12 +502,7 @@ class _SingUpPageState extends State<SignUpPage> {
                     Center(
                       child: InkWell(
                         onTap: () {
-                          Navigator.of(context)
-                              .pushReplacement(MaterialPageRoute(
-                            builder: (context) {
-                              return const LoginPage();
-                            },
-                          ));
+                          registerCommonScreenProvider.selectedIndex = 1;
                         },
                         child: const Text(
                           "Sign In",

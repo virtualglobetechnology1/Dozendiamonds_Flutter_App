@@ -1,9 +1,9 @@
+import 'package:dozen_diamond/ZL_Register/stateManagement/register_common_screen_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:provider/provider.dart';
 
 import '../../global/functions/helper.dart';
 
-import '../../login/screens/login_page.dart';
-import '../../ZL_register/screens/signup_page.dart';
 import '../../login/widgets/forgotPasswordDialog.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -21,13 +21,15 @@ class ForgotPasswordScreen extends StatefulWidget {
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final emailController = TextEditingController();
-
+  late RegisterCommonScreenProvider registerCommonScreenProvider;
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
 
   final bool _isObscure1 = false;
   @override
   void initState() {
     super.initState();
+    registerCommonScreenProvider =
+        Provider.of<RegisterCommonScreenProvider>(context, listen: false);
   }
 
   Future<void> forgotPassword() async {
@@ -205,13 +207,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             Center(
               child: InkWell(
                 onTap: () {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      // PlanBuy()
-                      builder: (context) => const LoginPage(),
-                    ),
-                  );
+                  registerCommonScreenProvider.selectedIndex = 1;
                 },
                 child: const Text(
                   "Back to sign in",
@@ -295,13 +291,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         horizontal: 20, vertical: 20),
                     child: OutlinedButton(
                       onPressed: () {
-                        Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                            // PlanBuy()
-                            builder: (context) => const SignUpPage(),
-                          ),
-                        );
+                        registerCommonScreenProvider.selectedIndex = 0;
+                        // Navigator.pushReplacement(
+                        //   context,
+                        //   MaterialPageRoute(
+                        //     // PlanBuy()
+                        //     builder: (context) => const SignUpPage(),
+                        //   ),
+                        // );
                       },
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 10),

@@ -1,4 +1,7 @@
+import 'package:dozen_diamond/ZL_Register/stateManagement/register_common_screen_provider.dart';
+import 'package:dozen_diamond/ZL_Register/widgets/register_common_screen.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:provider/provider.dart';
 
 import '../../ZG_signupEmail/services/signup_email_rest_api_service.dart';
 import '../../login/models/login_user_request.dart';
@@ -30,6 +33,7 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final textEditingController = TextEditingController();
   final textEditingController1 = TextEditingController();
+  late RegisterCommonScreenProvider registerCommonScreenProvider;
 
   bool _isObscure = true;
 
@@ -39,14 +43,11 @@ class _LoginPageState extends State<LoginPage> {
   @override
   void initState() {
     super.initState();
+    registerCommonScreenProvider =
+        Provider.of<RegisterCommonScreenProvider>(context, listen: false);
     SharedPreferences.getInstance().then((value) async {
       if (value.getInt("reg_id") != null && !widget.forgotMpin) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const MpinValidatorPage(fetchUserData: true),
-          ),
-        );
+        registerCommonScreenProvider.selectedIndex = 3;
       }
     });
   }
@@ -91,13 +92,7 @@ class _LoginPageState extends State<LoginPage> {
         } else {
           pref.setString("reg_user", res.data?.regUsername ?? "");
           pref.setInt("reg_id", res.data!.regId!);
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) =>
-                  const MpinValidatorPage(fetchUserData: true),
-            ),
-          );
+          registerCommonScreenProvider.selectedIndex = 4;
         }
       });
     }).catchError((err) {
@@ -210,11 +205,7 @@ class _LoginPageState extends State<LoginPage> {
                   leading: IconButton(
                     icon: const Icon(Icons.arrow_back_ios),
                     onPressed: () {
-                      Navigator.of(context).pushReplacement(MaterialPageRoute(
-                        builder: (context) {
-                          return const MpinValidatorPage(fetchUserData: true);
-                        },
-                      ));
+                      registerCommonScreenProvider.selectedIndex = 4;
                     },
                   ))
               : AppBar(
@@ -353,11 +344,8 @@ class _LoginPageState extends State<LoginPage> {
                                           top: 20, right: 8),
                                       child: InkWell(
                                         onTap: () {
-                                          Navigator.of(context)
-                                              .push(MaterialPageRoute(
-                                            builder: (context) =>
-                                                const ForgotPasswordScreen(),
-                                          ));
+                                          registerCommonScreenProvider
+                                              .selectedIndex = 4;
                                         },
                                         child: const Text(
                                           "Forgot Password",

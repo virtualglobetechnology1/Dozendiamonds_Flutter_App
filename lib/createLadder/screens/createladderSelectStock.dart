@@ -1,5 +1,4 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
-import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_screen1.dart';
@@ -445,7 +444,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               onPressed: () {
                 if (!_isBtnClicked) {
                   _navigationProvider.selectedIndex = 5;
-                  CommonScreen();
                   // Navigator.of(context).push(
                   //     MaterialPageRoute(builder: (context) => CreateLadder2()));
                 }
@@ -558,7 +556,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       onWillPop: () async {
         _navigationProvider.selectedIndex =
             _navigationProvider.previousSelectedIndex;
-        CommonScreen();
         return false;
       },
       child: Scaffold(

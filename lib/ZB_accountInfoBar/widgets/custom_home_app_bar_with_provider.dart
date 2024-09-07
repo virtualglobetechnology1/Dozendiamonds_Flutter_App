@@ -25,12 +25,10 @@ class _CustomHomeAppBarWithProviderState
     extends State<CustomHomeAppBarWithProvider> {
   late CustomHomeAppBarProvider customHomeAppBarProvider;
   late NavigationProvider navigationProvider;
-  FundsProvider? _fundsProvider;
 
   @override
   void initState() {
     super.initState();
-    _fundsProvider = Provider.of(context, listen: false);
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       customHomeAppBarProvider =
           Provider.of<CustomHomeAppBarProvider>(context, listen: false);
@@ -81,7 +79,7 @@ class _CustomHomeAppBarWithProviderState
     );
   }
 
-  Widget _mainAppBarContent(PortfolioCashDetails portfolioCashDetails) {
+  Widget _mainAppBarContent() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -191,7 +189,7 @@ class _CustomHomeAppBarWithProviderState
         children: [
           SizedBox(
             height: AppBar().preferredSize.height,
-            child: _mainAppBarContent(_fundsProvider!.portfolioCashDetails),
+            child: _mainAppBarContent(),
           ),
           const SizedBox(
             height: 10,
@@ -213,8 +211,9 @@ class _CustomHomeAppBarWithProviderState
               true),
           _rowElement(
               "Realized Profit",
-              // getUserAccountDetails?.data?.usrAccuntRealizedPOrL ?? "N/A",
-              "N/A",
+              customHomeAppBarProvider
+                      .getUserAccountDetails?.data?.accountRealizedProfit ??
+                  "N/A",
               true),
           _rowElement(
               "NAV",
@@ -231,13 +230,9 @@ class _CustomHomeAppBarWithProviderState
               .showUnallocatedCashLeftForTrading)
             _rowElement(
               "(a)Unallocated cash left for trading",
-              _fundsProvider!
-                          .portfolioCashDetails.unallocatedCashLeftForTrading !=
-                      null
-                  ? _fundsProvider!
-                      .portfolioCashDetails.unallocatedCashLeftForTrading!
-                      .toStringAsFixed(2)
-                  : "N/A",
+              customHomeAppBarProvider.getUserAccountDetails?.data
+                      ?.accountUnallocatedCashLeftForTrading ??
+                  "N/A",
               true,
             ),
           if (Provider.of<CustomHomeAppBarProvider>(context)
@@ -245,62 +240,58 @@ class _CustomHomeAppBarWithProviderState
               .showCashLeftInActiveLadders)
             _rowElement(
                 "(b)Cash left in active ladders",
-                _fundsProvider!.portfolioCashDetails.cashLeftInActiveLadders !=
-                        null
-                    ? _fundsProvider!
-                        .portfolioCashDetails.cashLeftInActiveLadders!
-                        .toStringAsFixed(2)
-                    : "N/A",
+                customHomeAppBarProvider.getUserAccountDetails?.data
+                        ?.accountCashLeftInActiveLadders ??
+                    "N/A",
                 true),
           if (Provider.of<CustomHomeAppBarProvider>(context)
               .accountInfoBarFieldVisibility
               .showCashNeededForActiveLadders)
             _rowElement(
                 "(c)Cash needed for active ladders",
-                _fundsProvider!
-                            .portfolioCashDetails.cashNeededForActiveLadders !=
-                        null
-                    ? _fundsProvider!
-                        .portfolioCashDetails.cashNeededForActiveLadders!
-                        .toStringAsFixed(2)
-                    : "N/A",
+                customHomeAppBarProvider.getUserAccountDetails?.data
+                        ?.accountCashNeededForActiveLadders ??
+                    "N/A",
                 true),
           if (Provider.of<CustomHomeAppBarProvider>(context)
               .accountInfoBarFieldVisibility
               .showExtraCash)
             _extraCashWidget(
                 "Extra cash (d)left(b-c)/\n(e)generated",
-                _fundsProvider!.portfolioCashDetails.extraCashLeft,
-                _fundsProvider!.portfolioCashDetails.extraCashLeft),
+                double.tryParse(customHomeAppBarProvider.getUserAccountDetails
+                            ?.data?.accountExtraCashLeft ??
+                        "0.0") ??
+                    0.0,
+                double.tryParse(customHomeAppBarProvider.getUserAccountDetails
+                            ?.data?.accountExtraCashGenerated ??
+                        "0.0") ??
+                    0.0),
           if (Provider.of<CustomHomeAppBarProvider>(context)
               .accountInfoBarFieldVisibility
               .showCashForNewLadders)
             _rowElement(
                 "Cash for new ladders(a+d)",
-                _fundsProvider!.portfolioCashDetails.cashForNewLadders != null
-                    ? _fundsProvider!.portfolioCashDetails.cashForNewLadders!
-                        .toStringAsFixed(2)
-                    : "N/A",
+                customHomeAppBarProvider.getUserAccountDetails?.data
+                        ?.accountCashLeftForNewLadders ??
+                    "N/A",
                 true),
           if (Provider.of<CustomHomeAppBarProvider>(context)
               .accountInfoBarFieldVisibility
               .showCashLeft)
             _rowElement(
                 "Cash left(a+b)",
-                _fundsProvider!.portfolioCashDetails.cashLeft != null
-                    ? _fundsProvider!.portfolioCashDetails.cashLeft!
-                        .toStringAsFixed(2)
-                    : "N/A",
+                customHomeAppBarProvider
+                        .getUserAccountDetails?.data?.accountCashLeft ??
+                    "N/A",
                 true),
           if (Provider.of<CustomHomeAppBarProvider>(context)
               .accountInfoBarFieldVisibility
               .showFundsInPlay)
             _rowElement(
                 "Funds in play",
-                _fundsProvider!.portfolioCashDetails.fundsInplay != null
-                    ? _fundsProvider!.portfolioCashDetails.fundsInplay!
-                        .toStringAsFixed(2)
-                    : "N/A",
+                customHomeAppBarProvider
+                        .getUserAccountDetails?.data?.accountFundsInPlay ??
+                    "N/A",
                 true),
           Divider(
             color: Colors.white,
