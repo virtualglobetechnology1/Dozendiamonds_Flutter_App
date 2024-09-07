@@ -1,5 +1,4 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
-import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
@@ -292,8 +291,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
           if (_stateProvider!.minimumPriceWarning.length == 0 &&
               _stateProvider!.targetPriceWarning.length == 0) {
             _isBtnClicked = true;
-            _navigationProvider.selectedIndex = 5;
-            CommonScreen();
+            _navigationProvider.selectedIndex = 6;
             // Navigator.of(context).push(MaterialPageRoute(builder: (context) {
             //   _isBtnClicked = false;
             //   return CreateLadder3();
@@ -309,7 +307,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
     return ElevatedButton(
       onPressed: () {
         _navigationProvider.selectedIndex = 4;
-        CommonScreen();
       },
       child: Text("Back"),
     );

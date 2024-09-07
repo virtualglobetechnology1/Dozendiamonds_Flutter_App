@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dozen_diamond/ZB_accountInfoBar/models/account_info_bar_details_response.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/models/account_info_bar_field_visibility.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/services/account_info_bar_rest_api_service.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
@@ -7,10 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../models/get_account_details_response.dart';
-
 class CustomHomeAppBarProvider extends ChangeNotifier {
-  GetUserAccountDetailsResponse? _getUserAccountDetails;
+  AccountInfoBarDetailsResponse? _getUserAccountDetails;
   AccountInfoBarFieldVisibility _accountInfoBarFieldVisibility =
       AccountInfoBarFieldVisibility();
   bool _isExpanded = false;
@@ -99,14 +98,13 @@ class CustomHomeAppBarProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  GetUserAccountDetailsResponse? get getUserAccountDetails =>
+  AccountInfoBarDetailsResponse? get getUserAccountDetails =>
       _getUserAccountDetails;
 
   Future<bool> fetchUserAccountDetails() async {
     try {
       _getUserAccountDetails =
           await _accountInfoBarRestApiService.getUserAccountDetails();
-      print("here is the varaible stored $_getUserAccountDetails");
       notifyListeners();
       if (_getUserAccountDetails!.status!) {
         return true;

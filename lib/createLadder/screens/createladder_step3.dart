@@ -1,5 +1,4 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
-import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
@@ -503,8 +502,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
             if (_stateProvider!.cashAllocatedWarning.length == 0 &&
                 _stateProvider!.initialBuyQtyWarning.length == 0) {
               _isBtnClicked = true;
-              _navigationProvider.selectedIndex = 6;
-              CommonScreen();
+              _navigationProvider.selectedIndex = 7;
               // Navigator.of(context).push(MaterialPageRoute(builder: ((context) {
               //   _isBtnClicked = false;
               //   _stateProvider!.updateLimitCashNeeded(false);

@@ -1,7 +1,6 @@
 import 'package:dozen_diamond/ZL_Register/constants/countryCodeFlags.dart';
 import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart';
-import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
-import 'package:dozen_diamond/global/widgets/responsive_widget.dart';
+import 'package:dozen_diamond/ZL_Register/stateManagement/register_common_screen_provider.dart';
 import 'package:provider/provider.dart';
 
 import '../../global/constants/custom_colors_light.dart';
@@ -35,6 +34,7 @@ class _SingUpPageState extends State<SignUpPage> {
   TextEditingController genderController = TextEditingController();
   TextEditingController numberController = TextEditingController();
 
+  late RegisterCommonScreenProvider registerCommonScreenProvider;
   bool _isObscure = true;
   bool _isObscure2 = true;
   final bool _isObscure1 = false;
@@ -46,6 +46,8 @@ class _SingUpPageState extends State<SignUpPage> {
   @override
   void initState() {
     super.initState();
+    registerCommonScreenProvider =
+        Provider.of<RegisterCommonScreenProvider>(context, listen: false);
   }
 
   void _registerUser() async {
@@ -61,8 +63,9 @@ class _SingUpPageState extends State<SignUpPage> {
     ))
         .then((res) {
       showCustomAlertDialogFromHelper(context, res!.message.toString(), () {
-        Navigator.pushReplacement(
-            context, MaterialPageRoute(builder: (context) => LoginPage()));
+        registerCommonScreenProvider.selectedIndex = 1;
+        // Navigator.pushReplacement(
+        //     context, MaterialPageRoute(builder: (context) => LoginPage()));
       });
     }).catchError((err) {
       print("error in the regiseter user $err");
@@ -370,401 +373,8 @@ class _SingUpPageState extends State<SignUpPage> {
     );
   }
 
-  Widget signupSmallScreen() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(
-          height: 30,
-        ),
-        const Text(
-          'Sign Up',
-          style: kHeadingbig,
-        ),
-        const SizedBox(
-          height: 10,
-        ),
-        const Text(
-          "Create an account now and start trading with us.",
-          style: kBodyTextbig,
-        ),
-        const SizedBox(
-          height: 20,
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Column(
-              children: [
-                Form(key: _formkey, child: formUI()),
-              ],
-            ),
-            const SizedBox(
-              height: 30,
-            ),
-            const Center(
-              child: Text(
-                "By signing up, you agree to our ",
-                style: TextStyle(color: Colors.white, fontSize: 16),
-              ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Center(
-                  child: Text(
-                    "Terms of use ",
-                    style: TextStyle(color: Color(0xFF0099CC), fontSize: 16),
-                  ),
-                ),
-                Center(
-                  child: Text(
-                    "and",
-                    style: TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                ),
-                Center(
-                  child: Text(
-                    " Privacy and policy",
-                    style: TextStyle(color: Color(0xFF0099CC), fontSize: 16),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            Center(
-              child: ElevatedButton(
-                onPressed: () {
-                  if (_formkey.currentState?.validate() == true ||
-                      selectedMobileNumberCode != null) {
-                    if (selectedMobileNumberCode == null) {
-                      showCustomAlertDialogFromHelper(
-                          context, "Please select country code");
-                    } else {
-                      _registerUser();
-                    }
-                  }
-                },
-                style: ElevatedButton.styleFrom(
-                  // backgroundColor: const Color(0xFF0099CC),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 100,
-                    vertical: 0,
-                  ),
-                ),
-                child: const Text(
-                  style: TextStyle(
-                    fontSize: 20,
-                  ),
-                  'SIGN UP',
-                ),
-              ),
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            const Center(
-              child: Text(
-                " Already have an account? ",
-                style: TextStyle(color: Colors.white, fontSize: 16),
-              ),
-            ),
-            Center(
-              child: InkWell(
-                onTap: () {
-                  Navigator.of(context).pushReplacement(MaterialPageRoute(
-                    builder: (context) {
-                      return const LoginPage();
-                    },
-                  ));
-                },
-                child: const Text(
-                  "Sign In",
-                  style: TextStyle(
-                    color: Color(0xFF0099CC),
-                    decoration: TextDecoration.underline,
-                    fontSize: 16,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget signupMediumScreen(double screenWidth) {
-    return Center(
-      child: Container(
-        width: screenWidth,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(
-              height: 30,
-            ),
-            const Text(
-              'Sign Up',
-              style: kHeadingbig,
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            const Text(
-              "Create an account now and start trading with us.",
-              style: kBodyTextbig,
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Column(
-                  children: [
-                    Form(key: _formkey, child: formUI()),
-                  ],
-                ),
-                const SizedBox(
-                  height: 30,
-                ),
-                const Center(
-                  child: Text(
-                    "By signing up, you agree to our ",
-                    style: TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Center(
-                      child: Text(
-                        "Terms of use ",
-                        style:
-                            TextStyle(color: Color(0xFF0099CC), fontSize: 16),
-                      ),
-                    ),
-                    Center(
-                      child: Text(
-                        "and",
-                        style: TextStyle(color: Colors.white, fontSize: 16),
-                      ),
-                    ),
-                    Center(
-                      child: Text(
-                        " Privacy and policy",
-                        style:
-                            TextStyle(color: Color(0xFF0099CC), fontSize: 16),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Center(
-                  child: ElevatedButton(
-                    onPressed: () {
-                      if (_formkey.currentState?.validate() == true ||
-                          selectedMobileNumberCode != null) {
-                        if (selectedMobileNumberCode == null) {
-                          showCustomAlertDialogFromHelper(
-                              context, "Please select country code");
-                        } else {
-                          _registerUser();
-                        }
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      // backgroundColor: const Color(0xFF0099CC),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 80,
-                        vertical: 0,
-                      ),
-                    ),
-                    child: const Text(
-                      style: TextStyle(
-                        fontSize: 20,
-                      ),
-                      'SIGN UP',
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                const Center(
-                  child: Text(
-                    " Already have an account? ",
-                    style: TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                ),
-                Center(
-                  child: InkWell(
-                    onTap: () {
-                      Navigator.of(context).pushReplacement(MaterialPageRoute(
-                        builder: (context) {
-                          return const LoginPage();
-                        },
-                      ));
-                    },
-                    child: const Text(
-                      "Sign In",
-                      style: TextStyle(
-                        color: Color(0xFF0099CC),
-                        decoration: TextDecoration.underline,
-                        fontSize: 16,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget signupLargeScreen(double screenWidth) {
-    return Center(
-      child: Container(
-        width: screenWidth,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(
-              height: 30,
-            ),
-            const Text(
-              'Sign Up',
-              style: kHeadingbig,
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            const Text(
-              "Create an account now and start trading with us.",
-              style: kBodyTextbig,
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Column(
-                  children: [
-                    Form(key: _formkey, child: formUI()),
-                  ],
-                ),
-                const SizedBox(
-                  height: 30,
-                ),
-                const Center(
-                  child: Text(
-                    "By signing up, you agree to our ",
-                    style: TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Center(
-                      child: Text(
-                        "Terms of use ",
-                        style:
-                            TextStyle(color: Color(0xFF0099CC), fontSize: 16),
-                      ),
-                    ),
-                    Center(
-                      child: Text(
-                        "and",
-                        style: TextStyle(color: Colors.white, fontSize: 16),
-                      ),
-                    ),
-                    Center(
-                      child: Text(
-                        " Privacy and policy",
-                        style:
-                            TextStyle(color: Color(0xFF0099CC), fontSize: 16),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Center(
-                  child: ElevatedButton(
-                    onPressed: () {
-                      if (_formkey.currentState?.validate() == true ||
-                          selectedMobileNumberCode != null) {
-                        if (selectedMobileNumberCode == null) {
-                          showCustomAlertDialogFromHelper(
-                              context, "Please select country code");
-                        } else {
-                          _registerUser();
-                        }
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      // backgroundColor: const Color(0xFF0099CC),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 100,
-                        vertical: 0,
-                      ),
-                    ),
-                    child: const Text(
-                      style: TextStyle(
-                        fontSize: 20,
-                      ),
-                      'SIGN UP',
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                const Center(
-                  child: Text(
-                    " Already have an account? ",
-                    style: TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                ),
-                Center(
-                  child: InkWell(
-                    onTap: () {
-                      Navigator.of(context).pushReplacement(MaterialPageRoute(
-                        builder: (context) {
-                          return const LoginPage();
-                        },
-                      ));
-                    },
-                    child: const Text(
-                      "Sign In",
-                      style: TextStyle(
-                        color: Color(0xFF0099CC),
-                        decoration: TextDecoration.underline,
-                        fontSize: 16,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    DeviceAspectRatio deviceAspectRatio = DeviceAspectRatio(context: context);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -787,15 +397,129 @@ class _SingUpPageState extends State<SignUpPage> {
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 15.0, vertical: 0),
-              child: ResponsiveWidget(
-                largeScreen:
-                    signupLargeScreen(deviceAspectRatio.largeScreenWidth),
-                mediumScreen:
-                    signupMediumScreen(deviceAspectRatio.mediumScreenWidth),
-                smallScreen: signupSmallScreen(),
-              )),
+            padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(
+                  height: 30,
+                ),
+                const Text(
+                  'Sign Up',
+                  style: kHeadingbig,
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                const Text(
+                  "Create an account now and start trading with us.",
+                  style: kBodyTextbig,
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Column(
+                      children: [
+                        Form(key: _formkey, child: formUI()),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    const Center(
+                      child: Text(
+                        "By signing up, you agree to our ",
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Center(
+                          child: Text(
+                            "Terms of use ",
+                            style: TextStyle(
+                                color: Color(0xFF0099CC), fontSize: 16),
+                          ),
+                        ),
+                        Center(
+                          child: Text(
+                            "and",
+                            style: TextStyle(color: Colors.white, fontSize: 16),
+                          ),
+                        ),
+                        Center(
+                          child: Text(
+                            " Privacy and policy",
+                            style: TextStyle(
+                                color: Color(0xFF0099CC), fontSize: 16),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Center(
+                      child: ElevatedButton(
+                        onPressed: () {
+                          if (_formkey.currentState?.validate() == true ||
+                              selectedMobileNumberCode != null) {
+                            if (selectedMobileNumberCode == null) {
+                              showCustomAlertDialogFromHelper(
+                                  context, "Please select country code");
+                            } else {
+                              _registerUser();
+                            }
+                          }
+                        },
+                        style: ElevatedButton.styleFrom(
+                          // backgroundColor: const Color(0xFF0099CC),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 100,
+                            vertical: 0,
+                          ),
+                        ),
+                        child: const Text(
+                          style: TextStyle(
+                            fontSize: 20,
+                          ),
+                          'SIGN UP',
+                        ),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    const Center(
+                      child: Text(
+                        " Already have an account? ",
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+                    ),
+                    Center(
+                      child: InkWell(
+                        onTap: () {
+                          registerCommonScreenProvider.selectedIndex = 1;
+                        },
+                        child: const Text(
+                          "Sign In",
+                          style: TextStyle(
+                            color: Color(0xFF0099CC),
+                            decoration: TextDecoration.underline,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

@@ -11,6 +11,7 @@ import 'package:dozen_diamond/Splash_Screen/Screen/splashScreen.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/stateManagement/analyticsDateProvider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/search_provider.dart';
+import 'package:dozen_diamond/ZL_Register/stateManagement/register_common_screen_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/firebase_options.dart';
@@ -99,6 +100,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: DateTimeProvider()),
         ChangeNotifierProvider.value(value: NavigationProvider()),
         ChangeNotifierProvider.value(value: SearchProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: RegisterCommonScreenProvider())
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

@@ -1,10 +1,7 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
-import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
-import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
+import 'package:dozen_diamond/DD_navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
-import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
@@ -716,7 +713,6 @@ class _SearchPageState extends State<SearchPage> {
 
                     _navigationProvider.selectedIndex = 4;
                     searchProvider.isBtnClicked = false;
-                    CommonScreen();
                   }
                 },
                 style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),

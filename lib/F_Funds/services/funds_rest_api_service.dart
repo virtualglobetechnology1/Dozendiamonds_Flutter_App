@@ -31,7 +31,7 @@ class FundsRestApiService {
       var accessToken = await _generateToken;
 
       var userId = await _getUserID;
-      var url = Uri.parse("$baseUrl_v2$userId/addfunds");
+      var url = Uri.parse("$baseUrl_v2$userId/account/addfunds");
       var payload = json.encode(requestBody);
       var response = await http.post(
         url,

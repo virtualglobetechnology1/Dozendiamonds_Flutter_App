@@ -3,14 +3,13 @@ import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
-import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
-import 'package:dozen_diamond/ZM_mpin/screens/mpin_validator_page.dart';
+import 'package:dozen_diamond/ZL_Register/stateManagement/register_common_screen_provider.dart';
+import 'package:dozen_diamond/ZL_Register/widgets/register_common_screen.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/socket_manager.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
-import 'package:dozen_diamond/login/screens/login_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,8 +31,8 @@ class _SplashScreenState extends State<SplashScreen> {
   TradesProvider? _tradesProvider;
   final textEditingController = TextEditingController();
   TradeMainProvider? _tradeMainProvider;
-  FundsProvider? _fundsProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
+  late RegisterCommonScreenProvider registerCommonScreenProvider;
 
   void initState() {
     super.initState();
@@ -43,8 +42,7 @@ class _SplashScreenState extends State<SplashScreen> {
     _positionProvider = Provider.of(context, listen: false);
     _activityProvider = Provider.of(context, listen: false);
     _tradesProvider = Provider.of(context, listen: false);
-    _fundsProvider = Provider.of(context, listen: false);
-    _customHomeAppBarProvider = Provider.of(context, listen: false);
+    registerCommonScreenProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
     socketManager.initializeSocket().then((value) {
       Provider.of<StockPriceListener>(context, listen: false)
@@ -56,9 +54,15 @@ class _SplashScreenState extends State<SplashScreen> {
       FocusScope.of(context).requestFocus(pinFocusNode);
     });
     Future.delayed(Duration(seconds: 3), () {
-      Navigator.of(context).pushReplacement(MaterialPageRoute(
-        builder: (_) => const LoginPage(),
-      ));
+      registerCommonScreenProvider.selectedIndex = 1;
+      print(
+          "from the splashscreen ${registerCommonScreenProvider.selectedIndex}");
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const RegisterCommonScreen(),
+        ),
+      );
     });
     // callInitialApi();
   }
@@ -80,18 +84,17 @@ class _SplashScreenState extends State<SplashScreen> {
         await _positionProvider!.fetchPositions();
         await _activityProvider!.fetchActivities();
         _customHomeAppBarProvider!.getFieldVisibilityOfAccountInfoBar();
+        registerCommonScreenProvider.selectedIndex = 2;
+        print(
+            "from the splashscreen ${registerCommonScreenProvider.selectedIndex}");
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => const MpinValidatorPage(),
+            builder: (context) => const RegisterCommonScreen(),
           ),
         );
       } else {
-        Future.delayed(Duration(seconds: 3), () {
-          Navigator.of(context).pushReplacement(MaterialPageRoute(
-            builder: (_) => const LoginPage(),
-          ));
-        });
+        Future.delayed(Duration(seconds: 3), () {});
       }
     } on HttpApiException catch (err) {
       print(err.errorTitle);
