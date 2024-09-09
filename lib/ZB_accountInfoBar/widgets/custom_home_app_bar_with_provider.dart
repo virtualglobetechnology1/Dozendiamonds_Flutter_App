@@ -229,8 +229,8 @@ class _CustomHomeAppBarWithProviderState
               .showUnallocatedCashLeftForTrading)
             _rowElement(
               "(a)Unallocated cash left for trading",
-              customHomeAppBarProvider.getUserAccountDetails?.data
-                      ?.accountUnallocatedCashLeftForTrading ??
+              customHomeAppBarProvider
+                      .getUserAccountDetails?.data?.accountUnallocatedCash ??
                   "N/A",
               true,
             ),
@@ -270,8 +270,8 @@ class _CustomHomeAppBarWithProviderState
               .showCashForNewLadders)
             _rowElement(
                 "Cash for new ladders(a+d)",
-                customHomeAppBarProvider.getUserAccountDetails?.data
-                        ?.accountCashLeftForNewLadders ??
+                customHomeAppBarProvider
+                        .getUserAccountDetails?.data?.accountCashLeft ??
                     "N/A",
                 true),
           if (Provider.of<CustomHomeAppBarProvider>(context)
