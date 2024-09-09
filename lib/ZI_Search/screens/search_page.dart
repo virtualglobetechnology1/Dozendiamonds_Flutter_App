@@ -698,10 +698,14 @@ class _SearchPageState extends State<SearchPage> {
                     searchProvider.isBtnClicked = true;
                     searchProvider.searchBarFocus.unfocus();
                     searchProvider.textEditingController.clear();
+                    searchProvider.isBtnClicked = false;
                     _navigationProvider.previousSelectedIndex =
                         _navigationProvider.selectedIndex;
+
                     _navigationProvider.selectedIndex = 4;
-                    searchProvider.isBtnClicked = false;
+
+                    print(
+                        "the next button in search ${_navigationProvider.selectedIndex}");
                   }
                 },
                 style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
