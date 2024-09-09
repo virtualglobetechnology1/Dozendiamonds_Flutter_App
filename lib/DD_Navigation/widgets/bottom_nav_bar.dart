@@ -60,40 +60,35 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
         child: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
           unselectedItemColor: Colors.white60,
-          selectedItemColor: Color(0xFF0099CC),
+          selectedItemColor: Color.fromARGB(255, 136, 174, 186),
           items: [
             BottomNavigationBarItem(
               icon: Icon(Icons.account_balance_wallet_outlined),
               label: 'Add Funds',
             ),
             BottomNavigationBarItem(
-              icon: Image.asset(
-                "lib/global/assets/logos/ladder.png",
-                width: 25,
-                color: navigationProvider.selectedIndex == 1
-                    ? Color(0xFF0099CC)
-                    : Colors.white60,
-              ),
+              icon: Image.asset("lib/global/assets/logos/ladder.png",
+                  width: 25,
+                  color: navigationProvider.selectedIndex == 3
+                      ? Color(0xFF0099CC)
+                      : Colors.white60),
               label: 'Create ladder',
             ),
             BottomNavigationBarItem(
-              icon: Image.asset(
-                "lib/global/assets/icons/suitcase.png",
-                width: 25,
-                color: navigationProvider.selectedIndex == 2
-                    ? Color(0xFF0099CC)
-                    : Colors.white60,
-              ),
+              icon: Image.asset("lib/global/assets/icons/suitcase.png",
+                  width: 25,
+                  color: navigationProvider.selectedIndex == 1
+                      ? Color(0xFF0099CC)
+                      : Colors.white60),
               label: 'Trade',
             ),
             BottomNavigationBarItem(
               icon: Image.asset(
-                "lib/global/assets/icons/data-analytics-icon.png",
-                width: 25,
-                color: navigationProvider.selectedIndex == 3
-                    ? Color(0xFF0099CC)
-                    : Colors.white60,
-              ),
+                  "lib/global/assets/icons/data-analytics-icon.png",
+                  width: 25,
+                  color: navigationProvider.selectedIndex == 2
+                      ? Color(0xFF0099CC)
+                      : Colors.white60),
               label: 'Analytics',
             ),
           ],
@@ -101,10 +96,28 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
               ? 1
               : navigationProvider.selectedIndex,
           onTap: (index) {
-            navigationProvider.onItemTapped(index);
+            // Map the visual index to the actual desired index
+            int mappedIndex;
+            switch (index) {
+              case 0:
+                mappedIndex = 0; // 'Add Funds'
+                break;
+              case 1:
+                mappedIndex = 3; // 'Create Ladder' mapped to index 3
+                break;
+              case 2:
+                mappedIndex = 1; // 'Trade' mapped to index 1
+                break;
+              case 3:
+                mappedIndex = 2; // 'Analytics' mapped to index 2
+                break;
+              default:
+                mappedIndex = 0;
+            }
+
+            // Use the mapped index
+            navigationProvider.onItemTapped(mappedIndex);
           },
-        ),
-      ),
-    );
+        );
   }
 }

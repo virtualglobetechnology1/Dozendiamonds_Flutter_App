@@ -99,7 +99,6 @@ class _CommonScreenState extends State<CommonScreen> {
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
         ),
-        SearchPage(updateIndex: () {}, refreshProviderState: true),
         MainPage(
           enableBackButton: false,
           enableMenuButton: true,
@@ -109,6 +108,7 @@ class _CommonScreenState extends State<CommonScreen> {
           selectedTicker: widget.selectedTicker,
         ),
         SelectAnalysisType(),
+        SearchPage(updateIndex: () {}, refreshProviderState: true),
         CreateLadderSelectStock(),
         CreateLadder2(),
         CreateLadder3(),

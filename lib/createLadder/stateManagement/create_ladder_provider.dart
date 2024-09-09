@@ -48,7 +48,7 @@ class CreateLadderProvider extends ChangeNotifier {
   bool _limitCashNeeded = false;
   bool _isLimitExceeding = false;
 
-  double _unAllocatedCashLeftForTrading = 0.0;
+  double? _unAllocatedCashLeftForTrading;
 
   List<TextEditingController> _cashAllocatedControllerList = [];
 
@@ -68,7 +68,7 @@ class CreateLadderProvider extends ChangeNotifier {
   int? get stockSubscribedId => _stockSubscribedId;
   String? get subscribedStockPrice => _subscribedStockPrice;
 
-  double get unAllocatedCashLeftForTrading => _unAllocatedCashLeftForTrading;
+  double? get unAllocatedCashLeftForTrading => _unAllocatedCashLeftForTrading;
   // Setting the index
   int get index => _index;
   // Parameters to be passed while creating ladder
@@ -254,8 +254,9 @@ class CreateLadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  set unAllocatedCashLeftForTrading(double value) {
+  set unAllocatedCashLeftForTrading(double? value) {
     _unAllocatedCashLeftForTrading = value;
+    notifyListeners();
   }
 
   set updateCeilingBuySellQtyBool(bool ceil) {
@@ -894,8 +895,8 @@ class CreateLadderProvider extends ChangeNotifier {
       LadderCreationTickerResponse? value =
           await RestApiService().fetchLadderCreationTickers();
       _unAllocatedCashLeftForTrading =
-          double.tryParse(value.data?.accountCashLeftForNewLadders ?? "0.0") ??
-              0.0;
+          double.tryParse(value.data?.accountCashForNewLadders ?? "0.0") ?? 0.0;
+      print("here is your value at $_unAllocatedCashLeftForTrading");
       if (value.data!.ladderCreationTickerList != null &&
           value.data!.ladderCreationTickerList!.isNotEmpty) {
         cashAllocatedControllerList.clear();
@@ -941,12 +942,13 @@ class CreateLadderProvider extends ChangeNotifier {
           print("success till here 12");
           int numberOfStepsBelow = (initialBuyPrice / stepSize).floor();
           print("success till here 13");
-          double cashNeeded = initialBuyQty *
+          double cashNeeded = (initialBuyQty / numberOfStepsAbove) *
               numberOfStepsAbove *
               (initialBuyPrice / targetPriceMultiplier);
           print("success till here 14");
-          double cashLeft = cashAllocated -
-              initialBuyQty * numberOfStepsAbove * initialBuyPrice;
+          double cashLeft = cashAllocated - initialBuyQty * initialBuyPrice;
+          print(
+              "here is the details of $cashAllocated and $initialBuyQty and $numberOfStepsAbove and $initialBuyPrice");
           print("success till here 15");
           double actualCashAllocated =
               (initialBuyQty * numberOfStepsAbove * initialBuyPrice) +
@@ -1037,7 +1039,7 @@ class CreateLadderProvider extends ChangeNotifier {
 
         // Now add the complete list of bundles
         addListOfStocksAndLadders(ladderCreationBundleTemp);
-
+        notifyListeners();
         return false;
       } else {
         return true;

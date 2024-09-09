@@ -27,9 +27,9 @@ class LadderCreationTickerResponse extends ApiRequestResponse {
 
 class Data extends ApiRequestResponse {
   List<LadderCreationTickerList>? ladderCreationTickerList;
-  String? accountCashLeftForNewLadders;
+  String? accountCashForNewLadders;
 
-  Data({this.ladderCreationTickerList, this.accountCashLeftForNewLadders});
+  Data({this.ladderCreationTickerList, this.accountCashForNewLadders});
 
   Data fromJson(Map<String, dynamic> json) {
     if (json['ladder_creation_ticker_list'] != null) {
@@ -39,7 +39,7 @@ class Data extends ApiRequestResponse {
             .add(new LadderCreationTickerList().fromJson(v));
       });
     }
-    accountCashLeftForNewLadders = json['account_cash_left_for_new_ladders'];
+    accountCashForNewLadders = json['account_cash_for_new_ladders'];
     return this;
   }
 
@@ -49,8 +49,7 @@ class Data extends ApiRequestResponse {
       data['ladder_creation_ticker_list'] =
           this.ladderCreationTickerList!.map((v) => v.toJson()).toList();
     }
-    data['account_cash_left_for_new_ladders'] =
-        this.accountCashLeftForNewLadders;
+    data['account_cash_for_new_ladders'] = this.accountCashForNewLadders;
     return data;
   }
 }
@@ -89,16 +88,6 @@ class LadderCreationTickerList extends ApiRequestResponse {
       });
     }
     return this;
-  }
-
-  void calculateCashAllocated(
-      double accountCashLeftForNewLadders, int numberOfStocks) {
-    if (numberOfStocks > 0 && accountCashLeftForNewLadders > 0) {
-      ssCashAllocated =
-          (accountCashLeftForNewLadders / numberOfStocks).toStringAsFixed(2);
-    } else {
-      ssCashAllocated = "0.00";
-    }
   }
 
   Map<String, dynamic> toJson() {

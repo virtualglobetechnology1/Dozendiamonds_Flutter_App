@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
@@ -27,6 +28,7 @@ class CreateLadder4 extends StatefulWidget {
 }
 
 class _CreateLadder4State extends State<CreateLadder4> {
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
   RestApiService restApiService = RestApiService();
   CreateLadderProvider? _stateProvider;
   ThemeProvider? _themeProvider;
@@ -47,6 +49,10 @@ class _CreateLadder4State extends State<CreateLadder4> {
     _activityProvider = Provider.of(context, listen: false);
     _navigationProvider =
         Provider.of<NavigationProvider>(context, listen: false);
+  }
+
+  void _triggerDrawer() {
+    _key.currentState!.openDrawer();
   }
 
   Widget stepsizeUi() {
@@ -706,6 +712,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
+      key: _key,
+      drawer: const NavigationDrawerWidget(),
       body: SafeArea(
         child: Stack(
           children: [

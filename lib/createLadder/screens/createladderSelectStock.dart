@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_screen1.dart';
@@ -32,6 +33,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   FundsProvider? _fundsProvider;
   late NavigationProvider _navigationProvider;
   StockPriceListener? _stockPriceListener;
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
   RestApiService restApiService = RestApiService();
   bool isListReorderable = false;
   TextStyle normalHead = TextStyle(
@@ -41,11 +43,16 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   LaddersDetail? ladderDetails;
 
+  double minFontSize = 14;
+
   InputDecoration cashAllocatedTextFormFieldDecoration = InputDecoration(
-    prefixIcon: Icon(
-      Icons.currency_rupee,
-      color: Colors.white,
-      size: 15,
+    prefixIcon: Padding(
+      padding: const EdgeInsets.only(left: 4.0, right: 0.0),
+      child: Icon(
+        Icons.currency_rupee,
+        color: Colors.white,
+        size: 15,
+      ),
     ), // White icon
     hintText: 'Enter amount',
     hintStyle: TextStyle(color: Colors.white), // White hint text
@@ -66,6 +73,10 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     _stockPriceListener = Provider.of(context, listen: false);
     stateProvider!.index = 0;
     callInitialApi();
+  }
+
+  void _triggerDrawer() {
+    _key.currentState!.openDrawer();
   }
 
   Future<void> callInitialApi() async {
@@ -144,7 +155,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           ),
           SizedBox(height: 20),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text("Cash Allocated:"),
               Text(
@@ -279,20 +290,24 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               ),
               Text(
                 "Cash Allocated",
-                style: normalHead,
+                style: TextStyle(fontSize: minFontSize),
               ),
               SizedBox(
-                width: 10,
+                width: 50,
               ),
               Container(
-                height: 50,
-                width: 200, // Adjust the width of the TextFormField here
+                height: 30,
+                width: 150, // Adjust the width of the TextFormField here
                 child: TextFormField(
                   controller: stateProvider
                       ?.cashAllocatedControllerList[stockListIndex],
                   keyboardType: TextInputType.number,
+                  textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.white), // Text color is white
-                  decoration: cashAllocatedTextFormFieldDecoration,
+                  decoration: cashAllocatedTextFormFieldDecoration.copyWith(
+                    contentPadding: EdgeInsets
+                        .zero, // Remove padding inside the TextFormField
+                  ),
                   onChanged: (value) {
                     double sum = 0;
 
@@ -445,6 +460,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             child: ElevatedButton(
               onPressed: () {
                 if (!_isBtnClicked) {
+                  _navigationProvider.previousSelectedIndex =
+                      _navigationProvider.selectedIndex;
                   _navigationProvider.selectedIndex = 5;
                   // Navigator.of(context).push(
                   //     MaterialPageRoute(builder: (context) => CreateLadder2()));
@@ -517,10 +534,14 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Expanded(
+          flex: 2,
           child: Container(
               alignment: Alignment.centerLeft,
               margin: EdgeInsets.only(left: 15),
-              child: Text("Unallocated cash left for trading: ")),
+              child: Text(
+                "Unallocated cash for new ladders: ",
+                style: TextStyle(fontSize: minFontSize),
+              )),
         ),
         Expanded(
           child: Container(
@@ -541,13 +562,14 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             child: Container(
                 alignment: Alignment.centerLeft,
                 margin: EdgeInsets.only(left: 15),
-                child: Text("Extra cash generated/left: "))),
+                child: Text("Extra cash generated/left: ",
+                    style: TextStyle(fontSize: minFontSize)))),
         Expanded(
             child: Container(
                 alignment: Alignment.centerRight,
                 margin: EdgeInsets.only(right: 15),
                 child: Text(
-                    "${amountToInrFormat(_fundsProvider!.portfolioCashDetails.extraCashLeft)}/${amountToInrFormat(_fundsProvider!.portfolioCashDetails.extraCashLeft)}"))),
+                    "${amountToInrFormat(_fundsProvider!.portfolioCashDetails.extraCashLeft ?? 0.0)}/${amountToInrFormat(_fundsProvider!.portfolioCashDetails.extraCashLeft ?? 0.0)}"))),
       ],
     );
   }
@@ -562,7 +584,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         return false;
       },
       child: Scaffold(
+        key: _key,
         resizeToAvoidBottomInset: false,
+        drawer: const NavigationDrawerWidget(),
         body: SafeArea(
           child: Stack(
             children: [
@@ -631,7 +655,10 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   ),
                 ),
               ),
-              CustomHomeAppBarWithProvider(backButton: true),
+              CustomHomeAppBarWithProvider(
+                backButton: false,
+                leadingAction: _triggerDrawer,
+              ),
             ],
           ),
         ),

@@ -12,6 +12,7 @@ import 'package:http/http.dart' as http;
 class DrawerRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -24,12 +25,13 @@ class DrawerRestApiService {
       var accessToken = await _generateToken;
       var userId = await _getUserID;
 
-      var url = Uri.parse("$baseUrl$userId/deleteAll");
+      var url = Uri.parse("$baseUrl_v2$userId/account/reset");
 
       var response = await http.delete(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
+      print("here is the reset ${response.body}");
       if (httpStatusChecker(response)) {
         return ResetCompleteSimulationResponse()
             .fromJson(jsonDecode(response.body));
