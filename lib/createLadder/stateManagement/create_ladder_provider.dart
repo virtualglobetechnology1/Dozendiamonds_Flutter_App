@@ -48,7 +48,7 @@ class CreateLadderProvider extends ChangeNotifier {
   bool _limitCashNeeded = false;
   bool _isLimitExceeding = false;
 
-  double _unAllocatedCashLeftForTrading = 0.0;
+  double? _unAllocatedCashLeftForTrading;
 
   List<TextEditingController> _cashAllocatedControllerList = [];
 
@@ -68,7 +68,7 @@ class CreateLadderProvider extends ChangeNotifier {
   int? get stockSubscribedId => _stockSubscribedId;
   String? get subscribedStockPrice => _subscribedStockPrice;
 
-  double get unAllocatedCashLeftForTrading => _unAllocatedCashLeftForTrading;
+  double? get unAllocatedCashLeftForTrading => _unAllocatedCashLeftForTrading;
   // Setting the index
   int get index => _index;
   // Parameters to be passed while creating ladder
@@ -254,8 +254,9 @@ class CreateLadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  set unAllocatedCashLeftForTrading(double value) {
+  set unAllocatedCashLeftForTrading(double? value) {
     _unAllocatedCashLeftForTrading = value;
+    notifyListeners();
   }
 
   set updateCeilingBuySellQtyBool(bool ceil) {
@@ -896,6 +897,7 @@ class CreateLadderProvider extends ChangeNotifier {
       _unAllocatedCashLeftForTrading =
           double.tryParse(value.data?.accountCashLeftForNewLadders ?? "0.0") ??
               0.0;
+      print("here is your value at $_unAllocatedCashLeftForTrading");
       if (value.data!.ladderCreationTickerList != null &&
           value.data!.ladderCreationTickerList!.isNotEmpty) {
         cashAllocatedControllerList.clear();
@@ -1037,7 +1039,7 @@ class CreateLadderProvider extends ChangeNotifier {
 
         // Now add the complete list of bundles
         addListOfStocksAndLadders(ladderCreationBundleTemp);
-
+        notifyListeners();
         return false;
       } else {
         return true;
