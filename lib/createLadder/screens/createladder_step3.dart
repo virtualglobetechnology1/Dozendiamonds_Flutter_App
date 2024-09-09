@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
@@ -17,6 +18,7 @@ class CreateLadder3 extends StatefulWidget {
 }
 
 class _CreateLadder3State extends State<CreateLadder3> {
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
   CreateLadderProvider? _stateProvider;
   ThemeProvider? _themeProvider;
   late NavigationProvider _navigationProvider;
@@ -38,6 +40,10 @@ class _CreateLadder3State extends State<CreateLadder3> {
         _stateProvider!.resetIbqToEstInitialBuyCashQty();
       }
     });
+  }
+
+  void _triggerDrawer() {
+    _key.currentState!.openDrawer();
   }
 
   Widget initialBuyQtyUi() {
@@ -529,82 +535,86 @@ class _CreateLadder3State extends State<CreateLadder3> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        key: _key,
+        drawer: const NavigationDrawerWidget(),
         body: SafeArea(
-      child: Stack(
-        children: [
-          SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: AppBar().preferredSize.height * 1.2,
-                ),
-                Column(
+          child: Stack(
+            children: [
+              SingleChildScrollView(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    heading(),
-                    Container(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            margin: EdgeInsets.only(left: 30.0, right: 20.0),
-                            child: Consumer<CreateLadderProvider>(
-                              builder: (context, value, child) {
-                                return _stateProvider!
-                                        .ladderCreationScreen2.isEmpty
-                                    ? CircularProgressIndicator()
-                                    : Consumer<ThemeProvider>(
-                                        builder: (context, themeValue, child) {
-                                        return Column(
-                                          children: [
-                                            cashAllocatedUi(),
-                                            if (_stateProvider!
-                                                    .cashAllocatedWarning
-                                                    .length !=
-                                                0)
-                                              cashAllocatedWarningUi(),
-                                            SizedBox(height: 10),
-                                            estInitialBuyCashFormulaUi(),
-                                            SizedBox(height: 10),
-                                            estInitialBuyCashUi(),
-                                            initialBuyQtyformulaUi(),
-                                            initialBuyQtyUi(),
-                                            if (_stateProvider!
-                                                    .initialBuyQtyWarning
-                                                    .length !=
-                                                0)
-                                              initialBuyQtyWarning(),
-                                            SizedBox(height: 10),
-                                            actualInitialBuyCashUi(),
-                                            SizedBox(height: 10),
-                                          ],
-                                        );
-                                      });
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
                     SizedBox(
-                      height: 30,
+                      height: AppBar().preferredSize.height * 1.2,
                     ),
-                    Align(
-                      alignment: Alignment.bottomCenter,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [backBtn(), nextBtn()],
-                      ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        heading(),
+                        Container(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                margin:
+                                    EdgeInsets.only(left: 30.0, right: 20.0),
+                                child: Consumer<CreateLadderProvider>(
+                                  builder: (context, value, child) {
+                                    return _stateProvider!
+                                            .ladderCreationScreen2.isEmpty
+                                        ? CircularProgressIndicator()
+                                        : Consumer<ThemeProvider>(builder:
+                                            (context, themeValue, child) {
+                                            return Column(
+                                              children: [
+                                                cashAllocatedUi(),
+                                                if (_stateProvider!
+                                                        .cashAllocatedWarning
+                                                        .length !=
+                                                    0)
+                                                  cashAllocatedWarningUi(),
+                                                SizedBox(height: 10),
+                                                estInitialBuyCashFormulaUi(),
+                                                SizedBox(height: 10),
+                                                estInitialBuyCashUi(),
+                                                initialBuyQtyformulaUi(),
+                                                initialBuyQtyUi(),
+                                                if (_stateProvider!
+                                                        .initialBuyQtyWarning
+                                                        .length !=
+                                                    0)
+                                                  initialBuyQtyWarning(),
+                                                SizedBox(height: 10),
+                                                actualInitialBuyCashUi(),
+                                                SizedBox(height: 10),
+                                              ],
+                                            );
+                                          });
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 30,
+                        ),
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [backBtn(), nextBtn()],
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+              CustomHomeAppBarWithProvider(
+                  backButton: false, leadingAction: _triggerDrawer),
+            ],
           ),
-          CustomHomeAppBarWithProvider(backButton: true),
-        ],
-      ),
-    ));
+        ));
   }
 }
