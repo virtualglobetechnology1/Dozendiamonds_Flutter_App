@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -66,7 +67,7 @@ class _SearchPageState extends State<SearchPage> {
       key: _key,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       resizeToAvoidBottomInset: false,
-      // drawer: const NavigationDrawerWidget(),
+      drawer: const NavigationDrawerWidget(),
       body: SafeArea(
         child: Stack(
           children: [
@@ -697,7 +698,8 @@ class _SearchPageState extends State<SearchPage> {
                     searchProvider.isBtnClicked = true;
                     searchProvider.searchBarFocus.unfocus();
                     searchProvider.textEditingController.clear();
-
+                    _navigationProvider.previousSelectedIndex =
+                        _navigationProvider.selectedIndex;
                     _navigationProvider.selectedIndex = 4;
                     searchProvider.isBtnClicked = false;
                   }
