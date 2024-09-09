@@ -95,9 +95,9 @@ class _AddFundsState extends State<AddFunds> {
     List<List<dynamic>> accountDetailsStrings = [
       [
         "(a)Unallocated Cash",
-        amountToInrFormat(double.tryParse(_fundsProvider.accountCashDetails
-                ?.data?.accountUnallocatedCashLeftForTrading ??
-            "0.0")),
+        amountToInrFormat(double.tryParse(
+            _fundsProvider.accountCashDetails?.data?.accountUnallocatedCash ??
+                "0.0")),
         _customHomeAppBarProvider?.accountInfoBarFieldVisibility
                 .showUnallocatedCashLeftForTrading ??
             false,
@@ -124,7 +124,7 @@ class _AddFundsState extends State<AddFunds> {
       [
         "Cash for new ladders(a+d)",
         amountToInrFormat(double.tryParse(_fundsProvider
-                    .accountCashDetails?.data?.accountCashLeftForNewLadders ??
+                    .accountCashDetails?.data?.accountCashForNewLadders ??
                 "0.0")) ??
             "N/A",
         _customHomeAppBarProvider
