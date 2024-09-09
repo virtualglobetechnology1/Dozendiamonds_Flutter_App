@@ -9,9 +9,7 @@ class NavigationProvider extends ChangeNotifier {
   int get previousSelectedIndex => _previousSelectedIndex;
 
   set selectedIndex(int value) {
-    print("here is the value in the selectedIndex $value");
     previousSelectedIndex = selectedIndex;
-    previousSelectedIndex--;
     _selectedIndex = value;
     notifyListeners();
   }
@@ -33,9 +31,9 @@ class NavigationProvider extends ChangeNotifier {
   void onItemTapped(int index,
       {bool displayFilterDialogInPortfolioPage = true}) {
     displayFilterDialog = displayFilterDialogInPortfolioPage;
-    previousSelectedIndex = selectedIndex;
-    previousSelectedIndex--;
+
     selectedIndex = index;
+
     notifyListeners();
   }
 }
