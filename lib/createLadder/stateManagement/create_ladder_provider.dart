@@ -895,8 +895,7 @@ class CreateLadderProvider extends ChangeNotifier {
       LadderCreationTickerResponse? value =
           await RestApiService().fetchLadderCreationTickers();
       _unAllocatedCashLeftForTrading =
-          double.tryParse(value.data?.accountCashLeftForNewLadders ?? "0.0") ??
-              0.0;
+          double.tryParse(value.data?.accountCashForNewLadders ?? "0.0") ?? 0.0;
       print("here is your value at $_unAllocatedCashLeftForTrading");
       if (value.data!.ladderCreationTickerList != null &&
           value.data!.ladderCreationTickerList!.isNotEmpty) {
@@ -943,12 +942,13 @@ class CreateLadderProvider extends ChangeNotifier {
           print("success till here 12");
           int numberOfStepsBelow = (initialBuyPrice / stepSize).floor();
           print("success till here 13");
-          double cashNeeded = initialBuyQty *
+          double cashNeeded = (initialBuyQty / numberOfStepsAbove) *
               numberOfStepsAbove *
               (initialBuyPrice / targetPriceMultiplier);
           print("success till here 14");
-          double cashLeft = cashAllocated -
-              initialBuyQty * numberOfStepsAbove * initialBuyPrice;
+          double cashLeft = cashAllocated - initialBuyQty * initialBuyPrice;
+          print(
+              "here is the details of $cashAllocated and $initialBuyQty and $numberOfStepsAbove and $initialBuyPrice");
           print("success till here 15");
           double actualCashAllocated =
               (initialBuyQty * numberOfStepsAbove * initialBuyPrice) +
