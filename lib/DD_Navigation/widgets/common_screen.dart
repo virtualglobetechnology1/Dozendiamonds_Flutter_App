@@ -125,8 +125,14 @@ class _CommonScreenState extends State<CommonScreen> {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     return Scaffold(
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-      bottomNavigationBar: const BottomNavigationbar(),
-      body: pages[navigationProvider.selectedIndex],
+      body: Column(
+        children: [
+          Expanded(
+            child: pages[navigationProvider.selectedIndex], // Main content
+          ),
+          const BottomNavigationbar(), // Bottom navigation bar
+        ],
+      ),
     );
   }
 }
