@@ -110,11 +110,12 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   Widget filterDialogbox() {
+    double screenWidth = screenWidthRecognizer(context);
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Container(
         padding: const EdgeInsets.only(bottom: 5),
-        width: double.infinity,
+        width: screenWidth,
         decoration: BoxDecoration(
           color: Color(
               0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
@@ -220,6 +221,7 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   Widget sectorListDialogBox() {
+    double screenWidth = screenWidthRecognizer(context);
     return StatefulBuilder(
       builder: (context, _localState) {
         if (searchProvider.sectorList.isEmpty) {
@@ -233,7 +235,7 @@ class _SearchPageState extends State<SearchPage> {
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           backgroundColor: const Color(0xff1c1c1c),
           child: Container(
-            width: double.infinity,
+            width: screenWidth,
             decoration: BoxDecoration(
               color: const Color(0xff1c1c1c),
               borderRadius: BorderRadius.circular(20),
