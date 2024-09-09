@@ -86,8 +86,7 @@ class _CustomHomeAppBarWithProviderState
         widget.backButton
             ? IconButton(
                 onPressed: () {
-                  navigationProvider.selectedIndex =
-                      navigationProvider.previousSelectedIndex;
+                  navigationProvider.selectedIndex--;
                 },
                 icon: const Icon(
                   Icons.arrow_back_ios,
