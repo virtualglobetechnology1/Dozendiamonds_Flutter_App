@@ -33,7 +33,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   FundsProvider? _fundsProvider;
   late NavigationProvider _navigationProvider;
   StockPriceListener? _stockPriceListener;
-  final GlobalKey<ScaffoldState> _key = GlobalKey();
   RestApiService restApiService = RestApiService();
   bool isListReorderable = false;
   TextStyle normalHead = TextStyle(

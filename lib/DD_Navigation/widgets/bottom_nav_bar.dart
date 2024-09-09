@@ -118,6 +118,8 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
             // Use the mapped index
             navigationProvider.onItemTapped(mappedIndex);
           },
-        );
+        ),
+      ),
+    );
   }
 }

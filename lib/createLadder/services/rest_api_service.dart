@@ -208,11 +208,11 @@ class RestApiService {
           LadderCreationTickerResponse().fromJson(jsonDecode(response.body));
       for (int i = 0; i < result.data!.ladderCreationTickerList!.length; i++) {
         var tickerData = result.data!.ladderCreationTickerList;
-        tickerData?[i].ssCashAllocated = ((double.tryParse(
-                        result.data?.accountCashLeftForNewLadders ?? "0.0") ??
-                    0.0) /
-                (tickerData.length))
-            .toStringAsFixed(2);
+        tickerData?[i].ssCashAllocated =
+            ((double.tryParse(result.data?.accountCashForNewLadders ?? "0.0") ??
+                        0.0) /
+                    (tickerData.length))
+                .toStringAsFixed(2);
       }
       if (httpStatusChecker(response)) {
         return result;
