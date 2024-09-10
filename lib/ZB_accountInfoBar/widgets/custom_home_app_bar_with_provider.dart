@@ -270,8 +270,8 @@ class _CustomHomeAppBarWithProviderState
               .showCashForNewLadders)
             _rowElement(
                 "Cash for new ladders(a+d)",
-                customHomeAppBarProvider
-                        .getUserAccountDetails?.data?.accountCashLeft ??
+                customHomeAppBarProvider.getUserAccountDetails?.data
+                        ?.accountCashForNewLadders ??
                     "N/A",
                 true),
           if (Provider.of<CustomHomeAppBarProvider>(context)

@@ -1,6 +1,6 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
-class AccountCashDetailsResponse extends ApiRequestResponse {
+class AccountCashDetailsResponse implements ApiRequestResponse {
   bool? status;
   String? message;
   Data? data;
@@ -25,10 +25,10 @@ class AccountCashDetailsResponse extends ApiRequestResponse {
   }
 }
 
-class Data extends ApiRequestResponse {
+class Data implements ApiRequestResponse {
   String? accountUnallocatedCash;
-  String? accountCashLeftInActiveLadders;
-  String? accountCashNeededForActiveLadders;
+  String? accountCashLeftInLadders;
+  String? accountCashNeededForLadders;
   String? accountExtraCashLeft;
   String? accountExtraCashGenerated;
   String? accountCashForNewLadders;
@@ -37,8 +37,8 @@ class Data extends ApiRequestResponse {
 
   Data(
       {this.accountUnallocatedCash,
-      this.accountCashLeftInActiveLadders,
-      this.accountCashNeededForActiveLadders,
+      this.accountCashLeftInLadders,
+      this.accountCashNeededForLadders,
       this.accountExtraCashLeft,
       this.accountExtraCashGenerated,
       this.accountCashForNewLadders,
@@ -47,10 +47,8 @@ class Data extends ApiRequestResponse {
 
   Data fromJson(Map<String, dynamic> json) {
     accountUnallocatedCash = json['account_unallocated_cash'];
-    accountCashLeftInActiveLadders =
-        json['account_cash_left_in_active_ladders'];
-    accountCashNeededForActiveLadders =
-        json['account_cash_needed_for_active_ladders'];
+    accountCashLeftInLadders = json['account_cash_left_in_ladders'];
+    accountCashNeededForLadders = json['account_cash_needed_for_ladders'];
     accountExtraCashLeft = json['account_extra_cash_left'];
     accountExtraCashGenerated = json['account_extra_cash_generated'];
     accountCashForNewLadders = json['account_cash_for_new_ladders'];
@@ -62,10 +60,8 @@ class Data extends ApiRequestResponse {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['account_unallocated_cash'] = this.accountUnallocatedCash;
-    data['account_cash_left_in_active_ladders'] =
-        this.accountCashLeftInActiveLadders;
-    data['account_cash_needed_for_active_ladders'] =
-        this.accountCashNeededForActiveLadders;
+    data['account_cash_left_in_ladders'] = this.accountCashLeftInLadders;
+    data['account_cash_needed_for_ladders'] = this.accountCashNeededForLadders;
     data['account_extra_cash_left'] = this.accountExtraCashLeft;
     data['account_extra_cash_generated'] = this.accountExtraCashGenerated;
     data['account_cash_for_new_ladders'] = this.accountCashForNewLadders;
