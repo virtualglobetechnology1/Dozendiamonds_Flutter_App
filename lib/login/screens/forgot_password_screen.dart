@@ -1,9 +1,9 @@
-import 'package:dozen_diamond/ZL_Register/stateManagement/register_common_screen_provider.dart';
-import 'package:dozen_diamond/global/models/http_api_exception.dart';
+
 import 'package:provider/provider.dart';
 
 import '../../global/functions/helper.dart';
 
+import '../../global/models/http_api_exception.dart';
 import '../../login/widgets/forgotPasswordDialog.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -11,6 +11,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../login/models/forgot_password_request.dart';
 import '../../login/services/login_rest_api_service.dart';
+import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -21,15 +22,14 @@ class ForgotPasswordScreen extends StatefulWidget {
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final emailController = TextEditingController();
-  late RegisterCommonScreenProvider registerCommonScreenProvider;
+  late NavigateAuthenticationProvider navigateAuthenticationProvider;
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
 
   final bool _isObscure1 = false;
   @override
   void initState() {
     super.initState();
-    registerCommonScreenProvider =
-        Provider.of<RegisterCommonScreenProvider>(context, listen: false);
+
   }
 
   Future<void> forgotPassword() async {
@@ -132,9 +132,26 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    navigateAuthenticationProvider =
+        Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     return Scaffold(
       backgroundColor: const Color(0xFF15181F),
       appBar: AppBar(
+        leading: InkWell(
+          onTap: () {
+            if(navigateAuthenticationProvider.previousIndex == 5){
+              navigateAuthenticationProvider.previousIndex = 3;
+              navigateAuthenticationProvider.selectedIndex = 5;
+            } else {
+              navigateAuthenticationProvider.selectedIndex = 1;
+            }
+
+          },
+          child: Icon(
+            Icons.arrow_back_ios,
+            color: Colors.white,
+          ),
+        ),
         elevation: 0,
         backgroundColor: const Color(0xFF15181F),
         centerTitle: true,
@@ -207,7 +224,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             Center(
               child: InkWell(
                 onTap: () {
-                  registerCommonScreenProvider.selectedIndex = 1;
+                  navigateAuthenticationProvider.previousIndex = navigateAuthenticationProvider.selectedIndex;
+                  navigateAuthenticationProvider.selectedIndex = 1;
                 },
                 child: const Text(
                   "Back to sign in",
@@ -291,7 +309,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         horizontal: 20, vertical: 20),
                     child: OutlinedButton(
                       onPressed: () {
-                        registerCommonScreenProvider.selectedIndex = 0;
+                        navigateAuthenticationProvider.previousIndex = navigateAuthenticationProvider.selectedIndex;
+                        navigateAuthenticationProvider.selectedIndex = 0;
                         // Navigator.pushReplacement(
                         //   context,
                         //   MaterialPageRoute(

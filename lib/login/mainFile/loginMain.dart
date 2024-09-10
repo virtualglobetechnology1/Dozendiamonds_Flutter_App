@@ -1,10 +1,10 @@
-import 'package:dozen_diamond/login/screens/login_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:dozen_diamond/ZL_Register/stateManagement/register_common_screen_provider.dart';
 import 'dart:io';
 
-import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
+import '../screens/login_page.dart';
 
 const appTextStyle =
     TextStyle(color: Colors.white, fontFamily: "Roboto_Condensed");
@@ -42,40 +42,34 @@ class _LoginMainState extends State<LoginMain> {
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider.value(value: BuySellProvider()),
-      ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'Flutter LoginPage',
-        theme: ThemeData(
-          scaffoldBackgroundColor: const Color(0xFF15181F),
-          textTheme: const TextTheme(
-            displayLarge: appTextStyle,
-            displayMedium: appTextStyle,
-            displaySmall: appTextStyle,
-            headlineLarge: appTextStyle,
-            headlineMedium: appTextStyle,
-            headlineSmall: appTextStyle,
-            titleLarge: appTextStyle,
-            titleMedium: appTextStyle,
-            titleSmall: appTextStyle,
-            bodyLarge: appTextStyle,
-            bodyMedium: appTextStyle,
-            bodySmall: appTextStyle,
-            labelLarge: appTextStyle,
-            labelMedium: appTextStyle,
-            labelSmall: appTextStyle,
-          ),
-          primarySwatch: Colors.blue,
-          visualDensity: VisualDensity.adaptivePlatformDensity,
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Flutter LoginPage',
+      theme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFF15181F),
+        textTheme: const TextTheme(
+          displayLarge: appTextStyle,
+          displayMedium: appTextStyle,
+          displaySmall: appTextStyle,
+          headlineLarge: appTextStyle,
+          headlineMedium: appTextStyle,
+          headlineSmall: appTextStyle,
+          titleLarge: appTextStyle,
+          titleMedium: appTextStyle,
+          titleSmall: appTextStyle,
+          bodyLarge: appTextStyle,
+          bodyMedium: appTextStyle,
+          bodySmall: appTextStyle,
+          labelLarge: appTextStyle,
+          labelMedium: appTextStyle,
+          labelSmall: appTextStyle,
         ),
-        routes: {
-          "/": (context) => LoginPage(),
-        },
+        primarySwatch: Colors.blue,
+        visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      // home: const LoginPage(),
+      routes: {
+        "/": (context) => LoginPage(),
+      },
     );
   }
 }

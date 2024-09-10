@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 import '../../global/constants/custom_colors_light.dart';
 
 class LoginButton extends StatelessWidget {
@@ -34,14 +33,14 @@ class LoginButton extends StatelessWidget {
         ),
         onPressed: (() {
           if (fun == null) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const BottomNavigationbar(
-                  bottomNavigatonIndex: 2,
-                ),
-              ),
-            );
+            // Navigator.push(
+            //   context,
+            //   MaterialPageRoute(
+            //     builder: (context) => const BottomNavigationbar(
+            //       bottomNavigatonIndex: 2,
+            //     ),
+            //   ),
+            // );
           } else {
             fun!();
           }
