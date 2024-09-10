@@ -82,7 +82,7 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl2$userId/ladder");
+      var url = Uri.parse("$baseUrl_v1$userId/ladder/create");
       var payload = json.encode(createLadderRequest.toJson());
       var response = await http.post(
         url,
@@ -92,6 +92,8 @@ class LadderRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         },
       );
+      print("here is the payload of the rest api function $payload");
+      print("respone of the createLadder rest api function ${response.body}");
       if (httpStatusChecker(response)) {
         return CreateLadderResponse().fromJson(jsonDecode(response.body));
       } else {
@@ -153,12 +155,14 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl2$userId/ladder");
+      var url = Uri.parse("$baseUrl_v1$userId/ladder-implementation/fetch");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
-
+      print("getLadder here us the url $url");
+      print(
+          "getLadder here is the response of rest api function ${response.body}");
       if (httpStatusChecker(response)) {
         return GetLadderResponse().fromJson(jsonDecode(response.body));
       } else {

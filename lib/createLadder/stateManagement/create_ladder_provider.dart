@@ -943,7 +943,7 @@ class CreateLadderProvider extends ChangeNotifier {
           int numberOfStepsBelow = (initialBuyPrice / stepSize).floor();
           print("success till here 13");
           double cashNeeded = (initialBuyQty / numberOfStepsAbove) *
-              numberOfStepsAbove *
+              numberOfStepsBelow *
               (initialBuyPrice / targetPriceMultiplier);
           print("success till here 14");
           double cashLeft = cashAllocated - initialBuyQty * initialBuyPrice;
@@ -951,8 +951,7 @@ class CreateLadderProvider extends ChangeNotifier {
               "here is the details of $cashAllocated and $initialBuyQty and $numberOfStepsAbove and $initialBuyPrice");
           print("success till here 15");
           double actualCashAllocated =
-              (initialBuyQty * numberOfStepsAbove * initialBuyPrice) +
-                  cashNeeded;
+              (initialBuyQty * initialBuyPrice) + cashNeeded;
           print("success till here 16");
           // Create LadderCreationScreen1 instance
           LadderCreationScreen1 screen1 = LadderCreationScreen1(

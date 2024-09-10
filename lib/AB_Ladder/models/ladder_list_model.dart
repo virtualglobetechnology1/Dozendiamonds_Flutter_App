@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
-
 enum FilterOption { both, active, inactive }
 
 class LadderListModel {
   String? stockName;
   List<Ladder> ladders;
+  String? currentPrice;
   FilterOption selectedFilter;
   LadderListModel({
+    this.currentPrice,
     this.stockName = "",
     this.selectedFilter = FilterOption.both,
     required this.ladders,
@@ -14,68 +14,67 @@ class LadderListModel {
 }
 
 class Ladder {
-  double currentPrice;
-  double targetPrice;
-  double minimumPrice;
-  int numberOfStepAboveInitialPurchase;
-  int iBq;
-  double initialPurchasePrice;
-  int stockBoughtAfterInitialPurchase;
-  int defaultBuySellQty;
-  final String title;
-  double ladCashGainForNewStock;
-  double ladCostForAllStock;
-  final String ladName;
-  final String ladStockName;
-  final FilterOption status;
-  final String subTitle;
-  double ladMaxPurchaseCashGain;
-  final Color trailingcolor;
-  double stepSize;
-  final int ladderId;
-  bool? reinvestProfit;
   bool isVisible;
-  double ladCashInitialAllocated;
-  bool? marketOrder;
-  String? ladCashNeeded;
-  String? ladCashAllocated;
-  String? ladCashGain;
-  String? ladExtraCash;
-  String? ladCashAvailable;
-  double? ladLastTradePrice;
-  double? ladLastStepPrice;
-  int? ladCurrentQuantiy;
+  final int ladId;
+  final int ladUserId;
+  final int? ladDefinitionId;
+  final int? ladPositionId;
+  final String ladTicker;
+  final String ladName;
+  final FilterOption ladStatus;
+  final int ladTickerId;
+  final String ladExchange;
+  final String ladTradingMode;
+  final String ladCashAllocated;
+  final String ladCashGain;
+  final String ladCashLeft;
+  final String ladMinimumPrice;
+  final String ladExtraCashGenerated;
+  final String ladExtraCashLeft;
+  final double ladLastTradePrice;
+  final double ladLastTradeOrderPrice;
+  final String ladRealizedProfit;
+  final int ladInitialBuyQuantity;
+  final int ladDefaultBuySellQuantity;
+  final String ladTargetPrice;
+  final int ladNumOfStepsAbove;
+  final int ladNumOfStepsBelow;
+  final String ladCashNeeded;
+  final String ladInitialBuyPrice;
+  final int ladCurrentQuantity;
+  final int ladInitialBuyExecuted;
+  final int? ladRecentTradeId;
 
-  Ladder(
-      {required this.currentPrice,
-      required this.targetPrice,
-      required this.minimumPrice,
-      required this.title,
-      required this.numberOfStepAboveInitialPurchase,
-      this.trailingcolor = Colors.white,
-      required this.status,
-      required this.marketOrder,
-      required this.isVisible,
-      required this.reinvestProfit,
-      required this.subTitle,
-      required this.iBq,
-      required this.ladderId,
-      required this.defaultBuySellQty,
-      required this.ladMaxPurchaseCashGain,
-      required this.stepSize,
-      required this.initialPurchasePrice,
-      required this.stockBoughtAfterInitialPurchase,
-      required this.ladCashGainForNewStock,
-      required this.ladCostForAllStock,
-      required this.ladName,
-      required this.ladStockName,
-      required this.ladCashNeeded,
-      required this.ladCashInitialAllocated,
-      required this.ladCashAllocated,
-      required this.ladCashGain,
-      required this.ladCurrentQuantiy,
-      required this.ladExtraCash,
-      required this.ladCashAvailable,
-      required this.ladLastStepPrice,
-      required this.ladLastTradePrice});
+  Ladder({
+    this.isVisible = true, // Default value for visibility
+    required this.ladId,
+    required this.ladUserId,
+    this.ladDefinitionId,
+    this.ladPositionId,
+    required this.ladTicker,
+    required this.ladName,
+    required this.ladStatus,
+    required this.ladTickerId,
+    required this.ladExchange,
+    required this.ladTradingMode,
+    required this.ladCashAllocated,
+    required this.ladCashGain,
+    required this.ladCashLeft,
+    required this.ladLastTradePrice,
+    required this.ladLastTradeOrderPrice,
+    required this.ladMinimumPrice,
+    required this.ladExtraCashGenerated,
+    required this.ladExtraCashLeft,
+    required this.ladRealizedProfit,
+    required this.ladInitialBuyQuantity,
+    required this.ladDefaultBuySellQuantity,
+    required this.ladTargetPrice,
+    required this.ladNumOfStepsAbove,
+    required this.ladNumOfStepsBelow,
+    required this.ladCashNeeded,
+    required this.ladInitialBuyPrice,
+    required this.ladCurrentQuantity,
+    required this.ladInitialBuyExecuted,
+    this.ladRecentTradeId,
+  });
 }

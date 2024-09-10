@@ -32,12 +32,13 @@ bool _isVisible = true;
 var noOfSharesBoughtAndSoldAtEveryStep = 2.0;
 
 class EditRecommendedDialog extends StatefulWidget {
-  final String tE;
-  final String stockName;
+  final int? tickerId;
+  final double tE;
+  final String? stockName;
   final String? initialPurchasePrice;
   final String currentStockPrice;
   final double minimumPriceForUpdateLadder;
-  final String symSecurityId;
+  final String? symSecurityId;
   final double allocatedCash;
   final Function? updateLadderList;
   final int? ladderId;
@@ -48,6 +49,7 @@ class EditRecommendedDialog extends StatefulWidget {
   final bool? newLadder;
   final int? symSecurityCode;
   final double? stepSize;
+  final double? cashNeeded;
 
   EditRecommendedDialog({
     Key? key,
@@ -55,14 +57,16 @@ class EditRecommendedDialog extends StatefulWidget {
     this.initialPurchasePrice,
     required this.currentStockPrice,
     required this.allocatedCash,
-    required this.stockName,
+    this.stockName,
+    this.tickerId,
     this.stepSize,
     this.minimumPriceForUpdateLadder = 0.0,
     this.updateLadderList,
     this.ladderId,
     this.ladStatus,
     this.ladderName,
-    required this.symSecurityId,
+    this.cashNeeded,
+    this.symSecurityId,
     this.isMarketOrder = false,
     this.setDefaultBuySellQty,
     this.newLadder = true,
@@ -131,7 +135,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
   }
 
   void assignInitialValuesToVariables() {
-    targetPriceEditingController.text = widget.tE;
+    targetPriceEditingController.text = widget.tE.toString();
 
     initialPurchasePriceController.text =
         widget.initialPurchasePrice ?? widget.currentStockPrice;
@@ -146,7 +150,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     minimumPriceEditingContoller.text = minimumPrice.toStringAsFixed(0);
 
     _firstPurchasePrice = widget.initialPurchasePrice != null ? iPP : cP;
-    final targetPrice = double.tryParse(widget.tE) ?? 0.0;
+    final targetPrice = widget.tE ?? 0.0;
     k = targetPrice / _firstPurchasePrice;
     _initialBuyQty = ((widget.allocatedCash / _firstPurchasePrice) *
             ((2 * k - 2) / (2 * k - 1)))
@@ -276,7 +280,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
 
   void getHistoricalData() async {
     try {
-      await _buySellProvider!.getHistoricalDataOfStock(widget.stockName);
+      await _buySellProvider!.getHistoricalDataOfStock(widget.stockName!);
       _loadingHistoricalData = false;
       _updateState();
     } on HttpApiException catch (err) {
@@ -572,35 +576,22 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
     try {
       CreateLadderResponse? res = await LadderRestApiService().createLadder(
         CreateLadderRequest(
+          ladTickerId: widget.tickerId,
           ladDefaultBuySellQuantity: defaultBuySellQty,
-          ladInitailBuyQuantity: _initialBuyQty,
+          ladInitialBuyQuantity: _initialBuyQty,
 
-          ladInitailBuyPrice: _firstPurchasePrice,
-          ladMinimumPrice: (minimumPrice).toString(),
-          ladTargetPrice: (targetPriceEditingController.text),
+          ladInitialBuyPrice: _firstPurchasePrice,
+          ladMinimumPrice: 0,
+          ladTargetPrice: (widget.tE).toInt(),
 
-          ladCashAllocated: (widget.allocatedCash).toString(),
-          ladCashNeeded: (_cashGainAfterInitialPurchase).toString(),
-          ladCashGain: 0,
-          ladCashLeft:
-              1, // need to find the cash left using the values from the funds page
+          ladCashAllocated: (widget.allocatedCash).toInt(),
+          ladCashNeeded: (widget.cashNeeded ?? 0.0).toInt(),
+          // need to find the cash left using the values from the funds page
 
-          ladStatus: "InActive",
-          ladTradingMode: tradeMainProvider.tradingOptions.name,
-
-          ladSymId:
-              1, // figuring out from where ladder/ stock sym id will be fetched
+          // figuring out from where ladder/ stock sym id will be fetched
 
           ladNumOfStepsAbove: _noOfStepsAboveInitialPurchasePrice,
           ladNumOfStepsBelow: _noOfStepsBelowPurchasePrice,
-
-          // ladCashGainForNewStock: double.tryParse(
-          //         _cashGainAfterInitialPurchase.toStringAsFixed(2)) ??
-          //     0.0,
-          // ladCashGainForAllStock: _maxPurchaseCashGain,
-          // ladCashGainForInitialPurchase: _initialPurchaseCashGain,
-          // ladStepSize: _stepSize,
-          // ladMarketOrder: marketOrder,
         ),
       );
       Navigator.of(context).pop("ladderCreated");
@@ -1197,7 +1188,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          widget.stockName,
+          widget.stockName!,
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontWeight: FontWeight.bold,
@@ -1281,7 +1272,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             ladderLineValuesAboveCp: _ladderLinesValueAboveCP,
             ladderLineValuesBelowCp: _ladderLinesValueBelowCP,
             currentStepSize: _currentStepSize.currentStepSize,
-            stockName: widget.stockName,
+            stockName: widget.stockName!,
             firstPurchasePrice: _firstPurchasePrice,
             currentStockPrice: double.tryParse(widget.currentStockPrice) ?? 0.0,
             historicalData: historicalValues,
@@ -1302,7 +1293,7 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
         currentStepSize: _currentStepSize.currentStepSize,
         currentStockPrice: double.tryParse(widget.currentStockPrice) ?? 0.0,
         noOfSteps: noOfSharesBoughtAndSoldAtEveryStep,
-        targetPrice: double.tryParse(widget.tE) ?? 0.0,
+        targetPrice: widget.tE ?? 0.0,
         initialBuyQty: _initialBuyQty,
         buySellQty: defaultBuySellQty,
         firstPurchasePrice: _firstPurchasePrice,

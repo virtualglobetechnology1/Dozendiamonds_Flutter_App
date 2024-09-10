@@ -93,53 +93,44 @@ class LadderProvider extends ChangeNotifier {
           if (i.ladderData != null) {
             for (var j in i.ladderData!) {
               ladders.add(Ladder(
-                initialPurchasePrice:
-                    double.tryParse(j.initialPurchasePrice ?? "0.0") ?? 0.0,
-                numberOfStepAboveInitialPurchase:
-                    j.ladNumOfStepsAboveInitial ?? 0,
-                ladCostForAllStock:
-                    double.tryParse(j.ladCashGainForAllStock ?? "0.0") ?? 0.0,
-                ladCashGainForNewStock:
-                    double.tryParse(j.ladCashGainForNewStock ?? "0.0") ?? 0.0,
-                ladName: j.ladLadderName.toString(),
-                ladStockName: j.ladStockName.toString(),
-                stockBoughtAfterInitialPurchase:
-                    j.ladStocksBoughtAfterInitalPurchase ?? 0,
-                ladderId: j.ladId ?? 0,
-                title: j.ladStockName.toString(),
-                status: j.ladStatus.toString() == "INACTIVE"
-                    ? FilterOption.inactive
-                    : FilterOption.active,
-                subTitle: j.ladLadderName.toString(),
-                trailingcolor: Colors.green,
-                ladCashInitialAllocated:
-                    double.tryParse(j.ladCashInitialAllocated ?? "0.0") ?? 0.0,
-                currentPrice: double.tryParse(j.currentPrice ?? "0.0") ?? 0.0,
-                defaultBuySellQty: j.ladDefaultBuySellQuantity ?? 0,
-                iBq: j.ladInitialBuyQuantity ?? 0,
-                ladMaxPurchaseCashGain:
-                    double.tryParse(j.ladMaxPurchaseCashGain ?? "0.0") ?? 0.0,
-                minimumPrice:
-                    double.tryParse(j.ladMinimumPrice ?? "0.0") ?? 0.0,
-                targetPrice: double.tryParse(j.ladTargetPrice ?? "0.0") ?? 0.0,
-                stepSize: double.tryParse(j.ladStepSize ?? "0.0") ?? 0.0,
-                reinvestProfit: j.ladReinvestProfit ?? false,
-                isVisible: false,
-                marketOrder: j.ladMarketOrder ?? false,
-                ladCashNeeded: j.ladCashNeeded ?? "",
-                ladCashAllocated: j.ladCashAllocated,
-                ladCashGain: j.ladCashGain ?? "0.0",
-                ladCurrentQuantiy: j.ladCurrentQuantity ?? 0,
-                ladCashAvailable: j.ladAvailableCash ?? "0.0",
-                ladExtraCash: j.ladExtraCash ?? "0.0",
-                ladLastStepPrice: double.tryParse(j.ladLastStepPrice ?? "null"),
-                ladLastTradePrice:
-                    double.tryParse(j.ladLastTradePrice ?? "null"),
-              ));
+                  isVisible: false,
+                  ladCashAllocated: j.ladCashAllocated ?? "0.0",
+                  ladCashGain: j.ladCashGain ?? "0.0",
+                  ladCashLeft: j.ladCashLeft ?? "0.0",
+                  ladCashNeeded: j.ladCashNeeded ?? "0.0",
+                  ladNumOfStepsAbove: j.ladNumOfStepsAbove ?? 0,
+                  ladNumOfStepsBelow: j.ladNumOfStepsBelow ?? 0,
+                  ladCurrentQuantity: j.ladCurrentQuantity ?? 0,
+                  ladDefaultBuySellQuantity: j.ladDefaultBuySellQuantity ?? 0,
+                  ladExchange: j.ladExchange ?? "",
+                  ladExtraCashGenerated: j.ladExtraCashGenerated ?? "0.0",
+                  ladExtraCashLeft: j.ladExtraCashLeft ?? "0.0",
+                  ladId: j.ladId ?? 0,
+                  ladInitialBuyExecuted: j.ladInitialBuyExecuted ?? 0,
+                  ladName: j.ladName ?? "",
+                  ladInitialBuyPrice: j.ladInitialBuyPrice ?? "0.0",
+                  ladInitialBuyQuantity: j.ladInitialBuyQuantity ?? 0,
+                  ladMinimumPrice: j.ladMinimumPrice ?? "0.0",
+                  ladRealizedProfit: j.ladRealizedProfit ?? "0.0",
+                  ladStatus: j.ladStatus == "InActive"
+                      ? FilterOption.active
+                      : FilterOption.inactive,
+                  ladTargetPrice: j.ladTargetPrice ?? "0.0",
+                  ladTicker: j.ladTicker ?? "",
+                  ladTickerId: j.ladTickerId ?? 0,
+                  ladTradingMode: j.ladTradingMode ?? "Simulation",
+                  ladUserId: j.ladUserId ?? 0,
+                  ladDefinitionId: j.ladDefinitionId ?? 0,
+                  ladLastTradeOrderPrice: j.ladLastTradeOrderPrice ?? 0,
+                  ladLastTradePrice: j.ladLastTradePrice ?? 0,
+                  ladPositionId: j.ladPositionId,
+                  ladRecentTradeId: j.ladRecentTradeId));
               print("test 1");
             }
-            stockLadders
-                .add(LadderListModel(ladders: ladders, stockName: i.stockName));
+            stockLadders.add(LadderListModel(
+                ladders: ladders,
+                stockName: i.stockName,
+                currentPrice: i.currentPrice));
           }
         }
         _stockLadders = stockLadders;
