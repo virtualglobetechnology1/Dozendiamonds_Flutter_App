@@ -7,6 +7,7 @@ import '../../ZL_Register/widgets/register_common_screen.dart';
 import '../../login/constants/loginStyleConstants.dart';
 
 class SignUpButton extends StatelessWidget {
+  double sizeOfButton;
   SignUpButton({
     Key? key,
     required this.sizeOfButton,
