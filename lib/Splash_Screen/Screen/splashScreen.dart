@@ -10,6 +10,9 @@ import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_p
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/socket_manager.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
+import 'package:dozen_diamond/navigateAuthentication/mainFile/navigate_authentication_main.dart';
+import 'package:dozen_diamond/navigateAuthentication/screens/navigate_authentication_screen.dart';
+import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,7 +35,7 @@ class _SplashScreenState extends State<SplashScreen> {
   final textEditingController = TextEditingController();
   TradeMainProvider? _tradeMainProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
-  late RegisterCommonScreenProvider registerCommonScreenProvider;
+  late NavigateAuthenticationProvider navigateAuthenticationProvider;
 
   void initState() {
     super.initState();
@@ -42,7 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
     _positionProvider = Provider.of(context, listen: false);
     _activityProvider = Provider.of(context, listen: false);
     _tradesProvider = Provider.of(context, listen: false);
-    registerCommonScreenProvider = Provider.of(context, listen: false);
+    navigateAuthenticationProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
     socketManager.initializeSocket().then((value) {
       Provider.of<StockPriceListener>(context, listen: false)
@@ -54,13 +57,10 @@ class _SplashScreenState extends State<SplashScreen> {
       FocusScope.of(context).requestFocus(pinFocusNode);
     });
     Future.delayed(Duration(seconds: 3), () {
-      registerCommonScreenProvider.selectedIndex = 1;
-      print(
-          "from the splashscreen ${registerCommonScreenProvider.selectedIndex}");
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const RegisterCommonScreen(),
+          builder: (context) => NavigateAuthenticationScreen(),
         ),
       );
     });
@@ -84,13 +84,10 @@ class _SplashScreenState extends State<SplashScreen> {
         await _positionProvider!.fetchPositions();
         await _activityProvider!.fetchActivities();
         _customHomeAppBarProvider!.getFieldVisibilityOfAccountInfoBar();
-        registerCommonScreenProvider.selectedIndex = 2;
-        print(
-            "from the splashscreen ${registerCommonScreenProvider.selectedIndex}");
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => const RegisterCommonScreen(),
+            builder: (context) => NavigateAuthenticationScreen(),
           ),
         );
       } else {

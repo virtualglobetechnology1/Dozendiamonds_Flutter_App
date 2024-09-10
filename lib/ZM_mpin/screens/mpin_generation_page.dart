@@ -1,3 +1,5 @@
+import 'package:provider/provider.dart';
+import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 
 import '../../ZM_mpin/models/get_mpin_request.dart';
 import '../../ZM_mpin/screens/mpin_validator_page.dart';
@@ -22,6 +24,8 @@ class MpinGenerationPage extends StatefulWidget {
 class _MpinGenerationPageState extends State<MpinGenerationPage> {
   final textEditingController = TextEditingController();
   bool _isObscure = true;
+
+  late NavigateAuthenticationProvider navigateAuthenticationProvider;
 
   @override
   void initState() {
@@ -67,11 +71,14 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
                       msg:
                           'M-pin generated successfully. Enter M-pin to Login');
                   pref.setInt("reg_id", widget.regId);
-                  Navigator.of(context).pushReplacement(MaterialPageRoute(
-                    builder: (context) {
-                      return const MpinValidatorPage(fetchUserData: true);
-                    },
-                  ));
+                  navigateAuthenticationProvider.previousIndex =
+                      navigateAuthenticationProvider.selectedIndex;
+                  navigateAuthenticationProvider.selectedIndex = 3;
+                  // Navigator.of(context).pushReplacement(MaterialPageRoute(
+                  //   builder: (context) {
+                  //     return const MpinValidatorPage(fetchUserData: true);
+                  //   },
+                  // ));
                 }
               },
               child: const Text(
@@ -146,6 +153,8 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
 
   @override
   Widget build(BuildContext context) {
+    navigateAuthenticationProvider =
+        Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     return Stack(
       children: [
         const BackgroundImage(),

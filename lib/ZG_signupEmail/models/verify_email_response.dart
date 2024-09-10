@@ -1,4 +1,4 @@
-import 'package:dozen_diamond/global/models/api_request_response.dart';
+import '../../global/models/api_request_response.dart';
 
 class VerifyEmailResponse implements ApiRequestResponse {
   bool? status;

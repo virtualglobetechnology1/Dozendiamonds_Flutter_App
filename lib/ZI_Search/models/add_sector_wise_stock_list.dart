@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 class SectorWiseStockListModel {
   final String stockName;
-  final Widget route;
+  // final Widget route;
 
   SectorWiseStockListModel({
     required this.stockName,
-    required this.route,
+    // required this.route,
   });
 }

@@ -1,10 +1,10 @@
-import 'package:dozen_diamond/ZM_mpin/screens/mpin_validator_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'dart:io';
 
-import '../../AB_ladder/stateManagement/buy_sell_provider.dart';
+import '../screens/mpin_validator_page.dart';
+
 
 const appTextStyle =
     TextStyle(color: Colors.white, fontFamily: "Roboto_Condensed");
@@ -44,7 +44,7 @@ class _LoginMainState extends State<LoginMain> {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider.value(value: BuySellProvider()),
+
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

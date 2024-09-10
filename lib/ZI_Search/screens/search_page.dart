@@ -1,11 +1,13 @@
-import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
-import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
+import 'package:dozen_diamond/ZI_Search/screens/stock_by_sector_page.dart';
 
+import '../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../global/constants/custom_colors_light.dart';
+import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../stateManagement/search_provider.dart';
 
 class SearchPage extends StatefulWidget {
@@ -306,7 +308,10 @@ class _SearchPageState extends State<SearchPage> {
                                               await Navigator.of(context).push(
                                                 MaterialPageRoute(
                                                   builder: (_) {
-                                                    return e.route;
+                                                    return StockBySectorPage(
+                                                      refreshProviderState:
+                                                          true,
+                                                    );
                                                   },
                                                 ),
                                               );
@@ -380,11 +385,24 @@ class _SearchPageState extends State<SearchPage> {
                   //       selectedStock.ssTickerId, selectedStock.ssTicker, context);
                   // }
 
-                  searchProvider.removeSelectedStockNew(
+                  final value = await searchProvider.removeSelectedStockNew(
                       selectedStock.ssTickerId,
                       selectedStock.ssTicker,
                       context,
                       selectedStock);
+
+                  if (value != "") {
+                    showDialog(
+                        context: context,
+                        builder: (context) {
+                          return SelectedStockWarningDialog(
+                              warningMessage: value,
+                              ladderName: [], //value.data?.ladders,
+                              stockName: selectedStock.ssTicker,
+                              isForWarning: true,
+                              tickerId: selectedStock.ssTickerId);
+                        });
+                  }
                 },
                 icon: Icon(
                   Icons.remove_circle_outline,
