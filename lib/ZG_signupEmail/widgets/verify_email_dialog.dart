@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 
 import '../../ZG_signupEmail/models/verify_email_otp_request.dart';
 import '../../ZM_mpin/screens/mpin_generation_page.dart';
@@ -21,6 +23,8 @@ class VerifyEmailDialog extends StatefulWidget {
 class _VerifyEmailDialogState extends State<VerifyEmailDialog> {
   final otpController = TextEditingController();
 
+  late NavigateAuthenticationProvider navigateAuthenticationProvider;
+
   @override
   void dispose() {
     otpController.dispose();
@@ -39,24 +43,31 @@ class _VerifyEmailDialogState extends State<VerifyEmailDialog> {
       SharedPreferences.getInstance().then((pref) {
         Navigator.of(context).pop();
         if (result?.data?.regMpin!.isEmpty ?? true) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) => MpinGenerationPage(
-                regId: result!.data!.regId!,
-              ),
-            ),
-          );
+          navigateAuthenticationProvider.previousIndex =
+              navigateAuthenticationProvider.selectedIndex;
+          navigateAuthenticationProvider.regId = result!.data!.regId!;
+          navigateAuthenticationProvider.selectedIndex = 6;
+          // Navigator.pushReplacement(
+          //   context,
+          //   MaterialPageRoute(
+          //     builder: (context) => MpinGenerationPage(
+          //       regId: result!.data!.regId!,
+          //     ),
+          //   ),
+          // );
         } else {
           pref.setString("reg_user", result?.data?.regUsername ?? "");
           pref.setInt("reg_id", result!.data!.regId!);
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) =>
-                  const MpinValidatorPage(fetchUserData: true),
-            ),
-          );
+          navigateAuthenticationProvider.previousIndex =
+              navigateAuthenticationProvider.selectedIndex;
+          navigateAuthenticationProvider.selectedIndex = 3;
+          // Navigator.pushReplacement(
+          //   context,
+          //   MaterialPageRoute(
+          //     builder: (context) =>
+          //         const MpinValidatorPage(fetchUserData: true),
+          //   ),
+          // );
         }
       });
     } else {
@@ -66,6 +77,8 @@ class _VerifyEmailDialogState extends State<VerifyEmailDialog> {
 
   @override
   Widget build(BuildContext context) {
+    navigateAuthenticationProvider =
+        Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     return AlertDialog(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(7),

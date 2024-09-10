@@ -16,6 +16,7 @@ import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_p
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
+import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -100,7 +101,8 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: DateTimeProvider()),
         ChangeNotifierProvider.value(value: NavigationProvider()),
         ChangeNotifierProvider.value(value: SearchProvider(navigatorKey)),
-        ChangeNotifierProvider.value(value: RegisterCommonScreenProvider())
+        ChangeNotifierProvider.value(
+            value: NavigateAuthenticationProvider(navigatorKey))
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

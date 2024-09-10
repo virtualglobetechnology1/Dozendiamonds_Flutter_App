@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:dozen_diamond/ZI_Search/models/ticker_model.dart';
 
 import '../../global/functions/debouncer.dart';
 import '../../global/models/http_api_exception.dart';
 import '../../global/services/stock_price_listener.dart';
-import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../models/add_sector_wise_stock_list.dart';
 import '../models/add_stocks_to_selected_stock_list_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
@@ -18,7 +16,7 @@ import '../models/get_stock_name_list_request.dart';
 import '../models/selected_stock_list_request.dart';
 import '../models/selected_stock_list_respone.dart';
 import '../models/selected_stock_model.dart';
-import '../screens/stock_by_sector_page.dart';
+import '../models/ticker_model.dart';
 import '../services/search_rest_api_service.dart';
 import '../utility/utils.dart';
 import '../widgets/stock_add_query_dialog.dart';
@@ -229,10 +227,10 @@ class SearchProvider extends ChangeNotifier {
         sectorList.add(
           SectorWiseStockListModel(
             stockName: res[i].secName!,
-            route: StockBySectorPage(
-              refreshProviderState: true,
-              // selectedSector: res[i].secName!,
-            ),
+            // route: StockBySectorPage(
+            //   refreshProviderState: true,
+            //   // selectedSector: res[i].secName!,
+            // ),
           ),
         );
       }
@@ -504,7 +502,7 @@ class SearchProvider extends ChangeNotifier {
   //   }
   // }
 
-  Future<void> removeSelectedStockNew(int tickerId, String ticker,
+  Future<String> removeSelectedStockNew(int tickerId, String ticker,
       BuildContext context, SelectedTickerModel selectedTicker) async {
     print("in removeSelectedStockNew");
     try {
@@ -528,22 +526,28 @@ class SearchProvider extends ChangeNotifier {
         print("below is snack bar");
         Utility().showSnack(
             value.message!, navigatorKey.currentState!.overlay!.context);
+
+        return "";
       } else {
-        showDialog(
-            context: context,
-            builder: (context) {
-              return SelectedStockWarningDialog(
-                  warningMessage: value.message!,
-                  ladderName: [], //value.data?.ladders,
-                  stockName: ticker,
-                  isForWarning: true,
-                  tickerId: tickerId);
-            });
+        // showDialog(
+        //     context: context,
+        //     builder: (context) {
+        //       return SelectedStockWarningDialog(
+        //           warningMessage: value.message!,
+        //           ladderName: [], //value.data?.ladders,
+        //           stockName: ticker,
+        //           isForWarning: true,
+        //           tickerId: tickerId);
+        //     });
+        //
+        return value.message!;
       }
     } on HttpApiException catch (err) {
       _isBtnClicked = false;
       print(err);
+      return "";
     } finally {
+      return "";
       print("finally block of code");
     }
   }

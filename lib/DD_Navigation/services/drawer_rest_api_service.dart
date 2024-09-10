@@ -31,7 +31,6 @@ class DrawerRestApiService {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
-      print("here is the reset ${response.body}");
       if (httpStatusChecker(response)) {
         return ResetCompleteSimulationResponse()
             .fromJson(jsonDecode(response.body));

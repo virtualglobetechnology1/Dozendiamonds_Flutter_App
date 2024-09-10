@@ -123,7 +123,10 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
                                           await Navigator.of(context).push(
                                             // widget.activityContext,
                                             MaterialPageRoute(
-                                              builder: (_) => e.route,
+                                              builder: (_) => StockBySectorPage(
+                                                refreshProviderState: true,
+                                                // selectedSector: res[i].secName!,
+                                              ),
                                             ),
                                           );
                                           Navigator.pop(context);

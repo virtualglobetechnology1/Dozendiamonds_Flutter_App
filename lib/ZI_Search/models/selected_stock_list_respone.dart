@@ -1,5 +1,4 @@
 import 'package:dozen_diamond/ZI_Search/models/selected_stock_model.dart';
-import 'package:dozen_diamond/ZI_Search/models/ticker_model.dart';
 
 class SelectedStockListResponse {
   bool? status;

@@ -617,15 +617,19 @@ class _CreateLadder4State extends State<CreateLadder4> {
               context: context,
               builder: (context) {
                 _isBtnClicked = false;
+
                 return EditRecommendedDialog(
-                  symSecurityId: _stateProvider!.stockSymSecurityId,
-                  stockName: _stateProvider!.stockSymSecurityId,
-                  tE: _stateProvider!.targetPrice.toString(),
+                  stockName:
+                      _stateProvider!.ladderCreationParametersScreen1.clpTicker,
+                  tickerId: _stateProvider!
+                      .ladderCreationParametersScreen1.clpTickerId,
+                  tE: _stateProvider?.targetPrice ?? 0.0,
                   initialPurchasePrice:
                       _stateProvider!.initialBuyPrice.toString(),
                   currentStockPrice: _stateProvider!.initialBuyPrice.toString(),
-                  allocatedCash:
-                      double.parse(_stateProvider!.cashAllocated.toString()),
+                  allocatedCash: double.parse(
+                      _stateProvider!.actualCashAllocated.toString()),
+                  cashNeeded: _stateProvider!.cashNeeded,
                   isMarketOrder: true,
                   minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
                   setDefaultBuySellQty: _stateProvider!.buySellQty,

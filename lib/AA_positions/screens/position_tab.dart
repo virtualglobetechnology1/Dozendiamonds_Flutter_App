@@ -134,8 +134,9 @@ class _PositionsTabState extends State<PositionsTab> {
         .where((e) => e.stockName == position.posStockName)
         .toList();
     for (int i = 0; i < value[0].ladders.length; i++) {
-      if (value[0].ladders[i].status == FilterOption.active) {
-        totalCashAllocated += value[0].ladders[i].ladMaxPurchaseCashGain;
+      if (value[0].ladders[i].ladStatus == FilterOption.active) {
+        totalCashAllocated +=
+            (double.tryParse(value[0].ladders[i].ladCashAllocated) ?? 0);
         cashSpentOnStock +=
             double.tryParse(value[0].ladders[i].ladCashGain ?? "0.0") ?? 0.0;
       }

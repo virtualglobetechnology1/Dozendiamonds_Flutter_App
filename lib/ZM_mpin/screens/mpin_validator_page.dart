@@ -1,21 +1,7 @@
-import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
-import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
-import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
-import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
-import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
-import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
-import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
-import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
-import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
-import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
-import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
-import 'package:dozen_diamond/global/widgets/responsive_widget.dart';
 import 'package:provider/provider.dart';
+import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 
-import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import '../../global/functions/helper.dart';
 import '../../global/services/socket_manager.dart';
 
@@ -25,8 +11,8 @@ import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../global/services/stock_price_listener.dart';
 import '../../login/widgets/background_image.dart';
-import '../../login/screens/login_page.dart';
 import '../services/mpin_rest_api_service.dart';
 
 class MpinValidatorPage extends StatefulWidget {
@@ -40,32 +26,34 @@ class MpinValidatorPage extends StatefulWidget {
 class _MpinValidatorPageState extends State<MpinValidatorPage> {
   SocketManager socketManager = SocketManager();
   FocusNode pinFocusNode = FocusNode();
-  LadderProvider? _ladderProvider;
-  OrderProvider? _orderProvider;
-  ActivityProvider? _activityProvider;
-  PositionProvider? _positionProvider;
-  TradesProvider? _tradesProvider;
-  FundsProvider? _fundsProvider;
-  CustomHomeAppBarProvider? _customHomeAppBarProvider;
-  TradeMainProvider? _tradeMainProvider;
-  late NavigationProvider _navigationProvider;
+  // LadderProvider? _ladderProvider;
+  // OrderProvider? _orderProvider;
+  // ActivityProvider? _activityProvider;
+  // PositionProvider? _positionProvider;
+  // TradesProvider? _tradesProvider;
+  // FundsProvider? _fundsProvider;
+  // CustomHomeAppBarProvider? _customHomeAppBarProvider;
+  // TradeMainProvider? _tradeMainProvider;
+  // late NavigationProvider _navigationProvider;
   final textEditingController = TextEditingController();
 
   bool _isObscure = true;
 
+  late NavigateAuthenticationProvider navigateAuthenticationProvider;
+
   @override
   void initState() {
     super.initState();
-    _tradeMainProvider = Provider.of(context, listen: false);
-    _ladderProvider = Provider.of(context, listen: false);
-    _orderProvider = Provider.of(context, listen: false);
-    _fundsProvider = Provider.of(context, listen: false);
-    _positionProvider = Provider.of(context, listen: false);
-    _activityProvider = Provider.of(context, listen: false);
-    _tradesProvider = Provider.of(context, listen: false);
-    _customHomeAppBarProvider = Provider.of(context, listen: false);
-    _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
-    _customHomeAppBarProvider!.getFieldVisibilityOfAccountInfoBar();
+    // _tradeMainProvider = Provider.of(context, listen: false);
+    // _ladderProvider = Provider.of(context, listen: false);
+    // _orderProvider = Provider.of(context, listen: false);
+    // _fundsProvider = Provider.of(context, listen: false);
+    // _positionProvider = Provider.of(context, listen: false);
+    // _activityProvider = Provider.of(context, listen: false);
+    // _tradesProvider = Provider.of(context, listen: false);
+    // _customHomeAppBarProvider = Provider.of(context, listen: false);
+    // _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+    // _customHomeAppBarProvider!.getFieldVisibilityOfAccountInfoBar();
     socketManager.initializeSocket().then((value) {
       Provider.of<StockPriceListener>(context, listen: false)
           .updateSocketConnection = socketManager.socket;
@@ -74,29 +62,29 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       FocusScope.of(context).requestFocus(pinFocusNode);
     });
-    _navigationProvider =
-        Provider.of<NavigationProvider>(context, listen: false);
+    // _navigationProvider =
+    //     Provider.of<NavigationProvider>(context, listen: false);
     // if (widget.fetchUserData) {
     //   callInitialApi();
     // }
   }
 
-  Future<void> callInitialApi() async {
-    try {
-      await _customHomeAppBarProvider!.fetchUserAccountDetails();
-      await _customHomeAppBarProvider!.getAppPackageInfo();
-      await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
-      await _tradeMainProvider!.initialGetLadderData();
-      await _ladderProvider!.fetchAllLadder();
-      await _tradeMainProvider!.getActiveLadderTickers(context);
-      await _tradesProvider!.fetchTrades();
-      await _orderProvider!.fetchOrders();
-      await _positionProvider!.fetchPositions();
-      await _activityProvider!.fetchActivities();
-    } on HttpApiException catch (err) {
-      print(err.errorTitle);
-    }
-  }
+  // Future<void> callInitialApi() async {
+  //   try {
+  //     await _customHomeAppBarProvider!.fetchUserAccountDetails();
+  //     await _customHomeAppBarProvider!.getAppPackageInfo();
+  //     await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+  //     await _tradeMainProvider!.initialGetLadderData();
+  //     await _ladderProvider!.fetchAllLadder();
+  //     await _tradeMainProvider!.getActiveLadderTickers(context);
+  //     await _tradesProvider!.fetchTrades();
+  //     await _orderProvider!.fetchOrders();
+  //     await _positionProvider!.fetchPositions();
+  //     await _activityProvider!.fetchActivities();
+  //   } on HttpApiException catch (err) {
+  //     print(err.errorTitle);
+  //   }
+  // }
 
   Future<void> _submitUserMpin() async {
     if (textEditingController.text.length < 6) return;
@@ -126,171 +114,171 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
 
   @override
   Widget build(BuildContext context) {
-    double screenWidth = screenWidthRecognizer(context);
+    navigateAuthenticationProvider =
+        Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     return Stack(
       children: [
         const BackgroundImage(),
-        Consumer<ThemeProvider>(builder: (context, value, child) {
-          return Scaffold(
-            // resizeToAvoidBottomInset: false,
-            backgroundColor: Colors.transparent,
-            body: Center(
-              child: SingleChildScrollView(
-                child: Container(
-                  padding: const EdgeInsets.all(20),
-                  width: screenWidth,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Center(
-                        child: SizedBox(
-                          width: 150,
-                          height: 150,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(7),
-                            child: Image.asset(
-                              "lib/global/assets/logos/dozendiamond_logo.jpeg",
-                              fit: BoxFit.fill,
-                              errorBuilder: (context, error, stackTrace) {
-                                return Container(
-                                  color: Colors.amber,
-                                  alignment: Alignment.center,
-                                  child: const Text(
-                                    'Whoops!',
-                                    style: TextStyle(fontSize: 30),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Text(
-                            "Log in using 6-digit M-pin",
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 26,
-                                fontWeight: FontWeight.bold),
-                          ),
-                          InkWell(
-                            child: Icon(
-                              _isObscure
-                                  ? Icons.visibility
-                                  : Icons.visibility_off,
-                              color: Colors.white,
-                            ),
-                            onTap: () {
-                              setState(() {
-                                _isObscure = !_isObscure;
-                              });
-                            },
-                          )
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      PinCodeTextField(
-                        focusNode: pinFocusNode,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly
-                        ],
-                        length: 6,
-                        obscureText: _isObscure,
-                        obscuringCharacter: "*",
-                        animationType: AnimationType.fade,
-                        pinTheme: PinTheme(
-                          shape: PinCodeFieldShape.box,
-                          activeColor: Colors.blue,
-                          activeFillColor: Colors.blue,
-                          disabledColor: Colors.white,
-                          errorBorderColor: Colors.white,
-                          inactiveColor: Colors.white,
-                          inactiveFillColor: Colors.white,
-                          selectedColor: Colors.white,
-                          selectedFillColor: Colors.white,
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-                        animationDuration: const Duration(milliseconds: 300),
-                        controller: textEditingController,
-                        onCompleted: (v) async {
-                          await _submitUserMpin();
-                        },
-                        onChanged: (value) {
-                          print(value);
-                        },
-                        beforeTextPaste: (text) {
-                          print("Allowing to paste $text");
-                          return true;
-                        },
-                        appContext: context,
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5),
-                              ),
-                              side: const BorderSide(
-                                color: Color(0xFF0099CC),
-                              ),
-                            ),
-                            onPressed: () async {
-                              final auth = LocalAuthentication();
-                              final result = await auth.authenticate(
-                                localizedReason: "localizedReason",
-                                options: const AuthenticationOptions(
-                                  biometricOnly: true,
+        Scaffold(
+          // resizeToAvoidBottomInset: false,
+          backgroundColor: Colors.transparent,
+          body: Center(
+            child: SingleChildScrollView(
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                width: double.infinity,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Center(
+                      child: SizedBox(
+                        width: 150,
+                        height: 150,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(7),
+                          child: Image.asset(
+                            "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                            fit: BoxFit.fill,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                color: Colors.amber,
+                                alignment: Alignment.center,
+                                child: const Text(
+                                  'Whoops!',
+                                  style: TextStyle(fontSize: 30),
                                 ),
                               );
-                              if (result && mounted) {
-                                _navigationProvider.selectedIndex = 0;
-                                CommonScreen();
-                              }
                             },
-                            child: const Text(
-                              "Use biometric",
-                              style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          "Log in using 6-digit M-pin",
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 26,
+                              fontWeight: FontWeight.bold),
+                        ),
+                        InkWell(
+                          child: Icon(
+                            _isObscure
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                            color: Colors.white,
+                          ),
+                          onTap: () {
+                            setState(() {
+                              _isObscure = !_isObscure;
+                            });
+                          },
+                        )
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    PinCodeTextField(
+                      focusNode: pinFocusNode,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      length: 6,
+                      obscureText: _isObscure,
+                      obscuringCharacter: "*",
+                      animationType: AnimationType.fade,
+                      pinTheme: PinTheme(
+                        shape: PinCodeFieldShape.box,
+                        activeColor: Colors.blue,
+                        activeFillColor: Colors.blue,
+                        disabledColor: Colors.white,
+                        errorBorderColor: Colors.white,
+                        inactiveColor: Colors.white,
+                        inactiveFillColor: Colors.white,
+                        selectedColor: Colors.white,
+                        selectedFillColor: Colors.white,
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      animationDuration: const Duration(milliseconds: 300),
+                      controller: textEditingController,
+                      onCompleted: (v) async {
+                        await _submitUserMpin();
+                      },
+                      onChanged: (value) {
+                        print(value);
+                      },
+                      beforeTextPaste: (text) {
+                        print("Allowing to paste $text");
+                        return true;
+                      },
+                      appContext: context,
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                            side: const BorderSide(
+                              color: Color(0xFF0099CC),
                             ),
                           ),
-                          TextButton(
-                            onPressed: () {
-                              Navigator.of(context)
-                                  .pushReplacement(MaterialPageRoute(
-                                builder: (context) {
-                                  return const LoginPage(
-                                    forgotMpin: true,
-                                  );
-                                },
-                              ));
-                            },
-                            child: const Text("Forgot Mpin"),
-                          )
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                    ],
-                  ),
+                          onPressed: () async {
+                            final auth = LocalAuthentication();
+                            final result = await auth.authenticate(
+                              localizedReason: "localizedReason",
+                              options: const AuthenticationOptions(
+                                biometricOnly: true,
+                              ),
+                            );
+                            if (result && mounted) {}
+                          },
+                          child: const Text(
+                            "Use biometric",
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            print(navigateAuthenticationProvider.selectedIndex);
+                            navigateAuthenticationProvider.previousIndex =
+                                navigateAuthenticationProvider.selectedIndex;
+                            navigateAuthenticationProvider.selectedIndex = 5;
+                            print("below is mpin p index");
+                            print(navigateAuthenticationProvider.previousIndex);
+                            // Navigator.of(context)
+                            //     .pushReplacement(MaterialPageRoute(
+                            //   builder: (context) {
+                            //     return const LoginPage(
+                            //       forgotMpin: true,
+                            //     );
+                            //   },
+                            // ));
+                          },
+                          child: const Text("Forgot Mpin"),
+                        )
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                  ],
                 ),
               ),
             ),
-          );
-        }),
+          ),
+        ),
       ],
     );
   }

@@ -1,7 +1,5 @@
-import 'package:dozen_diamond/ZL_Register/constants/countryCodeFlags.dart';
-import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart';
-import 'package:dozen_diamond/ZL_Register/stateManagement/register_common_screen_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart';
 
 import '../../global/constants/custom_colors_light.dart';
 import '../../global/functions/helper.dart';
@@ -13,8 +11,11 @@ import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:validators/validators.dart';
 
+import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
+import '../constants/countryCodeFlags.dart';
 import '../models/get_resgistered_user_request.dart';
 import '../services/signup_rest_api_service.dart';
+import '../stateManagement/register_common_screen_provider.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({Key? key}) : super(key: key);
@@ -34,7 +35,8 @@ class _SingUpPageState extends State<SignUpPage> {
   TextEditingController genderController = TextEditingController();
   TextEditingController numberController = TextEditingController();
 
-  late RegisterCommonScreenProvider registerCommonScreenProvider;
+  // late RegisterCommonScreenProvider registerCommonScreenProvider;
+  late NavigateAuthenticationProvider navigateAuthenticationProvider;
   bool _isObscure = true;
   bool _isObscure2 = true;
   final bool _isObscure1 = false;
@@ -46,8 +48,8 @@ class _SingUpPageState extends State<SignUpPage> {
   @override
   void initState() {
     super.initState();
-    registerCommonScreenProvider =
-        Provider.of<RegisterCommonScreenProvider>(context, listen: false);
+    // registerCommonScreenProvider =
+    //     Provider.of<RegisterCommonScreenProvider>(context, listen: false);
   }
 
   void _registerUser() async {
@@ -63,7 +65,9 @@ class _SingUpPageState extends State<SignUpPage> {
     ))
         .then((res) {
       showCustomAlertDialogFromHelper(context, res!.message.toString(), () {
-        registerCommonScreenProvider.selectedIndex = 1;
+        navigateAuthenticationProvider.previousIndex =
+            navigateAuthenticationProvider.selectedIndex;
+        navigateAuthenticationProvider.selectedIndex = 1;
         // Navigator.pushReplacement(
         //     context, MaterialPageRoute(builder: (context) => LoginPage()));
       });
@@ -375,6 +379,8 @@ class _SingUpPageState extends State<SignUpPage> {
 
   @override
   Widget build(BuildContext context) {
+    navigateAuthenticationProvider =
+        Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -503,7 +509,9 @@ class _SingUpPageState extends State<SignUpPage> {
                     Center(
                       child: InkWell(
                         onTap: () {
-                          registerCommonScreenProvider.selectedIndex = 1;
+                          navigateAuthenticationProvider.previousIndex =
+                              navigateAuthenticationProvider.selectedIndex;
+                          navigateAuthenticationProvider.selectedIndex = 1;
                         },
                         child: const Text(
                           "Sign In",

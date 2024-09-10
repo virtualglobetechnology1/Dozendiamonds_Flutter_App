@@ -1,9 +1,10 @@
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-import 'package:dozen_diamond/ZI_Search/models/ticker_model.dart';
 
 import '../../global/constants/custom_colors_light.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../global/widgets/selected_stock_warning_dialog.dart';
+import '../models/ticker_model.dart';
 import '../stateManagement/search_provider.dart';
 
 class StockBySectorPage extends StatefulWidget {
@@ -194,11 +195,24 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                   //       selectedStock.ssTickerId, selectedStock.ssTicker, context);
                   // }
 
-                  searchProvider.removeSelectedStockNew(
+                  final value = await searchProvider.removeSelectedStockNew(
                       selectedStock.ssTickerId,
                       selectedStock.ssTicker,
                       context,
                       selectedStock);
+
+                  if (value != "") {
+                    showDialog(
+                        context: context,
+                        builder: (context) {
+                          return SelectedStockWarningDialog(
+                              warningMessage: value,
+                              ladderName: [], //value.data?.ladders,
+                              stockName: selectedStock.ssTicker,
+                              isForWarning: true,
+                              tickerId: selectedStock.ssTickerId);
+                        });
+                  }
                 },
                 icon: Icon(
                   Icons.remove_circle_outline,

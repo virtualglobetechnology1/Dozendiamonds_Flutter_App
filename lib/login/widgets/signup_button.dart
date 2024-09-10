@@ -1,13 +1,13 @@
-import 'package:dozen_diamond/ZL_Register/stateManagement/register_common_screen_provider.dart';
-import 'package:dozen_diamond/ZL_Register/widgets/register_common_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
+import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 
+import '../../ZL_Register/stateManagement/register_common_screen_provider.dart';
+import '../../ZL_Register/widgets/register_common_screen.dart';
 import '../../login/constants/loginStyleConstants.dart';
 
 class SignUpButton extends StatelessWidget {
-  final double? sizeOfButton;
-  const SignUpButton({
+  SignUpButton({
     Key? key,
     required this.sizeOfButton,
     required this.buttonText,
@@ -15,12 +15,14 @@ class SignUpButton extends StatelessWidget {
 
   final String buttonText;
 
+  late NavigateAuthenticationProvider navigateAuthenticationProvider;
+
   @override
   Widget build(BuildContext context) {
     // Accessing provider with listen set to false as we don't want the whole button
     // to rebuild if the provider changes, just the onPressed callback should depend on it.
-    final registerCommonScreenProvider =
-        Provider.of<RegisterCommonScreenProvider>(context, listen: true);
+    navigateAuthenticationProvider =
+        Provider.of<NavigateAuthenticationProvider>(context, listen: true);
 
     return Container(
       width: MediaQuery.of(context).size.width * sizeOfButton!,
@@ -38,8 +40,10 @@ class SignUpButton extends StatelessWidget {
           ),
         ),
         onPressed: () {
-          registerCommonScreenProvider.selectedIndex = 0;
-          RegisterCommonScreen();
+          navigateAuthenticationProvider.previousIndex =
+              navigateAuthenticationProvider.selectedIndex;
+          navigateAuthenticationProvider.selectedIndex = 0;
+          // RegisterCommonScreen();
           // // Navigate to the SignUpPage
           // Navigator.push(
           //   context,
