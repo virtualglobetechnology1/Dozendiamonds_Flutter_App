@@ -514,6 +514,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
     try {
       await DrawerRestApiService().resetCompleteSimulation();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
+      await _fundsProvider!.callInitialApi();
       await _customHomeAppBarProvider!.getAppPackageInfo();
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
       await _tradeMainProvider!.initialGetLadderData();
@@ -522,6 +523,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
       await _tradesProvider!.fetchTrades();
       await _orderProvider!.fetchOrders();
       await _positionProvider!.fetchPositions();
+
       await _activityProvider!.fetchActivities();
       Scaffold.of(context).closeDrawer();
     } on HttpApiException catch (err) {

@@ -106,7 +106,7 @@ class _AddFundsState extends State<AddFunds> {
       [
         "(c)Cash Needed for active ladders",
         amountToInrFormat(double.tryParse(_fundsProvider
-                .accountCashDetails?.data?.accountCashNeededForActiveLadders ??
+                .accountCashDetails?.data?.accountCashNeededForLadders ??
             "0.0")),
         _customHomeAppBarProvider?.accountInfoBarFieldVisibility
                 .showCashNeededForActiveLadders ??
