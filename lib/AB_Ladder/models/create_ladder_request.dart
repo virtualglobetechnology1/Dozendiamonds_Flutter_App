@@ -2,14 +2,14 @@ import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class CreateLadderRequest extends ApiRequestResponse {
   int? ladTickerId;
-  int? ladCashAllocated;
-  int? ladMinimumPrice;
+  double? ladCashAllocated;
+  double? ladMinimumPrice;
   int? ladInitialBuyQuantity;
   int? ladDefaultBuySellQuantity;
-  int? ladTargetPrice;
+  double? ladTargetPrice;
   int? ladNumOfStepsAbove;
   int? ladNumOfStepsBelow;
-  int? ladCashNeeded;
+  double? ladCashNeeded;
   double? ladInitialBuyPrice;
 
   CreateLadderRequest(

@@ -8,7 +8,7 @@ import 'package:provider/provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
 import '../../global/functions/helper.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
-import '../widgets/edit_recommended_dialog1.dart';
+import '../widgets/review_ladder_dialog.dart';
 import 'package:flutter/material.dart';
 
 import '../../global/services/num_formatting.dart';
@@ -313,7 +313,7 @@ class _LadderTabState extends State<LadderTab> {
                     //   showDialog(
                     //     context: context,
                     //     builder: (context) {
-                    //       return EditRecommendedDialog(
+                    //       return ReviewLadderDialog(
                     //           symSecurityId: modifyLadderInfo.ladStockName,
                     //           tE: modifyLadderInfo.targetPrice,
                     //           currentStockPrice:
@@ -375,15 +375,6 @@ class _LadderTabState extends State<LadderTab> {
     //     ? ladderData.ladLastStepPrice!
     //     : ladderData.initialPurchasePrice;
 
-    double cashNeeded = 0.0;
-
-    cashNeeded = (double.tryParse(ladderData.ladCashNeeded) ?? 0.0);
-
-    if (ladderData.ladCurrentQuantity == 0) {
-      cashNeeded += ladderData.ladInitialBuyQuantity *
-          (double.tryParse(ladderData.ladInitialBuyPrice) ?? 0.0);
-    }
-    double cashLeft = (double.tryParse(ladderData.ladCashLeft) ?? 0.0);
     return Column(
       children: [
         InkWell(
@@ -407,7 +398,7 @@ class _LadderTabState extends State<LadderTab> {
                       child: Row(
                         children: [
                           Text(
-                            "Title subTitle",
+                            "${stockData.stockName}  ${ladderData.ladName}",
                             style: TextStyle(
                               fontSize: 16,
                               color: !value.defaultTheme
@@ -485,7 +476,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${amountToInrFormat(double.parse(ladderData.ladCashGain ?? "0.0"))}/${amountToInrFormat(cashNeeded)}",
+                        "${amountToInrFormat(double.parse(ladderData.ladCashGain ?? "0.0"))}/${amountToInrFormat(double.parse(ladderData.ladCashNeeded))}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -542,7 +533,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${amountToInrFormat(cashLeft)}",
+                        "${amountToInrFormat(double.tryParse(ladderData.ladCashLeft))}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -597,7 +588,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${ladderData.ladNumOfStepsAbove}",
+                        "${(((double.tryParse(ladderData.ladTargetPrice) ?? 0.0) - (double.tryParse(ladderData.ladInitialBuyPrice) ?? 0.0)) / ladderData.ladNumOfStepsAbove).toStringAsFixed(2)}",
                         style: TextStyle(
                           fontSize: 16,
                           color:

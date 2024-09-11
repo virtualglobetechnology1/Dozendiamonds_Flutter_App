@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
+import 'package:dozen_diamond/AB_Ladder/widgets/review_ladder_dialog.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
@@ -11,8 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
-import '../../AB_ladder/widgets/edit_recommended_dialog1.dart';
-import '../../DD_Navigation/widgets/bottom_nav_bar.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/services/num_formatting.dart';
 import '../stateManagement/create_ladder_provider.dart';
@@ -517,8 +516,15 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 "Select steps for ${_stateProvider!.ladderCreationParametersScreen1.clpTicker} ladder",
                 style: TextStyle(fontSize: 20),
               ),
-              Text(
-                "₹ ${_stateProvider!.initialBuyPrice}",
+              Column(
+                children: [
+                  Text(
+                    "₹ ${_stateProvider!.initialBuyPrice}",
+                  ),
+                  Text(
+                    "₹ ${_stateProvider!.initialBuyQty}",
+                  ),
+                ],
               ),
             ],
           ),
@@ -599,9 +605,9 @@ class _CreateLadder4State extends State<CreateLadder4> {
   Future<void> refreshLadderActivities() async {
     try {
       await _ladderProvider!.fetchAllLadder();
-      await _activityProvider!.fetchActivities();
-      await _tradeMainProvider!.initialGetLadderData();
-      await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+      // await _activityProvider!.fetchActivities();
+      // await _tradeMainProvider!.initialGetLadderData();
+      // await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
     } on HttpApiException catch (err) {
       throw err;
     }
@@ -616,27 +622,29 @@ class _CreateLadder4State extends State<CreateLadder4> {
               context: context,
               builder: (context) {
                 _isBtnClicked = false;
-
-                return EditRecommendedDialog(
-                  stockName:
-                      _stateProvider!.ladderCreationParametersScreen1.clpTicker,
-                  tickerId: _stateProvider!
-                      .ladderCreationParametersScreen1.clpTickerId,
-                  tE: _stateProvider?.targetPrice ?? 0.0,
-                  initialPurchasePrice:
-                      _stateProvider!.initialBuyPrice.toString(),
-                  currentStockPrice: _stateProvider!.initialBuyPrice.toString(),
-                  allocatedCash: double.parse(
-                      _stateProvider!.actualCashAllocated.toString()),
-                  cashNeeded: _stateProvider!.cashNeeded,
-                  isMarketOrder: true,
-                  minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
-                  setDefaultBuySellQty: _stateProvider!.buySellQty,
-                  newLadder: true,
-                  symSecurityCode: _stateProvider!
-                      .ladderCreationParametersScreen1.clpTickerId,
-                  stepSize: _stateProvider!.stepSize,
-                );
+                return ReviewLadderDialog(
+                    stockName: _stateProvider!
+                        .ladderCreationParametersScreen1.clpTicker,
+                    tickerId: _stateProvider!
+                        .ladderCreationParametersScreen1.clpTickerId,
+                    tE: _stateProvider?.targetPrice ?? 0.0,
+                    initialPurchasePrice:
+                        _stateProvider!.initialBuyPrice.toString(),
+                    currentStockPrice:
+                        _stateProvider!.initialBuyPrice.toString(),
+                    allocatedCash: double.parse(
+                        _stateProvider!.actualCashAllocated.toString()),
+                    cashNeeded: _stateProvider!.cashNeeded,
+                    isMarketOrder: true,
+                    minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
+                    setDefaultBuySellQty: _stateProvider!.buySellQty,
+                    newLadder: true,
+                    symSecurityCode: _stateProvider!
+                        .ladderCreationParametersScreen1.clpTickerId,
+                    stepSize: _stateProvider!.stepSize,
+                    numberOfStepsAbove: _stateProvider!.numberOfStepsAbove,
+                    numberOfStepsBelow: _stateProvider!.numberOfStepsBelow,
+                    initialBuyQty: _stateProvider!.initialBuyQty);
               },
             ).then((dialogBoxResponse) async {
               refreshLadderActivities();
@@ -645,28 +653,17 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 if (_stateProvider!.index ==
                     _stateProvider!.ladderCreationScreen3.length - 1) {
                   if (_stateProvider!.index == 0) {
-                    Navigator.pop(context);
+                    _tradeMainProvider!.updateTabBarIndex = 1;
+                    print("hello from the if statement");
+                    _navigationProvider.selectedIndex = 1;
                   }
                   _tradeMainProvider!.updateTabBarIndex = 1;
-
-                  Navigator.pop(context);
-                  Navigator.pop(context);
-                  Navigator.of(context).pushReplacement(MaterialPageRoute(
-                    builder: (context) => BottomNavigationbar(
-                      enableBackButton: false,
-                      enableMenuButton: true,
-                      bottomNavigatonIndex: 2,
-                      goToIndex: 1,
-                    ),
-                  ));
+                  _navigationProvider.selectedIndex = 1;
                 } else {
-                  if (_stateProvider!.index == 0) {
-                    Navigator.pop(context);
-                  }
+                  // if (_stateProvider!.index == 0) {
+                  //   Navigator.pop(context);
+                  // }
                   _stateProvider!.index = _stateProvider!.index + 1;
-
-                  Navigator.pop(context);
-                  Navigator.pop(context);
                   _navigationProvider.selectedIndex = 5;
                   // Navigator.of(context).pushReplacement(
                   //   MaterialPageRoute(

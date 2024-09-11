@@ -346,6 +346,8 @@ class CreateLadderProvider extends ChangeNotifier {
       _calculateStepSize(byUsingNumberOfStepsAbove: true);
     }
     _calculateActualCashAllocated();
+    print(
+        "here is the initialBuyQuantity ${_ladderCreationScreen2[index].clpInitialBuyQuantity!.text}");
     notifyListeners();
   }
 
