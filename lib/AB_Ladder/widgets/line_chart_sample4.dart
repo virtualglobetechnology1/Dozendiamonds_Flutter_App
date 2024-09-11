@@ -19,13 +19,11 @@ class LineChartSample4 extends StatefulWidget {
   final String stockName;
   final int initialBuyQty;
   final int defaultBuySellQty;
-  final List<Map<String, Object>> historicalData;
 
   LineChartSample4({
     Key? key,
     required this.currentStepSize,
     required this.currentStockPrice,
-    required this.historicalData,
     required this.ladderLineValuesAboveCp,
     required this.ladderLineValuesBelowCp,
     required this.stepSize,
@@ -56,6 +54,10 @@ class _LineChartSample4State extends State<LineChartSample4> {
   final List<double> _ladderLinesValue = [];
   var _minYValue = 0.0;
   var _maxYValue = 0.0;
+
+  var _minYValueNew = 0.0;
+  var _maxYValueNew = 0.0;
+  var _newInterval = 0.0;
 
   final List<Color> _lineColors = [
     Colors.brown,
@@ -151,14 +153,17 @@ class _LineChartSample4State extends State<LineChartSample4> {
       if (i - 1 >= 0) {
         if (flSpotsCurrentStockPrice[i].y < flSpotsCurrentStockPrice[i - 1].y) {
           _dotColors.add(Colors.blue);
+          print("buy order price ${flSpotsCurrentStockPrice[i].y}");
           _strokeColor.add(Colors.white);
           totalBuyCost += flSpotsCurrentStockPrice[i].y;
         } else {
           _dotColors.add(Colors.red);
+          print("sell order price ${flSpotsCurrentStockPrice[i].y}");
           _strokeColor.add(Colors.white);
           totalSellCost += flSpotsCurrentStockPrice[i].y;
         }
       } else {
+        print("initial buy order price ${flSpotsCurrentStockPrice[i].y}");
         _dotColors.add(Colors.blue);
         _strokeColor.add(Colors.white);
       }
@@ -222,8 +227,37 @@ class _LineChartSample4State extends State<LineChartSample4> {
           lastLadderValue - (widget.stepSize / 2) > minimumHistoricalValue
               ? minimumHistoricalValue
               : lastLadderValue - (widget.stepSize / 2);
+      calculateMaxAndMinYAxis(_ladderLinesValue);
     }
     _lineChartData = mainData();
+  }
+
+  void calculateMaxAndMinYAxis(List<double> steps) {
+    print("in calculateMaxAndMinYAxis");
+
+    if (steps.length >= 2) {
+      _newInterval = (steps[0] - steps[1]).abs();
+    } else {
+      _newInterval = widget.stepSize;
+    }
+
+    double minValue = steps.reduce((a, b) => a < b ? a : b);
+
+    print("below is min new value");
+    print(minValue);
+
+    setState(() {
+      _minYValueNew = minValue - _newInterval;
+    });
+
+    double maxValue = steps.reduce((a, b) => a > b ? a : b);
+
+    print("below is max new value");
+    print(maxValue);
+
+    setState(() {
+      _maxYValueNew = maxValue + _newInterval;
+    });
   }
 
   LineChartData mainData() {
@@ -327,8 +361,8 @@ class _LineChartSample4State extends State<LineChartSample4> {
     _loadingHistoricalData = false;
     _updateState();
     return LineChartData(
-      minY: _minYValue,
-      maxY: _maxYValue,
+      minY: _minYValueNew,
+      maxY: _maxYValueNew,
       borderData: FlBorderData(
         show: true,
         border: const Border(
@@ -348,7 +382,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
         leftTitles: AxisTitles(
           sideTitles: SideTitles(
             showTitles: true,
-            interval: widget.stepSize,
+            interval: _newInterval,
             reservedSize: 42.0,
             getTitlesWidget: (value, meta) {
               // if (value == _minYValue || value == _maxYValue) {
