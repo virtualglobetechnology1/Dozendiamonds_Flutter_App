@@ -517,12 +517,13 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 style: TextStyle(fontSize: 20),
               ),
               Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
                     "₹ ${_stateProvider!.initialBuyPrice}",
                   ),
                   Text(
-                    "₹ ${_stateProvider!.initialBuyQty}",
+                    "${_stateProvider!.initialBuyQty}",
                   ),
                 ],
               ),
