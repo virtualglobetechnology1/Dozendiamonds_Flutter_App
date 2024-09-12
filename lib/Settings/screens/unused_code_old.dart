@@ -3,6 +3,7 @@ import 'package:dozen_diamond/Settings/screens/multiple_ladder_creation_setting.
 import 'package:dozen_diamond/Settings/screens/notification_page1.dart';
 import 'package:dozen_diamond/Settings/screens/theme_screen.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
@@ -118,7 +119,7 @@ Widget header() {
           ),
         ),
         Text(
-          "₹ 10,000.50",
+          "${CurrencyConstants().currency} 10,000.50",
           style: TextStyle(
             color: Color(0xFF0099CC),
             fontSize: 24,
