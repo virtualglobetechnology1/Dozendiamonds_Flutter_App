@@ -160,11 +160,14 @@ class _AddFundsState extends State<AddFunds> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     SizedBox(width: 15),
-                    Checkbox(
-                      value: details[2],
-                      onChanged: (bool? checked) {
-                        if (checked != null) {
-                          setState(() {
+                    SizedBox(
+                      height: 34,
+                      width: 24,
+                      child: Checkbox(
+                        value: details[2],
+                        onChanged: (bool? checked) {
+                          if (checked != null) {
+                            // setState(() {
                             // Update the respective visibility field dynamically
                             if (details[3] ==
                                 'showUnallocatedCashLeftForTrading') {
@@ -193,12 +196,14 @@ class _AddFundsState extends State<AddFunds> {
                                 .updateAccountInfoBarFieldVisibility(
                                     _customHomeAppBarProvider!
                                         .accountInfoBarFieldVisibility);
-                          });
-                        }
-                      },
-                      fillColor: MaterialStateColor.resolveWith(
-                          (states) => Colors.blue),
+                            // });
+                          }
+                        },
+                        fillColor: MaterialStateColor.resolveWith(
+                            (states) => Colors.blue),
+                      ),
                     ),
+                    SizedBox(width: 10),
                     Expanded(
                       flex: 2,
                       child: Text(details[0], style: fundsPageFontSize),
