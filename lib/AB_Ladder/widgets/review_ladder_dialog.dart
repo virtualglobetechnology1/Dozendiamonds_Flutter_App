@@ -1,6 +1,5 @@
 import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/ZZZZZZYY_archive/ladder_data.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
 import '../../global/services/num_formatting.dart';
@@ -31,7 +30,7 @@ bool _isVisible = true;
 
 var noOfSharesBoughtAndSoldAtEveryStep = 2.0;
 
-class EditRecommendedDialog extends StatefulWidget {
+class ReviewLadderDialog extends StatefulWidget {
   final int? tickerId;
   final double tE;
   final String? stockName;
@@ -46,14 +45,19 @@ class EditRecommendedDialog extends StatefulWidget {
   final String? ladderName;
   final bool? isMarketOrder;
   final int? setDefaultBuySellQty;
+  final int? initialBuyQty;
   final bool? newLadder;
   final int? symSecurityCode;
   final double? stepSize;
   final double? cashNeeded;
+  final int? numberOfStepsAbove;
+  final int? numberOfStepsBelow;
 
-  EditRecommendedDialog({
+  ReviewLadderDialog({
     Key? key,
     required this.tE,
+    this.numberOfStepsAbove,
+    this.numberOfStepsBelow,
     this.initialPurchasePrice,
     required this.currentStockPrice,
     required this.allocatedCash,
@@ -68,16 +72,17 @@ class EditRecommendedDialog extends StatefulWidget {
     this.cashNeeded,
     this.symSecurityId,
     this.isMarketOrder = false,
+    this.initialBuyQty,
     this.setDefaultBuySellQty,
     this.newLadder = true,
     this.symSecurityCode,
   }) : super(key: key);
 
   @override
-  State<EditRecommendedDialog> createState() => _EditRecommendedDialogState();
+  State<ReviewLadderDialog> createState() => _ReviewLadderDialogState();
 }
 
-class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
+class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
   late TradeMainProvider tradeMainProvider;
   final CurrentStepSize _currentStepSize = CurrentStepSize();
   ScrollController _dialogBoxScrollController = ScrollController();
@@ -577,21 +582,22 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
       CreateLadderResponse? res = await LadderRestApiService().createLadder(
         CreateLadderRequest(
           ladTickerId: widget.tickerId,
-          ladDefaultBuySellQuantity: defaultBuySellQty,
-          ladInitialBuyQuantity: _initialBuyQty,
+          ladDefaultBuySellQuantity: widget.setDefaultBuySellQty,
+          ladInitialBuyQuantity: widget.initialBuyQty,
 
-          ladInitialBuyPrice: _firstPurchasePrice,
+          ladInitialBuyPrice:
+              double.tryParse(widget.initialPurchasePrice ?? "0.0"),
           ladMinimumPrice: 0,
-          ladTargetPrice: (widget.tE).toInt(),
+          ladTargetPrice: (widget.tE),
 
-          ladCashAllocated: (widget.allocatedCash).toInt(),
-          ladCashNeeded: (widget.cashNeeded ?? 0.0).toInt(),
+          ladCashAllocated: (widget.allocatedCash),
+          ladCashNeeded: (widget.cashNeeded ?? 0.0),
           // need to find the cash left using the values from the funds page
 
           // figuring out from where ladder/ stock sym id will be fetched
 
-          ladNumOfStepsAbove: _noOfStepsAboveInitialPurchasePrice,
-          ladNumOfStepsBelow: _noOfStepsBelowPurchasePrice,
+          ladNumOfStepsAbove: widget.numberOfStepsAbove,
+          ladNumOfStepsBelow: widget.numberOfStepsBelow,
         ),
       );
       Navigator.of(context).pop("ladderCreated");
@@ -1275,7 +1281,6 @@ class _EditRecommendedDialogState extends State<EditRecommendedDialog> {
             stockName: widget.stockName!,
             firstPurchasePrice: _firstPurchasePrice,
             currentStockPrice: double.tryParse(widget.currentStockPrice) ?? 0.0,
-            historicalData: historicalValues,
             stepSize: widget.stepSize ?? 0.0,
             defaultBuySellQty: defaultBuySellQty,
             initialBuyQty: _initialBuyQty,
