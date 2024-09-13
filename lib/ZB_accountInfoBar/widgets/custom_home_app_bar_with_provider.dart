@@ -1,4 +1,7 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';
+import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -117,7 +120,9 @@ class _CustomHomeAppBarWithProviderState
                         TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
                   ),
                   Text(
-                    "Primary (INR)",
+                    CurrencyConstants().currency == '₹'
+                        ? "Primary (INR)"
+                        : "Primary (USD)",
                   ),
                 ],
               ),

@@ -5,6 +5,7 @@ import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_screen1.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
@@ -46,8 +47,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   InputDecoration cashAllocatedTextFormFieldDecoration = InputDecoration(
     prefixIcon: Padding(
       padding: const EdgeInsets.only(left: 4.0, right: 0.0),
-      child: Icon(
-        Icons.currency_rupee,
+      child: CurrencyIcon(
         color: Colors.white,
         size: 15,
       ),

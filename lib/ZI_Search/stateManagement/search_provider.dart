@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -130,7 +131,8 @@ class SearchProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  SelectedStockListResponse _selectedStockList = SelectedStockListResponse();
+  SelectedStockListResponse _selectedStockList =
+      SelectedStockListResponse(data: []);
 
   SelectedStockListResponse get selectedStockList => _selectedStockList;
 
@@ -203,6 +205,30 @@ class SearchProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void fillDummyData() {
+    tickerList = [
+      TickerModel(
+          tickerId: 3637,
+          tickerExchange: "BSE",
+          tickerIssuerName: "Tata Consultancy Services Ltd.",
+          ticker: "TCS",
+          isSelected: false),
+      TickerModel(
+          tickerId: 53,
+          tickerExchange: "BSE",
+          tickerIssuerName: "Aarti Industries Ltd",
+          ticker: "AARTIIND",
+          isSelected: false),
+      TickerModel(
+          tickerId: 4036,
+          tickerExchange: "BSE",
+          tickerIssuerName: "Wipro  Ltd.,",
+          ticker: "WIPRO",
+          isSelected: false)
+    ];
+    notifyListeners();
+  }
+
   // void removeFromList(int index) {
   //   tickerList.removeAt(index);
   //   notifyListeners();
@@ -266,18 +292,15 @@ class SearchProvider extends ChangeNotifier {
   Future<void> updateSelectedStockListNew(int index, BuildContext context,
       {bool isSectorPage = false}) async {
     print("inside updateSelectedStockListNew");
-    if (selectedStockList.data != null && selectedStockList.data!.length < 12) {
+    if (selectedStockList.data!.length < 12) {
       try {
         if (await getHistoricalData(tickerList[index].ticker, context)) {
           await SearchRestApiService()
               .addStockToSelectedStockList(AddStocksToSelectedStockListRequest(
             tickerId: tickerList[index].tickerId,
           ));
+          print("insideeeee if");
 
-          // Provider.of<StockPriceListener>(context, listen: false)
-          //     .socket!
-          //     .emit('tick');
-          // await appBarProvider!.fetchUserAccountDetails();
           if (isSectorPage == true) {
             updateSectorTicker(index, true);
           } else {
@@ -294,9 +317,34 @@ class SearchProvider extends ChangeNotifier {
         }
       } on HttpApiException catch (err) {
         isBtnClicked = false;
+
         print(err);
       } finally {
         isBtnClicked = false;
+
+        if (kDebugMode) {
+          if (isSectorPage == true) {
+            updateSectorTicker(index, true);
+          } else {
+            updateTicker(index, true);
+          }
+          // updateSelectedStock(index, true);
+
+          final value = await checkIfContainerSelectedStock(
+              selectedStockList.data!,
+              SelectedTickerModel(
+                  ssTicker: tickerList[index].ticker,
+                  ssTickerId: tickerList[index].tickerId));
+
+          if (value == false) {
+            selectedStockList.data!.add(SelectedTickerModel(
+                ssTicker: tickerList[index].ticker,
+                ssTickerId: tickerList[index].tickerId));
+          }
+
+          isBtnClicked = false;
+        }
+
         print("In the finally statement");
       }
       isBtnClicked = false;
@@ -358,8 +406,24 @@ class SearchProvider extends ChangeNotifier {
       _isBtnClicked = false;
       print(err);
     } finally {
+      print("in finally of kDebugMode");
+      if (kDebugMode) {
+        print("in side kDebugMode");
+        fillDummyData();
+      }
       print("in the finally block");
     }
+  }
+
+  Future<bool> checkIfContainerSelectedStock(
+      List<SelectedTickerModel> selectedTickerList,
+      SelectedTickerModel selectedTicker) async {
+    for (int i = 0; i < selectedTickerList.length; i++) {
+      if (selectedTickerList[i].ssTickerId == selectedTicker.ssTickerId) {
+        return true;
+      }
+    }
+    return false;
   }
 
   Future<List<TickerModel>> determineSelectedAndUnselectedTickers(
@@ -543,6 +607,15 @@ class SearchProvider extends ChangeNotifier {
       print(err);
       return "";
     } finally {
+      print("finally block of code");
+
+      if (kDebugMode) {
+        selectedStockList.data!.remove(selectedTicker);
+        tickerList = await determineSelectedAndUnselectedTickers(
+            tickerList, selectedStockList.data ?? []);
+        sectorTickerList = await determineSelectedAndUnselectedTickers(
+            tickerList, selectedStockList.data ?? []);
+      }
       return "";
       print("finally block of code");
     }
