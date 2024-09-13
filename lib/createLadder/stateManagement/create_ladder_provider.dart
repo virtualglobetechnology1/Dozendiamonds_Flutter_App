@@ -48,7 +48,10 @@ class CreateLadderProvider extends ChangeNotifier {
   bool _limitCashNeeded = false;
   bool _isLimitExceeding = false;
 
-  double? _unAllocatedCashLeftForTrading;
+  double? _accountCashForNewLadders;
+  double? _accountUnallocatedCash;
+  double? _accountExtraCashLeft;
+  double? _accountExtraCashGenerated;
 
   List<TextEditingController> _cashAllocatedControllerList = [];
 
@@ -68,7 +71,11 @@ class CreateLadderProvider extends ChangeNotifier {
   int? get stockSubscribedId => _stockSubscribedId;
   String? get subscribedStockPrice => _subscribedStockPrice;
 
-  double? get unAllocatedCashLeftForTrading => _unAllocatedCashLeftForTrading;
+  double? get accountCashForNewLadders => _accountCashForNewLadders;
+  double? get accountUnallocatedCash => _accountUnallocatedCash;
+  double? get accountExtraCashLeft => _accountExtraCashLeft;
+  double? get accountExtraCashGenerated => _accountExtraCashGenerated;
+
   // Setting the index
   int get index => _index;
   // Parameters to be passed while creating ladder
@@ -78,23 +85,6 @@ class CreateLadderProvider extends ChangeNotifier {
   int get finalDefaultBuySellQty => _finalDefaultBuySellQty;
   bool get ceilBuySellQty => _ceilBuySellQty;
   bool get limitCashNeeded => _limitCashNeeded;
-
-  set updateStockSubscribedId(int? stockId) {
-    _stockSubscribedId = stockId;
-  }
-
-  set isLimitExceeding(bool isLimitExceedingBunch) {
-    _isLimitExceeding = isLimitExceedingBunch;
-    notifyListeners();
-  }
-
-  set updateSubscribedStockPrice(String? newStockPrice) {
-    _subscribedStockPrice = newStockPrice;
-  }
-
-  set index(int indexBunch) {
-    _index = indexBunch;
-  }
 
   LadderCreationScreen1 get ladderCreationParametersScreen1 =>
       _ladderCreationScreen1[index];
@@ -133,6 +123,7 @@ class CreateLadderProvider extends ChangeNotifier {
       double.tryParse(ladderCreationParametersScreen2.clpCashAllocated!.text
           .replaceAll(',', '')) ??
       0.0;
+
   double get estInitialBuyCash =>
       double.tryParse(ladderCreationParametersScreen2.initialBuyCash!.text
           .replaceAll(',', '')) ??
@@ -152,10 +143,12 @@ class CreateLadderProvider extends ChangeNotifier {
       int.tryParse(ladderCreationParametersScreen3.numberOfStepsAbove!.text
           .replaceAll(',', '')) ??
       0;
+
   double get stepSize =>
       double.tryParse(ladderCreationParametersScreen3.clpStepSize!.text
           .replaceAll(',', '')) ??
       0.0;
+
   int get numberOfStepsBelow =>
       ladderCreationParametersScreen3.numberOfStepsBelow ?? 0;
 
@@ -177,6 +170,7 @@ class CreateLadderProvider extends ChangeNotifier {
 
   TextEditingController get targetPriceMultiplierController =>
       ladderCreationParametersScreen1.targetPriceMultiplier!;
+
   TextEditingController get targetPriceController =>
       ladderCreationParametersScreen1.clpTargetPrice!;
 
@@ -203,6 +197,116 @@ class CreateLadderProvider extends ChangeNotifier {
 
   TextEditingController get buySellQtyController =>
       ladderCreationParametersScreen3.clpDefaultBuySellQuantity!;
+
+  double get k {
+    if (_index >= 0 &&
+        _ladderCreationScreen1.isNotEmpty &&
+        targetPrice > 0 &&
+        initialBuyPrice > 0) {
+      return targetPrice / initialBuyPrice;
+    }
+    return 0;
+  }
+
+  double get k1 {
+    if (k > 0 && _ladderCreationScreen1.isNotEmpty) {
+      return (2 * k - 2);
+    }
+    return 0;
+  }
+
+  double get k2 {
+    if (k > 0 && _ladderCreationScreen1.isNotEmpty) {
+      return (2 * k - 1);
+    }
+    return 0;
+  }
+
+  String _targetPriceWarning = "";
+  String _minimumPriceWarning = "";
+  String _stepSizeWarning = "";
+  String _cashAllocatedWarning = "";
+  String _initialBuyQtyWarning = "";
+  String _buySellQtyWarning = "";
+  String _numberOfStepsAboveWarning = "";
+  String _initialBuyCashWarning = "";
+
+  String get targetPriceWarning => _targetPriceWarning;
+  String get minimumPriceWarning => _minimumPriceWarning;
+  String get stepSizeWarning => _stepSizeWarning;
+  String get cashAllocatedWarning => _cashAllocatedWarning;
+  String get initialBuyQtyWarning => _initialBuyQtyWarning;
+  String get buySellQtyWarning => _buySellQtyWarning;
+  String get numberOfStepsAboveWarning => _numberOfStepsAboveWarning;
+  String get initialBuyCashWarning => _initialBuyCashWarning;
+
+  set updateTargetPriceWarning(String warningMessage) {
+    _targetPriceWarning = warningMessage;
+    notifyListeners();
+  }
+
+  set updateStepsizeWarning(String warningMessage) {
+    _stepSizeWarning = warningMessage;
+    notifyListeners();
+  }
+
+  set numberOfStepsAboveWarning(String warningMessage) {
+    _numberOfStepsAboveWarning = warningMessage;
+    notifyListeners();
+  }
+
+  set updateCashAllocatedWarning(String warningMessage) {
+    _cashAllocatedWarning = warningMessage;
+    notifyListeners();
+  }
+
+  set updateInitialBuyQtyWarning(String warningMessage) {
+    _initialBuyQtyWarning = warningMessage;
+    notifyListeners();
+  }
+
+  set updateBuySellQtyWarning(String warningMessage) {
+    _buySellQtyWarning = warningMessage;
+    notifyListeners();
+  }
+
+  set updateMinimumPriceWarning(String warningMessage) {
+    _minimumPriceWarning = warningMessage;
+    notifyListeners();
+  }
+
+  set updateStockSubscribedId(int? stockId) {
+    _stockSubscribedId = stockId;
+  }
+
+  set isLimitExceeding(bool isLimitExceedingBunch) {
+    _isLimitExceeding = isLimitExceedingBunch;
+    notifyListeners();
+  }
+
+  set updateSubscribedStockPrice(String? newStockPrice) {
+    _subscribedStockPrice = newStockPrice;
+  }
+
+  set index(int indexBunch) {
+    _index = indexBunch;
+  }
+
+  set updateCeilingBuySellQtyBool(bool ceil) {
+    _ceilBuySellQty = ceil;
+    updateLimitCashNeeded(false);
+    _calculateBuySellQty();
+
+    _calculateCashLeft(40);
+
+    notifyListeners();
+  }
+
+  set numberOfStepsAbove(int value) {
+    _ladderCreationScreen3[index].numberOfStepsAbove =
+        TextEditingController(text: intToUnits(value));
+    notifyListeners();
+  }
 
   void updateTargetPrice(
       String stringTargetPrice, String stringAfterDecimal, int cursorOffset) {
@@ -254,27 +358,6 @@ class CreateLadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  set unAllocatedCashLeftForTrading(double? value) {
-    _unAllocatedCashLeftForTrading = value;
-    notifyListeners();
-  }
-
-  set updateCeilingBuySellQtyBool(bool ceil) {
-    _ceilBuySellQty = ceil;
-    updateLimitCashNeeded(false);
-    _calculateBuySellQty();
-
-    _calculateCashLeft(40);
-
-    notifyListeners();
-  }
-
-  set numberOfStepsAbove(int value) {
-    _ladderCreationScreen3[index].numberOfStepsAbove =
-        TextEditingController(text: intToUnits(value));
-    notifyListeners();
-  }
-
   void updateLimitCashNeeded(bool limitCashNeeded) {
     _limitCashNeeded = limitCashNeeded;
     int numberOfStepsAboveTemp =
@@ -284,7 +367,7 @@ class CreateLadderProvider extends ChangeNotifier {
       if (cashLeft > cashNeeded) {
         while (true) {
           print(
-              "number of steps above in while loop when the cashLeft>cashNeeded $numberOfStepsAboveTemp");
+              "cashLeft>cashNeeded\nnumber of steps above in while loop when the cashLeft>cashNeeded $numberOfStepsAboveTemp");
           numberOfStepsAboveTemp++;
 
           updateNumberOfStepsAbove(numberOfStepsAboveTemp.toString(), 0);
@@ -300,10 +383,9 @@ class CreateLadderProvider extends ChangeNotifier {
           _calculateCashNeeded(numberOfStepsAboveTemp);
 
           if (cashNeeded > cashLeft) {
-            print(
-                "number of steps above in while loop when the cashNeeded>cashLeft $numberOfStepsAboveTemp");
             numberOfStepsAboveTemp--;
-
+            print(
+                "cashLeft>cashNeeded\nnow finally we have made it $numberOfStepsAboveTemp");
             updateNumberOfStepsAbove(numberOfStepsAboveTemp.toString(), 0);
 
             double defBuySellQtyInitialBuyQty = (double.tryParse(
@@ -330,7 +412,7 @@ class CreateLadderProvider extends ChangeNotifier {
       } else {
         while (true) {
           print(
-              "number of steps above in while loop when the cashNeeded>cashLeft $numberOfStepsAboveTemp");
+              "cashLeft<cashNeeded\nnumber of steps above in while loop when the cashNeeded>cashLeft $numberOfStepsAboveTemp");
           if (cashLeft >= cashNeeded) {
             _ladderCreationScreen3[index].numberOfStepsAbove!.text =
                 intToUnits(numberOfStepsAboveTemp);
@@ -365,6 +447,7 @@ class CreateLadderProvider extends ChangeNotifier {
       _calculateCashLeft(numberOfStepsAbove);
       _calculateCashNeeded(numberOfStepsAbove);
       _calculateStepSize(byUsingNumberOfStepsAbove: true);
+      _calculateInitialBuyQty(forLimitCash: true);
     }
     _calculateActualCashAllocated();
     print(
@@ -407,7 +490,14 @@ class CreateLadderProvider extends ChangeNotifier {
     _calculateCashLeft(int.tryParse(
             _ladderCreationScreen3[index].numberOfStepsAbove?.text ?? "0") ??
         0);
+
     notifyListeners();
+  }
+
+  void updateInitialBuyQuantityEvenly() {
+    _calculateInitialBuyQty(forLimitCash: true);
+    _calculateActualCashAllocated();
+    _limitCashNeeded = false;
   }
 
   void updateNumberOfStepsAbove(
@@ -523,141 +613,6 @@ class CreateLadderProvider extends ChangeNotifier {
       updateStepsizeWarning = "";
     }
     notifyListeners();
-  }
-
-  void _calculateInitialBuyQty({forLimitCash = false}) {
-    if (forLimitCash) {
-      double defBuySellQtyInitialBuyQty = (double.tryParse(
-              _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text) ??
-          0.0);
-      _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
-          intToUnits((defBuySellQtyInitialBuyQty * numberOfStepsAbove).floor());
-    } else {
-      if (targetPrice > 0 && targetPrice > initialBuyPrice) {
-        _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
-            intToUnits(((cashAllocated / initialBuyPrice) * (k1 / k2)).floor());
-      } else {}
-    }
-    print(
-        "calculated initialBuyQty ${_ladderCreationScreen2[index].clpInitialBuyQuantity!.text}");
-  }
-
-  void resetIbqToEstInitialBuyCashQty() {
-    if (initialBuyQtyWarning.length > 0) {
-      _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
-          intToUnits(((cashAllocated / initialBuyPrice) * (k1 / k2)).floor());
-      _calculateActualInitialBuyCash();
-      updateInitialBuyQtyWarning = "";
-      notifyListeners();
-    }
-  }
-
-  void _calculateTargetPrice() {
-    if (targetPriceMultiplier < 1.2) {
-      updateTargetPriceWarning =
-          "*Target price can't be smaller than 1.2 times initial buy Price";
-    } else if (targetPriceMultiplier > 50) {
-      updateTargetPriceWarning =
-          "*Target price can't be greater than 50 times the initial buy price";
-    } else {
-      updateTargetPriceWarning = "";
-    }
-
-    _ladderCreationScreen1[index].clpTargetPrice!.text = amountToInrFormatCLP(
-        targetPriceMultiplier * initialBuyPrice,
-        decimalDigit: 2);
-  }
-
-  void _calculateTargetPriceMultiplier() {
-    _ladderCreationScreen1[index].targetPriceMultiplier!.text =
-        (targetPrice / initialBuyPrice).toStringAsFixed(2);
-  }
-
-  void _calculateBuySellQty({bool defaultValCalculations = false}) {
-    double _calculatedBuySellQty = (initialBuyQty / numberOfStepsAbove);
-
-    int finalBuySellQty = 0;
-    if (ceilBuySellQty) {
-      finalBuySellQty = _calculatedBuySellQty.ceil();
-    } else {
-      finalBuySellQty = _calculatedBuySellQty.floor();
-    }
-    if (finalBuySellQty <= 0) {
-      finalBuySellQty = 1;
-    }
-    _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text =
-        intToUnits(finalBuySellQty);
-    print(
-        "calculated buySellQty ${_ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text}");
-  }
-
-  void _calculateEstInitialBuyCash() {
-    double calculatedInitialBuyCash = cashAllocated * (k1 / k2);
-
-    _ladderCreationScreen2[index].initialBuyCash!.text =
-        amountToInrFormatCLP(calculatedInitialBuyCash, decimalDigit: 2);
-    print(
-        "calculated initialBuyCash ${_ladderCreationScreen2[index].initialBuyCash!.text}");
-  }
-
-  void _calculateActualInitialBuyCash() {
-    double calculatedActualInitialBuyCash = initialBuyQty * initialBuyPrice;
-    _ladderCreationScreen2[index].actualInitialBuyCash!.text =
-        amountToInrFormatCLP(calculatedActualInitialBuyCash, decimalDigit: 2);
-    print(
-        "calculated actualInitialBuyCash ${_ladderCreationScreen2[index].actualInitialBuyCash}");
-  }
-
-  void _calculateStepSize({byUsingNumberOfStepsAbove = false}) {
-    if (byUsingNumberOfStepsAbove) {
-      print(
-          "targetPrice is $targetPrice, and NumberOfStepsAbove is $numberOfStepsAbove");
-      _ladderCreationScreen3[index].clpStepSize!.text = amountToInrFormatCLP(
-          ((targetPrice - initialBuyPrice) / numberOfStepsAbove),
-          decimalDigit: 2);
-    } else {
-      _ladderCreationScreen3[index].clpStepSize!.text = amountToInrFormatCLP(
-          ((targetPrice - initialBuyPrice) /
-              (initialBuyQty / buySellQty).floor()),
-          decimalDigit: 2);
-    }
-    print(
-        "calculated stepSize ${_ladderCreationScreen3[index].clpStepSize!.text}");
-    _calculateNumberOfStepsBelow();
-  }
-
-  void _calculateNumberOfStepsBelow() {
-    int numberOfStepsBelowTemp = (initialBuyPrice / stepSize).floor();
-    _ladderCreationScreen3[index].numberOfStepsBelow = numberOfStepsBelowTemp;
-    print(
-        "calculated numberOfStepsBelow ${_ladderCreationScreen3[index].numberOfStepsBelow}");
-  }
-
-  void _calculateCashNeeded(int numberOfStepsAboveTemp) {
-    _calculateBuySellQty();
-    _ladderCreationScreen3[index].cashNeeded =
-        (buySellQty * numberOfStepsAboveTemp * (initialBuyPrice / 2));
-    print("calculated cashNeeded ${_ladderCreationScreen3[index].cashNeeded}");
-  }
-
-  void _calculateCashLeft(int numberOfStepsAboveTemp) {
-    _ladderCreationScreen3[index].cashLeft = (cashAllocated -
-        ((buySellQty * numberOfStepsAboveTemp) * initialBuyPrice));
-    print("calculated cashLeft ${_ladderCreationScreen3[index].cashLeft}");
-  }
-
-  void _calculateNumberOfStepsAbove() {
-    _ladderCreationScreen3[index].numberOfStepsAbove = TextEditingController(
-        text: intToUnits((initialBuyQty / buySellQty).round()));
-    print(
-        "calculated numberOfStepsAbove ${_ladderCreationScreen3[index].numberOfStepsAbove}");
-  }
-
-  void _calculateActualCashAllocated() {
-    _ladderCreationScreen3[index].actualCashAllocated =
-        ((buySellQty * numberOfStepsAbove * initialBuyPrice) + cashNeeded);
-    print(
-        "calculated actualCashAllocated ${_ladderCreationScreen3[index].actualCashAllocated}");
   }
 
   void updateNumberOfStepAboveToInitial() {
@@ -792,81 +747,134 @@ class CreateLadderProvider extends ChangeNotifier {
     }
   }
 
-  double get k {
-    if (_index >= 0 &&
-        _ladderCreationScreen1.isNotEmpty &&
-        targetPrice > 0 &&
-        initialBuyPrice > 0) {
-      return targetPrice / initialBuyPrice;
+  void _calculateInitialBuyQty({forLimitCash = false}) {
+    double defBuySellQtyInitialBuyQty = 0.0;
+    if (forLimitCash) {
+      defBuySellQtyInitialBuyQty = (double.tryParse(
+              _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text) ??
+          0.0);
+      _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
+          intToUnits((defBuySellQtyInitialBuyQty * numberOfStepsAbove).floor());
+    } else {
+      if (targetPrice > 0 && targetPrice > initialBuyPrice) {
+        _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
+            intToUnits(((cashAllocated / initialBuyPrice) * (k1 / k2)).floor());
+      } else {}
     }
-    return 0;
+    print(
+        "virtual ${defBuySellQtyInitialBuyQty} and $numberOfStepsAbove calculated initialBuyQty ${_ladderCreationScreen2[index].clpInitialBuyQuantity!.text}");
   }
 
-  double get k1 {
-    if (k > 0 && _ladderCreationScreen1.isNotEmpty) {
-      return (2 * k - 2);
+  void _calculateTargetPrice() {
+    if (targetPriceMultiplier < 1.2) {
+      updateTargetPriceWarning =
+          "*Target price can't be smaller than 1.2 times initial buy Price";
+    } else if (targetPriceMultiplier > 50) {
+      updateTargetPriceWarning =
+          "*Target price can't be greater than 50 times the initial buy price";
+    } else {
+      updateTargetPriceWarning = "";
     }
-    return 0;
+
+    _ladderCreationScreen1[index].clpTargetPrice!.text = amountToInrFormatCLP(
+        targetPriceMultiplier * initialBuyPrice,
+        decimalDigit: 2);
   }
 
-  double get k2 {
-    if (k > 0 && _ladderCreationScreen1.isNotEmpty) {
-      return (2 * k - 1);
+  void _calculateTargetPriceMultiplier() {
+    _ladderCreationScreen1[index].targetPriceMultiplier!.text =
+        (targetPrice / initialBuyPrice).toStringAsFixed(2);
+  }
+
+  void _calculateBuySellQty({bool defaultValCalculations = false}) {
+    int divisor = defaultValCalculations ? 40 : numberOfStepsAbove;
+
+    double calculatedBuySellQty = initialBuyQty / divisor;
+
+    int finalBuySellQty = ceilBuySellQty
+        ? calculatedBuySellQty.ceil()
+        : calculatedBuySellQty.floor();
+
+    if (finalBuySellQty <= 0) {
+      finalBuySellQty = 1;
     }
-    return 0;
+
+    _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text =
+        intToUnits(finalBuySellQty);
+
+    print("Calculated buySellQty for initialBuyQty: $initialBuyQty, "
+        "divisor: $divisor, "
+        "finalBuySellQty: $finalBuySellQty, "
+        "clpDefaultBuySellQuantity: ${_ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text}");
   }
 
-  String _targetPriceWarning = "";
-  String _minimumPriceWarning = "";
-  String _stepSizeWarning = "";
-  String _cashAllocatedWarning = "";
-  String _initialBuyQtyWarning = "";
-  String _buySellQtyWarning = "";
-  String _numberOfStepsAboveWarning = "";
-  String _initialBuyCashWarning = "";
+  void _calculateEstInitialBuyCash() {
+    double calculatedInitialBuyCash = cashAllocated * (k1 / k2);
 
-  String get targetPriceWarning => _targetPriceWarning;
-  String get minimumPriceWarning => _minimumPriceWarning;
-  String get stepSizeWarning => _stepSizeWarning;
-  String get cashAllocatedWarning => _cashAllocatedWarning;
-  String get initialBuyQtyWarning => _initialBuyQtyWarning;
-  String get buySellQtyWarning => _buySellQtyWarning;
-  String get numberOfStepsAboveWarning => _numberOfStepsAboveWarning;
-  String get initialBuyCashWarning => _initialBuyCashWarning;
-
-  set updateTargetPriceWarning(String warningMessage) {
-    _targetPriceWarning = warningMessage;
-    notifyListeners();
+    _ladderCreationScreen2[index].initialBuyCash!.text =
+        amountToInrFormatCLP(calculatedInitialBuyCash, decimalDigit: 2);
+    print(
+        "calculated initialBuyCash ${_ladderCreationScreen2[index].initialBuyCash!.text}");
   }
 
-  set updateStepsizeWarning(String warningMessage) {
-    _stepSizeWarning = warningMessage;
-    notifyListeners();
+  void _calculateActualInitialBuyCash() {
+    double calculatedActualInitialBuyCash = initialBuyQty * initialBuyPrice;
+    _ladderCreationScreen2[index].actualInitialBuyCash!.text =
+        amountToInrFormatCLP(calculatedActualInitialBuyCash, decimalDigit: 2);
+    print(
+        "calculated actualInitialBuyCash ${_ladderCreationScreen2[index].actualInitialBuyCash}");
   }
 
-  set numberOfStepsAboveWarning(String warningMessage) {
-    _numberOfStepsAboveWarning = warningMessage;
-    notifyListeners();
+  void _calculateStepSize({byUsingNumberOfStepsAbove = false}) {
+    if (byUsingNumberOfStepsAbove) {
+      print(
+          "targetPrice is $targetPrice, and NumberOfStepsAbove is $numberOfStepsAbove");
+      _ladderCreationScreen3[index].clpStepSize!.text = amountToInrFormatCLP(
+          ((targetPrice - initialBuyPrice) / numberOfStepsAbove),
+          decimalDigit: 2);
+    } else {
+      _ladderCreationScreen3[index].clpStepSize!.text = amountToInrFormatCLP(
+          ((targetPrice - initialBuyPrice) /
+              (initialBuyQty / buySellQty).floor()),
+          decimalDigit: 2);
+    }
+    print(
+        "calculated stepSize ${_ladderCreationScreen3[index].clpStepSize!.text}");
+    _calculateNumberOfStepsBelow();
   }
 
-  set updateCashAllocatedWarning(String warningMessage) {
-    _cashAllocatedWarning = warningMessage;
-    notifyListeners();
+  void _calculateNumberOfStepsBelow() {
+    int numberOfStepsBelowTemp = (initialBuyPrice / stepSize).floor();
+    _ladderCreationScreen3[index].numberOfStepsBelow = numberOfStepsBelowTemp;
+    print(
+        " calculated numberOfStepsBelow $initialBuyPrice and $targetPrice and $initialBuyPrice and $numberOfStepsAbove and ${_ladderCreationScreen3[index].numberOfStepsBelow}");
   }
 
-  set updateInitialBuyQtyWarning(String warningMessage) {
-    _initialBuyQtyWarning = warningMessage;
-    notifyListeners();
+  void _calculateCashNeeded(int numberOfStepsAboveTemp) {
+    _calculateBuySellQty();
+    _ladderCreationScreen3[index].cashNeeded =
+        (buySellQty * numberOfStepsAboveTemp * (initialBuyPrice / 2));
+    print("calculated cashNeeded ${_ladderCreationScreen3[index].cashNeeded}");
   }
 
-  set updateBuySellQtyWarning(String warningMessage) {
-    _buySellQtyWarning = warningMessage;
-    notifyListeners();
+  void _calculateCashLeft(int numberOfStepsAboveTemp) {
+    _ladderCreationScreen3[index].cashLeft = (cashAllocated -
+        ((buySellQty * numberOfStepsAboveTemp) * initialBuyPrice));
+    print("calculated cashLeft ${_ladderCreationScreen3[index].cashLeft}");
   }
 
-  set updateMinimumPriceWarning(String warningMessage) {
-    _minimumPriceWarning = warningMessage;
-    notifyListeners();
+  void _calculateNumberOfStepsAbove() {
+    _ladderCreationScreen3[index].numberOfStepsAbove = TextEditingController(
+        text: intToUnits((initialBuyQty / buySellQty).round()));
+    print(
+        "calculated numberOfStepsAbove ${initialBuyQty} and ${buySellQty} and ${_ladderCreationScreen3[index].numberOfStepsAbove!.text}");
+  }
+
+  void _calculateActualCashAllocated() {
+    _ladderCreationScreen3[index].actualCashAllocated =
+        ((buySellQty * numberOfStepsAbove * initialBuyPrice) + cashNeeded);
+    print(
+        "calculated actualCashAllocated ${_ladderCreationScreen3[index].actualCashAllocated}");
   }
 
   void addListOfStocksAndLadders(
@@ -890,6 +898,16 @@ class CreateLadderProvider extends ChangeNotifier {
     _ladderCreationScreen2.removeAt(index);
     _ladderCreationScreen3.removeAt(index);
     notifyListeners();
+  }
+
+  void resetIbqToEstInitialBuyCashQty() {
+    if (initialBuyQtyWarning.length > 0) {
+      _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
+          intToUnits(((cashAllocated / initialBuyPrice) * (k1 / k2)).floor());
+      _calculateActualInitialBuyCash();
+      updateInitialBuyQtyWarning = "";
+      notifyListeners();
+    }
   }
 
   void clearAllStockAndLadders() {
@@ -930,9 +948,15 @@ class CreateLadderProvider extends ChangeNotifier {
     try {
       LadderCreationTickerResponse? value =
           await RestApiService().fetchLadderCreationTickers();
-      _unAllocatedCashLeftForTrading =
+      _accountCashForNewLadders =
           double.tryParse(value.data?.accountCashForNewLadders ?? "0.0") ?? 0.0;
-      print("here is your value at $_unAllocatedCashLeftForTrading");
+      _accountUnallocatedCash =
+          double.tryParse(value.data?.accountUnallocatedCash ?? "0.0") ?? 0.0;
+      _accountExtraCashLeft =
+          double.tryParse(value.data?.accountExtraCashLeft ?? "0.0") ?? 0.0;
+      _accountExtraCashGenerated =
+          double.tryParse(value.data?.accountExtraCashGenerated ?? "0.0") ??
+              0.0;
       if (value.data!.ladderCreationTickerList != null &&
           value.data!.ladderCreationTickerList!.isNotEmpty) {
         cashAllocatedControllerList.clear();
@@ -1003,10 +1027,10 @@ class CreateLadderProvider extends ChangeNotifier {
                 ladMinimumPrice: ladderData.ladMinimumPrice,
                 ladExtraCashGenerated: ladderData.ladExtraCashGenerated,
                 ladExtraCashLeft: ladderData.ladExtraCashLeft,
-                ladInitailBuyQuantity: ladderData.ladInitailBuyQuantity,
+                ladInitialBuyQuantity: ladderData.ladInitialBuyQuantity,
                 ladDefaultBuySellQuantity: ladderData.ladDefaultBuySellQuantity,
                 ladTargetPrice: ladderData.ladTargetPrice,
-                ladInitailBuyPrice: ladderData.ladInitailBuyPrice,
+                ladInitialBuyPrice: ladderData.ladInitialBuyPrice,
                 ladDefinitionId: ladderData.ladDefinitionId,
                 ladNumOfStepsAbove: ladderData.ladNumOfStepsAbove,
               );

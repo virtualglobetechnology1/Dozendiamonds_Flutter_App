@@ -6,6 +6,7 @@ import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_valu
 import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
@@ -91,7 +92,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
               );
             },
             decoration: allocatedAmountFieldDecoration(
-                Icon(Icons.currency_rupee_sharp,
+                CurrencyIcon(
                     size: 18,
                     color: _themeProvider!.defaultTheme
                         ? Colors.black
@@ -233,7 +234,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
             decoration: BoxDecoration(
                 color: Colors.grey, borderRadius: BorderRadius.circular(5)),
             child: Text(
-              "₹ ${_stateProvider!.minimumPrice}",
+              "${CurrencyConstants().currency} ${_stateProvider!.minimumPrice}",
               style: TextStyle(
                   fontSize: 16,
                   color: Colors.black,
@@ -268,7 +269,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
             decoration: BoxDecoration(
                 color: Colors.grey, borderRadius: BorderRadius.circular(5)),
             child: Text(
-              "₹ ${_stateProvider!.initialBuyPrice}",
+              "${CurrencyConstants().currency} ${_stateProvider!.initialBuyPrice}",
               style: TextStyle(
                   fontSize: 16,
                   color: Colors.black,

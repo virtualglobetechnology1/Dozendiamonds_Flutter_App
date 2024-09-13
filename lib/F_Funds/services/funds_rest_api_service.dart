@@ -12,7 +12,6 @@ import 'package:dozen_diamond/global/constants/api_constants.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../models/add_funds_to_user_account_request.dart';
 import '../models/add_funds_to_user_account_response.dart';
-import '../models/total_cash_available_response.dart';
 
 class FundsRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -116,5 +115,6 @@ class FundsRestApiService {
       print(
           "Error in the getAccountCashDetails function in the funds rest api service $err");
     }
+    return null;
   }
 }

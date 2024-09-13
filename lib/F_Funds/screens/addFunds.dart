@@ -5,6 +5,7 @@ import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/authentication/services/authentication_rest_api_service.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -332,8 +333,7 @@ class _AddFundsState extends State<AddFunds> {
       ),
       prefixIcon: Padding(
         padding: EdgeInsets.all(5.0),
-        child: Icon(
-          Icons.currency_rupee_rounded,
+        child: CurrencyIcon(
           size: 20,
           color: defaultTheme ? Colors.black : Colors.white,
         ),
@@ -435,7 +435,7 @@ class _AddFundsState extends State<AddFunds> {
                                   ),
                                   Text(
                                     amountToInrFormat(double.tryParse(
-                                            _fundsProvider!.accountCashDetails
+                                            _fundsProvider.accountCashDetails
                                                     ?.data?.accountCashLeft ??
                                                 "0.0")) ??
                                         "N/A",

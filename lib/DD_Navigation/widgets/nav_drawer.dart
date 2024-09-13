@@ -18,7 +18,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../global/functions/helper.dart';
 import '../../settings/screens/settings_page.dart';
-import '../../DD_navigation/widgets/bottom_nav_bar.dart';
 
 class NavigationDrawerWidget extends StatefulWidget {
   final Function? updateIndex;

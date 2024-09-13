@@ -2,8 +2,6 @@ import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 
-import '../../ZL_Register/stateManagement/register_common_screen_provider.dart';
-import '../../ZL_Register/widgets/register_common_screen.dart';
 import '../../login/constants/loginStyleConstants.dart';
 
 class SignUpButton extends StatelessWidget {

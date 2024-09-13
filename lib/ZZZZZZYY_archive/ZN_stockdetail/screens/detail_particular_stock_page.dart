@@ -74,7 +74,7 @@ class _ParticularStockDetailPageState extends State<ParticularStockDetailPage> {
             ),
             details("Trademark", "HDFC BANK Trademark of HDFC BANK LTD"),
             details("Shares owned", "15.0"),
-            details("Market Value", "₹1,373.92"),
+            details("Market Value", "\$1,373.92"),
             details("CEO", "Sashidhar Jagdishan"),
             details("Founded", "August 1994, Mumbai"),
             details("Employees", "1,41,579 (2022)"),

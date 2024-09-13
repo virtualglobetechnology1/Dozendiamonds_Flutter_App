@@ -24,15 +24,13 @@ class CurrentStepSize {
   double currentStepSize = 5.0;
 }
 
-// const _currentStockPrice = 190.00;
-
 bool _isVisible = true;
 
 var noOfSharesBoughtAndSoldAtEveryStep = 2.0;
 
 class ReviewLadderDialog extends StatefulWidget {
   final int? tickerId;
-  final double tE;
+  final double initialyProvidedTargetPrice;
   final String? stockName;
   final String? initialPurchasePrice;
   final String currentStockPrice;
@@ -55,7 +53,7 @@ class ReviewLadderDialog extends StatefulWidget {
 
   ReviewLadderDialog({
     Key? key,
-    required this.tE,
+    required this.initialyProvidedTargetPrice,
     this.numberOfStepsAbove,
     this.numberOfStepsBelow,
     this.initialPurchasePrice,
@@ -140,7 +138,8 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
   }
 
   void assignInitialValuesToVariables() {
-    targetPriceEditingController.text = widget.tE.toString();
+    targetPriceEditingController.text =
+        widget.initialyProvidedTargetPrice.toString();
 
     initialPurchasePriceController.text =
         widget.initialPurchasePrice ?? widget.currentStockPrice;
@@ -155,7 +154,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     minimumPriceEditingContoller.text = minimumPrice.toStringAsFixed(0);
 
     _firstPurchasePrice = widget.initialPurchasePrice != null ? iPP : cP;
-    final targetPrice = widget.tE ?? 0.0;
+    final targetPrice = widget.initialyProvidedTargetPrice ?? 0.0;
     k = targetPrice / _firstPurchasePrice;
     _initialBuyQty = ((widget.allocatedCash / _firstPurchasePrice) *
             ((2 * k - 2) / (2 * k - 1)))
@@ -573,7 +572,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       Fluttertoast.showToast(msg: res!.msg!);
       widget.updateLadderList!();
     } on HttpApiException catch (err) {
-      print(err);
+      print("error in the updateLadder $err");
     }
   }
 
@@ -584,18 +583,13 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           ladTickerId: widget.tickerId,
           ladDefaultBuySellQuantity: widget.setDefaultBuySellQty,
           ladInitialBuyQuantity: widget.initialBuyQty,
-
           ladInitialBuyPrice:
               double.tryParse(widget.initialPurchasePrice ?? "0.0"),
           ladMinimumPrice: 0,
-          ladTargetPrice: (widget.tE),
-
+          ladTargetPrice: double.tryParse(
+              (targetPriceEditingController.text).replaceAll(",", "")),
           ladCashAllocated: (widget.allocatedCash),
           ladCashNeeded: (widget.cashNeeded ?? 0.0),
-          // need to find the cash left using the values from the funds page
-
-          // figuring out from where ladder/ stock sym id will be fetched
-
           ladNumOfStepsAbove: widget.numberOfStepsAbove,
           ladNumOfStepsBelow: widget.numberOfStepsBelow,
         ),
@@ -604,7 +598,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
 
       Fluttertoast.showToast(msg: res!.message!);
     } on HttpApiException catch (err) {
-      print(err);
+      print("error in the createLadder function $err");
     }
   }
 
@@ -1168,31 +1162,40 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
   }
 
   Widget ladderTitleWidget() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
+    return Column(
       children: [
-        IconButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            icon: Icon(
-              Icons.arrow_back,
-              color: Colors.white,
-            )),
-        Text(
-          "Simulation / Review Ladder",
-          style: TextStyle(
-            color: Colors.white,
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            IconButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                icon: Icon(
+                  Icons.arrow_back,
+                  color: Colors.white,
+                )),
+            Text(
+              "Simulation / Review Ladder",
+              style: TextStyle(
+                color: Colors.white,
+              ),
+            ),
+          ],
         ),
+        stockNameTitle(),
+        stockPriceGraphicalViewToggleBtn(),
+        rowElements("Stocks\nHeld", "Stocks\nBought/Sold", "Stock\nPrice"),
+        // SizedBox(height: 10),
+        historicalDataAvailabilityWarning(),
       ],
     );
   }
 
   Widget stockNameTitle() {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
+        SizedBox(width: 20),
         Text(
           widget.stockName!,
           textAlign: TextAlign.center,
@@ -1211,12 +1214,17 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Flexible(
-          child: Text(
-            "Price: ${numToComma(double.tryParse(widget.currentStockPrice))}",
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 15,
+          child: Container(
+            alignment: Alignment.centerLeft,
+            margin: EdgeInsets.only(left: 22),
+            height: 40,
+            child: Text(
+              "Price: ${numToComma(double.tryParse(widget.currentStockPrice))}",
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 15,
+              ),
             ),
           ),
         ),
@@ -1227,41 +1235,50 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                 width: 15,
               )
             : !_symbolDataAvailable
-                ? SizedBox()
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Text(
-                        graphicalModeEnable ? "Tabular View" : "Graphical View",
-                        textAlign: TextAlign.end,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w400,
-                          fontSize: 14,
-                        ),
-                      ),
-                      Switch(
-                        inactiveTrackColor: Colors.grey,
-                        inactiveThumbColor: Colors.white,
-                        activeColor: const Color(0xFF0099CC),
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        value: graphicalModeEnable,
-                        onChanged: (value) {
-                          if (_ladderLinesValueAboveCP.isNotEmpty ||
-                              _ladderLinesValueBelowCP.isNotEmpty) {
-                            setState(() {
-                              graphicalModeEnable = value;
-                              Future.delayed(const Duration(milliseconds: 100))
-                                  .then((value) => setState(() {}));
-                            });
-                          } else {
-                            Fluttertoast.showToast(
-                                msg: "Please update ladder!");
-                          }
-                        },
-                      ),
-                    ],
+                ? SizedBox(
+                    height: 40,
                   )
+                : Container(
+                    margin: EdgeInsets.only(right: 20),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Text(
+                          graphicalModeEnable
+                              ? "Tabular View"
+                              : "Graphical View",
+                          textAlign: TextAlign.end,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
+                          ),
+                        ),
+                        Switch(
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
+                          materialTapTargetSize:
+                              MaterialTapTargetSize.shrinkWrap,
+                          value: graphicalModeEnable,
+                          onChanged: (value) {
+                            if (_ladderLinesValueAboveCP.isNotEmpty ||
+                                _ladderLinesValueBelowCP.isNotEmpty) {
+                              setState(() {
+                                graphicalModeEnable = value;
+                                Future.delayed(
+                                        const Duration(milliseconds: 100))
+                                    .then((value) => setState(() {}));
+                              });
+                            } else {
+                              Fluttertoast.showToast(
+                                  msg: "Please update ladder!");
+                            }
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
       ],
     );
   }
@@ -1277,11 +1294,10 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           child: LineChartSample4(
             ladderLineValuesAboveCp: _ladderLinesValueAboveCP,
             ladderLineValuesBelowCp: _ladderLinesValueBelowCP,
-            currentStepSize: _currentStepSize.currentStepSize,
             stockName: widget.stockName!,
             firstPurchasePrice: _firstPurchasePrice,
             currentStockPrice: double.tryParse(widget.currentStockPrice) ?? 0.0,
-            stepSize: widget.stepSize ?? 0.0,
+            stepSize: _stepSize,
             defaultBuySellQty: defaultBuySellQty,
             initialBuyQty: _initialBuyQty,
           ),
@@ -1298,7 +1314,9 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         currentStepSize: _currentStepSize.currentStepSize,
         currentStockPrice: double.tryParse(widget.currentStockPrice) ?? 0.0,
         noOfSteps: noOfSharesBoughtAndSoldAtEveryStep,
-        targetPrice: widget.tE ?? 0.0,
+        targetPrice: double.tryParse(
+                (targetPriceEditingController.text).replaceAll(",", "")) ??
+            0.0,
         initialBuyQty: _initialBuyQty,
         buySellQty: defaultBuySellQty,
         firstPurchasePrice: _firstPurchasePrice,
@@ -1433,6 +1451,69 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     // ];
   }
 
+  Widget rowElements(String text1, String text2, String text3,
+      {bool currentPriceCell = false, Key? key, bool formatToComma = false}) {
+    return IntrinsicHeight(
+      key: key,
+      child: Row(children: [
+        SizedBox(
+          width: 23,
+        ),
+        Flexible(
+          child: Container(
+            height: double.infinity,
+            width: double.infinity,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: Colors.transparent,
+              border: Border.all(color: Colors.white, width: 0.5),
+            ),
+            child: Text(
+              text1,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.greenAccent, fontSize: 15),
+            ),
+          ),
+        ),
+        Flexible(
+          child: Container(
+            height: double.infinity,
+            width: double.infinity,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: Colors.transparent,
+              border: Border.all(color: Colors.white, width: 0.5),
+            ),
+            child: Text(
+              text2,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.greenAccent, fontSize: 15),
+            ),
+          ),
+        ),
+        Flexible(
+          child: Container(
+            height: double.infinity,
+            width: double.infinity,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: Colors.transparent,
+              border: Border.all(color: Colors.white, width: 0.5),
+            ),
+            child: Text(
+              text3,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.greenAccent, fontSize: 15),
+            ),
+          ),
+        ),
+        SizedBox(
+          width: 33,
+        ),
+      ]),
+    );
+  }
+
   Widget marketOrderCheckBox() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1555,6 +1636,31 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     );
   }
 
+  Widget sharesBoughtSoldPerTradeWidget(BuySellProvider stateProvider) {
+    return Row(
+      children: [
+        const Expanded(
+          child: Text(
+            "Shares bought/sold per trade",
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+              fontSize: 16,
+            ),
+          ),
+        ),
+        Text(
+          "${stateProvider.sharesBoughtSoldPerTrade}",
+          style: const TextStyle(
+            color: Color(0xFF0099CC),
+            fontWeight: FontWeight.bold,
+            fontSize: 18,
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget tradesBuySellWidget(BuySellProvider stateProvider) {
     return Row(
       children: [
@@ -1569,7 +1675,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           ),
         ),
         Text(
-          "${stateProvider.buy} / ${stateProvider.sell}",
+          "${stateProvider.buyInSimulation} / ${stateProvider.sellInSimulation}",
           style: const TextStyle(
             color: Color(0xFF0099CC),
             fontWeight: FontWeight.bold,
@@ -1580,13 +1686,15 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     );
   }
 
-  Widget stocksBoughtAfterInitialPurchase() {
+  Widget stocksBoughtOrSoldAfterInitialPurchase(BuySellProvider stateProvider) {
+    bool numberOfBuyTradesHigherThanSell =
+        stateProvider.buyInSimulation > stateProvider.sellInSimulation;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Expanded(
+        Expanded(
           child: Text(
-            "Total stocks bought after Initial Purchase",
+            numberOfBuyTradesHigherThanSell ? "Stocks bought" : "Stocks sold",
             style: TextStyle(
               fontWeight: FontWeight.bold,
               color: Colors.white,
@@ -1595,7 +1703,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           ),
         ),
         Text(
-          "${intToUnits(_noOfStocksBoughtAfterFirstPurchase)}",
+          "${intToUnits(numberOfBuyTradesHigherThanSell ? stateProvider.netShareQty : (-stateProvider.netShareQty))}",
           style: const TextStyle(
             color: Color(0xFF0099CC),
             fontWeight: FontWeight.bold,
@@ -1606,12 +1714,12 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     );
   }
 
-  Widget purchaseCostWidget(BuySellProvider stateProvider) {
+  Widget tradesCashGainWidget(BuySellProvider stateProvider) {
     return Row(
       children: [
         const Expanded(
           child: Text(
-            "Purchase Cost",
+            "Trades cash gain",
             style: TextStyle(
               fontWeight: FontWeight.bold,
               color: Colors.white,
@@ -1620,11 +1728,13 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           ),
         ),
         Text(
-          stateProvider.diff.toStringAsFixed(2),
+          stateProvider.simulationTradesCashGain.toStringAsFixed(2),
           style: TextStyle(
-            color: Provider.of<BuySellProvider>(context).diff < 0
-                ? Colors.redAccent
-                : Color(0xFF0099CC),
+            color:
+                Provider.of<BuySellProvider>(context).simulationTradesCashGain <
+                        0
+                    ? Colors.redAccent
+                    : Color(0xFF0099CC),
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
@@ -1633,12 +1743,16 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     );
   }
 
-  Widget costPerNewStockWidget(BuySellProvider stateProvider) {
+  Widget averagePurchasePriceWidget(BuySellProvider stateProvider) {
+    bool numberOfBuyTradesHigherThanSell =
+        stateProvider.buyInSimulation > stateProvider.sellInSimulation;
     return Row(
       children: [
-        const Expanded(
+        Expanded(
           child: Text(
-            "Cost/Stock for new stock",
+            numberOfBuyTradesHigherThanSell
+                ? "Average buy price"
+                : "Average sell price",
             style: TextStyle(
               fontWeight: FontWeight.bold,
               color: Colors.white,
@@ -1647,11 +1761,41 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           ),
         ),
         Text(
-          (stateProvider.diff / defaultBuySellQty).toStringAsFixed(2),
+          (-stateProvider.simulationTradesCashGain / stateProvider.netShareQty)
+              .toStringAsFixed(2),
           style: TextStyle(
-            color: (stateProvider.diff / defaultBuySellQty) < 0
-                ? Colors.redAccent
-                : Color(0xFF0099CC),
+            color:
+                (stateProvider.simulationTradesCashGain / defaultBuySellQty) < 0
+                    ? Colors.redAccent
+                    : Color(0xFF0099CC),
+            fontWeight: FontWeight.bold,
+            fontSize: 18,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget extraCashWidget(BuySellProvider stateProvider) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            "Ext. cash (per tr.)",
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+              fontSize: 16,
+            ),
+          ),
+        ),
+        Text(
+          "${stateProvider.extraCashInSimulation.toStringAsFixed(2)} (${((stateProvider.extraCashInSimulation) / (stateProvider.buyInSimulation + stateProvider.sellInSimulation)).toStringAsFixed(2)})",
+          style: TextStyle(
+            color:
+                (stateProvider.simulationTradesCashGain / defaultBuySellQty) < 0
+                    ? Colors.redAccent
+                    : Color(0xFF0099CC),
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
@@ -1675,12 +1819,12 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         ),
         Text(
           (((_initialBuyQty * stateProvider.firstBuyingTrade) +
-                      stateProvider.diff) /
+                      stateProvider.simulationTradesCashGain) /
                   (_initialBuyQty + defaultBuySellQty))
               .toStringAsFixed(2),
           style: TextStyle(
             color: (((_initialBuyQty * stateProvider.firstBuyingTrade) +
-                                stateProvider.diff) /
+                                stateProvider.simulationTradesCashGain) /
                             _initialBuyQty +
                         defaultBuySellQty) <
                     0
@@ -1792,6 +1936,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
 
   List<Widget> ladderBackTestTabularView(BuySellProvider stateProvider) {
     return [
+      sharesBoughtSoldPerTradeWidget(stateProvider),
       const SizedBox(
         height: 10,
       ),
@@ -1799,19 +1944,22 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       const SizedBox(
         height: 10,
       ),
-      stocksBoughtAfterInitialPurchase(),
+      stocksBoughtOrSoldAfterInitialPurchase(stateProvider),
       const SizedBox(
         height: 10,
       ),
-      purchaseCostWidget(stateProvider),
+      tradesCashGainWidget(stateProvider),
       const SizedBox(
         height: 10,
       ),
-      costPerNewStockWidget(stateProvider),
+      averagePurchasePriceWidget(stateProvider),
       const SizedBox(
         height: 10,
       ),
-      costPerAllStocks(stateProvider),
+      extraCashWidget(stateProvider),
+      const SizedBox(
+        height: 10,
+      ),
     ];
   }
 
@@ -1832,8 +1980,10 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     return WillPopScope(
       onWillPop: () async => false,
       child: AlertDialog(
-        titlePadding: EdgeInsets.only(bottom: 3, top: 7, left: 7, right: 7),
-        contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+        titlePadding: EdgeInsets.only(top: 7, left: 7, right: 7),
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: 20,
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(7),
           side: const BorderSide(
@@ -1852,15 +2002,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               child: SingleChildScrollView(
                 controller: _dialogBoxScrollController,
                 child: Container(
-                  padding: EdgeInsets.all(10),
+                  padding: EdgeInsets.symmetric(horizontal: 10),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      stockNameTitle(),
-                      stockPriceGraphicalViewToggleBtn(),
-                      SizedBox(height: 10),
-                      historicalDataAvailabilityWarning(),
-                      const SizedBox(height: 20),
+                      // const SizedBox(height: 20),
                       if (graphicalModeEnable)
                         graphicalModeBuySellChart()
                       else

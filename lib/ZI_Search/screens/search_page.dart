@@ -67,6 +67,8 @@ class _SearchPageState extends State<SearchPage> {
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
     searchProvider = Provider.of<SearchProvider>(context, listen: true);
+    _navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: true);
     return Scaffold(
       key: _key,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,

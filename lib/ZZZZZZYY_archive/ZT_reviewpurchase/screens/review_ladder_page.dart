@@ -1,6 +1,6 @@
 // import '../../ZR_allocation/models/get_user_remaining_amount_request.dart';
 import 'package:dozen_diamond/AB_Ladder/models/review_stock_model.dart';
-import 'package:dozen_diamond/AB_Ladder/widgets/edit_recommended_dialog1.dart';
+// import 'package:dozen_diamond/AB_Ladder/widgets/edit_recommended_dialog1.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/bottom_nav_bar.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/global/functions/helper.dart';
@@ -222,7 +222,7 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
     double minimumPrice = 0.0,
     bool marketOrder = true,
   ]) {
-    // final targetPrice = double.tryParse(widget.tE.trim()) ?? 0.0;
+    // final targetPrice = double.tryParse(widget.initialyProvidedTargetPrice.trim()) ?? 0.0;
     // final targetPrice =
     // double.tryParse(targetPriceEditingController.text) ?? 0.0;
     try {
@@ -923,73 +923,74 @@ class _ReviewLadderPageState extends State<ReviewLadderPage> {
                                   // final tP = double.tryParse(enteredTp!) ?? 0.0;
                                   // if (_targetPriceHighLightCell)
 
-                                  showDialog(
-                                      context: context,
-                                      builder: (context) {
-                                        if (reviewStockList[index]
-                                            .isNewLadder!) {
-                                          return EditRecommendedDialog(
-                                            symSecurityId:
-                                                reviewStockList[index]
-                                                    .ladStockName!,
-                                            stockName: reviewStockList[index]
-                                                .ladStockName!,
-                                            tE: reviewStockList[index]
-                                                .ladTargetPrice!,
-                                            initialPurchasePrice:
-                                                reviewStockList[index]
-                                                    .ladInitialPurchasePrice,
-                                            currentStockPrice:
-                                                reviewStockList[index]
-                                                    .currentPrice!,
-                                            allocatedCash: double.parse(
-                                                reviewStockList[index]
-                                                    .ladCashInitialAllocated!),
-                                            isMarketOrder:
-                                                reviewStockList[index]
-                                                    .ladMarketOrder,
-                                            minimumPriceForUpdateLadder: 0,
-                                            // editLadder: false,
-                                            newLadder: true,
-                                          );
-                                        } else {
-                                          return EditRecommendedDialog(
-                                              symSecurityId: reviewStockList[index]
-                                                  .ladStockName!,
-                                              newLadder: false,
-                                              tE: reviewStockList[index]
-                                                  .ladTargetPrice!,
-                                              currentStockPrice:
-                                                  reviewStockList[index]
-                                                      .currentPrice!,
-                                              allocatedCash: double.parse(
-                                                  reviewStockList[index]
-                                                      .ladCashInitialAllocated!),
-                                              setDefaultBuySellQty:
-                                                  reviewStockList[index]
-                                                      .ladDefaultBuySellQuantity,
-                                              stockName: reviewStockList[index]
-                                                  .ladStockName!,
-                                              initialPurchasePrice:
-                                                  reviewStockList[index]
-                                                      .ladInitialPurchasePrice,
-                                              minimumPriceForUpdateLadder:
-                                                  double.parse(
-                                                      reviewStockList[index]
-                                                          .ladMinimumPrice!),
-                                              // editLadder: true,
-                                              updateLadderList: () {},
-                                              ladStatus: reviewStockList[index]
-                                                  .ladStatus,
-                                              ladderId:
-                                                  reviewStockList[index].ladId,
-                                              isMarketOrder: reviewStockList[index].ladMarketOrder,
-                                              ladderName: reviewStockList[index].ladLadderName);
-                                        }
-                                      }).then((value) {
-                                    // refreshReviewAllocation();
-                                    getAllSelectedStockLadderExist();
-                                  });
+                                  // showDialog(
+                                  //     context: context,
+                                  //     builder: (context) {
+                                  //       if (reviewStockList[index]
+                                  //           .isNewLadder!) {
+                                  //         // return EditRecommendedDialog(
+                                  //         //   symSecurityId:
+                                  //         //       reviewStockList[index]
+                                  //         //           .ladStockName!,
+                                  //         //   stockName: reviewStockList[index]
+                                  //         //       .ladStockName!,
+                                  //         //   initialyProvidedTargetPrice: reviewStockList[index]
+                                  //         //       .ladTargetPrice!,
+                                  //         //   initialPurchasePrice:
+                                  //         //       reviewStockList[index]
+                                  //         //           .ladInitialPurchasePrice,
+                                  //         //   currentStockPrice:
+                                  //         //       reviewStockList[index]
+                                  //         //           .currentPrice!,
+                                  //         //   allocatedCash: double.parse(
+                                  //         //       reviewStockList[index]
+                                  //         //           .ladCashInitialAllocated!),
+                                  //         //   isMarketOrder:
+                                  //         //       reviewStockList[index]
+                                  //         //           .ladMarketOrder,
+                                  //         //   minimumPriceForUpdateLadder: 0,
+                                  //         //   // editLadder: false,
+                                  //         //   newLadder: true,
+                                  //         // );
+                                  //       } else {
+
+                                  //         // return EditRecommendedDialog(
+                                  //         //     symSecurityId: reviewStockList[index]
+                                  //         //         .ladStockName!,
+                                  //         //     newLadder: false,
+                                  //         //     initialyProvidedTargetPrice: reviewStockList[index]
+                                  //         //         .ladTargetPrice!,
+                                  //         //     currentStockPrice:
+                                  //         //         reviewStockList[index]
+                                  //         //             .currentPrice!,
+                                  //         //     allocatedCash: double.parse(
+                                  //         //         reviewStockList[index]
+                                  //         //             .ladCashInitialAllocated!),
+                                  //         //     setDefaultBuySellQty:
+                                  //         //         reviewStockList[index]
+                                  //         //             .ladDefaultBuySellQuantity,
+                                  //         //     stockName: reviewStockList[index]
+                                  //         //         .ladStockName!,
+                                  //         //     initialPurchasePrice:
+                                  //         //         reviewStockList[index]
+                                  //         //             .ladInitialPurchasePrice,
+                                  //         //     minimumPriceForUpdateLadder:
+                                  //         //         double.parse(
+                                  //         //             reviewStockList[index]
+                                  //         //                 .ladMinimumPrice!),
+                                  //         //     // editLadder: true,
+                                  //         //     updateLadderList: () {},
+                                  //         //     ladStatus: reviewStockList[index]
+                                  //         //         .ladStatus,
+                                  //         //     ladderId:
+                                  //         //         reviewStockList[index].ladId,
+                                  //         //     isMarketOrder: reviewStockList[index].ladMarketOrder,
+                                  //         //     ladderName: reviewStockList[index].ladLadderName);
+                                  //       }
+                                  //     }).then((value) {
+                                  //   // refreshReviewAllocation();
+                                  //   getAllSelectedStockLadderExist();
+                                  // });
                                 },
                                 child: Container(
                                   alignment: Alignment.centerRight,

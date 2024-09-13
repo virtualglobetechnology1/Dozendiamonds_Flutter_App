@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/services.dart';
 
@@ -39,7 +40,9 @@ String? amountToInrFormat(double? amount) {
   if (amount == null) {
     return null;
   }
-  return NumberFormat.currency(locale: 'en_IN', symbol: "₹").format(amount);
+  return CurrencyConstants().currency == '₹'
+      ? NumberFormat.currency(locale: 'en_IN', symbol: "₹").format(amount)
+      : NumberFormat.currency(locale: 'en_USD', symbol: "\$").format(amount);
 }
 
 String amountToInrFormatCLP(double amount,

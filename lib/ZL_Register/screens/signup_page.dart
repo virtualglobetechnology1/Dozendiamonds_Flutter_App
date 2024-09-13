@@ -4,7 +4,6 @@ import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart'
 import '../../global/constants/custom_colors_light.dart';
 import '../../global/functions/helper.dart';
 
-import '../../login/screens/login_page.dart';
 import '../../ZL_register/widgets/custom_drop_down.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -15,7 +14,6 @@ import '../../navigateAuthentication/stateManagement/navigate_authentication_pro
 import '../constants/countryCodeFlags.dart';
 import '../models/get_resgistered_user_request.dart';
 import '../services/signup_rest_api_service.dart';
-import '../stateManagement/register_common_screen_provider.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({Key? key}) : super(key: key);

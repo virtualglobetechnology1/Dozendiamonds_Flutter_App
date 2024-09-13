@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 
 class SectorWiseStockListModel {
   final String stockName;

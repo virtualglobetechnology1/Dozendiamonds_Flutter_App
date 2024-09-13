@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
-import 'package:dozen_diamond/ZL_Register/stateManagement/register_common_screen_provider.dart';
 import 'dart:io';
 
 import '../screens/login_page.dart';

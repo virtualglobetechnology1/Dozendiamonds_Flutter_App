@@ -8,7 +8,6 @@ import 'package:http/http.dart' as http;
 
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
-import '../models/get_account_details_response.dart';
 
 class AccountInfoBarRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
