@@ -172,11 +172,11 @@ class _StockLadder1State extends State<StockLadder1> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.only(right: 10.0),
-          child: rowElements(
-              "Stocks\nHeld", "Stocks\nBought/Sold", "Stock\nPrice"),
-        ),
+        // Padding(
+        //   padding: const EdgeInsets.only(right: 10.0),
+        //   child: rowElements(
+        //       "Stocks\nHeld", "Stocks\nBought/Sold", "Stock\nPrice"),
+        // ),
         LimitedBox(
           maxHeight: MediaQuery.of(context).size.height * 0.25,
           child: RawScrollbar(
