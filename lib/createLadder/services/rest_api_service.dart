@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'package:dozen_diamond/ZB_accountInfoBar/models/get_account_details_response.dart';
+import 'package:dozen_diamond/createLadder/constants/dummy_user_stock_and_ladder_data.dart';
 import 'package:dozen_diamond/createLadder/constants/message_constant.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
 import 'package:dozen_diamond/createLadder/models/reset_creation_stock_list.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
@@ -217,11 +219,21 @@ class RestApiService {
       if (httpStatusChecker(response)) {
         return result;
       } else {
-        throw HttpApiException(errorCode: 404);
+        if (kDebugMode) {
+          return DummyUserStockAndLadderData().getDummyUserStockAndLadder();
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
+
+        // throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
       print("Error in the fetchLadderCreationTickers function $e");
-      throw e;
+      if (kDebugMode) {
+        return DummyUserStockAndLadderData().getDummyUserStockAndLadder();
+      } else {
+        throw e;
+      }
     }
   }
 }

@@ -1,6 +1,8 @@
 import 'dart:convert';
+import 'package:dozen_diamond/AB_Ladder/constants/ladder_rest_api_service_dummy_data.dart';
 import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_request.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../global/constants/app_modules.dart';
@@ -15,7 +17,7 @@ import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import '../models/get_position_by_id_response.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
 import '../models/toggle_laddder_activation_status_response.dart';
-import '../models/stock_historical_data_response.dart';
+import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_response.dart';
 import '../models/update_ladder_request.dart';
 import '../models/update_ladder_response.dart';
 import '../models/user_ladder_download_csv_response.dart';
@@ -100,7 +102,7 @@ class LadderRestApiService {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      throw e;
+      print("error in the createLadder rest api $e");
     }
   }
 
@@ -166,10 +168,18 @@ class LadderRestApiService {
       if (httpStatusChecker(response)) {
         return GetLadderResponse().fromJson(jsonDecode(response.body));
       } else {
-        throw HttpApiException(errorCode: 404);
+        if (kDebugMode) {
+          return LadderRestApiServiceDummyData().getLadderDummyData();
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
       }
     } catch (e) {
-      throw e;
+      if (kDebugMode) {
+        return LadderRestApiServiceDummyData().getLadderDummyData();
+      } else {
+        throw e;
+      }
     }
   }
 
@@ -213,10 +223,22 @@ class LadderRestApiService {
         return StockHistoricalDataResponse()
             .fromJson(jsonDecode(response.body));
       } else {
-        throw HttpApiException(errorCode: 404);
+        if (kDebugMode) {
+          return LadderRestApiServiceDummyData()
+              .loadLadderRestApiServiceDummyData(
+                  stockName: stockData.symbolName!);
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
       }
     } catch (e) {
-      throw e;
+      if (kDebugMode) {
+        return LadderRestApiServiceDummyData()
+            .loadLadderRestApiServiceDummyData(
+                stockName: stockData.symbolName!);
+      } else {
+        throw e;
+      }
     }
   }
 }
