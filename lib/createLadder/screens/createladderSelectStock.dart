@@ -9,6 +9,7 @@ import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 
@@ -117,6 +118,15 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       callInitialApi();
     }).catchError((err) {
       print(err);
+      if (kDebugMode) {
+        print(userClipID);
+
+        stateProvider!.ladderCreationScreen1.removeWhere((value) {
+          return (value.clpStockId == userClipID);
+        });
+
+        stateProvider!.notifyListeners();
+      }
     });
   }
 
@@ -327,7 +337,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
                     // Check if the sum exceeds the limit
                     if (sum >
-                        (stateProvider?.unAllocatedCashLeftForTrading ?? 0.0)) {
+                        (stateProvider?.accountCashForNewLadders ?? 0.0)) {
                       stateProvider!.isLimitExceeding = true;
                     } else {
                       stateProvider!.isLimitExceeding = false;
@@ -545,9 +555,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           child: Container(
               alignment: Alignment.centerRight,
               margin: EdgeInsets.only(right: 15),
-              child: Text(amountToInrFormat(
-                      stateProvider!.unAllocatedCashLeftForTrading) ??
-                  "N/A")),
+              child: Text(
+                  amountToInrFormat(stateProvider!.accountUnallocatedCash) ??
+                      "N/A")),
         ),
       ],
     );
@@ -567,13 +577,14 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 alignment: Alignment.centerRight,
                 margin: EdgeInsets.only(right: 15),
                 child: Text(
-                    "${amountToInrFormat(_fundsProvider!.portfolioCashDetails.extraCashLeft ?? 0.0)}/${amountToInrFormat(_fundsProvider!.portfolioCashDetails.extraCashLeft ?? 0.0)}"))),
+                    "${amountToInrFormat(stateProvider?.accountExtraCashGenerated ?? 0.0)}/${amountToInrFormat(stateProvider?.accountExtraCashLeft ?? 0.0)}"))),
       ],
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    stateProvider = Provider.of<CreateLadderProvider>(context, listen: true);
     return WillPopScope(
       onWillPop: () async {
         _navigationProvider.selectedIndex =
