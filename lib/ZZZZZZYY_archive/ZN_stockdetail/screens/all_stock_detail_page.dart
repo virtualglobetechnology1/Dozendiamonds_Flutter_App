@@ -583,7 +583,7 @@ class _AllStockDetailPageState extends State<AllStockDetailPage> {
                   width: 3,
                 ),
                 Text(
-                  '${CurrencyConstants().currency}19,855.02',
+                  '\$19,855.02',
                   style: TextStyle(
                       color: Color.fromRGBO(0, 255, 0, 1), fontSize: 20),
                 ),
@@ -945,7 +945,7 @@ class LineChartSample2 extends StatelessWidget {
           getTooltipItems: (touchedSpots) {
             return touchedSpots.map((touchedSpot) {
               return LineTooltipItem(
-                '${CurrencyConstants().currency}${touchedSpot.y.round()}.00',
+                '\$ ${touchedSpot.y.round()}.00',
                 const TextStyle(color: Colors.white, fontSize: 12.0),
               );
             }).toList();
