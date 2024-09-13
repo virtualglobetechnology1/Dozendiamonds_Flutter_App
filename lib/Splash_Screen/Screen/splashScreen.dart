@@ -5,6 +5,7 @@ import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/constants/backup_version.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/socket_manager.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
@@ -105,6 +106,10 @@ class _SplashScreenState extends State<SplashScreen> {
                     children: [
           Image.asset('lib/global/assets/logos/dozendiamond_logo.jpeg',
               height: 100, width: 100),
+          SizedBox(
+            height: 20,
+          ),
+          Text(BackupVersion().backupVersion),
           // Text("", style: TextStyle(color: Colors.white)),
         ]))));
   }
