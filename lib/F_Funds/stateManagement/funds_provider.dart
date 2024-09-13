@@ -1,13 +1,9 @@
 import 'package:dozen_diamond/F_Funds/models/account_cash_details_response.dart';
 import 'package:dozen_diamond/F_Funds/models/account_detail_response.dart';
-import 'package:dozen_diamond/F_Funds/models/get_ladders_funds_info_response.dart';
-import 'package:dozen_diamond/F_Funds/models/get_user_account_details_respone_addFunds.dart';
 import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';
 import 'package:dozen_diamond/F_Funds/services/funds_rest_api_service.dart';
-import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
-import '../../AB_Ladder/models/ladder_list_model.dart';
 
 class FundsProvider extends ChangeNotifier {
   bool _isLoading = true;

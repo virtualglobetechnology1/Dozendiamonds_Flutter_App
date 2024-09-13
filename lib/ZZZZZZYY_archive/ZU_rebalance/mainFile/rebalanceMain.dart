@@ -1,7 +1,6 @@
 import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
-import 'package:dozen_diamond/ZI_Search/stateManagement/selected_stock_socket_provider.dart';
-import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
-import 'package:dozen_diamond/ZZZZZZYY_archive/ZU_rebalance/screens/rebalance_page.dart';
+// import 'package:dozen_diamond/ZI_Search/stateManagement/selected_stock_socket_provider.dart';
+// import 'package:dozen_diamond/ZI_Search/stateManagement/socketProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -46,8 +45,8 @@ class _LoginMainState extends State<LoginMain> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: BuySellProvider()),
-        ChangeNotifierProvider.value(value: SocketProvider()),
-        ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
+        // ChangeNotifierProvider.value(value: SocketProvider()),
+        // ChangeNotifierProvider.value(value: SelectedStockSocketProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -75,7 +74,7 @@ class _LoginMainState extends State<LoginMain> {
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
         routes: {
-          "/": (context) => RebalancePage(),
+          // "/": (context) => RebalancePage(),
         },
       ),
       // home: const LoginPage(),

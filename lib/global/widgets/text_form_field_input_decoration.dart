@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 InputDecoration allocatedAmountFieldDecoration(
-    Icon? iconAtRight, bool themeValue) {
+    Widget? iconAtRight, bool themeValue) {
   return InputDecoration(
       errorMaxLines: 8,
       errorStyle: TextStyle(color: Colors.yellow, fontSize: 18),

@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:flutter/material.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
@@ -156,8 +157,7 @@ class WithdrawFunds extends StatelessWidget {
                                 border: InputBorder.none,
                                 prefixIcon: Padding(
                                   padding: EdgeInsets.all(5.0),
-                                  child: Icon(
-                                    Icons.currency_rupee_rounded,
+                                  child: CurrencyIcon(
                                     color: Colors.white,
                                   ),
                                 ),

@@ -21,7 +21,6 @@ import '../models/get_stock_name_list_response.dart';
 import '../models/reset_creation_stock_list_response.dart';
 import '../models/selected_stock_list_request.dart';
 import '../models/selected_stock_list_respone.dart';
-import '../utility/utils.dart';
 
 class SearchRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -156,7 +155,7 @@ class SearchRestApiService {
       var accessToken = await _generateToken;
 
       final String urlString =
-          "${simpleBaseUrl}${SearchRestApiRoutes.searchTicker}?ticker=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&pageNumber=${getSearchingStocksByNameRequest.pageNumber}&sector=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.sectorName)}";
+          "$simpleBaseUrl${SearchRestApiRoutes.searchTicker}?ticker=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&pageNumber=${getSearchingStocksByNameRequest.pageNumber}&sector=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.sectorName)}";
       var url = Uri.parse(urlString);
 
       var response = await http.get(url, headers: {
@@ -225,7 +224,7 @@ class SearchRestApiService {
       var accessToken = await _generateToken;
 
       var url =
-          Uri.parse("${baseUrl1}${SearchRestApiRoutes.getSectorWiseStockList}");
+          Uri.parse("$baseUrl1${SearchRestApiRoutes.getSectorWiseStockList}");
       var response = await http.get(
         url,
         headers: {

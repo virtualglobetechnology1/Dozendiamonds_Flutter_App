@@ -1,5 +1,5 @@
-import 'dart:math';
-
+import 'package:dozen_diamond/AB_Ladder/models/filtered_historical_data_with_given_interval.dart';
+import 'package:dozen_diamond/AB_Ladder/models/ladder_steps_for_plot.dart';
 import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_response.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
@@ -9,8 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../functions/graphical_view_functions.dart';
+
 class LineChartSample4 extends StatefulWidget {
-  final double currentStepSize;
   final double currentStockPrice;
   final List<double> ladderLineValuesAboveCp;
   final List<double> ladderLineValuesBelowCp;
@@ -22,7 +23,6 @@ class LineChartSample4 extends StatefulWidget {
 
   LineChartSample4({
     Key? key,
-    required this.currentStepSize,
     required this.currentStockPrice,
     required this.ladderLineValuesAboveCp,
     required this.ladderLineValuesBelowCp,
@@ -40,7 +40,9 @@ class LineChartSample4 extends StatefulWidget {
 const _barWidth = 3.0;
 
 class _LineChartSample4State extends State<LineChartSample4> {
-  final List<double> _historicalData = [];
+  int simulationMinuteInterval = 1;
+  int plotMinuteInterval = 15;
+  List<double> _plotHistoricalData = [];
   List<FlSpot> flSpotsCurrentStockPrice = [];
   final List<Color> gradientColors = [
     Colors.greenAccent,
@@ -49,9 +51,9 @@ class _LineChartSample4State extends State<LineChartSample4> {
   bool _loadingHistoricalData = true;
   bool _symbolDataAvailable = true;
   int currentColorIndex = 0;
-  final Map<int, String> yAxisLabels = {};
+  Map<int, String> xAxisLabels = {};
 
-  final List<double> _ladderLinesValue = [];
+  List<double> _ladderLinesValue = [];
   var _minYValue = 0.0;
   var _maxYValue = 0.0;
 
@@ -133,7 +135,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
       ),
       isStrokeCapRound: true,
       spots: [
-        for (var i = 0; i < _historicalData.length; i++)
+        for (var i = 0; i < _plotHistoricalData.length; i++)
           FlSpot(i.toDouble() + 1, valueY)
       ],
     );
@@ -147,37 +149,49 @@ class _LineChartSample4State extends State<LineChartSample4> {
     }
     _dotColors.clear();
     _strokeColor.clear();
-    var totalBuyCost = 0.0;
-    var totalSellCost = 0.0;
+    var buyCashGain = 0.0;
+    var sellCashGain = 0.0;
+    List<double> buySellTradesPriceInSequence = [];
     for (var i = 0; i < flSpotsCurrentStockPrice.length; i++) {
       if (i - 1 >= 0) {
         if (flSpotsCurrentStockPrice[i].y < flSpotsCurrentStockPrice[i - 1].y) {
+          buySellTradesPriceInSequence.add(flSpotsCurrentStockPrice[i].y);
           _dotColors.add(Colors.blue);
           print("buy order price ${flSpotsCurrentStockPrice[i].y}");
           _strokeColor.add(Colors.white);
-          totalBuyCost += flSpotsCurrentStockPrice[i].y;
+          buyCashGain -= (flSpotsCurrentStockPrice[i].y *
+              _buySellProvider!.sharesBoughtSoldPerTrade);
         } else {
+          buySellTradesPriceInSequence.add(flSpotsCurrentStockPrice[i].y);
           _dotColors.add(Colors.red);
           print("sell order price ${flSpotsCurrentStockPrice[i].y}");
           _strokeColor.add(Colors.white);
-          totalSellCost += flSpotsCurrentStockPrice[i].y;
+          sellCashGain += (flSpotsCurrentStockPrice[i].y *
+              _buySellProvider!.sharesBoughtSoldPerTrade);
         }
       } else {
+        buySellTradesPriceInSequence.add(flSpotsCurrentStockPrice[i].y);
         print("initial buy order price ${flSpotsCurrentStockPrice[i].y}");
+        buyCashGain -= (flSpotsCurrentStockPrice[i].y *
+            _buySellProvider!.sharesBoughtSoldPerTrade);
         _dotColors.add(Colors.blue);
         _strokeColor.add(Colors.white);
       }
     }
-    final pC = totalBuyCost - totalSellCost;
-    Provider.of<BuySellProvider>(context, listen: false).updatePurchaseCost(pC);
-    Provider.of<BuySellProvider>(context, listen: false)
-        .updateFirstBuyingTrade(flSpotsCurrentStockPrice.first.y);
 
-    int buyQty =
-        _dotColors.where((element) => element == Colors.blue).length - 1;
+    final tradesCashGain = buyCashGain + sellCashGain;
+    _buySellProvider!.updateTradesCashGain(tradesCashGain);
+    _buySellProvider!.updateFirstBuyingTrade(flSpotsCurrentStockPrice.first.y);
+    _buySellProvider!.calculateExtraCashForSimulation(
+        buySellTradesPriceInSequence, widget.stepSize);
+
+    int buyQty = _dotColors.where((element) => element == Colors.blue).length;
     int sellQty = _dotColors.where((element) => element == Colors.red).length;
-    Provider.of<BuySellProvider>(context, listen: false)
-        .updateBuySells(buyQty, sellQty);
+    print("buy $buyQty sell $sellQty total ${_dotColors.length}");
+    _buySellProvider!.updateBuySells(buyQty, sellQty);
+    int netShareQty =
+        (buyQty - sellQty) * _buySellProvider!.sharesBoughtSoldPerTrade;
+    _buySellProvider!.updateNetShareQty = netShareQty;
 
     return LineChartBarData(
       color: Colors.transparent,
@@ -194,39 +208,44 @@ class _LineChartSample4State extends State<LineChartSample4> {
 
   void ladderLineValues() {
     if (_stockHistoricalData != null) {
-      _historicalData.clear();
-      yAxisLabels.clear();
-      for (var i = 0; i < _stockHistoricalData!.totalCount!; i++) {
-        final temp = (_stockHistoricalData!.data![i].close).toString();
-        final temp1 = double.parse(temp);
-        _historicalData.add(temp1);
-        yAxisLabels[i + 1] = _stockHistoricalData!.data![i].date!;
-      }
+      _plotHistoricalData.clear();
+      xAxisLabels.clear();
+      FilteredHistoricalDataWithGivenInterval filteredHistoricalData =
+          filterHistoricalDataWithGivenTimeInterval(
+              plotMinuteInterval, _stockHistoricalData!);
 
-      final maximumHistoricalValue = _historicalData.reduce(max);
-      final minimumHistoricalValue = _historicalData.reduce(min);
+      _plotHistoricalData = filteredHistoricalData.filteredData;
+      xAxisLabels = filteredHistoricalData.xAxisDateLabels;
+      // for (var i = 0; i < _stockHistoricalData!.totalCount!; i++) {
+      //   final temp = (_stockHistoricalData!.data![i].close).toString();
+      //   final temp1 = double.parse(temp);
+      //   _plotHistoricalData.add(temp1);
+      //   xAxisLabels[i + 1] = _stockHistoricalData!.data![i].date!;
+      // }
 
-      for (var i in widget.ladderLineValuesAboveCp) {
-        if (i <= maximumHistoricalValue && i >= minimumHistoricalValue) {
-          _ladderLinesValue.add(i);
-        }
-      }
-      for (var i in widget.ladderLineValuesBelowCp) {
-        if (i >= minimumHistoricalValue && i <= maximumHistoricalValue) {
-          _ladderLinesValue.add(i);
-        }
-      }
-      final firstLadderValue = _ladderLinesValue.first;
-      final lastLadderValue = _ladderLinesValue.last;
-
-      _maxYValue =
-          firstLadderValue + (widget.stepSize / 2) < maximumHistoricalValue
-              ? maximumHistoricalValue
-              : firstLadderValue + (widget.stepSize / 2);
-      _minYValue =
-          lastLadderValue - (widget.stepSize / 2) > minimumHistoricalValue
-              ? minimumHistoricalValue
-              : lastLadderValue - (widget.stepSize / 2);
+      // final maximumHistoricalValue = _plotHistoricalData.reduce(max);
+      // final minimumHistoricalValue = _plotHistoricalData.reduce(min);
+      LadderStepsForPlot ladderStepsForPlot = determineHorizontalLadderSteps(
+          widget.ladderLineValuesAboveCp,
+          widget.ladderLineValuesBelowCp,
+          filteredHistoricalData.maxHistoricalValues,
+          filteredHistoricalData.minHistoricalValues,
+          widget.stepSize);
+      // for (var i in widget.ladderLineValuesAboveCp) {
+      //   if (i <= maximumHistoricalValue && i >= minimumHistoricalValue) {
+      //     _ladderLinesValue.add(i);
+      //   }
+      // }
+      // for (var i in widget.ladderLineValuesBelowCp) {
+      //   if (i >= minimumHistoricalValue && i <= maximumHistoricalValue) {
+      //     _ladderLinesValue.add(i);
+      //   }
+      // }
+      // final firstLadderValue = _ladderLinesValue.first;
+      // final lastLadderValue = _ladderLinesValue.last;
+      _ladderLinesValue = ladderStepsForPlot.ladderSteps;
+      _maxYValue = ladderStepsForPlot.maxYValueForPlot;
+      _minYValue = ladderStepsForPlot.minYValueForPlot;
       calculateMaxAndMinYAxis(_ladderLinesValue);
     }
     _lineChartData = mainData();
@@ -262,25 +281,25 @@ class _LineChartSample4State extends State<LineChartSample4> {
 
   LineChartData mainData() {
     List<Map<String, dynamic>> tempList = [];
-    for (var i = 0; i < _historicalData.length; i++) {
-      if (i + 1 < _historicalData.length) {
-        if (_historicalData[i] < widget.currentStockPrice &&
-            _historicalData[i + 1] >= widget.currentStockPrice) {
+    for (var i = 0; i < _plotHistoricalData.length; i++) {
+      if (i + 1 < _plotHistoricalData.length) {
+        if (_plotHistoricalData[i] < widget.currentStockPrice &&
+            _plotHistoricalData[i + 1] >= widget.currentStockPrice) {
           tempList.add({
             "x1": i + 1,
-            "y1": _historicalData[i],
+            "y1": _plotHistoricalData[i],
             "x2": i + 2,
-            "y2": _historicalData[i + 1],
+            "y2": _plotHistoricalData[i + 1],
             "Y": widget.currentStockPrice
           });
         }
-        if (_historicalData[i] > widget.currentStockPrice &&
-            _historicalData[i + 1] <= widget.currentStockPrice) {
+        if (_plotHistoricalData[i] > widget.currentStockPrice &&
+            _plotHistoricalData[i + 1] <= widget.currentStockPrice) {
           tempList.add({
             "x1": i + 1,
-            "y1": _historicalData[i],
+            "y1": _plotHistoricalData[i],
             "x2": i + 2,
-            "y2": _historicalData[i + 1],
+            "y2": _plotHistoricalData[i + 1],
             "Y": widget.currentStockPrice
           });
         }
@@ -288,25 +307,25 @@ class _LineChartSample4State extends State<LineChartSample4> {
     }
     for (var element in _ladderLinesValue) {
       if (element != widget.currentStockPrice) {
-        for (var i = 0; i < _historicalData.length; i++) {
-          if (i + 1 < _historicalData.length) {
-            if (_historicalData[i] < element &&
-                _historicalData[i + 1] >= element) {
+        for (var i = 0; i < _plotHistoricalData.length; i++) {
+          if (i + 1 < _plotHistoricalData.length) {
+            if (_plotHistoricalData[i] < element &&
+                _plotHistoricalData[i + 1] >= element) {
               tempList.add({
                 "x1": i + 1,
-                "y1": _historicalData[i],
+                "y1": _plotHistoricalData[i],
                 "x2": i + 2,
-                "y2": _historicalData[i + 1],
+                "y2": _plotHistoricalData[i + 1],
                 "Y": element
               });
             }
-            if (_historicalData[i] > element &&
-                _historicalData[i + 1] <= element) {
+            if (_plotHistoricalData[i] > element &&
+                _plotHistoricalData[i + 1] <= element) {
               tempList.add({
                 "x1": i + 1,
-                "y1": _historicalData[i],
+                "y1": _plotHistoricalData[i],
                 "x2": i + 2,
-                "y2": _historicalData[i + 1],
+                "y2": _plotHistoricalData[i + 1],
                 "Y": element
               });
             }
@@ -346,8 +365,8 @@ class _LineChartSample4State extends State<LineChartSample4> {
         dotData: FlDotData(show: false),
         isStrokeCapRound: true,
         spots: [
-          for (var i = 0; i < _historicalData.length; i++)
-            FlSpot(i.toDouble() + 1, _historicalData[i])
+          for (var i = 0; i < _plotHistoricalData.length; i++)
+            FlSpot(i.toDouble() + 1, _plotHistoricalData[i])
         ],
       ),
       for (var i = 0; i < _ladderLinesValue.length; i++)
@@ -461,7 +480,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
           Text(
             DateFormat('dd-MM').format(
               DateTime.parse(
-                yAxisLabels[value.toInt()].toString(),
+                xAxisLabels[value.toInt()].toString(),
               ),
             ),
             style: style,
@@ -469,7 +488,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
           Text(
             DateFormat.y().format(
               DateTime.parse(
-                yAxisLabels[value.toInt()].toString(),
+                xAxisLabels[value.toInt()].toString(),
               ),
             ),
             style: style,

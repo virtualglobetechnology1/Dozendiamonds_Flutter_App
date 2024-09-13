@@ -3,6 +3,7 @@ import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import 'package:provider/provider.dart';
@@ -145,8 +146,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                   );
                 },
                 decoration: allocatedAmountFieldDecoration(
-                    Icon(
-                      Icons.currency_rupee_sharp,
+                    CurrencyIcon(
                       size: 18,
                       color: _themeProvider!.defaultTheme
                           ? Colors.black
@@ -479,7 +479,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
               style: TextStyle(fontSize: 16),
             ),
             Text(
-              "₹ ${_stateProvider!.initialBuyPrice}",
+              "${CurrencyConstants().currency} ${_stateProvider!.initialBuyPrice}",
               style: TextStyle(fontSize: 16),
             ),
           ],
@@ -507,6 +507,9 @@ class _CreateLadder3State extends State<CreateLadder3> {
             if (_stateProvider!.cashAllocatedWarning.length == 0 &&
                 _stateProvider!.initialBuyQtyWarning.length == 0) {
               _isBtnClicked = true;
+              _stateProvider!.updateInitialBuyQuantityEvenly();
+              // _stateProvider!.updateLimitCashNeeded(false);
+              // _stateProvider!.updateCeilingBuySellQtyBool = true;
               _navigationProvider.selectedIndex = 7;
               // Navigator.of(context).push(MaterialPageRoute(builder: ((context) {
               //   _isBtnClicked = false;

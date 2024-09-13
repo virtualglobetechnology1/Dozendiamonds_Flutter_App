@@ -7,6 +7,7 @@ import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -104,8 +105,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   );
                 },
                 decoration: allocatedAmountFieldDecoration(
-                    Icon(
-                      Icons.currency_rupee_sharp,
+                    CurrencyIcon(
                       color: _themeProvider!.defaultTheme
                           ? Colors.black
                           : Colors.white,
@@ -359,7 +359,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
               decoration: BoxDecoration(
                   color: Colors.grey, borderRadius: BorderRadius.circular(5)),
               child: Text(
-                "₹ ${numToComma(_stateProvider!.cashNeeded)}",
+                "${CurrencyConstants().currency} ${numToComma(_stateProvider!.cashNeeded)}",
                 style: TextStyle(
                     fontSize: 16,
                     color: Colors.black,
@@ -450,7 +450,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
               decoration: BoxDecoration(
                   color: Colors.grey, borderRadius: BorderRadius.circular(5)),
               child: Text(
-                "₹ ${numToComma(_stateProvider!.cashLeft)}",
+                "${CurrencyConstants().currency} ${numToComma(_stateProvider!.cashLeft)}",
                 style: TextStyle(
                     fontSize: 16,
                     color: Colors.black,
@@ -520,7 +520,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    "₹ ${_stateProvider!.initialBuyPrice}",
+                    "${CurrencyConstants().currency} ${_stateProvider!.initialBuyPrice}",
                   ),
                   Text(
                     "${_stateProvider!.initialBuyQty}",
@@ -580,7 +580,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 decoration: BoxDecoration(
                     color: Colors.grey, borderRadius: BorderRadius.circular(5)),
                 child: Text(
-                  "₹ ${numToComma(_stateProvider!.actualCashAllocated)}",
+                  "${CurrencyConstants().currency} ${numToComma(_stateProvider!.actualCashAllocated)}",
                   style: TextStyle(
                       fontSize: 14,
                       color: Colors.black,
@@ -628,7 +628,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                         .ladderCreationParametersScreen1.clpTicker,
                     tickerId: _stateProvider!
                         .ladderCreationParametersScreen1.clpTickerId,
-                    tE: _stateProvider?.targetPrice ?? 0.0,
+                    initialyProvidedTargetPrice:
+                        _stateProvider?.targetPrice ?? 0.0,
                     initialPurchasePrice:
                         _stateProvider!.initialBuyPrice.toString(),
                     currentStockPrice:
