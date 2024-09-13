@@ -413,42 +413,42 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 //     ),
                 //   ),
                 // ),
-                kIsWeb
-                    ? Container(
-                        decoration: BoxDecoration(
-                          color: value.defaultTheme
-                              ? Colors.white54
-                              : Color(0xFF15181F),
-                        ),
-                        child: ListTile(
-                          onTap: () {
-                            if (kIsWeb) {
-                              // Navigator.of(context).push(MaterialPageRoute(
-                              //   builder: (context) {
-                              //     return InstallAppPage();
-                              //   },
-                              // ));
-                            } else {
-                              Fluttertoast.showToast(
-                                  msg: "This feature will unlock soon");
-                            }
-                            // Fluttertoast.showToast(
-                            //     msg: "This feature will unlock soon");
-                          },
-                          leading: Icon(
-                            Icons.install_mobile,
-                            size: 25,
-                            color: value.defaultTheme
-                                ? Colors.black
-                                : Colors.white70,
-                          ),
-                          title: const Text(
-                            'Install the App',
-                            style: TextStyle(fontSize: 15),
-                          ),
-                        ),
-                      )
-                    : SizedBox(),
+                // kIsWeb
+                //     ? Container(
+                //         decoration: BoxDecoration(
+                //           color: value.defaultTheme
+                //               ? Colors.white54
+                //               : Color(0xFF15181F),
+                //         ),
+                //         child: ListTile(
+                //           onTap: () {
+                //             if (kIsWeb) {
+                //               // Navigator.of(context).push(MaterialPageRoute(
+                //               //   builder: (context) {
+                //               //     return InstallAppPage();
+                //               //   },
+                //               // ));
+                //             } else {
+                //               Fluttertoast.showToast(
+                //                   msg: "This feature will unlock soon");
+                //             }
+                //             // Fluttertoast.showToast(
+                //             //     msg: "This feature will unlock soon");
+                //           },
+                //           leading: Icon(
+                //             Icons.install_mobile,
+                //             size: 25,
+                //             color: value.defaultTheme
+                //                 ? Colors.black
+                //                 : Colors.white70,
+                //           ),
+                //           title: const Text(
+                //             'Install the App',
+                //             style: TextStyle(fontSize: 15),
+                //           ),
+                //         ),
+                //       )
+                //     : SizedBox(),
                 Container(
                   decoration: BoxDecoration(
                     color:
