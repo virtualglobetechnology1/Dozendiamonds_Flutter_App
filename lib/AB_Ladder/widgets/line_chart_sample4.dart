@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:dozen_diamond/AB_Ladder/models/filtered_historical_data_with_given_interval.dart';
 import 'package:dozen_diamond/AB_Ladder/models/ladder_steps_for_plot.dart';
 import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_response.dart';
