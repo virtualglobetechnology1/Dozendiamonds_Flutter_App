@@ -1,6 +1,4 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
-import 'package:dozen_diamond/F_Funds/models/portfolio_cash_details.dart';
-import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

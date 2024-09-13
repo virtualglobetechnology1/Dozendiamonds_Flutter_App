@@ -1,12 +1,8 @@
 import 'package:provider/provider.dart';
 
-import '../../ZI_search/models/add_sector_wise_stock_list.dart';
 import '../../ZI_search/screens/stock_by_sector_page.dart';
 import 'package:flutter/material.dart';
 
-import '../../global/models/http_api_exception.dart';
-import '../models/sector_response.dart';
-import '../services/search_rest_api_service.dart';
 import '../stateManagement/search_provider.dart';
 
 class SectorWiseStockListDialog extends StatefulWidget {

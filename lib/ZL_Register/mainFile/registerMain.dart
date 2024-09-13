@@ -1,12 +1,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
 import 'dart:io';
 
 import '../../global/constants/theme_manager.dart';
 import '../screens/signup_page.dart';
-import '../stateManagement/register_common_screen_provider.dart';
 
 const appTextStyle =
     TextStyle(color: Colors.white, fontFamily: "Roboto_Condensed");

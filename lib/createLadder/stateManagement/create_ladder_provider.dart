@@ -283,6 +283,7 @@ class CreateLadderProvider extends ChangeNotifier {
     if (limitCashNeeded) {
       if (cashLeft > cashNeeded) {
         while (true) {
+          print("number of steps above in while loop $numberOfStepsAboveTemp");
           numberOfStepsAboveTemp++;
 
           updateNumberOfStepsAbove(numberOfStepsAboveTemp.toString(), 0);
@@ -299,7 +300,8 @@ class CreateLadderProvider extends ChangeNotifier {
 
           if (cashNeeded > cashLeft) {
             numberOfStepsAboveTemp--;
-
+            print(
+                "number of steps above in while loop $numberOfStepsAboveTemp");
             updateNumberOfStepsAbove(numberOfStepsAboveTemp.toString(), 0);
 
             _calculateInitialBuyQty(forLimitCash: true);

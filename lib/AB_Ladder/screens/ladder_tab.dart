@@ -8,7 +8,6 @@ import 'package:provider/provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
 import '../../global/functions/helper.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
-import '../widgets/review_ladder_dialog.dart';
 import 'package:flutter/material.dart';
 
 import '../../global/services/num_formatting.dart';
@@ -315,7 +314,7 @@ class _LadderTabState extends State<LadderTab> {
                     //     builder: (context) {
                     //       return ReviewLadderDialog(
                     //           symSecurityId: modifyLadderInfo.ladStockName,
-                    //           tE: modifyLadderInfo.targetPrice,
+                    //           initialyProvidedTargetPrice: modifyLadderInfo.targetPrice,
                     //           currentStockPrice:
                     //               modifyLadderInfo.currentPrice.toString(),
                     //           setDefaultBuySellQty:

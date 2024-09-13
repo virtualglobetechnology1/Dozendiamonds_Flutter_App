@@ -3,16 +3,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../global/functions/debouncer.dart';
 import '../../global/models/http_api_exception.dart';
-import '../../global/services/stock_price_listener.dart';
 import '../models/add_sector_wise_stock_list.dart';
 import '../models/add_stocks_to_selected_stock_list_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
 import '../models/delete_user_stocks_draft_response.dart';
-import '../models/get_bse_stock_name_by_sector_request.dart';
 import '../models/get_searching_stocks_by_name_request.dart';
-import '../models/get_searching_stocks_by_name_response.dart';
 import '../models/sector_response.dart';
-import '../models/get_stock_name_list_request.dart';
 import '../models/selected_stock_list_request.dart';
 import '../models/selected_stock_list_respone.dart';
 import '../models/selected_stock_model.dart';

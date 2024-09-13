@@ -628,7 +628,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                         .ladderCreationParametersScreen1.clpTicker,
                     tickerId: _stateProvider!
                         .ladderCreationParametersScreen1.clpTickerId,
-                    tE: _stateProvider?.targetPrice ?? 0.0,
+                    initialyProvidedTargetPrice:
+                        _stateProvider?.targetPrice ?? 0.0,
                     initialPurchasePrice:
                         _stateProvider!.initialBuyPrice.toString(),
                     currentStockPrice:

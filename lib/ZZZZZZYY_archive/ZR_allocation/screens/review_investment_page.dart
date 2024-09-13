@@ -1,8 +1,8 @@
-import 'package:dozen_diamond/F_Funds/services/funds_rest_api_service.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/global/constants/custom_colors_light.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
+import '../../../global/services/num_formatting.dart';
 import '../../ZR_allocation/models/get_stocks_allocated_amount_request.dart';
 import '../../ZR_allocation/models/get_user_remaining_amount_request.dart';
 import '../../ZR_allocation/models/update_stock_allocated_amount_request.dart';
@@ -76,16 +76,16 @@ class _ReviewInvestmentPageState extends State<ReviewInvestmentPage> {
     try {
       stockAmountController.clear();
       _stockLister.clear();
-      FundsRestApiService().totalCashAvailable().then((value) {
-        totalAllocatedAmount =
-            double.parse(value.data!.usrAccuntCashAvailable ?? "0");
-        if (totalAllocatedAmount <= 0) {
-          // warningMessage =
-          //     "Your current cash balance is not enough for allocation. Please add funds to your account to proceed.";
-        }
-        fetchingTotalCashAvailable = false;
-        _updateState();
-      });
+      // FundsRestApiService().totalCashAvailable().then((value) {
+      //   totalAllocatedAmount =
+      //       double.parse(value.data!.usrAccuntCashAvailable ?? "0");
+      //   if (totalAllocatedAmount <= 0) {
+      //     // warningMessage =
+      //     //     "Your current cash balance is not enough for allocation. Please add funds to your account to proceed.";
+      //   }
+      //   fetchingTotalCashAvailable = false;
+      //   _updateState();
+      // });
     } on HttpApiException catch (err) {
       print(err.errorTitle);
     }

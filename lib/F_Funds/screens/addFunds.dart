@@ -427,7 +427,7 @@ class _AddFundsState extends State<AddFunds> {
                               ),
                               Text(
                                 amountToInrFormat(double.tryParse(
-                                        _fundsProvider!.accountCashDetails?.data
+                                        _fundsProvider.accountCashDetails?.data
                                                 ?.accountCashLeft ??
                                             "0.0")) ??
                                     "N/A",
