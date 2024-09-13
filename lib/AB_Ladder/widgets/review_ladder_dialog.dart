@@ -1162,31 +1162,40 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
   }
 
   Widget ladderTitleWidget() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
+    return Column(
       children: [
-        IconButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            icon: Icon(
-              Icons.arrow_back,
-              color: Colors.white,
-            )),
-        Text(
-          "Simulation / Review Ladder",
-          style: TextStyle(
-            color: Colors.white,
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            IconButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                icon: Icon(
+                  Icons.arrow_back,
+                  color: Colors.white,
+                )),
+            Text(
+              "Simulation / Review Ladder",
+              style: TextStyle(
+                color: Colors.white,
+              ),
+            ),
+          ],
         ),
+        stockNameTitle(),
+        stockPriceGraphicalViewToggleBtn(),
+        rowElements("Stocks\nHeld", "Stocks\nBought/Sold", "Stock\nPrice"),
+        // SizedBox(height: 10),
+        historicalDataAvailabilityWarning(),
       ],
     );
   }
 
   Widget stockNameTitle() {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
+        SizedBox(width: 20),
         Text(
           widget.stockName!,
           textAlign: TextAlign.center,
@@ -1205,12 +1214,17 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Flexible(
-          child: Text(
-            "Price: ${numToComma(double.tryParse(widget.currentStockPrice))}",
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 15,
+          child: Container(
+            alignment: Alignment.centerLeft,
+            margin: EdgeInsets.only(left: 22),
+            height: 40,
+            child: Text(
+              "Price: ${numToComma(double.tryParse(widget.currentStockPrice))}",
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 15,
+              ),
             ),
           ),
         ),
@@ -1221,41 +1235,50 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                 width: 15,
               )
             : !_symbolDataAvailable
-                ? SizedBox()
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Text(
-                        graphicalModeEnable ? "Tabular View" : "Graphical View",
-                        textAlign: TextAlign.end,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w400,
-                          fontSize: 14,
-                        ),
-                      ),
-                      Switch(
-                        inactiveTrackColor: Colors.grey,
-                        inactiveThumbColor: Colors.white,
-                        activeColor: const Color(0xFF0099CC),
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        value: graphicalModeEnable,
-                        onChanged: (value) {
-                          if (_ladderLinesValueAboveCP.isNotEmpty ||
-                              _ladderLinesValueBelowCP.isNotEmpty) {
-                            setState(() {
-                              graphicalModeEnable = value;
-                              Future.delayed(const Duration(milliseconds: 100))
-                                  .then((value) => setState(() {}));
-                            });
-                          } else {
-                            Fluttertoast.showToast(
-                                msg: "Please update ladder!");
-                          }
-                        },
-                      ),
-                    ],
+                ? SizedBox(
+                    height: 40,
                   )
+                : Container(
+                    margin: EdgeInsets.only(right: 20),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Text(
+                          graphicalModeEnable
+                              ? "Tabular View"
+                              : "Graphical View",
+                          textAlign: TextAlign.end,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
+                          ),
+                        ),
+                        Switch(
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
+                          materialTapTargetSize:
+                              MaterialTapTargetSize.shrinkWrap,
+                          value: graphicalModeEnable,
+                          onChanged: (value) {
+                            if (_ladderLinesValueAboveCP.isNotEmpty ||
+                                _ladderLinesValueBelowCP.isNotEmpty) {
+                              setState(() {
+                                graphicalModeEnable = value;
+                                Future.delayed(
+                                        const Duration(milliseconds: 100))
+                                    .then((value) => setState(() {}));
+                              });
+                            } else {
+                              Fluttertoast.showToast(
+                                  msg: "Please update ladder!");
+                            }
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
       ],
     );
   }
@@ -1426,6 +1449,69 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     //       ),
     //     )
     // ];
+  }
+
+  Widget rowElements(String text1, String text2, String text3,
+      {bool currentPriceCell = false, Key? key, bool formatToComma = false}) {
+    return IntrinsicHeight(
+      key: key,
+      child: Row(children: [
+        SizedBox(
+          width: 23,
+        ),
+        Flexible(
+          child: Container(
+            height: double.infinity,
+            width: double.infinity,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: Colors.transparent,
+              border: Border.all(color: Colors.white, width: 0.5),
+            ),
+            child: Text(
+              text1,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.greenAccent, fontSize: 15),
+            ),
+          ),
+        ),
+        Flexible(
+          child: Container(
+            height: double.infinity,
+            width: double.infinity,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: Colors.transparent,
+              border: Border.all(color: Colors.white, width: 0.5),
+            ),
+            child: Text(
+              text2,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.greenAccent, fontSize: 15),
+            ),
+          ),
+        ),
+        Flexible(
+          child: Container(
+            height: double.infinity,
+            width: double.infinity,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: Colors.transparent,
+              border: Border.all(color: Colors.white, width: 0.5),
+            ),
+            child: Text(
+              text3,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.greenAccent, fontSize: 15),
+            ),
+          ),
+        ),
+        SizedBox(
+          width: 33,
+        ),
+      ]),
+    );
   }
 
   Widget marketOrderCheckBox() {
@@ -1894,8 +1980,10 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     return WillPopScope(
       onWillPop: () async => false,
       child: AlertDialog(
-        titlePadding: EdgeInsets.only(bottom: 3, top: 7, left: 7, right: 7),
-        contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+        titlePadding: EdgeInsets.only(top: 7, left: 7, right: 7),
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: 20,
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(7),
           side: const BorderSide(
@@ -1914,15 +2002,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               child: SingleChildScrollView(
                 controller: _dialogBoxScrollController,
                 child: Container(
-                  padding: EdgeInsets.all(10),
+                  padding: EdgeInsets.symmetric(horizontal: 10),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      stockNameTitle(),
-                      stockPriceGraphicalViewToggleBtn(),
-                      SizedBox(height: 10),
-                      historicalDataAvailabilityWarning(),
-                      const SizedBox(height: 20),
+                      // const SizedBox(height: 20),
                       if (graphicalModeEnable)
                         graphicalModeBuySellChart()
                       else
