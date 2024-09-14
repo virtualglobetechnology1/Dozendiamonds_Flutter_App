@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 
 class CurrencyConstants {
-  String currency = "₹"; // $
-  // String currency = "\$"; // $
+  String currency = "₹"; // Use ₹ or $
+  String? selectedCountry;
+
+  CurrencyConstants() {
+    selectedCountry = currency == "₹" ? "India" : "USA";
+  }
 }
 
 class CurrencyIcon extends StatelessWidget {
