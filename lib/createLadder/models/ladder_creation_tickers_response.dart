@@ -28,8 +28,16 @@ class LadderCreationTickerResponse extends ApiRequestResponse {
 class Data extends ApiRequestResponse {
   List<LadderCreationTickerList>? ladderCreationTickerList;
   String? accountCashForNewLadders;
+  String? accountUnallocatedCash;
+  String? accountExtraCashLeft;
+  String? accountExtraCashGenerated;
 
-  Data({this.ladderCreationTickerList, this.accountCashForNewLadders});
+  Data(
+      {this.ladderCreationTickerList,
+      this.accountCashForNewLadders,
+      this.accountUnallocatedCash,
+      this.accountExtraCashLeft,
+      this.accountExtraCashGenerated});
 
   Data fromJson(Map<String, dynamic> json) {
     if (json['ladder_creation_ticker_list'] != null) {
@@ -40,6 +48,9 @@ class Data extends ApiRequestResponse {
       });
     }
     accountCashForNewLadders = json['account_cash_for_new_ladders'];
+    accountUnallocatedCash = json['account_unallocated_cash'];
+    accountExtraCashLeft = json['account_extra_cash_left'];
+    accountExtraCashGenerated = json['account_extra_cash_generated'];
     return this;
   }
 
@@ -50,6 +61,9 @@ class Data extends ApiRequestResponse {
           this.ladderCreationTickerList!.map((v) => v.toJson()).toList();
     }
     data['account_cash_for_new_ladders'] = this.accountCashForNewLadders;
+    data['account_unallocated_cash'] = this.accountUnallocatedCash;
+    data['account_extra_cash_left'] = this.accountExtraCashLeft;
+    data['account_extra_cash_generated'] = this.accountExtraCashGenerated;
     return data;
   }
 }
@@ -98,7 +112,6 @@ class LadderCreationTickerList extends ApiRequestResponse {
     data['ss_ticker'] = this.ssTicker;
     data['ss_current_price'] = this.ssCurrentPrice;
     data['ss_exchange'] = this.ssExchange;
-    data['ss_cash_allocated'] = this.ssCashAllocated;
     if (this.ladderDetails != null) {
       data['ladder_details'] =
           this.ladderDetails!.map((v) => v.toJson()).toList();
@@ -119,10 +132,10 @@ class LadderDetails extends ApiRequestResponse {
   String? ladMinimumPrice;
   String? ladExtraCashGenerated;
   String? ladExtraCashLeft;
-  int? ladInitailBuyQuantity;
+  int? ladInitialBuyQuantity;
   int? ladDefaultBuySellQuantity;
   String? ladTargetPrice;
-  String? ladInitailBuyPrice;
+  String? ladInitialBuyPrice;
   int? ladDefinitionId;
   int? ladNumOfStepsAbove;
 
@@ -138,10 +151,10 @@ class LadderDetails extends ApiRequestResponse {
       this.ladMinimumPrice,
       this.ladExtraCashGenerated,
       this.ladExtraCashLeft,
-      this.ladInitailBuyQuantity,
+      this.ladInitialBuyQuantity,
       this.ladDefaultBuySellQuantity,
       this.ladTargetPrice,
-      this.ladInitailBuyPrice,
+      this.ladInitialBuyPrice,
       this.ladDefinitionId,
       this.ladNumOfStepsAbove});
 
@@ -157,10 +170,10 @@ class LadderDetails extends ApiRequestResponse {
     ladMinimumPrice = json['lad_minimum_price'];
     ladExtraCashGenerated = json['lad_extra_cash_generated'];
     ladExtraCashLeft = json['lad_extra_cash_left'];
-    ladInitailBuyQuantity = json['lad_initail_buy_quantity'];
+    ladInitialBuyQuantity = json['lad_initial_buy_quantity'];
     ladDefaultBuySellQuantity = json['lad_default_buy_sell_quantity'];
     ladTargetPrice = json['lad_target_price'];
-    ladInitailBuyPrice = json['lad_initail_buy_price'];
+    ladInitialBuyPrice = json['lad_initial_buy_price'];
     ladDefinitionId = json['lad_definition_id'];
     ladNumOfStepsAbove = json['lad_num_of_steps_above'];
     return this;
@@ -179,10 +192,10 @@ class LadderDetails extends ApiRequestResponse {
     data['lad_minimum_price'] = this.ladMinimumPrice;
     data['lad_extra_cash_generated'] = this.ladExtraCashGenerated;
     data['lad_extra_cash_left'] = this.ladExtraCashLeft;
-    data['lad_initail_buy_quantity'] = this.ladInitailBuyQuantity;
+    data['lad_initial_buy_quantity'] = this.ladInitialBuyQuantity;
     data['lad_default_buy_sell_quantity'] = this.ladDefaultBuySellQuantity;
     data['lad_target_price'] = this.ladTargetPrice;
-    data['lad_initail_buy_price'] = this.ladInitailBuyPrice;
+    data['lad_initial_buy_price'] = this.ladInitialBuyPrice;
     data['lad_definition_id'] = this.ladDefinitionId;
     data['lad_num_of_steps_above'] = this.ladNumOfStepsAbove;
     return data;

@@ -24,8 +24,6 @@ class CurrentStepSize {
   double currentStepSize = 5.0;
 }
 
-// const _currentStockPrice = 190.00;
-
 bool _isVisible = true;
 
 var noOfSharesBoughtAndSoldAtEveryStep = 2.0;
@@ -574,7 +572,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       Fluttertoast.showToast(msg: res!.msg!);
       widget.updateLadderList!();
     } on HttpApiException catch (err) {
-      print(err);
+      print("error in the updateLadder $err");
     }
   }
 
@@ -585,19 +583,13 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           ladTickerId: widget.tickerId,
           ladDefaultBuySellQuantity: widget.setDefaultBuySellQty,
           ladInitialBuyQuantity: widget.initialBuyQty,
-
           ladInitialBuyPrice:
               double.tryParse(widget.initialPurchasePrice ?? "0.0"),
           ladMinimumPrice: 0,
           ladTargetPrice: double.tryParse(
               (targetPriceEditingController.text).replaceAll(",", "")),
-
           ladCashAllocated: (widget.allocatedCash),
           ladCashNeeded: (widget.cashNeeded ?? 0.0),
-          // need to find the cash left using the values from the funds page
-
-          // figuring out from where ladder/ stock sym id will be fetched
-
           ladNumOfStepsAbove: widget.numberOfStepsAbove,
           ladNumOfStepsBelow: widget.numberOfStepsBelow,
         ),
@@ -606,7 +598,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
 
       Fluttertoast.showToast(msg: res!.message!);
     } on HttpApiException catch (err) {
-      print(err);
+      print("error in the createLadder function $err");
     }
   }
 

@@ -48,7 +48,10 @@ class CreateLadderProvider extends ChangeNotifier {
   bool _limitCashNeeded = false;
   bool _isLimitExceeding = false;
 
-  double? _unAllocatedCashLeftForTrading;
+  double? _accountCashForNewLadders;
+  double? _accountUnallocatedCash;
+  double? _accountExtraCashLeft;
+  double? _accountExtraCashGenerated;
 
   List<TextEditingController> _cashAllocatedControllerList = [];
 
@@ -68,7 +71,11 @@ class CreateLadderProvider extends ChangeNotifier {
   int? get stockSubscribedId => _stockSubscribedId;
   String? get subscribedStockPrice => _subscribedStockPrice;
 
-  double? get unAllocatedCashLeftForTrading => _unAllocatedCashLeftForTrading;
+  double? get accountCashForNewLadders => _accountCashForNewLadders;
+  double? get accountUnallocatedCash => _accountUnallocatedCash;
+  double? get accountExtraCashLeft => _accountExtraCashLeft;
+  double? get accountExtraCashGenerated => _accountExtraCashGenerated;
+
   // Setting the index
   int get index => _index;
   // Parameters to be passed while creating ladder
@@ -283,11 +290,6 @@ class CreateLadderProvider extends ChangeNotifier {
 
   set index(int indexBunch) {
     _index = indexBunch;
-  }
-
-  set unAllocatedCashLeftForTrading(double? value) {
-    _unAllocatedCashLeftForTrading = value;
-    notifyListeners();
   }
 
   set updateCeilingBuySellQtyBool(bool ceil) {
@@ -946,9 +948,15 @@ class CreateLadderProvider extends ChangeNotifier {
     try {
       LadderCreationTickerResponse? value =
           await RestApiService().fetchLadderCreationTickers();
-      _unAllocatedCashLeftForTrading =
+      _accountCashForNewLadders =
           double.tryParse(value.data?.accountCashForNewLadders ?? "0.0") ?? 0.0;
-      print("here is your value at $_unAllocatedCashLeftForTrading");
+      _accountUnallocatedCash =
+          double.tryParse(value.data?.accountUnallocatedCash ?? "0.0") ?? 0.0;
+      _accountExtraCashLeft =
+          double.tryParse(value.data?.accountExtraCashLeft ?? "0.0") ?? 0.0;
+      _accountExtraCashGenerated =
+          double.tryParse(value.data?.accountExtraCashGenerated ?? "0.0") ??
+              0.0;
       if (value.data!.ladderCreationTickerList != null &&
           value.data!.ladderCreationTickerList!.isNotEmpty) {
         cashAllocatedControllerList.clear();
@@ -1019,10 +1027,10 @@ class CreateLadderProvider extends ChangeNotifier {
                 ladMinimumPrice: ladderData.ladMinimumPrice,
                 ladExtraCashGenerated: ladderData.ladExtraCashGenerated,
                 ladExtraCashLeft: ladderData.ladExtraCashLeft,
-                ladInitailBuyQuantity: ladderData.ladInitailBuyQuantity,
+                ladInitialBuyQuantity: ladderData.ladInitialBuyQuantity,
                 ladDefaultBuySellQuantity: ladderData.ladDefaultBuySellQuantity,
                 ladTargetPrice: ladderData.ladTargetPrice,
-                ladInitailBuyPrice: ladderData.ladInitailBuyPrice,
+                ladInitialBuyPrice: ladderData.ladInitialBuyPrice,
                 ladDefinitionId: ladderData.ladDefinitionId,
                 ladNumOfStepsAbove: ladderData.ladNumOfStepsAbove,
               );
