@@ -1193,9 +1193,10 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         ),
         stockNameTitle(),
         stockPriceGraphicalViewToggleBtn(),
-        rowElements("Stocks\nHeld", "Stocks\nBought/Sold", "Stock\nPrice"),
-        // SizedBox(height: 10),
         historicalDataAvailabilityWarning(),
+        SizedBox(height: 10),
+        if (!graphicalModeEnable)
+          rowElements("Stocks\nHeld", "Stocks\nBought/Sold", "Stock\nPrice"),
       ],
     );
   }
@@ -1644,6 +1645,36 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     );
   }
 
+  Widget simulationDurationWidget(BuySellProvider stateProvider) {
+    return Row(
+      children: [
+        const Expanded(
+          child: Text(
+            "Simulation duration",
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+              fontSize: 16,
+            ),
+          ),
+        ),
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              "${stateProvider.simulationDuration}",
+              style: const TextStyle(
+                color: Color(0xFF0099CC),
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget sharesBoughtSoldPerTradeWidget(BuySellProvider stateProvider) {
     return Row(
       children: [
@@ -1657,12 +1688,17 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             ),
           ),
         ),
-        Text(
-          "${stateProvider.sharesBoughtSoldPerTrade}",
-          style: const TextStyle(
-            color: Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              "${stateProvider.sharesBoughtSoldPerTrade}",
+              style: const TextStyle(
+                color: Color(0xFF0099CC),
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+              ),
+            ),
           ),
         ),
       ],
@@ -1682,12 +1718,17 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             ),
           ),
         ),
-        Text(
-          "${stateProvider.buyInSimulation} / ${stateProvider.sellInSimulation}",
-          style: const TextStyle(
-            color: Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              "${stateProvider.buyInSimulation} / ${stateProvider.sellInSimulation}",
+              style: const TextStyle(
+                color: Color(0xFF0099CC),
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+              ),
+            ),
           ),
         ),
       ],
@@ -1710,12 +1751,17 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             ),
           ),
         ),
-        Text(
-          "${intToUnits(numberOfBuyTradesHigherThanSell ? stateProvider.netShareQty : (-stateProvider.netShareQty))}",
-          style: const TextStyle(
-            color: Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              "${intToUnits(stateProvider.netShareQty)}",
+              style: const TextStyle(
+                color: Color(0xFF0099CC),
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+              ),
+            ),
           ),
         ),
       ],
@@ -1735,16 +1781,21 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             ),
           ),
         ),
-        Text(
-          stateProvider.simulationTradesCashGain.toStringAsFixed(2),
-          style: TextStyle(
-            color:
-                Provider.of<BuySellProvider>(context).simulationTradesCashGain <
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              stateProvider.simulationTradesCashGain.toStringAsFixed(2),
+              style: TextStyle(
+                color: Provider.of<BuySellProvider>(context)
+                            .simulationTradesCashGain <
                         0
                     ? Colors.redAccent
                     : Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+              ),
+            ),
           ),
         ),
       ],
@@ -1768,16 +1819,25 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             ),
           ),
         ),
-        Text(
-          (-stateProvider.simulationTradesCashGain / stateProvider.netShareQty)
-              .toStringAsFixed(2),
-          style: TextStyle(
-            color:
-                (stateProvider.simulationTradesCashGain / defaultBuySellQty) < 0
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              stateProvider.netShareQty != 0
+                  ? (-stateProvider.simulationTradesCashGain /
+                          stateProvider.netShareQty)
+                      .toStringAsFixed(2)
+                  : "0",
+              style: TextStyle(
+                color: (stateProvider.simulationTradesCashGain /
+                            defaultBuySellQty) <
+                        0
                     ? Colors.redAccent
                     : Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+              ),
+            ),
           ),
         ),
       ],
@@ -1797,15 +1857,21 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             ),
           ),
         ),
-        Text(
-          "${stateProvider.extraCashInSimulation.toStringAsFixed(2)} (${((stateProvider.extraCashInSimulation) / (stateProvider.buyInSimulation + stateProvider.sellInSimulation)).toStringAsFixed(2)})",
-          style: TextStyle(
-            color:
-                (stateProvider.simulationTradesCashGain / defaultBuySellQty) < 0
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              "${stateProvider.extraCashInSimulation.toStringAsFixed(2)} (${((stateProvider.extraCashInSimulation) / (stateProvider.buyInSimulation + stateProvider.sellInSimulation)).toStringAsFixed(2)})",
+              style: TextStyle(
+                color: (stateProvider.simulationTradesCashGain /
+                            defaultBuySellQty) <
+                        0
                     ? Colors.redAccent
                     : Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+              ),
+            ),
           ),
         ),
       ],
@@ -1944,6 +2010,10 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
 
   List<Widget> ladderBackTestTabularView(BuySellProvider stateProvider) {
     return [
+      simulationDurationWidget(stateProvider),
+      const SizedBox(
+        height: 10,
+      ),
       sharesBoughtSoldPerTradeWidget(stateProvider),
       const SizedBox(
         height: 10,
@@ -1975,10 +2045,13 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     return _loadingHistoricalData
         ? SizedBox()
         : !_symbolDataAvailable
-            ? Text(
-                "We're sorry, but the historical data for ${widget.stockName} is currently unavailable.",
-                style: TextStyle(color: Colors.yellow),
-                textAlign: TextAlign.center,
+            ? Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: Text(
+                  "Historical data not available for simulation",
+                  style: TextStyle(color: Colors.yellow, fontSize: 12),
+                  textAlign: TextAlign.center,
+                ),
               )
             : SizedBox();
   }
@@ -2014,14 +2087,15 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // const SizedBox(height: 20),
+                      if (graphicalModeEnable) const SizedBox(height: 20),
                       if (graphicalModeEnable)
                         graphicalModeBuySellChart()
                       else
                         tabularModeLadderChart(),
-                      const SizedBox(
-                        height: 30,
-                      ),
+                      if (!graphicalModeEnable)
+                        const SizedBox(
+                          height: 18,
+                        ),
                       Consumer<BuySellProvider>(
                         builder: (_, stateProvider, __) {
                           return SizedBox(
