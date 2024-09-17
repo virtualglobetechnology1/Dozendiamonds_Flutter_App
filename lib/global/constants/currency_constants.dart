@@ -1,11 +1,36 @@
 import 'package:flutter/material.dart';
 
-class CurrencyConstants {
-  String currency = "₹"; // Use ₹ or $
-  String? selectedCountry;
+class CurrencyConstants extends ChangeNotifier {
+  bool _isCountryUsa = false;
+  String? _currency;
+  String? _selectedCountry;
 
+  // Getter for isCountryUsa
+  bool get isCountryUsa => _isCountryUsa;
+
+  // Setter for isCountryUsa with notifyListeners
+  set isCountryUsa(bool value) {
+    _isCountryUsa = value;
+    _updateCurrencyAndCountry();
+    notifyListeners();
+  }
+
+  // Getter for currency
+  String get currency => _currency ?? '₹'; // Defaults to ₹ if null
+
+  // Getter for selectedCountry
+  String get selectedCountry =>
+      _selectedCountry ?? 'India'; // Defaults to India if null
+
+  // Constructor
   CurrencyConstants() {
-    selectedCountry = currency == "₹" ? "India" : "USA";
+    _updateCurrencyAndCountry(); // Initialize currency and country values based on the current _isCountryUsa value
+  }
+
+  // Private method to update currency and country based on isCountryUsa value
+  void _updateCurrencyAndCountry() {
+    _currency = _isCountryUsa ? "\$" : "₹";
+    _selectedCountry = _isCountryUsa ? "USA" : "India";
   }
 }
 

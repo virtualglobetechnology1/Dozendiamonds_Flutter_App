@@ -213,6 +213,28 @@ class _SettingPageState extends State<SettingPage> {
     );
   }
 
+  Widget switchCountry() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text("Country options", style: TextStyle(fontSize: 17)),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text("Switch to USA"),
+            Switch(
+              value: false,
+              onChanged: (value) {},
+              inactiveTrackColor: Colors.grey,
+              inactiveThumbColor: Colors.white,
+              activeColor: const Color(0xFF0099CC),
+            )
+          ])
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -242,10 +264,12 @@ class _SettingPageState extends State<SettingPage> {
                     //   height: 20,
                     // ),
                     displaySettings(tradingOptions),
+
                     // mainContent(),
                     SizedBox(
                       height: 30,
                     ),
+                    switchCountry(),
                     // displaySettings(multipleLadder),
                   ],
                 ),
