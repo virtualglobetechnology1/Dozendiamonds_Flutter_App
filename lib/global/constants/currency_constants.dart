@@ -1,8 +1,58 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-class CurrencyConstants {
-  String currency = "₹"; // $
-  // String currency = "\$"; // $
+class CurrencyConstants extends ChangeNotifier {
+  bool _isCountryUsa = true;
+  String? _currency;
+  String? _selectedCountry;
+
+  // Shared Preferences key
+  static const String isCountryUsaKey = 'isCountryUsa';
+
+  // Getter for isCountryUsa
+  bool get isCountryUsa => _isCountryUsa;
+
+  // Setter for isCountryUsa with notifyListeners and storing in SharedPreferences
+  set isCountryUsa(bool value) {
+    _isCountryUsa = value;
+    _updateCurrencyAndCountry();
+    _saveIsCountryUsaToPreferences(); // Save the value to SharedPreferences
+    notifyListeners();
+  }
+
+  // Getter for currency
+  String get currency => _currency ?? '₹'; // Defaults to ₹ if null
+
+  // Getter for selectedCountry
+  String get selectedCountry =>
+      _selectedCountry ?? 'India'; // Defaults to India if null
+
+  // Constructor
+  CurrencyConstants() {
+    _loadIsCountryUsaFromPreferences(); // Load the saved value on initialization
+  }
+
+  // Private method to update currency and country based on isCountryUsa value
+  void _updateCurrencyAndCountry() {
+    _currency = _isCountryUsa ? "\$" : "₹";
+    _selectedCountry = _isCountryUsa ? "USA" : "India";
+  }
+
+  Future<void> _saveIsCountryUsaToPreferences() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setBool(isCountryUsaKey, _isCountryUsa);
+  }
+
+  Future<void> _loadIsCountryUsaFromPreferences() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    _isCountryUsa = prefs.getBool(isCountryUsaKey) ?? true;
+    _updateCurrencyAndCountry();
+    notifyListeners();
+  }
+
+//   Future<void> setCountryInDatabase()async{
+// await toggleCountry();
+//   }
 }
 
 class CurrencyIcon extends StatelessWidget {
@@ -18,7 +68,9 @@ class CurrencyIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Icon(
-      Icons.currency_rupee_sharp,
+      (CurrencyConstants().currency == "₹")
+          ? Icons.currency_rupee_sharp
+          : Icons.attach_money,
       // Icons.attach_money,
       size: size, // Use the size parameter
       color: color, // Use the color parameter

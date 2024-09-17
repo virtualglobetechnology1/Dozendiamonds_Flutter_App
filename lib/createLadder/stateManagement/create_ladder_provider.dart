@@ -948,6 +948,7 @@ class CreateLadderProvider extends ChangeNotifier {
     try {
       LadderCreationTickerResponse? value =
           await RestApiService().fetchLadderCreationTickers();
+
       _accountCashForNewLadders =
           double.tryParse(value.data?.accountCashForNewLadders ?? "0.0") ?? 0.0;
       _accountUnallocatedCash =

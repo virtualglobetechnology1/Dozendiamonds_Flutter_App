@@ -97,8 +97,10 @@ class _AddFundsState extends State<AddFunds> {
     List<List<dynamic>> accountDetailsStrings = [
       [
         "(a)Unallocated Cash",
-        amountToInrFormat(double.tryParse(
-            _fundsProvider.accountCashDetails?.data?.accountUnallocatedCash ??
+        amountToInrFormat(
+            context,
+            double.tryParse(_fundsProvider
+                    .accountCashDetails?.data?.accountUnallocatedCash ??
                 "0.0")),
         _customHomeAppBarProvider?.accountInfoBarFieldVisibility
                 .showUnallocatedCashLeftForTrading ??
@@ -107,9 +109,11 @@ class _AddFundsState extends State<AddFunds> {
       ],
       [
         "(c)Cash Needed for active ladders",
-        amountToInrFormat(double.tryParse(_fundsProvider
-                .accountCashDetails?.data?.accountCashNeededForLadders ??
-            "0.0")),
+        amountToInrFormat(
+            context,
+            double.tryParse(_fundsProvider
+                    .accountCashDetails?.data?.accountCashNeededForLadders ??
+                "0.0")),
         _customHomeAppBarProvider?.accountInfoBarFieldVisibility
                 .showCashNeededForActiveLadders ??
             false,
@@ -117,7 +121,7 @@ class _AddFundsState extends State<AddFunds> {
       ],
       [
         "Extra cash(d)left(b-c)/(e)generated",
-        "${amountToInrFormat(double.tryParse(_fundsProvider.accountCashDetails?.data?.accountExtraCashGenerated ?? "0.0")) ?? "N/A"}/\n${amountToInrFormat(double.tryParse(_fundsProvider.accountCashDetails?.data?.accountExtraCashLeft ?? "0.0")) ?? "N/A"}",
+        "${amountToInrFormat(context, double.tryParse(_fundsProvider.accountCashDetails?.data?.accountExtraCashGenerated ?? "0.0")) ?? "N/A"}/\n${amountToInrFormat(context, double.tryParse(_fundsProvider.accountCashDetails?.data?.accountExtraCashLeft ?? "0.0")) ?? "N/A"}",
         _customHomeAppBarProvider
                 ?.accountInfoBarFieldVisibility.showExtraCash ??
             false,
@@ -125,9 +129,11 @@ class _AddFundsState extends State<AddFunds> {
       ],
       [
         "Cash for new ladders(a+d)",
-        amountToInrFormat(double.tryParse(_fundsProvider
-                    .accountCashDetails?.data?.accountCashForNewLadders ??
-                "0.0")) ??
+        amountToInrFormat(
+                context,
+                double.tryParse(_fundsProvider
+                        .accountCashDetails?.data?.accountCashForNewLadders ??
+                    "0.0")) ??
             "N/A",
         _customHomeAppBarProvider
                 ?.accountInfoBarFieldVisibility.showCashForNewLadders ??
@@ -136,8 +142,10 @@ class _AddFundsState extends State<AddFunds> {
       ],
       [
         "Funds in play(b+c)",
-        amountToInrFormat(double.tryParse(
-                _fundsProvider.accountCashDetails?.data?.accountFundsInPlay ??
+        amountToInrFormat(
+                context,
+                double.tryParse(_fundsProvider
+                        .accountCashDetails?.data?.accountFundsInPlay ??
                     "0.0")) ??
             "N/A",
         _customHomeAppBarProvider
@@ -434,9 +442,12 @@ class _AddFundsState extends State<AddFunds> {
                                     ],
                                   ),
                                   Text(
-                                    amountToInrFormat(double.tryParse(
-                                            _fundsProvider.accountCashDetails
-                                                    ?.data?.accountCashLeft ??
+                                    amountToInrFormat(
+                                            context,
+                                            double.tryParse(_fundsProvider
+                                                    .accountCashDetails
+                                                    ?.data
+                                                    ?.accountCashLeft ??
                                                 "0.0")) ??
                                         "N/A",
                                     style: TextStyle(

@@ -8,7 +8,7 @@ import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
 import '../../AC_trades/models/close_trade_request.dart';
 import 'package:flutter/material.dart';
-import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
+import '../models/get_all_unsettled_trade_list_response.dart';
 
 import '../services/trades_rest_api_service.dart';
 

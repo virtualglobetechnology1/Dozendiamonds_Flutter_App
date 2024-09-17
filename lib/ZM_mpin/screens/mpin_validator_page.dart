@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 
@@ -42,9 +43,11 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
 
+  ApiStateProvider? _apiStateProvider;
   @override
   void initState() {
     super.initState();
+    _apiStateProvider = Provider.of(context, listen: false);
     // _tradeMainProvider = Provider.of(context, listen: false);
     // _ladderProvider = Provider.of(context, listen: false);
     // _orderProvider = Provider.of(context, listen: false);
@@ -109,7 +112,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
     }).catchError((err) {
       textEditingController.clear();
       Navigator.pop(context);
-      print(err);
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     });
   }
 

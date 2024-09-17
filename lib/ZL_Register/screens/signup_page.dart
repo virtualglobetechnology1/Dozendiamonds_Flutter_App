@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart';
 
@@ -40,12 +41,15 @@ class _SingUpPageState extends State<SignUpPage> {
   final bool _isObscure1 = false;
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
+
+  ApiStateProvider? _apiStateProvider;
   // final _formfield = GlobalKey<FormState>();
 
   MobileNumberCodeModel? selectedMobileNumberCode;
   @override
   void initState() {
     super.initState();
+    _apiStateProvider = Provider.of(context, listen: false);
     // registerCommonScreenProvider =
     //     Provider.of<RegisterCommonScreenProvider>(context, listen: false);
   }
@@ -70,7 +74,7 @@ class _SingUpPageState extends State<SignUpPage> {
         //     context, MaterialPageRoute(builder: (context) => LoginPage()));
       });
     }).catchError((err) {
-      print("error in the regiseter user $err");
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     });
   }
 

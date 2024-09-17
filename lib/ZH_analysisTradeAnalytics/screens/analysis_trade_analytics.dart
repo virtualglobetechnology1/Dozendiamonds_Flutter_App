@@ -372,8 +372,10 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                                             padding: EdgeInsets.symmetric(
                                                 vertical: 5, horizontal: 5),
                                             child: Text(
-                                              amountToInrFormat(double.parse(
-                                                      tableData.price!)) ??
+                                              amountToInrFormat(
+                                                      context,
+                                                      double.parse(
+                                                          tableData.price!)) ??
                                                   "N/A",
                                               textAlign: TextAlign.center,
                                             )),
@@ -385,6 +387,7 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                                                     0
                                                 ? Text(
                                                     amountToInrFormat(
+                                                            context,
                                                             double.parse(
                                                                 tableData
                                                                     .cost!)) ??
@@ -392,7 +395,7 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                                                     textAlign: TextAlign.center,
                                                   )
                                                 : Text(
-                                                    "{ ${amountToInrFormat(double.parse(tableData.cost!))} }",
+                                                    "{ ${amountToInrFormat(context, double.parse(tableData.cost!))} }",
                                                     textAlign: TextAlign.center,
                                                     style: TextStyle(
                                                         color: Colors.orange),
@@ -404,14 +407,16 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                                                         tableData.profit!) >=
                                                     0
                                                 ? Text(
-                                                    amountToInrFormat(double
-                                                            .parse(tableData
-                                                                .profit!)) ??
+                                                    amountToInrFormat(
+                                                            context,
+                                                            double.parse(
+                                                                tableData
+                                                                    .profit!)) ??
                                                         "N/A",
                                                     textAlign: TextAlign.center,
                                                   )
                                                 : Text(
-                                                    "{ ${amountToInrFormat(double.parse(tableData.profit!))} }",
+                                                    "{ ${amountToInrFormat(context, double.parse(tableData.profit!))} }",
                                                     textAlign: TextAlign.center,
                                                     style: TextStyle(
                                                         color: Colors.orange),

@@ -1,14 +1,15 @@
 import '../../global/models/api_request_response.dart';
 
-class GetAllPositionResponse implements ApiRequestResponse {
+class GetAllOpenPositionsResponse implements ApiRequestResponse {
   bool? status;
   String? message;
   Success? success;
   List<Data>? data;
 
-  GetAllPositionResponse({this.status, this.message, this.success, this.data});
+  GetAllOpenPositionsResponse(
+      {this.status, this.message, this.success, this.data});
   @override
-  GetAllPositionResponse fromJson(Map<String, dynamic> json) {
+  GetAllOpenPositionsResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
     success = json['success'] != null
@@ -70,8 +71,13 @@ class Data implements ApiRequestResponse {
   String? createdAt;
   String? updatedAt;
   String? posTtlPL;
+  String? posUnrealizedProfit;
+  String? posAveragePurchasePrice;
+  String? posRealizedProfit;
   String? totalReturn;
   String? averagePurchaseCost;
+  String? cashSpent;
+  String? cashAllocated;
   String? currentPrice;
   String? totalCost;
 
@@ -86,6 +92,11 @@ class Data implements ApiRequestResponse {
       this.createdAt,
       this.updatedAt,
       this.posTtlPL,
+      this.posAveragePurchasePrice,
+      this.posUnrealizedProfit,
+      this.posRealizedProfit,
+      this.cashAllocated,
+      this.cashSpent,
       this.totalReturn,
       this.averagePurchaseCost,
       this.totalCost,
@@ -102,6 +113,11 @@ class Data implements ApiRequestResponse {
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     posTtlPL = json['pos_ttl_p_l'];
+    posUnrealizedProfit = json['pos_unrealized_profit'];
+    posAveragePurchasePrice = json['pos_average_purchase_price'];
+    cashSpent = json['cash_spent'];
+    cashAllocated = json['cash_allocated'];
+    posRealizedProfit = json['pos_realized_profit'];
     totalReturn = json['total_return'];
     averagePurchaseCost = json['average_purchase_cost'];
     currentPrice = json['current_price'];
@@ -122,6 +138,11 @@ class Data implements ApiRequestResponse {
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     data['pos_ttl_p_l'] = this.posTtlPL;
+    data['pos_unrealized_profit'] = this.posUnrealizedProfit;
+    data['cash_allocated'] = this.cashAllocated;
+    data['cash_spent'] = this.cashSpent;
+    data['pos_average_purchase_price'] = this.posAveragePurchasePrice;
+    data['pos_realized_profit'] = this.posRealizedProfit;
     data['total_return'] = this.totalReturn;
     data['average_purchase_cost'] = this.averagePurchaseCost;
     data['current_price'] = this.currentPrice;

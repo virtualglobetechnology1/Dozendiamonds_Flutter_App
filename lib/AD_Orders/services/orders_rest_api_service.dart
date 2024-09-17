@@ -1,8 +1,11 @@
 import 'dart:convert';
+import 'package:dozen_diamond/AD_Orders/constants/order_rest_api_services_dummy_data.dart';
+import 'package:dozen_diamond/AD_Orders/models/get_all_open_order_list_response.dart';
 import 'package:dozen_diamond/AD_Orders/models/partial_order_generation_request.dart';
 import 'package:dozen_diamond/AD_Orders/models/partial_order_generation_response.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../global/constants/app_modules.dart';
@@ -11,7 +14,6 @@ import 'package:dozen_diamond/global/constants/api_constants.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../models/close_order_request.dart';
 import '../models/close_order_response.dart';
-import '../models/get_all_stock_order_list_reponse.dart';
 import '../models/user_order_download_csv_response.dart';
 
 class OrdersRestApiService {
@@ -24,7 +26,7 @@ class OrdersRestApiService {
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<GetAllStockOrderListResponse?> getAllStockOrderList() async {
+  Future<GetAllOpenOrderListResponse?> getAllStockOrderList() async {
     try {
       var accessToken = await _generateToken;
 
@@ -36,13 +38,17 @@ class OrdersRestApiService {
       });
 
       if (httpStatusChecker(response)) {
-        return GetAllStockOrderListResponse()
+        return GetAllOpenOrderListResponse()
             .fromJson(jsonDecode(response.body));
       } else {
         throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
-      throw e;
+      if (kDebugMode) {
+        return OrderRestApiServiceDummyData().getOpenOrdersDummyData();
+      } else {
+        throw e;
+      }
     }
   }
 

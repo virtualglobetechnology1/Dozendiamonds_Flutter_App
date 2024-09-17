@@ -556,9 +556,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           child: Container(
               alignment: Alignment.centerRight,
               margin: EdgeInsets.only(right: 15),
-              child: Text(
-                  amountToInrFormat(stateProvider!.accountUnallocatedCash) ??
-                      "N/A")),
+              child: Text(amountToInrFormat(
+                      context, stateProvider!.accountUnallocatedCash) ??
+                  "N/A")),
         ),
       ],
     );
@@ -578,7 +578,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 alignment: Alignment.centerRight,
                 margin: EdgeInsets.only(right: 15),
                 child: Text(
-                    "${amountToInrFormat(stateProvider?.accountExtraCashGenerated ?? 0.0)}/${amountToInrFormat(stateProvider?.accountExtraCashLeft ?? 0.0)}"))),
+                    "${amountToInrFormat(context, stateProvider?.accountExtraCashGenerated ?? 0.0)}/${amountToInrFormat(context, stateProvider?.accountExtraCashLeft ?? 0.0)}"))),
       ],
     );
   }

@@ -8,7 +8,7 @@ import '../../AA_positions/models/close_position_request.dart';
 import 'package:flutter/material.dart';
 
 import '../../global/services/num_formatting.dart';
-import '../../AA_positions/models/get_all_position_response.dart';
+import '../models/get_all_open_position_response.dart';
 import '../services/positions_rest_api_service.dart';
 
 class PositionsTab extends StatefulWidget {
@@ -22,7 +22,7 @@ class PositionsTab extends StatefulWidget {
 class _PositionsTabState extends State<PositionsTab> {
   List<bool> activePositionVisible = [];
   bool isError = false;
-  GetAllPositionResponse? getAllPositionResponse;
+  GetAllOpenPositionsResponse? getAllPositionResponse;
   PositionProvider? _positionProvider;
   TradeMainProvider? _tradeMainProvider;
   ClosePositionRequest? closePositionReq;
@@ -127,26 +127,26 @@ class _PositionsTabState extends State<PositionsTab> {
   }
 
   Widget positionUI({required Data position, required int index}) {
-    double totalCashAllocated = 0;
-    double cashSpentOnStock = 0.0;
-    double avgPurchasePrice = 0.0;
-    List<LadderListModel> value = _ladderProvider!.stockLadders
-        .where((e) => e.stockName == position.posStockName)
-        .toList();
-    for (int i = 0; i < value[0].ladders.length; i++) {
-      if (value[0].ladders[i].ladStatus == FilterOption.active) {
-        totalCashAllocated +=
-            (double.tryParse(value[0].ladders[i].ladCashAllocated) ?? 0);
-        cashSpentOnStock +=
-            double.tryParse(value[0].ladders[i].ladCashGain ?? "0.0") ?? 0.0;
-      }
-    }
+    // double totalCashAllocated = 0;
+    // double cashSpentOnStock = 0.0;
+    // double avgPurchasePrice = 0.0;
+    // List<LadderListModel> value = _ladderProvider!.stockLadders
+    //     .where((e) => e.stockName == position.posStockName)
+    //     .toList();
+    // for (int i = 0; i < value[0].ladders.length; i++) {
+    //   if (value[0].ladders[i].ladStatus == FilterOption.active) {
+    //     totalCashAllocated +=
+    //         (double.tryParse(value[0].ladders[i].ladCashAllocated) ?? 0);
+    //     cashSpentOnStock +=
+    //         double.tryParse(value[0].ladders[i].ladCashGain ?? "0.0") ?? 0.0;
+    //   }
+    // }
     int newIndex = index + 1;
-    avgPurchasePrice = cashSpentOnStock / (position.posTotalBuyQty ?? 1);
-    double? realizedProfit = double.parse(position.posTtlPL ?? "0.0");
-    double? unrealizedProfit = (position.posTotalBuyQty ?? 0) *
-            (double.tryParse(position.currentPrice ?? "0.0") ?? 0.0) +
-        cashSpentOnStock;
+    // avgPurchasePrice = cashSpentOnStock / (position.posTotalBuyQty ?? 1);
+    // double? realizedProfit = double.parse(position.posTtlPL ?? "0.0");
+    // double? unrealizedProfit = (position.posTotalBuyQty ?? 0) *
+    //         (double.tryParse(position.currentPrice ?? "0.0") ?? 0.0) +
+    //     cashSpentOnStock;
     if (_tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
         _tradeMainProvider!.selectedTickerForSimulation ==
             position.posStockName) {
@@ -210,7 +210,7 @@ class _PositionsTabState extends State<PositionsTab> {
                                 text: "Unrealized profit:",
                               ),
                               TextSpan(
-                                text: " N/A",
+                                text: " ${position.posUnrealizedProfit}",
                                 style: TextStyle(
                                   fontSize: 16,
                                   color: Colors.white,
@@ -232,7 +232,7 @@ class _PositionsTabState extends State<PositionsTab> {
                                 text: "Realized profit:",
                               ),
                               TextSpan(
-                                text: " N/A",
+                                text: " ${position.posRealizedProfit}",
                                 style: TextStyle(
                                   fontSize: 16,
                                   color: Colors.white,
@@ -248,7 +248,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Average purchase price: ${numToCurrency(-avgPurchasePrice)}",
+                          "Average purchase price: ${position.posAveragePurchasePrice}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -256,7 +256,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Cash spent: ${numToCurrency(-cashSpentOnStock)}",
+                          "Cash spent: ${position.cashSpent}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -264,7 +264,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Cash allocated: ${numToCurrency(totalCashAllocated)}",
+                          "Cash allocated: ${position.cashAllocated}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:dozen_diamond/ZI_Search/services/search_rest_api_routes.dart';
 
@@ -24,6 +25,8 @@ import '../models/selected_stock_list_respone.dart';
 
 class SearchRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
+  CurrencyConstants currencyConstants = CurrencyConstants();
+
   AppModule appModule = AppModule();
   static const baseUrl1_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
@@ -155,9 +158,8 @@ class SearchRestApiService {
       var accessToken = await _generateToken;
 
       final String urlString =
-          "$simpleBaseUrl${SearchRestApiRoutes.searchTicker}?ticker=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&pageNumber=${getSearchingStocksByNameRequest.pageNumber}&sector=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.sectorName)}";
+          "$simpleBaseUrl${SearchRestApiRoutes.searchTicker}?ticker=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.stockName)}&pageNumber=${getSearchingStocksByNameRequest.pageNumber}&sector=${Uri.encodeQueryComponent(getSearchingStocksByNameRequest.sectorName)}&country=${currencyConstants.selectedCountry}";
       var url = Uri.parse(urlString);
-
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,

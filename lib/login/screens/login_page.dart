@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZG_signupEmail/services/signup_email_rest_api_service.dart';
@@ -36,6 +37,8 @@ class _LoginPageState extends State<LoginPage> {
 
   final bool _isObscure1 = false;
 
+  ApiStateProvider? _apiStateProvider;
+
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
   @override
   void initState() {
@@ -50,6 +53,7 @@ class _LoginPageState extends State<LoginPage> {
         navigateAuthenticationProvider.selectedIndex = 3;
       }
     });
+    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   Future<void> verifyEmailShootOtp() async {
@@ -79,6 +83,7 @@ class _LoginPageState extends State<LoginPage> {
       password: textEditingController1.text,
     ))
         .then((res) {
+      ApiStateProvider().resetApiRetry();
       SharedPreferences.getInstance().then((pref) {
         if (widget.forgotMpin || !res!.data!.regMpinExist!) {
           print("in if");
@@ -113,7 +118,8 @@ class _LoginPageState extends State<LoginPage> {
         );
         verifyEmailShootOtp();
       } else {
-        print(err);
+        restApiErrorDialog(context,
+            error: err, action: _loginUser, apiState: _apiStateProvider!);
       }
     });
   }
