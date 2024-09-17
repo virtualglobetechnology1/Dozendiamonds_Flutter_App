@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'package:dozen_diamond/AC_trades/constants/trades_rest_api_dummy_data.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../global/constants/app_modules.dart';
@@ -9,7 +11,7 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/models/http_api_exception.dart';
 import '../models/close_trade_request.dart';
 import '../models/close_trade_response.dart';
-import '../models/get_all_executed_trade_list_response.dart';
+import '../models/get_all_unsettled_trade_list_response.dart';
 import '../models/reduce_trade_request.dart';
 import '../models/reduce_trade_response.dart';
 import '../models/replicate_trade_request.dart';
@@ -28,7 +30,7 @@ class TradesRestApiService {
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<GetAllExecutedTradeListResponse?> getAllExecutedTradeList() async {
+  Future<GetAllUnsettledTradeListResponse?> getAllUnsettledTradeList() async {
     try {
       var accessToken = await _generateToken;
 
@@ -40,13 +42,17 @@ class TradesRestApiService {
       });
 
       if (httpStatusChecker(response)) {
-        return GetAllExecutedTradeListResponse()
+        return GetAllUnsettledTradeListResponse()
             .fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      throw e;
+      if (kDebugMode) {
+        return TradesRestApiServiceDummyData().getUnsettledTradesDummyData();
+      } else {
+        throw e;
+      }
     }
   }
 

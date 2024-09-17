@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../global/constants/currency_constants.dart';
 import '../../global/functions/debouncer.dart';
 import '../../global/models/http_api_exception.dart';
 import '../models/add_sector_wise_stock_list.dart';
@@ -206,27 +207,49 @@ class SearchProvider extends ChangeNotifier {
   }
 
   void fillDummyData() {
-    tickerList = [
-      TickerModel(
-          tickerId: 3637,
-          tickerExchange: "BSE",
-          tickerIssuerName: "Tata Consultancy Services Ltd.",
-          ticker: "TCS",
-          isSelected: false),
-      TickerModel(
-          tickerId: 53,
-          tickerExchange: "BSE",
-          tickerIssuerName: "Aarti Industries Ltd",
-          ticker: "AARTIIND",
-          isSelected: false),
-      TickerModel(
-          tickerId: 4036,
-          tickerExchange: "BSE",
-          tickerIssuerName: "Wipro  Ltd.,",
-          ticker: "WIPRO",
-          isSelected: false)
-    ];
-    notifyListeners();
+    if (CurrencyConstants().currency == "₹") {
+      tickerList = [
+        TickerModel(
+            tickerId: 3637,
+            tickerExchange: "BSE",
+            tickerIssuerName: "Tata Consultancy Services Ltd.",
+            ticker: "TCS",
+            isSelected: false),
+        TickerModel(
+            tickerId: 53,
+            tickerExchange: "BSE",
+            tickerIssuerName: "Aarti Industries Ltd",
+            ticker: "AARTIIND",
+            isSelected: false),
+        TickerModel(
+            tickerId: 4036,
+            tickerExchange: "BSE",
+            tickerIssuerName: "Wipro  Ltd.,",
+            ticker: "WIPRO",
+            isSelected: false)
+      ];
+    } else {
+      tickerList = [
+        TickerModel(
+            tickerId: 3637,
+            tickerExchange: "NASDAQ",
+            tickerIssuerName: "Microsoft Corp",
+            ticker: "MSFT",
+            isSelected: false),
+        TickerModel(
+            tickerId: 53,
+            tickerExchange: "NASDAQ",
+            tickerIssuerName: "Alphabet Inc Class C",
+            ticker: "GOOG",
+            isSelected: false),
+        TickerModel(
+            tickerId: 4036,
+            tickerExchange: "NASDAQ",
+            tickerIssuerName: "Amazon.com Inc",
+            ticker: "AMZN",
+            isSelected: false)
+      ];
+    }
   }
 
   // void removeFromList(int index) {

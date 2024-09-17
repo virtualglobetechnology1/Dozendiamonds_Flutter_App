@@ -1779,11 +1779,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             child: Text(
               stateProvider.simulationTradesCashGain.toStringAsFixed(2),
               style: TextStyle(
-                color: Provider.of<BuySellProvider>(context)
-                            .simulationTradesCashGain <
-                        0
-                    ? Colors.redAccent
-                    : Color(0xFF0099CC),
+                color: Color(0xFF0099CC),
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
               ),
@@ -1821,11 +1817,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                       .toStringAsFixed(2)
                   : "0",
               style: TextStyle(
-                color: (stateProvider.simulationTradesCashGain /
-                            defaultBuySellQty) <
-                        0
-                    ? Colors.redAccent
-                    : Color(0xFF0099CC),
+                color: Color(0xFF0099CC),
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
               ),
@@ -1855,11 +1847,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             child: Text(
               "${stateProvider.extraCashInSimulation.toStringAsFixed(2)} (${((stateProvider.extraCashInSimulation) / (stateProvider.buyInSimulation + stateProvider.sellInSimulation)).toStringAsFixed(2)})",
               style: TextStyle(
-                color: (stateProvider.simulationTradesCashGain /
-                            defaultBuySellQty) <
-                        0
-                    ? Colors.redAccent
-                    : Color(0xFF0099CC),
+                color: Color(0xFF0099CC),
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
               ),

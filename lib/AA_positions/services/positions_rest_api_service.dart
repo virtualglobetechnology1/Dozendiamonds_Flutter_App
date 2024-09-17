@@ -1,6 +1,8 @@
 import 'dart:convert';
+import 'package:dozen_diamond/AA_positions/constants/position_rest_api_service_dummy_data.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../global/constants/app_modules.dart';
@@ -9,7 +11,7 @@ import 'package:dozen_diamond/global/constants/api_constants.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../models/close_position_request.dart';
 import '../models/close_position_response.dart';
-import '../models/get_all_position_response.dart';
+import '../models/get_all_open_position_response.dart';
 import '../models/user_position_download_csv_response.dart';
 
 class PositionRestApiService {
@@ -22,7 +24,7 @@ class PositionRestApiService {
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<GetAllPositionResponse?> getAllPosition() async {
+  Future<GetAllOpenPositionsResponse?> getAllOpenPositions() async {
     try {
       var accessToken = await authentication.generateToken();
 
@@ -41,12 +43,17 @@ class PositionRestApiService {
       );
 
       if (httpStatusChecker(response)) {
-        return GetAllPositionResponse().fromJson(jsonDecode(response.body));
+        return GetAllOpenPositionsResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      throw e;
+      if (kDebugMode) {
+        return PositionRestApiServiceDummyData().getOpenPositionsDummyData();
+      } else {
+        throw e;
+      }
     }
   }
 

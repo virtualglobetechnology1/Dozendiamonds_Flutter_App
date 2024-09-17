@@ -49,7 +49,7 @@ String amountToInrFormatCLP(double amount,
     {bool showSymbol = false, int decimalDigit = 0}) {
   return NumberFormat.currency(
     locale: 'en_IN',
-    symbol: showSymbol ? "₹" : "",
+    symbol: showSymbol ? "${CurrencyConstants().currency}" : "",
     decimalDigits: decimalDigit,
   ).format(amount);
 }

@@ -1,5 +1,5 @@
 import '../../AC_trades/models/total_position_trade_action_request.dart';
-import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
+import '../models/get_all_unsettled_trade_list_response.dart';
 import 'package:flutter/material.dart';
 
 import '../../AC_trades/widgets/close_trade_confirm_dialog.dart';

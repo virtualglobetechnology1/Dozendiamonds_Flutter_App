@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class CurrencyConstants {
-  String currency = "₹"; // Use ₹ or $
+  String currency = "\$"; // Use ₹ or $
   String? selectedCountry;
 
   CurrencyConstants() {
@@ -22,7 +22,9 @@ class CurrencyIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Icon(
-      Icons.currency_rupee_sharp,
+      (CurrencyConstants().currency == "₹")
+          ? Icons.currency_rupee_sharp
+          : Icons.attach_money,
       // Icons.attach_money,
       size: size, // Use the size parameter
       color: color, // Use the color parameter

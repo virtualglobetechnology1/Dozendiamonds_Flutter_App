@@ -13,7 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import '../../global/services/num_formatting.dart';
-import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
+import '../models/get_all_unsettled_trade_list_response.dart';
 import '../services/trades_rest_api_service.dart';
 
 class TradesTab extends StatefulWidget {
@@ -26,7 +26,7 @@ class TradesTab extends StatefulWidget {
 }
 
 class _TradesTabState extends State<TradesTab> {
-  GetAllExecutedTradeListResponse? getAllExecutedTradeListResponse;
+  GetAllUnsettledTradeListResponse? getAllExecutedTradeListResponse;
   bool isError = false;
   List<bool> tradeActionVisible = [];
   final _replicateTradeFormKey = GlobalKey<FormState>();
