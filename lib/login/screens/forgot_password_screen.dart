@@ -1,4 +1,4 @@
-
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 
 import '../../global/functions/helper.dart';
@@ -24,12 +24,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final emailController = TextEditingController();
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
-
+  ApiStateProvider? _apiStateProvider;
   final bool _isObscure1 = false;
   @override
   void initState() {
     super.initState();
-
+    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   Future<void> forgotPassword() async {
@@ -37,6 +37,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       await LoginRestApiService().forgotPassword(ForgotPasswordRequest(
         email: emailController.text.toString(),
       ));
+      ApiStateProvider().resetApiRetry();
       if (mounted) {
         Fluttertoast.showToast(
             msg:
@@ -51,7 +52,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       }
     } on HttpApiException catch (err) {
       emailController.clear();
-      print(err.errorTitle);
+      restApiErrorDialog(context,
+          error: err, action: forgotPassword, apiState: _apiStateProvider!);
     }
   }
 
@@ -139,13 +141,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       appBar: AppBar(
         leading: InkWell(
           onTap: () {
-            if(navigateAuthenticationProvider.previousIndex == 5){
+            if (navigateAuthenticationProvider.previousIndex == 5) {
               navigateAuthenticationProvider.previousIndex = 3;
               navigateAuthenticationProvider.selectedIndex = 5;
             } else {
               navigateAuthenticationProvider.selectedIndex = 1;
             }
-
           },
           child: Icon(
             Icons.arrow_back_ios,
@@ -224,7 +225,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             Center(
               child: InkWell(
                 onTap: () {
-                  navigateAuthenticationProvider.previousIndex = navigateAuthenticationProvider.selectedIndex;
+                  navigateAuthenticationProvider.previousIndex =
+                      navigateAuthenticationProvider.selectedIndex;
                   navigateAuthenticationProvider.selectedIndex = 1;
                 },
                 child: const Text(
@@ -309,7 +311,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         horizontal: 20, vertical: 20),
                     child: OutlinedButton(
                       onPressed: () {
-                        navigateAuthenticationProvider.previousIndex = navigateAuthenticationProvider.selectedIndex;
+                        navigateAuthenticationProvider.previousIndex =
+                            navigateAuthenticationProvider.selectedIndex;
                         navigateAuthenticationProvider.selectedIndex = 0;
                         // Navigator.pushReplacement(
                         //   context,

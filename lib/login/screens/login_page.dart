@@ -1,4 +1,4 @@
-
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZG_signupEmail/services/signup_email_rest_api_service.dart';
@@ -36,6 +36,8 @@ class _LoginPageState extends State<LoginPage> {
 
   final bool _isObscure1 = false;
 
+  ApiStateProvider? _apiStateProvider;
+
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
   @override
   void initState() {
@@ -45,10 +47,12 @@ class _LoginPageState extends State<LoginPage> {
         Provider.of<NavigateAuthenticationProvider>(context, listen: false);
     SharedPreferences.getInstance().then((value) async {
       if (value.getInt("reg_id") != null && !widget.forgotMpin) {
-        navigateAuthenticationProvider.previousIndex = navigateAuthenticationProvider.selectedIndex;
+        navigateAuthenticationProvider.previousIndex =
+            navigateAuthenticationProvider.selectedIndex;
         navigateAuthenticationProvider.selectedIndex = 3;
       }
     });
+    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   Future<void> verifyEmailShootOtp() async {
@@ -78,10 +82,12 @@ class _LoginPageState extends State<LoginPage> {
       password: textEditingController1.text,
     ))
         .then((res) {
+      ApiStateProvider().resetApiRetry();
       SharedPreferences.getInstance().then((pref) {
         if (widget.forgotMpin || !res!.data!.regMpinExist!) {
           print("in if");
-          navigateAuthenticationProvider.previousIndex = navigateAuthenticationProvider.selectedIndex;
+          navigateAuthenticationProvider.previousIndex =
+              navigateAuthenticationProvider.selectedIndex;
           navigateAuthenticationProvider.regId = res!.data!.regId!;
           navigateAuthenticationProvider.selectedIndex = 6;
           // Navigator.pushReplacement(
@@ -96,7 +102,8 @@ class _LoginPageState extends State<LoginPage> {
           print("in else");
           pref.setString("reg_user", res.data?.regUsername ?? "");
           pref.setInt("reg_id", res.data!.regId!);
-          navigateAuthenticationProvider.previousIndex = navigateAuthenticationProvider.selectedIndex;
+          navigateAuthenticationProvider.previousIndex =
+              navigateAuthenticationProvider.selectedIndex;
           navigateAuthenticationProvider.selectedIndex = 3;
         }
       });
@@ -110,7 +117,8 @@ class _LoginPageState extends State<LoginPage> {
         );
         verifyEmailShootOtp();
       } else {
-        print(err);
+        restApiErrorDialog(context,
+            error: err, action: _loginUser, apiState: _apiStateProvider!);
       }
     });
   }
@@ -204,8 +212,10 @@ class _LoginPageState extends State<LoginPage> {
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     return WillPopScope(
       onWillPop: () async {
-        navigateAuthenticationProvider.selectedIndex = navigateAuthenticationProvider.previousIndex;
-        navigateAuthenticationProvider.previousIndex = navigateAuthenticationProvider.selectedIndex;
+        navigateAuthenticationProvider.selectedIndex =
+            navigateAuthenticationProvider.previousIndex;
+        navigateAuthenticationProvider.previousIndex =
+            navigateAuthenticationProvider.selectedIndex;
         return false;
       },
       child: Stack(
@@ -217,16 +227,18 @@ class _LoginPageState extends State<LoginPage> {
                     backgroundColor: Colors.transparent,
                     leading: IconButton(
                       icon: const Icon(
-                          Icons.arrow_back_ios,
+                        Icons.arrow_back_ios,
                         color: Colors.white,
                       ),
                       onPressed: () {
-                        navigateAuthenticationProvider.selectedIndex = navigateAuthenticationProvider.previousIndex;
-                        navigateAuthenticationProvider.previousIndex = navigateAuthenticationProvider.selectedIndex;
+                        navigateAuthenticationProvider.selectedIndex =
+                            navigateAuthenticationProvider.previousIndex;
+                        navigateAuthenticationProvider.previousIndex =
+                            navigateAuthenticationProvider.selectedIndex;
                         // navigateAuthenticationProvider.selectedIndex = 4;
                       },
-                    )
-            ) : AppBar(
+                    ))
+                : AppBar(
                     backgroundColor: Colors.transparent,
                   ),
             // resizeToAvoidBottomInset: false,
@@ -296,7 +308,8 @@ class _LoginPageState extends State<LoginPage> {
                                         onPressed: () {},
                                         label: 'Email',
                                         hintText: "Enter your email address",
-                                        keyboardType: TextInputType.emailAddress,
+                                        keyboardType:
+                                            TextInputType.emailAddress,
                                         validator: (value2) {
                                           if (value2!.isEmpty) {
                                             return "* Required";
@@ -329,7 +342,8 @@ class _LoginPageState extends State<LoginPage> {
                                         ),
                                         label: 'Password',
                                         hintText: "Enter your password",
-                                        keyboardType: TextInputType.streetAddress,
+                                        keyboardType:
+                                            TextInputType.streetAddress,
                                         // validator: (value3) {
                                         //   if (value3!.isEmpty) {
                                         //     return "* Required";
@@ -362,11 +376,16 @@ class _LoginPageState extends State<LoginPage> {
                                             top: 20, right: 8),
                                         child: InkWell(
                                           onTap: () {
-                                            print(navigateAuthenticationProvider.selectedIndex);
-                                            navigateAuthenticationProvider.previousIndex = navigateAuthenticationProvider.selectedIndex;
+                                            print(navigateAuthenticationProvider
+                                                .selectedIndex);
+                                            navigateAuthenticationProvider
+                                                    .previousIndex =
+                                                navigateAuthenticationProvider
+                                                    .selectedIndex;
                                             navigateAuthenticationProvider
                                                 .selectedIndex = 4;
-                                            print(navigateAuthenticationProvider.selectedIndex);
+                                            print(navigateAuthenticationProvider
+                                                .selectedIndex);
                                           },
                                           child: const Text(
                                             "Forgot Password",

@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 
@@ -26,9 +27,12 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
 
+  ApiStateProvider? _apiStateProvider;
+
   @override
   void initState() {
     super.initState();
+    _apiStateProvider = Provider.of(context, listen: false);
   }
 
   Future<void> _submitUserMpin() async {
@@ -91,7 +95,8 @@ class _MpinGenerationPageState extends State<MpinGenerationPage> {
     }).catchError((err) {
       textEditingController.clear();
       Navigator.pop(context);
-      print(err);
+      restApiErrorDialog(context,
+          error: err, apiState: _apiStateProvider!, action: _submitUserMpin);
     });
   }
 
