@@ -9,10 +9,12 @@ import '../stateManagement/custom_home_app_bar_provider.dart';
 class CustomHomeAppBarWithProvider extends StatefulWidget {
   final Function? leadingAction;
   final bool backButton;
+  final bool isForPop;
   const CustomHomeAppBarWithProvider({
     super.key,
     this.leadingAction,
     this.backButton = true,
+    this.isForPop = false,
   });
 
   @override
@@ -24,6 +26,7 @@ class _CustomHomeAppBarWithProviderState
     extends State<CustomHomeAppBarWithProvider> {
   late CustomHomeAppBarProvider customHomeAppBarProvider;
   late NavigationProvider navigationProvider;
+  late CurrencyConstants currencyConstants;
 
   @override
   void initState() {
@@ -40,7 +43,7 @@ class _CustomHomeAppBarWithProviderState
   Widget _extraCashWidget(
       String title, double? extraCashGenerated, double? extraCashLeft) {
     String extraCash =
-        "${amountToInrFormat(extraCashGenerated)}/\n${amountToInrFormat(extraCashLeft)}";
+        "${amountToInrFormat(context, extraCashGenerated)}/\n${amountToInrFormat(context, extraCashLeft)}";
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
       child: Row(
@@ -68,7 +71,7 @@ class _CustomHomeAppBarWithProviderState
           ),
           formatToCurrency
               ? Text(
-                  amountToInrFormat((double.tryParse(value))) ?? "N/A",
+                  amountToInrFormat(context, (double.tryParse(value))) ?? "N/A",
                 )
               : Text(
                   value,
@@ -84,9 +87,13 @@ class _CustomHomeAppBarWithProviderState
       children: [
         widget.backButton
             ? IconButton(
-                onPressed: () {
-                  navigationProvider.selectedIndex--;
-                },
+                onPressed: widget.isForPop
+                    ? () {
+                        Navigator.pop(context);
+                      }
+                    : () {
+                        navigationProvider.selectedIndex--;
+                      },
                 icon: const Icon(
                   Icons.arrow_back_ios,
                 ),
@@ -111,14 +118,14 @@ class _CustomHomeAppBarWithProviderState
                   Text(
                     // portfolioCashDetails.cashLeft != null &&
                     //         accountDetails!.data!.usrAccuntPositionValue != null
-                    //     ? "NAV ${amountToInrFormat((portfolioCashDetails.cashLeft! + double.parse(accountDetails!.data!.usrAccuntPositionValue!)))}"
+                    //     ? "NAV ${amountToInrFormat(context,(portfolioCashDetails.cashLeft! + double.parse(accountDetails!.data!.usrAccuntPositionValue!)))}"
                     // "NAV N/A",
-                    "NAV ${amountToInrFormat(double.tryParse(customHomeAppBarProvider.getUserAccountDetails?.data?.accountCashDeposit ?? "") ?? 0.0) ?? 0}",
+                    "NAV ${amountToInrFormat(context, double.tryParse(customHomeAppBarProvider.getUserAccountDetails?.data?.accountCashDeposit ?? "") ?? 0.0) ?? 0}",
                     style:
                         TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
                   ),
                   Text(
-                    CurrencyConstants().currency == '₹'
+                    currencyConstants.currency == '₹'
                         ? "Primary (INR)"
                         : "Primary (USD)",
                   ),
@@ -168,6 +175,7 @@ class _CustomHomeAppBarWithProviderState
 
   @override
   Widget build(BuildContext context) {
+    currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
     customHomeAppBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
     return AnimatedContainer(

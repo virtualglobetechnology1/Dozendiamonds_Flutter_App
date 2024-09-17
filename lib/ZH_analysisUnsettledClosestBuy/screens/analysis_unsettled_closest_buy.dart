@@ -245,8 +245,10 @@ class _AnalysisUnsettledClosestBuyState
                                         padding: EdgeInsets.symmetric(
                                             vertical: 5, horizontal: 5),
                                         child: Text(
-                                          amountToInrFormat(double.parse(
-                                                  tableData.price!)) ??
+                                          amountToInrFormat(
+                                                  context,
+                                                  double.parse(
+                                                      tableData.price!)) ??
                                               "N/A",
                                           textAlign: TextAlign.center,
                                         )),
@@ -262,14 +264,18 @@ class _AnalysisUnsettledClosestBuyState
                                             vertical: 5, horizontal: 5),
                                         child: double.parse(tableData.gain!) > 0
                                             ? Text(
-                                                amountToInrFormat(double.parse(
-                                                        tableData.gain!)) ??
+                                                amountToInrFormat(
+                                                        context,
+                                                        double.parse(
+                                                            tableData.gain!)) ??
                                                     "N/A",
                                                 textAlign: TextAlign.center,
                                               )
                                             : Text(
-                                                amountToInrFormat(double.parse(
-                                                        tableData.gain!)) ??
+                                                amountToInrFormat(
+                                                        context,
+                                                        double.parse(
+                                                            tableData.gain!)) ??
                                                     "N/A",
                                                 textAlign: TextAlign.center,
                                                 style: TextStyle(
@@ -300,7 +306,7 @@ class _AnalysisUnsettledClosestBuyState
             children: [
               Text('Settled trades profit'),
               Text(
-                '${double.parse(unsettledBuy!.settledBuyProfit!) > 0 ? "+" : ""} ${amountToInrFormat(double.parse(unsettledBuy!.settledBuyProfit!))}',
+                '${double.parse(unsettledBuy!.settledBuyProfit!) > 0 ? "+" : ""} ${amountToInrFormat(context, double.parse(unsettledBuy!.settledBuyProfit!))}',
                 style: TextStyle(
                   color: double.parse(unsettledBuy!.settledBuyProfit!) > 0
                       ? Colors.green
@@ -317,7 +323,7 @@ class _AnalysisUnsettledClosestBuyState
             children: [
               Text('Unsettled stocks cost'),
               Text(amountToInrFormat(
-                      double.parse(unsettledBuy!.unsettledCash!)) ??
+                      context, double.parse(unsettledBuy!.unsettledCash!)) ??
                   "N/A"),
             ],
           ),
@@ -338,7 +344,7 @@ class _AnalysisUnsettledClosestBuyState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Average unsettled cost'),
-              Text(amountToInrFormat(
+              Text(amountToInrFormat(context,
                       double.parse(unsettledBuy!.averageUnsettledCost!)) ??
                   "N/A"),
             ],
@@ -350,7 +356,7 @@ class _AnalysisUnsettledClosestBuyState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Current price '),
-              Text(amountToInrFormat(
+              Text(amountToInrFormat(context,
                       double.parse(unsettledBuy!.currentPrice ?? "0.0")) ??
                   "N/A"),
             ],

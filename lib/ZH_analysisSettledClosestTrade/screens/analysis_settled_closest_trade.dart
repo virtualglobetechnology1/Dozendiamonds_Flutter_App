@@ -153,8 +153,10 @@ class _AnalysisSettledClosestTradeState
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
                                       child: Text(
-                                        amountToInrFormat(double.parse(
-                                                tableData.purchasePrice!)) ??
+                                        amountToInrFormat(
+                                                context,
+                                                double.parse(tableData
+                                                    .purchasePrice!)) ??
                                             "N/A",
                                         textAlign: TextAlign.center,
                                       )),
@@ -162,8 +164,10 @@ class _AnalysisSettledClosestTradeState
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
                                       child: Text(
-                                        amountToInrFormat(double.parse(
-                                                tableData.salePrice!)) ??
+                                        amountToInrFormat(
+                                                context,
+                                                double.parse(
+                                                    tableData.salePrice!)) ??
                                             "N/A",
                                         textAlign: TextAlign.center,
                                       )),
@@ -180,13 +184,15 @@ class _AnalysisSettledClosestTradeState
                                       child: double.parse(tableData.profit!) >=
                                               0
                                           ? Text(
-                                              amountToInrFormat(double.parse(
-                                                      tableData.profit!)) ??
+                                              amountToInrFormat(
+                                                      context,
+                                                      double.parse(
+                                                          tableData.profit!)) ??
                                                   "N/A",
                                               textAlign: TextAlign.center,
                                             )
                                           : Text(
-                                              "{ ${amountToInrFormat(double.parse(tableData.profit!))} }",
+                                              "{ ${amountToInrFormat(context, double.parse(tableData.profit!))} }",
                                               textAlign: TextAlign.center,
                                               style: TextStyle(
                                                   color: Colors.orange),
@@ -220,7 +226,7 @@ class _AnalysisSettledClosestTradeState
                 // style: TextStyle(color: Colors.white),
               ),
               Text(
-                '+ ${amountToInrFormat(double.parse(settledTrade!.totalProfit!))}',
+                '+ ${amountToInrFormat(context, double.parse(settledTrade!.totalProfit!))}',
                 style: TextStyle(color: Colors.green),
               ),
             ],

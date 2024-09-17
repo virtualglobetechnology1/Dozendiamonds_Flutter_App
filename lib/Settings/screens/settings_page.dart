@@ -3,6 +3,7 @@ import 'package:dozen_diamond/Settings/screens/trading_options_info.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
@@ -23,6 +24,7 @@ class _SettingPageState extends State<SettingPage> {
   TradeMainProvider? _tradeMainProvider;
   TextStyle checkerFont = TextStyle(fontSize: 16);
   //
+  late CurrencyConstants currencyConstants;
   void initState() {
     super.initState();
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
@@ -223,8 +225,10 @@ class _SettingPageState extends State<SettingPage> {
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text("Switch to USA"),
             Switch(
-              value: false,
-              onChanged: (value) {},
+              value: currencyConstants.isCountryUsa,
+              onChanged: (value) {
+                currencyConstants.isCountryUsa = value;
+              },
               inactiveTrackColor: Colors.grey,
               inactiveThumbColor: Colors.white,
               activeColor: const Color(0xFF0099CC),
@@ -237,6 +241,7 @@ class _SettingPageState extends State<SettingPage> {
 
   @override
   Widget build(BuildContext context) {
+    currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
     return Scaffold(
       body: SingleChildScrollView(
         child: SafeArea(
@@ -274,7 +279,10 @@ class _SettingPageState extends State<SettingPage> {
                   ],
                 ),
               ),
-              CustomHomeAppBarWithProvider(backButton: true),
+              CustomHomeAppBarWithProvider(
+                backButton: true,
+                isForPop: true,
+              ),
             ],
           ),
         ),
