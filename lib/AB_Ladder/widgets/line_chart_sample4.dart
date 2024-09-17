@@ -41,7 +41,7 @@ const _barWidth = 3.0;
 
 class _LineChartSample4State extends State<LineChartSample4> {
   int simulationMinuteInterval = 1;
-  int plotMinuteInterval = 15;
+  int plotMinuteInterval = 1;
   List<double> _plotHistoricalData = [];
   List<FlSpot> flSpotsCurrentStockPrice = [];
   final List<Color> gradientColors = [

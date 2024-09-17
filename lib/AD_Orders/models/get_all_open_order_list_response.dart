@@ -1,15 +1,15 @@
 import '../../global/models/api_request_response.dart';
 
-class GetAllStockOrderListResponse implements ApiRequestResponse {
+class GetAllOpenOrderListResponse implements ApiRequestResponse {
   bool? status;
   String? message;
   Success? success;
   List<Data>? data;
 
-  GetAllStockOrderListResponse(
+  GetAllOpenOrderListResponse(
       {this.status, this.message, this.success, this.data});
   @override
-  GetAllStockOrderListResponse fromJson(Map<String, dynamic> json) {
+  GetAllOpenOrderListResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
     success = json['success'] != null

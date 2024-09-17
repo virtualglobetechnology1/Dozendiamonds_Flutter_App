@@ -25,7 +25,7 @@ class TradeMainProvider extends ChangeNotifier {
   bool _isStartTrading = false;
   bool _expandWidget = true;
   List<String> _activeLadderTickers = [];
-  String _selectedTickerForSimulation = "";
+  String _selectedTickerForSimulation = "Select ticker";
   bool simulationVisibility = false;
   bool startTradingVisibility = false;
   bool? tradingStatus;

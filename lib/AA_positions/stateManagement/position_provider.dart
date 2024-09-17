@@ -1,22 +1,22 @@
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
-import '../models/get_all_position_response.dart';
+import '../models/get_all_open_position_response.dart';
 import '../services/positions_rest_api_service.dart';
 
 class PositionProvider extends ChangeNotifier {
-  GetAllPositionResponse? _positions;
+  GetAllOpenPositionsResponse? _positions;
   List<bool> _positionVisible = [];
   bool _isLoading = true;
 
-  GetAllPositionResponse? get positions => _positions;
+  GetAllOpenPositionsResponse? get positions => _positions;
   List<bool> get positionVisible => _positionVisible;
   bool get isLoading => _isLoading;
 
   Future<bool> fetchPositions() async {
     try {
-      GetAllPositionResponse? res =
-          await PositionRestApiService().getAllPosition();
+      GetAllOpenPositionsResponse? res =
+          await PositionRestApiService().getAllOpenPositions();
 
       if (res?.status == true && res?.data != null) {
         _isLoading = false;

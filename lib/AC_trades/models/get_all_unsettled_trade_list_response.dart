@@ -1,13 +1,13 @@
 import '../../global/models/api_request_response.dart';
 
-class GetAllExecutedTradeListResponse implements ApiRequestResponse {
+class GetAllUnsettledTradeListResponse implements ApiRequestResponse {
   bool? status;
   String? message;
   List<Data>? data;
 
-  GetAllExecutedTradeListResponse({this.status, this.message, this.data});
+  GetAllUnsettledTradeListResponse({this.status, this.message, this.data});
   @override
-  GetAllExecutedTradeListResponse fromJson(Map<String, dynamic> json) {
+  GetAllUnsettledTradeListResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
     if (json['data'] != null) {

@@ -1,19 +1,19 @@
-import 'package:dozen_diamond/AD_Orders/models/get_all_stock_order_list_reponse.dart';
 import 'package:dozen_diamond/AD_Orders/models/partial_order_generation_request.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
+import '../models/get_all_open_order_list_response.dart';
 import '../services/orders_rest_api_service.dart';
 
 class OrderProvider extends ChangeNotifier {
-  GetAllStockOrderListResponse? _orders;
+  GetAllOpenOrderListResponse? _orders;
   PartialOrderGenerationRequest? _partialOrderGenerationRequest;
   bool _isLoading = true;
   List<bool> _orderActionVisible = [];
 
   bool get isLoading => _isLoading;
 
-  GetAllStockOrderListResponse? get orders => _orders;
+  GetAllOpenOrderListResponse? get orders => _orders;
 
   PartialOrderGenerationRequest? get partialOrderGenerationRequest =>
       _partialOrderGenerationRequest;
@@ -22,7 +22,7 @@ class OrderProvider extends ChangeNotifier {
 
   Future<bool> fetchOrders() async {
     try {
-      GetAllStockOrderListResponse? res =
+      GetAllOpenOrderListResponse? res =
           await OrdersRestApiService().getAllStockOrderList();
       if (res?.status == true && res?.data != null) {
         _isLoading = false;

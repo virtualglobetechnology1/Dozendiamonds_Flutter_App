@@ -1,4 +1,3 @@
-import 'package:dozen_diamond/AD_Orders/models/get_all_stock_order_list_reponse.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
@@ -8,6 +7,7 @@ import '../../AD_orders/screens/modify_orders.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
+import 'package:dozen_diamond/AD_Orders/models/get_all_open_order_list_response.dart';
 import '../../global/services/num_formatting.dart';
 import '../models/close_order_request.dart';
 import '../services/orders_rest_api_service.dart';
@@ -23,7 +23,7 @@ class OrdersTab extends StatefulWidget {
 class _OrdersTabState extends State<OrdersTab> {
   List<bool> orderActionVisible = [];
   bool isError = false;
-  GetAllStockOrderListResponse? getAllStockOrderListResponse;
+  GetAllOpenOrderListResponse? getAllStockOrderListResponse;
   OrderProvider? _orderProvider;
 
   TradeMainProvider? _tradeMainProvider;
@@ -294,16 +294,6 @@ class _OrdersTabState extends State<OrdersTab> {
                               )
                           ],
                         ),
-                        Row(
-                          children: [
-                            if (orderData.orderType == 'BUY')
-                              Text(
-                                  "Order Remaining Cash: ${numToCurrency(double.parse(orderData.opoBuyRemainingCash ?? "0.0"))}")
-                            else
-                              Text(
-                                  "Order Remaining Cash: ${numToCurrency(double.parse(orderData.opoSellRemainingCash ?? "0.0"))}")
-                          ],
-                        )
                       ],
                     ),
                   ),

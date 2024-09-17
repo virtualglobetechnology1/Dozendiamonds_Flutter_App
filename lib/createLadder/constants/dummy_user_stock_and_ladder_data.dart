@@ -1,11 +1,14 @@
 import 'package:dozen_diamond/createLadder/models/ladder_creation_tickers_response.dart';
+import '../../global/constants/currency_constants.dart';
+import '../models/ladder_creation_tickers_response.dart'
+    as ladder_creation_tickers_response;
 
 class DummyUserStockAndLadderData {
   Future<LadderCreationTickerResponse> getDummyUserStockAndLadder() async {
-    LadderCreationTickerResponse? value = LadderCreationTickerResponse(
-        status: true,
-        message: "ladder creation tickers fetched successfully",
-        data: Data(
+    ladder_creation_tickers_response.Data data;
+
+    if (CurrencyConstants().currency == "₹") {
+      data = ladder_creation_tickers_response.Data(
           ladderCreationTickerList: [
             LadderCreationTickerList(
               ssId: 280,
@@ -39,7 +42,53 @@ class DummyUserStockAndLadderData {
             )
           ],
           accountCashForNewLadders: "1000000.00",
-        ));
+          accountExtraCashGenerated: "0.0",
+          accountExtraCashLeft: "0.0",
+          accountUnallocatedCash: "1000000.00");
+    } else {
+      data = ladder_creation_tickers_response.Data(
+          ladderCreationTickerList: [
+            LadderCreationTickerList(
+              ssId: 280,
+              ssRegId: 721,
+              ssTickerId: 3637,
+              ssTicker: "MSFT",
+              ssCurrentPrice: "430.59",
+              ssExchange: "NASDAQ",
+              ssCashAllocated: "333333.33",
+              ladderDetails: [],
+            ),
+            LadderCreationTickerList(
+              ssId: 294,
+              ssRegId: 721,
+              ssTickerId: 53,
+              ssTicker: "GOOG",
+              ssCurrentPrice: "158.37",
+              ssExchange: "NASDAQ",
+              ssCashAllocated: "333333.33",
+              ladderDetails: [],
+            ),
+            LadderCreationTickerList(
+              ssId: 295,
+              ssRegId: 721,
+              ssTickerId: 4036,
+              ssTicker: "AMZN",
+              ssCurrentPrice: "186.49",
+              ssExchange: "NASDAQ",
+              ssCashAllocated: "333333.33",
+              ladderDetails: [],
+            )
+          ],
+          accountCashForNewLadders: "1000000.00",
+          accountExtraCashGenerated: "0.0",
+          accountExtraCashLeft: "0.0",
+          accountUnallocatedCash: "1000000.00");
+    }
+
+    LadderCreationTickerResponse? value = LadderCreationTickerResponse(
+        status: true,
+        message: "ladder creation tickers fetched successfully",
+        data: data);
 
     return value;
   }
