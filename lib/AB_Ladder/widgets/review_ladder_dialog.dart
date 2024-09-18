@@ -592,6 +592,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           ladCashNeeded: (widget.cashNeeded ?? 0.0),
           ladNumOfStepsAbove: widget.numberOfStepsAbove,
           ladNumOfStepsBelow: widget.numberOfStepsBelow,
+          ladStepSize: widget.stepSize,
         ),
       );
       Navigator.of(context).pop("ladderCreated");

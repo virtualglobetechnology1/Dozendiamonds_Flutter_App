@@ -1,3 +1,5 @@
+import 'package:dozen_diamond/Settings/models/toggle_country_request.dart';
+import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -18,6 +20,7 @@ class CurrencyConstants extends ChangeNotifier {
     _updateCurrencyAndCountry();
     _saveIsCountryUsaToPreferences(); // Save the value to SharedPreferences
     notifyListeners();
+    setCountryInDatabase();
   }
 
   // Getter for currency
@@ -50,9 +53,10 @@ class CurrencyConstants extends ChangeNotifier {
     notifyListeners();
   }
 
-//   Future<void> setCountryInDatabase()async{
-// await toggleCountry();
-//   }
+  Future<void> setCountryInDatabase() async {
+    await SettingRestApiService()
+        .toggleCountry(ToggleCountryRequest(country: selectedCountry));
+  }
 }
 
 class CurrencyIcon extends StatelessWidget {

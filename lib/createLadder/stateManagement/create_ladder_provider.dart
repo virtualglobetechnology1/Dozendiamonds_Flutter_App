@@ -459,8 +459,18 @@ class CreateLadderProvider extends ChangeNotifier {
     if (oldIndex < newIndex) {
       --newIndex;
     }
-    LadderCreationScreenBundle item = _stockLadderParameters.removeAt(oldIndex);
-    _stockLadderParameters.insert(newIndex, item);
+    // LadderCreationScreenBundle item = _stockLadderParameters.removeAt(oldIndex);
+    // _stockLadderParameters.insert(newIndex, item);
+
+    LadderCreationScreen1 item1 = _ladderCreationScreen1.removeAt(oldIndex);
+    _ladderCreationScreen1.insert(newIndex, item1);
+
+    LadderCreationScreen2 item2 = _ladderCreationScreen2.removeAt(oldIndex);
+    _ladderCreationScreen2.insert(newIndex, item2);
+
+    LadderCreationScreen3 item3 = _ladderCreationScreen3.removeAt(oldIndex);
+    _ladderCreationScreen3.insert(newIndex, item3);
+
     notifyListeners();
   }
 
