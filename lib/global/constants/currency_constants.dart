@@ -48,14 +48,15 @@ class CurrencyConstants extends ChangeNotifier {
 
   Future<void> _loadIsCountryUsaFromPreferences() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    _isCountryUsa = prefs.getBool(isCountryUsaKey) ?? true;
+    _isCountryUsa = prefs.getBool(isCountryUsaKey) ?? false;
     _updateCurrencyAndCountry();
     notifyListeners();
   }
 
   Future<void> setCountryInDatabase() async {
+    String selectedCountryTemp = selectedCountry == "India" ? "INDIA" : "USA";
     await SettingRestApiService()
-        .toggleCountry(ToggleCountryRequest(country: selectedCountry));
+        .toggleCountry(ToggleCountryRequest(country: selectedCountryTemp));
   }
 }
 

@@ -117,6 +117,7 @@ class _LoginPageState extends State<LoginPage> {
         );
         verifyEmailShootOtp();
       } else {
+        print("hello from the error dialog");
         restApiErrorDialog(context,
             error: err, action: _loginUser, apiState: _apiStateProvider!);
       }

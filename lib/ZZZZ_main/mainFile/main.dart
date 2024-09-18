@@ -16,6 +16,7 @@ import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provide
 import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -101,6 +102,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: DateTimeProvider()),
         ChangeNotifierProvider.value(value: NavigationProvider()),
         ChangeNotifierProvider.value(value: SearchProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: ApiStateProvider()),
         ChangeNotifierProvider.value(
             value: NavigateAuthenticationProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: CurrencyConstants()),
