@@ -3,12 +3,15 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 
-const RESOURCES = {"assets/AssetManifest.bin": "51ed6b7659227ff25db442219a1bb9f0",
-"assets/AssetManifest.json": "c5f385a455806ad931dee7bd9db36001",
+const RESOURCES = {"assets/AssetManifest.bin": "df54f47e10b415a7dd4c7600d5a374b1",
+"assets/AssetManifest.json": "f74c3f780e3e9f3ea56ac727ab422d55",
 "assets/FontManifest.json": "c2e8d1b63e2184a9ee0a3a74528806f6",
-"assets/fonts/MaterialIcons-Regular.otf": "fee98f1a046604e59cfb9d7774086e15",
+"assets/fonts/MaterialIcons-Regular.otf": "f546a9a965a8ee54e1af77d64bfacc7d",
 "assets/lib/AB_Ladder/assets/AARTIIND.csv": "10cf7a68104b822757c40e47d4d8b259",
+"assets/lib/AB_Ladder/assets/AMZN.csv": "8668428b2543bf7fa2419e85d3207ac2",
+"assets/lib/AB_Ladder/assets/GOOG.csv": "38fcddfe240b532050d22ccac1832853",
 "assets/lib/AB_Ladder/assets/ladder_assets_dummy.txt": "d41d8cd98f00b204e9800998ecf8427e",
+"assets/lib/AB_Ladder/assets/MSFT.csv": "762875f8fee4d32f601efc591bd800c1",
 "assets/lib/AB_Ladder/assets/TCS.csv": "8432980ccbf0a3a42569dde9a7745c29",
 "assets/lib/AB_Ladder/assets/WIPRO.csv": "2b76cfe562e65ef50fed83d6d0e301b7",
 "assets/lib/assets/flags1/abw.png": "c57c8193f40cf63b02ddefc21b139738",
@@ -680,9 +683,9 @@ const RESOURCES = {"assets/AssetManifest.bin": "51ed6b7659227ff25db442219a1bb9f0
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "b441dfc0588625304f8a6b60341e3b62",
-"/": "b441dfc0588625304f8a6b60341e3b62",
-"main.dart.js": "9d44a081f7377006ec91c38910f20028",
+"index.html": "46371653c1895a7f4689e81d56312171",
+"/": "46371653c1895a7f4689e81d56312171",
+"main.dart.js": "f245688de4cb5b67e9725d4729d08a1e",
 "manifest.json": "ed67d5cf9a79e1f569e0a9993a32e5e0",
 "version.json": "e03b1a96483c83d06165649adfc72441"};
 // The application shell files that are downloaded before a service worker can

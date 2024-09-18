@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CurrencyConstants extends ChangeNotifier {
-  bool _isCountryUsa = true;
+  bool _isCountryUsa = false;
   String? _currency;
   String? _selectedCountry;
 
