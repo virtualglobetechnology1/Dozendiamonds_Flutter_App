@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:dozen_diamond/Settings/models/get_trading_mode_status_response.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_response.dart';
+import 'package:dozen_diamond/Settings/models/toggle_country_request.dart';
+import 'package:dozen_diamond/Settings/models/toggle_country_response.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
@@ -17,6 +19,7 @@ import '../models/multiple_ladder_support_response.dart';
 class SettingRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -104,6 +107,28 @@ class SettingRestApiService {
       if (httpStatusChecker(response)) {
         return (SwitchingTradingModeResponse()
             .fromJson(jsonDecode(response.body)));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ToggleCountryResponse> toggleCountry(
+      ToggleCountryRequest toggleCountryRequest) async {
+    try {
+      var accessToken = await _generateToken;
+
+      var userId = await _getUserID;
+      var url = Uri.parse("$baseUrl_v2$userId/toggle-country");
+      var payload = json.encode(toggleCountryRequest.toJson());
+      var response = await http.post(body: payload, url, headers: {
+        'Content-Type': 'application/json',
+        ApiConstant.authorizationHeaderKeyName: accessToken
+      });
+      if (httpStatusChecker(response)) {
+        return (ToggleCountryResponse().fromJson(jsonDecode(response.body)));
       } else {
         throw HttpApiException(errorCode: 404);
       }
