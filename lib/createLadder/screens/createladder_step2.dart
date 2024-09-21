@@ -210,7 +210,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
     );
   }
 
-  Widget minimumPriceUi() {
+  Widget minimumPriceUi(CurrencyConstants currencyConstantsProvider) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -233,7 +233,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
             decoration: BoxDecoration(
                 color: Colors.grey, borderRadius: BorderRadius.circular(5)),
             child: Text(
-              "${CurrencyConstants().currency} ${_stateProvider!.minimumPrice}",
+              "${currencyConstantsProvider.currency} ${_stateProvider!.minimumPrice}",
               style: TextStyle(
                   fontSize: 16,
                   color: Colors.black,
@@ -245,7 +245,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
     );
   }
 
-  Widget initialBuyPriceUi() {
+  Widget initialBuyPriceUi(CurrencyConstants currencyConstantsProvider) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -268,7 +268,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
             decoration: BoxDecoration(
                 color: Colors.grey, borderRadius: BorderRadius.circular(5)),
             child: Text(
-              "${CurrencyConstants().currency} ${_stateProvider!.initialBuyPrice}",
+              "${currencyConstantsProvider.currency} ${_stateProvider!.initialBuyPrice}",
               style: TextStyle(
                   fontSize: 16,
                   color: Colors.black,
@@ -331,6 +331,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
 
   @override
   Widget build(BuildContext context) {
+    CurrencyConstants currencyConstantsProvider = Provider.of(context);
     return Scaffold(
         key: _key,
         drawer: const NavigationDrawerWidget(),
@@ -365,7 +366,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                     builder: (context, themeValue, child) {
                                   return Column(
                                     children: [
-                                      initialBuyPriceUi(),
+                                      initialBuyPriceUi(
+                                          currencyConstantsProvider),
                                       SizedBox(height: 10),
                                       kFormulaUi(),
                                       SizedBox(height: 10),
@@ -377,7 +379,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                           0)
                                         targetPriceWarningUi(),
                                       SizedBox(height: 10),
-                                      minimumPriceUi(),
+                                      minimumPriceUi(currencyConstantsProvider),
                                       if (_stateProvider!
                                               .minimumPriceWarning.length !=
                                           0)

@@ -114,7 +114,7 @@ class TradesRestApiServiceDummyData {
                          {
                           "trade_id": 12345,
                           "trade_unit": 13,
-                          "trade_stock_name": "Microsoft Corp",
+                          "trade_stock_name": "Alphabet Inc",
                           "trade_ladder_name": "Ladder 001",
                           "user_id": 67890,
                           "trade_exe_price": "408.51",
@@ -130,13 +130,13 @@ class TradesRestApiServiceDummyData {
                           "security_code": "SEC123",
                           "createdAt": "2024-09-13T12:54:56.789Z",
                           "updatedAt": "2024-09-13T12:54:56.789Z",
-                          "stock_current_price": "408.51",
+                          "stock_current_price": "163.67",
                           "trade_buy_cost": "5310.61"
                         }, 
                         {
                           "trade_id": 12345,
                           "trade_unit": 507,
-                          "trade_stock_name": "Microsoft Corp",
+                          "trade_stock_name": "Amazon.com Inc",
                           "trade_ladder_name": "Ladder 001",
                           "user_id": 67890,
                           "trade_exe_price": "408.51",
@@ -152,7 +152,7 @@ class TradesRestApiServiceDummyData {
                           "security_code": "SEC123",
                           "createdAt": "2024-09-13T12:34:56.789Z",
                           "updatedAt": "2024-09-13T12:34:56.789Z",
-                          "stock_current_price": "408.51",
+                          "stock_current_price": "189.90",
                           "trade_buy_cost": "218309.13"
                         }
                       ]

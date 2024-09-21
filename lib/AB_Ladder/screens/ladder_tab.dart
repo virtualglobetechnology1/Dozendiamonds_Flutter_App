@@ -37,6 +37,7 @@ class _LadderTabState extends State<LadderTab> {
   LadderProvider? _ladderProvider;
   TradeMainProvider? _tradeMainProvider;
   bool modifyBtnClick = false;
+  bool reinvestExtraCash = false;
 
   @override
   void initState() {
@@ -63,7 +64,7 @@ class _LadderTabState extends State<LadderTab> {
           .toggleLadderActivationStatus(ToggleLadderActivationStatusRequest(
         ladId: ladderInfo.ladId,
         ladStatus: isInActive ? "ACTIVE" : "INACTIVE",
-        ladReinvestProfit: false,
+        ladReinvestExtraCash: false,
       ));
       // While Deactivating a single ladder due to pop black screen was appearing
       if (isInActive) Navigator.pop(context);
@@ -123,10 +124,10 @@ class _LadderTabState extends State<LadderTab> {
                             child: StatefulBuilder(
                               builder: (context, localSetState) => Checkbox(
                                 activeColor: Colors.blue,
-                                value: false,
+                                value: reinvestExtraCash,
                                 onChanged: (value) {
                                   localSetState(() {
-                                    // ladderInfo.reinvestProfit = value;
+                                    reinvestExtraCash = value ?? false;
                                   });
                                 },
                               ),

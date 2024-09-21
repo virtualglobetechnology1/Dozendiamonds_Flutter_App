@@ -3,12 +3,12 @@ import '../../global/models/api_request_response.dart';
 class ToggleLadderActivationStatusRequest implements ApiRequestResponse {
   int? ladId;
   String? ladStatus;
-  bool? ladReinvestProfit;
+  bool? ladReinvestExtraCash;
 
   ToggleLadderActivationStatusRequest({
     this.ladId,
     this.ladStatus,
-    this.ladReinvestProfit,
+    this.ladReinvestExtraCash,
   });
 
   @override
@@ -16,7 +16,7 @@ class ToggleLadderActivationStatusRequest implements ApiRequestResponse {
     return ToggleLadderActivationStatusRequest(
       ladId: json['lad_id'],
       ladStatus: json['lad_status'],
-      ladReinvestProfit: json['lad_reinvest_profit'],
+      ladReinvestExtraCash: json['lad_reinvest_extra_cash'],
     );
   }
 
@@ -25,7 +25,7 @@ class ToggleLadderActivationStatusRequest implements ApiRequestResponse {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['lad_id'] = ladId;
     data['lad_status'] = ladStatus;
-    data['lad_reinvest_profit'] = ladReinvestProfit;
+    data['lad_reinvest_extra_cash'] = ladReinvestExtraCash;
     return data;
   }
 }

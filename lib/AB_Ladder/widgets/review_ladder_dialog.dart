@@ -527,7 +527,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           ToggleLadderActivationStatusRequest(
               ladId: widget.ladderId,
               ladStatus: "INACTIVE",
-              ladReinvestProfit: false),
+              ladReinvestExtraCash: false),
         );
       }
       String? res =

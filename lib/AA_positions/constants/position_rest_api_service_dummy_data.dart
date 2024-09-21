@@ -98,7 +98,7 @@ class PositionRestApiServiceDummyData {
                         {
                           "pos_id": 102,
                           "pos_total_buy_qty": 50,
-                          "pos_stock_name": "XYZ Ltd",
+                          "pos_stock_name": "Alphabet Inc",
                           "pos_lad_name": "Ladder 2",
                           "user_id": 12346,
                           "pos_status": "pending",
@@ -113,13 +113,13 @@ class PositionRestApiServiceDummyData {
                           "pos_realized_profit": "11338.83",
                           "total_return": "2.5%",
                           "average_purchase_cost": "20.00",
-                          "current_price": "25.00",
+                          "current_price": "163.67",
                           "total_cost": "500.00"
                         },
                         {
                           "pos_id": 102,
                           "pos_total_buy_qty": 50,
-                          "pos_stock_name": "XYZ Ltd",
+                          "pos_stock_name": "Amazon.com Inc",
                           "pos_lad_name": "Ladder 2",
                           "user_id": 12346,
                           "pos_status": "pending",
@@ -134,7 +134,7 @@ class PositionRestApiServiceDummyData {
                           "pos_realized_profit": "11338.83",
                           "total_return": "2.5%",
                           "average_purchase_cost": "20.00",
-                          "current_price": "25.00",
+                          "current_price": "189.90.00",
                           "total_cost": "500.00"
                         }
                       ]

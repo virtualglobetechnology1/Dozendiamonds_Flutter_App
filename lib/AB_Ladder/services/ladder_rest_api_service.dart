@@ -135,7 +135,8 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl_v1$userId/ladder/update-status");
+      var url =
+          Uri.parse("$baseUrl_v1$userId/ladder-implementation/update-status");
       var payload = json.encode(toggleLadderActivationStatusRequest.toJson());
       var response = await http.patch(url, body: payload, headers: {
         "Content-Type": "application/json",

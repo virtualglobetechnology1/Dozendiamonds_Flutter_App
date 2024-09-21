@@ -40,8 +40,7 @@ String amountStringSplittedFormatted(String? input) {
 
 String? amountToInrFormat(BuildContext context, double? amount) {
   // Get CurrencyConstants from Provider
-  CurrencyConstants currencyConstants =
-      Provider.of<CurrencyConstants>(context, listen: true);
+  CurrencyConstants currencyConstants = Provider.of<CurrencyConstants>(context);
 
   if (amount == null) {
     return null;
@@ -98,8 +97,9 @@ class NumberToCurrencyFormatter extends TextInputFormatter {
           .copyWith(text: "", selection: TextSelection.collapsed(offset: 0));
     }
     String? formattedAmount = "";
-    formattedAmount = NumberFormat.currency(locale: 'en_IN', symbol: "₹")
-        .format(double.tryParse(newValue.text.replaceAll(',', '')));
+    formattedAmount =
+        NumberFormat.currency(locale: 'en_IN', symbol: "", decimalDigits: 0)
+            .format(double.tryParse(newValue.text.replaceAll(',', '')));
     if (formattedAmount == null) {
       return oldValue;
     } else {

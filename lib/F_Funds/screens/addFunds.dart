@@ -371,6 +371,7 @@ class _AddFundsState extends State<AddFunds> {
 
   @override
   Widget build(BuildContext context) {
+    CurrencyConstants currencyConstantsProvider = Provider.of(context);
     return Scaffold(
       key: _key,
       resizeToAvoidBottomInset: false,
