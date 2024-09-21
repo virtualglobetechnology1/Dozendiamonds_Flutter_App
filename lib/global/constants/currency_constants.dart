@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/Settings/models/toggle_country_request.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CurrencyConstants extends ChangeNotifier {
@@ -24,7 +25,7 @@ class CurrencyConstants extends ChangeNotifier {
   }
 
   // Getter for currency
-  String get currency => _currency ?? '₹'; // Defaults to ₹ if null
+  String get currency => _currency ?? '\$'; // Defaults to ₹ if null
 
   // Getter for selectedCountry
   String get selectedCountry =>
@@ -73,7 +74,7 @@ class CurrencyIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Icon(
-      (CurrencyConstants().currency == "₹")
+      (Provider.of<CurrencyConstants>(context).currency == "₹")
           ? Icons.currency_rupee_sharp
           : Icons.attach_money,
       // Icons.attach_money,

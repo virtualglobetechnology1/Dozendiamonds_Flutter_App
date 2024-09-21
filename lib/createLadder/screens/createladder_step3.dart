@@ -164,7 +164,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
     );
   }
 
-  Widget estInitialBuyCashUi() {
+  Widget estInitialBuyCashUi(CurrencyConstants currencyConstantsProvider) {
     return Column(
       children: [
         Row(
@@ -189,7 +189,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                 decoration: BoxDecoration(
                     color: Colors.grey, borderRadius: BorderRadius.circular(5)),
                 child: Text(
-                  "${amountToInrFormatCLP(_stateProvider!.estInitialBuyCash, decimalDigit: 2)} ",
+                  "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(_stateProvider!.estInitialBuyCash, decimalDigit: 2)} ",
                   style: TextStyle(
                       fontSize: 16,
                       color: Colors.black,
@@ -203,7 +203,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
     );
   }
 
-  Widget actualInitialBuyCashUi() {
+  Widget actualInitialBuyCashUi(CurrencyConstants currencyConstantsProvider) {
     return Column(
       children: [
         Row(
@@ -227,7 +227,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                 decoration: BoxDecoration(
                     color: Colors.grey, borderRadius: BorderRadius.circular(5)),
                 child: Text(
-                  "${amountToInrFormatCLP(_stateProvider!.actualInitialBuyCash, decimalDigit: 2)}",
+                  "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(_stateProvider!.actualInitialBuyCash, decimalDigit: 2)}",
                   style: TextStyle(
                       fontSize: 16,
                       color: Colors.black,
@@ -407,7 +407,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
     );
   }
 
-  Widget initialBuyQtyformulaUi() {
+  Widget initialBuyQtyformulaUi(CurrencyConstants currencyConstantsProvider) {
     return Column(
       children: [
         SizedBox(
@@ -480,7 +480,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
               style: TextStyle(fontSize: 16),
             ),
             Text(
-              "${CurrencyConstants().currency} ${_stateProvider!.initialBuyPrice}",
+              "${currencyConstantsProvider.currency} ${_stateProvider!.initialBuyPrice}",
               style: TextStyle(fontSize: 16),
             ),
           ],
@@ -539,6 +539,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
+    CurrencyConstants currencyConstantsProvider = Provider.of(context);
     return Scaffold(
         key: _key,
         drawer: const NavigationDrawerWidget(),
@@ -584,8 +585,10 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                     SizedBox(height: 10),
                                                     estInitialBuyCashFormulaUi(),
                                                     SizedBox(height: 10),
-                                                    estInitialBuyCashUi(),
-                                                    initialBuyQtyformulaUi(),
+                                                    estInitialBuyCashUi(
+                                                        currencyConstantsProvider),
+                                                    initialBuyQtyformulaUi(
+                                                        currencyConstantsProvider),
                                                     initialBuyQtyUi(),
                                                     if (_stateProvider!
                                                             .initialBuyQtyWarning
@@ -593,7 +596,8 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                         0)
                                                       initialBuyQtyWarning(),
                                                     SizedBox(height: 10),
-                                                    actualInitialBuyCashUi(),
+                                                    actualInitialBuyCashUi(
+                                                        currencyConstantsProvider),
                                                     SizedBox(height: 10),
                                                   ],
                                                 );

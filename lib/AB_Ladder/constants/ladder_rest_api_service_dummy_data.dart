@@ -226,8 +226,8 @@ class LadderRestApiServiceDummyData {
                                   ]
                                 },
                                 {
-                                  "stock_name":"Alphabet Inc Class C",
-                                  "current_price":"158.37",
+                                  "stock_name":"Alphabet Inc",
+                                  "current_price":"163.67",
                                   "ladder_data":[
                                     {
                                       "lad_id":79,
@@ -264,7 +264,7 @@ class LadderRestApiServiceDummyData {
                                 },
                                 {
                                   "stock_name":"Amazon.com Inc",
-                                  "current_price":"186.49",
+                                  "current_price":"189.90",
                                   "ladder_data":[
                                     {
                                       "lad_id":80,

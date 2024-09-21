@@ -232,28 +232,32 @@ class _OrdersTabState extends State<OrdersTab> {
                   Text("$i"),
                   SizedBox(width: 5),
                   Expanded(
-                    flex: 2,
+                    flex: 3,
                     child: Column(
                       children: [
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             if (orderData.orderType == "BUY")
-                              Text(
-                                "${orderData.opoBuyStockName?.trim()} ${orderData.opoBuyLadderName?.trim()} : ${orderData.opoBuyUnit}UNITS",
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.normal,
+                              Expanded(
+                                child: Text(
+                                  "${orderData.opoBuyStockName?.trim()} ${orderData.opoBuyLadderName?.trim()} : ${orderData.opoBuyUnit}UNITS",
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.normal,
+                                  ),
                                 ),
                               ),
                             if (orderData.orderType == "SELL")
-                              Text(
-                                "${orderData.opoSellStockName?.trim()} ${orderData.opoSellLadName?.trim()} : ${orderData.opoSellUnit}UNITS",
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.normal,
+                              Expanded(
+                                child: Text(
+                                  "${orderData.opoSellStockName?.trim()} ${orderData.opoSellLadName?.trim()} : ${orderData.opoSellUnit}UNITS",
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.normal,
+                                  ),
                                 ),
                               ),
                           ],
@@ -266,8 +270,8 @@ class _OrdersTabState extends State<OrdersTab> {
                           children: [
                             Text(
                               orderData.orderType == "BUY"
-                                  ? "Buy Entry@ : ${numToCurrency(double.parse(orderData.opoBuyEntry ?? "0.0"))}"
-                                  : "Sell Entry@ : ${numToCurrency(double.parse(orderData.opoSellEntry ?? "0.0"))}",
+                                  ? "Buy Entry@ : ${amountToInrFormat(context, double.parse(orderData.opoBuyEntry ?? "0.0"))}"
+                                  : "Sell Entry@ : ${amountToInrFormat(context, double.parse(orderData.opoSellEntry ?? "0.0"))}",
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.normal,
@@ -280,14 +284,14 @@ class _OrdersTabState extends State<OrdersTab> {
                           children: [
                             if (orderData.orderType == "BUY")
                               Text(
-                                "Order cost: ${numToCurrency(double.parse(orderData.opoCashGainAfterOrder ?? "0.0"))}\nProfit after order: N/A\nTicket# : ${orderData.opoBuyTicketNum}",
+                                "Order cost: ${amountToInrFormat(context, double.parse(orderData.opoCashGainAfterOrder ?? "0.0"))}\nProfit after order: N/A\nTicket# : ${orderData.opoBuyTicketNum}",
                                 style: TextStyle(
                                   fontSize: 16,
                                 ),
                               )
                             else
                               Text(
-                                "Order return: ${numToCurrency(double.parse(orderData.opoCashGainAfterOrder ?? "0.0"))}\nRealized profit: N/A\nUnrealized profit: N/A\nTicket# : ${orderData.opoSellTicketNum}",
+                                "Order return: ${amountToInrFormat(context, double.parse(orderData.opoCashGainAfterOrder ?? "0.0"))}\nRealized profit: N/A\nUnrealized profit: N/A\nTicket# : ${orderData.opoSellTicketNum}",
                                 style: TextStyle(
                                   fontSize: 16,
                                 ),
@@ -310,7 +314,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                 TradingOptions
                                     .simulationTradingWithSimulatedPrices
                             ? Text(
-                                "${numToCurrency(double.parse(orderData.currentPrice ?? "0.0"))}\nSimulated price",
+                                "${amountToInrFormat(context, double.parse(orderData.currentPrice ?? "0.0"))}\nSimulated price",
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.normal,
@@ -318,7 +322,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                 textAlign: TextAlign.end,
                               )
                             : Text(
-                                "${numToCurrency(double.parse(orderData.currentPrice ?? "0.0"))}\nCurrent price",
+                                "${amountToInrFormat(context, double.parse(orderData.currentPrice ?? "0.0"))}\nCurrent price",
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.normal,

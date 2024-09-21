@@ -380,7 +380,7 @@ class _TradesTabState extends State<TradesTab> {
                             top: 10,
                           ),
                           child: Text(
-                            "Long@ ${numToCurrency(double.parse(tradeData.tradeExePrice ?? "0.0"))}",
+                            "Long@ ${amountToInrFormat(context, double.parse(tradeData.tradeExePrice ?? "0.0"))}",
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.normal,
@@ -394,7 +394,7 @@ class _TradesTabState extends State<TradesTab> {
                             // bottom: 5,
                           ),
                           child: Text(
-                            "Buy cost: ${numToCurrency(double.parse(tradeData.tradeExePrice!) * (tradeData.tradeUnit ?? 0.0))}",
+                            "Buy cost: ${amountToInrFormat(context, double.parse(tradeData.tradeExePrice!) * (tradeData.tradeUnit ?? 0.0))}",
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.normal,
@@ -480,7 +480,7 @@ class _TradesTabState extends State<TradesTab> {
                                   textAlign: TextAlign.end,
                                   text: TextSpan(
                                       text:
-                                          "${numToCurrency(double.parse(tradeData.priceChange ?? "0.0") * (tradeData.tradeUnit ?? 0))}",
+                                          "${amountToInrFormat(context, double.parse(tradeData.priceChange ?? "0.0") * (tradeData.tradeUnit ?? 0))}",
                                       style: TextStyle(
                                         color: double.parse(
                                                     tradeData.priceChange!) ==
@@ -514,7 +514,7 @@ class _TradesTabState extends State<TradesTab> {
                                       TradingOptions
                                           .simulationTradingWithSimulatedPrices
                                   ? Text(
-                                      "${numToCurrency(double.parse(tradeData.stockCurrentPrice ?? "0.0"))}\n Simulated price",
+                                      "${amountToInrFormat(context, double.parse(tradeData.stockCurrentPrice ?? "0.0"))}\n Simulated price",
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.normal,
@@ -522,7 +522,7 @@ class _TradesTabState extends State<TradesTab> {
                                       textAlign: TextAlign.end,
                                     )
                                   : Text(
-                                      "${numToCurrency(double.parse(tradeData.stockCurrentPrice ?? "0.0"))}\n Current price",
+                                      "${amountToInrFormat(context, double.parse(tradeData.stockCurrentPrice ?? "0.0"))}\n Current price",
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.normal,

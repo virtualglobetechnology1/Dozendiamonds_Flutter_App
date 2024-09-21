@@ -335,7 +335,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
     );
   }
 
-  Widget cashNeeded() {
+  Widget cashNeeded(CurrencyConstants currencyConstantsProvider) {
     return Column(
       children: [
         Row(
@@ -360,7 +360,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
               decoration: BoxDecoration(
                   color: Colors.grey, borderRadius: BorderRadius.circular(5)),
               child: Text(
-                "${CurrencyConstants().currency} ${numToComma(_stateProvider!.cashNeeded)}",
+                "${currencyConstantsProvider.currency} ${numToComma(_stateProvider!.cashNeeded)}",
                 style: TextStyle(
                     fontSize: 16,
                     color: Colors.black,
@@ -426,7 +426,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
     );
   }
 
-  Widget cashLeft() {
+  Widget cashLeft(CurrencyConstants currencyConstantsProvider) {
     return Column(
       children: [
         Row(
@@ -451,7 +451,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
               decoration: BoxDecoration(
                   color: Colors.grey, borderRadius: BorderRadius.circular(5)),
               child: Text(
-                "${CurrencyConstants().currency} ${numToComma(_stateProvider!.cashLeft)}",
+                "${currencyConstantsProvider.currency} ${numToComma(_stateProvider!.cashLeft)}",
                 style: TextStyle(
                     fontSize: 16,
                     color: Colors.black,
@@ -555,7 +555,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
     );
   }
 
-  Widget actualCashAllocatedUi() {
+  Widget actualCashAllocatedUi(CurrencyConstants currencyConstantsProvider) {
     return Column(
       children: [
         FittedBox(
@@ -581,7 +581,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 decoration: BoxDecoration(
                     color: Colors.grey, borderRadius: BorderRadius.circular(5)),
                 child: Text(
-                  "${CurrencyConstants().currency} ${numToComma(_stateProvider!.actualCashAllocated)}",
+                  "${currencyConstantsProvider.currency} ${numToComma(_stateProvider!.actualCashAllocated)}",
                   style: TextStyle(
                       fontSize: 14,
                       color: Colors.black,
@@ -714,6 +714,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
+    CurrencyConstants currencyConstantsProvider = Provider.of(context);
     return Scaffold(
       key: _key,
       drawer: const NavigationDrawerWidget(),
@@ -776,14 +777,17 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                   buySellQtyFormulaUi(
                                                       value.ceilBuySellQty),
                                                   SizedBox(height: 5),
-                                                  cashNeeded(),
+                                                  cashNeeded(
+                                                      currencyConstantsProvider),
                                                   SizedBox(
                                                     height: 5,
                                                   ),
-                                                  cashLeft(),
+                                                  cashLeft(
+                                                      currencyConstantsProvider),
                                                   limitCashNeededCheckBox(
                                                       value),
-                                                  actualCashAllocatedUi(),
+                                                  actualCashAllocatedUi(
+                                                      currencyConstantsProvider),
                                                 ],
                                               );
                                             }),
