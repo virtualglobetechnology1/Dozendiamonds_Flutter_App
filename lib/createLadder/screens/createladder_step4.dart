@@ -626,29 +626,31 @@ class _CreateLadder4State extends State<CreateLadder4> {
               builder: (context) {
                 _isBtnClicked = false;
                 return ReviewLadderDialog(
-                    stockName: _stateProvider!
-                        .ladderCreationParametersScreen1.clpTicker,
-                    tickerId: _stateProvider!
-                        .ladderCreationParametersScreen1.clpTickerId,
-                    initialyProvidedTargetPrice:
-                        _stateProvider?.targetPrice ?? 0.0,
-                    initialPurchasePrice:
-                        _stateProvider!.initialBuyPrice.toString(),
-                    currentStockPrice:
-                        _stateProvider!.initialBuyPrice.toString(),
-                    allocatedCash: double.parse(
-                        _stateProvider!.actualCashAllocated.toString()),
-                    cashNeeded: _stateProvider!.cashNeeded,
-                    isMarketOrder: true,
-                    minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
-                    setDefaultBuySellQty: _stateProvider!.buySellQty,
-                    newLadder: true,
-                    symSecurityCode: _stateProvider!
-                        .ladderCreationParametersScreen1.clpTickerId,
-                    stepSize: _stateProvider!.stepSize,
-                    numberOfStepsAbove: _stateProvider!.numberOfStepsAbove,
-                    numberOfStepsBelow: _stateProvider!.numberOfStepsBelow,
-                    initialBuyQty: _stateProvider!.initialBuyQty);
+                  stockName:
+                      _stateProvider!.ladderCreationParametersScreen1.clpTicker,
+                  tickerId: _stateProvider!
+                      .ladderCreationParametersScreen1.clpTickerId,
+                  initialyProvidedTargetPrice:
+                      _stateProvider?.targetPrice ?? 0.0,
+                  initialPurchasePrice:
+                      _stateProvider!.initialBuyPrice.toString(),
+                  currentStockPrice: _stateProvider!.initialBuyPrice.toString(),
+                  allocatedCash: double.parse(
+                      _stateProvider!.actualCashAllocated.toString()),
+                  cashNeeded: _stateProvider!.cashNeeded,
+                  isMarketOrder: true,
+                  minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
+                  setDefaultBuySellQty: _stateProvider!.buySellQty,
+                  newLadder: true,
+                  symSecurityCode: _stateProvider!
+                      .ladderCreationParametersScreen1.clpTickerId,
+                  stepSize: _stateProvider!.stepSize,
+                  numberOfStepsAbove: _stateProvider!.numberOfStepsAbove,
+                  numberOfStepsBelow: _stateProvider!.numberOfStepsBelow,
+                  initialBuyQty: _stateProvider!.initialBuyQty,
+                  actualCashAllocated: _stateProvider!.actualCashAllocated,
+                  actualInitialBuyCash: _stateProvider!.actualInitialBuyCash,
+                );
               },
             ).then((dialogBoxResponse) async {
               refreshLadderActivities();

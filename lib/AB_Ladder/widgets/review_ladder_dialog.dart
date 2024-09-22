@@ -50,12 +50,15 @@ class ReviewLadderDialog extends StatefulWidget {
   final double? cashNeeded;
   final int? numberOfStepsAbove;
   final int? numberOfStepsBelow;
+  final double? actualCashAllocated;
+  final double? actualInitialBuyCash;
 
   ReviewLadderDialog({
     Key? key,
     required this.initialyProvidedTargetPrice,
     this.numberOfStepsAbove,
     this.numberOfStepsBelow,
+    this.actualInitialBuyCash,
     this.initialPurchasePrice,
     required this.currentStockPrice,
     required this.allocatedCash,
@@ -74,6 +77,7 @@ class ReviewLadderDialog extends StatefulWidget {
     this.setDefaultBuySellQty,
     this.newLadder = true,
     this.symSecurityCode,
+    this.actualCashAllocated,
   }) : super(key: key);
 
   @override
@@ -1313,81 +1317,35 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       visible: _isVisible,
       child: StockLadder1(
         updateScrollToCpCellFunction: updateCpCellSrollFunction,
-        currentStepSize: _currentStepSize.currentStepSize,
+        currentStepSize: widget.stepSize!,
         currentStockPrice: double.tryParse(widget.currentStockPrice) ?? 0.0,
         noOfSteps: noOfSharesBoughtAndSoldAtEveryStep,
-        targetPrice: double.tryParse(
-                (targetPriceEditingController.text).replaceAll(",", "")) ??
-            0.0,
-        initialBuyQty: _initialBuyQty,
-        buySellQty: defaultBuySellQty,
+        targetPrice: widget.initialyProvidedTargetPrice ?? 0.0,
+        initialBuyQty: widget.initialBuyQty ?? 0,
+        buySellQty: widget.setDefaultBuySellQty ?? 0,
         firstPurchasePrice: _firstPurchasePrice,
         ladderLinesValueAboveCP: _ladderLinesValueAboveCP,
         ladderLinesValueBelowCP: _ladderLinesValueBelowCP,
-        noOfStepsAbovePurchasePrice: _noOfStepsAboveInitialPurchasePrice,
-        noOfStepsBelowPurchasePrice: _noOfStepsBelowPurchasePrice,
+        noOfStepsAbovePurchasePrice: widget.numberOfStepsAbove ?? 0,
+        noOfStepsBelowPurchasePrice: widget.numberOfStepsBelow ?? 0,
         stocksHeldAboveCP: _stocksHeldAboveCP,
         stocksHeldBelowCP: _stocksHeldBelowCP,
         stoocksBoughtSoldQtyBelowCp: _stoocksBoughtSoldQtyBelowCp,
         stoocksBoughtSoldQtyAboveCp: _stoocksBoughtSoldQtyAboveCp,
-        defaultBuySellQty: defaultBuySellQty,
-        initialBuySellQty: _initialBuyQty,
+        defaultBuySellQty: widget.setDefaultBuySellQty ?? 0,
+        initialBuySellQty: widget.initialBuyQty ?? 0,
       ),
     );
   }
 
-  List<Widget> targetPriceWidget() {
-    return [
-      generatedRowWithTextFeild(
-          title: "Target Price",
-          hint: "0",
-          onSubmit: (p0) {
-            if (p0.isEmpty) {
-              targetPriceEditingController.text = widget.currentStockPrice;
-            } else if (double.parse(p0) >
-                double.parse(widget.currentStockPrice) * 50) {
-              targetPriceEditingController.text =
-                  (double.tryParse(widget.currentStockPrice)! * 50).toString();
-              targetPriceErrorText = null;
-            } else if (double.parse(p0) <
-                double.parse(widget.currentStockPrice)) {
-              targetPriceEditingController.text = widget.currentStockPrice;
-              targetPriceErrorText = null;
-            }
-            _updateState();
-          },
-          tEC: targetPriceEditingController,
-          onChange: (p0) {
-            if (p0.isEmpty) {
-              targetPriceErrorText = "Please enter valid Target price";
-            } else if (double.parse(p0) >
-                double.parse(widget.currentStockPrice) * 50) {
-              targetPriceErrorText =
-                  "* The target price should be no more than 50 times the current stock price.";
-            } else if (double.parse(p0) <
-                double.parse(widget.currentStockPrice)) {
-              targetPriceErrorText =
-                  "* The target price should be greater than the current stock price.";
-            } else {
-              targetPriceErrorText = null;
-              calculate(true);
-            }
-            _updateState();
-          },
-          minVal: double.parse(widget.currentStockPrice),
-          maxVal: double.parse(widget.currentStockPrice) * 50),
-      const SizedBox(
-        height: 5,
-      ),
-      if (targetPriceErrorText != null)
-        Container(
-          margin: EdgeInsets.symmetric(horizontal: 10),
-          child: Text(
-            targetPriceErrorText!,
-            style: TextStyle(color: Colors.yellow),
-          ),
-        ),
-    ];
+  Widget targetPriceWidget() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text("Target Price"),
+        Text(widget.initialyProvidedTargetPrice.toString()),
+      ],
+    );
   }
 
   Widget initialPurchasePriceWidget() {
@@ -1556,7 +1514,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               color: Colors.white,
               fontSize: 16,
             )),
-        Text("${intToUnits(_initialBuyQty)}",
+        Text("${intToUnits(widget.initialBuyQty!)}",
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
@@ -1567,53 +1525,68 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     );
   }
 
-  List<Widget> defaultBuySellQtyWidget() {
-    return [
-      Row(
-        children: [
-          Expanded(
-            child: generatedRowWithPlusMinusContainer("Default Buy/Sell Qty"),
-          ),
-        ],
-      ),
-      const SizedBox(
-        height: 5,
-      ),
-      if (defaultBuySellQtyErrorText != null)
-        Container(
-          margin: EdgeInsets.symmetric(horizontal: 10),
-          child: Text(
-            defaultBuySellQtyErrorText!,
-            style: TextStyle(color: Colors.yellow),
-          ),
-        )
-    ];
+  Widget defaultBuySellQtyWidget() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text("Order Size"),
+        Text(intToUnits(widget.setDefaultBuySellQty!)),
+      ],
+    );
+    // return [
+    //   Row(
+    //     children: [
+    //       Expanded(
+    //         child: generatedRowWithPlusMinusContainer("Default Buy/Sell Qty"),
+    //       ),
+    //     ],
+    //   ),
+    //   const SizedBox(
+    //     height: 5,
+    //   ),
+    //   if (defaultBuySellQtyErrorText != null)
+    //     Container(
+    //       margin: EdgeInsets.symmetric(horizontal: 10),
+    //       child: Text(
+    //         defaultBuySellQtyErrorText!,
+    //         style: TextStyle(color: Colors.yellow),
+    //       ),
+    //     )
+    // ];
   }
 
   Widget minimumPriceWidget() {
-    return generatedRowWithTextFeild(
-        title: "Minimum Price",
-        hint: "0",
-        onSubmit: (p0) {
-          final minPrice =
-              double.tryParse(minimumPriceEditingContoller.text) ?? 0.0;
-          minimumPrice = minPrice;
-          _updateState();
-        },
-        tEC: minimumPriceEditingContoller,
-        onChange: (p0) {
-          if (p0.isEmpty) {
-            minimumPriceEditingContoller.text = "0";
-          } else if (double.tryParse(p0)! > _firstPurchasePrice) {
-            minimumPriceErrorText =
-                "* Minimum price should be less than Initial purchase price";
-          } else {
-            minimumPriceErrorText = null;
-            minimumPrice = double.tryParse(p0) ?? 0.0;
-          }
-          _updateState();
-        },
-        maxVal: double.parse(widget.initialPurchasePrice!));
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text("Minimum Price"),
+        Text(amountToInrFormat(context, widget.minimumPriceForUpdateLadder) ??
+            "0")
+      ],
+    );
+    // return generatedRowWithTextFeild(
+    //     title: "Minimum Price",
+    //     hint: "0",
+    //     onSubmit: (p0) {
+    //       final minPrice =
+    //           double.tryParse(minimumPriceEditingContoller.text) ?? 0.0;
+    //       minimumPrice = minPrice;
+    //       _updateState();
+    //     },
+    //     tEC: minimumPriceEditingContoller,
+    //     onChange: (p0) {
+    //       if (p0.isEmpty) {
+    //         minimumPriceEditingContoller.text = "0";
+    //       } else if (double.tryParse(p0)! > _firstPurchasePrice) {
+    //         minimumPriceErrorText =
+    //             "* Minimum price should be less than Initial purchase price";
+    //       } else {
+    //         minimumPriceErrorText = null;
+    //         minimumPrice = double.tryParse(p0) ?? 0.0;
+    //       }
+    //       _updateState();
+    //     },
+    //     maxVal: double.parse(widget.initialPurchasePrice!));
   }
 
   Widget stepSizeWidget() {
@@ -1627,7 +1600,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               color: Colors.white,
               fontSize: 16,
             )),
-        Text("${double.tryParse(_stepSize.toStringAsFixed(2))}",
+        Text("${(widget.stepSize)}",
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
@@ -1897,8 +1870,8 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     return generateRowWithText(
         "Init. Purr. Cash Gain",
         "Cash For Ladder",
-        (_initialPurchaseCashGain).toStringAsFixed(2),
-        _cashGainAfterInitialPurchase.toStringAsFixed(2));
+        (widget.actualInitialBuyCash).toString(),
+        (widget.cashNeeded).toString());
   }
 
   Widget allocatedCashWidget() {
@@ -1935,7 +1908,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               color: Colors.white,
               fontSize: 16,
             )),
-        Text("${numToComma(_maxPurchaseCashGain)}",
+        Text("${numToComma(widget.actualCashAllocated)}",
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
@@ -1948,7 +1921,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
 
   List<Widget> ladderTabularView() {
     return [
-      ...targetPriceWidget(),
+      targetPriceWidget(),
       const SizedBox(
         height: 5,
       ),
@@ -1962,7 +1935,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       const SizedBox(
         height: 10,
       ),
-      ...defaultBuySellQtyWidget(),
+      defaultBuySellQtyWidget(),
       const SizedBox(
         height: 5,
       ),
