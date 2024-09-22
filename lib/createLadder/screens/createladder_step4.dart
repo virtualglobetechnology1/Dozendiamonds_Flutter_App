@@ -37,6 +37,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
   late NavigationProvider _navigationProvider;
   bool _isBtnClicked = false;
 
+  late CurrencyConstants currencyConstants;
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
 
   void initState() {
@@ -185,7 +186,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
               children: [
                 Row(
                   children: [
-                    Text("Def. Buy/Sell Qty", style: TextStyle(fontSize: 16)),
+                    Text("Order Size", style: TextStyle(fontSize: 16)),
                     SizedBox(
                       height: 27,
                       width: 27,
@@ -504,7 +505,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
     );
   }
 
-  Widget heading() {
+  Widget heading(CurrencyConstants currencyConstantsProvide) {
     return Container(
       margin: EdgeInsets.all(20),
       child: Column(
@@ -520,10 +521,10 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    "${CurrencyConstants().currency} ${_stateProvider!.initialBuyPrice}",
+                    "P: ${currencyConstantsProvide.currency} ${_stateProvider!.initialBuyPrice}",
                   ),
                   Text(
-                    "${_stateProvider!.initialBuyQty}",
+                    "Q: ${_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text}",
                   ),
                 ],
               ),
@@ -733,7 +734,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                           : Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                heading(),
+                                heading(currencyConstantsProvider),
                                 Container(
                                   child: Column(
                                     crossAxisAlignment:
