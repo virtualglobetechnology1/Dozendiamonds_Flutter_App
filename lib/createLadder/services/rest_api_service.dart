@@ -5,9 +5,12 @@ import 'package:dozen_diamond/createLadder/constants/message_constant.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
 import 'package:dozen_diamond/createLadder/models/reset_creation_stock_list.dart';
+import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/constants/app_modules.dart';
@@ -195,7 +198,9 @@ class RestApiService {
     }
   }
 
-  Future<LadderCreationTickerResponse> fetchLadderCreationTickers() async {
+  Future<LadderCreationTickerResponse> fetchLadderCreationTickers(
+      List<TextEditingController> cashAllocatedControllerList,
+      {bool cashAllocatedChanged = false}) async {
     try {
       var accessToken = await _generateToken;
 
@@ -210,11 +215,17 @@ class RestApiService {
           LadderCreationTickerResponse().fromJson(jsonDecode(response.body));
       for (int i = 0; i < result.data!.ladderCreationTickerList!.length; i++) {
         var tickerData = result.data!.ladderCreationTickerList;
-        tickerData?[i].ssCashAllocated =
-            ((double.tryParse(result.data?.accountCashForNewLadders ?? "0.0") ??
-                        0.0) /
-                    (tickerData.length))
-                .toStringAsFixed(2);
+        if (!cashAllocatedChanged) {
+          tickerData?[i].ssCashAllocated = ((double.tryParse(
+                          result.data?.accountCashForNewLadders ?? "0.0") ??
+                      0.0) /
+                  (tickerData.length))
+              .toStringAsFixed(2);
+        } else {
+          print(
+              "here is the else statement of ${cashAllocatedControllerList[i].text}");
+          tickerData?[i].ssCashAllocated = cashAllocatedControllerList[i].text;
+        }
       }
       if (httpStatusChecker(response)) {
         return result;

@@ -10,6 +10,7 @@ import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 
@@ -54,6 +55,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       ),
     ), // White icon
     hintText: 'Enter amount',
+
     hintStyle: TextStyle(color: Colors.white), // White hint text
     enabledBorder: OutlineInputBorder(
       borderSide: BorderSide(color: Colors.white), // White border when enabled
@@ -82,7 +84,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     try {
       bool stockListEmpty =
           await stateProvider!.getUserStockAndLadder(_stockPriceListener!);
-
       if (stockListEmpty) {
         Navigator.pop(context);
       }
@@ -309,6 +310,12 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 child: TextFormField(
                   controller: stateProvider
                       ?.cashAllocatedControllerList[stockListIndex],
+                  inputFormatters: <TextInputFormatter>[
+                    FilteringTextInputFormatter.allow(
+                      RegExp(r'^[0-9,\.]+$'),
+                    ),
+                    NumberToCurrencyFormatter()
+                  ],
                   keyboardType: TextInputType.number,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.white), // Text color is white
@@ -332,11 +339,12 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                           double.tryParse(textValue.replaceAll(",", "")) ?? 0.0;
 
                       sum += parsedValue;
+                      stateProvider?.updateSumOfAssignedCashForLadder = sum;
                       print("Parsed value: $parsedValue");
                     }
 
                     // Check if the sum exceeds the limit
-                    if (sum >
+                    if (stateProvider!.sumOfAssignedCashForLadder! >
                         (stateProvider?.accountCashForNewLadders ?? 0.0)) {
                       stateProvider!.isLimitExceeding = true;
                     } else {
@@ -466,8 +474,11 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           }
           return Center(
             child: ElevatedButton(
-              onPressed: () {
+              onPressed: () async {
                 if (!_isBtnClicked) {
+                  await stateProvider!.getUserStockAndLadder(
+                      _stockPriceListener!,
+                      cashAllocatedChanged: true);
                   _navigationProvider.previousSelectedIndex =
                       _navigationProvider.selectedIndex;
                   _navigationProvider.selectedIndex = 5;
@@ -582,6 +593,31 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     );
   }
 
+  Widget unAssignedCashUi() {
+    return Padding(
+      padding: EdgeInsets.only(left: 15, right: 15),
+      child: Container(
+        child:
+            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          Text("UnAssigned Cash:"),
+          Consumer<CreateLadderProvider>(builder: (context, value, child) {
+            double unallocatedCash = value.accountUnallocatedCash ?? 0.0;
+            double assignedCash = value.sumOfAssignedCashForLadder ?? 0.0;
+
+            double result = unallocatedCash - assignedCash;
+
+            // Debugging print statements
+            print("Unallocated Cash: $unallocatedCash");
+            print("Assigned Cash: $assignedCash");
+            print("Result: $result");
+
+            return Text("${amountToInrFormat(context, result)}");
+          })
+        ]),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     stateProvider = Provider.of<CreateLadderProvider>(context, listen: true);
@@ -616,7 +652,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                           margin: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 10),
                           child: const Text(
-                            'Review Stock Cash Allocation',
+                            'Assigned cash to ladders',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 17.5,
@@ -655,6 +691,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                               .shrink(); // Use SizedBox.shrink() instead of an empty Container
                     },
                   ),
+                  unAssignedCashUi(),
                   Expanded(child: selectLadderParameterBtn())
                 ],
               ),
