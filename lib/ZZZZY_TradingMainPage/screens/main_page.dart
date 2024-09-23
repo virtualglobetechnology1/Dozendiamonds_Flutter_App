@@ -188,16 +188,20 @@ class _MainPageState extends State<MainPage>
 
   Future<void> callInitialApi() async {
     try {
+      print("ladder exist in call initialApi 1");
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+      print("ladder exist in call initialApi 2");
       // await _tradeMainProvider!.getSingleActiveLadderStatus();
-      if (mounted) {
-        await _tradeMainProvider!.getActiveLadderTickers(context);
-      }
+      // if (mounted) {
+      //   await _tradeMainProvider!.getActiveLadderTickers(context);
+      // }
+      print("ladder exist in call initialApi 3");
       // await _tradeMainProvider!.fetchTradingStatus();
       bool ladderLoaded =
           await _tradeMainProvider!.initialGetLadderData().then((value) {
         return value;
       });
+      print("ladder exist in call initialApi 4");
       if (ladderLoaded && mounted) {
         setState(() {
           ladderDataNotLoaded = false;

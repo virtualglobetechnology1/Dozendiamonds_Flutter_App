@@ -19,6 +19,7 @@ import '../models/user_order_download_csv_response.dart';
 class OrdersRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -31,12 +32,11 @@ class OrdersRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/ladder/openorder");
+      var url = Uri.parse("$baseUrl_v2$userId/order/fetch-all");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
-
       if (httpStatusChecker(response)) {
         return GetAllOpenOrderListResponse()
             .fromJson(jsonDecode(response.body));
