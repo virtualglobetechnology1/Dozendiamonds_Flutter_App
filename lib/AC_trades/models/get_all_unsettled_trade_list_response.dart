@@ -1,6 +1,6 @@
 import '../../global/models/api_request_response.dart';
 
-class GetAllUnsettledTradeListResponse implements ApiRequestResponse {
+class GetAllUnsettledTradeListResponse extends ApiRequestResponse {
   bool? status;
   String? message;
   List<Data>? data;
@@ -33,69 +33,72 @@ class GetAllUnsettledTradeListResponse implements ApiRequestResponse {
 
 class Data implements ApiRequestResponse {
   int? tradeId;
-  int? tradeUnit;
-  String? tradeStockName;
-  String? tradeLadderName;
-  int? userId;
-  String? tradeExePrice;
+  Null? prevTradeId;
   String? tradeType;
-  int? tradeDelete;
-  int? tradeStatus;
-  String? priceChange;
-  String? tradeTicketNum;
-  bool? isReplicatedTrade;
-  int? ladId;
-  Null orderId;
-  String? status;
-  String? securityCode;
+  String? tradeStatus;
+  Null? tradePositionId;
+  int? tradeUserId;
+  int? tradeLadderId;
+  int? tradeTotalUnits;
+  String? tradeExecutionPrice;
+  int? tradeAutomated;
+  String? tradeTradingMode;
+  int? tradeUnsettledTradeUnits;
+  String? tradeCashGain;
+  String? tradeRealizedProfit;
+  String? tradeExtraCashGenerated;
+  Null? tradePreviousTradeId;
+  String? tradeExchange;
+  int? tradeTickerId;
+  String? tradeTicker;
   String? createdAt;
   String? updatedAt;
-  String? stockCurrentPrice;
-  String? tradeBuyCost;
 
   Data(
       {this.tradeId,
-      this.tradeUnit,
-      this.tradeStockName,
-      this.tradeLadderName,
-      this.userId,
-      this.tradeExePrice,
+      this.prevTradeId,
       this.tradeType,
-      this.tradeDelete,
       this.tradeStatus,
-      this.priceChange,
-      this.tradeTicketNum,
-      this.isReplicatedTrade,
-      this.ladId,
-      this.orderId,
-      this.status,
-      this.securityCode,
+      this.tradePositionId,
+      this.tradeUserId,
+      this.tradeLadderId,
+      this.tradeTotalUnits,
+      this.tradeExecutionPrice,
+      this.tradeAutomated,
+      this.tradeTradingMode,
+      this.tradeUnsettledTradeUnits,
+      this.tradeCashGain,
+      this.tradeRealizedProfit,
+      this.tradeExtraCashGenerated,
+      this.tradePreviousTradeId,
+      this.tradeExchange,
+      this.tradeTickerId,
+      this.tradeTicker,
       this.createdAt,
-      this.updatedAt,
-      this.tradeBuyCost,
-      this.stockCurrentPrice});
+      this.updatedAt});
   @override
   Data fromJson(Map<String, dynamic> json) {
     tradeId = json['trade_id'];
-    tradeUnit = json['trade_unit'];
-    tradeStockName = json['trade_stock_name'];
-    tradeLadderName = json['trade_ladder_name'];
-    userId = json['user_id'];
-    tradeExePrice = json['trade_exe_price'];
+    prevTradeId = json['prev_trade_id'];
     tradeType = json['trade_type'];
-    tradeDelete = json['trade_delete'];
     tradeStatus = json['trade_status'];
-    priceChange = json['price_change'];
-    tradeTicketNum = json['trade_ticket_num'];
-    isReplicatedTrade = json['is_replicated_trade'];
-    ladId = json['lad_id'];
-    orderId = json['order_id'];
-    status = json['status'];
-    securityCode = json['security_code'];
+    tradePositionId = json['trade_position_id'];
+    tradeUserId = json['trade_user_id'];
+    tradeLadderId = json['trade_ladder_id'];
+    tradeTotalUnits = json['trade_total_units'];
+    tradeExecutionPrice = json['trade_execution_price'];
+    tradeAutomated = json['trade_automated'];
+    tradeTradingMode = json['trade_trading_mode'];
+    tradeUnsettledTradeUnits = json['trade_unsettled_trade_units'];
+    tradeCashGain = json['trade_cash_gain'];
+    tradeRealizedProfit = json['trade_realized_profit'];
+    tradeExtraCashGenerated = json['trade_extra_cash_generated'];
+    tradePreviousTradeId = json['trade_previous_trade_id'];
+    tradeExchange = json['trade_exchange'];
+    tradeTickerId = json['trade_ticker_id'];
+    tradeTicker = json['trade_ticker'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
-    stockCurrentPrice = json['stock_current_price'];
-    tradeBuyCost = json['trade_buy_cost'];
     return this;
   }
 
@@ -103,25 +106,26 @@ class Data implements ApiRequestResponse {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['trade_id'] = this.tradeId;
-    data['trade_unit'] = this.tradeUnit;
-    data['trade_stock_name'] = this.tradeStockName;
-    data['trade_ladder_name'] = this.tradeLadderName;
-    data['user_id'] = this.userId;
-    data['trade_exe_price'] = this.tradeExePrice;
+    data['prev_trade_id'] = this.prevTradeId;
     data['trade_type'] = this.tradeType;
-    data['trade_delete'] = this.tradeDelete;
     data['trade_status'] = this.tradeStatus;
-    data['trade_rupee_away'] = this.priceChange;
-    data['trade_ticket_num'] = this.tradeTicketNum;
-    data['is_replicated_trade'] = this.isReplicatedTrade;
-    data['lad_id'] = this.ladId;
-    data['order_id'] = this.orderId;
-    data['status'] = this.status;
-    data['security_code'] = this.securityCode;
+    data['trade_position_id'] = this.tradePositionId;
+    data['trade_user_id'] = this.tradeUserId;
+    data['trade_ladder_id'] = this.tradeLadderId;
+    data['trade_total_units'] = this.tradeTotalUnits;
+    data['trade_execution_price'] = this.tradeExecutionPrice;
+    data['trade_automated'] = this.tradeAutomated;
+    data['trade_trading_mode'] = this.tradeTradingMode;
+    data['trade_unsettled_trade_units'] = this.tradeUnsettledTradeUnits;
+    data['trade_cash_gain'] = this.tradeCashGain;
+    data['trade_realized_profit'] = this.tradeRealizedProfit;
+    data['trade_extra_cash_generated'] = this.tradeExtraCashGenerated;
+    data['trade_previous_trade_id'] = this.tradePreviousTradeId;
+    data['trade_exchange'] = this.tradeExchange;
+    data['trade_ticker_id'] = this.tradeTickerId;
+    data['trade_ticker'] = this.tradeTicker;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
-    data['stock_current_price'] = this.stockCurrentPrice;
-    data['trade_buy_cost'] = this.tradeBuyCost;
     return data;
   }
 }

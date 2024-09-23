@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
@@ -36,6 +37,7 @@ class _LadderTabState extends State<LadderTab> {
   bool isError = false;
   LadderProvider? _ladderProvider;
   TradeMainProvider? _tradeMainProvider;
+  CurrencyConstants? _currencyConstantsProvider;
   bool modifyBtnClick = false;
   bool reinvestExtraCash = false;
 
@@ -44,6 +46,8 @@ class _LadderTabState extends State<LadderTab> {
     super.initState();
     _ladderProvider = Provider.of<LadderProvider>(context, listen: false);
     _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+    _currencyConstantsProvider =
+        Provider.of<CurrencyConstants>(context, listen: false);
     callInitialApi();
   }
 
@@ -53,7 +57,10 @@ class _LadderTabState extends State<LadderTab> {
   }
 
   void callInitialApi() {
-    _ladderProvider!.fetchAllLadder().then((value) {}).catchError((err) {
+    _ladderProvider!
+        .fetchAllLadder(_currencyConstantsProvider!)
+        .then((value) {})
+        .catchError((err) {
       print(err);
     });
   }
@@ -69,7 +76,7 @@ class _LadderTabState extends State<LadderTab> {
       // While Deactivating a single ladder due to pop black screen was appearing
       if (isInActive) Navigator.pop(context);
 
-      await _ladderProvider!.fetchAllLadder();
+      await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!);
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
     } on HttpApiException catch (err) {
       Navigator.pop(context);

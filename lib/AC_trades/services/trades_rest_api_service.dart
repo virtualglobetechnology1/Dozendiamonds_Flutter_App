@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:dozen_diamond/AC_trades/constants/trades_rest_api_dummy_data.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -26,16 +27,18 @@ class TradesRestApiService {
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
 
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<GetAllUnsettledTradeListResponse?> getAllUnsettledTradeList() async {
+  Future<GetAllUnsettledTradeListResponse?> getAllUnsettledTradeList(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
       var accessToken = await _generateToken;
-
+// {{baseurl}}/api/v1/user/{{id}}/unsettled-trades/fetch-all
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/activity/trading");
+      var url = Uri.parse("$baseUrl_v2$userId/unsettled-trades/fetch-all");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
@@ -48,8 +51,10 @@ class TradesRestApiService {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
+      print("paneer1 $e");
       if (kDebugMode) {
-        return TradesRestApiServiceDummyData().getUnsettledTradesDummyData();
+        return TradesRestApiServiceDummyData()
+            .getUnsettledTradesDummyData(currencyConstantsProvider);
       } else {
         throw e;
       }

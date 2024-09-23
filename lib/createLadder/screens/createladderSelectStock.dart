@@ -681,21 +681,21 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       ),
                       extraCashAvailableForLadder(),
                       Expanded(flex: 4, child: stockListing()),
-                      Consumer<CreateLadderProvider>(
-                        builder: (context, value, child) {
-                          return value.isLimitExceeding
-                              ? Container(
-                                  padding: EdgeInsets.all(
-                                      8), // Add padding if needed
-                                  child: Text(
-                                    "You have allocated more cash than you have",
-                                    style: TextStyle(color: Colors.yellow),
-                                  ),
-                                )
-                              : SizedBox
-                                  .shrink(); // Use SizedBox.shrink() instead of an empty Container
-                        },
-                      ),
+                      // Consumer<CreateLadderProvider>(
+                      //   builder: (context, value, child) {
+                      //     return value.isLimitExceeding
+                      //         ? Container(
+                      //             padding: EdgeInsets.all(
+                      //                     8), // Add padding if needed
+                      //             child: Text(
+                      //               "You have allocated more cash than you have",
+                      //               style: TextStyle(color: Colors.yellow),
+                      //             ),
+                      //           )
+                      //         : SizedBox
+                      //             .shrink(); // Use SizedBox.shrink() instead of an empty Container
+                      //   },
+                      // ),
                       unAssignedCashUi(),
                       Expanded(child: selectLadderParameterBtn())
                     ],

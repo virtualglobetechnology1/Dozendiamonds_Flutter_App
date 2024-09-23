@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:dozen_diamond/AB_Ladder/constants/ladder_rest_api_service_dummy_data.dart';
 import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_request.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -153,7 +154,8 @@ class LadderRestApiService {
     }
   }
 
-  Future<GetLadderResponse?> getLadder() async {
+  Future<GetLadderResponse?> getLadder(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
       var accessToken = await _generateToken;
 
@@ -170,14 +172,17 @@ class LadderRestApiService {
         return GetLadderResponse().fromJson(jsonDecode(response.body));
       } else {
         if (kDebugMode) {
-          return LadderRestApiServiceDummyData().getLadderDummyData();
+          return LadderRestApiServiceDummyData()
+              .getLadderDummyData(currencyConstantsProvider);
         } else {
           throw HttpApiException(errorCode: 404);
         }
       }
     } catch (e) {
+      print("Gajar $e");
       if (kDebugMode) {
-        return LadderRestApiServiceDummyData().getLadderDummyData();
+        return LadderRestApiServiceDummyData()
+            .getLadderDummyData(currencyConstantsProvider);
       } else {
         throw e;
       }

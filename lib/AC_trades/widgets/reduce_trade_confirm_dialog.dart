@@ -34,13 +34,13 @@ class ReduceTradeConfirmDialog extends StatefulWidget {
 class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
   @override
   Widget build(BuildContext context) {
-    String? stockName = widget.tradeData.tradeStockName;
+    String? stockName = widget.tradeData.tradeTicker;
     int? totalPositionAfterAction = widget.totalPositonAfterAction!;
     double reduceOrderPrice = double.parse(widget.reduceOrderPrice!);
     int? reduceTradeUnit = widget.reduceTradeUnit;
     int? stockCurrentPosition = widget.stockCurrentPosition!;
-    double? stockCurrentPrice =
-        double.parse(widget.tradeData.stockCurrentPrice!);
+    // double? stockCurrentPrice =
+    //     double.parse(widget.tradeData.stockCurrentPrice!);
     double? gainLossOnReplicate =
         (totalPositionAfterAction - stockCurrentPosition) * reduceOrderPrice;
     double currentBalance = double.parse(widget.currentBalance!);
@@ -99,7 +99,8 @@ class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
               Expanded(child: Text("$stockName current total value")),
               Expanded(
                   child: Text(
-                "${stockCurrentPosition * stockCurrentPrice}",
+                // "${stockCurrentPosition * stockCurrentPrice}",
+                "N/A",
                 textAlign: TextAlign.end,
               ))
             ],

@@ -3,18 +3,13 @@ import '../../global/models/api_request_response.dart';
 class GetAllOpenPositionsResponse implements ApiRequestResponse {
   bool? status;
   String? message;
-  Success? success;
   List<Data>? data;
 
-  GetAllOpenPositionsResponse(
-      {this.status, this.message, this.success, this.data});
+  GetAllOpenPositionsResponse({this.status, this.message, this.data});
   @override
   GetAllOpenPositionsResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    success = json['success'] != null
-        ? new Success().fromJson(json['success'])
-        : null;
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
@@ -29,9 +24,6 @@ class GetAllOpenPositionsResponse implements ApiRequestResponse {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['status'] = this.status;
     data['message'] = this.message;
-    if (this.success != null) {
-      data['success'] = this.success!.toJson();
-    }
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -39,114 +31,93 @@ class GetAllOpenPositionsResponse implements ApiRequestResponse {
   }
 }
 
-class Success implements ApiRequestResponse {
-  String? description;
-  String? suggestion;
-
-  Success({this.description, this.suggestion});
-  @override
-  Success fromJson(Map<String, dynamic> json) {
-    description = json['description'];
-    suggestion = json['suggestion'];
-    return this;
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['description'] = this.description;
-    data['suggestion'] = this.suggestion;
-    return data;
-  }
-}
-
 class Data implements ApiRequestResponse {
-  int? posId;
-  int? posTotalBuyQty;
-  String? posStockName;
-  String? posLadName;
-  int? userId;
-  String? posStatus;
-  int? ladId;
+  int? postnId;
+  int? postnTotalQuantity;
+  String? postnTicker;
+  int? postnUserId;
+  String? postnPositionStatus;
+  String? postnExchange;
+  String? postnTradingMode;
+  String? postnCashAllocated;
+  String? postnAveragePurchasePrice;
+  String? postnCashLeft;
+  int? postnAutomated;
+  String? postnCashGain;
+  String? postnRealizedProfit;
+  String? postnCashNeeded;
+  String? postnExtraCashGenerated;
+  int? postnNumberOfLadders;
+  int? postnTickerId;
   String? createdAt;
   String? updatedAt;
-  String? posTtlPL;
-  String? posUnrealizedProfit;
-  String? posAveragePurchasePrice;
-  String? posRealizedProfit;
-  String? totalReturn;
-  String? averagePurchaseCost;
-  String? cashSpent;
-  String? cashAllocated;
-  String? currentPrice;
-  String? totalCost;
 
   Data(
-      {this.posId,
-      this.posTotalBuyQty,
-      this.posStockName,
-      this.posLadName,
-      this.userId,
-      this.posStatus,
-      this.ladId,
+      {this.postnId,
+      this.postnTotalQuantity,
+      this.postnTicker,
+      this.postnUserId,
+      this.postnPositionStatus,
+      this.postnExchange,
+      this.postnTradingMode,
+      this.postnCashAllocated,
+      this.postnAveragePurchasePrice,
+      this.postnCashLeft,
+      this.postnAutomated,
+      this.postnCashGain,
+      this.postnRealizedProfit,
+      this.postnCashNeeded,
+      this.postnExtraCashGenerated,
+      this.postnNumberOfLadders,
+      this.postnTickerId,
       this.createdAt,
-      this.updatedAt,
-      this.posTtlPL,
-      this.posAveragePurchasePrice,
-      this.posUnrealizedProfit,
-      this.posRealizedProfit,
-      this.cashAllocated,
-      this.cashSpent,
-      this.totalReturn,
-      this.averagePurchaseCost,
-      this.totalCost,
-      this.currentPrice});
+      this.updatedAt});
   @override
   Data fromJson(Map<String, dynamic> json) {
-    posId = json['pos_id'];
-    posTotalBuyQty = json['pos_total_buy_qty'];
-    posStockName = json['pos_stock_name'];
-    posLadName = json['pos_lad_name'];
-    userId = json['user_id'];
-    posStatus = json['pos_status'];
-    ladId = json['lad_id'];
+    postnId = json['postn_id'];
+    postnTotalQuantity = json['postn_total_quantity'];
+    postnTicker = json['postn_ticker'];
+    postnUserId = json['postn_user_id'];
+    postnPositionStatus = json['postn_position_status'];
+    postnExchange = json['postn_exchange'];
+    postnTradingMode = json['postn_trading_mode'];
+    postnCashAllocated = json['postn_cash_allocated'];
+    postnAveragePurchasePrice = json['postn_average_purchase_price'];
+    postnCashLeft = json['postn_cash_left'];
+    postnAutomated = json['postn_automated'];
+    postnCashGain = json['postn_cash_gain'];
+    postnRealizedProfit = json['postn_realized_profit'];
+    postnCashNeeded = json['postn_cash_needed'];
+    postnExtraCashGenerated = json['postn_extra_cash_generated'];
+    postnNumberOfLadders = json['postn_number_of_ladders'];
+    postnTickerId = json['postn_ticker_id'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
-    posTtlPL = json['pos_ttl_p_l'];
-    posUnrealizedProfit = json['pos_unrealized_profit'];
-    posAveragePurchasePrice = json['pos_average_purchase_price'];
-    cashSpent = json['cash_spent'];
-    cashAllocated = json['cash_allocated'];
-    posRealizedProfit = json['pos_realized_profit'];
-    totalReturn = json['total_return'];
-    averagePurchaseCost = json['average_purchase_cost'];
-    currentPrice = json['current_price'];
-    totalCost = json['total_cost'];
     return this;
   }
 
   @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['pos_id'] = this.posId;
-    data['pos_total_buy_qty'] = this.posTotalBuyQty;
-    data['pos_stock_name'] = this.posStockName;
-    data['pos_lad_name'] = this.posLadName;
-    data['user_id'] = this.userId;
-    data['pos_status'] = this.posStatus;
-    data['lad_id'] = this.ladId;
+    data['postn_id'] = this.postnId;
+    data['postn_total_quantity'] = this.postnTotalQuantity;
+    data['postn_ticker'] = this.postnTicker;
+    data['postn_user_id'] = this.postnUserId;
+    data['postn_position_status'] = this.postnPositionStatus;
+    data['postn_exchange'] = this.postnExchange;
+    data['postn_trading_mode'] = this.postnTradingMode;
+    data['postn_cash_allocated'] = this.postnCashAllocated;
+    data['postn_average_purchase_price'] = this.postnAveragePurchasePrice;
+    data['postn_cash_left'] = this.postnCashLeft;
+    data['postn_automated'] = this.postnAutomated;
+    data['postn_cash_gain'] = this.postnCashGain;
+    data['postn_realized_profit'] = this.postnRealizedProfit;
+    data['postn_cash_needed'] = this.postnCashNeeded;
+    data['postn_extra_cash_generated'] = this.postnExtraCashGenerated;
+    data['postn_number_of_ladders'] = this.postnNumberOfLadders;
+    data['postn_ticker_id'] = this.postnTickerId;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
-    data['pos_ttl_p_l'] = this.posTtlPL;
-    data['pos_unrealized_profit'] = this.posUnrealizedProfit;
-    data['cash_allocated'] = this.cashAllocated;
-    data['cash_spent'] = this.cashSpent;
-    data['pos_average_purchase_price'] = this.posAveragePurchasePrice;
-    data['pos_realized_profit'] = this.posRealizedProfit;
-    data['total_return'] = this.totalReturn;
-    data['average_purchase_cost'] = this.averagePurchaseCost;
-    data['current_price'] = this.currentPrice;
-    data['total_cost'] = this.totalCost;
     return data;
   }
 }

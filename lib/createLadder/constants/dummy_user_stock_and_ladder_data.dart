@@ -7,7 +7,7 @@ class DummyUserStockAndLadderData {
   Future<LadderCreationTickerResponse> getDummyUserStockAndLadder() async {
     ladder_creation_tickers_response.Data data;
 
-    if (CurrencyConstants().currency == "₹") {
+    if (await getIsCountryUsaFromPreferences()) {
       data = ladder_creation_tickers_response.Data(
           ladderCreationTickerList: [
             LadderCreationTickerList(

@@ -61,6 +61,11 @@ class CurrencyConstants extends ChangeNotifier {
   }
 }
 
+Future<bool> getIsCountryUsaFromPreferences() async {
+  final SharedPreferences prefs = await SharedPreferences.getInstance();
+  return !(prefs.getBool('isCountryUsa') ?? false);
+}
+
 class CurrencyIcon extends StatelessWidget {
   final double size; // Add size as a parameter
   final Color color; // Add color as a parameter

@@ -206,8 +206,8 @@ class SearchProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void fillDummyData() {
-    if (CurrencyConstants().currency == "₹") {
+  void fillDummyData(CurrencyConstants currenyConstantsProvider) {
+    if (currenyConstantsProvider.currency == "₹") {
       tickerList = [
         TickerModel(
             tickerId: 3637,
@@ -413,7 +413,8 @@ class SearchProvider extends ChangeNotifier {
   //   }
   // }
 
-  Future<void> getSelectedStockList() async {
+  Future<void> getSelectedStockList(
+      CurrencyConstants currenyConstantsProvider) async {
     try {
       SharedPreferences pref = await SharedPreferences.getInstance();
 
@@ -432,7 +433,7 @@ class SearchProvider extends ChangeNotifier {
       print("in finally of kDebugMode");
       if (kDebugMode) {
         print("in side kDebugMode");
-        fillDummyData();
+        fillDummyData(currenyConstantsProvider);
       }
       print("in the finally block");
     }
@@ -682,9 +683,10 @@ class SearchProvider extends ChangeNotifier {
   //   }
   // }
 
-  void callInitialApi(String selectedSector) async {
+  void callInitialApi(
+      String selectedSector, CurrencyConstants currenyConstantsProvider) async {
     try {
-      await getSelectedStockList();
+      await getSelectedStockList(currenyConstantsProvider);
       searchingStockByNameNew(currentSectorPage,
           query: "", sectorName: selectedSector);
       // sectorTickerList = await getTickerListNew(sectorCurrentPage, selectedSector);

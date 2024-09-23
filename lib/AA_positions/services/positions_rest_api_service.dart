@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:dozen_diamond/AA_positions/constants/position_rest_api_service_dummy_data.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/foundation.dart';
@@ -20,16 +21,18 @@ class PositionRestApiService {
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
 
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<GetAllOpenPositionsResponse?> getAllOpenPositions() async {
+  Future<GetAllOpenPositionsResponse?> getAllOpenPositions(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
       var accessToken = await authentication.generateToken();
 
       final userId = await authentication.getUserID();
-      Uri url = Uri.parse("$baseUrl$userId/position");
+      Uri url = Uri.parse("$baseUrl_v2$userId/open-positions/fetch-all");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
@@ -50,7 +53,8 @@ class PositionRestApiService {
       }
     } catch (e) {
       if (kDebugMode) {
-        return PositionRestApiServiceDummyData().getOpenPositionsDummyData();
+        return PositionRestApiServiceDummyData()
+            .getOpenPositionsDummyData(currencyConstantsProvider);
       } else {
         throw e;
       }

@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
@@ -13,10 +14,11 @@ class PositionProvider extends ChangeNotifier {
   List<bool> get positionVisible => _positionVisible;
   bool get isLoading => _isLoading;
 
-  Future<bool> fetchPositions() async {
+  Future<bool> fetchPositions(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
-      GetAllOpenPositionsResponse? res =
-          await PositionRestApiService().getAllOpenPositions();
+      GetAllOpenPositionsResponse? res = await PositionRestApiService()
+          .getAllOpenPositions(currencyConstantsProvider);
 
       if (res?.status == true && res?.data != null) {
         _isLoading = false;

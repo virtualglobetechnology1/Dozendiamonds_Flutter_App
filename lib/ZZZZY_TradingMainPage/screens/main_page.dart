@@ -13,6 +13,7 @@ import 'package:dozen_diamond/global/constants/device_aspect_ration.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
@@ -107,6 +108,7 @@ class _MainPageState extends State<MainPage>
   PositionProvider? _positionProvider;
   TradesProvider? _tradesProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
+  CurrencyConstants? _currencyConstantsProvider;
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -125,7 +127,7 @@ class _MainPageState extends State<MainPage>
     _activityProvider = Provider.of(context, listen: false);
     _tradesProvider = Provider.of(context, listen: false);
     _customHomeAppBarProvider = Provider.of(context, listen: false);
-
+    _currencyConstantsProvider = Provider.of(context, listen: false);
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _tradeMainProvider!.tabBarIndex);
     selectedTickerSimulation = activeLadderTickers[0];
@@ -190,16 +192,21 @@ class _MainPageState extends State<MainPage>
 
   Future<void> callInitialApi() async {
     try {
+      print("ladder exist in call initialApi 1");
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+      print("ladder exist in call initialApi 2");
       // await _tradeMainProvider!.getSingleActiveLadderStatus();
-      if (mounted) {
-        await _tradeMainProvider!.getActiveLadderTickers(context);
-      }
+      // if (mounted) {
+      //   await _tradeMainProvider!.getActiveLadderTickers(context);
+      // }
+      print("ladder exist in call initialApi 3");
       // await _tradeMainProvider!.fetchTradingStatus();
-      bool ladderLoaded =
-          await _tradeMainProvider!.initialGetLadderData().then((value) {
+      bool ladderLoaded = await _tradeMainProvider!
+          .initialGetLadderData(_currencyConstantsProvider!)
+          .then((value) {
         return value;
       });
+      print("ladder exist in call initialApi 4");
       if (ladderLoaded && mounted) {
         setState(() {
           ladderDataNotLoaded = false;
@@ -212,10 +219,10 @@ class _MainPageState extends State<MainPage>
 
   Future<void> refreshDataAtSimulation() async {
     try {
-      await _tradesProvider!.fetchTrades();
-      await _orderProvider!.fetchOrders();
-      await _positionProvider!.fetchPositions();
-      await _ladderProvider!.fetchAllLadder();
+      await _tradesProvider!.fetchTrades(_currencyConstantsProvider!);
+      await _orderProvider!.fetchOrders(_currencyConstantsProvider!);
+      await _positionProvider!.fetchPositions(_currencyConstantsProvider!);
+      await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!);
       await _activityProvider!.fetchActivities();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
     } on HttpApiException catch (err) {

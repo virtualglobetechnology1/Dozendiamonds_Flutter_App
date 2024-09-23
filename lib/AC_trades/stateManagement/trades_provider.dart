@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/AC_trades/models/get_all_unsettled_trade_list_response.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
@@ -31,10 +32,10 @@ class TradesProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> fetchTrades() async {
+  Future<bool> fetchTrades(CurrencyConstants currencyConstantsProvider) async {
     try {
-      GetAllUnsettledTradeListResponse? res =
-          await TradesRestApiService().getAllUnsettledTradeList();
+      GetAllUnsettledTradeListResponse? res = await TradesRestApiService()
+          .getAllUnsettledTradeList(currencyConstantsProvider);
       if (res?.status == true && res?.data != null) {
         _isLoading = false;
         _trades = res;

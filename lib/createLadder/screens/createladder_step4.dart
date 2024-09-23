@@ -605,9 +605,10 @@ class _CreateLadder4State extends State<CreateLadder4> {
     );
   }
 
-  Future<void> refreshLadderActivities() async {
+  Future<void> refreshLadderActivities(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
-      await _ladderProvider!.fetchAllLadder();
+      await _ladderProvider!.fetchAllLadder(currencyConstantsProvider);
       // await _activityProvider!.fetchActivities();
       // await _tradeMainProvider!.initialGetLadderData();
       // await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
@@ -653,7 +654,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 );
               },
             ).then((dialogBoxResponse) async {
-              refreshLadderActivities();
+              refreshLadderActivities(currencyConstants);
 
               if (dialogBoxResponse == "ladderCreated") {
                 if (_stateProvider!.index ==
