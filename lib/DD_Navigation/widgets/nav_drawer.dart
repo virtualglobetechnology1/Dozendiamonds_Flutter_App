@@ -9,6 +9,7 @@ import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
@@ -39,6 +40,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   FundsProvider? _fundsProvider;
   late NavigationProvider _navigationProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
+  CurrencyConstants? _currencyConstantsProvider;
   void _updateState() {
     if (mounted) {
       setState(() {});
@@ -57,6 +59,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
     _fundsProvider = Provider.of(context, listen: false);
     _customHomeAppBarProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
+    _currencyConstantsProvider = Provider.of(context, listen: false);
     SharedPreferences.getInstance().then((value) {
       setState(() {
         username = value.getString("reg_user") ?? "";
@@ -516,12 +519,13 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
       await _fundsProvider!.callInitialApi();
       await _customHomeAppBarProvider!.getAppPackageInfo();
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
-      await _tradeMainProvider!.initialGetLadderData();
-      await _ladderProvider!.fetchAllLadder();
+      await _tradeMainProvider!
+          .initialGetLadderData(_currencyConstantsProvider!);
+      await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!);
       await _tradeMainProvider!.getActiveLadderTickers(context);
-      await _tradesProvider!.fetchTrades();
-      await _orderProvider!.fetchOrders();
-      await _positionProvider!.fetchPositions();
+      await _tradesProvider!.fetchTrades(_currencyConstantsProvider!);
+      await _orderProvider!.fetchOrders(_currencyConstantsProvider!);
+      await _positionProvider!.fetchPositions(_currencyConstantsProvider!);
 
       await _activityProvider!.fetchActivities();
       Scaffold.of(context).closeDrawer();

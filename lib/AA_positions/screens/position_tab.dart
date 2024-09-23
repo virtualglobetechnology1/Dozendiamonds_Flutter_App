@@ -2,6 +2,7 @@ import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dar
 import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:provider/provider.dart';
 
 import '../../AA_positions/models/close_position_request.dart';
@@ -27,6 +28,7 @@ class _PositionsTabState extends State<PositionsTab> {
   TradeMainProvider? _tradeMainProvider;
   ClosePositionRequest? closePositionReq;
   LadderProvider? _ladderProvider;
+  CurrencyConstants? _currencyConstantsProvider;
   String? stockName;
 
   @override
@@ -35,11 +37,15 @@ class _PositionsTabState extends State<PositionsTab> {
     _positionProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
     _ladderProvider = Provider.of(context, listen: false);
+    _currencyConstantsProvider = Provider.of(context, listen: false);
     getPosition();
   }
 
   void getPosition() {
-    _positionProvider!.fetchPositions().then((value) {}).catchError((err) {
+    _positionProvider!
+        .fetchPositions(_currencyConstantsProvider!)
+        .then((value) {})
+        .catchError((err) {
       print(err);
     });
   }
@@ -58,7 +64,7 @@ class _PositionsTabState extends State<PositionsTab> {
     }).catchError((err) {
       print(err);
     });
-    _positionProvider!.fetchPositions();
+    _positionProvider!.fetchPositions(_currencyConstantsProvider!);
   }
 
   Future<void> closePositionDialog(String? stock, int? quantity,

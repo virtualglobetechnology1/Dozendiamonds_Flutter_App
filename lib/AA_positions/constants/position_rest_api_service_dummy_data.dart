@@ -7,10 +7,10 @@ import '../../global/constants/currency_constants.dart';
 
 class PositionRestApiServiceDummyData {
   Future<getAllOpenPositionsResponse.GetAllOpenPositionsResponse?>
-      getOpenPositionsDummyData() async {
+      getOpenPositionsDummyData(
+          CurrencyConstants currencyConstantsProvider) async {
     String jsonString;
-
-    if (CurrencyConstants().currency == "₹") {
+    if (currencyConstantsProvider.currency == "₹") {
       jsonString = '''
                     {
                       "status": true,

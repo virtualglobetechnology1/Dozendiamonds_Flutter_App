@@ -62,10 +62,11 @@ class LadderRestApiServiceDummyData {
     return jsonList;
   }
 
-  Future<getLadderResponse.GetLadderResponse?> getLadderDummyData() async {
+  Future<getLadderResponse.GetLadderResponse?> getLadderDummyData(
+      CurrencyConstants currencyConstantsProvider) async {
     String jsonString;
-
-    if (CurrencyConstants().currency == "₹") {
+    print("here is the currency ${currencyConstantsProvider.currency}");
+    if (currencyConstantsProvider.currency == "₹") {
       jsonString = '''{
                               "status":true,
                               "message":"Ladder fetched successfully",

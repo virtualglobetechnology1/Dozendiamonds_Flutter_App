@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 
 import '../../global/constants/custom_colors_light.dart';
 import 'package:flutter/material.dart';
@@ -23,14 +24,17 @@ class StockBySectorPage extends StatefulWidget {
 
 class _SelectedStockPageState extends State<StockBySectorPage> {
   late SearchProvider searchProvider;
-
+  CurrencyConstants? _currencyConstantsProvider;
   @override
   void initState() {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       searchProvider = Provider.of<SearchProvider>(context, listen: false);
-      searchProvider.callInitialApi(searchProvider.selectedSector);
+      _currencyConstantsProvider =
+          Provider.of<CurrencyConstants>(context, listen: false);
+      searchProvider.callInitialApi(
+          searchProvider.selectedSector, _currencyConstantsProvider!);
     });
   }
 

@@ -7,10 +7,11 @@ import '../../global/constants/currency_constants.dart';
 
 class OrderRestApiServiceDummyData {
   Future<getAllOpenOrderListResponse.GetAllOpenOrderListResponse?>
-      getOpenOrdersDummyData() async {
+      getOpenOrdersDummyData(
+          CurrencyConstants currencyConstantsProvider) async {
     String jsonString;
 
-    if (CurrencyConstants().currency == "₹") {
+    if (currencyConstantsProvider.currency == "₹") {
       jsonString = '''{
                       "status": true,
                       "message": "Open orders fetched successfully",

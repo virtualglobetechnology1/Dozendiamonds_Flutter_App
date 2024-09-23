@@ -4,6 +4,7 @@ import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dar
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/active_ladder_list_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_trade_menu_button_visibility_response.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -83,9 +84,11 @@ class TradeMainProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> initialGetLadderData() async {
+  Future<bool> initialGetLadderData(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
-      GetLadderResponse? res = await LadderRestApiService().getLadder();
+      GetLadderResponse? res =
+          await LadderRestApiService().getLadder(currencyConstantsProvider);
       if (res!.data!.isNotEmpty) {
         _singleLadderExist = true;
       } else {

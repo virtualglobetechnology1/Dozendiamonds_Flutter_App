@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
@@ -81,9 +82,11 @@ class LadderProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> fetchAllLadder() async {
+  Future<bool> fetchAllLadder(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
-      GetLadderResponse? res = await LadderRestApiService().getLadder();
+      GetLadderResponse? res =
+          await LadderRestApiService().getLadder(currencyConstantsProvider);
       if (res?.status == true && res?.data != null) {
         initializeExpansionTileControllers = res!.data!.length;
         _isLoading = false;

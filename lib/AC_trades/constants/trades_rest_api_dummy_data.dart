@@ -7,10 +7,11 @@ import '../../global/constants/currency_constants.dart';
 
 class TradesRestApiServiceDummyData {
   Future<getAllUnsettledTrades.GetAllUnsettledTradeListResponse?>
-      getUnsettledTradesDummyData() async {
+      getUnsettledTradesDummyData(
+          CurrencyConstants currencyConstantsProvider) async {
     String jsonString;
 
-    if (CurrencyConstants().currency == "₹") {
+    if (currencyConstantsProvider.currency == "₹") {
       jsonString = '''{
                       "status": true,
                       "message": "Success",
