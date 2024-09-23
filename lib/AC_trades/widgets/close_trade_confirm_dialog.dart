@@ -66,7 +66,7 @@ class _CloseTradeConfirmDialogState extends State<CloseTradeConfirmDialog> {
   Widget build(BuildContext context) {
     _currencyConstantsProvider =
         Provider.of<CurrencyConstants>(context, listen: true);
-    String? stockName = widget.tradeData.tradeStockName;
+    String? stockName = widget.tradeData.tradeTicker;
     int? totalPositionAfterAction = widget.totalPositonAfterAction!;
     double reduceOrderPrice = double.parse(widget.reduceOrderPrice!);
     int? reduceTradeUnit = widget.reduceTradeUnit;

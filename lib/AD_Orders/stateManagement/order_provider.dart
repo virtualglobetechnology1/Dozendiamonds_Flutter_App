@@ -58,7 +58,7 @@ class OrderProvider extends ChangeNotifier {
 
   Future<void> calculatePartialBuySell(
       String type, int i, CurrencyConstants currencyConstantsProvider) async {
-    double currentPrice = _parseToDouble(_orders!.data?[i].currentPrice);
+    // double currentPrice = _parseToDouble(_orders!.data?[i].currentPrice);
 
     // if (type == "Sell") {
     //   await _calculateSell(i, currentPrice);
