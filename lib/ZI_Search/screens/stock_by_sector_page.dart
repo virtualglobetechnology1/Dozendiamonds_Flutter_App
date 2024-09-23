@@ -1,5 +1,7 @@
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 
 import '../../global/constants/custom_colors_light.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +27,7 @@ class StockBySectorPage extends StatefulWidget {
 class _SelectedStockPageState extends State<StockBySectorPage> {
   late SearchProvider searchProvider;
   CurrencyConstants? _currencyConstantsProvider;
+  NavigationProvider? _navigationProvider;
   @override
   void initState() {
     super.initState();
@@ -33,6 +36,8 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       searchProvider = Provider.of<SearchProvider>(context, listen: false);
       _currencyConstantsProvider =
           Provider.of<CurrencyConstants>(context, listen: false);
+      _navigationProvider =
+          Provider.of<NavigationProvider>(context, listen: false);
       searchProvider.callInitialApi(
           searchProvider.selectedSector, _currencyConstantsProvider!);
     });
@@ -41,6 +46,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   @override
   Widget build(BuildContext context) {
     searchProvider = Provider.of<SearchProvider>(context, listen: true);
+    double screenWidth = screenWidthRecognizer(context);
     return WillPopScope(
       onWillPop: () async {
         if (widget.refreshProviderState == true) {
@@ -58,89 +64,98 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
         body: SafeArea(
           child: Stack(
             children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 60.0),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Column(children: [
-                        _selectStockTitle(),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        _stocksSearchBar(),
-                        searchProvider.sectorTickerList.isEmpty
-                            ? _noStockAvailableUI()
-                            : Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 20),
-                                  child: searchProvider.isLoading
-                                      ? const Center(
-                                          child: CircularProgressIndicator(
-                                            color: Colors.white,
-                                          ),
-                                        )
-                                      : searchProvider.sectorTickerList.isEmpty
-                                          ? _noStockAvailableUI()
-                                          : ListView.separated(
-                                              itemBuilder: (context, index) {
-                                                return _stockUI(
-                                                    searchProvider
-                                                            .sectorTickerList[
-                                                        index],
-                                                    index);
-                                              },
-                                              itemCount: searchProvider
-                                                  .sectorTickerList.length,
-                                              separatorBuilder:
-                                                  (context, index) =>
-                                                      const Divider(
-                                                color: Colors.white24,
-                                                height: 0,
+              Center(
+                child: Container(
+                  width: screenWidth,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 60.0),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Column(children: [
+                            _selectStockTitle(),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            _stocksSearchBar(),
+                            searchProvider.sectorTickerList.isEmpty
+                                ? _noStockAvailableUI()
+                                : Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 20),
+                                      child: searchProvider.isLoading
+                                          ? const Center(
+                                              child: CircularProgressIndicator(
+                                                color: Colors.white,
                                               ),
-                                            ),
-                                ),
-                              )
-                      ]),
-                    ),
-                    if (!searchProvider.isLoading)
-                      Container(
-                        decoration: BoxDecoration(
-                          border: Border(
-                            top: BorderSide(
-                                color: false // value.defaultTheme
-                                    ? Colors.black
-                                    : Colors.white),
+                                            )
+                                          : searchProvider
+                                                  .sectorTickerList.isEmpty
+                                              ? _noStockAvailableUI()
+                                              : ListView.separated(
+                                                  itemBuilder:
+                                                      (context, index) {
+                                                    return _stockUI(
+                                                        searchProvider
+                                                                .sectorTickerList[
+                                                            index],
+                                                        index);
+                                                  },
+                                                  itemCount: searchProvider
+                                                      .sectorTickerList.length,
+                                                  separatorBuilder:
+                                                      (context, index) =>
+                                                          const Divider(
+                                                    color: Colors.white24,
+                                                    height: 0,
+                                                  ),
+                                                ),
+                                    ),
+                                  )
+                          ]),
+                        ),
+                        if (!searchProvider.isLoading)
+                          Container(
+                            decoration: BoxDecoration(
+                              border: Border(
+                                top: BorderSide(
+                                    color: false // value.defaultTheme
+                                        ? Colors.black
+                                        : Colors.white),
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                _paginationBtns(),
+                                if (searchProvider
+                                    .selectedStockList.data!.isNotEmpty) ...[
+                                  _selectedStocksTitle(),
+                                  SizedBox(
+                                    height: 5,
+                                  ),
+                                  Container(
+                                    constraints: BoxConstraints(
+                                        maxHeight:
+                                            MediaQuery.of(context).size.height *
+                                                0.11),
+                                    width: MediaQuery.of(context).size.width *
+                                        0.97,
+                                    child: SingleChildScrollView(
+                                      padding: EdgeInsets.zero,
+                                      scrollDirection: Axis.vertical,
+                                      child:
+                                          Wrap(children: _selectedStockTag()),
+                                    ),
+                                  ),
+                                  _createLadderProcessBtn(),
+                                ],
+                              ],
+                            ),
                           ),
-                        ),
-                        child: Column(
-                          children: [
-                            _paginationBtns(),
-                            if (searchProvider
-                                .selectedStockList.data!.isNotEmpty) ...[
-                              _selectedStocksTitle(),
-                              SizedBox(
-                                height: 5,
-                              ),
-                              Container(
-                                constraints: BoxConstraints(
-                                    maxHeight:
-                                        MediaQuery.of(context).size.height *
-                                            0.11),
-                                width: MediaQuery.of(context).size.width * 0.97,
-                                child: SingleChildScrollView(
-                                  padding: EdgeInsets.zero,
-                                  scrollDirection: Axis.vertical,
-                                  child: Wrap(children: _selectedStockTag()),
-                                ),
-                              ),
-                              _createLadderProcessBtn(),
-                            ],
-                          ],
-                        ),
-                      ),
-                  ],
+                      ],
+                    ),
+                  ),
                 ),
               ),
               CustomHomeAppBarWithProvider(backButton: true),
@@ -458,6 +473,17 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
             searchProvider.sectorTextEditingController.clear();
             if (!searchProvider.isBtnClicked) {
               searchProvider.isBtnClicked = true;
+
+              searchProvider.searchBarFocus.unfocus();
+
+              searchProvider.textEditingController.clear();
+
+              searchProvider.isBtnClicked = false;
+
+              _navigationProvider!.previousSelectedIndex =
+                  _navigationProvider!.selectedIndex;
+
+              _navigationProvider!.selectedIndex = 4;
             }
           },
           style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
