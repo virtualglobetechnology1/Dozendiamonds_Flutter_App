@@ -7,11 +7,12 @@ import '../../global/constants/currency_constants.dart';
 
 class PositionRestApiServiceDummyData {
   Future<getAllOpenPositionsResponse.GetAllOpenPositionsResponse?>
-      getOpenPositionsDummyData() async {
+      getOpenPositionsDummyData(
+          CurrencyConstants currencyConstantsProvider) async {
     String jsonString;
-
-    if (await getIsCountryUsaFromPreferences()) {
-      jsonString = '''
+    if (currencyConstantsProvider.currency == "₹") {
+      jsonString =
+          '''
                     {
                       "status": true,
                       "message": "Open positions fetched successfully",
@@ -45,7 +46,8 @@ class PositionRestApiServiceDummyData {
                     }
                 ''';
     } else {
-      jsonString = ''' {
+      jsonString =
+          ''' {
                       "status": true,
                       "message": "Open positions fetched successfully",
                       "success": {

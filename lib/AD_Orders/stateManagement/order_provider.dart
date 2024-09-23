@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/AD_Orders/models/partial_order_generation_request.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
@@ -20,10 +21,10 @@ class OrderProvider extends ChangeNotifier {
 
   List<bool> get orderActionVisible => _orderActionVisible;
 
-  Future<bool> fetchOrders() async {
+  Future<bool> fetchOrders(CurrencyConstants currencyConstantsProvider) async {
     try {
-      GetAllOpenOrderListResponse? res =
-          await OrdersRestApiService().getAllStockOrderList();
+      GetAllOpenOrderListResponse? res = await OrdersRestApiService()
+          .getAllStockOrderList(currencyConstantsProvider);
       if (res?.status == true && res?.data != null) {
         _isLoading = false;
         _orders = res;
@@ -55,8 +56,9 @@ class OrderProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> calculatePartialBuySell(String type, int i) async {
-    // double currentPrice = _parseToDouble(_orders!.data?[i].currentPrice);
+  Future<void> calculatePartialBuySell(
+      String type, int i, CurrencyConstants currencyConstantsProvider) async {
+    double currentPrice = _parseToDouble(_orders!.data?[i].currentPrice);
 
     // if (type == "Sell") {
     //   await _calculateSell(i, currentPrice);
@@ -64,8 +66,8 @@ class OrderProvider extends ChangeNotifier {
     //   await _calculateBuy(i, currentPrice);
     // }
 
-    // await fetchOrders();
-    // notifyListeners();
+    await fetchOrders(currencyConstantsProvider);
+    notifyListeners();
   }
 
   Future<void> _calculateSell(int i, double currentPrice) async {

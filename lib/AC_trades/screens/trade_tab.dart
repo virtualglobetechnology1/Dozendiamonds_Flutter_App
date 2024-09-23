@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 
@@ -33,6 +34,7 @@ class _TradesTabState extends State<TradesTab> {
   TradesProvider? _tradesProvider;
   final _tradeExecutPriceController = TextEditingController();
   final _tradeUnitController = TextEditingController();
+  CurrencyConstants? _currencyConstantsProvider;
 
   TradeMainProvider? _tradeMainProvider;
   ScrollController _scrollController = ScrollController();
@@ -42,6 +44,7 @@ class _TradesTabState extends State<TradesTab> {
     super.initState();
     _tradesProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
+    _currencyConstantsProvider = Provider.of(context, listen: false);
     callInitialApi();
   }
 
@@ -52,7 +55,7 @@ class _TradesTabState extends State<TradesTab> {
 
   Future<void> callInitialApi() async {
     try {
-      await _tradesProvider!.fetchTrades();
+      await _tradesProvider!.fetchTrades(_currencyConstantsProvider!);
     } on HttpApiException catch (err) {
       print(err);
     }

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:dozen_diamond/AC_trades/constants/trades_rest_api_dummy_data.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -31,7 +32,8 @@ class TradesRestApiService {
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<GetAllUnsettledTradeListResponse?> getAllUnsettledTradeList() async {
+  Future<GetAllUnsettledTradeListResponse?> getAllUnsettledTradeList(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
       var accessToken = await _generateToken;
 // {{baseurl}}/api/v1/user/{{id}}/unsettled-trades/fetch-all
@@ -51,7 +53,8 @@ class TradesRestApiService {
     } catch (e) {
       print("paneer1 $e");
       if (kDebugMode) {
-        return TradesRestApiServiceDummyData().getUnsettledTradesDummyData();
+        return TradesRestApiServiceDummyData()
+            .getUnsettledTradesDummyData(currencyConstantsProvider);
       } else {
         throw e;
       }

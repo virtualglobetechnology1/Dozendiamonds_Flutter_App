@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
@@ -27,6 +28,7 @@ class _SearchPageState extends State<SearchPage> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   late SearchProvider searchProvider;
   late NavigationProvider _navigationProvider;
+  CurrencyConstants? _currencyConstantsProvider;
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -37,13 +39,15 @@ class _SearchPageState extends State<SearchPage> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      _currencyConstantsProvider =
+          Provider.of<CurrencyConstants>(context, listen: false);
       prepareScreen();
     });
   }
 
   Future<void> prepareScreen() async {
     searchProvider = Provider.of<SearchProvider>(context, listen: false);
-    await searchProvider.getSelectedStockList();
+    await searchProvider.getSelectedStockList(_currencyConstantsProvider!);
     searchProvider.searchingStockByNameNew(searchProvider.currentPage);
     searchProvider.getSectorList();
     _navigationProvider =

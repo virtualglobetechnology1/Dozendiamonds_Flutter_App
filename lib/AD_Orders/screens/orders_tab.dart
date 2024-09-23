@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/widgets/info_alert_dialog.dart';
 import 'package:provider/provider.dart';
@@ -25,6 +26,7 @@ class _OrdersTabState extends State<OrdersTab> {
   bool isError = false;
   GetAllOpenOrderListResponse? getAllStockOrderListResponse;
   OrderProvider? _orderProvider;
+  CurrencyConstants? _currencyConstantsProvider;
 
   TradeMainProvider? _tradeMainProvider;
   @override
@@ -33,6 +35,7 @@ class _OrdersTabState extends State<OrdersTab> {
 
     _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
     _orderProvider = Provider.of<OrderProvider>(context, listen: false);
+    _currencyConstantsProvider = Provider.of(context, listen: false);
     callInitialApi();
   }
 
@@ -47,7 +50,7 @@ class _OrdersTabState extends State<OrdersTab> {
         }
       }
       Navigator.pop(context);
-      _orderProvider!.fetchOrders();
+      _orderProvider!.fetchOrders(_currencyConstantsProvider!);
     }).catchError((err) {
       Navigator.pop(context);
       print(err);
@@ -56,7 +59,7 @@ class _OrdersTabState extends State<OrdersTab> {
 
   Future<void> callInitialApi() async {
     try {
-      await _orderProvider!.fetchOrders();
+      await _orderProvider!.fetchOrders(_currencyConstantsProvider!);
     } on HttpApiException catch (err) {
       print(err);
     }
@@ -437,6 +440,47 @@ class _OrdersTabState extends State<OrdersTab> {
                               //     );
                               //   }
                               // }
+                              if (orderData.orderType == 'BUY') {
+                                entryPrice = double.tryParse(
+                                        orderData.opoBuyEntry ?? '') ??
+                                    0.0;
+                                stepSize = double.tryParse(
+                                        orderData.opoBuyStepSize ?? '') ??
+                                    0.0;
+                                if (currentPrice < (entryPrice + stepSize) &&
+                                    currentPrice != entryPrice) {
+                                  await orderState.calculatePartialBuySell(
+                                      "Buy",
+                                      i - 1,
+                                      _currencyConstantsProvider!);
+                                } else {
+                                  InfoAlertDialog().showInfoAlertDialog(
+                                    context,
+                                    "Warning",
+                                    "Partial Sell at this price is not possible as the current price is higher than the last trade executed price.",
+                                  );
+                                }
+                              } else {
+                                entryPrice = double.tryParse(
+                                        orderData.opoSellEntry ?? '') ??
+                                    0.0;
+                                stepSize = double.tryParse(
+                                        orderData.opoSellStepSize ?? '') ??
+                                    0.0;
+                                if (currentPrice > (entryPrice - stepSize) &&
+                                    currentPrice != entryPrice) {
+                                  await orderState.calculatePartialBuySell(
+                                      "Sell",
+                                      i - 1,
+                                      _currencyConstantsProvider!);
+                                } else {
+                                  InfoAlertDialog().showInfoAlertDialog(
+                                    context,
+                                    "Warning",
+                                    "Partial Sell at this price is not possible as the current price is lower than the last trade executed price.",
+                                  );
+                                }
+                              }
                             },
                             child: Text(
                               orderData.orderType == 'BUY'

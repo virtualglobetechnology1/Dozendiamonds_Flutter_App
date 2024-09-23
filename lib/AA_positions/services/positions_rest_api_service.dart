@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:dozen_diamond/AA_positions/constants/position_rest_api_service_dummy_data.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/foundation.dart';
@@ -25,7 +26,8 @@ class PositionRestApiService {
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<GetAllOpenPositionsResponse?> getAllOpenPositions() async {
+  Future<GetAllOpenPositionsResponse?> getAllOpenPositions(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
       var accessToken = await authentication.generateToken();
 
@@ -51,7 +53,8 @@ class PositionRestApiService {
       }
     } catch (e) {
       if (kDebugMode) {
-        return PositionRestApiServiceDummyData().getOpenPositionsDummyData();
+        return PositionRestApiServiceDummyData()
+            .getOpenPositionsDummyData(currencyConstantsProvider);
       } else {
         throw e;
       }
