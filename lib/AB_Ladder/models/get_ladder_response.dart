@@ -6,7 +6,7 @@ class GetLadderResponse implements ApiRequestResponse {
   List<Data>? data;
 
   GetLadderResponse({this.status, this.message, this.data});
-
+  @override
   GetLadderResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
@@ -19,6 +19,7 @@ class GetLadderResponse implements ApiRequestResponse {
     return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['status'] = this.status;
@@ -36,7 +37,7 @@ class Data implements ApiRequestResponse {
   List<LadderData>? ladderData;
 
   Data({this.stockName, this.currentPrice, this.ladderData});
-
+  @override
   Data fromJson(Map<String, dynamic> json) {
     stockName = json['stock_name'];
     currentPrice = json['current_price'];
@@ -49,6 +50,7 @@ class Data implements ApiRequestResponse {
     return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['stock_name'] = this.stockName;
@@ -72,13 +74,13 @@ class LadderData implements ApiRequestResponse {
   String? ladExchange;
   String? ladTradingMode;
   String? ladCashAllocated;
+  String? ladStepSize;
   String? ladCashGain;
   String? ladCashLeft;
-  double? ladLastTradePrice;
-  double? ladLastTradeOrderPrice;
+  String? ladLastTradePrice;
+  Null? ladLastTradeOrderPrice;
   String? ladMinimumPrice;
   String? ladExtraCashGenerated;
-  String? ladExtraCashLeft;
   String? ladRealizedProfit;
   int? ladInitialBuyQuantity;
   int? ladDefaultBuySellQuantity;
@@ -90,6 +92,7 @@ class LadderData implements ApiRequestResponse {
   int? ladCurrentQuantity;
   int? ladInitialBuyExecuted;
   int? ladRecentTradeId;
+  int? ladReinvestExtraCash;
 
   LadderData(
       {this.ladId,
@@ -103,13 +106,13 @@ class LadderData implements ApiRequestResponse {
       this.ladExchange,
       this.ladTradingMode,
       this.ladCashAllocated,
+      this.ladStepSize,
       this.ladCashGain,
       this.ladCashLeft,
       this.ladLastTradePrice,
       this.ladLastTradeOrderPrice,
       this.ladMinimumPrice,
       this.ladExtraCashGenerated,
-      this.ladExtraCashLeft,
       this.ladRealizedProfit,
       this.ladInitialBuyQuantity,
       this.ladDefaultBuySellQuantity,
@@ -120,8 +123,9 @@ class LadderData implements ApiRequestResponse {
       this.ladInitialBuyPrice,
       this.ladCurrentQuantity,
       this.ladInitialBuyExecuted,
-      this.ladRecentTradeId});
-
+      this.ladRecentTradeId,
+      this.ladReinvestExtraCash});
+  @override
   LadderData fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
     ladUserId = json['lad_user_id'];
@@ -134,13 +138,13 @@ class LadderData implements ApiRequestResponse {
     ladExchange = json['lad_exchange'];
     ladTradingMode = json['lad_trading_mode'];
     ladCashAllocated = json['lad_cash_allocated'];
+    ladStepSize = json['lad_step_size'];
     ladCashGain = json['lad_cash_gain'];
     ladCashLeft = json['lad_cash_left'];
     ladLastTradePrice = json['lad_last_trade_price'];
     ladLastTradeOrderPrice = json['lad_last_trade_order_price'];
     ladMinimumPrice = json['lad_minimum_price'];
     ladExtraCashGenerated = json['lad_extra_cash_generated'];
-    ladExtraCashLeft = json['lad_extra_cash_left'];
     ladRealizedProfit = json['lad_realized_profit'];
     ladInitialBuyQuantity = json['lad_initial_buy_quantity'];
     ladDefaultBuySellQuantity = json['lad_default_buy_sell_quantity'];
@@ -152,9 +156,11 @@ class LadderData implements ApiRequestResponse {
     ladCurrentQuantity = json['lad_current_quantity'];
     ladInitialBuyExecuted = json['lad_initial_buy_executed'];
     ladRecentTradeId = json['lad_recent_trade_id'];
+    ladReinvestExtraCash = json['lad_reinvest_extra_cash'];
     return this;
   }
 
+  @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['lad_id'] = this.ladId;
@@ -168,13 +174,13 @@ class LadderData implements ApiRequestResponse {
     data['lad_exchange'] = this.ladExchange;
     data['lad_trading_mode'] = this.ladTradingMode;
     data['lad_cash_allocated'] = this.ladCashAllocated;
+    data['lad_step_size'] = this.ladStepSize;
     data['lad_cash_gain'] = this.ladCashGain;
     data['lad_cash_left'] = this.ladCashLeft;
     data['lad_last_trade_price'] = this.ladLastTradePrice;
     data['lad_last_trade_order_price'] = this.ladLastTradeOrderPrice;
     data['lad_minimum_price'] = this.ladMinimumPrice;
     data['lad_extra_cash_generated'] = this.ladExtraCashGenerated;
-    data['lad_extra_cash_left'] = this.ladExtraCashLeft;
     data['lad_realized_profit'] = this.ladRealizedProfit;
     data['lad_initial_buy_quantity'] = this.ladInitialBuyQuantity;
     data['lad_default_buy_sell_quantity'] = this.ladDefaultBuySellQuantity;
@@ -186,6 +192,7 @@ class LadderData implements ApiRequestResponse {
     data['lad_current_quantity'] = this.ladCurrentQuantity;
     data['lad_initial_buy_executed'] = this.ladInitialBuyExecuted;
     data['lad_recent_trade_id'] = this.ladRecentTradeId;
+    data['lad_reinvest_extra_cash'] = this.ladReinvestExtraCash;
     return data;
   }
 }

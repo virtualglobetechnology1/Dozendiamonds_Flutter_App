@@ -10,7 +10,7 @@ class PositionRestApiServiceDummyData {
       getOpenPositionsDummyData() async {
     String jsonString;
 
-    if (CurrencyConstants().currency == "₹") {
+    if (await getIsCountryUsaFromPreferences()) {
       jsonString = '''
                     {
                       "status": true,
@@ -23,7 +23,7 @@ class PositionRestApiServiceDummyData {
                         {
                           "pos_id": 101,
                           "pos_total_buy_qty": 100,
-                          "pos_stock_name": "ABC Corp",
+                          "pos_stock_name": "TCS",
                           "pos_lad_name": "Ladder 1",
                           "user_id": 12345,
                           "pos_status": "active",
@@ -38,29 +38,8 @@ class PositionRestApiServiceDummyData {
                           "average_purchase_cost": "10.00",
                            "cash_spent": "229073.88",
                           "cash_allocated": "327463.7",
-                          "current_price": "408.51",
+                          "current_price": "4551.00",
                           "total_cost": "1000.00"
-                        },
-                        {
-                          "pos_id": 102,
-                          "pos_total_buy_qty": 50,
-                          "pos_stock_name": "XYZ Ltd",
-                          "pos_lad_name": "Ladder 2",
-                          "user_id": 12346,
-                          "pos_status": "pending",
-                          "lad_id": 2002,
-                          "createdAt": "2024-09-14T10:22:33.456Z",
-                          "updatedAt": "2024-09-15T11:33:45.789Z",
-                          "pos_ttl_p_l": "250.00",
-                           "pos_unrealized_profit": "11338.83",
-                               "pos_average_purchase_price": "429.78",
-                          "pos_realized_profit": "11338.83",
-                           "cash_spent": "429.78",
-                          "cash_allocated": "429.78",
-                          "total_return": "2.5%",
-                          "average_purchase_cost": "20.00",
-                          "current_price": "25.00",
-                          "total_cost": "500.00"
                         }
                       ]
                     }

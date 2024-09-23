@@ -104,7 +104,7 @@ class LadderProvider extends ChangeNotifier {
                   ladDefaultBuySellQuantity: j.ladDefaultBuySellQuantity ?? 0,
                   ladExchange: j.ladExchange ?? "",
                   ladExtraCashGenerated: j.ladExtraCashGenerated ?? "0.0",
-                  ladExtraCashLeft: j.ladExtraCashLeft ?? "0.0",
+                  ladExtraCashLeft: "0.0",
                   ladId: j.ladId ?? 0,
                   ladInitialBuyExecuted: j.ladInitialBuyExecuted ?? 0,
                   ladName: j.ladName ?? "",
@@ -112,9 +112,9 @@ class LadderProvider extends ChangeNotifier {
                   ladInitialBuyQuantity: j.ladInitialBuyQuantity ?? 0,
                   ladMinimumPrice: j.ladMinimumPrice ?? "0.0",
                   ladRealizedProfit: j.ladRealizedProfit ?? "0.0",
-                  ladStatus: j.ladStatus == "InActive"
-                      ? FilterOption.active
-                      : FilterOption.inactive,
+                  ladStatus: j.ladStatus!.toUpperCase() == "INACTIVE"
+                      ? FilterOption.inactive
+                      : FilterOption.active,
                   ladTargetPrice: j.ladTargetPrice ?? "0.0",
                   ladTicker: j.ladTicker ?? "",
                   ladTickerId: j.ladTickerId ?? 0,
@@ -122,7 +122,7 @@ class LadderProvider extends ChangeNotifier {
                   ladUserId: j.ladUserId ?? 0,
                   ladDefinitionId: j.ladDefinitionId ?? 0,
                   ladLastTradeOrderPrice: j.ladLastTradeOrderPrice ?? 0,
-                  ladLastTradePrice: j.ladLastTradePrice ?? 0,
+                  ladLastTradePrice: 0,
                   ladPositionId: j.ladPositionId,
                   ladRecentTradeId: j.ladRecentTradeId));
               print("test 1");

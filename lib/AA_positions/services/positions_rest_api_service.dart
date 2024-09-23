@@ -20,6 +20,7 @@ class PositionRestApiService {
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
 
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
@@ -29,7 +30,7 @@ class PositionRestApiService {
       var accessToken = await authentication.generateToken();
 
       final userId = await authentication.getUserID();
-      Uri url = Uri.parse("$baseUrl$userId/position");
+      Uri url = Uri.parse("$baseUrl_v2$userId/open-positions/fetch-all");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,

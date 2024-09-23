@@ -176,6 +176,7 @@ class LadderRestApiService {
         }
       }
     } catch (e) {
+      print("Gajar $e");
       if (kDebugMode) {
         return LadderRestApiServiceDummyData().getLadderDummyData();
       } else {

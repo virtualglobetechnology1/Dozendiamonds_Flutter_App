@@ -10,7 +10,7 @@ class TradesRestApiServiceDummyData {
       getUnsettledTradesDummyData() async {
     String jsonString;
 
-    if (CurrencyConstants().currency == "₹") {
+    if (await getIsCountryUsaFromPreferences()) {
       jsonString = '''{
                       "status": true,
                       "message": "Success",
@@ -18,7 +18,7 @@ class TradesRestApiServiceDummyData {
                         {
                           "trade_id": 12345,
                           "trade_unit": 10,
-                          "trade_stock_name": "ABC Corp",
+                          "trade_stock_name": "TCS",
                           "trade_ladder_name": "Ladder 1",
                           "user_id": 67890,
                           "trade_exe_price": "100.50",
@@ -36,28 +36,6 @@ class TradesRestApiServiceDummyData {
                           "updatedAt": "2024-09-13T12:34:56.789Z",
                           "stock_current_price": "102.75",
                           "trade_buy_cost": "1010.50"
-                        },
-                        {
-                          "trade_id": 54321,
-                          "trade_unit": 25,
-                          "trade_stock_name": "XYZ Ltd",
-                          "trade_ladder_name": "Ladder 2",
-                          "user_id": 98765,
-                          "trade_exe_price": "200.00",
-                          "trade_type": "SELL",
-                          "trade_delete": 1,
-                          "trade_status": 0,
-                          "price_change": "-0.75",
-                          "trade_ticket_num": "TICKET456",
-                          "is_replicated_trade": true,
-                          "lad_id": 432,
-                          "order_id": null,
-                          "status": "pending",
-                          "security_code": "SEC456",
-                          "createdAt": "2024-09-13T12:34:56.789Z",
-                          "updatedAt": "2024-09-13T12:34:56.789Z",
-                          "stock_current_price": "198.50",
-                          "trade_buy_cost": "5000.00"
                         }
                       ]
                     }

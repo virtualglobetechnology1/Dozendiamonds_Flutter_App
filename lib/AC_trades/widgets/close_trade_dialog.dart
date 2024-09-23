@@ -31,7 +31,7 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(
-        "${widget.tradeData.tradeStockName} Close trade",
+        "${widget.tradeData.tradeTicker} Close trade",
         textAlign: TextAlign.center,
         style: TextStyle(
           color: Colors.redAccent,
@@ -45,7 +45,7 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
                 Expanded(child: Text("Close trade units")),
                 Expanded(
                     child: Text(
-                  "${widget.tradeData.tradeUnit}",
+                  "${widget.tradeData.tradeTotalUnits}",
                   textAlign: TextAlign.end,
                 ))
               ],
@@ -58,7 +58,7 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
                 Expanded(child: Text("Opened at")),
                 Expanded(
                     child: Text(
-                  "${widget.tradeData.tradeExePrice}",
+                  "${widget.tradeData.tradeExecutionPrice}",
                   textAlign: TextAlign.end,
                 ))
               ],
@@ -71,7 +71,8 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
                 Expanded(child: Text("Closing at")),
                 Expanded(
                     child: Text(
-                  "${widget.tradeData.stockCurrentPrice}",
+                  "N/A",
+                  // "${widget.tradeData.stockCurrentPrice}",
                   textAlign: TextAlign.end,
                 ))
               ],
@@ -82,9 +83,9 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(
-                    child: Text(
-                        "Repurchase at ${widget.tradeData.tradeExePrice} after sale?")),
+                Expanded(child: Text(
+                    // "Repurchase at ${widget.tradeData.tradeExePrice} after sale?"
+                    "N/A")),
                 Flexible(
                   child: Checkbox(
                     value: repurchaseAfterSale,
@@ -114,37 +115,37 @@ class _CloseTradeDialogState extends State<CloseTradeDialog> {
             Expanded(
               child: ElevatedButton(
                 onPressed: () async {
-                  TradesRestApiService()
-                      .totalPositionTradeAction(TotalPositionTradeActionRequest(
-                          tradeId: widget.tradeData.tradeId,
-                          tradeOrderPrice: widget.tradeData.stockCurrentPrice,
-                          tradeType: "reduce",
-                          tradeUnit: widget.tradeData.tradeUnit))
-                      .then(
-                    (value) {
-                      if (value.status!) {
-                        Navigator.pop(context);
-                        showDialog(
-                            context: context,
-                            barrierDismissible: false,
-                            builder: (context) {
-                              return CloseTradeConfirmDialog(
-                                tradeData: widget.tradeData,
-                                totalPositonAfterAction: value.data!.totalUnit,
-                                reduceOrderPrice:
-                                    widget.tradeData.stockCurrentPrice,
-                                reduceTradeUnit: widget.tradeData.tradeUnit,
-                                stockCurrentPosition:
-                                    value.data!.curntPositionUnit,
-                                currentBalance: value.data!.curntBalance,
-                                balanceAfterReduce:
-                                    double.tryParse(value.data!.futureBalance!),
-                                repurchaseAfterSale: repurchaseAfterSale,
-                              );
-                            });
-                      }
-                    },
-                  );
+                  // TradesRestApiService()
+                  //     .totalPositionTradeAction(TotalPositionTradeActionRequest(
+                  //         tradeId: widget.tradeData.tradeId,
+                  //         tradeOrderPrice: widget.tradeData.stockCurrentPrice,
+                  //         tradeType: "reduce",
+                  //         tradeUnit: widget.tradeData.tradeUnit))
+                  //     .then(
+                  //   (value) {
+                  //     if (value.status!) {
+                  //       Navigator.pop(context);
+                  //       showDialog(
+                  //           context: context,
+                  //           barrierDismissible: false,
+                  //           builder: (context) {
+                  //             return CloseTradeConfirmDialog(
+                  //               tradeData: widget.tradeData,
+                  //               totalPositonAfterAction: value.data!.totalUnit,
+                  //               reduceOrderPrice:
+                  //                   widget.tradeData.stockCurrentPrice,
+                  //               reduceTradeUnit: widget.tradeData.tradeUnit,
+                  //               stockCurrentPosition:
+                  //                   value.data!.curntPositionUnit,
+                  //               currentBalance: value.data!.curntBalance,
+                  //               balanceAfterReduce:
+                  //                   double.tryParse(value.data!.futureBalance!),
+                  //               repurchaseAfterSale: repurchaseAfterSale,
+                  //             );
+                  //           });
+                  //     }
+                  //   },
+                  // );
                 },
                 child: Text('Close trade', style: TextStyle(fontSize: 18)),
                 style: ElevatedButton.styleFrom(backgroundColor: Colors.red),

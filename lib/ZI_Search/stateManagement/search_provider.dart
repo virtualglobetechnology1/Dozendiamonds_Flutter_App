@@ -206,8 +206,8 @@ class SearchProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void fillDummyData() {
-    if (CurrencyConstants().currency == "₹") {
+  void fillDummyData() async {
+    if (await getIsCountryUsaFromPreferences()) {
       tickerList = [
         TickerModel(
             tickerId: 3637,

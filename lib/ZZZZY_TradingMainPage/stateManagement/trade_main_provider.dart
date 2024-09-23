@@ -240,7 +240,9 @@ class TradeMainProvider extends ChangeNotifier {
       }
       _savePreferences();
       notifyListeners();
-    } catch (e) {}
+    } catch (e) {
+      print("paneer $e");
+    }
   }
 
   // Future<bool> fetchTradingStatus() async {

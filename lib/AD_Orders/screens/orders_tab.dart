@@ -207,10 +207,10 @@ class _OrdersTabState extends State<OrdersTab> {
     if (_tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
         (orderData.orderType == 'BUY' &&
             _tradeMainProvider!.selectedTickerForSimulation ==
-                orderData.opoBuyStockName) ||
+                orderData.orderStockName) ||
         (orderData.orderType == 'SELL' &&
             _tradeMainProvider!.selectedTickerForSimulation ==
-                orderData.opoSellStockName)) {
+                orderData.orderStockName)) {
       return InkWell(
         onTap: () {
           orderState.toggleOrderActionBtnVisibilityAtIndex = i - 1;
@@ -241,7 +241,8 @@ class _OrdersTabState extends State<OrdersTab> {
                             if (orderData.orderType == "BUY")
                               Expanded(
                                 child: Text(
-                                  "${orderData.opoBuyStockName?.trim()} ${orderData.opoBuyLadderName?.trim()} : ${orderData.opoBuyUnit}UNITS",
+                                  //  ${orderData.opoBuyLadderName?.trim()}
+                                  "${orderData.orderStockName?.trim()} :Lad-N/A ${orderData.orderUnits}UNITS",
                                   style: const TextStyle(
                                     fontSize: 16,
                                     color: Colors.white,
@@ -252,7 +253,8 @@ class _OrdersTabState extends State<OrdersTab> {
                             if (orderData.orderType == "SELL")
                               Expanded(
                                 child: Text(
-                                  "${orderData.opoSellStockName?.trim()} ${orderData.opoSellLadName?.trim()} : ${orderData.opoSellUnit}UNITS",
+                                  //  ${orderData.opoSellLadName?.trim()}
+                                  "${orderData.orderStockName?.trim()} Lad-N/A: ${orderData.orderUnits}UNITS",
                                   style: const TextStyle(
                                     fontSize: 16,
                                     color: Colors.white,
@@ -270,8 +272,8 @@ class _OrdersTabState extends State<OrdersTab> {
                           children: [
                             Text(
                               orderData.orderType == "BUY"
-                                  ? "Buy Entry@ : ${amountToInrFormat(context, double.parse(orderData.opoBuyEntry ?? "0.0"))}"
-                                  : "Sell Entry@ : ${amountToInrFormat(context, double.parse(orderData.opoSellEntry ?? "0.0"))}",
+                                  ? "Buy Entry@ : ${amountToInrFormat(context, double.parse(orderData.orderOpenPrice ?? "0.0"))}"
+                                  : "Sell Entry@ : ${amountToInrFormat(context, double.parse(orderData.orderOpenPrice ?? "0.0"))}",
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.normal,
@@ -284,14 +286,16 @@ class _OrdersTabState extends State<OrdersTab> {
                           children: [
                             if (orderData.orderType == "BUY")
                               Text(
-                                "Order cost: ${amountToInrFormat(context, double.parse(orderData.opoCashGainAfterOrder ?? "0.0"))}\nProfit after order: N/A\nTicket# : ${orderData.opoBuyTicketNum}",
+                                // ${amountToInrFormat(context, double.parse(orderData.opoCashGainAfterOrder ?? "0.0"))}
+                                "Order cost: N/A\nProfit after order: N/A\nTicket# : N/A",
                                 style: TextStyle(
                                   fontSize: 16,
                                 ),
                               )
                             else
+                              // ${amountToInrFormat(context, double.parse(orderData.opoCashGainAfterOrder ?? "0.0"))}
                               Text(
-                                "Order return: ${amountToInrFormat(context, double.parse(orderData.opoCashGainAfterOrder ?? "0.0"))}\nRealized profit: N/A\nUnrealized profit: N/A\nTicket# : ${orderData.opoSellTicketNum}",
+                                "Order return: N/A\nRealized profit: N/A\nUnrealized profit: N/A\nTicket# : N/A",
                                 style: TextStyle(
                                   fontSize: 16,
                                 ),
@@ -314,7 +318,8 @@ class _OrdersTabState extends State<OrdersTab> {
                                 TradingOptions
                                     .simulationTradingWithSimulatedPrices
                             ? Text(
-                                "${amountToInrFormat(context, double.parse(orderData.currentPrice ?? "0.0"))}\nSimulated price",
+                                // ${amountToInrFormat(context, double.parse(orderData.currentPrice ?? "0.0"))}
+                                "N/A\nSimulated price",
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.normal,
@@ -322,7 +327,8 @@ class _OrdersTabState extends State<OrdersTab> {
                                 textAlign: TextAlign.end,
                               )
                             : Text(
-                                "${amountToInrFormat(context, double.parse(orderData.currentPrice ?? "0.0"))}\nCurrent price",
+                                // ${amountToInrFormat(context, double.parse(orderData.currentPrice ?? "0.0"))}
+                                "N/A\nCurrent price",
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.normal,
@@ -388,49 +394,49 @@ class _OrdersTabState extends State<OrdersTab> {
                               backgroundColor: Colors.orangeAccent,
                             ),
                             onPressed: () async {
-                              double currentPrice = double.tryParse(
-                                      orderData.currentPrice ?? '') ??
-                                  0.0;
-                              double entryPrice;
-                              double stepSize;
+                              // double currentPrice = double.tryParse(
+                              //         orderData.currentPrice ?? '') ??
+                              //     0.0;
+                              // double entryPrice;
+                              // double stepSize;
 
-                              if (orderData.orderType == 'BUY') {
-                                entryPrice = double.tryParse(
-                                        orderData.opoBuyEntry ?? '') ??
-                                    0.0;
-                                stepSize = double.tryParse(
-                                        orderData.opoBuyStepSize ?? '') ??
-                                    0.0;
-                                if (currentPrice < (entryPrice + stepSize) &&
-                                    currentPrice != entryPrice) {
-                                  await orderState.calculatePartialBuySell(
-                                      "Buy", i - 1);
-                                } else {
-                                  InfoAlertDialog().showInfoAlertDialog(
-                                    context,
-                                    "Warning",
-                                    "Partial Sell at this price is not possible as the current price is higher than the last trade executed price.",
-                                  );
-                                }
-                              } else {
-                                entryPrice = double.tryParse(
-                                        orderData.opoSellEntry ?? '') ??
-                                    0.0;
-                                stepSize = double.tryParse(
-                                        orderData.opoSellStepSize ?? '') ??
-                                    0.0;
-                                if (currentPrice > (entryPrice - stepSize) &&
-                                    currentPrice != entryPrice) {
-                                  await orderState.calculatePartialBuySell(
-                                      "Sell", i - 1);
-                                } else {
-                                  InfoAlertDialog().showInfoAlertDialog(
-                                    context,
-                                    "Warning",
-                                    "Partial Sell at this price is not possible as the current price is lower than the last trade executed price.",
-                                  );
-                                }
-                              }
+                              // if (orderData.orderType == 'BUY') {
+                              //   entryPrice = double.tryParse(
+                              //           orderData.orderOpenPrice ?? '') ??
+                              //       0.0;
+                              //   stepSize = double.tryParse(
+                              //           orderData.opoBuyStepSize ?? '') ??
+                              //       0.0;
+                              //   if (currentPrice < (entryPrice + stepSize) &&
+                              //       currentPrice != entryPrice) {
+                              //     await orderState.calculatePartialBuySell(
+                              //         "Buy", i - 1);
+                              //   } else {
+                              //     InfoAlertDialog().showInfoAlertDialog(
+                              //       context,
+                              //       "Warning",
+                              //       "Partial Sell at this price is not possible as the current price is higher than the last trade executed price.",
+                              //     );
+                              //   }
+                              // } else {
+                              //   entryPrice = double.tryParse(
+                              //           orderData.opoSellEntry ?? '') ??
+                              //       0.0;
+                              //   stepSize = double.tryParse(
+                              //           orderData.opoSellStepSize ?? '') ??
+                              //       0.0;
+                              //   if (currentPrice > (entryPrice - stepSize) &&
+                              //       currentPrice != entryPrice) {
+                              //     await orderState.calculatePartialBuySell(
+                              //         "Sell", i - 1);
+                              //   } else {
+                              //     InfoAlertDialog().showInfoAlertDialog(
+                              //       context,
+                              //       "Warning",
+                              //       "Partial Sell at this price is not possible as the current price is lower than the last trade executed price.",
+                              //     );
+                              //   }
+                              // }
                             },
                             child: Text(
                               orderData.orderType == 'BUY'
@@ -447,30 +453,30 @@ class _OrdersTabState extends State<OrdersTab> {
                             backgroundColor: Colors.red,
                           ),
                           onPressed: () {
-                            orderState.toggleOrderActionBtnVisibilityAtIndex =
-                                i - 1;
+                            // orderState.toggleOrderActionBtnVisibilityAtIndex =
+                            //     i - 1;
 
-                            int? quantity;
-                            String? stockName;
-                            String? entryPrice;
-                            CloseOrderRequest? closeOrderReq;
-                            if (orderData.orderType == 'BUY') {
-                              quantity = orderData.opoDefBuyQty;
-                              stockName = orderData.opoBuyStockName;
-                              entryPrice = orderData.opoBuyEntry;
-                              closeOrderReq = CloseOrderRequest(
-                                  orderId: orderData.opoBuyId.toString(),
-                                  orderType: 'BUY');
-                            } else {
-                              quantity = orderData.opoDefSellQty;
-                              stockName = orderData.opoSellStockName;
-                              entryPrice = orderData.opoSellEntry;
-                              closeOrderReq = CloseOrderRequest(
-                                  orderId: orderData.opoSellId.toString(),
-                                  orderType: 'SELL');
-                            }
-                            closeOrderDialog(stockName, orderData.orderType,
-                                quantity, entryPrice, closeOrderReq);
+                            // int? quantity;
+                            // String? stockName;
+                            // String? entryPrice;
+                            // CloseOrderRequest? closeOrderReq;
+                            // if (orderData.orderType == 'BUY') {
+                            //   quantity = orderData.opoDefBuyQty;
+                            //   stockName = orderData.opoBuyStockName;
+                            //   entryPrice = orderData.opoBuyEntry;
+                            //   closeOrderReq = CloseOrderRequest(
+                            //       orderId: orderData.opoBuyId.toString(),
+                            //       orderType: 'BUY');
+                            // } else {
+                            //   quantity = orderData.opoDefSellQty;
+                            //   stockName = orderData.opoSellStockName;
+                            //   entryPrice = orderData.opoSellEntry;
+                            //   closeOrderReq = CloseOrderRequest(
+                            //       orderId: orderData.opoSellId.toString(),
+                            //       orderType: 'SELL');
+                            // }
+                            // closeOrderDialog(stockName, orderData.orderType,
+                            //     quantity, entryPrice, closeOrderReq);
                           },
                           child: Text('Cancel order')),
                     )

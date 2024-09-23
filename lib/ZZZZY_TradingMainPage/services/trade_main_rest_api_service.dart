@@ -23,6 +23,7 @@ class TradeMainRestApiService {
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
 
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
@@ -119,11 +120,11 @@ class TradeMainRestApiService {
       StartTradingRequest startTradingRequest) async {
     try {
       var accessToken = await _generateToken;
-
+// {{baseurl}}/api/v1/user/{{id}}/ladder/start-stop-trading
       final userId = await _getUserID;
       var payload = json.encode(startTradingRequest.toJson());
-      var url = Uri.parse("$baseUrl$userId/activity/trading");
-      var response = await http.put(url, body: payload, headers: {
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/start-stop-trading");
+      var response = await http.patch(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });

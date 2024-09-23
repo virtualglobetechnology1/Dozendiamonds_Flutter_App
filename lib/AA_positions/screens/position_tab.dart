@@ -2,6 +2,7 @@ import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dar
 import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../../AA_positions/models/close_position_request.dart';
@@ -149,7 +150,7 @@ class _PositionsTabState extends State<PositionsTab> {
     //     cashSpentOnStock;
     if (_tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
         _tradeMainProvider!.selectedTickerForSimulation ==
-            position.posStockName) {
+            position.postnTicker) {
       return InkWell(
         onTap: () {
           _positionProvider!.updatePositionBtnVisibilityAtIndex = index;
@@ -183,7 +184,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              "${position.posStockName}",
+                              "${position.postnTicker}",
                               style: const TextStyle(
                                 fontSize: 16,
                                 color: Colors.white,
@@ -196,7 +197,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           height: 5,
                         ),
                         Text(
-                          "Quantity: ${position.posTotalBuyQty} Units",
+                          "Quantity: ${position.postnTotalQuantity} Units",
                           style: const TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -210,7 +211,7 @@ class _PositionsTabState extends State<PositionsTab> {
                                 text: "Unrealized profit:",
                               ),
                               TextSpan(
-                                text: " ${position.posUnrealizedProfit}",
+                                text: "N/A",
                                 style: TextStyle(
                                   fontSize: 16,
                                   color: Colors.white,
@@ -232,7 +233,7 @@ class _PositionsTabState extends State<PositionsTab> {
                                 text: "Realized profit:",
                               ),
                               TextSpan(
-                                text: " ${position.posRealizedProfit}",
+                                text: " ${position.postnRealizedProfit}",
                                 style: TextStyle(
                                   fontSize: 16,
                                   color: Colors.white,
@@ -248,7 +249,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Average purchase price: ${position.posAveragePurchasePrice}",
+                          "Average purchase price: ${position.postnAveragePurchasePrice}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -256,7 +257,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Cash spent: ${position.cashSpent}",
+                          "Cash spent: N/A",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -264,7 +265,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Cash allocated: ${position.cashAllocated}",
+                          "Cash allocated: ${position.postnCashAllocated}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -288,7 +289,7 @@ class _PositionsTabState extends State<PositionsTab> {
                                   TradingOptions
                                       .simulationTradingWithSimulatedPrices
                               ? Text(
-                                  "${position.currentPrice}\nSimulated price",
+                                  "N/A\nSimulated price",
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.normal,
@@ -296,7 +297,7 @@ class _PositionsTabState extends State<PositionsTab> {
                                   textAlign: TextAlign.end,
                                 )
                               : Text(
-                                  "${position.currentPrice}\nCurrent price",
+                                  "N/A\nCurrent price",
                                   style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.normal,
@@ -316,17 +317,19 @@ class _PositionsTabState extends State<PositionsTab> {
                           onPressed: () {
                             _positionProvider!
                                 .updatePositionBtnVisibilityAtIndex = index;
-                            ClosePositionRequest closePositionReq =
-                                ClosePositionRequest(
-                                    posId: position.posId.toString(),
-                                    posLadName: position.posLadName,
-                                    posStockName: position.posStockName);
-                            closePositionDialog(
-                              position.posStockName,
-                              position.posTotalBuyQty,
-                              position.totalReturn,
-                              closePositionReq,
-                            );
+                            Fluttertoast.showToast(
+                                msg: "This feature will unlock soon");
+                            // ClosePositionRequest closePositionReq =
+                            // ClosePositionRequest(
+                            //     posId: position.postnId.toString(),
+                            //     posLadName: position.p,
+                            //     posStockName: position.posStockName);
+                            // closePositionDialog(
+                            //   position.posStockName,
+                            //   position.posTotalBuyQty,
+                            //   position.totalReturn,
+                            //   closePositionReq,
+                            // );
                           },
                           child: Text(
                             'Close position',
