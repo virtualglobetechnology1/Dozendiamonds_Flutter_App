@@ -103,6 +103,8 @@ class _SettingPageState extends State<SettingPage> {
                         value: (settingProvider.selectedLadderCreationType ==
                             "beginner"),
                         activeColor: Colors.blue,
+                        fillColor: MaterialStateColor.resolveWith(
+                            (states) => Colors.blue),
                         onChanged: (bool? newValue) async {
                           settingProvider.selectedLadderCreationType =
                               "beginner";
@@ -122,6 +124,8 @@ class _SettingPageState extends State<SettingPage> {
                         value: (settingProvider.selectedLadderCreationType ==
                             "advance"),
                         activeColor: Colors.blue,
+                        fillColor: MaterialStateColor.resolveWith(
+                            (states) => Colors.blue),
                         onChanged: (bool? newValue) async {
                           settingProvider.selectedLadderCreationType =
                               'advance';
@@ -141,6 +145,8 @@ class _SettingPageState extends State<SettingPage> {
                         value: (settingProvider.selectedLadderCreationType ==
                             "custom"),
                         activeColor: Colors.blue,
+                        fillColor: MaterialStateColor.resolveWith(
+                            (states) => Colors.blue),
                         onChanged: (bool? newValue) async {
                           settingProvider.selectedLadderCreationType = 'custom';
                           await SharedPreferenceManager.saveLadderCreationType(

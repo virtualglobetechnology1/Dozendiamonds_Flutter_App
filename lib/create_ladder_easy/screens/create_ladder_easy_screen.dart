@@ -447,6 +447,8 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                 tristate: true, // Example with tristate
                 value: createLadderEasyProvider.updateCheckbox,
                 activeColor: Colors.blue,
+                fillColor:
+                    MaterialStateColor.resolveWith((states) => Colors.blue),
                 onChanged: (bool? newValue) {
                   createLadderEasyProvider.updateCheckbox = newValue ?? false;
 
