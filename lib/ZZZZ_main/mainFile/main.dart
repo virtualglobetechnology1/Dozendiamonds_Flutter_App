@@ -6,6 +6,7 @@ import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
+import 'package:dozen_diamond/Settings/stateManagement/setting_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/Splash_Screen/Screen/splashScreen.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
@@ -23,6 +24,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import '../../global/services/stock_price_listener.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
@@ -106,6 +108,9 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(
             value: NavigateAuthenticationProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: CurrencyConstants()),
+        ChangeNotifierProvider.value(
+            value: CreateLadderEasyProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: SettingProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

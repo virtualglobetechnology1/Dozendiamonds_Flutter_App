@@ -60,6 +60,7 @@ import '../../ZZZZY_TradingMainPage/screens/main_page.dart';
 
 import 'package:flutter/material.dart';
 
+import '../../create_ladder_easy/create_ladder_easy_main.dart';
 import './bottom_nav_bar.dart';
 import './nav_drawer.dart';
 
@@ -113,6 +114,7 @@ class _CommonScreenState extends State<CommonScreen> {
         CreateLadder2(),
         CreateLadder3(),
         CreateLadder4(),
+        CreateLadderEasyMain(),
       ];
 
   @override

@@ -194,16 +194,13 @@ class _MainPageState extends State<MainPage>
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
       print("ladder exist in call initialApi 2");
       // await _tradeMainProvider!.getSingleActiveLadderStatus();
-      // if (mounted) {
-      //   await _tradeMainProvider!.getActiveLadderTickers(context);
-      // }
+      if (mounted) {
+        await _tradeMainProvider!.getActiveLadderTickers(context);
+      }
       print("ladder exist in call initialApi 3");
       // await _tradeMainProvider!.fetchTradingStatus();
       bool ladderLoaded = await _tradeMainProvider!
-          .initialGetLadderData(_currencyConstantsProvider!)
-          .then((value) {
-        return value;
-      });
+          .initialGetLadderData(_currencyConstantsProvider!);
       print("ladder exist in call initialApi 4");
       if (ladderLoaded && mounted) {
         setState(() {

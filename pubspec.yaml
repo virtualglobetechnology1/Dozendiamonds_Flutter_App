@@ -160,13 +160,12 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: Roboto_Condensed
+    - family: Poppins
       fonts:
-        - asset: lib/global/assets/fonts/Roboto_Condensed/RobotoCondensed-Regular.ttf
-        - asset: lib/global/assets/fonts/Roboto_Condensed/RobotoCondensed-Bold.ttf
+        - asset: lib/global/assets/fonts/Poppins/Poppins-Regular.ttf
+        - asset: lib/global/assets/fonts/Poppins/Poppins-Bold.ttf
           weight: 700
-        - asset: lib/global/assets/fonts/Roboto_Condensed/RobotoCondensed-Italic.ttf
+        - asset: lib/global/assets/fonts/Poppins/Poppins-Italic.ttf
           style: italic
-        - asset: lib/global/assets/fonts/Roboto_Condensed/RobotoCondensed-Light.ttf
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages

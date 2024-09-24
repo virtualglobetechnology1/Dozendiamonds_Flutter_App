@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/Settings/models/multiple_ladder_support_request.dart';
 import 'package:dozen_diamond/Settings/screens/trading_options_info.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
+import 'package:dozen_diamond/Settings/stateManagement/setting_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
@@ -10,6 +11,8 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:flutter/material.dart';
 
 import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
+
+import '../../global/constants/shared_preferences_manager.dart';
 
 class SettingPage extends StatefulWidget {
   const SettingPage({super.key});
@@ -23,6 +26,7 @@ class _SettingPageState extends State<SettingPage> {
   ThemeProvider? _themeProvider;
   TradeMainProvider? _tradeMainProvider;
   TextStyle checkerFont = TextStyle(fontSize: 16);
+  late SettingProvider settingProvider;
   //
   late CurrencyConstants currencyConstants;
   void initState() {
@@ -73,6 +77,83 @@ class _SettingPageState extends State<SettingPage> {
     } on HttpApiException catch (err) {
       print(err.errorTitle);
     }
+  }
+
+  Widget ladderOption() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15.0, right: 15),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text("Ladder options", style: TextStyle(fontSize: 17)),
+          SizedBox(height: 10),
+          Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("Ladder Creation Type"),
+                Column(children: [
+                  Row(children: [
+                    Text("Beginner"),
+                    SizedBox(
+                      width: 30,
+                      height: 30,
+                      child: Checkbox(
+                        tristate: true, // Example with tristate
+                        value: (settingProvider.selectedLadderCreationType ==
+                            "beginner"),
+                        activeColor: Colors.blue,
+                        onChanged: (bool? newValue) async {
+                          settingProvider.selectedLadderCreationType =
+                              "beginner";
+                          await SharedPreferenceManager.saveLadderCreationType(
+                              settingProvider.selectedLadderCreationType);
+                        },
+                      ),
+                    ),
+                  ]),
+                  Row(children: [
+                    Text("Advance"),
+                    SizedBox(
+                      width: 30,
+                      height: 30,
+                      child: Checkbox(
+                        tristate: true, // Example with tristate
+                        value: (settingProvider.selectedLadderCreationType ==
+                            "advance"),
+                        activeColor: Colors.blue,
+                        onChanged: (bool? newValue) async {
+                          settingProvider.selectedLadderCreationType =
+                              'advance';
+                          await SharedPreferenceManager.saveLadderCreationType(
+                              settingProvider.selectedLadderCreationType);
+                        },
+                      ),
+                    ),
+                  ]),
+                  Row(children: [
+                    Text("Custom"),
+                    SizedBox(
+                      width: 30,
+                      height: 30,
+                      child: Checkbox(
+                        tristate: true, // Example with tristate
+                        value: (settingProvider.selectedLadderCreationType ==
+                            "custom"),
+                        activeColor: Colors.blue,
+                        onChanged: (bool? newValue) async {
+                          settingProvider.selectedLadderCreationType = 'custom';
+                          await SharedPreferenceManager.saveLadderCreationType(
+                              settingProvider.selectedLadderCreationType);
+                        },
+                      ),
+                    ),
+                  ])
+                ])
+              ])
+        ],
+      ),
+    );
   }
 
   Widget themeChanger() {
@@ -242,6 +323,7 @@ class _SettingPageState extends State<SettingPage> {
   @override
   Widget build(BuildContext context) {
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
+    settingProvider = Provider.of<SettingProvider>(context, listen: true);
     return Scaffold(
       body: SingleChildScrollView(
         child: SafeArea(
@@ -275,6 +357,10 @@ class _SettingPageState extends State<SettingPage> {
                       height: 30,
                     ),
                     switchCountry(),
+                    SizedBox(
+                      height: 30,
+                    ),
+                    ladderOption(),
                     // displaySettings(multipleLadder),
                   ],
                 ),
