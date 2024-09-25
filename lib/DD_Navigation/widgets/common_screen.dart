@@ -4,6 +4,7 @@ import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.
 import 'package:dozen_diamond/F_Funds/screens/addFunds.dart';
 import 'package:dozen_diamond/ZH_Analysis/screens/select_analysis_type.dart';
 import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
+import 'package:dozen_diamond/ZI_Search/screens/stock_by_sector_page.dart';
 import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
 import 'package:dozen_diamond/createLadder/screens/createladder_step2.dart';
 import 'package:dozen_diamond/createLadder/screens/createladder_step3.dart';
@@ -115,6 +116,9 @@ class _CommonScreenState extends State<CommonScreen> {
         CreateLadder3(),
         CreateLadder4(),
         CreateLadderEasyMain(),
+        StockBySectorPage(
+          refreshProviderState: true,
+        ),
       ];
 
   @override
