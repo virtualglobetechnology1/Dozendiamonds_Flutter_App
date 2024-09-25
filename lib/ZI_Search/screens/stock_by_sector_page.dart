@@ -29,7 +29,6 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   late SearchProvider searchProvider;
   CurrencyConstants? _currencyConstantsProvider;
   late NavigationProvider _navigationProvider;
-  NavigationProvider? _navigationProvider;
   @override
   void initState() {
     super.initState();
@@ -38,8 +37,6 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       searchProvider = Provider.of<SearchProvider>(context, listen: false);
       _currencyConstantsProvider =
           Provider.of<CurrencyConstants>(context, listen: false);
-      _navigationProvider =
-          Provider.of<NavigationProvider>(context, listen: false);
       _navigationProvider =
           Provider.of<NavigationProvider>(context, listen: false);
       searchProvider.callInitialApi(
