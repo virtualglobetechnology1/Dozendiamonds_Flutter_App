@@ -148,6 +148,25 @@ flutter:
     - lib/global/assets/icons/data-analytics-icon.png
     - lib/global/assets/images/
     - lib/AB_Ladder/assets/
+    - lib/ZH_Analysis/assets/JSON/
+    - lib/ZH_analysisProfitVsPrice/assets/
+    - lib/ZH_analysisProfitVsPrice/assets/JSON/
+    - lib/ZH_analysisPriceVsNumberOfStocks/assets/
+    - lib/ZH_analysisPriceVsNumberOfStocks/assets/JSON/
+    - lib/ZH_analysisUnsettledClosestBuy/assets/
+    - lib/ZH_analysisUnsettledClosestBuy/assets/JSON/
+    - lib/ZH_analysisSettledClosestTrade/assets/
+    - lib/ZH_analysisSettledClosestTrade/assets/JSON/
+    - lib/ZH_analysisUnsettledRecentBuy/assets/
+    - lib/ZH_analysisUnsettledRecentBuy/assets/JSON/
+    - lib/ZH_analysisSettledRecentTrade/assets/
+    - lib/ZH_analysisSettledRecentTrade/assets/JSON/
+    - lib/F_Funds/assets/
+    - lib/F_Funds/assets/JSON/
+    - lib/ZH_analysisTradeAnalytics/assets/
+    - lib/ZH_analysisTradeAnalytics/assets/JSON/
+    - lib/ZH_analysisAlpha/assets/
+    - lib/ZH_analysisAlpha/assets/JSON/
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/global/assets-and-images/#resolution-aware
 

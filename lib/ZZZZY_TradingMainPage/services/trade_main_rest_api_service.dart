@@ -11,7 +11,7 @@ import '../../global/constants/api_constants.dart';
 import 'package:http/http.dart' as http;
 
 import '../models/activate_all_ladder_response.dart';
-import '../models/active_ladder_list_response.dart';
+import '../models/active_ladder_simulation_tickers_response.dart';
 import '../models/activity_csv_response.dart';
 import '../models/get_current_trading_status_response.dart';
 import '../models/start_trading_request.dart';
@@ -28,12 +28,12 @@ class TradeMainRestApiService {
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<ActiveLadderListResponse?> activeLadderList() async {
+  Future<ActiveLadderSimulationTickersResponse?>
+      fetchActiveLaddersimulationTickers() async {
     try {
       var accessToken = await _generateToken;
-
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl2$userId/ladder/active-list");
+      var url = Uri.parse("$baseUrl_v2$userId/active-simulator-tickers/fetch");
 
       var response = await http.get(
         url,
@@ -45,7 +45,7 @@ class TradeMainRestApiService {
 
       if (httpStatusChecker(response)) {
         dynamic apiResponse = jsonDecode(response.body);
-        return ActiveLadderListResponse().fromJson(apiResponse);
+        return ActiveLadderSimulationTickersResponse().fromJson(apiResponse);
       } else {
         throw HttpApiException(errorCode: 404);
       }
@@ -120,7 +120,6 @@ class TradeMainRestApiService {
       StartTradingRequest startTradingRequest) async {
     try {
       var accessToken = await _generateToken;
-// {{baseurl}}/api/v1/user/{{id}}/ladder/start-stop-trading
       final userId = await _getUserID;
       var payload = json.encode(startTradingRequest.toJson());
       var url = Uri.parse("$baseUrl_v2$userId/ladder/start-stop-trading");

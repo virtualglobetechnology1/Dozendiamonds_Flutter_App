@@ -2,7 +2,7 @@ import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
-import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/active_ladder_list_response.dart';
+
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_trade_menu_button_visibility_response.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
@@ -11,6 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../AB_Ladder/services/ladder_rest_api_service.dart';
+import '../models/active_ladder_simulation_tickers_response.dart';
 import '../services/trade_main_rest_api_service.dart';
 
 enum TradingOptions {
@@ -141,8 +142,8 @@ class TradeMainProvider extends ChangeNotifier {
 
   Future<bool> getActiveLadderTickers(BuildContext ctx) async {
     try {
-      ActiveLadderListResponse? value =
-          await TradeMainRestApiService().activeLadderList();
+      ActiveLadderSimulationTickersResponse? value =
+          await TradeMainRestApiService().fetchActiveLaddersimulationTickers();
 
       if (value!.status!) {
         int i = 0;

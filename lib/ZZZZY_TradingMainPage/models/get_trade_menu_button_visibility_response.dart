@@ -105,7 +105,7 @@ class IsAbleToSendCsv implements ApiRequestResponse {
     position = json['position'];
     trade = json['trade'];
     ladder = json['ladder'];
-    openOrder = (json['open_order'] as List).length > 0;
+    openOrder = json['open_order'];
     activity = json['activity'];
     return this;
   }

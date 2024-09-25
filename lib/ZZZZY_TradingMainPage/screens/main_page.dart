@@ -339,65 +339,6 @@ class _MainPageState extends State<MainPage>
     });
   }
 
-  Widget rebalanceFrequency() {
-    return Container(
-      margin: const EdgeInsets.symmetric(
-        horizontal: 0,
-        vertical: 0,
-      ),
-      padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.white, width: 0.8),
-        borderRadius: BorderRadius.circular(7),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SizedBox(
-            width: 5,
-          ),
-          Center(
-            child: Theme(
-              data: Theme.of(context).copyWith(
-                canvasColor: Colors.black87,
-              ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton(
-                  alignment: Alignment.center,
-                  value: dropdownvalue,
-                  icon: const Icon(
-                    Icons.keyboard_arrow_down,
-                    color: Colors.white,
-                  ),
-                  menuMaxHeight: 150,
-                  autofocus: true,
-                  isDense: false,
-                  borderRadius: BorderRadius.circular(12),
-                  elevation: 5,
-                  items: list.map((String items) {
-                    return DropdownMenuItem(
-                      value: items,
-                      child: Text(
-                        items,
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 16),
-                      ),
-                    );
-                  }).toList(),
-                  onChanged: (String? newValue) {
-                    setState(() {
-                      dropdownvalue = newValue!;
-                    });
-                  },
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   List mainPageList = [];
   ThemeProvider themeProvider = new ThemeProvider();
   final List<Tab> _tabs = [
@@ -764,8 +705,11 @@ class _MainPageState extends State<MainPage>
             children: [
               Column(
                 children: [
-                  const Text(
-                    "Tick By Tick Simulation",
+                  Container(
+                    width: MediaQuery.of(context).size.width * 0.3,
+                    child: const Text(
+                      "Tick By Tick Simulation",
+                    ),
                   ),
                   SizedBox(
                     height: 10,
