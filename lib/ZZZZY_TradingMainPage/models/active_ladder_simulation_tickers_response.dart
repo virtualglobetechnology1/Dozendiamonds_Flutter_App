@@ -1,20 +1,16 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
-class ActiveLadderListResponse implements ApiRequestResponse {
+class ActiveLadderSimulationTickersResponse implements ApiRequestResponse {
   bool? status;
   String? message;
-  Success? success;
+
   List<String>? data;
 
-  ActiveLadderListResponse(
-      {this.status, this.message, this.success, this.data});
+  ActiveLadderSimulationTickersResponse({this.status, this.message, this.data});
   @override
-  ActiveLadderListResponse fromJson(Map<String, dynamic> json) {
+  ActiveLadderSimulationTickersResponse fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    success = json['success'] != null
-        ? new Success().fromJson(json['success'])
-        : null;
     data = json['data'].cast<String>();
     return this;
   }
@@ -24,9 +20,7 @@ class ActiveLadderListResponse implements ApiRequestResponse {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['status'] = this.status;
     data['message'] = this.message;
-    if (this.success != null) {
-      data['success'] = this.success!.toJson();
-    }
+
     data['data'] = this.data;
     return data;
   }

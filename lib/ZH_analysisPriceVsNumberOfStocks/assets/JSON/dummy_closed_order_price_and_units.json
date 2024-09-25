@@ -1,0 +1,38 @@
+{
+  "status": true,
+  "message": "Closed orders for TCS retrieved successfully",
+  "data": [
+    {
+      "id": 1,
+      "units": 100,
+      "stock_name": "TCS",
+      "type": "buy",
+      "execution_price": "3200.50",
+      "createdAt": "2024-09-15T14:30:00Z"
+    },
+    {
+      "id": 2,
+      "units": 50,
+      "stock_name": "TCS",
+      "type": "sell",
+      "execution_price": "3300.75",
+      "createdAt": "2024-09-16T10:15:00Z"
+    },
+    {
+      "id": 3,
+      "units": 150,
+      "stock_name": "TCS",
+      "type": "buy",
+      "execution_price": "3100.25",
+      "createdAt": "2024-09-17T11:45:00Z"
+    },
+    {
+      "id": 4,
+      "units": 70,
+      "stock_name": "TCS",
+      "type": "sell",
+      "execution_price": "3250.60",
+      "createdAt": "2024-09-18T09:30:00Z"
+    }
+  ]
+}

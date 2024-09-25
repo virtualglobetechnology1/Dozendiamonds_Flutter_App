@@ -33,10 +33,10 @@ class GetAllUnsettledTradeListResponse extends ApiRequestResponse {
 
 class Data implements ApiRequestResponse {
   int? tradeId;
-  Null? prevTradeId;
+  int? prevTradeId;
   String? tradeType;
   String? tradeStatus;
-  Null? tradePositionId;
+  int? tradePositionId;
   int? tradeUserId;
   int? tradeLadderId;
   int? tradeTotalUnits;
@@ -47,7 +47,7 @@ class Data implements ApiRequestResponse {
   String? tradeCashGain;
   String? tradeRealizedProfit;
   String? tradeExtraCashGenerated;
-  Null? tradePreviousTradeId;
+  int? tradePreviousTradeId;
   String? tradeExchange;
   int? tradeTickerId;
   String? tradeTicker;
