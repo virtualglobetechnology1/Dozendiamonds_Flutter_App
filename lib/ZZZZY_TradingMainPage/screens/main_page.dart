@@ -196,16 +196,13 @@ class _MainPageState extends State<MainPage>
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
       print("ladder exist in call initialApi 2");
       // await _tradeMainProvider!.getSingleActiveLadderStatus();
-      // if (mounted) {
-      //   await _tradeMainProvider!.getActiveLadderTickers(context);
-      // }
+      if (mounted) {
+        await _tradeMainProvider!.getActiveLadderTickers(context);
+      }
       print("ladder exist in call initialApi 3");
       // await _tradeMainProvider!.fetchTradingStatus();
       bool ladderLoaded = await _tradeMainProvider!
-          .initialGetLadderData(_currencyConstantsProvider!)
-          .then((value) {
-        return value;
-      });
+          .initialGetLadderData(_currencyConstantsProvider!);
       print("ladder exist in call initialApi 4");
       if (ladderLoaded && mounted) {
         setState(() {
@@ -342,65 +339,6 @@ class _MainPageState extends State<MainPage>
     }).catchError((err) {
       print("simulation function error $err");
     });
-  }
-
-  Widget rebalanceFrequency() {
-    return Container(
-      margin: const EdgeInsets.symmetric(
-        horizontal: 0,
-        vertical: 0,
-      ),
-      padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.white, width: 0.8),
-        borderRadius: BorderRadius.circular(7),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SizedBox(
-            width: 5,
-          ),
-          Center(
-            child: Theme(
-              data: Theme.of(context).copyWith(
-                canvasColor: Colors.black87,
-              ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton(
-                  alignment: Alignment.center,
-                  value: dropdownvalue,
-                  icon: const Icon(
-                    Icons.keyboard_arrow_down,
-                    color: Colors.white,
-                  ),
-                  menuMaxHeight: 150,
-                  autofocus: true,
-                  isDense: false,
-                  borderRadius: BorderRadius.circular(12),
-                  elevation: 5,
-                  items: list.map((String items) {
-                    return DropdownMenuItem(
-                      value: items,
-                      child: Text(
-                        items,
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 16),
-                      ),
-                    );
-                  }).toList(),
-                  onChanged: (String? newValue) {
-                    setState(() {
-                      dropdownvalue = newValue!;
-                    });
-                  },
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
   }
 
   List mainPageList = [];
@@ -769,8 +707,11 @@ class _MainPageState extends State<MainPage>
             children: [
               Column(
                 children: [
-                  const Text(
-                    "Tick By Tick Simulation",
+                  Container(
+                    width: MediaQuery.of(context).size.width * 0.3,
+                    child: const Text(
+                      "Tick By Tick Simulation",
+                    ),
                   ),
                   SizedBox(
                     height: 10,

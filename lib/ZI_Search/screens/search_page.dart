@@ -320,16 +320,18 @@ class _SearchPageState extends State<SearchPage> {
                                               searchProvider.isLoading = true;
                                               searchProvider.selectedSector =
                                                   e.stockName;
-                                              await Navigator.of(context).push(
-                                                MaterialPageRoute(
-                                                  builder: (_) {
-                                                    return StockBySectorPage(
-                                                      refreshProviderState:
-                                                          true,
-                                                    );
-                                                  },
-                                                ),
-                                              );
+                                              _navigationProvider
+                                                  .selectedIndex = 9;
+                                              // await Navigator.of(context).push(
+                                              //   MaterialPageRoute(
+                                              //     builder: (_) {
+                                              //       return StockBySectorPage(
+                                              //         refreshProviderState:
+                                              //             true,
+                                              //       );
+                                              //     },
+                                              //   ),
+                                              // );
                                               // searchProvider.getSelectedStockList().then((value) {
                                               //   searchProvider.searchingStocKByName(
                                               //       searchProvider.currentPage);

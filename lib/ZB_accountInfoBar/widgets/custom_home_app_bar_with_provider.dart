@@ -12,10 +12,12 @@ class CustomHomeAppBarWithProvider extends StatefulWidget {
   final bool backButton;
   final double widthOfWidget;
   final bool isForPop;
+  final int backIndex;
   const CustomHomeAppBarWithProvider({
     super.key,
     this.leadingAction,
     this.backButton = true,
+    this.backIndex = -1,
     this.widthOfWidget = 0,
     this.isForPop = false,
   });
@@ -95,7 +97,10 @@ class _CustomHomeAppBarWithProviderState
                         Navigator.pop(context);
                       }
                     : () {
-                        navigationProvider.selectedIndex--;
+                        widget.backIndex == -1
+                            ? navigationProvider.selectedIndex--
+                            : navigationProvider.selectedIndex =
+                                widget.backIndex;
                       },
                 icon: const Icon(
                   Icons.arrow_back_ios,

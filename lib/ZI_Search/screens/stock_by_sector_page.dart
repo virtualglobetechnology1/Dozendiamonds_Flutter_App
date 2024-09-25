@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
@@ -27,6 +28,7 @@ class StockBySectorPage extends StatefulWidget {
 class _SelectedStockPageState extends State<StockBySectorPage> {
   late SearchProvider searchProvider;
   CurrencyConstants? _currencyConstantsProvider;
+  late NavigationProvider _navigationProvider;
   NavigationProvider? _navigationProvider;
   @override
   void initState() {
@@ -36,6 +38,8 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       searchProvider = Provider.of<SearchProvider>(context, listen: false);
       _currencyConstantsProvider =
           Provider.of<CurrencyConstants>(context, listen: false);
+      _navigationProvider =
+          Provider.of<NavigationProvider>(context, listen: false);
       _navigationProvider =
           Provider.of<NavigationProvider>(context, listen: false);
       searchProvider.callInitialApi(
@@ -469,10 +473,19 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
       alignment: Alignment.centerRight,
       child: ElevatedButton(
           onPressed: () async {
+            print("hello world");
             searchProvider.sectorSearchBarFocus.unfocus();
             searchProvider.sectorTextEditingController.clear();
             if (!searchProvider.isBtnClicked) {
               searchProvider.isBtnClicked = true;
+              searchProvider.isBtnClicked = true;
+              searchProvider.searchBarFocus.unfocus();
+              searchProvider.textEditingController.clear();
+              searchProvider.isBtnClicked = false;
+              _navigationProvider.previousSelectedIndex =
+                  _navigationProvider.selectedIndex;
+
+              _navigationProvider.selectedIndex = 4;
 
               searchProvider.searchBarFocus.unfocus();
 

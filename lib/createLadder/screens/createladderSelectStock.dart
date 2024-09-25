@@ -5,6 +5,7 @@ import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_screen1.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
@@ -19,6 +20,8 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
+import '../../create_ladder_easy/model/ladder_creation_tickers_response.dart';
+import '../../global/constants/shared_preferences_manager.dart';
 import '../services/rest_api_service.dart';
 import '../models/ladder_details_response.dart';
 
@@ -46,6 +49,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   LaddersDetail? ladderDetails;
 
   double minFontSize = 14;
+
+  late CreateLadderEasyProvider createLadderEasyProvider;
 
   InputDecoration cashAllocatedTextFormFieldDecoration = InputDecoration(
     prefixIcon: Padding(
@@ -465,6 +470,101 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         });
   }
 
+  Widget showLadderCreationOptionDialog(
+      String msg, BuildContext context, value) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                20,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () async {
+                        Navigator.of(context).pop();
+                        _navigationProvider.previousSelectedIndex =
+                            _navigationProvider.selectedIndex;
+                        _navigationProvider.selectedIndex = 5;
+                      },
+                      child: const Text(
+                        "Advance",
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+
+                        createLadderEasyProvider.ladderDetailsList.clear();
+
+                        for (int i = 0;
+                            i < value.ladderCreationScreen1.length;
+                            i++) {
+                          createLadderEasyProvider.ladderDetailsList
+                              .add(LadderDetails(
+                            ladTickerId:
+                                value.ladderCreationScreen1[i].clpTickerId,
+                            ladTicker: value.ladderCreationScreen1[i].clpTicker,
+                            ladInitialBuyPrice: value.ladderCreationScreen1[i]
+                                .clpInitialPurchasePrice!.text,
+                            ladCashAllocated:
+                                value.cashAllocatedControllerList[i].text,
+                          ));
+                        }
+
+                        _navigationProvider.previousSelectedIndex =
+                            _navigationProvider.selectedIndex;
+                        _navigationProvider.selectedIndex = 8;
+                      },
+                      child: const Text(
+                        "Easy",
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget selectLadderParameterBtn() {
     return Container(
       height: MediaQuery.of(context).size.height * 0.1,
@@ -476,15 +576,39 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           return Center(
             child: ElevatedButton(
               onPressed: () async {
-                if (!_isBtnClicked) {
-                  await stateProvider!.getUserStockAndLadder(
-                      _stockPriceListener!,
-                      cashAllocatedChanged: true);
+                String ladderCreationType =
+                    await SharedPreferenceManager.getLadderCreationType() ?? "";
+
+                if (ladderCreationType == 'beginner') {
+                  createLadderEasyProvider.ladderDetailsList.clear();
+
+                  for (int i = 0; i < value.ladderCreationScreen1.length; i++) {
+                    createLadderEasyProvider.ladderDetailsList
+                        .add(LadderDetails(
+                      ladTickerId: value.ladderCreationScreen1[i].clpTickerId,
+                      ladTicker: value.ladderCreationScreen1[i].clpTicker,
+                      ladInitialBuyPrice: value.ladderCreationScreen1[i]
+                          .clpInitialPurchasePrice!.text,
+                      ladCashAllocated:
+                          value.cashAllocatedControllerList[i].text,
+                    ));
+                  }
+
+                  _navigationProvider.previousSelectedIndex =
+                      _navigationProvider.selectedIndex;
+                  _navigationProvider.selectedIndex = 8;
+                } else if (ladderCreationType == 'custom') {
+                  showDialog(
+                    context: context,
+                    builder: (context) {
+                      return showLadderCreationOptionDialog(
+                          "Select Ladder creation option", context, value);
+                    },
+                  );
+                } else {
                   _navigationProvider.previousSelectedIndex =
                       _navigationProvider.selectedIndex;
                   _navigationProvider.selectedIndex = 5;
-                  // Navigator.of(context).push(
-                  //     MaterialPageRoute(builder: (context) => CreateLadder2()));
                 }
               },
               child: Text(
@@ -623,6 +747,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
     stateProvider = Provider.of<CreateLadderProvider>(context, listen: true);
+    createLadderEasyProvider =
+        Provider.of<CreateLadderEasyProvider>(context, listen: true);
+
     return WillPopScope(
       onWillPop: () async {
         _navigationProvider.selectedIndex =

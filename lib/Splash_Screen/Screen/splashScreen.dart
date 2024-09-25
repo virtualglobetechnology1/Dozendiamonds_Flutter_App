@@ -45,6 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
     _activityProvider = Provider.of(context, listen: false);
     _tradesProvider = Provider.of(context, listen: false);
     navigateAuthenticationProvider = Provider.of(context, listen: false);
+    _customHomeAppBarProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
     _currencyConstantsProvider = Provider.of(context, listen: false);
     socketManager.initializeSocket().then((value) {

@@ -1,0 +1,585 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+
+import '../../global/models/http_api_exception.dart';
+import '../model/create_ladder_request.dart';
+import '../model/create_ladder_response.dart';
+import '../model/ladder_creation_tickers_response.dart';
+import '../services/rest_api_service.dart';
+import '../utils/utility.dart';
+
+class CreateLadderEasyProvider extends ChangeNotifier {
+  CreateLadderEasyProvider(this.navigatorKey);
+
+  final GlobalKey<NavigatorState> navigatorKey;
+
+  TextEditingController targetTextEditingController =
+      TextEditingController(text: "");
+
+  TextEditingController initialBuyQuantityTextEditingController =
+      TextEditingController(text: "");
+
+  TextEditingController numberOfStepsAboveTextEditingController =
+      TextEditingController(text: "");
+
+  bool _updateCheckbox = false;
+
+  bool get updateCheckbox => _updateCheckbox;
+
+  set updateCheckbox(bool value) {
+    _updateCheckbox = value;
+    notifyListeners();
+  }
+
+  bool _enableTargetButton = false;
+
+  bool get enableTargetButton => _enableTargetButton;
+
+  set enableTargetButton(bool value) {
+    _enableTargetButton = value;
+    notifyListeners();
+  }
+
+  bool _enableInitialBuyQuantityButton = false;
+
+  bool get enableInitialBuyQuantityButton => _enableInitialBuyQuantityButton;
+
+  set enableInitialBuyQuantityButton(bool value) {
+    _enableInitialBuyQuantityButton = value;
+    notifyListeners();
+  }
+
+  bool _enableNumberOfStepsAboveButton = false;
+
+  bool get enableNumberOfStepsAboveButton => _enableNumberOfStepsAboveButton;
+
+  set enableNumberOfStepsAboveButton(bool value) {
+    _enableNumberOfStepsAboveButton = value;
+    notifyListeners();
+  }
+
+  String _targetErrorText = '';
+
+  String get targetErrorText => _targetErrorText;
+
+  set targetErrorText(String value) {
+    _targetErrorText = value;
+    notifyListeners();
+  }
+
+  String _initialBuyErrorText = "";
+
+  String get initialBuyErrorText => _initialBuyErrorText;
+
+  set initialBuyErrorText(String value) {
+    _initialBuyErrorText = value;
+    notifyListeners();
+  }
+
+  String _numberOfStepAboveErrorText = "";
+
+  String get numberOfStepAboveErrorText => _numberOfStepAboveErrorText;
+
+  set numberOfStepAboveErrorText(String value) {
+    _numberOfStepAboveErrorText = value;
+    notifyListeners();
+  }
+
+  double _targetValue = 0.0;
+
+  double get targetValue => _targetValue;
+
+  set targetValue(double value) {
+    _targetValue = value;
+    notifyListeners();
+  }
+
+  String? _ticker = "";
+
+  String get ticker => _ticker!;
+
+  set ticker(String value) {
+    _ticker = value;
+    notifyListeners();
+  }
+
+  String? _tickerId = "";
+
+  String get tickerId => _tickerId!;
+
+  set tickerId(String value) {
+    _tickerId = value;
+    notifyListeners();
+  }
+
+  double? _tickerPrice = 0.0;
+
+  double get tickerPrice => _tickerPrice!;
+
+  set tickerPrice(double value) {
+    _tickerPrice = value;
+    notifyListeners();
+  }
+
+  double? _initialBuyPrice = 0.0;
+
+  double get initialBuyPrice => _initialBuyPrice!;
+
+  set initialBuyPrice(double value) {
+    _initialBuyPrice = value;
+    notifyListeners();
+  }
+
+  double? _priorCashAllocation = 0.0;
+
+  double get priorCashAllocation => _priorCashAllocation!;
+
+  set priorCashAllocation(double value) {
+    _priorCashAllocation = value;
+    notifyListeners();
+  }
+
+  int _initialBuyQuantityValue = 0;
+
+  int get initialBuyQuantityValue => _initialBuyQuantityValue;
+
+  set initialBuyQuantityValue(int value) {
+    _initialBuyQuantityValue = value;
+    notifyListeners();
+  }
+
+  int _buySellQuantityValue = 0;
+
+  int get buySellQuantityValue => _buySellQuantityValue;
+
+  set buySellQuantityValue(int value) {
+    _buySellQuantityValue = value;
+    notifyListeners();
+  }
+
+  int _numberOfStepsAboveValue = 0;
+
+  int get numberOfStepsAboveValue => _numberOfStepsAboveValue;
+
+  set numberOfStepsAboveValue(int value) {
+    _numberOfStepsAboveValue = value;
+    notifyListeners();
+  }
+
+  double _stepSizeValue = 0.0;
+
+  double get stepSizeValue => _stepSizeValue;
+
+  set stepSizeValue(double value) {
+    _stepSizeValue = value;
+    notifyListeners();
+  }
+
+  int _numberOfStepsBelow = 0;
+
+  int get numberOfStepsBelow => _numberOfStepsBelow;
+
+  set numberOfStepsBelow(int value) {
+    _numberOfStepsBelow = value;
+    notifyListeners();
+  }
+
+  double _averagePurchasePrice = 0.0;
+
+  double get averagePurchasePrice => _averagePurchasePrice;
+
+  set averagePurchasePrice(double value) {
+    _averagePurchasePrice = value;
+    notifyListeners();
+  }
+
+  double _cashNeeded = 0.0;
+
+  double get cashNeeded => _cashNeeded;
+
+  set cashNeeded(double value) {
+    _cashNeeded = value;
+  }
+
+  double _finalCashAllocation = 0.0;
+
+  double get finalCashAllocation => _finalCashAllocation;
+
+  set finalCashAllocation(double value) {
+    _finalCashAllocation = value;
+    notifyListeners();
+  }
+
+  double _initialBuyCash = 0.0;
+
+  double get initialBuyCash => _initialBuyCash;
+
+  set initialBuyCash(double value) {
+    _initialBuyCash = value;
+    notifyListeners();
+  }
+
+  List<LadderDetails> _ladderDetailsList = <LadderDetails>[];
+
+  List<LadderDetails> get ladderDetailsList => _ladderDetailsList;
+
+  set ladderDetailsList(List<LadderDetails> value) {
+    _ladderDetailsList = value;
+    notifyListeners();
+  }
+
+  void validateTargetValue(value) {
+    if (value != "") {
+      if (double.parse(value) >
+          Utility().multiplyBy1Point2(tickerPrice ?? 0.0)) {
+        enableTargetButton = true;
+        targetValue = double.parse(value);
+        targetErrorText = '';
+      } else {
+        enableTargetButton = false;
+        targetValue = 0.0;
+        targetErrorText =
+            "Target Can not be less then 1.2 times of current price";
+      }
+    } else {
+      enableTargetButton = false;
+      targetErrorText = "";
+      targetValue = 0.0;
+    }
+    updateCheckbox = false;
+  }
+
+  void validateInitialBuyQuantityValue(value) {
+    if (value != "") {
+      if (double.parse(value) <=
+          Utility().calculateInitialBuyQuantityMaxValue(
+            targetValue,
+            tickerPrice!,
+            priorCashAllocation!,
+            tickerPrice!,
+          )) {
+        enableInitialBuyQuantityButton = true;
+        initialBuyQuantityValue = int.parse(value);
+        initialBuyErrorText = '';
+      } else {
+        enableInitialBuyQuantityButton = false;
+        initialBuyQuantityValue = 0;
+        initialBuyErrorText = "Invalid Initial Buy Quantity";
+      }
+    } else {
+      enableInitialBuyQuantityButton = false;
+      initialBuyErrorText = "";
+      initialBuyQuantityValue = 0;
+    }
+    updateCheckbox = false;
+  }
+
+  Future<void> calculateLadderParameter() async {
+    if (targetTextEditingController.text.isEmpty ||
+        initialBuyQuantityTextEditingController.text.isEmpty ||
+        numberOfStepsAboveTextEditingController.text.isEmpty) {
+      print("in if of calculateLadderParameter");
+      // showDialog(
+      //   context: navigatorKey.currentContext!,
+      //   builder: (context) {
+      //     return alertDialog(
+      //         "Insert all the values";
+      //     );
+      //   });
+    } else {
+      initialBuyQuantityValue =
+          int.parse(initialBuyQuantityTextEditingController.text);
+
+      // initialBuyQuantityValue = buySellQuantityValue * numberOfStepsAboveValue;
+
+      buySellQuantityValue =
+          (initialBuyQuantityValue / numberOfStepsAboveValue).floor(); //  D
+
+      // shadaab start
+
+      initialBuyQuantityValue = numberOfStepsAboveValue * buySellQuantityValue;
+
+      // shadaab end
+      print(initialBuyQuantityValue);
+      print(numberOfStepsAboveValue);
+      print(" buySellQuantityValue = $buySellQuantityValue");
+
+      stepSizeValue =
+          (targetValue - initialBuyPrice!) / numberOfStepsAboveValue;
+      print(targetValue);
+      print(initialBuyPrice);
+      print(numberOfStepsAboveValue);
+      print(" stepSizeValue = $stepSizeValue");
+
+      numberOfStepsBelow = (initialBuyPrice! / stepSizeValue).floor();
+      print(initialBuyPrice);
+      print(stepSizeValue);
+      print(" numberOfStepsBelow = $numberOfStepsBelow");
+
+      averagePurchasePrice = initialBuyPrice! / 2;
+      print(initialBuyPrice);
+      print(" averagePurchasePrice = $averagePurchasePrice");
+
+      cashNeeded =
+          numberOfStepsBelow * buySellQuantityValue * averagePurchasePrice;
+      print(numberOfStepsBelow);
+      print(buySellQuantityValue);
+      print(averagePurchasePrice);
+      print(" cashNeeded = $cashNeeded");
+
+      // finalCashAllocation = (initialBuyQuantityValue * initialBuyPrice!) + cashNeeded;
+      // print(initialBuyQuantityValue);
+      // print(initialBuyPrice);
+      // print(cashNeeded);
+      // print(" finalCashAllocation = $finalCashAllocation");c
+
+      double D = buySellQuantityValue.toDouble();
+      double P = tickerPrice!.toDouble();
+      double N = numberOfStepsAboveValue.toDouble();
+      double T = targetValue;
+
+      finalCashAllocation = D * P * (N + ((P * N / (T - P)).floor()) / 2);
+      // finalCashAllocation = D*P*((N+(P*N/(T-P))/2).floor());
+
+      initialBuyCash = initialBuyQuantityValue * tickerPrice!;
+
+      print("below is value");
+      print(D);
+      print(P);
+      print(N);
+      print(T);
+      print(finalCashAllocation);
+      print((priorCashAllocation! * 0.8));
+
+      if (finalCashAllocation < (priorCashAllocation! * 0.8)) {
+        // show pop up
+
+        showDialog(
+            context: navigatorKey.currentContext!,
+            builder: (context) {
+              return alertDialog(context,
+                  "Your entries are using less than 80% of your cash allocation. Consider adjusting them for optimal use.");
+            });
+      } else {
+        // await ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
+        //   tempNumOfStepsAbove: numberOfStepsAboveValue,
+        //   buySellQty: buySellQuantityValue,
+        //   avgPurchasePrice: averagePurchasePrice,
+        // );
+      }
+    }
+  }
+
+  Future<void> ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
+      {required int tempNumOfStepsAbove,
+      required int buySellQty,
+      required double avgPurchasePrice}) async {
+    print("inisde of ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft");
+    // print(tempNumOfStepsAbove);
+
+    int tempInitialBuyQty = tempNumOfStepsAbove * buySellQty;
+    print(tempNumOfStepsAbove);
+    // print(buySellQty);
+    // print(" tempInitialBuyQty = $tempInitialBuyQty");
+
+    double tempInitialPurchaseCashGain = tempInitialBuyQty * initialBuyPrice!;
+    // print(tempInitialBuyQty);
+    // print(initialBuyPrice);
+    // print(" tempInitialPurchaseCashGain = $tempInitialPurchaseCashGain");
+
+    double cashLeft = priorCashAllocation! - tempInitialPurchaseCashGain;
+    // print(priorCashAllocation);
+    // print(tempInitialPurchaseCashGain);
+    // print(" cashLeft = $cashLeft");
+
+    double tempStepSize =
+        (targetValue - initialBuyPrice!) / tempNumOfStepsAbove;
+    // print(targetValue);
+    // print(initialBuyPrice);
+    // print(tempNumOfStepsAbove);
+    // print(" tempStepSize = $tempStepSize");
+
+    double stocksToBeBoughtInFuture =
+        (initialBuyPrice! / tempStepSize).floorToDouble() * buySellQty;
+    // print(initialBuyPrice);
+    // print(tempStepSize);
+    // print(buySellQty);
+    // print(" stocksToBeBoughtInFuture = $stocksToBeBoughtInFuture");
+
+    double cashNeeded = avgPurchasePrice * stocksToBeBoughtInFuture;
+    // print(avgPurchasePrice);
+    // print(stocksToBeBoughtInFuture);
+    // print(" cashNeeded = $cashNeeded");
+
+    print("final check");
+    print("tempNumOfStepsAbove $tempNumOfStepsAbove");
+    print("cashNeeded $cashNeeded");
+    print("cashLeft $cashLeft");
+    print("condition ${cashNeeded < cashLeft}");
+
+    if (cashNeeded < cashLeft) {
+      print("in if of ciel");
+      initialBuyQuantityValue = tempInitialBuyQty;
+      stepSizeValue = tempStepSize;
+      finalCashAllocation =
+          (initialBuyQuantityValue * initialBuyPrice!) + cashNeeded;
+
+      numberOfStepsAboveValue = tempNumOfStepsAbove;
+
+      initialBuyCash = initialBuyQuantityValue * tickerPrice!;
+
+      // return tempNumOfStepsAbove;
+    } else {
+      return ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
+          tempNumOfStepsAbove: tempNumOfStepsAbove - 1,
+          buySellQty: buySellQty,
+          avgPurchasePrice: avgPurchasePrice);
+    }
+  }
+
+  // Future<bool> getUserStockAndLadder() async {
+  //   print("inside getUserStockAndLadder");
+  //   try {
+  //     LadderCreationTickerResponse? value =
+  //     await RestApiService().fetchLadderCreationTickers();
+
+  //     if (value.data!.ladderCreationTickerList != null &&
+  //         value.data!.ladderCreationTickerList!.isNotEmpty) {
+
+  //       for (var tickerAndLadderData in value.data!.ladderCreationTickerList!) {
+
+  //         ladderDetailsList.add(
+  //             LadderDetails(
+  //                 ladTickerId: tickerAndLadderData.ssTickerId,
+  //                 ladTicker: tickerAndLadderData.ssTicker,
+  //                 ladInitialBuyPrice: tickerAndLadderData.ssCurrentPrice,
+  //                 ladCashAllocated: tickerAndLadderData.ssCashAllocated,
+  //             )
+  //         );
+
+  //       }
+  //       notifyListeners();
+  //       return false;
+  //     } else {
+  //       return true;
+  //     }
+  //   } catch (e) {
+  //     print("error caught in the getUserStockAndLadder api");
+  //     throw e;
+  //   }
+  // }
+
+  Widget alertDialog(BuildContext context, String msg) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                20,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () async {
+                        Navigator.of(context).pop();
+                      },
+                      child: const Text(
+                        "OK",
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> createLadderRequest(BuildContext context) async {
+    try {
+      CreateLadderResponse? res = await RestApiService().createLadder(
+        CreateLadderRequest(
+          ladTickerId: int.parse(tickerId),
+          ladDefaultBuySellQuantity: buySellQuantityValue,
+          ladInitialBuyQuantity: initialBuyQuantityValue,
+          ladInitialBuyPrice: tickerPrice,
+          ladMinimumPrice: 0,
+          ladTargetPrice: double.tryParse(
+              (targetTextEditingController.text).replaceAll(",", "")),
+          ladCashAllocated: finalCashAllocation,
+          ladCashNeeded: cashNeeded,
+          ladNumOfStepsAbove: numberOfStepsAboveValue,
+          ladNumOfStepsBelow: numberOfStepsBelow,
+          ladStepSize: stepSizeValue,
+        ),
+      );
+      Navigator.of(context).pop("ladderCreated");
+
+      Fluttertoast.showToast(msg: res!.message!);
+    } on HttpApiException catch (err) {
+      print("error in the createLadder function $err");
+    }
+  }
+
+  refreshLadderValues() {
+    targetTextEditingController.clear();
+    initialBuyQuantityTextEditingController.clear();
+    numberOfStepsAboveTextEditingController.clear();
+    updateCheckbox = false;
+    enableTargetButton = false;
+    enableInitialBuyQuantityButton = false;
+    enableNumberOfStepsAboveButton = false;
+    targetErrorText = '';
+    initialBuyErrorText = '';
+    numberOfStepAboveErrorText = '';
+    targetValue = 0.0;
+    ticker = '';
+    tickerId = '';
+    tickerPrice = 0.0;
+    initialBuyPrice = 0.0;
+    priorCashAllocation = 0.0;
+    initialBuyQuantityValue = 0;
+    buySellQuantityValue = 0;
+    numberOfStepsAboveValue = 0;
+    stepSizeValue = 0.0;
+    numberOfStepsBelow = 0;
+    averagePurchasePrice = 0.0;
+    cashNeeded = 0.0;
+    finalCashAllocation = 0.0;
+    initialBuyCash = 0.0;
+  }
+}
