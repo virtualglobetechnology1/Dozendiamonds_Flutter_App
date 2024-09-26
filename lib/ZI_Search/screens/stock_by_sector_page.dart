@@ -159,7 +159,10 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                   ),
                 ),
               ),
-              CustomHomeAppBarWithProvider(backButton: true),
+              CustomHomeAppBarWithProvider(
+                backButton: true,
+                backIndex: 3,
+              ),
             ],
           ),
         ),
@@ -490,10 +493,10 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
 
               searchProvider.isBtnClicked = false;
 
-              _navigationProvider!.previousSelectedIndex =
-                  _navigationProvider!.selectedIndex;
+              _navigationProvider.previousSelectedIndex =
+                  _navigationProvider.selectedIndex;
 
-              _navigationProvider!.selectedIndex = 4;
+              _navigationProvider.selectedIndex = 4;
             }
           },
           style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
