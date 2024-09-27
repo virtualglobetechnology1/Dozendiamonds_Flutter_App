@@ -32,44 +32,40 @@ class _VerifyEmailDialogState extends State<VerifyEmailDialog> {
   Future<void> verifyEmailOtp() async {
     // Navigator.of(context).pop();
     progressbar(context);
-    final result =
-        await SignupEmailRestApiService().verifyEmailOtp(VerifyEmailOtpRequest(
-      otp: otpController.text,
-    ));
-    Navigator.of(context).pop();
-    if (result?.status == true) {
-      SharedPreferences.getInstance().then((pref) {
-        Navigator.of(context).pop();
-        if (result?.data?.regMpin!.isEmpty ?? true) {
-          navigateAuthenticationProvider.previousIndex =
-              navigateAuthenticationProvider.selectedIndex;
-          navigateAuthenticationProvider.regId = result!.data!.regId!;
-          navigateAuthenticationProvider.selectedIndex = 6;
-          // Navigator.pushReplacement(
-          //   context,
-          //   MaterialPageRoute(
-          //     builder: (context) => MpinGenerationPage(
-          //       regId: result!.data!.regId!,
-          //     ),
-          //   ),
-          // );
-        } else {
-          pref.setString("reg_user", result?.data?.regUsername ?? "");
-          pref.setInt("reg_id", result!.data!.regId!);
-          navigateAuthenticationProvider.previousIndex =
-              navigateAuthenticationProvider.selectedIndex;
-          navigateAuthenticationProvider.selectedIndex = 3;
-          // Navigator.pushReplacement(
-          //   context,
-          //   MaterialPageRoute(
-          //     builder: (context) =>
-          //         const MpinValidatorPage(fetchUserData: true),
-          //   ),
-          // );
-        }
-      });
-    } else {
-      showCustomAlertDialogFromHelper(context, result?.msg ?? "");
+    print("before calling");
+    try {
+      final result = await SignupEmailRestApiService()
+          .verifyEmailOtp(VerifyEmailOtpRequest(
+        otp: otpController.text,
+      ));
+      print("came here");
+      Navigator.of(context).pop();
+      if (result?.status == true) {
+        SharedPreferences.getInstance().then((pref) {
+          Navigator.of(context).pop();
+          if (result?.data?.regMpin!.isEmpty ?? true) {
+            navigateAuthenticationProvider.previousIndex =
+                navigateAuthenticationProvider.selectedIndex;
+            navigateAuthenticationProvider.regId = result!.data!.regId!;
+            navigateAuthenticationProvider.selectedIndex = 6;
+          } else {
+            pref.setString("reg_user", result?.data?.regUsername ?? "");
+            pref.setInt("reg_id", result!.data!.regId!);
+            navigateAuthenticationProvider.previousIndex =
+                navigateAuthenticationProvider.selectedIndex;
+            navigateAuthenticationProvider.selectedIndex = 3;
+          }
+        });
+      } else {
+        showCustomAlertDialogFromHelper(context, result?.msg ?? "");
+      }
+    } catch (e) {
+      print("inside view catch");
+
+      Navigator.of(context).pop();
+      otpController.clear();
+      showCustomAlertDialogFromHelper(
+          context, "The provided OTP is invalid or has expired.");
     }
   }
 

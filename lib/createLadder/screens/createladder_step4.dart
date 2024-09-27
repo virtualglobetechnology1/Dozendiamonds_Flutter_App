@@ -37,7 +37,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
   late NavigationProvider _navigationProvider;
   bool _isBtnClicked = false;
 
-  late CurrencyConstants currencyConstants;
+  late CurrencyConstants currencyConstantsProvider;
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
 
   void initState() {
@@ -47,6 +47,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
     _tradeMainProvider = Provider.of(context, listen: false);
     _ladderProvider = Provider.of(context, listen: false);
     _activityProvider = Provider.of(context, listen: false);
+    currencyConstantsProvider = Provider.of(context, listen: false);
     _navigationProvider =
         Provider.of<NavigationProvider>(context, listen: false);
   }
@@ -653,7 +654,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 );
               },
             ).then((dialogBoxResponse) async {
-              refreshLadderActivities(currencyConstants);
+              refreshLadderActivities(currencyConstantsProvider);
+              print("Dialog $dialogBoxResponse");
 
               if (dialogBoxResponse == "ladderCreated") {
                 if (_stateProvider!.index ==

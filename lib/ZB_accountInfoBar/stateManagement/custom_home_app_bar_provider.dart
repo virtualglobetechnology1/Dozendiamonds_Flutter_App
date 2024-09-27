@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:dozen_diamond/ZB_accountInfoBar/models/account_info_bar_details_response.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/models/account_info_bar_field_visibility.dart';
@@ -112,6 +113,7 @@ class CustomHomeAppBarProvider extends ChangeNotifier {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
+      log(e.toString());
       throw e;
     }
   }

@@ -453,7 +453,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                   createLadderEasyProvider.updateCheckbox = newValue ?? false;
 
                   if (createLadderEasyProvider.updateCheckbox) {
-                    createLadderEasyProvider.calculateLadderParameter();
+                    createLadderEasyProvider.calculateLadderParameter(context);
                   }
                 },
               ),

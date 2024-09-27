@@ -11,6 +11,8 @@ import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/navigateAuthentication/screens/navigate_authentication_screen.dart';
+import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
@@ -39,6 +41,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   TradeMainProvider? _tradeMainProvider;
   FundsProvider? _fundsProvider;
   late NavigationProvider _navigationProvider;
+  late NavigateAuthenticationProvider navigateAuthenticationProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
   CurrencyConstants? _currencyConstantsProvider;
   void _updateState() {
@@ -71,6 +74,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
 
   @override
   Widget build(BuildContext context) {
+    navigateAuthenticationProvider =
+        Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(top: Radius.circular(4.0)),
       child: Drawer(
@@ -488,8 +493,19 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                           await value.remove("reg_id");
                           await value.remove("reg_user");
                           Navigator.of(context).pop();
-                          Navigator.of(context).pushNamedAndRemoveUntil(
-                              '/', (Route<dynamic> route) => false);
+                          navigateAuthenticationProvider.selectedIndex = 1;
+
+                          Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    NavigateAuthenticationScreen()),
+                            (Route<dynamic> route) =>
+                                false, // this removes all previous routes
+                          );
+
+                          // Navigator.of(context).pushRemove(
+                          //     '/', (Route<dynamic> route) => false);
                         });
                       });
                     },

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'package:dozen_diamond/ZB_accountInfoBar/models/account_info_bar_details_response.dart';
 
 import '../../global/constants/app_modules.dart';
@@ -31,6 +32,7 @@ class AccountInfoBarRestApiService {
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
       if (httpStatusChecker(response)) {
+        log(response.body);
         return AccountInfoBarDetailsResponse()
             .fromJson(jsonDecode(response.body));
       } else {

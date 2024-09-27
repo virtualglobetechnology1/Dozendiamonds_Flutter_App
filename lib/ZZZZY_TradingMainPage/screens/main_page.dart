@@ -8,6 +8,7 @@ import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/ZS_simulate/models/simulate_ticker_list.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
@@ -322,11 +323,11 @@ class _MainPageState extends State<MainPage>
   }
 
   Future<void> simulation(
-      double multiple, String stockId, BuildContext context) async {
+      double multiple, int stockId, BuildContext context) async {
     await SimulateRestApiService()
         .simulateStock(SimulateStockRequest(
       simulatePriceByStepSizeMultiple: multiple,
-      stockId: stockId,
+      tickerId: stockId,
     ))
         .then((res) {
       if (res?.status == false) {
@@ -706,9 +707,9 @@ class _MainPageState extends State<MainPage>
               Column(
                 children: [
                   Container(
-                    width: MediaQuery.of(context).size.width * 0.3,
+                    // width: MediaQuery.of(context).size.width * 0.3,
                     child: const Text(
-                      "Tick By Tick Simulation",
+                      "Tick By Tick",
                     ),
                   ),
                   SizedBox(
@@ -724,17 +725,18 @@ class _MainPageState extends State<MainPage>
                             ),
                             child: CircularProgressIndicator())
                         : DropdownButtonHideUnderline(
-                            child: DropdownButton<String>(
-                            onChanged: (String? value) {
+                            child: DropdownButton<SimulateTicker>(
+                            onChanged: (SimulateTicker? value) {
                               tradeMainState.updateSelectedTickerForSimulation =
                                   value;
                             },
                             dropdownColor: Colors.black,
                             value: tradeMainState.selectedTickerForSimulation,
                             items: tradeMainState.activeLadderTickers
-                                .map((tickerName) => DropdownMenuItem<String>(
-                                      child: Text(tickerName),
-                                      value: tickerName,
+                                .map((tickerDetail) =>
+                                    DropdownMenuItem<SimulateTicker>(
+                                      child: Text(tickerDetail.ticker),
+                                      value: tickerDetail,
                                     ))
                                 .toList(),
                           )),
@@ -828,14 +830,16 @@ class _MainPageState extends State<MainPage>
                   child: InkWell(
                       splashColor: Colors.transparent,
                       onTap: () async {
-                        if (_tradeMainProvider!.selectedTickerForSimulation !=
+                        if (_tradeMainProvider!
+                                    .selectedTickerForSimulation.ticker !=
                                 "Select ticker" &&
                             _tradeMainProvider?.simulationVisibility == true) {
                           double multiplierValue =
                               double.tryParse(_multiplierController.text) ?? 1;
                           await simulation(
                               multiplierValue,
-                              _tradeMainProvider!.selectedTickerForSimulation,
+                              _tradeMainProvider!
+                                  .selectedTickerForSimulation.tickerId,
                               context);
                           refreshDataAtSimulation();
                         } else {
@@ -860,13 +864,15 @@ class _MainPageState extends State<MainPage>
                   child: InkWell(
                     splashColor: Colors.transparent,
                     onTap: () async {
-                      if (_tradeMainProvider!.selectedTickerForSimulation !=
+                      if (_tradeMainProvider!
+                              .selectedTickerForSimulation.ticker !=
                           "Select ticker") {
                         double multiplierValue =
                             double.tryParse(_multiplierController.text) ?? 1;
                         await simulation(
                             -multiplierValue,
-                            _tradeMainProvider!.selectedTickerForSimulation,
+                            _tradeMainProvider!
+                                .selectedTickerForSimulation.tickerId,
                             context);
                         refreshDataAtSimulation();
                       } else {
@@ -1205,7 +1211,7 @@ class _MainPageState extends State<MainPage>
                       ),
                       tradeTabBarBtnWidget(),
                       tradeTabBarChildrenWidget(tradeMainState: state),
-                      floatingActionBtnWidget(),
+                      // floatingActionBtnWidget(),
                     ],
                   ),
                 ),

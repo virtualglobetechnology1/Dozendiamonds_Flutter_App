@@ -166,8 +166,11 @@ class _CreateLadder2State extends State<CreateLadder2> {
           flex: 2,
           child: Row(
             children: [
-              Text("Target Price Multiplier (K)",
-                  style: TextStyle(fontSize: 16)),
+              Container(
+                width: MediaQuery.of(context).size.width * 0.3,
+                child: Text("Target Price Multiplier (K)",
+                    style: TextStyle(fontSize: 16)),
+              ),
               InfoIconDisplay().infoIconDisplay(
                   context,
                   termsInfoConstant.titleMultiplier,

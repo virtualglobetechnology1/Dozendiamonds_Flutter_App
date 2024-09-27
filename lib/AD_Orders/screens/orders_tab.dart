@@ -207,12 +207,13 @@ class _OrdersTabState extends State<OrdersTab> {
     required int i,
     required OrderProvider orderState,
   }) {
-    if (_tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
+    if (_tradeMainProvider!.selectedTickerForSimulation.ticker ==
+            "Select ticker" ||
         (orderData.orderType == 'BUY' &&
-            _tradeMainProvider!.selectedTickerForSimulation ==
+            _tradeMainProvider!.selectedTickerForSimulation.ticker ==
                 orderData.orderStockName) ||
         (orderData.orderType == 'SELL' &&
-            _tradeMainProvider!.selectedTickerForSimulation ==
+            _tradeMainProvider!.selectedTickerForSimulation.ticker ==
                 orderData.orderStockName)) {
       return InkWell(
         onTap: () {
