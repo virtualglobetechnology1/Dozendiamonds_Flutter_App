@@ -1,10 +1,12 @@
 import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 
 import '../../global/functions/helper.dart';
+import '../../global/models/http_api_exception.dart';
 import '../../global/services/socket_manager.dart';
 
 import '../../ZM_mpin/models/get_validate_mpin_request.dart';
@@ -15,6 +17,7 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../global/services/stock_price_listener.dart';
 import '../../login/widgets/background_image.dart';
+import '../../navigateAuthentication/screens/navigate_authentication_screen.dart';
 import '../services/mpin_rest_api_service.dart';
 
 class MpinValidatorPage extends StatefulWidget {
@@ -112,7 +115,24 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
     }).catchError((err) {
       textEditingController.clear();
       Navigator.pop(context);
-      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+      if (err is HttpApiException) {
+        if (err.errorTitle == "User not found") {
+          Fluttertoast.showToast(msg: err.errorTitle);
+          SharedPreferences.getInstance().then((value) async {
+            await value.remove("reg_id");
+            await value.remove("reg_user");
+            navigateAuthenticationProvider.selectedIndex = 1;
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => NavigateAuthenticationScreen()),
+              (Route<dynamic> route) => false, // Removes all previous routes
+            );
+          });
+        } else {
+          restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+        }
+      }
     });
   }
 

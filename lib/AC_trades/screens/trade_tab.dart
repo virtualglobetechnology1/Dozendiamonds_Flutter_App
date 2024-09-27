@@ -333,8 +333,9 @@ class _TradesTabState extends State<TradesTab> {
     required int i,
     required TradesProvider tradeState,
   }) {
-    if (_tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
-        _tradeMainProvider!.selectedTickerForSimulation ==
+    if (_tradeMainProvider!.selectedTickerForSimulation.ticker ==
+            "Select ticker" ||
+        _tradeMainProvider!.selectedTickerForSimulation.ticker ==
             tradeData.tradeTicker) {
       return InkWell(
         splashColor: Colors.transparent,

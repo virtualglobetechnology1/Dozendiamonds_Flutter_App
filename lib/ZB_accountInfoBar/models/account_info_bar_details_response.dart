@@ -158,7 +158,7 @@ class PositionValueRequiredParameters extends ApiRequestResponse {
 
   PositionValueRequiredParameters fromJson(Map<String, dynamic> json) {
     postnId = json['postn_id'];
-    postnTotalQuantity = json['postn_total_quantity'];
+    postnTotalQuantity = json['postn_total_quantity'].toString();
     postnTicker = json['postn_ticker'];
     postnTickerId = json['postn_ticker_id'];
     postnUserId = json['postn_user_id'];

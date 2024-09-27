@@ -275,7 +275,7 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     updateCheckbox = false;
   }
 
-  Future<void> calculateLadderParameter() async {
+  Future<void> calculateLadderParameter(BuildContext context) async {
     if (targetTextEditingController.text.isEmpty ||
         initialBuyQuantityTextEditingController.text.isEmpty ||
         numberOfStepsAboveTextEditingController.text.isEmpty) {
@@ -356,7 +356,7 @@ class CreateLadderEasyProvider extends ChangeNotifier {
         // show pop up
 
         showDialog(
-            context: navigatorKey.currentContext!,
+            context: context, //navigatorKey.currentContext!,
             builder: (context) {
               return alertDialog(context,
                   "Your entries are using less than 80% of your cash allocation. Consider adjusting them for optimal use.");

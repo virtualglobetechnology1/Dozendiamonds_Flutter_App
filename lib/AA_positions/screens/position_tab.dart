@@ -153,8 +153,9 @@ class _PositionsTabState extends State<PositionsTab> {
     // double? unrealizedProfit = (position.posTotalBuyQty ?? 0) *
     //         (double.tryParse(position.currentPrice ?? "0.0") ?? 0.0) +
     //     cashSpentOnStock;
-    if (_tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
-        _tradeMainProvider!.selectedTickerForSimulation ==
+    if (_tradeMainProvider!.selectedTickerForSimulation.ticker ==
+            "Select ticker" ||
+        _tradeMainProvider!.selectedTickerForSimulation.ticker ==
             position.postnTicker) {
       return InkWell(
         onTap: () {

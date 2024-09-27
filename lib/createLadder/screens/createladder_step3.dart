@@ -275,12 +275,15 @@ class _CreateLadder3State extends State<CreateLadder3> {
     return Column(
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              "Initial buy cash ",
-              style: TextStyle(fontSize: 16),
+            Container(
+              width: MediaQuery.of(context).size.width * 0.2,
+              child: Text(
+                "Initial buy cash ",
+                style: TextStyle(fontSize: 16),
+              ),
             ),
             Text(
               "=",

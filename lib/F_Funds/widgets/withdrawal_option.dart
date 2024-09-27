@@ -161,11 +161,14 @@ class _WithdrawalOptionDialogBoxState extends State<WithdrawalOptionDialogBox> {
                                         SizedBox(
                                           width: 5,
                                         ),
-                                        Text(
-                                          "This service is unavailable",
-                                          style: TextStyle(
-                                            color: Colors.yellow,
-                                            fontSize: 16,
+                                        Container(
+                                          width: MediaQuery.of(context).size.width * 0.3,
+                                          child: Text(
+                                            "This service is unavailable",
+                                            style: TextStyle(
+                                              color: Colors.yellow,
+                                              fontSize: 16,
+                                            ),
                                           ),
                                         ),
                                       ],

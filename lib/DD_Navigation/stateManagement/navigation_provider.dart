@@ -9,6 +9,7 @@ class NavigationProvider extends ChangeNotifier {
 
   set selectedIndex(int value) {
     previousSelectedIndex = selectedIndex;
+    print("Machhar $previousSelectedIndex $value");
     _selectedIndex = value;
     notifyListeners();
   }
