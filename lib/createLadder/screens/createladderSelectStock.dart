@@ -130,8 +130,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         stateProvider!.ladderCreationScreen1.removeWhere((value) {
           return (value.clpStockId == userClipID);
         });
-
-        stateProvider!.notifyListeners();
       }
     });
   }
@@ -575,6 +573,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           return Center(
             child: ElevatedButton(
               onPressed: () async {
+                await stateProvider!.getUserStockAndLadder(_stockPriceListener!,
+                    cashAllocatedChanged: true);
+
                 String ladderCreationType =
                     await SharedPreferenceManager.getLadderCreationType() ?? "";
 
