@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/createLadder/stateManagement/optimal_calculation.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -12,6 +13,7 @@ import '../utils/utility.dart';
 class CreateLadderEasyProvider extends ChangeNotifier {
   CreateLadderEasyProvider(this.navigatorKey);
 
+  late OptimalLadderCalculation optimalLadderCalculation;
   final GlobalKey<NavigatorState> navigatorKey;
 
   TextEditingController targetTextEditingController =
@@ -158,6 +160,15 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  double? _cashLeft;
+
+  double? get cashLeft => _cashLeft;
+
+  set cashLeft(double? cashLeftBunch) {
+    _cashLeft = cashLeftBunch;
+    notifyListeners();
+  }
+
   int _numberOfStepsAboveValue = 0;
 
   int get numberOfStepsAboveValue => _numberOfStepsAboveValue;
@@ -224,6 +235,15 @@ class CreateLadderEasyProvider extends ChangeNotifier {
 
   List<LadderDetails> get ladderDetailsList => _ladderDetailsList;
 
+  List<Map<String, dynamic>> _listOfValues = [];
+
+  List<Map<String, dynamic>> get listOfValues => _listOfValues;
+
+  set listOfValues(List<Map<String, dynamic>> value) {
+    _listOfValues = value;
+    notifyListeners();
+  }
+
   set ladderDetailsList(List<LadderDetails> value) {
     _ladderDetailsList = value;
     notifyListeners();
@@ -275,6 +295,75 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     updateCheckbox = false;
   }
 
+  void calculations() {
+    initialBuyQuantityValue = numberOfStepsAboveValue * buySellQuantityValue;
+
+    stepSizeValue = (targetValue - initialBuyPrice!) / numberOfStepsAboveValue;
+    numberOfStepsBelow = (initialBuyPrice! / stepSizeValue).floor();
+
+    averagePurchasePrice = initialBuyPrice! / 2;
+
+    cashNeeded =
+        numberOfStepsBelow * buySellQuantityValue * averagePurchasePrice;
+    cashLeft = priorCashAllocation - initialBuyQuantityValue * initialBuyPrice;
+    print(
+        "buySellQuantityValue: $buySellQuantityValue, initialBuyQuantityValue: $initialBuyQuantityValue, stepSizeValue: $stepSizeValue,numberOfStepsBelow: $numberOfStepsBelow,averagePurchasePrice: $averagePurchasePrice, cashNeeded: $cashNeeded, cashLeft: $cashLeft ");
+    double d = buySellQuantityValue.toDouble();
+    double p = tickerPrice.toDouble();
+    double n = numberOfStepsAboveValue.toDouble();
+    double t = targetValue;
+
+    finalCashAllocation = d * p * (n + ((p * n / (t - p)).floor()) / 2);
+
+    initialBuyCash = initialBuyQuantityValue * tickerPrice;
+  }
+
+  void calculateOptimalParameters() {
+    print("in the calculation optimal parameters $cashNeeded and $cashLeft");
+    while (true) {
+      if (cashNeeded > cashLeft!) {
+        numberOfStepsAboveValue--;
+        calculations();
+        if (cashLeft! > cashNeeded) {
+          calculations();
+          print(
+              "here is the great number of steps above $numberOfStepsAboveValue");
+          listOfValues.add({
+            "buySellQuantityValue": buySellQuantityValue,
+            "initialBuyQuantityValue": initialBuyQuantityValue,
+            "stepSizeValue": stepSizeValue,
+            "averagePurchasePrice": averagePurchasePrice,
+            "cashNeeded": cashNeeded,
+            "cashLeft": cashLeft,
+            "finalCashAllocation": finalCashAllocation,
+          });
+          break;
+        }
+      } else if (cashLeft! > cashNeeded) {
+        numberOfStepsAboveValue++;
+        calculations();
+        print(
+            "here is the 3 cashLeft $cashLeft and $cashNeeded and $numberOfStepsAboveValue");
+        if (cashNeeded > cashLeft!) {
+          numberOfStepsAboveValue--;
+          calculations();
+          print(
+              "here is the less number of steps above $numberOfStepsAboveValue");
+          listOfValues.add({
+            "buySellQuantityValue": buySellQuantityValue,
+            "initialBuyQuantityValue": initialBuyQuantityValue,
+            "stepSizeValue": stepSizeValue,
+            "averagePurchasePrice": averagePurchasePrice,
+            "cashNeeded": cashNeeded,
+            "cashLeft": cashLeft,
+            "finalCashAllocation": finalCashAllocation,
+          });
+          break;
+        }
+      }
+    }
+  }
+
   Future<void> calculateLadderParameter(BuildContext context) async {
     if (targetTextEditingController.text.isEmpty ||
         initialBuyQuantityTextEditingController.text.isEmpty ||
@@ -288,69 +377,50 @@ class CreateLadderEasyProvider extends ChangeNotifier {
       //     );
       //   });
     } else {
-      initialBuyQuantityValue =
-          int.parse(initialBuyQuantityTextEditingController.text);
+      optimalLadderCalculation = OptimalLadderCalculation(
+          initialBuyQuantityValue:
+              int.parse(initialBuyQuantityTextEditingController.text),
+          initialBuyPrice: initialBuyPrice,
+          numberOfStepsAboveValue: numberOfStepsAboveValue,
+          targetValue: targetValue,
+          priorCashAllocation: priorCashAllocation,
+          tickerPrice: tickerPrice);
+      Map<String, dynamic> listOfItems =
+          optimalLadderCalculation.calculateLadderParameter();
+      // print("we go here 0");
+      // calculations();
+      // calculateOptimalParameters();
+      // print("we go here 1");
+      // numberOfStepsAboveValue = 40;
+      // print("we go here 2");
+      // buySellQuantityValue =
+      //     (int.parse(initialBuyQuantityTextEditingController.text) /
+      //             numberOfStepsAboveValue)
+      //         .floor();
 
+      // calculations();
+      // calculateOptimalParameters();
+      // print(
+      //     "we go here 3 ${listOfValues[0]['cashNeeded']} and ${listOfValues[1]['cashNeeded']}");
+
+      buySellQuantityValue = listOfItems['buySellQuantityValue'];
+      initialBuyQuantityValue = listOfItems['initialBuyQuantityValue'];
+      stepSizeValue = listOfItems['stepSizeValue'];
+      averagePurchasePrice = listOfItems['averagePurchasePrice'];
+      cashNeeded = listOfItems['cashNeeded'];
+      cashLeft = listOfItems['cashLeft'];
+      finalCashAllocation = listOfItems['finalCashAllocation'];
+      initialBuyCash = listOfItems['initialBuyCash'];
+
+      //   buySellQuantityValue = listOfValues[1]['buySellQuantityValue'];
+      //   initialBuyQuantityValue = listOfValues[1]['initialBuyQuantityValue'];
+      //   stepSizeValue = listOfValues[1]['stepSizeValue'];
+      //   averagePurchasePrice = listOfValues[1]['averagePurchasePrice'];
+      //   cashNeeded = listOfValues[1]['cashNeeded'];
+      //   cashLeft = listOfValues[1]['cashLeft'];
+      //   finalCashAllocation = listOfValues[1]['finalCashAllocation'];
+      // }
       // initialBuyQuantityValue = buySellQuantityValue * numberOfStepsAboveValue;
-
-      buySellQuantityValue =
-          (initialBuyQuantityValue / numberOfStepsAboveValue).floor(); //  D
-
-      // shadaab start
-
-      initialBuyQuantityValue = numberOfStepsAboveValue * buySellQuantityValue;
-
-      // shadaab end
-      print(initialBuyQuantityValue);
-      print(numberOfStepsAboveValue);
-      print(" buySellQuantityValue = $buySellQuantityValue");
-
-      stepSizeValue =
-          (targetValue - initialBuyPrice!) / numberOfStepsAboveValue;
-      print(targetValue);
-      print(initialBuyPrice);
-      print(numberOfStepsAboveValue);
-      print(" stepSizeValue = $stepSizeValue");
-
-      numberOfStepsBelow = (initialBuyPrice! / stepSizeValue).floor();
-      print(initialBuyPrice);
-      print(stepSizeValue);
-      print(" numberOfStepsBelow = $numberOfStepsBelow");
-
-      averagePurchasePrice = initialBuyPrice! / 2;
-      print(initialBuyPrice);
-      print(" averagePurchasePrice = $averagePurchasePrice");
-
-      cashNeeded =
-          numberOfStepsBelow * buySellQuantityValue * averagePurchasePrice;
-      print(numberOfStepsBelow);
-      print(buySellQuantityValue);
-      print(averagePurchasePrice);
-      print(" cashNeeded = $cashNeeded");
-
-      // finalCashAllocation = (initialBuyQuantityValue * initialBuyPrice!) + cashNeeded;
-      // print(initialBuyQuantityValue);
-      // print(initialBuyPrice);
-      // print(cashNeeded);
-      // print(" finalCashAllocation = $finalCashAllocation");c
-
-      double D = buySellQuantityValue.toDouble();
-      double P = tickerPrice!.toDouble();
-      double N = numberOfStepsAboveValue.toDouble();
-      double T = targetValue;
-
-      finalCashAllocation = D * P * (N + ((P * N / (T - P)).floor()) / 2);
-      // finalCashAllocation = D*P*((N+(P*N/(T-P))/2).floor());
-
-      initialBuyCash = initialBuyQuantityValue * tickerPrice!;
-
-      print("below is value");
-      print(D);
-      print(P);
-      print(N);
-      print(T);
-      print(finalCashAllocation);
-      print((priorCashAllocation! * 0.8));
 
       if (finalCashAllocation < (priorCashAllocation! * 0.8)) {
         // show pop up

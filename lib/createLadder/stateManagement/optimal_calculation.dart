@@ -1,0 +1,150 @@
+class OptimalLadderCalculation {
+  late double buySellQuantityValue;
+  int? initialBuyQuantityValue;
+  double? initialBuyPrice;
+  late double stepSizeValue;
+  int numberOfStepsAboveValue;
+  double targetValue;
+  late double
+      averagePurchasePrice; // Mark as 'late' since it will be initialized later
+  late double cashNeeded;
+  double? cashLeft;
+  double? priorCashAllocation;
+  late double finalCashAllocation;
+  double tickerPrice;
+  late double initialBuyCash;
+  late int numberOfStepsBelow;
+  List<Map<String, dynamic>> listOfValues = [];
+
+  // Constructor
+  OptimalLadderCalculation({
+    required this.initialBuyQuantityValue,
+    required this.initialBuyPrice,
+    required this.numberOfStepsAboveValue,
+    required this.targetValue,
+    required this.priorCashAllocation,
+    required this.tickerPrice,
+  });
+
+  // Calculation function
+  void calculations() {
+    initialBuyQuantityValue =
+        (numberOfStepsAboveValue * buySellQuantityValue).floor();
+
+    stepSizeValue = (targetValue - initialBuyPrice!) / numberOfStepsAboveValue;
+    numberOfStepsBelow = (initialBuyPrice! / stepSizeValue).floor();
+
+    averagePurchasePrice = initialBuyPrice! / 2;
+
+    cashNeeded =
+        numberOfStepsBelow * buySellQuantityValue * averagePurchasePrice;
+    cashLeft =
+        priorCashAllocation! - initialBuyQuantityValue! * initialBuyPrice!;
+
+    print(
+        "buySellQuantityValue: $buySellQuantityValue, initialBuyQuantityValue: $initialBuyQuantityValue, stepSizeValue: $stepSizeValue, numberOfStepsBelow: $numberOfStepsBelow, averagePurchasePrice: $averagePurchasePrice, cashNeeded: $cashNeeded, cashLeft: $cashLeft ");
+
+    double d = buySellQuantityValue;
+    double p = tickerPrice;
+    double n = numberOfStepsAboveValue.toDouble();
+    double t = targetValue;
+
+    finalCashAllocation = d * p * (n + ((p * n / (t - p)).floor()) / 2);
+
+    initialBuyCash = initialBuyQuantityValue! * tickerPrice;
+  }
+
+  // Calculate optimal parameters function
+  void calculateOptimalParameters() {
+    print("in the calculation optimal parameters $cashNeeded and $cashLeft");
+    while (true) {
+      if (cashNeeded > cashLeft!) {
+        numberOfStepsAboveValue--;
+        calculations();
+        if (cashLeft! > cashNeeded) {
+          calculations();
+          print(
+              "here is the great number of steps above $numberOfStepsAboveValue");
+          _addCurrentValuesToList();
+          break;
+        }
+      } else if (cashLeft! > cashNeeded) {
+        numberOfStepsAboveValue++;
+        calculations();
+        print(
+            "here is the 3 cashLeft $cashLeft and $cashNeeded and $numberOfStepsAboveValue");
+        if (cashNeeded > cashLeft!) {
+          numberOfStepsAboveValue--;
+          calculations();
+          print(
+              "here is the less number of steps above $numberOfStepsAboveValue");
+          _addCurrentValuesToList();
+          break;
+        }
+      }
+    }
+  }
+
+  // Add the current values to the listOfValues
+  void _addCurrentValuesToList() {
+    listOfValues.add({
+      "buySellQuantityValue": buySellQuantityValue,
+      "initialBuyQuantityValue": initialBuyQuantityValue,
+      "stepSizeValue": stepSizeValue,
+      "averagePurchasePrice": averagePurchasePrice,
+      "cashNeeded": cashNeeded,
+      "cashLeft": cashLeft,
+      "finalCashAllocation": finalCashAllocation,
+      "initialBuyCash": initialBuyCash
+    });
+  }
+
+  // Calculate Ladder Parameter function
+  Map<String, dynamic> calculateLadderParameter() {
+    buySellQuantityValue =
+        ((initialBuyQuantityValue ?? 0.0) / numberOfStepsAboveValue)
+            .ceil()
+            .toDouble();
+    calculations();
+    calculateOptimalParameters();
+
+    numberOfStepsAboveValue = 40;
+    buySellQuantityValue =
+        ((initialBuyQuantityValue ?? 0.0) / numberOfStepsAboveValue)
+            .floor()
+            .toDouble();
+    calculations();
+    calculateOptimalParameters();
+
+    // Compare and assign the best results
+    if (listOfValues[0]['finalCashAllocation'] >
+        listOfValues[1]['finalCashAllocation']) {
+      return _assignValuesFromList(0);
+    } else {
+      return _assignValuesFromList(1);
+    }
+  }
+
+  // Helper method to assign values from the list
+  Map<String, dynamic> _assignValuesFromList(int index) {
+    buySellQuantityValue = listOfValues[index]['buySellQuantityValue'];
+    initialBuyQuantityValue = listOfValues[index]['initialBuyQuantityValue'];
+    stepSizeValue = listOfValues[index]['stepSizeValue'];
+    averagePurchasePrice = listOfValues[index]['averagePurchasePrice'];
+    cashNeeded = listOfValues[index]['cashNeeded'];
+    cashLeft = listOfValues[index]['cashLeft'];
+    finalCashAllocation = listOfValues[index]['finalCashAllocation'];
+    initialBuyCash = listOfValues[index]['initialBuyCash'];
+
+    return {
+      'buySellQuantityValue': buySellQuantityValue,
+      'initialBuyQuantityValue': initialBuyQuantityValue,
+      'stepSizeValue': stepSizeValue,
+      'averagePurchasePrice': averagePurchasePrice,
+      'cashNeeded': cashNeeded,
+      'cashLeft': cashLeft,
+      'finalCashAllocation': finalCashAllocation,
+      'initialBuyCash': initialBuyCash
+    };
+  }
+}

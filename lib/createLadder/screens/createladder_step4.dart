@@ -198,7 +198,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                     ),
                   ],
                 ),
-                ceilOrFloorBuySellQtyUi(value)
+                // ceilOrFloorBuySellQtyUi(value)
               ],
             ),
             SizedBox(
@@ -784,7 +784,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                               ),
                                               cashLeft(
                                                   currencyConstantsProvider),
-                                              limitCashNeededCheckBox(value),
+                                              // limitCashNeededCheckBox(value),
                                               actualCashAllocatedUi(
                                                   currencyConstantsProvider),
                                             ],
