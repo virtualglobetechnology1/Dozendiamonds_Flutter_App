@@ -1,9 +1,8 @@
+import 'package:dozen_diamond/create_ladder_easy/widgets/my_text_field.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:dozen_diamond/ladder_add_or_withdraw_cash/ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:test_flutter/ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
-
-import '../../create_ladder_easy/widgets/my_text_field.dart';
-import '../../global/constants/currency_constants.dart';
 
 class LadderAddOrWithdrawCashScreen extends StatelessWidget {
   LadderAddOrWithdrawCashScreen({super.key});
@@ -13,8 +12,10 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ladderAddOrWithdrawCashProvider = Provider.of<LadderAddOrWithdrawCashProvider>(context, listen: true);
-    currencyConstantsProvider = Provider.of<CurrencyConstants>(context, listen: true);
+    ladderAddOrWithdrawCashProvider =
+        Provider.of<LadderAddOrWithdrawCashProvider>(context, listen: true);
+    currencyConstantsProvider =
+        Provider.of<CurrencyConstants>(context, listen: true);
     return SafeArea(
       child: Scaffold(
         body: SingleChildScrollView(
@@ -27,90 +28,66 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                 const SizedBox(
                   height: 10,
                 ),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Text(
-                        'Add Cash to Ladder',
-                      style: TextStyle(
-                        fontSize: 20
-                      ),
+                      'Add Cash to Ladder',
+                      style: TextStyle(fontSize: 20),
                     ),
                   ],
                 ),
-
                 const SizedBox(
                   height: 15,
                 ),
-
                 Text(
                   'Target : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.target}',
                 ),
-
                 const SizedBox(
                   height: 5,
                 ),
-
                 Text(
                   'Cash Already Allocated : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.cashAlreadyAllocated}',
                 ),
-
                 const SizedBox(
                   height: 5,
                 ),
-
                 Text(
                   'Step Size : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.stepSize}',
                 ),
-
                 const SizedBox(
                   height: 5,
                 ),
-
                 Text(
                   'Order Size : ${ladderAddOrWithdrawCashProvider.orderSize}',
                 ),
-
                 const SizedBox(
                   height: 5,
                 ),
-
                 Text(
                   'Current Price : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.currentPrice}',
                 ),
-
                 const SizedBox(
                   height: 5,
                 ),
-
                 Text(
                   'Current Stock Owned : ${ladderAddOrWithdrawCashProvider.currentStockOwn}',
                 ),
-
                 const SizedBox(
                   height: 5,
                 ),
-
                 Text(
                   'Cash Needed : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.cashNeeded}',
                 ),
-
                 const SizedBox(
                   height: 15,
                 ),
-
                 buildLadderAddOrWithdrawCashFiled(context),
-
                 SizedBox(
                   height: 30,
                 ),
-
                 buildAcceptChangeButton(context),
-
                 buildBottomLabelSection(context),
-
-
               ],
             ),
           ),
@@ -122,24 +99,22 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
   buildLadderAddOrWithdrawCashFiled(BuildContext context) {
     return Row(
       children: [
-
         const Expanded(
           flex: 1,
           child: Center(
             child: Text(
               "Add Cash",
-
             ),
           ),
         ),
-
         Expanded(
           flex: 3,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyTextField(
-                controller: ladderAddOrWithdrawCashProvider.addOrWithdrawCashTextController,
+                controller: ladderAddOrWithdrawCashProvider
+                    .addOrWithdrawCashTextController,
                 borderRadius: 5,
                 currencyFormat: true,
                 isFilled: true,
@@ -151,9 +126,7 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                 // textInputFormatters: [
                 //   CurrencyInputFormatter(), // Apply the custom currency formatter
                 // ],
-                onChanged: (value) {
-
-                },
+                onChanged: (value) {},
                 borderColor: Colors.white,
                 labelText: "Enter Price",
                 hintText: "Enter Price",
@@ -164,34 +137,29 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                 hintTextStyle: const TextStyle(
                     fontSize: 16,
                     color: Colors.grey,
-                    fontWeight: FontWeight.w500
-                ),
+                    fontWeight: FontWeight.w500),
                 focusedBorderColor: Colors.white,
                 isPasswordField: false,
 
                 isEnabled: true,
                 // showLeadingWidget: true,
-                textStyle: const TextStyle(
-                    fontSize: 16,
-                    color: Colors.white
-                ),
+                textStyle: const TextStyle(fontSize: 16, color: Colors.white),
                 keyboardType: TextInputType.number,
 
                 validator: (value) {
                   print("inside of validator");
-                  if (value!.isNotEmpty && value != "") {
-
-                  }
+                  if (value!.isNotEmpty && value != "") {}
                   return null;
                 },
               ),
-
-              (ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError == "")?Container():Text(
-                ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError,
-                style: const TextStyle(
-                    color: Colors.red
-                ),
-              )
+              (ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
+                      "")
+                  ? Container()
+                  : Text(
+                      ladderAddOrWithdrawCashProvider
+                          .adderAddOrWithdrawCashError,
+                      style: const TextStyle(color: Colors.red),
+                    )
             ],
           ),
         ),
@@ -204,7 +172,6 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         ElevatedButton(
-
           style: OutlinedButton.styleFrom(
             backgroundColor: const Color(0xFF0099CC),
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
@@ -215,14 +182,10 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
               color: Color(0xFF0099CC),
             ),
           ),
-          onPressed: () {
-
-          },
-          child: const Text(
-              'Accept Changes',
+          onPressed: () {},
+          child: const Text('Accept Changes',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white)
-          ),
+              style: TextStyle(color: Colors.white)),
         ),
       ],
     );
@@ -232,34 +195,28 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-
         const SizedBox(
           height: 10,
         ),
-
         Row(
           children: [
             const Expanded(
               flex: 1,
               child: Text(
                 "New Stock to Buy",
-
               ),
             ),
-
             Expanded(
               flex: 1,
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
                   "0.0",
-
                 ),
               ),
             ),
           ],
         ),
-
         const SizedBox(
           height: 10,
         ),
@@ -269,23 +226,19 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
               flex: 1,
               child: Text(
                 "New Cash Needed",
-
               ),
             ),
-
             Expanded(
               flex: 1,
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
                   "0.0",
-
                 ),
               ),
             ),
           ],
         ),
-
         const SizedBox(
           height: 10,
         ),
@@ -296,23 +249,19 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
               child: Text(
                 // "Total Cost Allocated",
                 "New Extra Cash generated per trade",
-
               ),
             ),
-
             Expanded(
               flex: 1,
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
                   "0.0",
-
                 ),
               ),
             ),
           ],
         ),
-
         const SizedBox(
           height: 10,
         ),
@@ -322,23 +271,19 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
               flex: 1,
               child: Text(
                 "New Order Size",
-
               ),
             ),
-
             Expanded(
               flex: 1,
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
                   "-",
-
                 ),
               ),
             ),
           ],
         ),
-
         const SizedBox(
           height: 25,
         ),

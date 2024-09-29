@@ -28,7 +28,7 @@ class SearchRestApiService {
   CurrencyConstants currencyConstants = CurrencyConstants();
 
   AppModule appModule = AppModule();
-  static const baseUrl1_v2 = ApiConstant.baseUrl_v2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -45,7 +45,7 @@ class SearchRestApiService {
 
       var userId = await _getUserID;
       var url = Uri.parse(
-          "$baseUrl1_v2$userId${SearchRestApiRoutes.addStockToSelectedStockList}");
+          "$baseUrl_v2$userId${SearchRestApiRoutes.addStockToSelectedStockList}");
       var payload = json.encode({
         "tickerId": addStocksToSelectedStockListRequest.tickerId,
       });
@@ -92,7 +92,7 @@ class SearchRestApiService {
 
     final userId = await _getUserID;
     var url = Uri.parse(
-        "$baseUrl1_v2$userId${SearchRestApiRoutes.getSelectedStockList}");
+        "$baseUrl_v2$userId${SearchRestApiRoutes.getSelectedStockList}");
     var response = await http.get(
       url,
       headers: {
@@ -124,7 +124,7 @@ class SearchRestApiService {
 
       var userId = await _getUserID;
       var url = Uri.parse(
-          "$baseUrl1_v2$userId${SearchRestApiRoutes.deleteStockFromSelectedStockList}");
+          "$baseUrl_v2$userId${SearchRestApiRoutes.deleteStockFromSelectedStockList}");
       var payload = json.encode({
         // "reg_id": deleteUserStocksDraftRequest.regId,
         "tickerId": deleteUserStocksDraftRequest.ticker,

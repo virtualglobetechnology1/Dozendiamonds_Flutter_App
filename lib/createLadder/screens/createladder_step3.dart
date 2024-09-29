@@ -512,6 +512,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                 _stateProvider!.initialBuyQtyWarning.length == 0) {
               _isBtnClicked = true;
               _stateProvider!.updateInitialBuyQuantityEvenly();
+              _stateProvider!.calculateOptimalParameters();
               // _stateProvider!.updateLimitCashNeeded(false);
               // _stateProvider!.updateCeilingBuySellQtyBool = true;
               _navigationProvider.selectedIndex = 7;

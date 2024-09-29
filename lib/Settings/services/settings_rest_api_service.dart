@@ -76,7 +76,7 @@ class SettingRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl/$userId/settings/get-trading-mode-status");
+      var url = Uri.parse("$baseUrl$userId/settings/get-trading-mode-status");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
@@ -98,7 +98,7 @@ class SettingRestApiService {
       var accessToken = await _generateToken;
 
       var userId = await _getUserID;
-      var url = Uri.parse("$baseUrl/$userId/settings/switch-trading-mode");
+      var url = Uri.parse("$baseUrl$userId/settings/switch-trading-mode");
       var payload = json.encode(switchingTradingModeRequest.toJson());
       var response = await http.put(body: payload, url, headers: {
         'Content-Type': 'application/json',
