@@ -18,7 +18,7 @@ import 'package:http/http.dart' as http;
 class RestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
-  static const baseUrl_v1 = ApiConstant.baseUrl_v2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -35,18 +35,17 @@ class RestApiService {
   Future<LadderCreationTickerResponse> fetchLadderCreationTickers() async {
     print("insdie fetchLadderCreationTickers");
     try {
-
       var accessToken = await _generateToken;
 
       var userId = await getUserID();
 
-      var url = Uri.parse("$baseUrl_v1$userId/ladder-creation-ticker/fetch");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder-creation-ticker/fetch");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
       var result =
-      LadderCreationTickerResponse().fromJson(jsonDecode(response.body));
+          LadderCreationTickerResponse().fromJson(jsonDecode(response.body));
 
       print("befor for ");
       print(accessToken);
@@ -61,7 +60,9 @@ class RestApiService {
 
         tickerData?[i].ssCashAllocated =
             ((double.tryParse(result.data?.accountCashForNewLadders ?? "0.0") ??
-                0.0) / (tickerData.length)).toStringAsFixed(2);
+                        0.0) /
+                    (tickerData.length))
+                .toStringAsFixed(2);
 
         print(tickerData?[i].ssCashAllocated);
       }
@@ -94,7 +95,7 @@ class RestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl_v1$userId/ladder/create");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/create");
       var payload = json.encode(createLadderRequest.toJson());
       var response = await http.post(
         url,
@@ -115,7 +116,4 @@ class RestApiService {
       print("error in the createLadder rest api $e");
     }
   }
-
-
-
 }

@@ -28,7 +28,7 @@ import '../models/ladder_details_response.dart';
 class RestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
-  static const baseUrl_v1 = ApiConstant.baseUrl_v2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -206,7 +206,7 @@ class RestApiService {
 
       var userId = await getUserID();
 
-      var url = Uri.parse("$baseUrl_v1$userId/ladder-creation-ticker/fetch");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder-creation-ticker/fetch");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,

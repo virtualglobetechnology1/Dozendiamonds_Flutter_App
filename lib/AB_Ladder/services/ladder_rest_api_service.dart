@@ -26,7 +26,7 @@ import '../models/user_ladder_download_csv_response.dart';
 class LadderRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
-  static const baseUrl_v1 = ApiConstant.baseUrl_v2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -85,7 +85,7 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl_v1$userId/ladder/create");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/create");
       var payload = json.encode(createLadderRequest.toJson());
       var response = await http.post(
         url,
@@ -137,7 +137,7 @@ class LadderRestApiService {
 
       final userId = await _getUserID;
       var url =
-          Uri.parse("$baseUrl_v1$userId/ladder-implementation/update-status");
+          Uri.parse("$baseUrl_v2$userId/ladder-implementation/update-status");
       var payload = json.encode(toggleLadderActivationStatusRequest.toJson());
       var response = await http.patch(url, body: payload, headers: {
         "Content-Type": "application/json",
@@ -160,7 +160,7 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl_v1$userId/ladder-implementation/fetch");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder-implementation/fetch");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
