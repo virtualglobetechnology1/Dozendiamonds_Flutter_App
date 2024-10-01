@@ -284,9 +284,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               ),
               Expanded(
                 child: IconButton(
-                  onPressed: () async {
-                    await _deleteUserStockFromCreationStockList(
-                        stockLadderProvData.clpStockId);
+                  onPressed: () {
+                    stateProvider!.removeSingleStockAndLadders(stockListIndex);
                   },
                   icon: Icon(
                     Icons.remove_circle_outline,
@@ -345,6 +344,12 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       sum += parsedValue;
                       stateProvider?.updateSumOfAssignedCashForLadder = sum;
                       print("Parsed value: $parsedValue");
+                      if (sum >
+                          (stateProvider!.accountUnallocatedCash ?? 0.0)) {
+                        stateProvider!.insufficientCashAllocated = true;
+                      } else {
+                        stateProvider!.insufficientCashAllocated = false;
+                      }
                     }
 
                     // Check if the sum exceeds the limit
@@ -353,6 +358,17 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       stateProvider!.isLimitExceeding = true;
                     } else {
                       stateProvider!.isLimitExceeding = false;
+                    }
+                  },
+                  onFieldSubmitted: (value) {
+                    if (!value.contains('.')) {
+                      // Add .00 if the number doesn't have decimal points
+                      stateProvider?.cashAllocatedControllerList[stockListIndex]
+                          .text = value + ".00";
+                    } else if (RegExp(r'^\d+(\.\d{1})$').hasMatch(value)) {
+                      // Add one zero if the number has only one decimal digit
+                      stateProvider?.cashAllocatedControllerList[stockListIndex]
+                          .text = value + "0";
                     }
                   },
                 ),
@@ -563,6 +579,80 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     );
   }
 
+  Widget warningMessageDialog(String msg, BuildContext context) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                10,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Warning",
+                  style: const TextStyle(
+                    fontSize: 18,
+                    color: Colors.yellow,
+                  ),
+                ),
+                SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 30,
+                      width: 50,
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text(
+                          "Ok",
+                          style: TextStyle(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget selectLadderParameterBtn() {
     return Container(
       height: MediaQuery.of(context).size.height * 0.1,
@@ -574,42 +664,58 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           return Center(
             child: ElevatedButton(
               onPressed: () async {
-                await stateProvider!.getUserStockAndLadder(_stockPriceListener!,
-                    cashAllocatedChanged: true);
-
-                String ladderCreationType =
-                    await SharedPreferenceManager.getLadderCreationType() ?? "";
-
-                if (ladderCreationType == 'beginner') {
-                  createLadderEasyProvider.ladderDetailsList.clear();
-
-                  for (int i = 0; i < value.ladderCreationScreen1.length; i++) {
-                    createLadderEasyProvider.ladderDetailsList
-                        .add(LadderDetails(
-                      ladTickerId: value.ladderCreationScreen1[i].clpTickerId,
-                      ladTicker: value.ladderCreationScreen1[i].clpTicker,
-                      ladInitialBuyPrice: value.ladderCreationScreen1[i]
-                          .clpInitialPurchasePrice!.text,
-                      ladCashAllocated:
-                          value.cashAllocatedControllerList[i].text,
-                    ));
-                  }
-
-                  _navigationProvider.previousSelectedIndex =
-                      _navigationProvider.selectedIndex;
-                  _navigationProvider.selectedIndex = 8;
-                } else if (ladderCreationType == 'custom') {
+                if (stateProvider!.insufficientCashAllocated) {
                   showDialog(
                     context: context,
+                    barrierDismissible: false,
                     builder: (context) {
-                      return showLadderCreationOptionDialog(
-                          "Select Ladder creation option", context, value);
+                      return warningMessageDialog(
+                          "You have allocated more cash than available. Please adjust the allocation to fit within your available cash",
+                          context);
                     },
                   );
                 } else {
-                  _navigationProvider.previousSelectedIndex =
-                      _navigationProvider.selectedIndex;
-                  _navigationProvider.selectedIndex = 5;
+                  print("help is here ${value.ladderCreationScreen1.length}");
+                  await stateProvider!.changeCashAllocated();
+
+                  String ladderCreationType =
+                      await SharedPreferenceManager.getLadderCreationType() ??
+                          "";
+
+                  if (ladderCreationType == 'beginner') {
+                    createLadderEasyProvider.ladderDetailsList.clear();
+
+                    for (int i = 0;
+                        i < value.ladderCreationScreen1.length;
+                        i++) {
+                      createLadderEasyProvider.ladderDetailsList
+                          .add(LadderDetails(
+                        ladTickerId: value.ladderCreationScreen1[i].clpTickerId,
+                        ladTicker: value.ladderCreationScreen1[i].clpTicker,
+                        ladInitialBuyPrice: value.ladderCreationScreen1[i]
+                            .clpInitialPurchasePrice!.text,
+                        ladCashAllocated:
+                            value.cashAllocatedControllerList[i].text,
+                      ));
+                    }
+
+                    _navigationProvider.previousSelectedIndex =
+                        _navigationProvider.selectedIndex;
+                    _navigationProvider.selectedIndex = 8;
+                  } else if (ladderCreationType == 'custom') {
+                    showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (context) {
+                        return showLadderCreationOptionDialog(
+                            "Select Ladder creation option", context, value);
+                      },
+                    );
+                  } else {
+                    _navigationProvider.previousSelectedIndex =
+                        _navigationProvider.selectedIndex;
+                    _navigationProvider.selectedIndex = 5;
+                  }
                 }
               },
               child: Text(
@@ -719,6 +825,22 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     );
   }
 
+  Widget insufficientCashAllocatedUi() {
+    return Column(
+      children: [
+        Container(
+          child: Text(
+            "You have assigned more cash than can you have",
+            style: TextStyle(color: Colors.yellow),
+          ),
+        ),
+        SizedBox(
+          height: 5,
+        ),
+      ],
+    );
+  }
+
   Widget unAssignedCashUi() {
     return Padding(
       padding: EdgeInsets.only(left: 15, right: 15),
@@ -824,6 +946,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       //             .shrink(); // Use SizedBox.shrink() instead of an empty Container
                       //   },
                       // ),
+                      stateProvider!.insufficientCashAllocated
+                          ? insufficientCashAllocatedUi()
+                          : SizedBox(),
                       unAssignedCashUi(),
                       Expanded(child: selectLadderParameterBtn())
                     ],
