@@ -20,11 +20,9 @@ class LadderCashHandler {
       for (int j = 0; j < res.data![i].ladderData!.length; j++) {
         print("StockName ${res.data![i].stockName}");
         LadderData ladderData = res.data![i].ladderData![j];
-        double currenPrice =
-            (double.tryParse(res.data![i].currentPrice ?? "0.0") ?? 0.0);
+        double currenPrice = res.data![i].currentPrice;
 
-        double targetPrice =
-            (double.tryParse(ladderData.ladTargetPrice ?? "0.0") ?? 0.0);
+        double targetPrice = ladderData.ladTargetPrice;
 
         stocksToBeBought = (newCashAllocated / currenPrice) *
             (1 - (currenPrice / (2 * targetPrice - currenPrice)));

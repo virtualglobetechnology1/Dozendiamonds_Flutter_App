@@ -627,10 +627,10 @@ class _CreateLadder4State extends State<CreateLadder4> {
               builder: (context) {
                 _isBtnClicked = false;
                 return ReviewLadderDialog(
-                  stockName:
-                      _stateProvider!.ladderCreationParametersScreen1.clpTicker,
+                  stockName: _stateProvider!
+                      .ladderCreationParametersScreen1.clpTicker!,
                   tickerId: _stateProvider!
-                      .ladderCreationParametersScreen1.clpTickerId,
+                      .ladderCreationParametersScreen1.clpTickerId!,
                   initialyProvidedTargetPrice:
                       _stateProvider?.targetPrice ?? 0.0,
                   initialPurchasePrice:

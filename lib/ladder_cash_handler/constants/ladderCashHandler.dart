@@ -10,8 +10,7 @@ class LadderCashHandler {
             GetLadderResponse();
     for (int i = 0; i < res.data!.length; i++) {
       for (int j = 0; j < res.data![i].ladderData!.length; j++) {
-        double currentPrice =
-            double.tryParse(res.data![i].currentPrice ?? "0.0") ?? 0.0;
+        double currentPrice = res.data![i].currentPrice;
         LadderData ladderData = res.data![i].ladderData![j];
 // numberOfStepsAboveCurrentPrice = ladderData.ladTargetPrice - ladder
       }

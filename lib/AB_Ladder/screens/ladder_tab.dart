@@ -455,7 +455,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${amountToInrFormat(context, double.tryParse(ladderData.ladMinimumPrice))}/${amountToInrFormat(context, double.tryParse(ladderData.ladInitialBuyPrice))}/${amountToInrFormat(context, double.tryParse(ladderData.ladTargetPrice))}",
+                        "${amountToInrFormat(context, ladderData.ladMinimumPrice)}/${amountToInrFormat(context, ladderData.ladInitialBuyPrice)}/${amountToInrFormat(context, ladderData.ladTargetPrice)}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -483,7 +483,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${amountToInrFormat(context, double.parse(ladderData.ladCashGain ?? "0.0"))}/${amountToInrFormat(context, double.parse(ladderData.ladCashNeeded))}",
+                        "${amountToInrFormat(context, ladderData.ladCashGain)}/${amountToInrFormat(context, ladderData.ladCashNeeded)}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -512,7 +512,7 @@ class _LadderTabState extends State<LadderTab> {
                       ),
                       Text(
                         // "${amountToInrFormat(context,ladderData.ladCashAllocated)}/${amountToInrFormat(context,ladderData.ladMaxPurchaseCashGain + double.parse(ladderData.ladCashGain ?? "0.0") - cashNeeded)}",
-                        "${amountToInrFormat(context, double.tryParse(ladderData.ladCashAllocated))}/${amountToInrFormat(context, double.tryParse(ladderData.ladExtraCashGenerated))}",
+                        "${amountToInrFormat(context, ladderData.ladCashAllocated)}/${amountToInrFormat(context, ladderData.ladExtraCashGenerated)}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -540,7 +540,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${amountToInrFormat(context, double.tryParse(ladderData.ladCashLeft))}",
+                        "${amountToInrFormat(context, ladderData.ladCashLeft)}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -595,7 +595,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${(((double.tryParse(ladderData.ladTargetPrice) ?? 0.0) - (double.tryParse(ladderData.ladInitialBuyPrice) ?? 0.0)) / ladderData.ladNumOfStepsAbove).toStringAsFixed(2)}",
+                        "${amountToInrFormat(context, ladderData.ladStepSize)}",
                         style: TextStyle(
                           fontSize: 16,
                           color:
@@ -752,7 +752,7 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   SizedBox(width: 5),
                   Text(
-                    "${amountToInrFormat(context, double.tryParse(stockLadderData.currentPrice ?? "0.0"))}",
+                    "${amountToInrFormat(context, stockLadderData.currentPrice)}",
                     style: TextStyle(
                         fontSize: 16,
                         color:
