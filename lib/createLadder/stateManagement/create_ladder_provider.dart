@@ -48,6 +48,7 @@ class CreateLadderProvider extends ChangeNotifier {
   bool _ceilBuySellQty = true;
   bool _limitCashNeeded = false;
   bool _isLimitExceeding = false;
+  bool _insufficientCashAllocated = false;
 
   double? _accountCashForNewLadders;
   double? _accountUnallocatedCash;
@@ -89,6 +90,7 @@ class CreateLadderProvider extends ChangeNotifier {
   int get finalDefaultBuySellQty => _finalDefaultBuySellQty;
   bool get ceilBuySellQty => _ceilBuySellQty;
   bool get limitCashNeeded => _limitCashNeeded;
+  bool get insufficientCashAllocated => _insufficientCashAllocated;
 
   double? get sumOfAssignedCashForLadder => _sumOfAssignedCashForLadder;
 
@@ -321,6 +323,11 @@ class CreateLadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  set insufficientCashAllocated(bool value) {
+    _insufficientCashAllocated = value;
+    notifyListeners();
+  }
+
   void updateTargetPrice(
       String stringTargetPrice, String stringAfterDecimal, int cursorOffset) {
     double? parsedTargetPrice = double.tryParse(stringTargetPrice);
@@ -496,6 +503,10 @@ class CreateLadderProvider extends ChangeNotifier {
     print("hello 2");
     Map<String, dynamic> listOfItems =
         optimalLadderCalculation!.calculateLadderParameter();
+    _ladderCreationScreen3[index].numberOfStepsAbove!.text =
+        intToUnits(listOfItems['numberOfStepsAbove']);
+    _ladderCreationScreen3[index].numberOfStepsBelow =
+        listOfItems['numberOfStepsBelow'];
     _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text =
         intToUnits(listOfItems['buySellQuantityValue']);
     print("hello 4");
@@ -520,9 +531,11 @@ class CreateLadderProvider extends ChangeNotifier {
     }
     // LadderCreationScreenBundle item = _stockLadderParameters.removeAt(oldIndex);
     // _stockLadderParameters.insert(newIndex, item);
-
+    print("newIndex $newIndex and oldIndex $oldIndex");
     LadderCreationScreen1 item1 = _ladderCreationScreen1.removeAt(oldIndex);
+    print("newIndex ${item1.clpTicker}");
     _ladderCreationScreen1.insert(newIndex, item1);
+    print("newIndex ladderCreation1 ${_ladderCreationScreen1[0].clpTicker}");
 
     LadderCreationScreen2 item2 = _ladderCreationScreen2.removeAt(oldIndex);
     _ladderCreationScreen2.insert(newIndex, item2);
@@ -983,13 +996,20 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   void removeSingleStockAndLadders(int index) {
-    if (_index >= 0) {
-      _index = -1;
-    }
-    _stockLadderParameters.removeAt(index);
     _ladderCreationScreen1.removeAt(index);
     _ladderCreationScreen2.removeAt(index);
     _ladderCreationScreen3.removeAt(index);
+    _cashAllocatedControllerList.removeAt(index);
+    double sum = 0;
+    for (int i = 0; i < cashAllocatedControllerList.length; i++) {
+      String textValue = cashAllocatedControllerList[i].text ?? "0.0";
+
+      double parsedValue =
+          double.tryParse(textValue.replaceAll(",", "")) ?? 0.0;
+
+      sum += parsedValue;
+      updateSumOfAssignedCashForLadder = sum;
+    }
     notifyListeners();
   }
 
@@ -1034,6 +1054,13 @@ class CreateLadderProvider extends ChangeNotifier {
 
   void stopListenLtpOfStocks() {
     socket.off('tick', tickListener!);
+  }
+
+  Future<void> changeCashAllocated() async {
+    for (int i = 0; i < _cashAllocatedControllerList.length; i++) {
+      _ladderCreationScreen2[i].clpCashAllocated!.text =
+          (_cashAllocatedControllerList[i].text);
+    }
   }
 
   Future<bool> getUserStockAndLadder(StockPriceListener stockPriceListener,
