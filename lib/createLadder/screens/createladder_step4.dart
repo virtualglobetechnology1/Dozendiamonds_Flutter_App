@@ -289,7 +289,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              "Def. Buy/Sell Qty ",
+              "Order Size",
               style: TextStyle(fontSize: 16),
             ),
             Text(
@@ -386,7 +386,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   style: TextStyle(fontSize: 16),
                 ),
                 Text(
-                  "Def. buy/Sell Qty * Nb ",
+                  "Order Size * Nb ",
                   style: TextStyle(fontSize: 16),
                 ),
                 Text(
