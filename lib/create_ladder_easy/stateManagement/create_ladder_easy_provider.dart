@@ -616,20 +616,6 @@ class CreateLadderEasyProvider extends ChangeNotifier {
 
   Future<void> createLadderRequest(BuildContext context) async {
     try {
-      // Log the parameters
-      print("Ticker ID: ${int.parse(tickerId)}");
-      print("Default Buy/Sell Quantity: $buySellQuantityValue");
-      print("Initial Buy Quantity: $initialBuyQuantityValue");
-      print("Initial Buy Price: $tickerPrice");
-      print("Minimum Price: 0");
-      print(
-          "Target Price: ${double.tryParse((targetTextEditingController.text).replaceAll(',', ''))}");
-      print("Cash Allocated: $finalCashAllocation");
-      print("Cash Needed: $cashNeeded");
-      print("Number of Steps Above: $numberOfStepsAboveValue");
-      print("Number of Steps Below: $numberOfStepsBelow");
-      print("Step Size: $stepSizeValue");
-
       CreateLadderResponse? res = await RestApiService().createLadder(
         CreateLadderRequest(
           ladTickerId: int.parse(tickerId),
