@@ -88,6 +88,8 @@ class OptimalLadderCalculation {
   // Add the current values to the listOfValues
   void _addCurrentValuesToList() {
     listOfValues.add({
+      "numberOfStepsAbove": numberOfStepsAboveValue,
+      "numberOfStepsBelow": numberOfStepsBelow,
       "buySellQuantityValue": buySellQuantityValue,
       "initialBuyQuantityValue": initialBuyQuantityValue,
       "stepSizeValue": stepSizeValue,
@@ -123,6 +125,8 @@ class OptimalLadderCalculation {
 
   // Helper method to assign values from the list
   Map<String, dynamic> _assignValuesFromList(int index) {
+    numberOfStepsAboveValue = listOfValues[index]['numberOfStepsAbove'];
+    numberOfStepsBelow = listOfValues[index]['numberOfStepsBelow'];
     buySellQuantityValue = listOfValues[index]['buySellQuantityValue'];
     initialBuyQuantityValue = listOfValues[index]['initialBuyQuantityValue'];
     stepSizeValue = listOfValues[index]['stepSizeValue'];
@@ -133,6 +137,8 @@ class OptimalLadderCalculation {
     initialBuyCash = listOfValues[index]['initialBuyCash'];
 
     return {
+      'numberOfStepsAbove': numberOfStepsAboveValue,
+      'numberOfStepsBelow': numberOfStepsBelow,
       'buySellQuantityValue': buySellQuantityValue,
       'initialBuyQuantityValue': initialBuyQuantityValue,
       'stepSizeValue': stepSizeValue,

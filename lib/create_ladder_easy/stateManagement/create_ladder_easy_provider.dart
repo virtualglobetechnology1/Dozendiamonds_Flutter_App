@@ -249,6 +249,15 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool _isTargetPriceAvailable = false;
+
+  bool get isTargetPriceAvailable => _isTargetPriceAvailable;
+
+  set isTargetPriceAvailable(bool value) {
+    _isTargetPriceAvailable = value;
+    notifyListeners();
+  }
+
   void validateTargetValue(value) {
     if (value != "") {
       if (double.parse(value) >
@@ -256,11 +265,14 @@ class CreateLadderEasyProvider extends ChangeNotifier {
         enableTargetButton = true;
         targetValue = double.parse(value);
         targetErrorText = '';
+        _isTargetPriceAvailable = true;
+        print("print the statemetn $isTargetPriceAvailable");
       } else {
         enableTargetButton = false;
         targetValue = 0.0;
         targetErrorText =
             "Target Can not be less then 1.2 times of current price";
+        _isTargetPriceAvailable = false;
       }
     } else {
       enableTargetButton = false;
@@ -404,6 +416,8 @@ class CreateLadderEasyProvider extends ChangeNotifier {
       // print(
       //     "we go here 3 ${listOfValues[0]['cashNeeded']} and ${listOfValues[1]['cashNeeded']}");
 
+      numberOfStepsAboveValue = listOfItems['numberOfStepsAbove'];
+      numberOfStepsBelow = listOfItems['numberOfStepsBelow'];
       buySellQuantityValue = listOfItems['buySellQuantityValue'];
       initialBuyQuantityValue = listOfItems['initialBuyQuantityValue'];
       stepSizeValue = listOfItems['stepSizeValue'];

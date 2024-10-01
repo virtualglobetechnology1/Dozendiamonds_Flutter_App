@@ -171,6 +171,56 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
     );
   }
 
+  Widget rangeForParametersTarget(BuildContext context) {
+    return Container(
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("Range for Target Price"),
+              Text(
+                  "${_currencyConstantsProvider.currency}${(createLadderEasyProvider.tickerPrice * 1.2).toStringAsFixed(2)}  to  ${_currencyConstantsProvider.currency}${(createLadderEasyProvider.tickerPrice * 50).toStringAsFixed(2)}"),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget rangeForParametersInitialBuyQuantity() {
+    return Consumer<CreateLadderEasyProvider>(builder: (context, value, child) {
+      return value.isTargetPriceAvailable
+          ? Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text("Range for Initial Buy Quantity"),
+                    Text("20 to ${Utility().calculateInitialBuyQuantityMaxValue(
+                      createLadderEasyProvider.targetValue,
+                      createLadderEasyProvider.tickerPrice!,
+                      createLadderEasyProvider.priorCashAllocation!,
+                      createLadderEasyProvider.tickerPrice!,
+                    )}"),
+                  ],
+                )
+              ],
+            )
+          : SizedBox();
+    });
+  }
+
+  Widget rangeForParameterNa() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text("Range for Number of Steps Above"),
+        Text("20 to 100"),
+      ],
+    );
+  }
+
   Widget buildLabelAndFieldSection(BuildContext context) {
     return Column(
       children: [
@@ -268,6 +318,10 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
         const SizedBox(
           height: 10,
         ),
+        rangeForParametersTarget(context),
+        const SizedBox(
+          height: 10,
+        ),
         Row(
           children: [
             const Expanded(
@@ -339,6 +393,10 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
             ),
           ],
         ),
+        const SizedBox(
+          height: 10,
+        ),
+        rangeForParametersInitialBuyQuantity(),
         const SizedBox(
           height: 10,
         ),
@@ -430,6 +488,10 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
             ),
           ],
         ),
+        SizedBox(
+          height: 10,
+        ),
+        rangeForParameterNa(),
       ],
     );
   }
