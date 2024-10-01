@@ -161,26 +161,31 @@ class _CreateLadder2State extends State<CreateLadder2> {
 
   Widget targetPriceMultiplierUi() {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Expanded(
           flex: 2,
           child: Row(
             children: [
-              Container(
-                width: MediaQuery.of(context).size.width * 0.3,
-                child: Text("Target Price Multiplier (K)",
-                    style: TextStyle(fontSize: 16)),
-              ),
-              InfoIconDisplay().infoIconDisplay(
-                  context,
-                  termsInfoConstant.titleMultiplier,
-                  termsInfoConstant.messageMultiplier)
+              Text("Target Price Multipler (K)",
+                  style: TextStyle(fontSize: 16)),
+              SizedBox(
+                width: 27,
+                height: 27,
+                child: InfoIconDisplay().infoIconDisplay(
+                    context,
+                    termsInfoConstant.titleMultiplier,
+                    termsInfoConstant.messageMultiplier),
+              )
             ],
           ),
         ),
-        Expanded(
-          flex: 1,
+        SizedBox(
+          width: 30,
+        ),
+        SizedBox(
+          width: 100,
+          height: 30,
           child: TextFormField(
             controller: _stateProvider!.targetPriceMultiplierController,
             maxLength: 6,

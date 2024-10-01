@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/create_ladder_easy/widgets/my_text_field.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/ladder_add_or_withdraw_cash/ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -16,6 +17,8 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
         Provider.of<LadderAddOrWithdrawCashProvider>(context, listen: true);
     currencyConstantsProvider =
         Provider.of<CurrencyConstants>(context, listen: true);
+    double screenWidth = screenWidthRecognizer(context);
+    print("hello there");
     return SafeArea(
       child: Scaffold(
         body: SingleChildScrollView(

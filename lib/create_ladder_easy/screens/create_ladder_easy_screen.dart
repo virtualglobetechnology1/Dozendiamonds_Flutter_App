@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -67,7 +68,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
     navigationProvider = Provider.of(context);
     tradeMainProvider = Provider.of(context);
     _currencyConstantsProvider = Provider.of(context);
-
+    double screenWidth = screenWidthRecognizer(context);
     return WillPopScope(
       onWillPop: () async {
         navigationProvider.selectedIndex =
@@ -81,83 +82,89 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
         body: SafeArea(
           child: Stack(
             children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 8.0, right: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      height: AppBar().preferredSize.height * 1.2,
-                    ),
-                    Column(
+              Center(
+                child: Container(
+                  width: screenWidth,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8.0, right: 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
+                        SizedBox(
+                          height: AppBar().preferredSize.height * 1.2,
+                        ),
+                        Column(
                           children: [
-                            Expanded(
-                              child: const Text(
-                                'Create Ladder (Easy)',
-                                textAlign: TextAlign.center,
-                              ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: const Text(
+                                    'Create Ladder (Easy)',
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 15,
-                        ),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                "Ticker (${createLadderEasyProvider.ticker}) and Current Price (${_currencyConstantsProvider.currency}${Utility.amountFormat(createLadderEasyProvider.tickerPrice)})",
-                                textAlign: TextAlign.center,
-                              ),
+                            const SizedBox(
+                              height: 15,
                             ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                "Prior Cash Allocation : ${_currencyConstantsProvider.currency}${Utility.amountFormat(createLadderEasyProvider.priorCashAllocation)}",
-                                textAlign: TextAlign.center,
-                              ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    "Ticker (${createLadderEasyProvider.ticker}) and Current Price (${_currencyConstantsProvider.currency}${Utility.amountFormat(createLadderEasyProvider.tickerPrice)})",
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                        SizedBox(height: 5),
-                        RawScrollbar(
-                          controller: _scrollbar,
-                          thumbVisibility: true,
-                          child: Container(
-                            height: MediaQuery.of(context).size.height * 0.58,
-                            padding: EdgeInsets.symmetric(horizontal: 12),
-                            child: SingleChildScrollView(
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    "Prior Cash Allocation : ${_currencyConstantsProvider.currency}${Utility.amountFormat(createLadderEasyProvider.priorCashAllocation)}",
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 5),
+                            RawScrollbar(
                               controller: _scrollbar,
-                              child: Column(
-                                children: [
-                                  const SizedBox(
-                                    height: 10,
+                              thumbVisibility: true,
+                              child: Container(
+                                height:
+                                    MediaQuery.of(context).size.height * 0.58,
+                                padding: EdgeInsets.symmetric(horizontal: 12),
+                                child: SingleChildScrollView(
+                                  controller: _scrollbar,
+                                  child: Column(
+                                    children: [
+                                      const SizedBox(
+                                        height: 10,
+                                      ),
+                                      buildLabelAndFieldSection(context),
+                                      const SizedBox(
+                                        height: 20,
+                                      ),
+                                      buildCheckBoxAndSaveLadderButton(context),
+                                      const SizedBox(
+                                        height: 10,
+                                      ),
+                                      buildBottomLabelSection(context),
+                                    ],
                                   ),
-                                  buildLabelAndFieldSection(context),
-                                  const SizedBox(
-                                    height: 20,
-                                  ),
-                                  buildCheckBoxAndSaveLadderButton(context),
-                                  const SizedBox(
-                                    height: 10,
-                                  ),
-                                  buildBottomLabelSection(context),
-                                ],
+                                ),
                               ),
                             ),
-                          ),
-                        ),
+                          ],
+                        )
                       ],
-                    )
-                  ],
+                    ),
+                  ),
                 ),
               ),
               CustomHomeAppBarWithProvider(

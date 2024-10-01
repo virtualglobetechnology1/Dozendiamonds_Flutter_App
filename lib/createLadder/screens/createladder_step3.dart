@@ -279,7 +279,6 @@ class _CreateLadder3State extends State<CreateLadder3> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
-              width: MediaQuery.of(context).size.width * 0.2,
               child: Text(
                 "Initial buy cash ",
                 style: TextStyle(fontSize: 16),
