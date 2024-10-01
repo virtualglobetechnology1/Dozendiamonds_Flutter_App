@@ -1,5 +1,5 @@
 class OptimalLadderCalculation {
-  late double buySellQuantityValue;
+  late int buySellQuantityValue;
   int? initialBuyQuantityValue;
   double? initialBuyPrice;
   late double stepSizeValue;
@@ -44,7 +44,7 @@ class OptimalLadderCalculation {
     print(
         "buySellQuantityValue: $buySellQuantityValue, initialBuyQuantityValue: $initialBuyQuantityValue, stepSizeValue: $stepSizeValue, numberOfStepsBelow: $numberOfStepsBelow, averagePurchasePrice: $averagePurchasePrice, cashNeeded: $cashNeeded, cashLeft: $cashLeft ");
 
-    double d = buySellQuantityValue;
+    int d = buySellQuantityValue;
     double p = tickerPrice;
     double n = numberOfStepsAboveValue.toDouble();
     double t = targetValue;
@@ -102,17 +102,13 @@ class OptimalLadderCalculation {
   // Calculate Ladder Parameter function
   Map<String, dynamic> calculateLadderParameter() {
     buySellQuantityValue =
-        ((initialBuyQuantityValue ?? 0.0) / numberOfStepsAboveValue)
-            .ceil()
-            .toDouble();
+        (((initialBuyQuantityValue) ?? 0) / numberOfStepsAboveValue).ceil();
     calculations();
     calculateOptimalParameters();
 
     numberOfStepsAboveValue = 40;
     buySellQuantityValue =
-        ((initialBuyQuantityValue ?? 0.0) / numberOfStepsAboveValue)
-            .floor()
-            .toDouble();
+        ((initialBuyQuantityValue ?? 0.0) / numberOfStepsAboveValue).floor();
     calculations();
     calculateOptimalParameters();
 

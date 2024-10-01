@@ -387,6 +387,7 @@ class CreateLadderEasyProvider extends ChangeNotifier {
           tickerPrice: tickerPrice);
       Map<String, dynamic> listOfItems =
           optimalLadderCalculation.calculateLadderParameter();
+      print("here is the listItems $listOfItems");
       // print("we go here 0");
       // calculations();
       // calculateOptimalParameters();
