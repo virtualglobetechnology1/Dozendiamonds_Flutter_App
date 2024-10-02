@@ -35,14 +35,16 @@ class OptimalLadderCalculation {
     numberOfStepsBelow = (initialBuyPrice! / stepSizeValue).floor();
 
     averagePurchasePrice = initialBuyPrice! / 2;
-
+    print("initially $averagePurchasePrice and $initialBuyPrice");
     cashNeeded =
         numberOfStepsBelow * buySellQuantityValue * averagePurchasePrice;
+    print(
+        "numbers: $numberOfStepsBelow and $buySellQuantityValue and $averagePurchasePrice");
     cashLeft =
         priorCashAllocation! - initialBuyQuantityValue! * initialBuyPrice!;
 
-    print(
-        "buySellQuantityValue: $buySellQuantityValue, initialBuyQuantityValue: $initialBuyQuantityValue, stepSizeValue: $stepSizeValue, numberOfStepsBelow: $numberOfStepsBelow, averagePurchasePrice: $averagePurchasePrice, cashNeeded: $cashNeeded, cashLeft: $cashLeft ");
+    // print(
+    //     "buySellQuantityValue: $buySellQuantityValue, initialBuyQuantityValue: $initialBuyQuantityValue, stepSizeValue: $stepSizeValue, numberOfStepsBelow: $numberOfStepsBelow, averagePurchasePrice: $averagePurchasePrice, cashNeeded: $cashNeeded, cashLeft: $cashLeft ");
 
     int d = buySellQuantityValue;
     double p = tickerPrice;
@@ -56,28 +58,28 @@ class OptimalLadderCalculation {
 
   // Calculate optimal parameters function
   void calculateOptimalParameters() {
-    print("in the calculation optimal parameters $cashNeeded and $cashLeft");
+    // print("in the calculation optimal parameters $cashNeeded and $cashLeft");
     while (true) {
       if (cashNeeded > cashLeft!) {
         numberOfStepsAboveValue--;
         calculations();
         if (cashLeft! > cashNeeded) {
           calculations();
-          print(
-              "here is the great number of steps above $numberOfStepsAboveValue");
+          // print(
+          //     "here is the great number of steps above $numberOfStepsAboveValue");
           _addCurrentValuesToList();
           break;
         }
       } else if (cashLeft! > cashNeeded) {
         numberOfStepsAboveValue++;
         calculations();
-        print(
-            "here is the 3 cashLeft $cashLeft and $cashNeeded and $numberOfStepsAboveValue");
+        // print(
+        //     "here is the 3 cashLeft $cashLeft and $cashNeeded and $numberOfStepsAboveValue");
         if (cashNeeded > cashLeft!) {
           numberOfStepsAboveValue--;
           calculations();
-          print(
-              "here is the less number of steps above $numberOfStepsAboveValue");
+          // print(
+          //     "here is the less number of steps above $numberOfStepsAboveValue");
           _addCurrentValuesToList();
           break;
         }
@@ -103,12 +105,13 @@ class OptimalLadderCalculation {
 
   // Calculate Ladder Parameter function
   Map<String, dynamic> calculateLadderParameter() {
+    int numberOfStepsAboveTemp = numberOfStepsAboveValue;
     buySellQuantityValue =
         (((initialBuyQuantityValue) ?? 0) / numberOfStepsAboveValue).ceil();
     calculations();
     calculateOptimalParameters();
 
-    numberOfStepsAboveValue = 40;
+    numberOfStepsAboveValue = numberOfStepsAboveTemp;
     buySellQuantityValue =
         ((initialBuyQuantityValue ?? 0.0) / numberOfStepsAboveValue).floor();
     calculations();
@@ -150,3 +153,30 @@ class OptimalLadderCalculation {
     };
   }
 }
+
+// void main() {
+//   // Example values for the constructor
+//   int? initialBuyQuantityValue = 169;
+//   double? initialBuyPrice = 4286.6;
+//   int numberOfStepsAboveValue = 40;
+//   double targetValue = 10000;
+//   double? priorCashAllocation = 1000000;
+//   double tickerPrice = 4286.6;
+
+//   // Create an instance of OptimalLadderCalculation
+//   OptimalLadderCalculation optimalLadder = OptimalLadderCalculation(
+//     initialBuyQuantityValue: initialBuyQuantityValue,
+//     initialBuyPrice: initialBuyPrice,
+//     numberOfStepsAboveValue: numberOfStepsAboveValue,
+//     targetValue: targetValue,
+//     priorCashAllocation: priorCashAllocation,
+//     tickerPrice: tickerPrice,
+//   );
+
+//   // Call the method to calculate ladder parameters
+//   Map<String, dynamic> result = optimalLadder.calculateLadderParameter();
+
+//   // Print the result
+//   print("Optimal Ladder Parameters:");
+//   print(result);
+// }

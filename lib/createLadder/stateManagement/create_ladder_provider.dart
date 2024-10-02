@@ -168,6 +168,9 @@ class CreateLadderProvider extends ChangeNotifier {
 
   double get cashNeeded => ladderCreationParametersScreen3.cashNeeded ?? 0.0;
 
+  int get calculatedNumberOfStepsAbove =>
+      ladderCreationParametersScreen3.calculatedNumberOfStepsAbove ?? 0;
+
   double get cashLeft => ladderCreationParametersScreen3.cashLeft ?? 0.0;
 
   double get actualCashAllocated =>
@@ -493,18 +496,17 @@ class CreateLadderProvider extends ChangeNotifier {
         targetValue: targetPrice,
         priorCashAllocation: cashAllocated,
         tickerPrice: initialBuyPrice);
-    // print("initialBuyQuantityValue: $initialBuyQty");
-    // print("initialBuyPrice: $initialBuyPrice");
-    // print("numberOfStepsAboveValue: $numberOfStepsAbove");
-    // print("targetValue: $targetPrice");
-    // print(
-    //     "priorCashAllocation: $index  ${double.tryParse(cashAllocatedControllerList[index].text)}");
-    // print("tickerPrice: $initialBuyPrice");
+    print("initialBuyQuantityValue: $initialBuyQty");
+    print("initialBuyPrice: $initialBuyPrice");
+    print("numberOfStepsAboveValue: $numberOfStepsAbove");
+    print("targetValue: $targetPrice");
+    print("priorCashAllocation: $index  ${cashAllocated}");
+    print("tickerPrice: $initialBuyPrice");
     print("hello 2");
     Map<String, dynamic> listOfItems =
         optimalLadderCalculation!.calculateLadderParameter();
-    _ladderCreationScreen3[index].numberOfStepsAbove!.text =
-        intToUnits(listOfItems['numberOfStepsAbove']);
+    _ladderCreationScreen3[index].calculatedNumberOfStepsAbove =
+        listOfItems['numberOfStepsAbove'];
     _ladderCreationScreen3[index].numberOfStepsBelow =
         listOfItems['numberOfStepsBelow'];
     _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text =
@@ -517,7 +519,7 @@ class CreateLadderProvider extends ChangeNotifier {
         amountToInrFormatCLP(listOfItems['stepSizeValue'], decimalDigit: 2);
     print("hello 6");
     _ladderCreationScreen3[index].cashNeeded = listOfItems['cashNeeded'];
-    print("hello 7");
+    print("hello 7 ${_ladderCreationScreen3[index].cashNeeded}");
     _ladderCreationScreen3[index].cashLeft = listOfItems['cashLeft'];
     print("hello 8");
     _ladderCreationScreen3[index].actualCashAllocated =
@@ -588,9 +590,38 @@ class CreateLadderProvider extends ChangeNotifier {
       String? stringNumberOfStepsAbove, int cursorOffset) {
     int parsedNumberOfStepsAbove =
         int.tryParse(stringNumberOfStepsAbove ?? "") ?? 0;
-
+    optimalLadderCalculation = OptimalLadderCalculation(
+        initialBuyQuantityValue: initialBuyQty,
+        initialBuyPrice: initialBuyPrice,
+        numberOfStepsAboveValue: parsedNumberOfStepsAbove,
+        targetValue: targetPrice,
+        priorCashAllocation: cashAllocated,
+        tickerPrice: initialBuyPrice);
+    Map<String, dynamic> listOfItems =
+        optimalLadderCalculation!.calculateLadderParameter();
     _ladderCreationScreen3[index].numberOfStepsAbove!.text =
         intToUnits(parsedNumberOfStepsAbove);
+    _ladderCreationScreen3[index].calculatedNumberOfStepsAbove =
+        listOfItems['numberOfStepsAbove'];
+    _ladderCreationScreen3[index].numberOfStepsBelow =
+        listOfItems['numberOfStepsBelow'];
+    _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text =
+        intToUnits(listOfItems['buySellQuantityValue']);
+    print("hello 4");
+    _ladderCreationScreen3[index].clpInitialBuyQuantity!.text =
+        intToUnits(listOfItems['initialBuyQuantityValue']);
+    print("hello 5");
+    _ladderCreationScreen3[index].clpStepSize!.text =
+        amountToInrFormatCLP(listOfItems['stepSizeValue'], decimalDigit: 2);
+    print("hello 6");
+    _ladderCreationScreen3[index].cashNeeded = listOfItems['cashNeeded'];
+    print("hello 7 ${_ladderCreationScreen3[index].cashNeeded}");
+    _ladderCreationScreen3[index].cashLeft = listOfItems['cashLeft'];
+    print("hello 8");
+    _ladderCreationScreen3[index].actualCashAllocated =
+        listOfItems['finalCashAllocation'];
+    print("hello 9");
+
     notifyListeners();
   }
 
