@@ -39,18 +39,19 @@ class Data implements ApiRequestResponse {
   int? orderPositionId;
   int? orderLadderId;
   int? orderAutomated;
-  String? orderOpenPrice;
+  double orderOpenPrice;
   String? orderTradingMode;
-  int? orderUnits;
+  int orderUnits;
   int? orderClosedUnits;
-  String? orderCashGain;
-  String? orderExecutionPrice;
-  String? orderExtraCashGenerated;
-  String? orderRealizedProfit;
+  double orderCashGain;
+  double orderExecutionPrice;
+  double orderExtraCashGenerated;
+  double orderRealizedProfit;
   String? orderExchange;
   int? orderTickerId;
   String? orderStockName;
   String? createdAt;
+  double? currentPrice;
   String? updatedAt;
 
   Data(
@@ -61,17 +62,18 @@ class Data implements ApiRequestResponse {
       this.orderPositionId,
       this.orderLadderId,
       this.orderAutomated,
-      this.orderOpenPrice,
+      this.orderOpenPrice = 0.0,
       this.orderTradingMode,
-      this.orderUnits,
+      this.orderUnits = 0,
       this.orderClosedUnits,
-      this.orderCashGain,
-      this.orderExecutionPrice,
-      this.orderExtraCashGenerated,
-      this.orderRealizedProfit,
+      this.orderCashGain = 0.0,
+      this.orderExecutionPrice = 0.0,
+      this.orderExtraCashGenerated = 0.0,
+      this.orderRealizedProfit = 0.0,
       this.orderExchange,
       this.orderTickerId,
       this.orderStockName,
+      this.currentPrice,
       this.createdAt,
       this.updatedAt});
   @override
@@ -83,17 +85,21 @@ class Data implements ApiRequestResponse {
     orderPositionId = json['order_position_id'];
     orderLadderId = json['order_ladder_id'];
     orderAutomated = json['order_automated'];
-    orderOpenPrice = json['order_open_price'];
+    orderOpenPrice = double.tryParse(json['order_open_price'] ?? "0.0") ?? 0.0;
     orderTradingMode = json['order_trading_mode'];
-    orderUnits = json['order_units'];
+    orderUnits = json['order_units'] ?? 0;
     orderClosedUnits = json['order_closed_units'];
-    orderCashGain = json['order_cash_gain'];
-    orderExecutionPrice = json['order_execution_price'];
-    orderExtraCashGenerated = json['order_extra_cash_generated'];
-    orderRealizedProfit = json['order_realized_profit'];
+    orderCashGain = double.tryParse(json['order_cash_gain'] ?? "0.0") ?? 0.0;
+    orderExecutionPrice =
+        double.tryParse(json['order_execution_price'] ?? "0.0") ?? 0.0;
+    orderExtraCashGenerated =
+        double.tryParse(json['order_extra_cash_generated'] ?? "0.0") ?? 0.0;
+    orderRealizedProfit =
+        double.tryParse(json['order_realized_profit'] ?? "0.0") ?? 0.0;
     orderExchange = json['order_exchange'];
     orderTickerId = json['order_ticker_id'];
     orderStockName = json['order_stock_name'];
+    currentPrice = double.tryParse(json['current_price'] ?? "0.0") ?? 0.0;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     return this;
@@ -120,6 +126,7 @@ class Data implements ApiRequestResponse {
     data['order_exchange'] = this.orderExchange;
     data['order_ticker_id'] = this.orderTickerId;
     data['order_stock_name'] = this.orderStockName;
+    data['current_price'] = this.currentPrice;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     return data;

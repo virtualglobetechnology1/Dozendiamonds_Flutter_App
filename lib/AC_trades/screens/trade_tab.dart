@@ -370,7 +370,7 @@ class _TradesTabState extends State<TradesTab> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "${tradeData.tradeTicker} Lad N/A: ${tradeData.tradeTotalUnits} UNITS",
+                          "${tradeData.tradeTicker} Lad N/A: ${tradeData.tradeUnsettledTradeUnits} UNITS",
                           style: const TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -384,7 +384,7 @@ class _TradesTabState extends State<TradesTab> {
                             top: 10,
                           ),
                           child: Text(
-                            "Long@ ${amountToInrFormat(context, double.parse(tradeData.tradeExecutionPrice ?? "0.0"))}",
+                            "Long@ ${amountToInrFormat(context, tradeData.tradeExecutionPrice)}",
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.normal,
@@ -398,7 +398,7 @@ class _TradesTabState extends State<TradesTab> {
                             // bottom: 5,
                           ),
                           child: Text(
-                            "Buy cost: ${amountToInrFormat(context, double.parse(tradeData.tradeExecutionPrice!) * (tradeData.tradeTotalUnits ?? 0.0))}",
+                            "Buy cost: ${amountToInrFormat(context, tradeData.tradeExecutionPrice * (tradeData.tradeTotalUnits ?? 0.0))}",
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.normal,
@@ -459,17 +459,12 @@ class _TradesTabState extends State<TradesTab> {
                                 child: RichText(
                                   textAlign: TextAlign.end,
                                   text: TextSpan(
-                                      text: "N/A",
+                                      text:
+                                          "${amountToInrFormat(context, tradeData.currentPrice - tradeData.tradeExecutionPrice)}",
                                       style: TextStyle(
-                                        // color: double.parse(
-                                        //             tradeData.priceChange!) ==
-                                        //         0
-                                        //     ? Colors.white
-                                        //     : double.parse(tradeData
-                                        //                 .priceChange!) <
-                                        //             0
-                                        //         ? Colors.red
-                                        //         : Colors.green,
+                                        color: determineColorByValue(
+                                            tradeData.currentPrice -
+                                                tradeData.tradeExecutionPrice),
                                         fontWeight: FontWeight.normal,
                                       ),
                                       children: [
@@ -484,18 +479,12 @@ class _TradesTabState extends State<TradesTab> {
                                 child: RichText(
                                   textAlign: TextAlign.end,
                                   text: TextSpan(
-                                      text: "N/A",
-                                      // "${amountToInrFormat(context, double.parse(tradeData.priceChange ?? "0.0") * (tradeData.tradeUnit ?? 0))}",
+                                      text:
+                                          "${amountToInrFormat(context, (tradeData.currentPrice - tradeData.tradeExecutionPrice) * (tradeData.tradeUnsettledTradeUnits ?? 0) * (tradeData.tradeUnsettledTradeUnits ?? 0))}",
                                       style: TextStyle(
-                                        // color: double.parse(
-                                        //             tradeData.priceChange!) ==
-                                        //         0
-                                        //     ? Colors.white
-                                        //     : double.parse(tradeData
-                                        //                 .priceChange!) <
-                                        //             0
-                                        //         ? Colors.red
-                                        //         : Colors.green,
+                                        color: determineColorByValue(
+                                            tradeData.currentPrice -
+                                                tradeData.tradeExecutionPrice),
                                         fontWeight: FontWeight.normal,
                                       ),
                                       children: [
@@ -519,8 +508,7 @@ class _TradesTabState extends State<TradesTab> {
                                       TradingOptions
                                           .simulationTradingWithSimulatedPrices
                                   ? Text(
-                                      "N/A\n Simulated price",
-                                      // ${amountToInrFormat(context, double.parse(tradeData.stockCurrentPrice ?? "0.0"))}
+                                      "${amountToInrFormat(context, tradeData.currentPrice)}\n Simulated price",
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.normal,
@@ -528,8 +516,7 @@ class _TradesTabState extends State<TradesTab> {
                                       textAlign: TextAlign.end,
                                     )
                                   : Text(
-                                      "N/A\n Current price",
-                                      // ${amountToInrFormat(context, double.parse(tradeData.stockCurrentPrice ?? "0.0"))}
+                                      "${amountToInrFormat(context, tradeData.currentPrice)}\n Current price",
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.normal,

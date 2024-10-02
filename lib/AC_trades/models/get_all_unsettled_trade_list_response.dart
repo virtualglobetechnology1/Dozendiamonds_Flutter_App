@@ -1,6 +1,6 @@
 import '../../global/models/api_request_response.dart';
 
-class GetAllUnsettledTradeListResponse extends ApiRequestResponse {
+class GetAllUnsettledTradeListResponse implements ApiRequestResponse {
   bool? status;
   String? message;
   List<Data>? data;
@@ -34,71 +34,81 @@ class GetAllUnsettledTradeListResponse extends ApiRequestResponse {
 class Data implements ApiRequestResponse {
   int? tradeId;
   int? prevTradeId;
+  int? nextTradeId;
   String? tradeType;
   String? tradeStatus;
   int? tradePositionId;
   int? tradeUserId;
   int? tradeLadderId;
   int? tradeTotalUnits;
-  String? tradeExecutionPrice;
+  double tradeExecutionPrice;
   int? tradeAutomated;
   String? tradeTradingMode;
   int? tradeUnsettledTradeUnits;
-  String? tradeCashGain;
-  String? tradeRealizedProfit;
-  String? tradeExtraCashGenerated;
+  double tradeCashGain;
+  double tradeRealizedProfit;
+  double tradeExtraCashGenerated;
   int? tradePreviousTradeId;
   String? tradeExchange;
   int? tradeTickerId;
   String? tradeTicker;
   String? createdAt;
   String? updatedAt;
+  double currentPrice;
 
-  Data(
-      {this.tradeId,
-      this.prevTradeId,
-      this.tradeType,
-      this.tradeStatus,
-      this.tradePositionId,
-      this.tradeUserId,
-      this.tradeLadderId,
-      this.tradeTotalUnits,
-      this.tradeExecutionPrice,
-      this.tradeAutomated,
-      this.tradeTradingMode,
-      this.tradeUnsettledTradeUnits,
-      this.tradeCashGain,
-      this.tradeRealizedProfit,
-      this.tradeExtraCashGenerated,
-      this.tradePreviousTradeId,
-      this.tradeExchange,
-      this.tradeTickerId,
-      this.tradeTicker,
-      this.createdAt,
-      this.updatedAt});
+  Data({
+    this.tradeId,
+    this.prevTradeId,
+    this.nextTradeId,
+    this.tradeType,
+    this.tradeStatus,
+    this.tradePositionId,
+    this.tradeUserId,
+    this.tradeLadderId,
+    this.tradeTotalUnits,
+    this.tradeExecutionPrice = 0.0,
+    this.tradeAutomated,
+    this.tradeTradingMode,
+    this.tradeUnsettledTradeUnits,
+    this.tradeCashGain = 0.0,
+    this.tradeRealizedProfit = 0.0,
+    this.tradeExtraCashGenerated = 0.0,
+    this.tradePreviousTradeId,
+    this.tradeExchange,
+    this.tradeTickerId,
+    this.tradeTicker,
+    this.createdAt,
+    this.updatedAt,
+    this.currentPrice = 0.0,
+  });
   @override
   Data fromJson(Map<String, dynamic> json) {
     tradeId = json['trade_id'];
     prevTradeId = json['prev_trade_id'];
+    nextTradeId = json['next_trade_id'];
     tradeType = json['trade_type'];
     tradeStatus = json['trade_status'];
     tradePositionId = json['trade_position_id'];
     tradeUserId = json['trade_user_id'];
     tradeLadderId = json['trade_ladder_id'];
     tradeTotalUnits = json['trade_total_units'];
-    tradeExecutionPrice = json['trade_execution_price'];
+    tradeExecutionPrice =
+        double.tryParse(json['trade_execution_price'] ?? "0.0") ?? 0.0;
     tradeAutomated = json['trade_automated'];
     tradeTradingMode = json['trade_trading_mode'];
     tradeUnsettledTradeUnits = json['trade_unsettled_trade_units'];
-    tradeCashGain = json['trade_cash_gain'];
-    tradeRealizedProfit = json['trade_realized_profit'];
-    tradeExtraCashGenerated = json['trade_extra_cash_generated'];
+    tradeCashGain = double.tryParse(json['trade_cash_gain'] ?? "0.0") ?? 0.0;
+    tradeRealizedProfit =
+        double.tryParse(json['trade_realized_profit'] ?? "0.0") ?? 0.0;
+    tradeExtraCashGenerated =
+        double.tryParse(json['trade_extra_cash_generated'] ?? "0.0") ?? 0.0;
     tradePreviousTradeId = json['trade_previous_trade_id'];
     tradeExchange = json['trade_exchange'];
     tradeTickerId = json['trade_ticker_id'];
     tradeTicker = json['trade_ticker'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+    currentPrice = double.tryParse(json['current_price'] ?? "0.0") ?? 0.0;
     return this;
   }
 
@@ -107,6 +117,7 @@ class Data implements ApiRequestResponse {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['trade_id'] = this.tradeId;
     data['prev_trade_id'] = this.prevTradeId;
+    data['next_trade_id'] = this.nextTradeId;
     data['trade_type'] = this.tradeType;
     data['trade_status'] = this.tradeStatus;
     data['trade_position_id'] = this.tradePositionId;
@@ -126,6 +137,7 @@ class Data implements ApiRequestResponse {
     data['trade_ticker'] = this.tradeTicker;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
+    data['current_price'] = this.currentPrice;
     return data;
   }
 }

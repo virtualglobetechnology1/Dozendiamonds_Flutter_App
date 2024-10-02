@@ -133,26 +133,7 @@ class _PositionsTabState extends State<PositionsTab> {
   }
 
   Widget positionUI({required Data position, required int index}) {
-    // double totalCashAllocated = 0;
-    // double cashSpentOnStock = 0.0;
-    // double avgPurchasePrice = 0.0;
-    // List<LadderListModel> value = _ladderProvider!.stockLadders
-    //     .where((e) => e.stockName == position.posStockName)
-    //     .toList();
-    // for (int i = 0; i < value[0].ladders.length; i++) {
-    //   if (value[0].ladders[i].ladStatus == FilterOption.active) {
-    //     totalCashAllocated +=
-    //         (double.tryParse(value[0].ladders[i].ladCashAllocated) ?? 0);
-    //     cashSpentOnStock +=
-    //         double.tryParse(value[0].ladders[i].ladCashGain ?? "0.0") ?? 0.0;
-    //   }
-    // }
     int newIndex = index + 1;
-    // avgPurchasePrice = cashSpentOnStock / (position.posTotalBuyQty ?? 1);
-    // double? realizedProfit = double.parse(position.posTtlPL ?? "0.0");
-    // double? unrealizedProfit = (position.posTotalBuyQty ?? 0) *
-    //         (double.tryParse(position.currentPrice ?? "0.0") ?? 0.0) +
-    //     cashSpentOnStock;
     if (_tradeMainProvider!.selectedTickerForSimulation.ticker ==
             "Select ticker" ||
         _tradeMainProvider!.selectedTickerForSimulation.ticker ==
@@ -239,7 +220,8 @@ class _PositionsTabState extends State<PositionsTab> {
                                 text: "Realized profit:",
                               ),
                               TextSpan(
-                                text: " ${position.postnRealizedProfit}",
+                                text:
+                                    " ${amountToInrFormat(context, position.postnRealizedProfit)}",
                                 style: TextStyle(
                                   fontSize: 16,
                                   color: Colors.white,
@@ -255,7 +237,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Average purchase price: ${position.postnAveragePurchasePrice}",
+                          "Average purchase price: ${amountToInrFormat(context, position.postnAveragePurchasePrice)}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -271,7 +253,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Cash allocated: ${position.postnCashAllocated}",
+                          "Cash allocated: ${amountToInrFormat(context, position.postnCashAllocated)}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -295,7 +277,7 @@ class _PositionsTabState extends State<PositionsTab> {
                                   TradingOptions
                                       .simulationTradingWithSimulatedPrices
                               ? Text(
-                                  "N/A\nSimulated price",
+                                  "${amountToInrFormat(context, position.currentPrice)}\nSimulated price",
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.normal,
@@ -303,7 +285,7 @@ class _PositionsTabState extends State<PositionsTab> {
                                   textAlign: TextAlign.end,
                                 )
                               : Text(
-                                  "N/A\nCurrent price",
+                                  "${amountToInrFormat(context, position.currentPrice)}\nCurrent price",
                                   style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.normal,

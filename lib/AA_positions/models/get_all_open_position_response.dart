@@ -39,18 +39,19 @@ class Data implements ApiRequestResponse {
   String? postnPositionStatus;
   String? postnExchange;
   String? postnTradingMode;
-  String? postnCashAllocated;
-  String? postnAveragePurchasePrice;
-  String? postnCashLeft;
+  double postnCashAllocated;
+  double postnAveragePurchasePrice;
+  double postnCashLeft;
   int? postnAutomated;
-  String? postnCashGain;
-  String? postnRealizedProfit;
-  String? postnCashNeeded;
-  String? postnExtraCashGenerated;
+  double postnCashGain;
+  double postnRealizedProfit;
+  double postnCashNeeded;
+  double postnExtraCashGenerated;
   int? postnNumberOfLadders;
   int? postnTickerId;
   String? createdAt;
   String? updatedAt;
+  double currentPrice;
 
   Data(
       {this.postnId,
@@ -60,17 +61,18 @@ class Data implements ApiRequestResponse {
       this.postnPositionStatus,
       this.postnExchange,
       this.postnTradingMode,
-      this.postnCashAllocated,
-      this.postnAveragePurchasePrice,
-      this.postnCashLeft,
+      this.postnCashAllocated = 0.0,
+      this.postnAveragePurchasePrice = 0.0,
+      this.postnCashLeft = 0.0,
       this.postnAutomated,
-      this.postnCashGain,
-      this.postnRealizedProfit,
-      this.postnCashNeeded,
-      this.postnExtraCashGenerated,
+      this.postnCashGain = 0.0,
+      this.postnRealizedProfit = 0.0,
+      this.postnCashNeeded = 0.0,
+      this.postnExtraCashGenerated = 0.0,
       this.postnNumberOfLadders,
       this.postnTickerId,
       this.createdAt,
+      this.currentPrice = 0.0,
       this.updatedAt});
   @override
   Data fromJson(Map<String, dynamic> json) {
@@ -81,16 +83,22 @@ class Data implements ApiRequestResponse {
     postnPositionStatus = json['postn_position_status'];
     postnExchange = json['postn_exchange'];
     postnTradingMode = json['postn_trading_mode'];
-    postnCashAllocated = json['postn_cash_allocated'];
-    postnAveragePurchasePrice = json['postn_average_purchase_price'];
-    postnCashLeft = json['postn_cash_left'];
+    postnCashAllocated =
+        double.tryParse(json['postn_cash_allocated'] ?? "0.0") ?? 0.0;
+    postnAveragePurchasePrice =
+        double.tryParse(json['postn_average_purchase_price'] ?? "0.0") ?? 0.0;
+    postnCashLeft = double.tryParse(json['postn_cash_left'] ?? "0.0") ?? 0.0;
     postnAutomated = json['postn_automated'];
-    postnCashGain = json['postn_cash_gain'];
-    postnRealizedProfit = json['postn_realized_profit'];
-    postnCashNeeded = json['postn_cash_needed'];
-    postnExtraCashGenerated = json['postn_extra_cash_generated'];
+    postnCashGain = double.tryParse(json['postn_cash_gain'] ?? "0.0") ?? 0.0;
+    postnRealizedProfit =
+        double.tryParse(json['postn_realized_profit'] ?? "0.0") ?? 0.0;
+    postnCashNeeded =
+        double.tryParse(json['postn_cash_needed'] ?? "0.0") ?? 0.0;
+    postnExtraCashGenerated =
+        double.tryParse(json['postn_extra_cash_generated'] ?? "0.0") ?? 0.0;
     postnNumberOfLadders = json['postn_number_of_ladders'];
     postnTickerId = json['postn_ticker_id'];
+    currentPrice = double.tryParse(json['current_price'] ?? "0.0") ?? 0.0;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     return this;
@@ -118,6 +126,7 @@ class Data implements ApiRequestResponse {
     data['postn_ticker_id'] = this.postnTickerId;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
+    data['current_price'] = this.currentPrice;
     return data;
   }
 }

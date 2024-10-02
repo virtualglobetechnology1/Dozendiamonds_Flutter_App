@@ -79,6 +79,16 @@ List<String> doublValueSplitterBydot(String inputString) {
   return splittedValues;
 }
 
+Color determineColorByValue(double value) {
+  if (value < 0) {
+    return Colors.red;
+  } else if (value > 0) {
+    return Colors.green;
+  } else {
+    return Colors.white;
+  }
+}
+
 class NumberToCurrencyFormatter extends TextInputFormatter {
   String? amountToInrFormat(context, double? amount) {
     return amount == null

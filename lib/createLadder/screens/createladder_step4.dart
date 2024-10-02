@@ -239,8 +239,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 children: [
                   Expanded(
                     flex: 2,
-                    child: Text(
-                        "Number of price steps btw initial buy and target ( Na )",
+                    child: Text("Calculated Number of Steps above",
                         style: TextStyle(fontSize: 16)),
                   ),
                   SizedBox(
@@ -257,22 +256,18 @@ class _CreateLadder4State extends State<CreateLadder4> {
             SizedBox(
               width: 10,
             ),
-            SizedBox(
+            Container(
               height: 30,
               width: 50,
-              child: TextFormField(
-                controller: _stateProvider!.numberOfStepsAboveController,
-                onChanged: (inputNumberOfStepsAbove) {
-                  print("input number of steps $inputNumberOfStepsAbove");
-                  _stateProvider!.updateNumberOfStepsAbove(
-                    inputNumberOfStepsAbove,
-                    _stateProvider!
-                        .numberOfStepsAboveController.selection.baseOffset,
-                  );
-                },
-                decoration: allocatedAmountFieldDecoration(
-                    null, _themeProvider!.defaultTheme),
-                keyboardType: TextInputType.number,
+              padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+              decoration: BoxDecoration(
+                  color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+              child: Text(
+                " ${numToComma(_stateProvider!.calculatedNumberOfStepsAbove)}",
+                style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600),
               ),
             ),
           ],
@@ -618,6 +613,58 @@ class _CreateLadder4State extends State<CreateLadder4> {
     }
   }
 
+  Widget suggestedNumberOfStepsAbove() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              flex: 3,
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: Text("Suggested Number of steps above ",
+                        style: TextStyle(fontSize: 16)),
+                  ),
+                  SizedBox(
+                    width: 27,
+                    height: 27,
+                    child: InfoIconDisplay().infoIconDisplay(
+                        context,
+                        termsInfoConstant.titleDefaultBuySellQty,
+                        termsInfoConstant.messageDefaultBuySellQty),
+                  )
+                ],
+              ),
+            ),
+            SizedBox(
+              width: 10,
+            ),
+            SizedBox(
+              height: 30,
+              width: 50,
+              child: TextFormField(
+                controller: _stateProvider!.numberOfStepsAboveController,
+                onChanged: (inputNumberOfStepsAbove) {
+                  _stateProvider!.updateNumberOfStepsAbove(
+                    inputNumberOfStepsAbove,
+                    _stateProvider!
+                        .numberOfStepsAboveController.selection.baseOffset,
+                  );
+                },
+                decoration: allocatedAmountFieldDecoration(
+                    null, _themeProvider!.defaultTheme),
+                keyboardType: TextInputType.number,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   Widget nextCreateLadderBtn() {
     return ElevatedButton(
         onPressed: () {
@@ -628,10 +675,10 @@ class _CreateLadder4State extends State<CreateLadder4> {
               builder: (context) {
                 _isBtnClicked = false;
                 return ReviewLadderDialog(
-                  stockName:
-                      _stateProvider!.ladderCreationParametersScreen1.clpTicker,
+                  stockName: _stateProvider!
+                      .ladderCreationParametersScreen1.clpTicker!,
                   tickerId: _stateProvider!
-                      .ladderCreationParametersScreen1.clpTickerId,
+                      .ladderCreationParametersScreen1.clpTickerId!,
                   initialyProvidedTargetPrice:
                       _stateProvider?.targetPrice ?? 0.0,
                   initialPurchasePrice:
@@ -758,6 +805,10 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                     child) {
                                               return Column(
                                                 children: [
+                                                  suggestedNumberOfStepsAbove(),
+                                                  SizedBox(
+                                                    height: 5,
+                                                  ),
                                                   numberOfPriceStepBetweenInitialBuyAndTarget(),
                                                   if (_stateProvider!
                                                           .numberOfStepsAboveWarning
@@ -788,8 +839,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                   SizedBox(
                                                     height: 5,
                                                   ),
-                                                  cashLeft(
-                                                      currencyConstantsProvider),
+                                                  // cashLeft(
+                                                  //     currencyConstantsProvider),
                                                   // limitCashNeededCheckBox(
                                                   // value),
                                                   actualCashAllocatedUi(

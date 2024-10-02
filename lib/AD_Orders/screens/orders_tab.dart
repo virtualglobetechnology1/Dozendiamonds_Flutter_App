@@ -215,6 +215,7 @@ class _OrdersTabState extends State<OrdersTab> {
         (orderData.orderType == 'SELL' &&
             _tradeMainProvider!.selectedTickerForSimulation.ticker ==
                 orderData.orderStockName)) {
+      // double currentPrice = double.tryParse(orderData.c) ?? 0.0;
       return InkWell(
         onTap: () {
           orderState.toggleOrderActionBtnVisibilityAtIndex = i - 1;
@@ -276,8 +277,8 @@ class _OrdersTabState extends State<OrdersTab> {
                           children: [
                             Text(
                               orderData.orderType == "BUY"
-                                  ? "Buy Entry@ : ${amountToInrFormat(context, double.parse(orderData.orderOpenPrice ?? "0.0"))}"
-                                  : "Sell Entry@ : ${amountToInrFormat(context, double.parse(orderData.orderOpenPrice ?? "0.0"))}",
+                                  ? "Buy Entry@ : ${amountToInrFormat(context, orderData.orderOpenPrice)}"
+                                  : "Sell Entry@ : ${amountToInrFormat(context, orderData.orderOpenPrice)}",
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.normal,
@@ -290,16 +291,14 @@ class _OrdersTabState extends State<OrdersTab> {
                           children: [
                             if (orderData.orderType == "BUY")
                               Text(
-                                // ${amountToInrFormat(context, double.parse(orderData.opoCashGainAfterOrder ?? "0.0"))}
-                                "Order cost: N/A\nProfit after order: N/A\nTicket# : N/A",
+                                "Order cost: ${amountToInrFormat(context, orderData.orderOpenPrice * orderData.orderUnits)}\nRealized profit: ${amountToInrFormat(context, orderData.orderRealizedProfit)}\nUnrealized profit: N/A\nTicket# : N/A",
                                 style: TextStyle(
                                   fontSize: 16,
                                 ),
                               )
                             else
-                              // ${amountToInrFormat(context, double.parse(orderData.opoCashGainAfterOrder ?? "0.0"))}
                               Text(
-                                "Order return: N/A\nRealized profit: N/A\nUnrealized profit: N/A\nTicket# : N/A",
+                                "Order return: ${amountToInrFormat(context, orderData.orderOpenPrice * (-orderData.orderUnits))}\nRealized profit: ${amountToInrFormat(context, orderData.orderRealizedProfit)}\nUnrealized profit: N/A\nTicket# : N/A",
                                 style: TextStyle(
                                   fontSize: 16,
                                 ),
@@ -322,8 +321,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                 TradingOptions
                                     .simulationTradingWithSimulatedPrices
                             ? Text(
-                                // ${amountToInrFormat(context, double.parse(orderData.currentPrice ?? "0.0"))}
-                                "N/A\nSimulated price",
+                                "${amountToInrFormat(context, orderData.currentPrice)}\nSimulated price",
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.normal,
@@ -331,8 +329,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                 textAlign: TextAlign.end,
                               )
                             : Text(
-                                // ${amountToInrFormat(context, double.parse(orderData.currentPrice ?? "0.0"))}
-                                "N/A\nCurrent price",
+                                "${amountToInrFormat(context, orderData.currentPrice)}\nCurrent price",
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.normal,

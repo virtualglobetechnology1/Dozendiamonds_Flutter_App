@@ -108,7 +108,7 @@ class _AddFundsState extends State<AddFunds> {
         'showUnallocatedCashLeftForTrading'
       ],
       [
-        "(c)Cash Needed for active ladders",
+        "(b)Cash Needed for active ladders",
         amountToInrFormat(
             context,
             double.tryParse(_fundsProvider
@@ -120,7 +120,7 @@ class _AddFundsState extends State<AddFunds> {
         'showCashNeededForActiveLadders'
       ],
       [
-        "Extra cash(d)left(b-c)/(e)generated",
+        "Extra cash(c)left/(d)generated",
         "${amountToInrFormat(context, double.tryParse(_fundsProvider.accountCashDetails?.data?.accountExtraCashGenerated ?? "0.0")) ?? "N/A"}/${amountToInrFormat(context, double.tryParse(_fundsProvider.accountCashDetails?.data?.accountExtraCashLeft ?? "0.0")) ?? "N/A"}",
         _customHomeAppBarProvider
                 ?.accountInfoBarFieldVisibility.showExtraCash ??
@@ -128,7 +128,7 @@ class _AddFundsState extends State<AddFunds> {
         'showExtraCash'
       ],
       [
-        "Cash for new ladders(a+d)",
+        "Cash for new ladders(a+c)",
         amountToInrFormat(
                 context,
                 double.tryParse(_fundsProvider
@@ -141,7 +141,7 @@ class _AddFundsState extends State<AddFunds> {
         'showCashForNewLadders'
       ],
       [
-        "Funds in play(b+c)",
+        "Funds in play",
         amountToInrFormat(
                 context,
                 double.tryParse(_fundsProvider

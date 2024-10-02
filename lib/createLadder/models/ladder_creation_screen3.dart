@@ -4,6 +4,7 @@ class LadderCreationScreen3 {
   // Initialized within the class, no need to pass via constructor.
   TextEditingController clpInitialBuyQuantity;
   TextEditingController? numberOfStepsAbove;
+  int? calculatedNumberOfStepsAbove;
   TextEditingController? clpStepSize;
   int? numberOfStepsBelow;
   TextEditingController? clpDefaultBuySellQuantity;
@@ -13,6 +14,7 @@ class LadderCreationScreen3 {
 
   LadderCreationScreen3({
     TextEditingController? clpInitialBuyQuantity, // Optional initialization
+    int? calculatedNumberOfStepsAbove,
     required this.numberOfStepsAbove,
     required this.clpStepSize,
     required this.numberOfStepsBelow,
