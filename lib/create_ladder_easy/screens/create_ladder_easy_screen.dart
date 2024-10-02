@@ -683,6 +683,52 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
             const Expanded(
               flex: 1,
               child: Text(
+                "Calculated Number of Steps Above",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  createLadderEasyProvider.numberOfStepsAboveValue
+                      .toStringAsFixed(2),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "Calculated Number of Steps Below",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  createLadderEasyProvider.numberOfStepsBelow
+                      .toStringAsFixed(2),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
                 "Step Size",
               ),
             ),
@@ -715,6 +761,31 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                 child: Text(
                   createLadderEasyProvider.buySellQuantityValue
                       .toStringAsFixed(2),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "Cash Needed",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  (createLadderEasyProvider.cashNeeded == 0.0)
+                      ? "0.0"
+                      : Utility.amountFormat(
+                          createLadderEasyProvider.cashNeeded),
                 ),
               ),
             ),
