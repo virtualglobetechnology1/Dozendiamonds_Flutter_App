@@ -681,7 +681,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
         Row(
           children: [
             const Expanded(
-              flex: 1,
+              flex: 2,
               child: Text(
                 "Calculated Number of Steps Above",
               ),
@@ -704,7 +704,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
         Row(
           children: [
             const Expanded(
-              flex: 1,
+              flex: 2,
               child: Text(
                 "Calculated Number of Steps Below",
               ),
