@@ -2,12 +2,14 @@ import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
 import '../../global/functions/helper.dart';
+import '../../ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
 import 'package:flutter/material.dart';
 
@@ -40,6 +42,9 @@ class _LadderTabState extends State<LadderTab> {
   CurrencyConstants? _currencyConstantsProvider;
   bool modifyBtnClick = false;
   bool reinvestExtraCash = false;
+
+  late LadderAddOrWithdrawCashProvider ladderAddOrWithdrawCashProvider;
+  late NavigationProvider navigationProvider;
 
   @override
   void initState() {
@@ -366,6 +371,201 @@ class _LadderTabState extends State<LadderTab> {
     );
   }
 
+  Widget buildModifyOptions(BuildContext context, Ladder ladderData) {
+    modifyBtnClick = false;
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: Container(
+        padding: const EdgeInsets.only(bottom: 5),
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: Color(
+              0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: Colors.white54,
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  margin: const EdgeInsets.symmetric(
+                    vertical: 20,
+                    horizontal: 10,
+                  ),
+                  child: const Text(
+                    "Modity Options",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Column(mainAxisSize: MainAxisSize.min, children: [
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    "Add Cash to ladder",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {
+                    print("availableCashInAccount= need to send in api");
+                    print("target= ${ladderData.ladTargetPrice}");
+                    print(
+                        "cashAlreadyAllocated= ${ladderData.ladCashAllocated}");
+                    print(
+                        "stepSize= ${(double.parse(ladderData.ladTargetPrice.toString()) - double.parse(ladderData.ladInitialBuyPrice.toString())) / ladderData.ladNumOfStepsAbove}");
+                    print("orderSize= ${ladderData.ladDefaultBuySellQuantity}");
+                    print("currentPrice= need to send in api");
+                    print("currentStockOwn= ${ladderData.ladCurrentQuantity}");
+                    print("cashNeeded= ${ladderData.ladCashNeeded}");
+
+                    Navigator.pop(context);
+
+                    ladderAddOrWithdrawCashProvider.availableCashInAccount =
+                        1000000; // add this value from api later
+                    ladderAddOrWithdrawCashProvider.target =
+                        double.parse(ladderData.ladTargetPrice.toString());
+                    ladderAddOrWithdrawCashProvider.cashAlreadyAllocated =
+                        double.parse(ladderData.ladCashAllocated.toString());
+                    ladderAddOrWithdrawCashProvider.stepSize =
+                        (double.parse(ladderData.ladTargetPrice.toString()) -
+                                double.parse(
+                                    ladderData.ladInitialBuyPrice.toString())) /
+                            ladderData.ladNumOfStepsAbove;
+                    ladderAddOrWithdrawCashProvider.orderSize =
+                        ladderData.ladDefaultBuySellQuantity;
+                    ladderAddOrWithdrawCashProvider.currentPrice =
+                        4437; // add this value from api later
+                    ladderAddOrWithdrawCashProvider.currentStockOwn =
+                        ladderData.ladCurrentQuantity;
+                    ladderAddOrWithdrawCashProvider.cashNeeded =
+                        double.parse(ladderData.ladCashNeeded.toString());
+
+                    navigationProvider.previousSelectedIndex =
+                        navigationProvider.selectedIndex;
+                    navigationProvider.selectedIndex = 9;
+                  },
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    "Withdraw Cash from ladder",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {},
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    "Merge two ladders",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {},
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    "Adjust Target",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {},
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    "Adjust step size",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {},
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    "Adjust order size",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {},
+                ),
+              ),
+            ]),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget ladderUi(
       {required Ladder ladderData,
       required ThemeProvider value,
@@ -671,7 +871,11 @@ class _LadderTabState extends State<LadderTab> {
                   onPressed: () {
                     if (!modifyBtnClick) {
                       modifyBtnClick = true;
-                      modifyLadder(ladderData);
+                      showDialog(
+                        context: context,
+                        builder: (context) =>
+                            buildModifyOptions(context, ladderData),
+                      );
                     }
                   },
                   child: const Text(
@@ -836,6 +1040,9 @@ class _LadderTabState extends State<LadderTab> {
 
   @override
   Widget build(BuildContext context) {
+    ladderAddOrWithdrawCashProvider =
+        Provider.of<LadderAddOrWithdrawCashProvider>(context, listen: true);
+    navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     return Consumer<ThemeProvider>(builder: (context, value, child) {
       return Consumer<LadderProvider>(builder: (_, state, __) {
         return state.isLoading

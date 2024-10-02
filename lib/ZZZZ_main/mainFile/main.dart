@@ -18,6 +18,7 @@ import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
+import 'package:dozen_diamond/ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -103,6 +104,8 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: FundsProvider()),
         ChangeNotifierProvider.value(value: DateTimeProvider()),
         ChangeNotifierProvider.value(value: NavigationProvider()),
+        ChangeNotifierProvider.value(
+            value: LadderAddOrWithdrawCashProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: SearchProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: ApiStateProvider()),
         ChangeNotifierProvider.value(
