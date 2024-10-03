@@ -261,9 +261,14 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                       print(value);
                       print(createLadderEasyProvider
                           .targetTextEditingController.text);
+                      createLadderEasyProvider.validateNumberOfStepsAbove();
+
                       createLadderEasyProvider.validateTargetValue(
                           createLadderEasyProvider
                               .targetTextEditingController.text);
+                      createLadderEasyProvider.validateInitialBuyQuantityValue(
+                          createLadderEasyProvider
+                              .initialBuyQuantityTextEditingController.text);
                     },
                     borderColor: Colors.white,
                     labelText: "Enter Target",
@@ -355,8 +360,14 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                     fillColor: Colors.transparent,
                     contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
                     onChanged: (value) {
-                      createLadderEasyProvider
-                          .validateInitialBuyQuantityValue(value);
+                      createLadderEasyProvider.validateNumberOfStepsAbove();
+
+                      createLadderEasyProvider.validateTargetValue(
+                          createLadderEasyProvider
+                              .targetTextEditingController.text);
+                      createLadderEasyProvider.validateInitialBuyQuantityValue(
+                          createLadderEasyProvider
+                              .initialBuyQuantityTextEditingController.text);
                     },
                     borderColor: Colors.white,
                     labelText: "Enter Initial Buy Quantity",
@@ -433,37 +444,14 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                     fillColor: Colors.transparent,
                     contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
                     onChanged: (value) {
-                      if (createLadderEasyProvider
-                              .numberOfStepsAboveTextEditingController.text !=
-                          "") {
-                        if (int.parse(createLadderEasyProvider
-                                    .numberOfStepsAboveTextEditingController
-                                    .text) <=
-                                0 ||
-                            int.parse(createLadderEasyProvider
-                                    .numberOfStepsAboveTextEditingController
-                                    .text) >
-                                createLadderEasyProvider
-                                    .initialBuyQuantityValue) {
-                          createLadderEasyProvider.numberOfStepAboveErrorText =
-                              "Invalid number of steps above";
-                        } else {
-                          createLadderEasyProvider.numberOfStepAboveErrorText =
-                              "";
+                      createLadderEasyProvider.validateNumberOfStepsAbove();
+
+                      createLadderEasyProvider.validateTargetValue(
                           createLadderEasyProvider
-                              .enableNumberOfStepsAboveButton = true;
-                          createLadderEasyProvider.numberOfStepsAboveValue =
-                              int.parse(createLadderEasyProvider
-                                  .numberOfStepsAboveTextEditingController
-                                  .text);
-                        }
-                      } else {
-                        createLadderEasyProvider.numberOfStepAboveErrorText =
-                            "";
-                        createLadderEasyProvider
-                            .enableNumberOfStepsAboveButton = false;
-                      }
-                      createLadderEasyProvider.updateCheckbox = false;
+                              .targetTextEditingController.text);
+                      createLadderEasyProvider.validateInitialBuyQuantityValue(
+                          createLadderEasyProvider
+                              .initialBuyQuantityTextEditingController.text);
                     },
                     borderColor: Colors.white,
                     labelText: "Enter Number of Steps Above",

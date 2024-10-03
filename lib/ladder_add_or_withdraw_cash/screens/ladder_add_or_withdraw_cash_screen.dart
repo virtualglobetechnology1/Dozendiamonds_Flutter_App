@@ -1,0 +1,397 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../create_ladder_easy/widgets/my_text_field.dart';
+import '../../global/constants/currency_constants.dart';
+import '../stateManagement/ladder_add_or_withdraw_cash_provider.dart';
+
+class LadderAddOrWithdrawCashScreen extends StatelessWidget {
+  LadderAddOrWithdrawCashScreen({super.key});
+
+  late LadderAddOrWithdrawCashProvider ladderAddOrWithdrawCashProvider;
+  late CurrencyConstants currencyConstantsProvider;
+  late NavigationProvider navigationProvider;
+
+  @override
+  Widget build(BuildContext context) {
+    ladderAddOrWithdrawCashProvider =
+        Provider.of<LadderAddOrWithdrawCashProvider>(context, listen: true);
+    navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
+    currencyConstantsProvider =
+        Provider.of<CurrencyConstants>(context, listen: true);
+    return WillPopScope(
+      onWillPop: () async {
+        navigationProvider.selectedIndex =
+            navigationProvider.previousSelectedIndex;
+        return false;
+      },
+      child: SafeArea(
+        child: Scaffold(
+          body: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 8.0, right: 8),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        (ladderAddOrWithdrawCashProvider.isWithdraw)
+                            ? "Withdraw Cash from ladder"
+                            : 'Add Cash to Ladder',
+                        style: TextStyle(fontSize: 20),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 15,
+                  ),
+                  Text(
+                    'Target : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.target}',
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Text(
+                    'Cash Already Allocated : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.cashAlreadyAllocated}',
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Text(
+                    'Step Size : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.stepSize}',
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Text(
+                    'Order Size : ${ladderAddOrWithdrawCashProvider.orderSize}',
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Text(
+                    'Current Price : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.currentPrice}',
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Text(
+                    'Current Stock Owned : ${ladderAddOrWithdrawCashProvider.currentStockOwn}',
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Text(
+                    'Cash Needed : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.cashNeeded}',
+                  ),
+                  const SizedBox(
+                    height: 15,
+                  ),
+                  buildLadderAddOrWithdrawCashFiled(context),
+                  SizedBox(
+                    height: 30,
+                  ),
+                  buildCheckBoxAndSaveLadderButton(context),
+                  buildBottomLabelSection(context),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  buildLadderAddOrWithdrawCashFiled(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          flex: 1,
+          child: Center(
+            child: Text(
+              (ladderAddOrWithdrawCashProvider.isWithdraw)
+                  ? "Withdraw Cash"
+                  : "Add Cash",
+            ),
+          ),
+        ),
+        Expanded(
+          flex: 3,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MyTextField(
+                controller: ladderAddOrWithdrawCashProvider
+                    .addOrWithdrawCashTextController,
+                borderRadius: 5,
+                currencyFormat: true,
+                isFilled: true,
+                elevation: 0,
+                isLabelEnabled: false,
+                borderWidth: 1,
+                fillColor: Colors.transparent,
+                contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+                // textInputFormatters: [
+                //   CurrencyInputFormatter(), // Apply the custom currency formatter
+                // ],
+                onChanged: (value) {
+                  ladderAddOrWithdrawCashProvider.updateCheckbox = false;
+
+                  if (ladderAddOrWithdrawCashProvider.isWithdraw) {
+                    ladderAddOrWithdrawCashProvider
+                        .validateWithdrawCashToLadderPrice(context);
+                  } else {
+                    ladderAddOrWithdrawCashProvider
+                        .validateAddCashToLadderPrice(context);
+                  }
+                },
+                borderColor: Colors.white,
+                labelText: "Enter Price",
+                hintText: "Enter Price",
+                maxLength: 9,
+                counterText: "",
+                // isLabelEnabled: false,
+                overrideHintText: true,
+                hintTextStyle: const TextStyle(
+                    fontSize: 16,
+                    color: Colors.grey,
+                    fontWeight: FontWeight.w500),
+                focusedBorderColor: Colors.white,
+                isPasswordField: false,
+
+                isEnabled: true,
+                // showLeadingWidget: true,
+                textStyle: const TextStyle(fontSize: 16, color: Colors.white),
+                keyboardType: TextInputType.number,
+
+                validator: (value) {
+                  print("inside of validator");
+                  if (value!.isNotEmpty && value != "") {}
+                  return null;
+                },
+              ),
+              (ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
+                      "")
+                  ? Container()
+                  : Text(
+                      ladderAddOrWithdrawCashProvider
+                          .adderAddOrWithdrawCashError,
+                      style: const TextStyle(color: Colors.red),
+                    ),
+              SizedBox(
+                height: 5,
+              ),
+              (ladderAddOrWithdrawCashProvider.isWithdraw)
+                  ? Container()
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Maximum cash you can add is ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.availableCashInAccount}",
+                        ),
+                        Text(
+                          "Minimum cash you can add is ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.minimumCashUserCanAdd(context).toStringAsFixed(2)}",
+                        ),
+                      ],
+                    ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget buildCheckBoxAndSaveLadderButton(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Row(
+          children: [
+            SizedBox(
+              width: 30,
+              height: 30,
+              child: Checkbox(
+                tristate: true, // Example with tristate
+                value: ladderAddOrWithdrawCashProvider.updateCheckbox,
+                activeColor: Colors.blue,
+                onChanged: (bool? newValue) {
+                  ladderAddOrWithdrawCashProvider.updateCheckbox =
+                      newValue ?? false;
+
+                  if (ladderAddOrWithdrawCashProvider
+                          .addOrWithdrawCashTextController.text ==
+                      "") {
+                    ladderAddOrWithdrawCashProvider
+                        .adderAddOrWithdrawCashError = "Please enter price";
+                  }
+
+                  if (ladderAddOrWithdrawCashProvider.updateCheckbox) {
+                    ladderAddOrWithdrawCashProvider
+                        .addAndWithdrawLadderCash(context);
+                  }
+                  // setState(() {
+                  //   value = newValue;
+                  // });
+                },
+              ),
+            ),
+            const SizedBox(
+              width: 10,
+            ),
+            const Text(
+              "Note : Update value by clicking the checkbox!",
+              style: TextStyle(color: Colors.white),
+            )
+          ],
+        ),
+        SizedBox(
+          height: (ladderAddOrWithdrawCashProvider.updateCheckbox) ? 10 : 0,
+        ),
+        (ladderAddOrWithdrawCashProvider.updateCheckbox &&
+                ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
+                    "")
+            ? buildAcceptChangeButton(context)
+            : Container()
+      ],
+    );
+  }
+
+  Widget buildAcceptChangeButton(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        ElevatedButton(
+          style: OutlinedButton.styleFrom(
+            backgroundColor: const Color(0xFF0099CC),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(5),
+            ),
+            side: const BorderSide(
+              color: Color(0xFF0099CC),
+            ),
+          ),
+          onPressed: () {},
+          child: const Text('Accept Changes',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white)),
+        ),
+      ],
+    );
+  }
+
+  Widget buildBottomLabelSection(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "New Stock to Buy",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                    "${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.newStockToBuy.toStringAsFixed(2)}"
+                    // "0.0",
+
+                    ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "New Cash Needed",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                    "${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.newCashNeeded.toStringAsFixed(2)}"
+                    // "0.0",
+
+                    ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                // "Total Cost Allocated",
+                "New Extra Cash generated per trade",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                    "${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.newExtraCashGeneratedPerTrade.toStringAsFixed(2)}"
+                    // "0.0",
+
+                    ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "New Order Size",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child:
+                    Text(ladderAddOrWithdrawCashProvider.newOrderSize.toString()
+                        // "-",
+
+                        ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 25,
+        ),
+      ],
+    );
+  }
+}
