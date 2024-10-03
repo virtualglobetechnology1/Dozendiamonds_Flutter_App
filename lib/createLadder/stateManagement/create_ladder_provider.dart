@@ -490,13 +490,17 @@ class CreateLadderProvider extends ChangeNotifier {
   void calculateOptimalParameters() {
     print("hello 1");
     optimalLadderCalculation = OptimalLadderCalculation(
-        initialBuyQuantityValue: initialBuyQty,
+        initialBuyQuantityValue: (int.tryParse((_ladderCreationScreen2[index]
+                .clpInitialBuyQuantity!
+                .text
+                .replaceAll(",", ""))
+            .split(".")[0])),
         initialBuyPrice: initialBuyPrice,
         numberOfStepsAboveValue: numberOfStepsAbove,
         targetValue: targetPrice,
         priorCashAllocation: cashAllocated,
         tickerPrice: initialBuyPrice);
-    print("initialBuyQuantityValue: $initialBuyQty");
+
     print("initialBuyPrice: $initialBuyPrice");
     print("numberOfStepsAboveValue: $numberOfStepsAbove");
     print("targetValue: $targetPrice");
@@ -591,7 +595,11 @@ class CreateLadderProvider extends ChangeNotifier {
     int parsedNumberOfStepsAbove =
         int.tryParse(stringNumberOfStepsAbove ?? "") ?? 0;
     optimalLadderCalculation = OptimalLadderCalculation(
-        initialBuyQuantityValue: initialBuyQty,
+        initialBuyQuantityValue: int.tryParse((_ladderCreationScreen3[index]
+                .clpInitialBuyQuantity!
+                .text
+                .replaceAll(",", ""))
+            .split(".")[0]),
         initialBuyPrice: initialBuyPrice,
         numberOfStepsAboveValue: parsedNumberOfStepsAbove,
         targetValue: targetPrice,
@@ -1089,8 +1097,93 @@ class CreateLadderProvider extends ChangeNotifier {
 
   Future<void> changeCashAllocated() async {
     for (int i = 0; i < _cashAllocatedControllerList.length; i++) {
+      // Debugging prints for clpTargetPrice and clpInitialPurchasePrice
+      print(
+          "Target Price (Screen 1, Index $i): ${_ladderCreationScreen1[i].clpTargetPrice!.text}");
+      print(
+          "Initial Purchase Price (Screen 1, Index $i): ${_ladderCreationScreen1[i].clpInitialPurchasePrice!.text}");
+
+      double kTemp = (double.tryParse(
+                  (_ladderCreationScreen1[i].clpTargetPrice!.text)
+                      .replaceAll(",", "")) ??
+              0.0) /
+          (double.tryParse(
+                  (_ladderCreationScreen1[i].clpInitialPurchasePrice!.text)
+                      .replaceAll(",", "")) ??
+              0.0);
+
+      print("kTemp for Index $i: $kTemp");
+
       _ladderCreationScreen2[i].clpCashAllocated!.text =
           (_cashAllocatedControllerList[i].text);
+
+      // Debugging prints for clpCashAllocated
+      print(
+          "Cash Allocated (Screen 2, Index $i): ${_ladderCreationScreen2[i].clpCashAllocated!.text}");
+
+      double initialBuyCash = (((2 * kTemp) - 2) / ((2 * kTemp) - 1)) *
+          (double.tryParse((_ladderCreationScreen2[i].clpCashAllocated!.text)
+                  .replaceAll(",", "")) ??
+              0.0);
+
+      // Debugging initial buy calculations
+      print("Initial Buy Cash for Index $i: $initialBuyCash");
+
+      int initialBuyQty = (initialBuyCash / initialBuyPrice).floor();
+      print("Initial Buy Quantity for Index $i: ${initialBuyQty}");
+
+      double actualInitialBuyCash = initialBuyQty * initialBuyPrice;
+      print("Actual Initial Buy Cash for Index $i: $actualInitialBuyCash");
+
+      // Debugging buy/sell quantity calculations
+      int buySellQty = (initialBuyQty /
+              (int.parse(_ladderCreationScreen3[i].numberOfStepsAbove!.text) ??
+                  0))
+          .ceil();
+      print("Buy/Sell Quantity for Index $i: $buySellQty");
+
+      double cashNeeded = buySellQty *
+          numberOfStepsBelow *
+          (initialBuyPrice / targetPriceMultiplier);
+      print("Cash Needed for Index $i: $cashNeeded");
+
+      print(
+          "NumberOfStepsBelow for Index $i: $numberOfStepsBelow and ${_ladderCreationScreen3[i].numberOfStepsBelow}");
+      double cashLeft = cashAllocated - initialBuyQty * initialBuyPrice;
+      print("Cash Left for Index $i: $cashLeft");
+
+      double actualCashAllocated =
+          (initialBuyQty * initialBuyPrice) + cashNeeded;
+
+      print("Actual Cash Allocated for Index $i: $actualCashAllocated");
+
+      // Assigning values back to the UI elements with additional prints
+      _ladderCreationScreen2[i].initialBuyCash!.text =
+          initialBuyCash.toStringAsFixed(2);
+      _ladderCreationScreen2[i].clpInitialBuyQuantity!.text =
+          initialBuyQty.toStringAsFixed(2);
+      _ladderCreationScreen2[i].actualInitialBuyCash!.text =
+          actualInitialBuyCash.toStringAsFixed(2);
+
+      print(
+          "Screen 2 Initial Buy Cash: ${_ladderCreationScreen2[i].initialBuyCash!.text}");
+      print(
+          "Screen 2 Initial Buy Quantity: ${_ladderCreationScreen2[i].clpInitialBuyQuantity!.text}");
+      print(
+          "Screen 2 Actual Initial Buy Cash: ${_ladderCreationScreen2[i].actualInitialBuyCash!.text}");
+
+      _ladderCreationScreen3[i].clpDefaultBuySellQuantity!.text =
+          buySellQty.toString();
+      _ladderCreationScreen3[i].cashNeeded = cashNeeded;
+      _ladderCreationScreen3[i].cashLeft = cashLeft;
+      _ladderCreationScreen3[i].actualCashAllocated = actualCashAllocated;
+
+      print(
+          "Screen 3 Default Buy/Sell Quantity: ${_ladderCreationScreen3[i].clpDefaultBuySellQuantity!.text}");
+      print("Screen 3 Cash Needed: ${_ladderCreationScreen3[i].cashNeeded}");
+      print("Screen 3 Cash Left: ${_ladderCreationScreen3[i].cashLeft}");
+      print(
+          "Screen 3 Actual Cash Allocated: ${_ladderCreationScreen3[i].actualCashAllocated}");
     }
   }
 
@@ -1116,6 +1209,7 @@ class CreateLadderProvider extends ChangeNotifier {
         cashAllocatedControllerList.clear();
         List<LadderCreationScreenBundle> ladderCreationBundleTemp = [];
         for (var tickerAndLadderData in value.data!.ladderCreationTickerList!) {
+          print("calculated which values inputs $tickerAndLadderData");
           int numberOfStepsAbove = 40;
           double targetPriceMultiplier = 2;
           double initialBuyPrice =

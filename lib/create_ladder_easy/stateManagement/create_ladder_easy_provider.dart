@@ -266,7 +266,6 @@ class CreateLadderEasyProvider extends ChangeNotifier {
         targetValue = double.parse(value);
         targetErrorText = '';
         _isTargetPriceAvailable = true;
-        print("print the statemetn $isTargetPriceAvailable");
       } else {
         enableTargetButton = false;
         targetValue = 0.0;
@@ -278,6 +277,25 @@ class CreateLadderEasyProvider extends ChangeNotifier {
       enableTargetButton = false;
       targetErrorText = "";
       targetValue = 0.0;
+    }
+    updateCheckbox = false;
+  }
+
+  void validateNumberOfStepsAbove() {
+    if (numberOfStepsAboveTextEditingController.text != "") {
+      if (int.parse(numberOfStepsAboveTextEditingController.text) <= 0 ||
+          int.parse(numberOfStepsAboveTextEditingController.text) >
+              initialBuyQuantityValue) {
+        numberOfStepAboveErrorText = "Invalid number of steps above";
+      } else {
+        numberOfStepAboveErrorText = "";
+        enableNumberOfStepsAboveButton = true;
+        numberOfStepsAboveValue =
+            int.parse(numberOfStepsAboveTextEditingController.text);
+      }
+    } else {
+      numberOfStepAboveErrorText = "";
+      enableNumberOfStepsAboveButton = false;
     }
     updateCheckbox = false;
   }

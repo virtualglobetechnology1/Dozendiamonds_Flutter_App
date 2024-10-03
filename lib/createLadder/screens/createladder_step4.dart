@@ -695,7 +695,13 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   stepSize: _stateProvider!.stepSize,
                   numberOfStepsAbove: _stateProvider!.numberOfStepsAbove,
                   numberOfStepsBelow: _stateProvider!.numberOfStepsBelow,
-                  initialBuyQty: _stateProvider!.initialBuyQty,
+                  initialBuyQty: int.tryParse((_stateProvider!
+                          .ladderCreationParametersScreen3
+                          .clpInitialBuyQuantity
+                          .text
+                          .replaceAll(",", "")
+                          .split(".")[0])) ??
+                      0,
                   actualCashAllocated: _stateProvider!.actualCashAllocated,
                   actualInitialBuyCash: _stateProvider!.actualInitialBuyCash,
                 );
