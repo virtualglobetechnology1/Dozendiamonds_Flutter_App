@@ -1,3 +1,6 @@
+import 'package:dozen_diamond/Ladder_creation_option/screens/show_ladder_creation_option_dialog.dart';
+import 'package:dozen_diamond/AB_Ladder/widgets/review_ladder_dialog.dart';
+import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -23,6 +26,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
   late CurrencyConstants _currencyConstantsProvider;
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   late TradeMainProvider tradeMainProvider;
+  late CreateLadderProvider stateProvider;
   ScrollController _scrollbar = ScrollController();
   void initState() {
     super.initState();
@@ -38,7 +42,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
 
   Future<void> prepareScreen() async {
     print("inside prepareScreen");
-
+    stateProvider = Provider.of<CreateLadderProvider>(context, listen: false);
     createLadderEasyProvider =
         Provider.of<CreateLadderEasyProvider>(context, listen: false);
     navigationProvider =
@@ -180,7 +184,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
             children: [
               Text("Range for Target Price"),
               Text(
-                  "${_currencyConstantsProvider.currency}${(createLadderEasyProvider.tickerPrice * 1.2).toStringAsFixed(2)}  to  ${_currencyConstantsProvider.currency}${(createLadderEasyProvider.tickerPrice * 50).toStringAsFixed(2)}"),
+                  "${_currencyConstantsProvider.currency}${((createLadderEasyProvider.tickerPrice * 1.2) + 1).toStringAsFixed(2)}  to  ${_currencyConstantsProvider.currency}${(createLadderEasyProvider.tickerPrice * 50).toStringAsFixed(2)}"),
             ],
           ),
         ],
@@ -303,7 +307,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                                 createLadderEasyProvider.tickerPrice ?? 0.0)) {
                           print("insdie this0");
                           createLadderEasyProvider.targetErrorText =
-                              "Target Can not be less then 1.2 times of current price";
+                              "Target can not be less then 1.2 times of current price";
                           // return "Can't be less then 1.2 times of current price";
                         }
                       }
@@ -312,9 +316,8 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                   ),
                   (createLadderEasyProvider.targetErrorText == "")
                       ? Container()
-                      : Text(
-                          createLadderEasyProvider.targetErrorText,
-                        )
+                      : Text(createLadderEasyProvider.targetErrorText,
+                          style: TextStyle(color: Colors.red))
                 ],
               ),
             ),
@@ -398,6 +401,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                       ? Container()
                       : Text(
                           createLadderEasyProvider.initialBuyErrorText,
+                          style: TextStyle(color: Colors.red),
                         )
                 ],
               ),
@@ -470,6 +474,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                       ? Container()
                       : Text(
                           createLadderEasyProvider.numberOfStepAboveErrorText,
+                          style: TextStyle(color: Colors.red),
                         )
                 ],
               ),
@@ -519,7 +524,10 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
         SizedBox(
           height: (createLadderEasyProvider.updateCheckbox) ? 10 : 0,
         ),
-        (createLadderEasyProvider.updateCheckbox)
+        (createLadderEasyProvider.updateCheckbox &&
+                createLadderEasyProvider.targetErrorText == "" &&
+                createLadderEasyProvider.initialBuyErrorText == "" &&
+                createLadderEasyProvider.numberOfStepAboveErrorText == "")
             ? ElevatedButton(
                 style: OutlinedButton.styleFrom(
                   backgroundColor: const Color(0xFF0099CC),
@@ -536,15 +544,68 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                   showDialog(
                     context: context,
                     builder: (context) {
-                      return saveLadderAlertDialog("Save the ladder?", context);
+                      return ReviewLadderDialog(
+                        stockName: createLadderEasyProvider.ticker,
+                        tickerId:
+                            int.tryParse(createLadderEasyProvider!.tickerId) ??
+                                0,
+                        initialyProvidedTargetPrice: (double.tryParse(
+                                (createLadderEasyProvider
+                                        .targetTextEditingController.text)
+                                    .replaceAll(",", "")) ??
+                            0.0),
+                        initialPurchasePrice:
+                            createLadderEasyProvider.initialBuyPrice.toString(),
+                        currentStockPrice:
+                            createLadderEasyProvider.initialBuyPrice.toString(),
+                        allocatedCash: double.parse(createLadderEasyProvider
+                            .priorCashAllocation
+                            .toString()),
+                        cashNeeded: createLadderEasyProvider!.cashNeeded,
+                        isMarketOrder: true,
+                        minimumPriceForUpdateLadder: 0.0,
+                        setDefaultBuySellQty:
+                            createLadderEasyProvider.buySellQuantityValue,
+                        newLadder: true,
+                        symSecurityCode:
+                            int.tryParse(createLadderEasyProvider!.tickerId) ??
+                                0,
+                        stepSize: createLadderEasyProvider.stepSizeValue,
+                        numberOfStepsAbove:
+                            createLadderEasyProvider.numberOfStepsAboveValue,
+                        numberOfStepsBelow:
+                            createLadderEasyProvider.numberOfStepsBelow,
+                        initialBuyQty:
+                            createLadderEasyProvider.initialBuyQuantityValue,
+                        actualCashAllocated:
+                            createLadderEasyProvider!.finalCashAllocation,
+                        actualInitialBuyCash:
+                            createLadderEasyProvider.initialBuyCash,
+                      );
                     },
-                  ).then((dialogBoxResponse) {
+                  ).then((dialogBoxResponse) async {
                     if (dialogBoxResponse == "ladderCreated") {
+                      createLadderEasyProvider.ladderDetailsList.removeAt(0);
                       createLadderEasyProvider.refreshLadderValues();
-
+                      print("here is the result 0");
                       if (createLadderEasyProvider
                           .ladderDetailsList.isNotEmpty) {
-                        createLadderEasyProvider.ladderDetailsList.removeAt(0);
+                        Navigator.pop(context);
+                        print("here is the result 1");
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => LadderCreationOptionScreen(
+                              indexOfLadder: 0,
+                              message: "Choose your ladder creation option",
+                              navigationProvider: navigationProvider,
+                              createLadderEasyProvider:
+                                  createLadderEasyProvider,
+                              value:
+                                  stateProvider, // Replace with the correct value object
+                            ),
+                          ),
+                        );
                       }
 
                       if (createLadderEasyProvider
@@ -569,6 +630,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                                 .ladderDetailsList[0].ladCashAllocated!
                                 .replaceAll(",", ""));
                       } else {
+                        print("here is the result 3");
                         tradeMainProvider.updateTabBarIndex = 1;
                         navigationProvider.selectedIndex = 1;
                       }
@@ -857,7 +919,55 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                                     .numberOfStepsAboveTextEditingController
                                     .text !=
                                 "") {
-                          createLadderEasyProvider.createLadderRequest(context);
+                          Navigator.pop(context);
+                          showDialog(
+                            context: context,
+                            builder: (context) {
+                              return ReviewLadderDialog(
+                                stockName: createLadderEasyProvider.ticker,
+                                tickerId: int.tryParse(
+                                        createLadderEasyProvider!.tickerId) ??
+                                    0,
+                                initialyProvidedTargetPrice: (double.tryParse(
+                                        (createLadderEasyProvider
+                                                .targetTextEditingController
+                                                .text)
+                                            .replaceAll(",", "")) ??
+                                    0.0),
+                                initialPurchasePrice: createLadderEasyProvider
+                                    .initialBuyPrice
+                                    .toString(),
+                                currentStockPrice: createLadderEasyProvider
+                                    .initialBuyPrice
+                                    .toString(),
+                                allocatedCash: double.parse(
+                                    createLadderEasyProvider.priorCashAllocation
+                                        .toString()),
+                                cashNeeded:
+                                    createLadderEasyProvider!.cashNeeded,
+                                isMarketOrder: true,
+                                minimumPriceForUpdateLadder: 0.0,
+                                setDefaultBuySellQty: createLadderEasyProvider
+                                    .buySellQuantityValue,
+                                newLadder: true,
+                                symSecurityCode: int.tryParse(
+                                        createLadderEasyProvider!.tickerId) ??
+                                    0,
+                                stepSize:
+                                    createLadderEasyProvider.stepSizeValue,
+                                numberOfStepsAbove: createLadderEasyProvider
+                                    .numberOfStepsAboveValue,
+                                numberOfStepsBelow:
+                                    createLadderEasyProvider.numberOfStepsBelow,
+                                initialBuyQty: createLadderEasyProvider
+                                    .initialBuyQuantityValue,
+                                actualCashAllocated: createLadderEasyProvider!
+                                    .finalCashAllocation,
+                                actualInitialBuyCash:
+                                    createLadderEasyProvider.initialBuyCash,
+                              );
+                            },
+                          );
                         }
                       },
                       child: const Text(

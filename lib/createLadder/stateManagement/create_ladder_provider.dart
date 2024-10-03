@@ -515,7 +515,7 @@ class CreateLadderProvider extends ChangeNotifier {
     Map<String, dynamic> listOfItems =
         optimalLadderCalculation!.calculateLadderParameter();
     _ladderCreationScreen3[index].calculatedNumberOfStepsAbove =
-        listOfItems['numberOfStepsAbove'];
+        listOfItems['numberOfStepsAbove'].toInt();
     _ladderCreationScreen3[index].numberOfStepsBelow =
         listOfItems['numberOfStepsBelow'];
     _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text =
@@ -624,8 +624,8 @@ class CreateLadderProvider extends ChangeNotifier {
     _ladderCreationScreen3[index].clpInitialBuyQuantity!.text =
         intToUnits(listOfItems['initialBuyQuantityValue']);
     print("hello 5");
-    _ladderCreationScreen3[index].clpStepSize!.text =
-        amountToInrFormatCLP(listOfItems['stepSizeValue'], decimalDigit: 2);
+    _ladderCreationScreen3[index].calculatedStepSize =
+        listOfItems['stepSizeValue'];
     print("hello 6");
     _ladderCreationScreen3[index].cashNeeded = listOfItems['cashNeeded'];
     print("hello 7 ${_ladderCreationScreen3[index].cashNeeded}");
@@ -690,15 +690,52 @@ class CreateLadderProvider extends ChangeNotifier {
   void updateStepSize(
       String? stringStepsize, String stringAfterDecimal, int cursorOffset) {
     double parsedStepSize = double.tryParse(stringStepsize ?? "0.0") ?? 0.0;
+    print("parsedStepSize $parsedStepSize");
     if (parsedStepSize != 0.0) {
+      print("if statement for parsedStepSize");
       updateCurrentStockValues(
           valueType: StockValueType.stepSize,
           value: stringStepsize!,
           valueAfterDecimal: stringAfterDecimal,
           cursorOffset: cursorOffset);
       _calculateBuySellQty();
-      calculateOptimalParameters(
-          numberOfStepsAboveTemp: (targetPrice - initialBuyPrice) / stepSize);
+      print(
+          "-----------------------stepSize-----------------------------${stepSize}");
+      optimalLadderCalculation = OptimalLadderCalculation(
+          initialBuyQuantityValue: int.tryParse((_ladderCreationScreen3[index]
+                  .clpInitialBuyQuantity!
+                  .text
+                  .replaceAll(",", ""))
+              .split(".")[0]),
+          initialBuyPrice: initialBuyPrice,
+          numberOfStepsAboveValue: (targetPrice - initialBuyPrice) / stepSize,
+          targetValue: targetPrice,
+          priorCashAllocation: cashAllocated,
+          tickerPrice: initialBuyPrice);
+
+      Map<String, dynamic> listOfItems =
+          optimalLadderCalculation!.calculateLadderParameter();
+
+      _ladderCreationScreen3[index].calculatedNumberOfStepsAbove =
+          listOfItems['numberOfStepsAbove'];
+      _ladderCreationScreen3[index].numberOfStepsBelow =
+          listOfItems['numberOfStepsBelow'];
+      _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text =
+          intToUnits(listOfItems['buySellQuantityValue']);
+      print("hello 4");
+      _ladderCreationScreen3[index].clpInitialBuyQuantity!.text =
+          intToUnits(listOfItems['initialBuyQuantityValue']);
+      print("hello 5");
+      _ladderCreationScreen3[index].calculatedStepSize =
+          listOfItems['stepSizeValue'];
+      print("hello 6");
+      _ladderCreationScreen3[index].cashNeeded = listOfItems['cashNeeded'];
+      print("hello 7 ${_ladderCreationScreen3[index].cashNeeded}");
+      _ladderCreationScreen3[index].cashLeft = listOfItems['cashLeft'];
+      print("hello 8");
+      _ladderCreationScreen3[index].actualCashAllocated =
+          listOfItems['finalCashAllocation'];
+      print("hello 9");
       if (buySellQty > initialBuyQty) {
         updateBuySellQtyWarning =
             "Buy/Sell quantity exceeding Initial buy quantity";

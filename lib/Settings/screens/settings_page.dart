@@ -94,7 +94,7 @@ class _SettingPageState extends State<SettingPage> {
                 Text("Ladder Creation Type"),
                 Column(children: [
                   Row(children: [
-                    Text("Beginner"),
+                    Text("Easy"),
                     SizedBox(
                       width: 30,
                       height: 30,
@@ -115,7 +115,7 @@ class _SettingPageState extends State<SettingPage> {
                     ),
                   ]),
                   Row(children: [
-                    Text("Advance"),
+                    Text("Detailed"),
                     SizedBox(
                       width: 30,
                       height: 30,
