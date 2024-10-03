@@ -9,6 +9,8 @@ import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart'
 import 'package:dozen_diamond/createLadder/screens/createladder_step2.dart';
 import 'package:dozen_diamond/createLadder/screens/createladder_step3.dart';
 import 'package:dozen_diamond/createLadder/screens/createladder_step4.dart';
+import 'package:dozen_diamond/ladder_add_or_withdraw_cash/screens/ladder_add_or_withdraw_cash_screen.dart';
+import 'package:dozen_diamond/merge_ladder/screens/merge_ladder_screen.dart';
 import 'package:provider/provider.dart';
 
 // import '../../AA_positions/screens/position_tab.dart';
@@ -119,6 +121,8 @@ class _CommonScreenState extends State<CommonScreen> {
         StockBySectorPage(
           refreshProviderState: true,
         ),
+        LadderAddOrWithdrawCashScreen(),
+        MergeLadderScreen(),
       ];
 
   @override

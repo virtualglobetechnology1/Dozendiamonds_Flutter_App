@@ -6,6 +6,7 @@ class LadderCreationScreen3 {
   TextEditingController? numberOfStepsAbove;
   int? calculatedNumberOfStepsAbove;
   TextEditingController? clpStepSize;
+  double? calculatedStepSize;
   int? numberOfStepsBelow;
   TextEditingController? clpDefaultBuySellQuantity;
   double? cashNeeded;
@@ -15,6 +16,7 @@ class LadderCreationScreen3 {
   LadderCreationScreen3({
     TextEditingController? clpInitialBuyQuantity, // Optional initialization
     int? calculatedNumberOfStepsAbove,
+    double? calculateStepSize,
     required this.numberOfStepsAbove,
     required this.clpStepSize,
     required this.numberOfStepsBelow,

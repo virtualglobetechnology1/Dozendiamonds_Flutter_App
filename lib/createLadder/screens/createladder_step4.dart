@@ -664,6 +664,122 @@ class _CreateLadder4State extends State<CreateLadder4> {
     );
   }
 
+  Widget suggestedStepSize() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              flex: 2,
+              child: Row(
+                children: [
+                  Text("Step Size", style: TextStyle(fontSize: 16)),
+                  SizedBox(
+                    width: 27,
+                    height: 27,
+                    child: InfoIconDisplay().infoIconDisplay(
+                        context,
+                        termsInfoConstant.titleStepSize,
+                        termsInfoConstant.messageStepSize),
+                  )
+                ],
+              ),
+            ),
+            SizedBox(
+              width: 30,
+            ),
+            SizedBox(
+              width: 100,
+              height: 30,
+              child: TextFormField(
+                controller: _stateProvider!.stepSizeController,
+                onTap: () {
+                  List<String> splittedValues = doublValueSplitterBydot(
+                      _stateProvider!
+                          .ladderCreationParametersScreen3.clpStepSize!.text);
+                  _stateProvider!.updateStepSize(
+                    splittedValues[0],
+                    splittedValues[1],
+                    _stateProvider!.ladderCreationParametersScreen3.clpStepSize!
+                        .text.length,
+                  );
+                },
+                onChanged: (inputStepSize) {
+                  List<String> splittedValues =
+                      doublValueSplitterBydot(inputStepSize);
+                  _stateProvider!.updateStepSize(
+                    splittedValues[0],
+                    splittedValues[1],
+                    _stateProvider!.stepSizeController.selection.baseOffset,
+                  );
+                },
+                decoration: allocatedAmountFieldDecoration(
+                    CurrencyIcon(
+                      color: _themeProvider!.defaultTheme
+                          ? Colors.black
+                          : Colors.white,
+                      size: 18,
+                    ),
+                    _themeProvider!.defaultTheme),
+                keyboardType: TextInputType.number,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget calculatedStepSize() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              flex: 3,
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: Text("Calculated Step Size",
+                        style: TextStyle(fontSize: 16)),
+                  ),
+                  SizedBox(
+                    width: 27,
+                    height: 27,
+                    child: InfoIconDisplay().infoIconDisplay(
+                        context,
+                        termsInfoConstant.titleDefaultBuySellQty,
+                        termsInfoConstant.messageDefaultBuySellQty),
+                  )
+                ],
+              ),
+            ),
+            SizedBox(
+              width: 10,
+            ),
+            Container(
+              height: 30,
+              width: 100,
+              padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+              decoration: BoxDecoration(
+                  color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+              child: Text(
+                " ${numToComma(_stateProvider!.calculatedStepSize)}",
+                style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   Widget nextCreateLadderBtn() {
     return ElevatedButton(
         onPressed: () {
@@ -673,6 +789,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
               context: context,
               builder: (context) {
                 _isBtnClicked = false;
+                print(
+                    "here is the cashNeeded for you ${_stateProvider!.cashNeeded}");
                 return ReviewLadderDialog(
                   stockName: _stateProvider!
                       .ladderCreationParametersScreen1.clpTicker!,
@@ -692,8 +810,9 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   newLadder: true,
                   symSecurityCode: _stateProvider!
                       .ladderCreationParametersScreen1.clpTickerId,
-                  stepSize: _stateProvider!.stepSize,
-                  numberOfStepsAbove: _stateProvider!.numberOfStepsAbove,
+                  stepSize: _stateProvider!.calculatedStepSize,
+                  numberOfStepsAbove:
+                      _stateProvider!.calculatedNumberOfStepsAbove,
                   numberOfStepsBelow: _stateProvider!.numberOfStepsBelow,
                   initialBuyQty: int.tryParse((_stateProvider!
                           .ladderCreationParametersScreen3
@@ -816,11 +935,14 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                   0)
                                                 numberOfStepsAboveWarningUi(),
                                               SizedBox(height: 5),
-                                              stepsizeUi(),
+                                              suggestedStepSize(),
                                               if (value
                                                       .stepSizeWarning.length !=
                                                   0)
                                                 stepsizeWarningUi(),
+                                              SizedBox(height: 5),
+                                              calculatedStepSize(),
+                                              SizedBox(height: 5),
                                               SizedBox(height: 5),
                                               numberOfStepsBelowUi(),
                                               SizedBox(height: 5),

@@ -3,7 +3,7 @@ class OptimalLadderCalculation {
   int? initialBuyQuantityValue;
   double? initialBuyPrice;
   late double stepSizeValue;
-  int numberOfStepsAboveValue;
+  double numberOfStepsAboveValue;
   double targetValue;
   late double
       averagePurchasePrice; // Mark as 'late' since it will be initialized later
@@ -103,7 +103,7 @@ class OptimalLadderCalculation {
 
   // Calculate Ladder Parameter function
   Map<String, dynamic> calculateLadderParameter() {
-    int numberOfStepsAboveTemp = numberOfStepsAboveValue;
+    double numberOfStepsAboveTemp = numberOfStepsAboveValue;
     buySellQuantityValue =
         (((initialBuyQuantityValue) ?? 0) / numberOfStepsAboveTemp).ceil();
 
