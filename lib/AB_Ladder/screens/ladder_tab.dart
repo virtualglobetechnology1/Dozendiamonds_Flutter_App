@@ -1,6 +1,9 @@
 import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:dozen_diamond/merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
+import 'package:dozen_diamond/merge_ladder/model/ladder_list_model.dart'
+    as merge_ladder;
 import 'package:fluttertoast/fluttertoast.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
@@ -44,6 +47,7 @@ class _LadderTabState extends State<LadderTab> {
   bool reinvestExtraCash = false;
 
   late LadderAddOrWithdrawCashProvider ladderAddOrWithdrawCashProvider;
+  late MergeLadderProvider mergeLadderProvider;
   late NavigationProvider navigationProvider;
 
   @override
@@ -371,8 +375,8 @@ class _LadderTabState extends State<LadderTab> {
     );
   }
 
-  Widget buildModifyOptions(BuildContext context, Ladder ladderData) {
-    modifyBtnClick = false;
+  Widget buildModifyOptions(
+      BuildContext context, Ladder ladderData, LadderListModel stockLadder) {
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Container(
@@ -438,6 +442,8 @@ class _LadderTabState extends State<LadderTab> {
 
                     Navigator.pop(context);
 
+                    ladderAddOrWithdrawCashProvider.resetValues(context);
+
                     ladderAddOrWithdrawCashProvider.availableCashInAccount =
                         1000000; // add this value from api later
                     ladderAddOrWithdrawCashProvider.target =
@@ -451,16 +457,19 @@ class _LadderTabState extends State<LadderTab> {
                             ladderData.ladNumOfStepsAbove;
                     ladderAddOrWithdrawCashProvider.orderSize =
                         ladderData.ladDefaultBuySellQuantity;
-                    ladderAddOrWithdrawCashProvider.currentPrice =
-                        4437; // add this value from api later
+                    ladderAddOrWithdrawCashProvider.currentPrice = double.parse(
+                        stockLadder.currentPrice.toString() ??
+                            '0'); //4437; // add this value from api later
                     ladderAddOrWithdrawCashProvider.currentStockOwn =
                         ladderData.ladCurrentQuantity;
                     ladderAddOrWithdrawCashProvider.cashNeeded =
                         double.parse(ladderData.ladCashNeeded.toString());
 
+                    ladderAddOrWithdrawCashProvider.isWithdraw = false;
+
                     navigationProvider.previousSelectedIndex =
                         navigationProvider.selectedIndex;
-                    navigationProvider.selectedIndex = 9;
+                    navigationProvider.selectedIndex = 10;
                   },
                 ),
               ),
@@ -480,7 +489,38 @@ class _LadderTabState extends State<LadderTab> {
                     "Withdraw Cash from ladder",
                     style: TextStyle(color: Colors.white, fontSize: 16),
                   ),
-                  onTap: () async {},
+                  onTap: () async {
+                    Navigator.pop(context);
+
+                    ladderAddOrWithdrawCashProvider.resetValues(context);
+
+                    ladderAddOrWithdrawCashProvider.availableCashInAccount =
+                        1000000; // add this value from api later
+                    ladderAddOrWithdrawCashProvider.target =
+                        double.parse(ladderData.ladTargetPrice.toString());
+                    ladderAddOrWithdrawCashProvider.cashAlreadyAllocated =
+                        double.parse(ladderData.ladCashAllocated.toString());
+                    ladderAddOrWithdrawCashProvider.stepSize =
+                        (double.parse(ladderData.ladTargetPrice.toString()) -
+                                double.parse(
+                                    ladderData.ladInitialBuyPrice.toString())) /
+                            ladderData.ladNumOfStepsAbove;
+                    ladderAddOrWithdrawCashProvider.orderSize =
+                        ladderData.ladDefaultBuySellQuantity;
+                    ladderAddOrWithdrawCashProvider.currentPrice = double.parse(
+                        stockLadder.currentPrice.toString() ??
+                            '0'); //4437; // add this value from api later
+                    ladderAddOrWithdrawCashProvider.currentStockOwn =
+                        ladderData.ladCurrentQuantity;
+                    ladderAddOrWithdrawCashProvider.cashNeeded =
+                        double.parse(ladderData.ladCashNeeded.toString());
+
+                    ladderAddOrWithdrawCashProvider.isWithdraw = true;
+
+                    navigationProvider.previousSelectedIndex =
+                        navigationProvider.selectedIndex;
+                    navigationProvider.selectedIndex = 10;
+                  },
                 ),
               ),
               Container(
@@ -499,7 +539,52 @@ class _LadderTabState extends State<LadderTab> {
                     "Merge two ladders",
                     style: TextStyle(color: Colors.white, fontSize: 16),
                   ),
-                  onTap: () async {},
+                  onTap: () async {
+                    Navigator.pop(context);
+
+                    print(ladderData.ladStatus);
+                    print(ladderData.ladCurrentQuantity);
+                    print(ladderData.ladTicker);
+
+                    if (ladderData.ladCurrentQuantity > 0) {
+                      // if(true) {
+
+                      List<Ladder> initialBoughtLadderList = stockLadder.ladders
+                          .where((ladder) => (ladder.ladCurrentQuantity > 0 &&
+                              ladder.ladId != ladderData.ladId))
+                          .toList();
+
+                      if (initialBoughtLadderList.isNotEmpty) {
+                        mergeLadderProvider.availableCashInAccount =
+                            1000000; // add this value from api later
+
+                        mergeLadderProvider.currentPrice = double.parse(
+                            stockLadder.currentPrice.toString() ??
+                                '0'); //4437; // add this value from api later
+
+                        await storeValueInLadderL1(context, ladderData);
+
+                        await storeValueInLadderList(
+                            context, initialBoughtLadderList);
+
+                        navigationProvider.previousSelectedIndex =
+                            navigationProvider.selectedIndex;
+                        navigationProvider.selectedIndex = 11;
+                      } else {
+                        showDialog(
+                          context: context,
+                          builder: (context) => mergeLadderAlertDialog(context,
+                              "You should have more then 1 ladders of same stock to merge ladders with initial buy done"),
+                        );
+                      }
+                    } else {
+                      showDialog(
+                        context: context,
+                        builder: (context) => mergeLadderAlertDialog(context,
+                            "You can't add ladder who's initial buy does not take place or Ladder reached his target price"),
+                      );
+                    }
+                  },
                 ),
               ),
               Container(
@@ -566,8 +651,135 @@ class _LadderTabState extends State<LadderTab> {
     );
   }
 
+  Widget mergeLadderAlertDialog(BuildContext context, String message) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                20,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  message,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                TextButton(
+                  onPressed: () async {
+                    Navigator.pop(context);
+                  },
+                  child: const Text(
+                    "Ok",
+                    style: TextStyle(color: Color(0xFF0099CC)),
+                  ),
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  storeValueInLadderL1(BuildContext context, Ladder ladderData) {
+    mergeLadderProvider.selectedLadderL1 = merge_ladder.Ladder(
+      ladId: ladderData.ladId ?? 0,
+      ladUserId: ladderData.ladUserId ?? 0,
+      ladDefinitionId: ladderData.ladDefinitionId,
+      ladPositionId: ladderData.ladPositionId,
+      ladTicker: ladderData.ladTicker,
+      ladName: ladderData.ladName,
+      ladStatus: (ladderData.ladStatus == FilterOption.active)
+          ? merge_ladder.FilterOption.active
+          : merge_ladder.FilterOption.inactive,
+      ladTickerId: ladderData.ladTickerId ?? 0,
+      ladExchange: ladderData.ladExchange,
+      ladTradingMode: ladderData.ladTradingMode,
+      ladCashAllocated: ladderData.ladCashAllocated.toString(),
+      ladCashGain: ladderData.ladCashGain.toString(),
+      ladCashLeft: ladderData.ladCashLeft.toString(),
+      ladLastTradePrice: ladderData.ladLastTradePrice,
+      ladLastTradeOrderPrice: ladderData.ladLastTradeOrderPrice,
+      ladMinimumPrice: ladderData.ladMinimumPrice.toString(),
+      ladExtraCashGenerated: ladderData.ladExtraCashGenerated.toString(),
+      ladExtraCashLeft: ladderData.ladExtraCashLeft.toString(),
+      ladRealizedProfit: ladderData.ladRealizedProfit.toString(),
+      ladInitialBuyQuantity: ladderData.ladInitialBuyQuantity,
+      ladDefaultBuySellQuantity: ladderData.ladDefaultBuySellQuantity,
+      ladTargetPrice: ladderData.ladTargetPrice.toString(),
+      ladNumOfStepsAbove: ladderData.ladNumOfStepsAbove,
+      ladNumOfStepsBelow: ladderData.ladNumOfStepsBelow,
+      ladCashNeeded: ladderData.ladCashNeeded.toString(),
+      ladInitialBuyPrice: ladderData.ladInitialBuyPrice.toString(),
+      ladCurrentQuantity: ladderData.ladCurrentQuantity,
+      ladInitialBuyExecuted: ladderData.ladInitialBuyExecuted,
+    );
+  }
+
+  storeValueInLadderList(BuildContext context, List<Ladder> ladderDataList) {
+    mergeLadderProvider.ladderList.clear();
+    for (int i = 0; i < ladderDataList.length; i++) {
+      mergeLadderProvider.ladderList.add(merge_ladder.Ladder(
+        ladId: ladderDataList[i].ladId ?? 0,
+        ladUserId: ladderDataList[i].ladUserId ?? 0,
+        ladDefinitionId: ladderDataList[i].ladDefinitionId,
+        ladPositionId: ladderDataList[i].ladPositionId,
+        ladTicker: ladderDataList[i].ladTicker,
+        ladName: ladderDataList[i].ladName,
+        ladStatus: (ladderDataList[i].ladStatus == FilterOption.active)
+            ? merge_ladder.FilterOption.active
+            : merge_ladder.FilterOption.inactive,
+        ladTickerId: ladderDataList[i].ladTickerId ?? 0,
+        ladExchange: ladderDataList[i].ladExchange,
+        ladTradingMode: ladderDataList[i].ladTradingMode,
+        ladCashAllocated: ladderDataList[i].ladCashAllocated.toString(),
+        ladCashGain: ladderDataList[i].ladCashGain.toString(),
+        ladCashLeft: ladderDataList[i].ladCashLeft.toString(),
+        ladLastTradePrice: ladderDataList[i].ladLastTradePrice,
+        ladLastTradeOrderPrice: ladderDataList[i].ladLastTradeOrderPrice,
+        ladMinimumPrice: ladderDataList[i].ladMinimumPrice.toString(),
+        ladExtraCashGenerated:
+            ladderDataList[i].ladExtraCashGenerated.toString(),
+        ladExtraCashLeft: ladderDataList[i].ladExtraCashLeft.toString(),
+        ladRealizedProfit: ladderDataList[i].ladRealizedProfit.toString(),
+        ladInitialBuyQuantity: ladderDataList[i].ladInitialBuyQuantity,
+        ladDefaultBuySellQuantity: ladderDataList[i].ladDefaultBuySellQuantity,
+        ladTargetPrice: ladderDataList[i].ladTargetPrice.toString(),
+        ladNumOfStepsAbove: ladderDataList[i].ladNumOfStepsAbove,
+        ladNumOfStepsBelow: ladderDataList[i].ladNumOfStepsBelow,
+        ladCashNeeded: ladderDataList[i].ladCashNeeded.toString(),
+        ladInitialBuyPrice: ladderDataList[i].ladInitialBuyPrice.toString(),
+        ladCurrentQuantity: ladderDataList[i].ladCurrentQuantity,
+        ladInitialBuyExecuted: ladderDataList[i].ladInitialBuyExecuted,
+      ));
+    }
+  }
+
   Widget ladderUi(
-      {required Ladder ladderData,
+      {required LadderListModel stockLadder,
+      required Ladder ladderData,
       required ThemeProvider value,
       required LadderProvider ladderState,
       required int stockIndex,
@@ -873,8 +1085,8 @@ class _LadderTabState extends State<LadderTab> {
                       modifyBtnClick = true;
                       showDialog(
                         context: context,
-                        builder: (context) =>
-                            buildModifyOptions(context, ladderData),
+                        builder: (context) => buildModifyOptions(
+                            context, ladderData, stockLadder),
                       );
                     }
                   },
@@ -1025,6 +1237,7 @@ class _LadderTabState extends State<LadderTab> {
                         stockLadderData.selectedFilter ==
                             stockLadderData.ladders[i].ladStatus)
                       ladderUi(
+                          stockLadder: stockLadderData,
                           ladderData: stockLadderData.ladders[i],
                           ladderState: ladderState,
                           stockIndex: stockIndex,

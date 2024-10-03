@@ -411,7 +411,7 @@ class CreateLadderEasyProvider extends ChangeNotifier {
           initialBuyQuantityValue:
               int.parse(initialBuyQuantityTextEditingController.text),
           initialBuyPrice: initialBuyPrice,
-          numberOfStepsAboveValue: numberOfStepsAboveValue,
+          numberOfStepsAboveValue: numberOfStepsAboveValue.toDouble(),
           targetValue: targetValue,
           priorCashAllocation: priorCashAllocation,
           tickerPrice: tickerPrice);

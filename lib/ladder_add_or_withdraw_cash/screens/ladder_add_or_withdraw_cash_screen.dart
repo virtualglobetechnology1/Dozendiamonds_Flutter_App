@@ -43,7 +43,7 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                     children: [
                       Text(
                         (ladderAddOrWithdrawCashProvider.isWithdraw)
-                            ? "Withdraw Cash from ladder"
+                            ? "Extra cash to withdraw from ladder"
                             : 'Add Cash to Ladder',
                         style: TextStyle(fontSize: 20),
                       ),
@@ -117,7 +117,7 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
           child: Center(
             child: Text(
               (ladderAddOrWithdrawCashProvider.isWithdraw)
-                  ? "Withdraw Cash"
+                  ? "Extra cash to withdraw"
                   : "Add Cash",
             ),
           ),
@@ -296,18 +296,21 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
         ),
         Row(
           children: [
-            const Expanded(
+            Expanded(
               flex: 1,
               child: Text(
-                "New Stock to Buy",
+                (ladderAddOrWithdrawCashProvider.isWithdraw)
+                    ? "New Stock to sell"
+                    : "New Stock to Buy",
               ),
             ),
             Expanded(
               flex: 1,
               child: Align(
                 alignment: Alignment.centerRight,
-                child: Text(
-                    "${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.newStockToBuy.toStringAsFixed(2)}"
+                child: Text(ladderAddOrWithdrawCashProvider.newStockToBuy
+                        .abs()
+                        .toStringAsFixed(0)
                     // "0.0",
 
                     ),

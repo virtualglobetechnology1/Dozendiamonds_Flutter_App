@@ -3,7 +3,7 @@ class OptimalLadderCalculation {
   int? initialBuyQuantityValue;
   double? initialBuyPrice;
   late double stepSizeValue;
-  int numberOfStepsAboveValue;
+  double numberOfStepsAboveValue;
   double targetValue;
   late double
       averagePurchasePrice; // Mark as 'late' since it will be initialized later
@@ -58,7 +58,6 @@ class OptimalLadderCalculation {
 
   // Calculate optimal parameters function
   void calculateOptimalParameters() {
-    // print("in the calculation optimal parameters $cashNeeded and $cashLeft");
     while (true) {
       print("in the loop");
       if (cashNeeded > cashLeft!) {
@@ -66,24 +65,22 @@ class OptimalLadderCalculation {
         calculations();
         if (cashLeft! > cashNeeded) {
           calculations();
-          // print(
-          //     "here is the great number of steps above $numberOfStepsAboveValue");
           _addCurrentValuesToList();
           break;
         }
       } else if (cashLeft! > cashNeeded) {
         numberOfStepsAboveValue++;
         calculations();
-        // print(
-        //     "here is the 3 cashLeft $cashLeft and $cashNeeded and $numberOfStepsAboveValue");
         if (cashNeeded > cashLeft!) {
           numberOfStepsAboveValue--;
           calculations();
-          // print(
-          //     "here is the less number of steps above $numberOfStepsAboveValue");
           _addCurrentValuesToList();
           break;
         }
+      } else {
+        calculations();
+        _addCurrentValuesToList();
+        break;
       }
     }
   }
@@ -106,7 +103,7 @@ class OptimalLadderCalculation {
 
   // Calculate Ladder Parameter function
   Map<String, dynamic> calculateLadderParameter() {
-    int numberOfStepsAboveTemp = numberOfStepsAboveValue;
+    double numberOfStepsAboveTemp = numberOfStepsAboveValue;
     buySellQuantityValue =
         (((initialBuyQuantityValue) ?? 0) / numberOfStepsAboveTemp).ceil();
 

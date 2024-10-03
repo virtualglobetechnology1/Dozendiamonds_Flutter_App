@@ -14,7 +14,7 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
   double cashAlreadyAllocated = 0.0; //975223.90;
   double stepSize = 0.0; //113.56;
   int orderSize = 0; //4;
-  double currentPrice = 4437.44;
+  double currentPrice = 0; //4437.44;
   int currentStockOwn = 0; //156;
   double cashNeeded = 0.0; //319321.10;
 
@@ -81,6 +81,27 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
   set newOrderSize(int value) {
     _newOrderSize = value;
     notifyListeners();
+  }
+
+  void resetValues(BuildContext context) {
+
+    availableCashInAccount = 1000000;
+    target = 0.0; //8630.30;
+    cashAlreadyAllocated = 0.0; //975223.90;
+    stepSize = 0.0; //113.56;
+    orderSize = 0; //4;
+    currentPrice = 0; //4437.44;
+    currentStockOwn = 0; //156;
+    cashNeeded = 0.0; //319321.10;
+
+    isWithdraw = false;
+    adderAddOrWithdrawCashError = "";
+    updateCheckbox = false;
+    newStockToBuy = 0.0;
+    newCashNeeded = 0.0;
+    newExtraCashGeneratedPerTrade = 0.0;
+    newOrderSize = 0;
+
   }
 
   Future<void> addAndWithdrawLadderCash(BuildContext context) async {
@@ -220,6 +241,8 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       } else {
         adderAddOrWithdrawCashError = "";
       }
+    } else {
+      adderAddOrWithdrawCashError = "";
     }
   }
 
@@ -282,8 +305,8 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       print(b);
       print(maximumCashUserCanWithdraw);
 
-      if(double.parse(addOrWithdrawCashTextController.text) > maximumCashUserCanWithdraw) {
-        adderAddOrWithdrawCashError = "Please decrease the withdraw cash value";
+      if(double.parse(addOrWithdrawCashTextController.text) > maximumCashUserCanWithdraw.abs()) {
+        adderAddOrWithdrawCashError = "Please add value less then ${maximumCashUserCanWithdraw.abs()}";
       } else {
         adderAddOrWithdrawCashError = "";
       }
