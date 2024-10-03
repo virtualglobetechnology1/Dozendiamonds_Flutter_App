@@ -60,6 +60,7 @@ class OptimalLadderCalculation {
   void calculateOptimalParameters() {
     // print("in the calculation optimal parameters $cashNeeded and $cashLeft");
     while (true) {
+      print("in the loop");
       if (cashNeeded > cashLeft!) {
         numberOfStepsAboveValue--;
         calculations();
@@ -107,13 +108,14 @@ class OptimalLadderCalculation {
   Map<String, dynamic> calculateLadderParameter() {
     int numberOfStepsAboveTemp = numberOfStepsAboveValue;
     buySellQuantityValue =
-        (((initialBuyQuantityValue) ?? 0) / numberOfStepsAboveValue).ceil();
+        (((initialBuyQuantityValue) ?? 0) / numberOfStepsAboveTemp).ceil();
+
     calculations();
     calculateOptimalParameters();
 
-    numberOfStepsAboveValue = numberOfStepsAboveTemp;
     buySellQuantityValue =
-        ((initialBuyQuantityValue ?? 0.0) / numberOfStepsAboveValue).floor();
+        ((initialBuyQuantityValue ?? 0.0) / numberOfStepsAboveTemp).floor();
+
     calculations();
     calculateOptimalParameters();
 
