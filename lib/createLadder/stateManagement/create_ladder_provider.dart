@@ -595,7 +595,11 @@ class CreateLadderProvider extends ChangeNotifier {
     int parsedNumberOfStepsAbove =
         int.tryParse(stringNumberOfStepsAbove ?? "") ?? 0;
     optimalLadderCalculation = OptimalLadderCalculation(
-        initialBuyQuantityValue: initialBuyQty,
+        initialBuyQuantityValue: int.tryParse((_ladderCreationScreen3[index]
+                .clpInitialBuyQuantity!
+                .text
+                .replaceAll(",", ""))
+            .split(".")[0]),
         initialBuyPrice: initialBuyPrice,
         numberOfStepsAboveValue: parsedNumberOfStepsAbove,
         targetValue: targetPrice,
