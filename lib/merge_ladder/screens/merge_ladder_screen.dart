@@ -1,8 +1,6 @@
-
-
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:test_flutter/global/constants/currency_constants.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../model/ladder_list_model.dart';
@@ -17,16 +15,18 @@ class MergeLadderScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
-    currencyConstantsProvider = Provider.of<CurrencyConstants>(context, listen: true);
-    mergeLadderProvider = Provider.of<MergeLadderProvider>(context, listen: true);
+    currencyConstantsProvider =
+        Provider.of<CurrencyConstants>(context, listen: true);
+    mergeLadderProvider =
+        Provider.of<MergeLadderProvider>(context, listen: true);
 
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (bool didPop, var result) {
-        navigationProvider.selectedIndex = navigationProvider.previousSelectedIndex;
+    return WillPopScope(
+      onWillPop: () async {
+        navigationProvider.selectedIndex =
+            navigationProvider.previousSelectedIndex;
 
+        return false;
       },
       child: SafeArea(
         child: Scaffold(
@@ -40,89 +40,73 @@ class MergeLadderScreen extends StatelessWidget {
                   const SizedBox(
                     height: 10,
                   ),
-
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
                         'Merge Ladders',
-                        style: TextStyle(
-                            fontSize: 20
-                        ),
+                        style: TextStyle(fontSize: 20),
                       ),
                     ],
                   ),
-
                   const SizedBox(
                     height: 15,
                   ),
-
                   Text(
-                    'Target : ${currencyConstantsProvider.currency}${mergeLadderProvider.target}',
+                    'Target : ${currencyConstantsProvider.currency}${mergeLadderProvider.selectedLadderL1.ladTargetPrice}',
                   ),
-
                   const SizedBox(
                     height: 5,
                   ),
-
                   Text(
-                    'Cash Already Allocated : ${currencyConstantsProvider.currency}${mergeLadderProvider.cashAlreadyAllocated}',
+                    'Cash Already Allocated : ${currencyConstantsProvider.currency}${mergeLadderProvider.selectedLadderL1.ladCashAllocated}',
                   ),
-
                   const SizedBox(
                     height: 5,
                   ),
-
                   Text(
-                    'Step Size : ${currencyConstantsProvider.currency}${mergeLadderProvider.stepSize}',
+                    'Step Size : ${currencyConstantsProvider.currency}${(double.parse(mergeLadderProvider.selectedLadderL1.ladTargetPrice) - double.parse(mergeLadderProvider.selectedLadderL1.ladInitialBuyPrice)) / mergeLadderProvider.selectedLadderL1.ladNumOfStepsAbove}',
                   ),
-
                   const SizedBox(
                     height: 5,
                   ),
-
                   Text(
-                    'Order Size : ${mergeLadderProvider.orderSize}',
+                    'Order Size : ${mergeLadderProvider.selectedLadderL1.ladDefaultBuySellQuantity}',
                   ),
-
                   const SizedBox(
                     height: 5,
                   ),
-
                   Text(
                     'Current Price : ${currencyConstantsProvider.currency}${mergeLadderProvider.currentPrice}',
                   ),
-
                   const SizedBox(
                     height: 5,
                   ),
-
                   Text(
-                    'Current Stock Owned : ${mergeLadderProvider.currentStockOwn}',
+                    'Current Stock Owned : ${mergeLadderProvider.selectedLadderL1.ladCurrentQuantity}',
                   ),
-
                   const SizedBox(
                     height: 5,
                   ),
-
                   Text(
-                    'Cash Needed : ${currencyConstantsProvider.currency}${mergeLadderProvider.cashNeeded}',
+                    'Cash Needed : ${currencyConstantsProvider.currency}${mergeLadderProvider.selectedLadderL1.ladCashNeeded}',
                   ),
-
                   const SizedBox(
                     height: 25,
                   ),
-
                   buildLadderTable(context),
-
+                  (mergeLadderProvider.selectedLadderId != "")
+                      ? SizedBox(
+                          height: 30,
+                        )
+                      : Container(),
+                  (mergeLadderProvider.selectedLadderId.toString() != "")
+                      ? buildAcceptChangeButton(context)
+                      : Container(),
                   SizedBox(
-                    height: 30,
+                    height: 20,
                   ),
-
-                  (mergeLadderProvider.selectedLadder != "")
-                      ?buildAcceptChangeButton(context)
-                      :Container(),
-
+                  buildBottomLabelSection(context),
                 ],
               ),
             ),
@@ -137,7 +121,6 @@ class MergeLadderScreen extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         ElevatedButton(
-
           style: OutlinedButton.styleFrom(
             backgroundColor: const Color(0xFF0099CC),
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
@@ -148,14 +131,10 @@ class MergeLadderScreen extends StatelessWidget {
               color: Color(0xFF0099CC),
             ),
           ),
-          onPressed: () {
-
-          },
-          child: const Text(
-              'Merge Ladders',
+          onPressed: () {},
+          child: const Text('Merge Ladders',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white)
-          ),
+              style: TextStyle(color: Colors.white)),
         ),
       ],
     );
@@ -164,22 +143,26 @@ class MergeLadderScreen extends StatelessWidget {
   Widget buildLadderTable(BuildContext context) {
     return Column(
       children: [
-        buildLadderTableHeading(context, "Target", "Initial Buy Price", "Number of Stocks", "Cash Needed", "Active or Inactive", "Select"),
-
+        buildLadderTableHeading(context, "Target", "Initial Buy Price",
+            "Number of Stocks", "Cash Needed", "Active or Inactive", "Select"),
         Container(
-          height: MediaQuery.of(context).size.height * 0.2,
+          height: MediaQuery.of(context).size.height * 0.15,
           child: ListView.builder(
-              itemCount: mergeLadderProvider.stockLadders.length,
+              itemCount: mergeLadderProvider.ladderList.length,
               itemBuilder: (BuildContext context, int index) {
-                return Column(
-                  children: [
-                    for (var i = 0; i < mergeLadderProvider.stockLadders[index].ladders.length; i++)
-                      buildLadderTableBodyTitleElement(
-                        mergeLadderProvider.stockLadders[index].ladders[i],
-                          context,
-                      ),
-                  ],
+                return buildLadderTableBodyTitleElement(
+                  mergeLadderProvider.ladderList[index],
+                  context,
                 );
+                // return Column(
+                //   children: [
+                //     for (var i = 0; i < mergeLadderProvider.stockLadders[index].ladders.length; i++)
+                //       buildLadderTableBodyTitleElement(
+                //         mergeLadderProvider.stockLadders[index].ladders[i],
+                //           context,
+                //       ),
+                //   ],
+                // );
               }),
         ),
       ],
@@ -194,11 +177,12 @@ class MergeLadderScreen extends StatelessWidget {
       String heading4,
       String heading5,
       String heading6,
-      {bool currentPriceCell = false, Key? key, bool formatToComma = false}) {
-    return  IntrinsicHeight(
+      {bool currentPriceCell = false,
+      Key? key,
+      bool formatToComma = false}) {
+    return IntrinsicHeight(
       key: key,
       child: Row(children: [
-
         Flexible(
           child: Container(
             height: double.infinity,
@@ -247,7 +231,6 @@ class MergeLadderScreen extends StatelessWidget {
             ),
           ),
         ),
-
         Flexible(
           child: Container(
             height: double.infinity,
@@ -264,7 +247,6 @@ class MergeLadderScreen extends StatelessWidget {
             ),
           ),
         ),
-
         Flexible(
           child: Container(
             height: double.infinity,
@@ -281,7 +263,6 @@ class MergeLadderScreen extends StatelessWidget {
             ),
           ),
         ),
-
         Flexible(
           child: Container(
             height: double.infinity,
@@ -298,19 +279,16 @@ class MergeLadderScreen extends StatelessWidget {
             ),
           ),
         ),
-
       ]),
     );
   }
 
   Widget buildLadderTableBodyTitleElement(
-      Ladder ladderData,
-      BuildContext context,
+      Ladder ladderData, BuildContext context,
       {bool currentPriceCell = false, Key? key, bool formatToComma = false}) {
-    return  IntrinsicHeight(
+    return IntrinsicHeight(
       key: key,
       child: Row(children: [
-
         Flexible(
           child: Container(
             height: double.infinity,
@@ -323,7 +301,6 @@ class MergeLadderScreen extends StatelessWidget {
             child: Text(
               ladderData.ladTargetPrice,
               textAlign: TextAlign.center,
-
             ),
           ),
         ),
@@ -339,7 +316,6 @@ class MergeLadderScreen extends StatelessWidget {
             child: Text(
               ladderData.ladInitialBuyPrice,
               textAlign: TextAlign.center,
-
             ),
           ),
         ),
@@ -358,7 +334,6 @@ class MergeLadderScreen extends StatelessWidget {
             ),
           ),
         ),
-
         Flexible(
           child: Container(
             height: double.infinity,
@@ -374,7 +349,6 @@ class MergeLadderScreen extends StatelessWidget {
             ),
           ),
         ),
-
         Flexible(
           child: Container(
             height: double.infinity,
@@ -390,7 +364,6 @@ class MergeLadderScreen extends StatelessWidget {
             ),
           ),
         ),
-
         Flexible(
           child: Container(
             height: double.infinity,
@@ -404,19 +377,180 @@ class MergeLadderScreen extends StatelessWidget {
               width: 30,
               height: 30,
               child: Checkbox(
-
                 tristate: true, // Example with tristate
-                value: mergeLadderProvider.selectedLadder == ladderData.ladId.toString(),
+                value: mergeLadderProvider.selectedLadderId ==
+                    ladderData.ladId.toString(),
                 activeColor: Colors.blue,
                 onChanged: (bool? newValue) {
-                  mergeLadderProvider.selectedLadder = ladderData.ladId.toString();
+                  if (mergeLadderProvider.selectedLadderId !=
+                      ladderData.ladId.toString()) {
+                    mergeLadderProvider.selectedLadderId =
+                        ladderData.ladId.toString();
+                    mergeLadderProvider.selectedLadderL2 = ladderData;
+                    mergeLadderProvider.mergeLadders();
+                  } else {
+                    mergeLadderProvider.selectedLadderId = "";
+                  }
                 },
               ),
             ),
           ),
         ),
-
       ]),
+    );
+  }
+
+  Widget buildBottomLabelSection(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "Target",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                    "${currencyConstantsProvider.currency}${mergeLadderProvider.targetPrice3.toStringAsFixed(2)}"
+                    // "0.0",
+
+                    ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "New Initial Buy Price",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                    "${currencyConstantsProvider.currency}${mergeLadderProvider.initialBuyPrice3.toStringAsFixed(2)}"
+                    // "0.0",
+
+                    ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                // "Total Cost Allocated",
+                "New Initial Buy Quantity",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                    "${currencyConstantsProvider.currency}${mergeLadderProvider.initialQuantity3.toStringAsFixed(2)}"
+                    // "0.0",
+
+                    ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "New Cash Needed",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                    "${currencyConstantsProvider.currency}${mergeLadderProvider.cashNeeded3.toString()}"
+                    // "-",
+
+                    ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "New Step Size",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(mergeLadderProvider.stepSize3.toString()
+                    // "-",
+
+                    ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "New Buy sell quantity",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(mergeLadderProvider.defaultQuantity3.toString()
+                    // "-",
+
+                    ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 25,
+        ),
+      ],
     );
   }
 }
