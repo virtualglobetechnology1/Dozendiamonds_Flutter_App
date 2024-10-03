@@ -1199,7 +1199,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           child: Container(
             alignment: Alignment.centerRight,
             child: Text(
-              "${amountToInrFormat(context, stateProvider.extraCashInSimulation)} (${amountToInrFormat(context, ((stateProvider.extraCashInSimulation) / (stateProvider.buyInSimulation + stateProvider.sellInSimulation)))})",
+              "${amountToInrFormat(context, stateProvider.extraCashInSimulation)} (${amountToInrFormat(context, (_defaultBuySellQty * _stepSize) / 2)})",
               style: TextStyle(
                 color: Color(0xFF0099CC),
                 fontWeight: FontWeight.bold,
