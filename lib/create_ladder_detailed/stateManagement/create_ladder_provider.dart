@@ -615,7 +615,7 @@ class CreateLadderProvider extends ChangeNotifier {
     _ladderCreationScreen3[index].numberOfStepsAbove!.text =
         intToUnits(parsedNumberOfStepsAbove);
     _ladderCreationScreen3[index].calculatedNumberOfStepsAbove =
-        listOfItems['numberOfStepsAbove'];
+        (listOfItems['numberOfStepsAbove']).toInt();
     _ladderCreationScreen3[index].numberOfStepsBelow =
         listOfItems['numberOfStepsBelow'];
     _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text =
@@ -699,54 +699,72 @@ class CreateLadderProvider extends ChangeNotifier {
           valueAfterDecimal: stringAfterDecimal,
           cursorOffset: cursorOffset);
       _calculateBuySellQty();
-      print(
-          "-----------------------stepSize-----------------------------${stepSize}");
-      optimalLadderCalculation = OptimalLadderCalculation(
-          initialBuyQuantityValue: int.tryParse((_ladderCreationScreen3[index]
-                  .clpInitialBuyQuantity!
-                  .text
-                  .replaceAll(",", ""))
-              .split(".")[0]),
-          initialBuyPrice: initialBuyPrice,
-          numberOfStepsAboveValue: (targetPrice - initialBuyPrice) / stepSize,
-          targetValue: targetPrice,
-          priorCashAllocation: cashAllocated,
-          tickerPrice: initialBuyPrice);
-
-      Map<String, dynamic> listOfItems =
-          optimalLadderCalculation!.calculateLadderParameter();
-
-      _ladderCreationScreen3[index].calculatedNumberOfStepsAbove =
-          listOfItems['numberOfStepsAbove'];
-      _ladderCreationScreen3[index].numberOfStepsBelow =
-          listOfItems['numberOfStepsBelow'];
-      _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text =
-          intToUnits(listOfItems['buySellQuantityValue']);
-      print("hello 4");
-      _ladderCreationScreen3[index].clpInitialBuyQuantity!.text =
-          intToUnits(listOfItems['initialBuyQuantityValue']);
-      print("hello 5");
-      _ladderCreationScreen3[index].calculatedStepSize =
-          listOfItems['stepSizeValue'];
-      print("hello 6");
-      _ladderCreationScreen3[index].cashNeeded = listOfItems['cashNeeded'];
-      print("hello 7 ${_ladderCreationScreen3[index].cashNeeded}");
-      _ladderCreationScreen3[index].cashLeft = listOfItems['cashLeft'];
-      print("hello 8");
-      _ladderCreationScreen3[index].actualCashAllocated =
-          listOfItems['finalCashAllocation'];
-      print("hello 9");
-      if (buySellQty > initialBuyQty) {
-        updateBuySellQtyWarning =
-            "Buy/Sell quantity exceeding Initial buy quantity";
+      if ((int.tryParse(_ladderCreationScreen3[index]
+                      .clpDefaultBuySellQuantity!
+                      .text) ??
+                  0) >
+              (int.tryParse(_ladderCreationScreen3[index]
+                      .clpInitialBuyQuantity!
+                      .text) ??
+                  0) ||
+          (targetPrice - initialBuyPrice) < stepSize) {
+        if ((int.tryParse(_ladderCreationScreen3[index]
+                    .clpDefaultBuySellQuantity!
+                    .text) ??
+                0) >
+            (int.tryParse(_ladderCreationScreen3[index]
+                    .clpInitialBuyQuantity!
+                    .text) ??
+                0)) {
+          updateBuySellQtyWarning =
+              "Buy/Sell quantity exceeding Initial buy quantity";
+        } else {
+          updateBuySellQtyWarning = "";
+        }
+        if ((targetPrice - initialBuyPrice) < stepSize) {
+          updateStepsizeWarning =
+              "Step size is exceeding difference between target price and intial buy price";
+        } else {
+          updateStepsizeWarning = "";
+        }
       } else {
-        updateBuySellQtyWarning = "";
-      }
-      if ((targetPrice - initialBuyPrice) < stepSize) {
-        updateStepsizeWarning =
-            "Step size is exceeding difference between target price and intial buy price";
-      } else {
-        updateStepsizeWarning = "";
+        print(
+            "we have a problem $buySellQty and $initialBuyQty and price $initialBuyPrice and $targetPrice");
+        optimalLadderCalculation = OptimalLadderCalculation(
+            initialBuyQuantityValue: int.tryParse((_ladderCreationScreen3[index]
+                    .clpInitialBuyQuantity!
+                    .text
+                    .replaceAll(",", ""))
+                .split(".")[0]),
+            initialBuyPrice: initialBuyPrice,
+            numberOfStepsAboveValue: (targetPrice - initialBuyPrice) / stepSize,
+            targetValue: targetPrice,
+            priorCashAllocation: cashAllocated,
+            tickerPrice: initialBuyPrice);
+
+        Map<String, dynamic> listOfItems =
+            optimalLadderCalculation!.calculateLadderParameter();
+
+        _ladderCreationScreen3[index].calculatedNumberOfStepsAbove =
+            (listOfItems['numberOfStepsAbove']).toInt();
+        _ladderCreationScreen3[index].numberOfStepsBelow =
+            listOfItems['numberOfStepsBelow'];
+        _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text =
+            intToUnits(listOfItems['buySellQuantityValue']);
+        print("hello 4");
+        _ladderCreationScreen3[index].clpInitialBuyQuantity!.text =
+            intToUnits(listOfItems['initialBuyQuantityValue']);
+        print("hello 5");
+        _ladderCreationScreen3[index].calculatedStepSize =
+            listOfItems['stepSizeValue'];
+        print("hello 6");
+        _ladderCreationScreen3[index].cashNeeded = listOfItems['cashNeeded'];
+        print("hello 7 ${_ladderCreationScreen3[index].cashNeeded}");
+        _ladderCreationScreen3[index].cashLeft = listOfItems['cashLeft'];
+        print("hello 8");
+        _ladderCreationScreen3[index].actualCashAllocated =
+            listOfItems['finalCashAllocation'];
+        print("hello 9");
       }
     } else {
       updateStepsizeWarning = "Please enter valid step size";

@@ -260,7 +260,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
             ),
             Container(
               height: 30,
-              width: 50,
+              width: 100,
               padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
               decoration: BoxDecoration(
                   color: Colors.grey, borderRadius: BorderRadius.circular(5)),
