@@ -3,6 +3,7 @@ import 'package:dozen_diamond/Ladder_creation_option/screens/show_ladder_creatio
 import 'package:dozen_diamond/AB_Ladder/widgets/review_ladder_dialog.dart';
 import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
@@ -249,6 +250,9 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   MyTextField(
+                    textInputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.digitsOnly
+                    ],
                     controller:
                         createLadderEasyProvider.targetTextEditingController,
                     borderRadius: 5,
@@ -351,6 +355,9 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   MyTextField(
+                    textInputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.digitsOnly
+                    ],
                     controller: createLadderEasyProvider
                         .initialBuyQuantityTextEditingController,
                     borderRadius: 5,
@@ -436,6 +443,9 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   MyTextField(
+                    textInputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.digitsOnly
+                    ],
                     controller: createLadderEasyProvider
                         .numberOfStepsAboveTextEditingController,
                     borderRadius: 5,
@@ -592,18 +602,23 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                     },
                   ).then((dialogBoxResponse) async {
                     if (dialogBoxResponse == "ladderCreated") {
-                      createLadderEasyProvider.ladderDetailsList.removeAt(0);
+                      if (createLadderEasyProvider
+                          .ladderDetailsList.isNotEmpty) {
+                        createLadderEasyProvider.ladderDetailsList.removeAt(0);
+                      }
+
+                      stateProvider.index = stateProvider.index + 1;
                       createLadderEasyProvider.refreshLadderValues();
                       print("here is the result 0");
                       if (createLadderEasyProvider
                           .ladderDetailsList.isNotEmpty) {
-                        Navigator.pop(context);
+                        // Navigator.pop(context);
                         print("here is the result 1");
                         Navigator.push(
                           context,
                           MaterialPageRoute(
                             builder: (context) => LadderCreationOptionScreen(
-                              indexOfLadder: 0,
+                              indexOfLadder: stateProvider.index,
                               message: "Choose your ladder creation option",
                               navigationProvider: navigationProvider,
                               createLadderEasyProvider:
