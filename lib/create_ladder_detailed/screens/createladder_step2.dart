@@ -172,10 +172,14 @@ class _CreateLadder2State extends State<CreateLadder2> {
                 child: Text("Target Price Multiplier (K)",
                     style: TextStyle(fontSize: 16)),
               ),
-              InfoIconDisplay().infoIconDisplay(
-                  context,
-                  termsInfoConstant.titleMultiplier,
-                  termsInfoConstant.messageMultiplier)
+              SizedBox(
+                width: 10,
+                height: 10,
+                child: InfoIconDisplay().infoIconDisplay(
+                    context,
+                    termsInfoConstant.titleMultiplier,
+                    termsInfoConstant.messageMultiplier),
+              )
             ],
           ),
         ),
@@ -372,7 +376,10 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                     children: [
                                       initialBuyPriceUi(
                                           currencyConstantsProvider),
-                                      SizedBox(height: 10),
+                                      SizedBox(height: 5),
+                                      minimumPriceUi(currencyConstantsProvider),
+                                      Divider(height: 2, color: Colors.white),
+                                      SizedBox(height: 5),
                                       kFormulaUi(),
                                       SizedBox(height: 10),
                                       targetPriceMultiplierUi(),
@@ -382,12 +389,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                               .targetPriceWarning.length !=
                                           0)
                                         targetPriceWarningUi(),
-                                      SizedBox(height: 10),
-                                      minimumPriceUi(currencyConstantsProvider),
-                                      if (_stateProvider!
-                                              .minimumPriceWarning.length !=
-                                          0)
-                                        minimumPriceWarningUi(),
                                     ],
                                   );
                                 });
