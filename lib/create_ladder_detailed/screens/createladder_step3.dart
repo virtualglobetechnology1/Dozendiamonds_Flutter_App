@@ -109,7 +109,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
           children: [
             Row(
               children: [
-                Text("Cash Allocated", style: TextStyle(fontSize: 16)),
+                Text("Cash Assigned", style: TextStyle(fontSize: 16)),
                 InfoIconDisplay().infoIconDisplay(
                     context,
                     termsInfoConstant.titleCashAllocated,
@@ -474,12 +474,12 @@ class _CreateLadder3State extends State<CreateLadder3> {
     );
   }
 
-  Widget formulaCheckBox(String parameter, bool forQuantity) {
+  Widget formulaCheckBox(bool forQuantity) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
-          'Show Formula of $parameter',
+          'Show Formula',
           style: const TextStyle(fontSize: 12, color: Colors.yellow),
         ),
         Checkbox(
@@ -493,6 +493,10 @@ class _CreateLadder3State extends State<CreateLadder3> {
                 : _stateProvider!.displayFormulaOfInitialBuyCash =
                     value ?? false;
           },
+          side: const BorderSide(
+            color: Colors.white, // White outline
+            width: 2, // You can adjust the width if needed
+          ),
         ),
       ],
     );
@@ -617,11 +621,20 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                 estInitialBuyCashUi(
                                                     currencyConstantsProvider),
                                                 SizedBox(height: 2),
-                                                formulaCheckBox(
-                                                    "Initial Buy Cash", false),
+                                                formulaCheckBox(false),
                                                 _stateProvider!
                                                         .displayFormulaOfInitialBuyCash
-                                                    ? estInitialBuyCashFormulaUi()
+                                                    ? Column(
+                                                        children: [
+                                                          estInitialBuyCashFormulaUi(),
+                                                          SizedBox(height: 2),
+                                                          Divider(
+                                                              height: 2,
+                                                              color:
+                                                                  Colors.white),
+                                                          SizedBox(height: 5),
+                                                        ],
+                                                      )
                                                     : SizedBox(),
                                                 SizedBox(height: 2),
                                                 initialBuyQtyUi(),
@@ -631,9 +644,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                     0)
                                                   initialBuyQtyWarning(),
                                                 SizedBox(height: 2),
-                                                formulaCheckBox(
-                                                    "Initial Buy Quantity",
-                                                    true),
+                                                formulaCheckBox(true),
                                                 SizedBox(height: 2),
                                                 _stateProvider!
                                                         .displayFormulaOfInitialBuyQuantity
