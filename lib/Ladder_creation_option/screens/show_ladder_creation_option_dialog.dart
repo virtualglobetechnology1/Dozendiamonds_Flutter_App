@@ -44,7 +44,7 @@ class _LadderCreationOptionScreenState
     });
   }
 
-  Widget customUi() {
+  Widget customUi(BuildContext buildContext) {
     return Column(
       children: [
         Text(
@@ -70,7 +70,7 @@ class _LadderCreationOptionScreenState
                 widget.navigationProvider.previousSelectedIndex =
                     widget.navigationProvider.selectedIndex;
                 widget.navigationProvider.selectedIndex = 5;
-                Navigator.pop(context); // Close the current screen
+                Navigator.pop(buildContext); // Close the current screen
               },
               child: const Text('Advance'),
             ),
@@ -101,10 +101,10 @@ class _LadderCreationOptionScreenState
                   );
                 }
                 // Navigate to Easy Ladder Creation Option
+                Navigator.pop(buildContext); // Close the current screen
                 widget.navigationProvider.previousSelectedIndex =
                     widget.navigationProvider.selectedIndex;
                 widget.navigationProvider.selectedIndex = 8;
-                Navigator.pop(context); // Close the current screen
               },
               child: const Text('Easy'),
             ),
@@ -114,7 +114,7 @@ class _LadderCreationOptionScreenState
     );
   }
 
-  Widget beginnerUi() {
+  Widget beginnerUi(BuildContext buildContext) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
@@ -127,7 +127,7 @@ class _LadderCreationOptionScreenState
           onPressed: () {
             // Provide to Easy Ladder Creation
             widget.createLadderEasyProvider.ladderDetailsList.clear();
-            for (int i = 0;
+            for (int i = widget.indexOfLadder;
                 i < widget.value.ladderCreationScreen1.length;
                 i++) {
               widget.createLadderEasyProvider.ladderDetailsList.add(
@@ -142,11 +142,10 @@ class _LadderCreationOptionScreenState
                 ),
               );
             }
-            print("we are in the esay");
+            Navigator.pop(buildContext);
             widget.navigationProvider.previousSelectedIndex =
                 widget.navigationProvider.selectedIndex;
             widget.navigationProvider.selectedIndex = 8;
-            Navigator.pop(context);
           },
           child: const Text('Proceed to Easy Ladder Creation'),
         ),
@@ -154,7 +153,7 @@ class _LadderCreationOptionScreenState
     );
   }
 
-  Widget advancedUi() {
+  Widget advancedUi(BuildContext buildContext) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
@@ -169,7 +168,7 @@ class _LadderCreationOptionScreenState
             widget.navigationProvider.previousSelectedIndex =
                 widget.navigationProvider.selectedIndex;
             widget.navigationProvider.selectedIndex = 5;
-            Navigator.pop(context); // Close the current screen
+            Navigator.pop(buildContext); // Close the current screen
           },
           child: const Text('Proceed to Detailed Ladder Creation'),
         ),
@@ -177,7 +176,7 @@ class _LadderCreationOptionScreenState
     );
   }
 
-  Widget customLadderCreationOption() {
+  Widget customLadderCreationOption(BuildContext buildContext) {
     // If ladderCreationType is null, show a loading spinner
     if (ladderCreationType == null) {
       return Center(
@@ -242,17 +241,17 @@ class _LadderCreationOptionScreenState
           const SizedBox(height: 20),
           // Display the appropriate UI based on ladderCreationType
           ladderCreationType == "custom"
-              ? customUi()
+              ? customUi(buildContext)
               : ladderCreationType == 'beginner'
-                  ? beginnerUi()
-                  : advancedUi(),
+                  ? beginnerUi(buildContext)
+                  : advancedUi(buildContext),
         ],
       ),
     );
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext buildContext) {
     return Scaffold(
       body: Stack(
         children: [
@@ -264,13 +263,13 @@ class _LadderCreationOptionScreenState
                 SizedBox(
                   height: AppBar().preferredSize.height * 1.2,
                 ),
-                customLadderCreationOption(),
+                customLadderCreationOption(buildContext),
               ],
             ),
           ),
           CustomHomeAppBarWithProvider(
             backButton: true,
-            backIndex: 4,
+            isForPop: true,
           ),
         ],
       ),
