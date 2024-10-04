@@ -655,7 +655,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                   });
                 },
                 child: const Text(
-                  'Save Ladder',
+                  'Show Ladder',
                   textAlign: TextAlign.center,
                 ),
               )
