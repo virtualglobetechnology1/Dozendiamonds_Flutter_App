@@ -493,6 +493,10 @@ class _CreateLadder3State extends State<CreateLadder3> {
                 : _stateProvider!.displayFormulaOfInitialBuyCash =
                     value ?? false;
           },
+          side: const BorderSide(
+            color: Colors.white, // White outline
+            width: 2, // You can adjust the width if needed
+          ),
         ),
       ],
     );

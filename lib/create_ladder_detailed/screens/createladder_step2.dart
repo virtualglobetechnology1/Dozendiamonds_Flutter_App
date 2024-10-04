@@ -173,14 +173,10 @@ class _CreateLadder2State extends State<CreateLadder2> {
                 child: Text("Target Price Multiplier (K)",
                     style: TextStyle(fontSize: 16)),
               ),
-              SizedBox(
-                width: 10,
-                height: 10,
-                child: InfoIconDisplay().infoIconDisplay(
-                    context,
-                    termsInfoConstant.titleMultiplier,
-                    termsInfoConstant.messageMultiplier),
-              )
+              InfoIconDisplay().infoIconDisplay(
+                  context,
+                  termsInfoConstant.titleMultiplier,
+                  termsInfoConstant.messageMultiplier),
             ],
           ),
         ),
