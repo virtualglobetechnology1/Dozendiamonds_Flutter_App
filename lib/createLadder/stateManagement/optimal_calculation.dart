@@ -104,24 +104,33 @@ class OptimalLadderCalculation {
   // Calculate Ladder Parameter function
   Map<String, dynamic> calculateLadderParameter() {
     double numberOfStepsAboveTemp = numberOfStepsAboveValue;
+    int initialBuyQtyTemp = initialBuyQuantityValue ?? 0;
     buySellQuantityValue =
-        (((initialBuyQuantityValue) ?? 0) / numberOfStepsAboveTemp).ceil();
-
+        (((initialBuyQtyTemp) ?? 0) / numberOfStepsAboveTemp).ceil();
+    print(
+        "here is your buySellQuantity in the calculation ceil $buySellQuantityValue and $numberOfStepsAboveValue and $numberOfStepsAboveTemp ");
     calculations();
     calculateOptimalParameters();
 
     buySellQuantityValue =
-        ((initialBuyQuantityValue ?? 0.0) / numberOfStepsAboveTemp).floor();
-
-    calculations();
-    calculateOptimalParameters();
+        ((initialBuyQtyTemp ?? 0.0) / numberOfStepsAboveTemp).floor();
+    if (buySellQuantityValue != 0) {
+      print(
+          "here is your buySellQuantity in the calculation floor $buySellQuantityValue and $initialBuyQtyTemp and $numberOfStepsAboveTemp ");
+      calculations();
+      calculateOptimalParameters();
+    }
 
     // Compare and assign the best results
-    if (listOfValues[0]['finalCashAllocation'] >
-        listOfValues[1]['finalCashAllocation']) {
-      return _assignValuesFromList(0);
+    if (listOfValues.length == 2) {
+      if (listOfValues[0]['finalCashAllocation'] >
+          listOfValues[1]['finalCashAllocation']) {
+        return _assignValuesFromList(0);
+      } else {
+        return _assignValuesFromList(1);
+      }
     } else {
-      return _assignValuesFromList(1);
+      return _assignValuesFromList(0);
     }
   }
 

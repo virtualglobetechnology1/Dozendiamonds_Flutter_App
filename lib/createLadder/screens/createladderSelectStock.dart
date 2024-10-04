@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
+import 'package:dozen_diamond/Ladder_creation_option/screens/show_ladder_creation_option_dialog.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_creation_screen1.dart';
 import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
@@ -484,101 +485,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         });
   }
 
-  Widget showLadderCreationOptionDialog(
-      String msg, BuildContext context, value) {
-    return AlertDialog(
-      backgroundColor: Colors.transparent,
-      content: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.only(
-              top: 20,
-              bottom: 10,
-              left: 20,
-              right: 20,
-            ),
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: Colors.black,
-              borderRadius: BorderRadius.circular(
-                20,
-              ),
-              border: Border.all(
-                color: Colors.white,
-              ),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  msg,
-                  style: const TextStyle(
-                    color: Colors.white,
-                  ),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    TextButton(
-                      onPressed: () async {
-                        Navigator.of(context).pop();
-                        _navigationProvider.previousSelectedIndex =
-                            _navigationProvider.selectedIndex;
-                        _navigationProvider.selectedIndex = 5;
-                      },
-                      child: const Text(
-                        "Advance",
-                        style: TextStyle(
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () {
-                        Navigator.of(context).pop();
-
-                        createLadderEasyProvider.ladderDetailsList.clear();
-
-                        for (int i = 0;
-                            i < value.ladderCreationScreen1.length;
-                            i++) {
-                          createLadderEasyProvider.ladderDetailsList
-                              .add(LadderDetails(
-                            ladTickerId:
-                                value.ladderCreationScreen1[i].clpTickerId,
-                            ladTicker: value.ladderCreationScreen1[i].clpTicker,
-                            ladInitialBuyPrice: value.ladderCreationScreen1[i]
-                                .clpInitialPurchasePrice!.text,
-                            ladCashAllocated:
-                                value.cashAllocatedControllerList[i].text,
-                          ));
-                        }
-
-                        _navigationProvider.previousSelectedIndex =
-                            _navigationProvider.selectedIndex;
-                        _navigationProvider.selectedIndex = 8;
-                      },
-                      child: const Text(
-                        "Easy",
-                        style: TextStyle(
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ],
-                )
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget warningMessageDialog(String msg, BuildContext context) {
     return AlertDialog(
       backgroundColor: Colors.transparent,
@@ -678,48 +584,51 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   print("help is here ${value.ladderCreationScreen1.length}");
                   await stateProvider!.changeCashAllocated();
 
-                  String ladderCreationType =
-                      await SharedPreferenceManager.getLadderCreationType() ??
-                          "";
+                  // String ladderCreationType =
+                  //     await SharedPreferenceManager.getLadderCreationType() ??
+                  //         "";
 
-                  if (ladderCreationType == 'beginner') {
-                    createLadderEasyProvider.ladderDetailsList.clear();
+                  // if (ladderCreationType == 'beginner') {
+                  //   createLadderEasyProvider.ladderDetailsList.clear();
 
-                    for (int i = 0;
-                        i < value.ladderCreationScreen1.length;
-                        i++) {
-                      createLadderEasyProvider.ladderDetailsList
-                          .add(LadderDetails(
-                        ladTickerId: value.ladderCreationScreen1[i].clpTickerId,
-                        ladTicker: value.ladderCreationScreen1[i].clpTicker,
-                        ladInitialBuyPrice: value.ladderCreationScreen1[i]
-                            .clpInitialPurchasePrice!.text,
-                        ladCashAllocated:
-                            value.cashAllocatedControllerList[i].text,
-                      ));
-                    }
+                  //   for (int i = 0;
+                  //       i < value.ladderCreationScreen1.length;
+                  //       i++) {
+                  //     createLadderEasyProvider.ladderDetailsList
+                  //         .add(LadderDetails(
+                  //       ladTickerId: value.ladderCreationScreen1[i].clpTickerId,
+                  //       ladTicker: value.ladderCreationScreen1[i].clpTicker,
+                  //       ladInitialBuyPrice: value.ladderCreationScreen1[i]
+                  //           .clpInitialPurchasePrice!.text,
+                  //       ladCashAllocated:
+                  //           value.cashAllocatedControllerList[i].text,
+                  //     ));
+                  //   }
 
-                    _navigationProvider.previousSelectedIndex =
-                        _navigationProvider.selectedIndex;
-                    _navigationProvider.selectedIndex = 8;
-                  } else if (ladderCreationType == 'custom') {
-                    showDialog(
-                      context: context,
-                      barrierDismissible: false,
-                      builder: (context) {
-                        return showLadderCreationOptionDialog(
-                            "Select Ladder creation option", context, value);
-                      },
-                    );
-                  } else {
-                    _navigationProvider.previousSelectedIndex =
-                        _navigationProvider.selectedIndex;
-                    _navigationProvider.selectedIndex = 5;
-                  }
+                  //   _navigationProvider.previousSelectedIndex =
+                  //       _navigationProvider.selectedIndex;
+                  //   _navigationProvider.selectedIndex = 8;
+                  // } else if (ladderCreationType == 'custom') {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => LadderCreationOptionScreen(
+                        indexOfLadder: value.index,
+                        message: "Choose your ladder creation option",
+                        navigationProvider: _navigationProvider,
+                        createLadderEasyProvider: createLadderEasyProvider,
+                        value: value, // Replace with the correct value object
+                      ),
+                    ),
+                  );
+                  // } else {
+                  //   _navigationProvider.previousSelectedIndex =
+                  //       _navigationProvider.selectedIndex;
+                  //   _navigationProvider.selectedIndex = 5;
+                  // }
                 }
               },
-              child: Text(
-                  "Select ${value.ladderCreationParametersScreen1.clpTicker} Parameters"),
+              child: Text("Confirm Allocation"),
             ),
           );
         },

@@ -1,5 +1,3 @@
-
-
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -18,7 +16,8 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
   int currentStockOwn = 0; //156;
   double cashNeeded = 0.0; //319321.10;
 
-  TextEditingController addOrWithdrawCashTextController = TextEditingController(text: "");
+  TextEditingController addOrWithdrawCashTextController =
+      TextEditingController(text: "");
 
   bool _isWithdraw = false;
 
@@ -84,7 +83,6 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
   }
 
   void resetValues(BuildContext context) {
-
     availableCashInAccount = 1000000;
     target = 0.0; //8630.30;
     cashAlreadyAllocated = 0.0; //975223.90;
@@ -101,15 +99,13 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     newCashNeeded = 0.0;
     newExtraCashGeneratedPerTrade = 0.0;
     newOrderSize = 0;
-
   }
 
   Future<void> addAndWithdrawLadderCash(BuildContext context) async {
-
-    if(addOrWithdrawCashTextController.text != "") {
+    if (addOrWithdrawCashTextController.text != "") {
       int Ca;
 
-      if(isWithdraw) {
+      if (isWithdraw) {
         Ca = -int.parse(addOrWithdrawCashTextController.text);
       } else {
         Ca = int.parse(addOrWithdrawCashTextController.text);
@@ -120,11 +116,12 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       double old_step_size = stepSize;
       double current_price = currentPrice;
 
-      double old_number_of_steps = (T-current_price)/ old_step_size;
+      double old_number_of_steps = (T - current_price) / old_step_size;
 
       double old_cash_needed = cashNeeded;
 
-      Map<String, dynamic> values = await calculateNewValues(Ca, T, quantities_hold, old_number_of_steps, old_cash_needed, current_price);
+      Map<String, dynamic> values = await calculateNewValues(Ca, T,
+          quantities_hold, old_number_of_steps, old_cash_needed, current_price);
 
       print(values);
 
@@ -132,33 +129,37 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       newCashNeeded = values['new_cash_needed'];
       newExtraCashGeneratedPerTrade = values['extra_cash_generated_per_trade'];
       newOrderSize = values['order_size'];
-
     }
   }
 
-  Map<String, dynamic> calculateNewValues(Ca, T, quantities_hold, old_number_of_steps, old_cash_needed, current_price) {
-
+  Map<String, dynamic> calculateNewValues(Ca, T, quantities_hold,
+      old_number_of_steps, old_cash_needed, current_price) {
     var newValue = [];
 
     // Step 2: Calculate X using the formula
 
-    double X = (Ca / current_price) * (2 * T - 2 * current_price) / (2 * T - current_price);
+    double X = (Ca / current_price) *
+        (2 * T - 2 * current_price) /
+        (2 * T - current_price);
 
     // Step 3: Iterate over steps
 
     double new_number_of_steps;
 
-    for(int i=1; i<=5; i++) {
+    for (int i = 1; i <= 5; i++) {
       int k = 0;
-      if(i == 1){
+      if (i == 1) {
         k = 3;
       } else {
         k = 2;
       }
-      for(int j=0; j<k; j++) {
-
-        if(j == 0) {
+      for (int j = 0; j < k; j++) {
+        if (j == 0) {
+          if (old_number_of_steps == 1) {
+            new_number_of_steps = old_number_of_steps;
+          } else {
             new_number_of_steps = old_number_of_steps - i;
+          }
         } else {
           new_number_of_steps = old_number_of_steps + i;
         }
@@ -171,18 +172,15 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
 
         // Store the values in newValue
 
-        newValue.add(
-            {
-              'D': D,
-              'new_number_of_steps': new_number_of_steps,
-              'difference_of_x': difference_of_x
-            }
-        );
-
+        newValue.add({
+          'D': D,
+          'new_number_of_steps': new_number_of_steps,
+          'difference_of_x': difference_of_x
+        });
       }
 
       // Compare and remove based on difference of x
-      if(newValue[0]['difference_of_x'] > newValue[1]['difference_of_x']) {
+      if (newValue[0]['difference_of_x'] > newValue[1]['difference_of_x']) {
         newValue.removeAt(0);
       } else {
         newValue.removeAt(1);
@@ -194,10 +192,13 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     Map<String, dynamic> final_object = newValue[0];
 
     // Step 5: Calculate final stocks to be bought
-    double final_stocks_to_be_bought = final_object['D'] * final_object['new_number_of_steps'] - quantities_hold;
+    double final_stocks_to_be_bought =
+        final_object['D'] * final_object['new_number_of_steps'] -
+            quantities_hold;
 
     // Step 6: Calculate new r
-    double r = (final_stocks_to_be_bought + quantities_hold) / (T - current_price);
+    double r =
+        (final_stocks_to_be_bought + quantities_hold) / (T - current_price);
 
     // Step 7: Calculate new cash needed
     double new_cash_needed = (current_price * current_price * r) / 2;
@@ -210,10 +211,12 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     double cash_to_be_returned = Ca - (A + B);
 
     //Step 9: Calculate step size
-    double step_size = (T - current_price) / final_object['new_number_of_steps'];
+    double step_size =
+        (T - current_price) / final_object['new_number_of_steps'];
 
     // Step 10: Calculate extra cash generated per trade
-    double extra_cash_generated_per_trade = (final_stocks_to_be_bought + quantities_hold) * step_size / 2;
+    double extra_cash_generated_per_trade =
+        (final_stocks_to_be_bought + quantities_hold) * step_size / 2;
 
     return {
       'number_of_steps_above': final_object['new_number_of_steps'],
@@ -223,21 +226,19 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       'extra_cash_generated_per_trade': extra_cash_generated_per_trade,
       'new_cash_needed': new_cash_needed,
     };
-
-
   }
 
   void validateAddCashToLadderPrice(BuildContext context) {
-    if(addOrWithdrawCashTextController.text != "") {
-      if(double.parse(addOrWithdrawCashTextController.text) > availableCashInAccount) {
+    if (addOrWithdrawCashTextController.text != "") {
+      if (double.parse(addOrWithdrawCashTextController.text) >
+          availableCashInAccount) {
         adderAddOrWithdrawCashError = "Your Account Cash is not Enough";
-      } else if(availableCashInAccount < minimumCashUserCanAdd(context)) {
-
+      } else if (availableCashInAccount < minimumCashUserCanAdd(context)) {
         adderAddOrWithdrawCashError = "Not enough cash in account";
-
-      }else if(double.parse(addOrWithdrawCashTextController.text) < minimumCashUserCanAdd(context)) {
-
-        adderAddOrWithdrawCashError = "Your you can't add cash less then ${minimumCashUserCanAdd(context).toStringAsFixed(2)}";
+      } else if (double.parse(addOrWithdrawCashTextController.text) <
+          minimumCashUserCanAdd(context)) {
+        adderAddOrWithdrawCashError =
+            "Your you can't add cash less then ${minimumCashUserCanAdd(context).toStringAsFixed(2)}";
       } else {
         adderAddOrWithdrawCashError = "";
       }
@@ -247,7 +248,6 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
   }
 
   double minimumCashUserCanAdd(BuildContext context) {
-
     double p = currentPrice;
     double t = target;
     double step_size = stepSize;
@@ -255,7 +255,7 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     int na; // number of steps above
     int nb; // number of steps below
 
-    na = ((t-p) / step_size).floor();
+    na = ((t - p) / step_size).floor();
 
     print("number of steps above");
     // print(p);
@@ -268,7 +268,7 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     print("number of steps below");
     print(nb);
 
-    double minmum_cash_user_can_add = (na*p) + ((nb * p) / 2);
+    double minmum_cash_user_can_add = (na * p) + ((nb * p) / 2);
 
     print("minmum_cash_user_can_add");
     print(minmum_cash_user_can_add);
@@ -277,40 +277,40 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
   }
 
   void validateWithdrawCashToLadderPrice(BuildContext context) {
-    if(addOrWithdrawCashTextController.text != "") {
-
+    if (addOrWithdrawCashTextController.text != "") {
       double p = currentPrice;
       // double r = old Rate of sell
       int Q = currentStockOwn; //quantities hold before selling
       double T = target; //target price
       double S = stepSize;
 
-      double r = Q/(T-p);
+      double r = Q / (T - p);
 
-    //   a ->Current account value = ((p2 r)/2 + Qp)
+      //   a ->Current account value = ((p2 r)/2 + Qp)
 
-      double a = (((p*p) * r)/2 + Q * p);
+      double a = (((p * p) * r) / 2 + Q * p);
 
-    // b -> Cash Needed to buy least number of shares for selling  = (T2)/2S
+      // b -> Cash Needed to buy least number of shares for selling  = (T2)/2S
 
-      double b = (T * 2) / 2 *S;
-    // 1 unit at every step till target price
-    //
-    //
-    // Maximum cash user can withdraw = a - b
+      double b = (T * 2) / 2 * S;
+      // 1 unit at every step till target price
+      //
+      //
+      // Maximum cash user can withdraw = a - b
 
-      double maximumCashUserCanWithdraw = a-b;
+      double maximumCashUserCanWithdraw = a - b;
 
       print(a);
       print(b);
       print(maximumCashUserCanWithdraw);
 
-      if(double.parse(addOrWithdrawCashTextController.text) > maximumCashUserCanWithdraw.abs()) {
-        adderAddOrWithdrawCashError = "Please add value less then ${maximumCashUserCanWithdraw.abs()}";
+      if (double.parse(addOrWithdrawCashTextController.text) >
+          maximumCashUserCanWithdraw.abs()) {
+        adderAddOrWithdrawCashError =
+            "Please add value less then ${maximumCashUserCanWithdraw.abs()}";
       } else {
         adderAddOrWithdrawCashError = "";
       }
-
     }
   }
 }

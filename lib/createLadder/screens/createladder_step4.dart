@@ -3,11 +3,13 @@ import 'package:dozen_diamond/AB_Ladder/widgets/review_ladder_dialog.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
+import 'package:dozen_diamond/Ladder_creation_option/screens/show_ladder_creation_option_dialog.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
@@ -39,6 +41,9 @@ class _CreateLadder4State extends State<CreateLadder4> {
   bool _isBtnClicked = false;
 
   late CurrencyConstants currencyConstantsProvider;
+
+  late CreateLadderEasyProvider createLadderEasyProvider;
+
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
 
   void initState() {
@@ -845,7 +850,35 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   //   Navigator.pop(context);
                   // }
                   _stateProvider!.index = _stateProvider!.index + 1;
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => LadderCreationOptionScreen(
+                        indexOfLadder: _stateProvider!.index,
+                        message: "Choose your ladder creation option",
+                        navigationProvider: _navigationProvider,
+                        createLadderEasyProvider: createLadderEasyProvider,
+                        value:
+                            _stateProvider, // Replace with the correct value object
+                      ),
+                    ),
+                  );
+
                   _navigationProvider.selectedIndex = 5;
+                  // showDialog(
+                  //     context: context,
+                  //     barrierDismissible: false,
+                  //     builder: (context) {
+                  //       return showLadderCreationOptionDialog(
+                  //         _stateProvider!.index,
+                  //           "Select Ladder creation option",
+                  //           context,
+                  //           value,
+                  //           _navigationProvider,
+                  //           createLadderEasyProvider);
+                  //     },
+                  //   );
+
                   // Navigator.of(context).pushReplacement(
                   //   MaterialPageRoute(
                   //     builder: (context) => CreateLadder2(),
@@ -892,6 +925,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
+    createLadderEasyProvider =
+        Provider.of<CreateLadderEasyProvider>(context, listen: true);
     CurrencyConstants currencyConstantsProvider = Provider.of(context);
     return Scaffold(
       key: _key,
