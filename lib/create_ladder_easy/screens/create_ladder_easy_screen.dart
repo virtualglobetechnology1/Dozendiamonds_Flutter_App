@@ -537,7 +537,15 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
         (createLadderEasyProvider.updateCheckbox &&
                 createLadderEasyProvider.targetErrorText == "" &&
                 createLadderEasyProvider.initialBuyErrorText == "" &&
-                createLadderEasyProvider.numberOfStepAboveErrorText == "")
+                createLadderEasyProvider.numberOfStepAboveErrorText == "" &&
+                createLadderEasyProvider.targetTextEditingController.text !=
+                    "" &&
+                createLadderEasyProvider
+                        .initialBuyQuantityTextEditingController.text !=
+                    "" &&
+                createLadderEasyProvider
+                        .numberOfStepsAboveTextEditingController.text !=
+                    "")
             ? ElevatedButton(
                 style: OutlinedButton.styleFrom(
                   backgroundColor: const Color(0xFF0099CC),

@@ -623,7 +623,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   // }
                 }
               },
-              child: Text("Confirm Allocation"),
+              child: Text("Confirm Assigned Cash"),
             ),
           );
         },

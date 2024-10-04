@@ -203,29 +203,48 @@ class _LadderCreationOptionScreenState
                       fontSize: 20,
                     ),
                   ),
-                  Row(
-                    children: [
-                      Text(
-                        "current price: ",
-                        style: TextStyle(
-                          fontSize: 16,
-                        ),
-                      ),
-                      Text(
-                        "${currencyConstantsProvider.currency}${widget.value.ladderCreationScreen1[widget.indexOfLadder].clpInitialPurchasePrice!.text}",
-                        style: TextStyle(
-                          fontSize: 18,
-                        ),
-                      ),
-                    ],
+                  // Row(
+                  //   children: [
+                  //     Text(
+                  //       "current price: ",
+                  //       style: TextStyle(
+                  //         fontSize: 16,
+                  //       ),
+                  //     ),
+                  //     Text(
+                  //       "${currencyConstantsProvider.currency}${widget.value.ladderCreationScreen1[widget.indexOfLadder].clpInitialPurchasePrice!.text}",
+                  //       style: TextStyle(
+                  //         fontSize: 18,
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
+                ],
+              ),
+              SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "Carrent Price: ",
+                    style: TextStyle(
+                      fontSize: 16,
+                    ),
+                  ),
+                  Text(
+                    "${currencyConstantsProvider.currency}${widget.value.ladderCreationScreen1[widget.indexOfLadder].clpInitialPurchasePrice!.text}",
+                    style: TextStyle(
+                      fontSize: 16,
+                    ),
                   ),
                 ],
               ),
               SizedBox(height: 10),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Cash Allocated: ",
+                    "Cash Assigned: ",
                     style: TextStyle(
                       fontSize: 16,
                     ),
@@ -233,7 +252,7 @@ class _LadderCreationOptionScreenState
                   Text(
                     "${currencyConstantsProvider.currency}${widget.value.cashAllocatedControllerList[widget.indexOfLadder].text}",
                     style: TextStyle(
-                      fontSize: 20,
+                      fontSize: 16,
                     ),
                   ),
                 ],
