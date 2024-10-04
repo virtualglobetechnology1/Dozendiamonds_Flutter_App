@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
+import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
 import 'package:dozen_diamond/merge_ladder/model/ladder_list_model.dart'
@@ -49,6 +50,7 @@ class _LadderTabState extends State<LadderTab> {
   late LadderAddOrWithdrawCashProvider ladderAddOrWithdrawCashProvider;
   late MergeLadderProvider mergeLadderProvider;
   late NavigationProvider navigationProvider;
+  late FundsProvider fundsProvider;
 
   @override
   void initState() {
@@ -445,7 +447,9 @@ class _LadderTabState extends State<LadderTab> {
                     ladderAddOrWithdrawCashProvider.resetValues(context);
 
                     ladderAddOrWithdrawCashProvider.availableCashInAccount =
-                        1000000; // add this value from api later
+                        double.parse(fundsProvider.accountCashDetails?.data
+                                ?.accountUnallocatedCash ??
+                            '1000000'); // add this value from api later
                     ladderAddOrWithdrawCashProvider.target =
                         double.parse(ladderData.ladTargetPrice.toString());
                     ladderAddOrWithdrawCashProvider.cashAlreadyAllocated =
@@ -495,7 +499,9 @@ class _LadderTabState extends State<LadderTab> {
                     ladderAddOrWithdrawCashProvider.resetValues(context);
 
                     ladderAddOrWithdrawCashProvider.availableCashInAccount =
-                        1000000; // add this value from api later
+                        double.parse(fundsProvider.accountCashDetails?.data
+                                ?.accountUnallocatedCash ??
+                            '1000000'); // add this value from api later
                     ladderAddOrWithdrawCashProvider.target =
                         double.parse(ladderData.ladTargetPrice.toString());
                     ladderAddOrWithdrawCashProvider.cashAlreadyAllocated =
@@ -556,7 +562,9 @@ class _LadderTabState extends State<LadderTab> {
 
                       if (initialBoughtLadderList.isNotEmpty) {
                         mergeLadderProvider.availableCashInAccount =
-                            1000000; // add this value from api later
+                            double.parse(fundsProvider.accountCashDetails?.data
+                                    ?.accountUnallocatedCash ??
+                                '1000000'); // add this value from api later
 
                         mergeLadderProvider.currentPrice = double.parse(
                             stockLadder.currentPrice.toString() ??
@@ -1253,6 +1261,7 @@ class _LadderTabState extends State<LadderTab> {
 
   @override
   Widget build(BuildContext context) {
+    fundsProvider = Provider.of<FundsProvider>(context, listen: true);
     ladderAddOrWithdrawCashProvider =
         Provider.of<LadderAddOrWithdrawCashProvider>(context, listen: true);
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);

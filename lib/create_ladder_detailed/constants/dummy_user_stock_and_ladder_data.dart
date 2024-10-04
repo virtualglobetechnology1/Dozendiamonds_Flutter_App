@@ -1,4 +1,4 @@
-import 'package:dozen_diamond/createLadder/models/ladder_creation_tickers_response.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_tickers_response.dart';
 import '../../global/constants/currency_constants.dart';
 import '../models/ladder_creation_tickers_response.dart'
     as ladder_creation_tickers_response;

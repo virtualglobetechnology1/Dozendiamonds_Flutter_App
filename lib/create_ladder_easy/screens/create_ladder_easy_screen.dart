@@ -1,7 +1,7 @@
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
-import 'package:dozen_diamond/Ladder_creation_option/screens/show_ladder_creation_option_dialog.dart';
+import 'package:dozen_diamond/create_ladder/screens/show_ladder_creation_option_dialog.dart';
 import 'package:dozen_diamond/AB_Ladder/widgets/review_ladder_dialog.dart';
-import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -544,7 +544,15 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
         (createLadderEasyProvider.updateCheckbox &&
                 createLadderEasyProvider.targetErrorText == "" &&
                 createLadderEasyProvider.initialBuyErrorText == "" &&
-                createLadderEasyProvider.numberOfStepAboveErrorText == "")
+                createLadderEasyProvider.numberOfStepAboveErrorText == "" &&
+                createLadderEasyProvider.targetTextEditingController.text !=
+                    "" &&
+                createLadderEasyProvider
+                        .initialBuyQuantityTextEditingController.text !=
+                    "" &&
+                createLadderEasyProvider
+                        .numberOfStepsAboveTextEditingController.text !=
+                    "")
             ? ElevatedButton(
                 style: OutlinedButton.styleFrom(
                   backgroundColor: const Color(0xFF0099CC),
@@ -598,6 +606,9 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                             createLadderEasyProvider!.finalCashAllocation,
                         actualInitialBuyCash:
                             createLadderEasyProvider.initialBuyCash,
+                        ladTargetPriceMultiplier:
+                            (createLadderEasyProvider.targetValue /
+                                createLadderEasyProvider.initialBuyPrice),
                       );
                     },
                   ).then((dialogBoxResponse) async {

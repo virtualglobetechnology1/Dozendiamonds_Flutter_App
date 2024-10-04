@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:test_flutter/DD_Navigation/stateManagement/navigation_provider.dart';
-import 'package:test_flutter/merge_ladder/screens/merge_ladder_screen.dart';
-import 'package:test_flutter/merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/merge_ladder/screens/merge_ladder_screen.dart';
+import 'package:dozen_diamond/merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
 import '../Settings/mainFile/settingsMain.dart';
 import '../global/constants/currency_constants.dart';
-
 
 class MergeLadderMain extends StatefulWidget {
   const MergeLadderMain({super.key});
@@ -22,7 +21,6 @@ class _MergeLadderMainState extends State<MergeLadderMain> {
 
   @override
   Widget build(BuildContext context) {
-
     GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
     return MultiProvider(
       providers: [

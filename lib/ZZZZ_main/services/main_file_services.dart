@@ -3,7 +3,7 @@ import 'dart:convert';
 import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/ZZZZ_main/models/PushNotificationResponse.dart';
 import 'package:dozen_diamond/authentication/services/authentication_rest_api_service.dart';
-import 'package:dozen_diamond/createLadder/constants/http_api_constant.dart';
+import 'package:dozen_diamond/create_ladder_detailed/constants/http_api_constant.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';

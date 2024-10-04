@@ -13,7 +13,7 @@ import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/stateManagement/analyticsDateProvider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/search_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';

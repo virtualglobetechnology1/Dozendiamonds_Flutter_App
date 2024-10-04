@@ -93,70 +93,80 @@ class _SettingPageState extends State<SettingPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text("Ladder Creation Type"),
-                Column(children: [
-                  Row(children: [
-                    Text("Easy"),
-                    SizedBox(
-                      width: 30,
-                      height: 30,
-                      child: Checkbox(
-                        tristate: true, // Example with tristate
-                        value: (settingProvider.selectedLadderCreationType ==
-                            "beginner"),
-                        activeColor: Colors.blue,
-                        fillColor: MaterialStateColor.resolveWith(
-                            (states) => Colors.blue),
-                        onChanged: (bool? newValue) async {
-                          settingProvider.selectedLadderCreationType =
-                              "beginner";
-                          await SharedPreferenceManager.saveLadderCreationType(
-                              settingProvider.selectedLadderCreationType);
-                        },
-                      ),
-                    ),
-                  ]),
-                  Row(children: [
-                    Text("Detailed"),
-                    SizedBox(
-                      width: 30,
-                      height: 30,
-                      child: Checkbox(
-                        tristate: true, // Example with tristate
-                        value: (settingProvider.selectedLadderCreationType ==
-                            "advance"),
-                        activeColor: Colors.blue,
-                        fillColor: MaterialStateColor.resolveWith(
-                            (states) => Colors.blue),
-                        onChanged: (bool? newValue) async {
-                          settingProvider.selectedLadderCreationType =
-                              'advance';
-                          await SharedPreferenceManager.saveLadderCreationType(
-                              settingProvider.selectedLadderCreationType);
-                        },
-                      ),
-                    ),
-                  ]),
-                  Row(children: [
-                    Text("Custom"),
-                    SizedBox(
-                      width: 30,
-                      height: 30,
-                      child: Checkbox(
-                        tristate: true, // Example with tristate
-                        value: (settingProvider.selectedLadderCreationType ==
-                            "custom"),
-                        activeColor: Colors.blue,
-                        fillColor: MaterialStateColor.resolveWith(
-                            (states) => Colors.blue),
-                        onChanged: (bool? newValue) async {
-                          settingProvider.selectedLadderCreationType = 'custom';
-                          await SharedPreferenceManager.saveLadderCreationType(
-                              settingProvider.selectedLadderCreationType);
-                        },
-                      ),
-                    ),
-                  ])
-                ])
+                Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Row(children: [
+                        Text("Easy"),
+                        SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: Checkbox(
+                            tristate: true, // Example with tristate
+                            value:
+                                (settingProvider.selectedLadderCreationType ==
+                                    "beginner"),
+                            activeColor: Colors.blue,
+                            fillColor: MaterialStateColor.resolveWith(
+                                (states) => Colors.blue),
+                            onChanged: (bool? newValue) async {
+                              settingProvider.selectedLadderCreationType =
+                                  "beginner";
+                              await SharedPreferenceManager
+                                  .saveLadderCreationType(settingProvider
+                                      .selectedLadderCreationType);
+                            },
+                          ),
+                        ),
+                      ]),
+                      Row(children: [
+                        Text("Detailed"),
+                        SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: Checkbox(
+                            tristate: true, // Example with tristate
+                            value:
+                                (settingProvider.selectedLadderCreationType ==
+                                    "advance"),
+                            activeColor: Colors.blue,
+                            fillColor: MaterialStateColor.resolveWith(
+                                (states) => Colors.blue),
+                            onChanged: (bool? newValue) async {
+                              settingProvider.selectedLadderCreationType =
+                                  'advance';
+                              await SharedPreferenceManager
+                                  .saveLadderCreationType(settingProvider
+                                      .selectedLadderCreationType);
+                            },
+                          ),
+                        ),
+                      ]),
+                      Row(children: [
+                        Text("Custom"),
+                        SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: Checkbox(
+                            tristate: true, // Example with tristate
+                            value:
+                                (settingProvider.selectedLadderCreationType ==
+                                    "custom"),
+                            activeColor: Colors.blue,
+                            fillColor: MaterialStateColor.resolveWith(
+                                (states) => Colors.blue),
+                            onChanged: (bool? newValue) async {
+                              settingProvider.selectedLadderCreationType =
+                                  'custom';
+                              await SharedPreferenceManager
+                                  .saveLadderCreationType(settingProvider
+                                      .selectedLadderCreationType);
+                            },
+                          ),
+                        ),
+                      ])
+                    ])
               ])
         ],
       ),

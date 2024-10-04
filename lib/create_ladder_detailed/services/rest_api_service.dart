@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'package:dozen_diamond/ZB_accountInfoBar/models/get_account_details_response.dart';
-import 'package:dozen_diamond/createLadder/constants/dummy_user_stock_and_ladder_data.dart';
-import 'package:dozen_diamond/createLadder/constants/message_constant.dart';
-import 'package:dozen_diamond/createLadder/models/ladder_creation_stock_list.dart';
-import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
-import 'package:dozen_diamond/createLadder/models/reset_creation_stock_list.dart';
-import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/create_ladder_detailed/constants/dummy_user_stock_and_ladder_data.dart';
+import 'package:dozen_diamond/create_ladder_detailed/constants/message_constant.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_stock_list.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_parameter_values.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/reset_creation_stock_list.dart';
+import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
