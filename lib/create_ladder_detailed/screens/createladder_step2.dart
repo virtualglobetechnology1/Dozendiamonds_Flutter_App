@@ -168,11 +168,14 @@ class _CreateLadder2State extends State<CreateLadder2> {
           flex: 2,
           child: Row(
             children: [
-              Text("Target Price Multipler (K)",
-                  style: TextStyle(fontSize: 16)),
+              Container(
+                width: MediaQuery.of(context).size.width * 0.3,
+                child: Text("Target Price Multiplier (K)",
+                    style: TextStyle(fontSize: 16)),
+              ),
               SizedBox(
-                width: 27,
-                height: 27,
+                width: 10,
+                height: 10,
                 child: InfoIconDisplay().infoIconDisplay(
                     context,
                     termsInfoConstant.titleMultiplier,
@@ -350,79 +353,68 @@ class _CreateLadder2State extends State<CreateLadder2> {
           child: Stack(
             children: [
               SingleChildScrollView(
-                child: Center(
-                  child: Container(
-                    width: screenWidth,
-                    child: Column(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: AppBar().preferredSize.height * 1.2,
+                    ),
+                    Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(
-                          height: AppBar().preferredSize.height * 1.2,
-                        ),
-                        Column(
+                        headingUi(),
+                        Container(
+                            child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            headingUi(),
                             Container(
-                                child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  margin:
-                                      EdgeInsets.only(left: 30.0, right: 20.0),
-                                  child: Consumer<CreateLadderProvider>(
-                                      builder: (context, value, child) {
-                                    if (_stateProvider!
-                                        .ladderCreationScreen1.isEmpty) {
-                                      return Center(
-                                          child: CircularProgressIndicator());
-                                    }
-                                    return Consumer<ThemeProvider>(
-                                        builder: (context, themeValue, child) {
-                                      return Column(
-                                        children: [
-                                          initialBuyPriceUi(
-                                              currencyConstantsProvider),
-                                          SizedBox(height: 10),
-                                          kFormulaUi(),
-                                          SizedBox(height: 10),
-                                          targetPriceMultiplierUi(),
-                                          SizedBox(height: 10),
-                                          targetPriceUI(),
-                                          if (_stateProvider!
-                                                  .targetPriceWarning.length !=
-                                              0)
-                                            targetPriceWarningUi(),
-                                          SizedBox(height: 10),
-                                          minimumPriceUi(
-                                              currencyConstantsProvider),
-                                          if (_stateProvider!
-                                                  .minimumPriceWarning.length !=
-                                              0)
-                                            minimumPriceWarningUi(),
-                                        ],
-                                      );
-                                    });
-                                  }),
-                                ),
-                              ],
-                            )),
-                            SizedBox(
-                              height: 20,
-                            ),
-                            Align(
-                              alignment: Alignment.bottomCenter,
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
-                                children: [backBtn(), nextBtn()],
-                              ),
+                              margin: EdgeInsets.only(left: 30.0, right: 20.0),
+                              child: Consumer<CreateLadderProvider>(
+                                  builder: (context, value, child) {
+                                if (_stateProvider!
+                                    .ladderCreationScreen1.isEmpty) {
+                                  return Center(
+                                      child: CircularProgressIndicator());
+                                }
+                                return Consumer<ThemeProvider>(
+                                    builder: (context, themeValue, child) {
+                                  return Column(
+                                    children: [
+                                      initialBuyPriceUi(
+                                          currencyConstantsProvider),
+                                      SizedBox(height: 5),
+                                      minimumPriceUi(currencyConstantsProvider),
+                                      Divider(height: 2, color: Colors.white),
+                                      SizedBox(height: 5),
+                                      kFormulaUi(),
+                                      SizedBox(height: 10),
+                                      targetPriceMultiplierUi(),
+                                      SizedBox(height: 10),
+                                      targetPriceUI(),
+                                      if (_stateProvider!
+                                              .targetPriceWarning.length !=
+                                          0)
+                                        targetPriceWarningUi(),
+                                    ],
+                                  );
+                                });
+                              }),
                             ),
                           ],
+                        )),
+                        SizedBox(
+                          height: 20,
+                        ),
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [backBtn(), nextBtn()],
+                          ),
                         ),
                       ],
                     ),
-                  ),
+                  ],
                 ),
               ),
               CustomHomeAppBarWithProvider(

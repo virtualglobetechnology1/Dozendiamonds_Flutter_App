@@ -470,25 +470,45 @@ class _CreateLadder3State extends State<CreateLadder3> {
         SizedBox(
           height: 10,
         ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              "Initial buy price",
-              style: TextStyle(fontSize: 16),
-            ),
-            Text(
-              " = ",
-              style: TextStyle(fontSize: 16),
-            ),
-            Text(
-              "${currencyConstantsProvider.currency} ${_stateProvider!.initialBuyPrice}",
-              style: TextStyle(fontSize: 16),
-            ),
-          ],
+      ],
+    );
+  }
+
+  Widget formulaCheckBox(String parameter, bool forQuantity) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(
+          'Show Formula of $parameter',
+          style: const TextStyle(fontSize: 12, color: Colors.yellow),
         ),
-        SizedBox(
-          height: 10,
+        Checkbox(
+          value: forQuantity
+              ? _stateProvider!.displayFormulaOfInitialBuyQuantity
+              : _stateProvider!.displayFormulaOfInitialBuyCash,
+          onChanged: (bool? value) {
+            forQuantity
+                ? _stateProvider!.displayFormulaOfInitialBuyQuantity =
+                    value ?? false
+                : _stateProvider!.displayFormulaOfInitialBuyCash =
+                    value ?? false;
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget initialBuyPriceUi(CurrencyConstants currencyConstantsProvider) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          "Initial buy price:",
+          style: TextStyle(fontSize: 16),
+        ),
+        Text(
+          "${currencyConstantsProvider.currency} ${_stateProvider!.initialBuyPrice}",
+          style: TextStyle(fontSize: 16),
         ),
       ],
     );
@@ -550,83 +570,102 @@ class _CreateLadder3State extends State<CreateLadder3> {
           child: Stack(
             children: [
               SingleChildScrollView(
-                child: Center(
-                  child: Container(
-                    width: screenWidth,
-                    child: Column(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: AppBar().preferredSize.height * 1.2,
+                    ),
+                    Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(
-                          height: AppBar().preferredSize.height * 1.2,
+                        heading(),
+                        Container(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                margin:
+                                    EdgeInsets.only(left: 30.0, right: 20.0),
+                                child: Consumer<CreateLadderProvider>(
+                                  builder: (context, value, child) {
+                                    return _stateProvider!
+                                            .ladderCreationScreen2.isEmpty
+                                        ? CircularProgressIndicator()
+                                        : Consumer<ThemeProvider>(builder:
+                                            (context, themeValue, child) {
+                                            return Column(
+                                              children: [
+                                                initialBuyPriceUi(
+                                                    currencyConstantsProvider),
+                                                SizedBox(
+                                                  height: 5,
+                                                ),
+                                                Divider(
+                                                  color: Colors.white,
+                                                  height: 2,
+                                                ),
+                                                SizedBox(
+                                                  height: 10,
+                                                ),
+                                                cashAllocatedUi(),
+                                                if (_stateProvider!
+                                                        .cashAllocatedWarning
+                                                        .length !=
+                                                    0)
+                                                  cashAllocatedWarningUi(),
+                                                SizedBox(height: 10),
+                                                estInitialBuyCashUi(
+                                                    currencyConstantsProvider),
+                                                SizedBox(height: 2),
+                                                formulaCheckBox(
+                                                    "Initial Buy Cash", false),
+                                                _stateProvider!
+                                                        .displayFormulaOfInitialBuyCash
+                                                    ? estInitialBuyCashFormulaUi()
+                                                    : SizedBox(),
+                                                SizedBox(height: 2),
+                                                initialBuyQtyUi(),
+                                                if (_stateProvider!
+                                                        .initialBuyQtyWarning
+                                                        .length !=
+                                                    0)
+                                                  initialBuyQtyWarning(),
+                                                SizedBox(height: 2),
+                                                formulaCheckBox(
+                                                    "Initial Buy Quantity",
+                                                    true),
+                                                SizedBox(height: 2),
+                                                _stateProvider!
+                                                        .displayFormulaOfInitialBuyQuantity
+                                                    ? initialBuyQtyformulaUi(
+                                                        currencyConstantsProvider)
+                                                    : SizedBox(),
+                                                actualInitialBuyCashUi(
+                                                    currencyConstantsProvider),
+                                                SizedBox(height: 10),
+                                              ],
+                                            );
+                                          });
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            heading(),
-                            Container(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    margin: EdgeInsets.only(
-                                        left: 30.0, right: 20.0),
-                                    child: Consumer<CreateLadderProvider>(
-                                      builder: (context, value, child) {
-                                        return _stateProvider!
-                                                .ladderCreationScreen2.isEmpty
-                                            ? CircularProgressIndicator()
-                                            : Consumer<ThemeProvider>(builder:
-                                                (context, themeValue, child) {
-                                                return Column(
-                                                  children: [
-                                                    cashAllocatedUi(),
-                                                    if (_stateProvider!
-                                                            .cashAllocatedWarning
-                                                            .length !=
-                                                        0)
-                                                      cashAllocatedWarningUi(),
-                                                    SizedBox(height: 10),
-                                                    estInitialBuyCashFormulaUi(),
-                                                    SizedBox(height: 10),
-                                                    estInitialBuyCashUi(
-                                                        currencyConstantsProvider),
-                                                    initialBuyQtyformulaUi(
-                                                        currencyConstantsProvider),
-                                                    initialBuyQtyUi(),
-                                                    if (_stateProvider!
-                                                            .initialBuyQtyWarning
-                                                            .length !=
-                                                        0)
-                                                      initialBuyQtyWarning(),
-                                                    SizedBox(height: 10),
-                                                    actualInitialBuyCashUi(
-                                                        currencyConstantsProvider),
-                                                    SizedBox(height: 10),
-                                                  ],
-                                                );
-                                              });
-                                      },
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(
-                              height: 30,
-                            ),
-                            Align(
-                              alignment: Alignment.bottomCenter,
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
-                                children: [backBtn(), nextBtn()],
-                              ),
-                            ),
-                          ],
+                        SizedBox(
+                          height: 30,
+                        ),
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [backBtn(), nextBtn()],
+                          ),
                         ),
                       ],
                     ),
-                  ),
+                  ],
                 ),
               ),
               CustomHomeAppBarWithProvider(

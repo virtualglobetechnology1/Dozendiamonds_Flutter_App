@@ -55,6 +55,9 @@ class CreateLadderProvider extends ChangeNotifier {
   double? _accountExtraCashLeft;
   double? _accountExtraCashGenerated;
 
+  bool _displayFormulaOfInitialBuyCash = false;
+  bool _displayFormulaOfInitialBuyQuantity = false;
+
   OptimalLadderCalculation? optimalLadderCalculation;
   double? _sumOfAssignedCashForLadder;
 
@@ -91,6 +94,21 @@ class CreateLadderProvider extends ChangeNotifier {
   bool get ceilBuySellQty => _ceilBuySellQty;
   bool get limitCashNeeded => _limitCashNeeded;
   bool get insufficientCashAllocated => _insufficientCashAllocated;
+
+  bool get displayFormulaOfInitialBuyCash => _displayFormulaOfInitialBuyCash;
+
+  bool get displayFormulaOfInitialBuyQuantity =>
+      _displayFormulaOfInitialBuyQuantity;
+
+  set displayFormulaOfInitialBuyCash(bool value) {
+    _displayFormulaOfInitialBuyCash = value;
+    notifyListeners();
+  }
+
+  set displayFormulaOfInitialBuyQuantity(bool value) {
+    _displayFormulaOfInitialBuyQuantity = value;
+    notifyListeners();
+  }
 
   double? get sumOfAssignedCashForLadder => _sumOfAssignedCashForLadder;
 
