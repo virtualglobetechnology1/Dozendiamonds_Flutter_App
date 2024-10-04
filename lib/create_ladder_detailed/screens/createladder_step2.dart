@@ -353,68 +353,77 @@ class _CreateLadder2State extends State<CreateLadder2> {
           child: Stack(
             children: [
               SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      height: AppBar().preferredSize.height * 1.2,
-                    ),
-                    Column(
+                child: Center(
+                  child: Container(
+                    width: screenWidth,
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        headingUi(),
-                        Container(
-                            child: Column(
+                        SizedBox(
+                          height: AppBar().preferredSize.height * 1.2,
+                        ),
+                        Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            headingUi(),
                             Container(
-                              margin: EdgeInsets.only(left: 30.0, right: 20.0),
-                              child: Consumer<CreateLadderProvider>(
-                                  builder: (context, value, child) {
-                                if (_stateProvider!
-                                    .ladderCreationScreen1.isEmpty) {
-                                  return Center(
-                                      child: CircularProgressIndicator());
-                                }
-                                return Consumer<ThemeProvider>(
-                                    builder: (context, themeValue, child) {
-                                  return Column(
-                                    children: [
-                                      initialBuyPriceUi(
-                                          currencyConstantsProvider),
-                                      SizedBox(height: 5),
-                                      minimumPriceUi(currencyConstantsProvider),
-                                      Divider(height: 2, color: Colors.white),
-                                      SizedBox(height: 5),
-                                      kFormulaUi(),
-                                      SizedBox(height: 10),
-                                      targetPriceMultiplierUi(),
-                                      SizedBox(height: 10),
-                                      targetPriceUI(),
-                                      if (_stateProvider!
-                                              .targetPriceWarning.length !=
-                                          0)
-                                        targetPriceWarningUi(),
-                                    ],
-                                  );
-                                });
-                              }),
+                                child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  margin:
+                                      EdgeInsets.only(left: 30.0, right: 20.0),
+                                  child: Consumer<CreateLadderProvider>(
+                                      builder: (context, value, child) {
+                                    if (_stateProvider!
+                                        .ladderCreationScreen1.isEmpty) {
+                                      return Center(
+                                          child: CircularProgressIndicator());
+                                    }
+                                    return Consumer<ThemeProvider>(
+                                        builder: (context, themeValue, child) {
+                                      return Column(
+                                        children: [
+                                          initialBuyPriceUi(
+                                              currencyConstantsProvider),
+                                          SizedBox(height: 5),
+                                          minimumPriceUi(
+                                              currencyConstantsProvider),
+                                          Divider(
+                                              height: 2, color: Colors.white),
+                                          SizedBox(height: 5),
+                                          kFormulaUi(),
+                                          SizedBox(height: 10),
+                                          targetPriceMultiplierUi(),
+                                          SizedBox(height: 10),
+                                          targetPriceUI(),
+                                          if (_stateProvider!
+                                                  .targetPriceWarning.length !=
+                                              0)
+                                            targetPriceWarningUi(),
+                                        ],
+                                      );
+                                    });
+                                  }),
+                                ),
+                              ],
+                            )),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            Align(
+                              alignment: Alignment.bottomCenter,
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [backBtn(), nextBtn()],
+                              ),
                             ),
                           ],
-                        )),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        Align(
-                          alignment: Alignment.bottomCenter,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: [backBtn(), nextBtn()],
-                          ),
                         ),
                       ],
                     ),
-                  ],
+                  ),
                 ),
               ),
               CustomHomeAppBarWithProvider(
