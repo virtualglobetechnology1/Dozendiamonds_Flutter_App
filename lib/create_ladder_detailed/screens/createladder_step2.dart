@@ -1,21 +1,22 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
-import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
-import 'package:dozen_diamond/createLadder/models/ladder_creation_parameter_values.dart';
-import 'package:dozen_diamond/createLadder/services/rest_api_service.dart';
-import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
-import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
+import 'package:dozen_diamond/create_ladder_detailed/constants/terms_info_contant.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_parameter_values.dart';
+import 'package:dozen_diamond/create_ladder_detailed/services/rest_api_service.dart';
+import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/create_ladder_detailed/widgets/info_icon_display.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-import 'package:flutter/material.dart';
 
 class CreateLadder2 extends StatefulWidget {
-  const CreateLadder2({Key? key}) : super(key: key);
+  const CreateLadder2({super.key});
+
   @override
   State<CreateLadder2> createState() => _CreateLadder2State();
 }

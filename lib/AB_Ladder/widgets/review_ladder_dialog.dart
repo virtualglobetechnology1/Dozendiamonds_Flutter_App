@@ -49,6 +49,7 @@ class ReviewLadderDialog extends StatefulWidget {
   final int numberOfStepsBelow;
   final double actualCashAllocated;
   final double actualInitialBuyCash;
+  final double ladTargetPriceMultiplier;
 
   ReviewLadderDialog({
     Key? key,
@@ -74,6 +75,7 @@ class ReviewLadderDialog extends StatefulWidget {
     this.newLadder = true,
     this.symSecurityCode,
     required this.actualCashAllocated,
+    this.ladTargetPriceMultiplier = 0,
   }) : super(key: key);
 
   @override
@@ -276,6 +278,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           ladNumOfStepsAbove: widget.numberOfStepsAbove,
           ladNumOfStepsBelow: widget.numberOfStepsBelow,
           ladStepSize: _stepSize,
+          targetPriceMultiplier: widget.ladTargetPriceMultiplier,
         ),
       );
       Navigator.of(context).pop("ladderCreated");

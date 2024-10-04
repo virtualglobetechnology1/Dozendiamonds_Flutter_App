@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../authentication/services/authentication_rest_api_service.dart';
-import '../../createLadder/constants/dummy_user_stock_and_ladder_data.dart';
+import '../../create_ladder_detailed/constants/dummy_user_stock_and_ladder_data.dart';
 import '../../global/constants/api_constants.dart';
 import '../../global/constants/app_modules.dart';
 import '../../global/functions/http_api_helpers.dart';

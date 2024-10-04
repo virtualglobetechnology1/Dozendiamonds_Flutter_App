@@ -8,14 +8,13 @@ import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/ZS_simulate/models/simulate_ticker_list.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/createLadder/constants/terms_info_contant.dart';
-import 'package:dozen_diamond/createLadder/widgets/info_icon_display.dart';
+import 'package:dozen_diamond/create_ladder_detailed/constants/terms_info_contant.dart';
+import 'package:dozen_diamond/create_ladder_detailed/widgets/info_icon_display.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
 import '../../AB_ladder/widgets/ladder_csv_confirm_dialog.dart';
 import '../../AD_orders/widgets/order_csv_confirm_dialog.dart';

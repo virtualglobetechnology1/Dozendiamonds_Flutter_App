@@ -1,9 +1,11 @@
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import 'package:dozen_diamond/create_ladder_easy/model/ladder_creation_tickers_response.dart';
+import 'package:provider/provider.dart';
 
 class LadderCreationOptionScreen extends StatefulWidget {
   final int indexOfLadder;
@@ -29,6 +31,7 @@ class LadderCreationOptionScreen extends StatefulWidget {
 class _LadderCreationOptionScreenState
     extends State<LadderCreationOptionScreen> {
   String? ladderCreationType; // This will store the ladder creation type
+  late CurrencyConstants currencyConstantsProvider;
 
   @override
   void initState() {
@@ -72,7 +75,7 @@ class _LadderCreationOptionScreenState
                 widget.navigationProvider.selectedIndex = 5;
                 Navigator.pop(buildContext); // Close the current screen
               },
-              child: const Text('Advance'),
+              child: const Text('Detailed'),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -209,7 +212,7 @@ class _LadderCreationOptionScreenState
                         ),
                       ),
                       Text(
-                        "${widget.value.ladderCreationScreen1[widget.indexOfLadder].clpInitialPurchasePrice!.text}",
+                        "${currencyConstantsProvider.currency}${widget.value.ladderCreationScreen1[widget.indexOfLadder].clpInitialPurchasePrice!.text}",
                         style: TextStyle(
                           fontSize: 18,
                         ),
@@ -228,7 +231,7 @@ class _LadderCreationOptionScreenState
                     ),
                   ),
                   Text(
-                    "${widget.value.cashAllocatedControllerList[widget.indexOfLadder].text}",
+                    "${currencyConstantsProvider.currency}${widget.value.cashAllocatedControllerList[widget.indexOfLadder].text}",
                     style: TextStyle(
                       fontSize: 20,
                     ),
@@ -252,6 +255,8 @@ class _LadderCreationOptionScreenState
 
   @override
   Widget build(BuildContext buildContext) {
+    currencyConstantsProvider =
+        Provider.of<CurrencyConstants>(context, listen: true);
     return Scaffold(
       body: Stack(
         children: [

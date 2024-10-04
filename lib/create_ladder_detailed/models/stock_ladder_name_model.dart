@@ -1,4 +1,4 @@
-import 'package:dozen_diamond/createLadder/models/ladder_model.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_model.dart';
 import 'package:flutter/material.dart';
 
 class StockLadderNameModel {

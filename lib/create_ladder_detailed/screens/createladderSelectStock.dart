@@ -1,29 +1,25 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
-import 'package:dozen_diamond/Ladder_creation_option/screens/show_ladder_creation_option_dialog.dart';
+import 'package:dozen_diamond/create_ladder/screens/show_ladder_creation_option_dialog.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
-import 'package:dozen_diamond/createLadder/models/ladder_creation_screen1.dart';
-import 'package:dozen_diamond/createLadder/models/ladder_details_request.dart';
-import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_screen1.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_details_request.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_details_response.dart';
+import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/create_ladder_detailed/services/rest_api_service.dart';
 import 'package:dozen_diamond/create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
-
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
-import '../../create_ladder_easy/model/ladder_creation_tickers_response.dart';
-import '../../global/constants/shared_preferences_manager.dart';
-import '../services/rest_api_service.dart';
-import '../models/ladder_details_response.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 
 class CreateLadderSelectStock extends StatefulWidget {
   const CreateLadderSelectStock({super.key});
@@ -108,9 +104,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   Future<void> _getLadderDetails(
       LadderDetailsRequest ladderDetailsRequest) async {
     try {
-      LadderDetailsResponse? value =
+      LadderDetailsResponse value =
           await RestApiService().getLadderDetails(ladderDetailsRequest);
-      ladderDetails = value.laddersDetail;
+      ladderDetails = value!.laddersDetail;
     } on HttpApiException catch (err) {
       print(err.errorTitle);
     }
