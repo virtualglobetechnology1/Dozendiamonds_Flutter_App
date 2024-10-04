@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
@@ -274,6 +275,7 @@ class _LadderCreationOptionScreenState
 
   @override
   Widget build(BuildContext buildContext) {
+    double screenWidth = screenWidthRecognizer(context);
     currencyConstantsProvider =
         Provider.of<CurrencyConstants>(context, listen: true);
     return Scaffold(
@@ -281,14 +283,19 @@ class _LadderCreationOptionScreenState
         children: [
           Padding(
             padding: const EdgeInsets.all(20.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(
-                  height: AppBar().preferredSize.height * 1.2,
+            child: Center(
+              child: Container(
+                width: screenWidth,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: AppBar().preferredSize.height * 1.2,
+                    ),
+                    customLadderCreationOption(buildContext),
+                  ],
                 ),
-                customLadderCreationOption(buildContext),
-              ],
+              ),
             ),
           ),
           CustomHomeAppBarWithProvider(

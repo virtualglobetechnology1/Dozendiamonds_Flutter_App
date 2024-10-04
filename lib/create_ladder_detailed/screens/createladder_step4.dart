@@ -13,6 +13,7 @@ import 'package:dozen_diamond/create_ladder_detailed/widgets/info_icon_display.d
 import 'package:dozen_diamond/create_ladder_easy/services/rest_api_service.dart';
 import 'package:dozen_diamond/create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
@@ -923,6 +924,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     createLadderEasyProvider =
         Provider.of<CreateLadderEasyProvider>(context, listen: true);
     CurrencyConstants currencyConstantsProvider = Provider.of(context);
@@ -933,104 +935,110 @@ class _CreateLadder4State extends State<CreateLadder4> {
         child: Stack(
           children: [
             SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    height: AppBar().preferredSize.height * 1.2,
-                  ),
-                  Consumer<CreateLadderProvider>(
-                    builder: (context, value, child) {
-                      return _stateProvider!.ladderCreationScreen3.isEmpty
-                          ? Center(child: CircularProgressIndicator())
-                          : Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                heading(currencyConstantsProvider),
-                                Container(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Container(
-                                        margin: EdgeInsets.only(
-                                            left: 30.0, right: 20.0),
-                                        child: Consumer<ThemeProvider>(builder:
-                                            (context, themeValue, child) {
-                                          return Column(
-                                            children: [
-                                              suggestedNumberOfStepsAbove(),
-                                              SizedBox(
-                                                height: 5,
-                                              ),
-                                              numberOfPriceStepBetweenInitialBuyAndTarget(),
-                                              if (_stateProvider!
-                                                      .numberOfStepsAboveWarning
-                                                      .length !=
-                                                  0)
-                                                numberOfStepsAboveWarningUi(),
-                                              SizedBox(height: 5),
-                                              suggestedStepSize(),
-                                              if (value
-                                                      .stepSizeWarning.length !=
-                                                  0)
-                                                stepsizeWarningUi(),
-                                              SizedBox(height: 5),
-                                              calculatedStepSize(),
-                                              SizedBox(height: 5),
-                                              SizedBox(height: 5),
-                                              numberOfStepsBelowUi(),
-                                              SizedBox(height: 5),
-                                              buySellQtyUi(value),
-                                              if (_stateProvider!
-                                                      .buySellQtyWarning
-                                                      .length !=
-                                                  0)
-                                                buySellQtyWarningUi(),
-                                              SizedBox(height: 5),
-                                              buySellQtyFormulaUi(
-                                                  value.ceilBuySellQty),
-                                              SizedBox(height: 5),
-                                              cashNeeded(
-                                                  currencyConstantsProvider),
-                                              SizedBox(
-                                                height: 5,
-                                              ),
-                                              // cashLeft(
-                                              //     currencyConstantsProvider),
-                                              // limitCashNeededCheckBox(value),
-                                              actualCashAllocatedUi(
-                                                  currencyConstantsProvider),
-                                            ],
-                                          );
-                                        }),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Align(
-                                  alignment: Alignment.bottomCenter,
-                                  child: Column(
-                                    children: [
-                                      SizedBox(
-                                        height: 15,
-                                      ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceAround,
+              child: Center(
+                child: Container(
+                  width: screenWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: AppBar().preferredSize.height * 1.2,
+                      ),
+                      Consumer<CreateLadderProvider>(
+                        builder: (context, value, child) {
+                          return _stateProvider!.ladderCreationScreen3.isEmpty
+                              ? Center(child: CircularProgressIndicator())
+                              : Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    heading(currencyConstantsProvider),
+                                    Container(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
-                                          backBtn(),
-                                          nextCreateLadderBtn()
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                left: 30.0, right: 20.0),
+                                            child: Consumer<ThemeProvider>(
+                                                builder: (context, themeValue,
+                                                    child) {
+                                              return Column(
+                                                children: [
+                                                  suggestedNumberOfStepsAbove(),
+                                                  SizedBox(
+                                                    height: 5,
+                                                  ),
+                                                  numberOfPriceStepBetweenInitialBuyAndTarget(),
+                                                  if (_stateProvider!
+                                                          .numberOfStepsAboveWarning
+                                                          .length !=
+                                                      0)
+                                                    numberOfStepsAboveWarningUi(),
+                                                  SizedBox(height: 5),
+                                                  suggestedStepSize(),
+                                                  if (value.stepSizeWarning
+                                                          .length !=
+                                                      0)
+                                                    stepsizeWarningUi(),
+                                                  SizedBox(height: 5),
+                                                  calculatedStepSize(),
+                                                  SizedBox(height: 5),
+                                                  SizedBox(height: 5),
+                                                  numberOfStepsBelowUi(),
+                                                  SizedBox(height: 5),
+                                                  buySellQtyUi(value),
+                                                  if (_stateProvider!
+                                                          .buySellQtyWarning
+                                                          .length !=
+                                                      0)
+                                                    buySellQtyWarningUi(),
+                                                  SizedBox(height: 5),
+                                                  buySellQtyFormulaUi(
+                                                      value.ceilBuySellQty),
+                                                  SizedBox(height: 5),
+                                                  cashNeeded(
+                                                      currencyConstantsProvider),
+                                                  SizedBox(
+                                                    height: 5,
+                                                  ),
+                                                  // cashLeft(
+                                                  //     currencyConstantsProvider),
+                                                  // limitCashNeededCheckBox(value),
+                                                  actualCashAllocatedUi(
+                                                      currencyConstantsProvider),
+                                                ],
+                                              );
+                                            }),
+                                          ),
                                         ],
                                       ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            );
-                    },
+                                    ),
+                                    Align(
+                                      alignment: Alignment.bottomCenter,
+                                      child: Column(
+                                        children: [
+                                          SizedBox(
+                                            height: 15,
+                                          ),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceAround,
+                                            children: [
+                                              backBtn(),
+                                              nextCreateLadderBtn()
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                );
+                        },
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
             CustomHomeAppBarWithProvider(
