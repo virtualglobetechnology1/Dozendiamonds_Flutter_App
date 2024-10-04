@@ -265,6 +265,12 @@ class CreateLadderEasyProvider extends ChangeNotifier {
         targetValue = double.parse(value);
         targetErrorText = '';
         _isTargetPriceAvailable = true;
+      } else if(double.parse(value) <= 0) {
+        enableTargetButton = false;
+        targetValue = 0.0;
+        targetErrorText =
+        "Please enter non zero value";
+        _isTargetPriceAvailable = false;
       } else {
         enableTargetButton = false;
         targetValue = 0.0;
@@ -273,9 +279,12 @@ class CreateLadderEasyProvider extends ChangeNotifier {
         _isTargetPriceAvailable = false;
       }
     } else {
-      enableTargetButton = false;
-      targetErrorText = "";
-      targetValue = 0.0;
+
+        enableTargetButton = false;
+        targetErrorText = "";
+        targetValue = 0.0;
+
+
     }
     updateCheckbox = false;
   }
@@ -285,7 +294,7 @@ class CreateLadderEasyProvider extends ChangeNotifier {
       if (int.parse(numberOfStepsAboveTextEditingController.text) <= 0 ||
           int.parse(numberOfStepsAboveTextEditingController.text) >
               initialBuyQuantityValue) {
-        numberOfStepAboveErrorText = "Invalid number of steps above";
+        numberOfStepAboveErrorText = "Invalid number of steps above or zero value";
       } else {
         numberOfStepAboveErrorText = "";
         enableNumberOfStepsAboveButton = true;
@@ -308,9 +317,22 @@ class CreateLadderEasyProvider extends ChangeNotifier {
             priorCashAllocation!,
             tickerPrice!,
           )) {
-        enableInitialBuyQuantityButton = true;
-        initialBuyQuantityValue = int.parse(value);
-        initialBuyErrorText = '';
+
+        print("below value");
+        print(value);
+
+        if(double.parse(value) <= 0) {
+
+          enableInitialBuyQuantityButton = false;
+          initialBuyQuantityValue = 0;
+          initialBuyErrorText = "Enter non zero value";
+
+        } else {
+          enableInitialBuyQuantityButton = true;
+          initialBuyQuantityValue = int.parse(value);
+          initialBuyErrorText = '';
+        }
+
       } else {
         enableInitialBuyQuantityButton = false;
         initialBuyQuantityValue = 0;
