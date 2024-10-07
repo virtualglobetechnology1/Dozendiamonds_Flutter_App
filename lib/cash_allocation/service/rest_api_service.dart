@@ -200,7 +200,6 @@ class RestApiService {
   Future<LadderCreationTickerResponse> fetchLadderCreationTickers() async {
     print("insdie fetchLadderCreationTickers");
     try {
-
       var accessToken = await _generateToken;
 
       var userId = await getUserID();
