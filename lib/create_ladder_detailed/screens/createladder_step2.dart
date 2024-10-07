@@ -52,55 +52,61 @@ class _CreateLadder2State extends State<CreateLadder2> {
 
   Widget targetPriceUI() {
     return Row(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
-          mainAxisSize: MainAxisSize.max,
           children: [
             Text(
               "Target Price",
               style: TextStyle(fontSize: 16),
             ),
-            InfoIconDisplay().infoIconDisplay(context,
-                termsInfoConstant.titleTarget, termsInfoConstant.messageTarget),
+            SizedBox(
+              width: 27,
+              height: 27,
+              child: InfoIconDisplay().infoIconDisplay(
+                  context,
+                  termsInfoConstant.titleTarget,
+                  termsInfoConstant.messageTarget),
+            ),
           ],
         ),
         SizedBox(
-          width: 30,
-        ),
-        Expanded(
-          flex: 3,
-          child: TextFormField(
-            controller: _stateProvider!.targetPriceController,
-            onTap: () {
-              List<String> splittedValues = doublValueSplitterBydot(
-                  _stateProvider!
-                      .ladderCreationParametersScreen1.clpTargetPrice!.text);
-              _stateProvider!.updateTargetPrice(
-                splittedValues[0],
-                splittedValues[1],
-                _stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!
-                    .text.length,
-              );
-            },
-            onChanged: (onChangeValue) {
-              List<String> splittedValues =
-                  doublValueSplitterBydot(onChangeValue);
-              _stateProvider!.updateTargetPrice(
-                splittedValues[0],
-                splittedValues[1],
-                _stateProvider!.targetPriceController.selection.baseOffset,
-              );
-            },
-            decoration: allocatedAmountFieldDecoration(
-                CurrencyIcon(
-                    size: 18,
-                    color: _themeProvider!.defaultTheme
-                        ? Colors.black
-                        : Colors.white),
-                _themeProvider!.defaultTheme),
-            keyboardType: TextInputType.number,
-            focusNode: _focusNode,
+          width: 120,
+          height: 30,
+          child: Expanded(
+            flex: 3,
+            child: TextFormField(
+              controller: _stateProvider!.targetPriceController,
+              onTap: () {
+                List<String> splittedValues = doublValueSplitterBydot(
+                    _stateProvider!
+                        .ladderCreationParametersScreen1.clpTargetPrice!.text);
+                _stateProvider!.updateTargetPrice(
+                  splittedValues[0],
+                  splittedValues[1],
+                  _stateProvider!.ladderCreationParametersScreen1
+                      .clpTargetPrice!.text.length,
+                );
+              },
+              onChanged: (onChangeValue) {
+                List<String> splittedValues =
+                    doublValueSplitterBydot(onChangeValue);
+                _stateProvider!.updateTargetPrice(
+                  splittedValues[0],
+                  splittedValues[1],
+                  _stateProvider!.targetPriceController.selection.baseOffset,
+                );
+              },
+              decoration: allocatedAmountFieldDecoration(
+                  CurrencyIcon(
+                      size: 18,
+                      color: _themeProvider!.defaultTheme
+                          ? Colors.black
+                          : Colors.white),
+                  _themeProvider!.defaultTheme),
+              keyboardType: TextInputType.number,
+              focusNode: _focusNode,
+            ),
           ),
         ),
       ],
@@ -168,50 +174,52 @@ class _CreateLadder2State extends State<CreateLadder2> {
           flex: 2,
           child: Row(
             children: [
-              Container(
-                child: Text("Target Price Multiplier (K)",
-                    style: TextStyle(fontSize: 16)),
-              ),
-              InfoIconDisplay().infoIconDisplay(
-                  context,
-                  termsInfoConstant.titleMultiplier,
-                  termsInfoConstant.messageMultiplier),
+              Text("Target Price Multiplier (K)",
+                  style: TextStyle(fontSize: 16)),
+              SizedBox(
+                width: 27,
+                height: 27,
+                child: InfoIconDisplay().infoIconDisplay(
+                    context,
+                    termsInfoConstant.titleMultiplier,
+                    termsInfoConstant.messageMultiplier),
+              )
             ],
           ),
         ),
         SizedBox(
-          width: 30,
-        ),
-        SizedBox(
-          width: 100,
+          width: 80,
           height: 30,
-          child: TextFormField(
-            controller: _stateProvider!.targetPriceMultiplierController,
-            maxLength: 6,
-            onTap: () {
-              _stateProvider!.updateTargetPriceMultiplier(
-                _stateProvider!.ladderCreationParametersScreen1
-                    .targetPriceMultiplier!.text,
-                _stateProvider!.ladderCreationParametersScreen1
-                    .targetPriceMultiplier!.text.length,
-              );
-            },
-            onChanged: (onChangeValue) {
-              _stateProvider!.updateTargetPriceMultiplier(
-                onChangeValue,
-                _stateProvider!
-                    .targetPriceMultiplierController.selection.baseOffset,
-              );
-            },
-            decoration: allocatedAmountFieldDecoration(
-              Icon(Icons.close,
-                  size: 14,
-                  color: _themeProvider!.defaultTheme
-                      ? Colors.black
-                      : Colors.white),
-              _themeProvider!.defaultTheme,
+          child: Expanded(
+            flex: 1,
+            child: TextFormField(
+              controller: _stateProvider!.targetPriceMultiplierController,
+              maxLength: 6,
+              onTap: () {
+                _stateProvider!.updateTargetPriceMultiplier(
+                  _stateProvider!.ladderCreationParametersScreen1
+                      .targetPriceMultiplier!.text,
+                  _stateProvider!.ladderCreationParametersScreen1
+                      .targetPriceMultiplier!.text.length,
+                );
+              },
+              onChanged: (onChangeValue) {
+                _stateProvider!.updateTargetPriceMultiplier(
+                  onChangeValue,
+                  _stateProvider!
+                      .targetPriceMultiplierController.selection.baseOffset,
+                );
+              },
+              decoration: allocatedAmountFieldDecoration(
+                Icon(Icons.close,
+                    size: 14,
+                    color: _themeProvider!.defaultTheme
+                        ? Colors.black
+                        : Colors.white),
+                _themeProvider!.defaultTheme,
+              ),
+              keyboardType: TextInputType.number,
             ),
-            keyboardType: TextInputType.number,
           ),
         ),
       ],
@@ -225,27 +233,35 @@ class _CreateLadder2State extends State<CreateLadder2> {
         Row(
           children: [
             Text("Minimum Price", style: TextStyle(fontSize: 16)),
-            InfoIconDisplay().infoIconDisplay(
-                context,
-                termsInfoConstant.titleMinimum,
-                termsInfoConstant.messageMinimum)
+            SizedBox(
+              width: 27,
+              height: 27,
+              child: InfoIconDisplay().infoIconDisplay(
+                  context,
+                  termsInfoConstant.titleMinimum,
+                  termsInfoConstant.messageMinimum),
+            )
           ],
         ),
         SizedBox(
           width: 30,
         ),
-        Expanded(
-          flex: 3,
-          child: Container(
-            padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-            decoration: BoxDecoration(
-                color: Colors.grey, borderRadius: BorderRadius.circular(5)),
-            child: Text(
-              "${currencyConstantsProvider.currency} ${_stateProvider!.minimumPrice}",
-              style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w600),
+        SizedBox(
+          width: 120,
+          height: 30,
+          child: Expanded(
+            flex: 3,
+            child: Container(
+              padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+              decoration: BoxDecoration(
+                  color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+              child: Text(
+                "${currencyConstantsProvider.currency} ${_stateProvider!.minimumPrice}",
+                style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600),
+              ),
             ),
           ),
         ),
@@ -260,27 +276,35 @@ class _CreateLadder2State extends State<CreateLadder2> {
         Row(
           children: [
             Text("Initial Buy Price", style: TextStyle(fontSize: 16)),
-            InfoIconDisplay().infoIconDisplay(
-                context,
-                termsInfoConstant.titleInitial,
-                termsInfoConstant.messageInitial)
+            SizedBox(
+              width: 27,
+              height: 27,
+              child: InfoIconDisplay().infoIconDisplay(
+                  context,
+                  termsInfoConstant.titleInitial,
+                  termsInfoConstant.messageInitial),
+            )
           ],
         ),
         SizedBox(
           width: 30,
         ),
-        Expanded(
-          flex: 3,
-          child: Container(
-            padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-            decoration: BoxDecoration(
-                color: Colors.grey, borderRadius: BorderRadius.circular(5)),
-            child: Text(
-              "${currencyConstantsProvider.currency} ${_stateProvider!.initialBuyPrice}",
-              style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w600),
+        SizedBox(
+          width: 120,
+          height: 30,
+          child: Expanded(
+            flex: 3,
+            child: Container(
+              padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+              decoration: BoxDecoration(
+                  color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+              child: Text(
+                "${currencyConstantsProvider.currency} ${_stateProvider!.initialBuyPrice}",
+                style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600),
+              ),
             ),
           ),
         ),
@@ -384,6 +408,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                           SizedBox(height: 5),
                                           minimumPriceUi(
                                               currencyConstantsProvider),
+                                          SizedBox(height: 5),
                                           Divider(
                                               height: 2, color: Colors.white),
                                           SizedBox(height: 5),
