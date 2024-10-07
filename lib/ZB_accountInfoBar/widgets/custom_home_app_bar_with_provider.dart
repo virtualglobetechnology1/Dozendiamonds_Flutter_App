@@ -242,26 +242,27 @@ class _CustomHomeAppBarWithProviderState
               .accountInfoBarFieldVisibility
               .showUnallocatedCashLeftForTrading)
             _rowElement(
-              "(a)Unallocated cash left for trading",
+              // "(a)Unallocated cash left for trading",
+              "(a)Unallocated cash",
               customHomeAppBarProvider
                       .getUserAccountDetails?.data?.accountUnallocatedCash ??
                   "N/A",
               true,
             ),
-          if (Provider.of<CustomHomeAppBarProvider>(context)
-              .accountInfoBarFieldVisibility
-              .showCashLeftInActiveLadders)
-            _rowElement(
-                "(b)Cash left in active ladders",
-                customHomeAppBarProvider.getUserAccountDetails?.data
-                        ?.accountCashLeftInActiveLadders ??
-                    "N/A",
-                true),
+          // if (Provider.of<CustomHomeAppBarProvider>(context)
+          //     .accountInfoBarFieldVisibility
+          //     .showCashLeftInActiveLadders)
+          //   _rowElement(
+          //       "(b)Cash left in active ladders",
+          //       customHomeAppBarProvider.getUserAccountDetails?.data
+          //               ?.accountCashLeftInActiveLadders ??
+          //           "N/A",
+          //       true),
           if (Provider.of<CustomHomeAppBarProvider>(context)
               .accountInfoBarFieldVisibility
               .showCashNeededForActiveLadders)
             _rowElement(
-                "(c)Cash needed for active ladders",
+                "(b)Cash needed for active ladders",
                 customHomeAppBarProvider.getUserAccountDetails?.data
                         ?.accountCashNeededForActiveLadders ??
                     "N/A",
@@ -270,7 +271,7 @@ class _CustomHomeAppBarWithProviderState
               .accountInfoBarFieldVisibility
               .showExtraCash)
             _extraCashWidget(
-                "Extra cash (d)left(b-c)/\n(e)generated",
+                "Extra cash (c)left/(d)generated",
                 double.tryParse(customHomeAppBarProvider.getUserAccountDetails
                             ?.data?.accountExtraCashLeft ??
                         "0.0") ??
@@ -283,20 +284,20 @@ class _CustomHomeAppBarWithProviderState
               .accountInfoBarFieldVisibility
               .showCashForNewLadders)
             _rowElement(
-                "Cash for new ladders(a+d)",
+                "Cash for new ladders(a+c)",
                 customHomeAppBarProvider.getUserAccountDetails?.data
                         ?.accountCashForNewLadders ??
                     "N/A",
                 true),
-          if (Provider.of<CustomHomeAppBarProvider>(context)
-              .accountInfoBarFieldVisibility
-              .showCashLeft)
-            _rowElement(
-                "Cash left(a+b)",
-                customHomeAppBarProvider
-                        .getUserAccountDetails?.data?.accountCashLeft ??
-                    "N/A",
-                true),
+          // if (Provider.of<CustomHomeAppBarProvider>(context)
+          //     .accountInfoBarFieldVisibility
+          //     .showCashLeft)
+          //   _rowElement(
+          //       "Cash left(a+b)",
+          //       customHomeAppBarProvider
+          //               .getUserAccountDetails?.data?.accountCashLeft ??
+          //           "N/A",
+          //       true),
           if (Provider.of<CustomHomeAppBarProvider>(context)
               .accountInfoBarFieldVisibility
               .showFundsInPlay)
