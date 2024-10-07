@@ -48,6 +48,18 @@ class _CreateLadder3State extends State<CreateLadder3> {
   }
 
   Widget initialBuyQtyUi() {
+    // Print each single element first
+    double initialBuyCash = double.tryParse(_stateProvider!
+            .ladderCreationParametersScreen2.initialBuyCash!.text
+            .replaceAll(",", "")) ??
+        0.0;
+    double initialBuyPrice = _stateProvider!.initialBuyPrice;
+
+// Calculate the result without flooring
+    double result = initialBuyCash / initialBuyPrice;
+
+// Print the result with two decimal places
+    print("Result: ${result.toStringAsFixed(2)}");
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -55,7 +67,14 @@ class _CreateLadder3State extends State<CreateLadder3> {
           flex: 2,
           child: Row(
             children: [
-              Text("Buy Qty", style: TextStyle(fontSize: 16)),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("Buy Qty", style: TextStyle(fontSize: 16)),
+                  Text("Max Range: ${(result).floor()}",
+                      style: TextStyle(fontSize: 12)),
+                ],
+              ),
               SizedBox(
                 width: 27,
                 height: 27,
@@ -517,20 +536,24 @@ class _CreateLadder3State extends State<CreateLadder3> {
           'Show Formula',
           style: const TextStyle(fontSize: 12, color: Colors.yellow),
         ),
-        Checkbox(
-          value: forQuantity
-              ? _stateProvider!.displayFormulaOfInitialBuyQuantity
-              : _stateProvider!.displayFormulaOfInitialBuyCash,
-          onChanged: (bool? value) {
-            forQuantity
-                ? _stateProvider!.displayFormulaOfInitialBuyQuantity =
-                    value ?? false
-                : _stateProvider!.displayFormulaOfInitialBuyCash =
-                    value ?? false;
-          },
-          side: const BorderSide(
-            color: Colors.white, // White outline
-            width: 2, // You can adjust the width if needed
+        SizedBox(
+          width: 25,
+          height: 30,
+          child: Checkbox(
+            value: forQuantity
+                ? _stateProvider!.displayFormulaOfInitialBuyQuantity
+                : _stateProvider!.displayFormulaOfInitialBuyCash,
+            onChanged: (bool? value) {
+              forQuantity
+                  ? _stateProvider!.displayFormulaOfInitialBuyQuantity =
+                      value ?? false
+                  : _stateProvider!.displayFormulaOfInitialBuyCash =
+                      value ?? false;
+            },
+            side: const BorderSide(
+              color: Colors.white, // White outline
+              width: 2, // You can adjust the width if needed
+            ),
           ),
         ),
       ],
