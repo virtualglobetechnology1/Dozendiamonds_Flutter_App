@@ -52,7 +52,7 @@ class PositionRestApiService {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return PositionRestApiServiceDummyData()
             .getOpenPositionsDummyData(currencyConstantsProvider);
       } else {

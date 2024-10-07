@@ -41,7 +41,7 @@ class PriceVsValueVsNoOfStocks {
         var apiResponse = json.decode(response.body);
         return ClosedOrderPriceAndUnitsResponse().fromJson(apiResponse);
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           return DummyAnalysisPriceVsNumberOfStocksData()
               .priceVsValueVsNumberOfStocksDummy();
         } else {
@@ -49,7 +49,7 @@ class PriceVsValueVsNoOfStocks {
         }
       }
     } catch (e) {
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return DummyAnalysisPriceVsNumberOfStocksData()
             .priceVsValueVsNumberOfStocksDummy();
       } else {

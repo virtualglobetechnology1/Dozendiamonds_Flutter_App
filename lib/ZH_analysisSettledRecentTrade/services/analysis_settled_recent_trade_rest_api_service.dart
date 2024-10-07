@@ -48,7 +48,7 @@ class AnalysisSettledRecentTradeRestApiService {
         dynamic apiResponse = jsonDecode(response.body);
         return SettledRecentTradeTableResponse().fromJson(apiResponse);
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           return DummyAnalysisSettledRecentTradeData()
               .settledRecentTradeTableDummy();
         } else {
@@ -56,7 +56,7 @@ class AnalysisSettledRecentTradeRestApiService {
         }
       }
     } catch (e) {
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return DummyAnalysisSettledRecentTradeData()
             .settledRecentTradeTableDummy();
       } else {
