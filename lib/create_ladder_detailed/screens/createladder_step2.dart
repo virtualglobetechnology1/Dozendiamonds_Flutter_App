@@ -169,7 +169,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
           child: Row(
             children: [
               Container(
-                width: MediaQuery.of(context).size.width * 0.3,
                 child: Text("Target Price Multiplier (K)",
                     style: TextStyle(fontSize: 16)),
               ),
