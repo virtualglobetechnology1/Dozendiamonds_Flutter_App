@@ -37,7 +37,7 @@ class LineChartSample4 extends StatefulWidget {
   State<LineChartSample4> createState() => _LineChartSample4State();
 }
 
-const _barWidth = 3.0;
+const _barWidth = 1.0;
 
 class _LineChartSample4State extends State<LineChartSample4> {
   int simulationMinuteInterval = 1;
@@ -200,8 +200,10 @@ class _LineChartSample4State extends State<LineChartSample4> {
       dotData: FlDotData(
         show: true,
         getDotPainter: (spot, percent, barData, index) {
-          return FlDotCrossPainter(
-              color: _dotColors[index], size: index == 0 ? 13 : 9);
+          return FlDotCirclePainter(
+              color: _dotColors[index], radius: 5);
+          // return FlDotCrossPainter(
+          //     color: _dotColors[index], size: index == 0 ? 13 : 9);
         },
       ),
       spots: dotSpots,
