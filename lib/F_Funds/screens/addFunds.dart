@@ -44,6 +44,7 @@ class _AddFundsState extends State<AddFunds> {
   TextEditingController paperFundsAmount = TextEditingController();
   bool showFloatingActionBtn = false;
   late FundsProvider _fundsProvider;
+  late CustomHomeAppBarProvider customHomeAppBarProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
   bool _isBtnClicked = false;
   ScrollController portfolioCashDetailsScrollcontroller = ScrollController();
@@ -372,6 +373,8 @@ class _AddFundsState extends State<AddFunds> {
   @override
   Widget build(BuildContext context) {
     CurrencyConstants currencyConstantsProvider = Provider.of(context);
+    customHomeAppBarProvider = Provider.of<CustomHomeAppBarProvider>(context, listen: true);
+    customHomeAppBarProvider.getFieldVisibilityOfAccountInfoBar();
     return Scaffold(
       key: _key,
       resizeToAvoidBottomInset: false,
