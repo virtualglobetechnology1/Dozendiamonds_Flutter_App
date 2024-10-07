@@ -57,6 +57,8 @@ class CreateLadderProvider extends ChangeNotifier {
 
   bool _displayFormulaOfInitialBuyCash = false;
   bool _displayFormulaOfInitialBuyQuantity = false;
+  bool _displayFormulaOfOrderSize = false;
+  bool _displayFormulaOfCashNeeded = false;
 
   OptimalLadderCalculation? optimalLadderCalculation;
   double? _sumOfAssignedCashForLadder;
@@ -100,6 +102,10 @@ class CreateLadderProvider extends ChangeNotifier {
   bool get displayFormulaOfInitialBuyQuantity =>
       _displayFormulaOfInitialBuyQuantity;
 
+  bool get displayFormulaOfOrderSize => _displayFormulaOfOrderSize;
+
+  bool get displayFormulaOfCashNeeded => _displayFormulaOfCashNeeded;
+
   set displayFormulaOfInitialBuyCash(bool value) {
     _displayFormulaOfInitialBuyCash = value;
     notifyListeners();
@@ -107,6 +113,16 @@ class CreateLadderProvider extends ChangeNotifier {
 
   set displayFormulaOfInitialBuyQuantity(bool value) {
     _displayFormulaOfInitialBuyQuantity = value;
+    notifyListeners();
+  }
+
+  set displayFormulaOfOrderSize(bool value) {
+    _displayFormulaOfOrderSize = value;
+    notifyListeners();
+  }
+
+  set displayFormulaOfCashNeeded(bool value) {
+    _displayFormulaOfCashNeeded = value;
     notifyListeners();
   }
 
