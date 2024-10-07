@@ -46,7 +46,7 @@ class OrdersRestApiService {
         throw Exception(appModule.dataStrings.genericError);
       }
     } catch (e) {
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return OrderRestApiServiceDummyData()
             .getOpenOrdersDummyData(currencyConstantsProvider);
       } else {

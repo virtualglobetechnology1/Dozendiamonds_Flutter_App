@@ -121,7 +121,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       callInitialApi();
     }).catchError((err) {
       print(err);
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         print(userClipID);
 
         stateProvider!.ladderCreationScreen1.removeWhere((value) {

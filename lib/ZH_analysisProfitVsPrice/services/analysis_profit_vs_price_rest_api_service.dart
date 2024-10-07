@@ -40,7 +40,7 @@ class AnalysisProfitVsPriceRestApiService {
         var apiResponse = json.decode(response.body);
         return AnalyticsProfitVsPriceGraphResponse().fromJson(apiResponse);
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           return DummyAnalysisProfitVsPriceData()
               .analyticsProfitVsPriceGraphDummy();
         } else {
@@ -48,7 +48,7 @@ class AnalysisProfitVsPriceRestApiService {
         }
       }
     } catch (e) {
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return DummyAnalysisProfitVsPriceData()
             .analyticsProfitVsPriceGraphDummy();
       } else {

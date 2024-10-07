@@ -48,7 +48,7 @@ class AnalysisSettledClosestTradeRestApiService {
         dynamic apiResponse = jsonDecode(response.body);
         return SettledClosestTradeTableResponse().fromJson(apiResponse);
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           return DummyAnalysisSettledClosestTradeData()
               .settledClosestTradeTableDummy();
         } else {
@@ -56,7 +56,7 @@ class AnalysisSettledClosestTradeRestApiService {
         }
       }
     } catch (e) {
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return DummyAnalysisSettledClosestTradeData()
             .settledClosestTradeTableDummy();
       } else {

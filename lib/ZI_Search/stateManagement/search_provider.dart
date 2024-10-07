@@ -345,7 +345,7 @@ class SearchProvider extends ChangeNotifier {
       } finally {
         isBtnClicked = false;
 
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           if (isSectorPage == true) {
             updateSectorTicker(index, true);
           } else {
@@ -431,7 +431,7 @@ class SearchProvider extends ChangeNotifier {
       print(err);
     } finally {
       print("in finally of kDebugMode");
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         print("in side kDebugMode");
         fillDummyData(currenyConstantsProvider);
       }
@@ -633,7 +633,7 @@ class SearchProvider extends ChangeNotifier {
     } finally {
       print("finally block of code");
 
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         selectedStockList.data!.remove(selectedTicker);
         tickerList = await determineSelectedAndUnselectedTickers(
             tickerList, selectedStockList.data ?? []);

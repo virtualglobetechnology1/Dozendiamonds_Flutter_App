@@ -50,7 +50,7 @@ class AnalysisUnsettledRecentBuyRestApiService {
         dynamic apiResponse = jsonDecode(response.body);
         return AnalyticsUnsettledRecentBuyTableResponse().fromJson(apiResponse);
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           return DummyAnalysisUnsettledRecentBuyData()
               .analyticsUnsettledRecentBuyTableDummy();
         } else {
@@ -58,7 +58,7 @@ class AnalysisUnsettledRecentBuyRestApiService {
         }
       }
     } catch (e) {
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return DummyAnalysisUnsettledRecentBuyData()
             .analyticsUnsettledRecentBuyTableDummy();
       } else {
