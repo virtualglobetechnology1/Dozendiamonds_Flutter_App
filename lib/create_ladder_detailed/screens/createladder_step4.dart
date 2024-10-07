@@ -588,28 +588,19 @@ class _CreateLadder4State extends State<CreateLadder4> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Expanded(
-              flex: 3,
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: 2,
-                    child: Text("Suggested Number of steps above ",
-                        style: TextStyle(fontSize: 16)),
-                  ),
-                  SizedBox(
-                    width: 27,
-                    height: 27,
-                    child: InfoIconDisplay().infoIconDisplay(
-                        context,
-                        termsInfoConstant.titleDefaultBuySellQty,
-                        termsInfoConstant.messageDefaultBuySellQty),
-                  )
-                ],
-              ),
-            ),
-            SizedBox(
-              width: 10,
+            Row(
+              children: [
+                Text("Suggested Number of steps above ",
+                    style: TextStyle(fontSize: 16)),
+                SizedBox(
+                  width: 27,
+                  height: 27,
+                  child: InfoIconDisplay().infoIconDisplay(
+                      context,
+                      termsInfoConstant.titleDefaultBuySellQty,
+                      termsInfoConstant.messageDefaultBuySellQty),
+                )
+              ],
             ),
             SizedBox(
               height: 30,
