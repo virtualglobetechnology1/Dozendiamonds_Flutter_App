@@ -336,93 +336,90 @@ class _CreateLadder4State extends State<CreateLadder4> {
   }
 
   Widget cashNeeded(CurrencyConstants currencyConstantsProvider) {
-    return Column(
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                Text("Cash Needed", style: TextStyle(fontSize: 16)),
-                InfoIconDisplay().infoIconDisplay(
-                    context,
-                    termsInfoConstant.titleInitial,
-                    termsInfoConstant.messageInitial)
-              ],
-            ),
-            SizedBox(
-              width: 30,
-            ),
-            Container(
-              height: 30,
-              width: 150,
-              padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-              decoration: BoxDecoration(
-                  color: Colors.grey, borderRadius: BorderRadius.circular(5)),
-              child: Text(
-                "${currencyConstantsProvider.currency} ${numToComma(_stateProvider!.cashNeeded)}",
-                style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w600),
-              ),
-            ),
+            Text("Cash Needed", style: TextStyle(fontSize: 16)),
+            InfoIconDisplay().infoIconDisplay(
+                context,
+                termsInfoConstant.titleInitial,
+                termsInfoConstant.messageInitial)
           ],
         ),
+        SizedBox(
+          width: 30,
+        ),
         Container(
-          width: 500,
-          child: FittedBox(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  "Cash Needed ",
-                  style: TextStyle(fontSize: 16),
-                ),
-                Text(
-                  "=  ",
-                  style: TextStyle(fontSize: 16),
-                ),
-                Text(
-                  "Order Size * Nb ",
-                  style: TextStyle(fontSize: 16),
-                ),
-                Text(
-                  '(',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
-                ),
-                Column(
-                  children: [
-                    Text('Recent buy price', style: TextStyle(fontSize: 16)),
-                    SizedBox(
-                      height: 2,
-                    ),
-                    Container(
-                      width: 201,
-                      child: Divider(
-                        color: Colors.white,
-                        indent: 10,
-                        thickness: 1,
-                        endIndent: 10,
-                        height: 1,
-                      ),
-                    ),
-                    SizedBox(
-                      height: 2,
-                    ),
-                    Text('2', style: TextStyle(fontSize: 16))
-                  ],
-                ),
-                Text(
-                  ')',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
-                ),
-              ],
-            ),
+          height: 30,
+          width: 150,
+          padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+          decoration: BoxDecoration(
+              color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+          child: Text(
+            "${currencyConstantsProvider.currency} ${numToComma(_stateProvider!.cashNeeded)}",
+            style: TextStyle(
+                fontSize: 16, color: Colors.black, fontWeight: FontWeight.w600),
           ),
         ),
       ],
+    );
+  }
+
+  Widget cashNeededFormulaUi() {
+    return Container(
+      width: 500,
+      child: FittedBox(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              "Cash Needed ",
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              "=  ",
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              "Order Size * Nb ",
+              style: TextStyle(fontSize: 16),
+            ),
+            Text(
+              '(',
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+            ),
+            Column(
+              children: [
+                Text('Recent buy price', style: TextStyle(fontSize: 16)),
+                SizedBox(
+                  height: 2,
+                ),
+                Container(
+                  width: 201,
+                  child: Divider(
+                    color: Colors.white,
+                    indent: 10,
+                    thickness: 1,
+                    endIndent: 10,
+                    height: 1,
+                  ),
+                ),
+                SizedBox(
+                  height: 2,
+                ),
+                Text('2', style: TextStyle(fontSize: 16))
+              ],
+            ),
+            Text(
+              ')',
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -922,6 +919,32 @@ class _CreateLadder4State extends State<CreateLadder4> {
     );
   }
 
+  Widget formulaCheckBox(bool forQuantity) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(
+          'Show Formula',
+          style: const TextStyle(fontSize: 12, color: Colors.yellow),
+        ),
+        Checkbox(
+          value: forQuantity
+              ? _stateProvider!.displayFormulaOfOrderSize
+              : _stateProvider!.displayFormulaOfCashNeeded,
+          onChanged: (bool? value) {
+            forQuantity
+                ? _stateProvider!.displayFormulaOfOrderSize = value ?? false
+                : _stateProvider!.displayFormulaOfCashNeeded = value ?? false;
+          },
+          side: const BorderSide(
+            color: Colors.white, // White outline
+            width: 2, // You can adjust the width if needed
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
@@ -993,15 +1016,22 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                           .length !=
                                                       0)
                                                     buySellQtyWarningUi(),
-                                                  SizedBox(height: 5),
-                                                  buySellQtyFormulaUi(
-                                                      value.ceilBuySellQty),
+
+                                                  formulaCheckBox(true),
+                                                  _stateProvider!
+                                                          .displayFormulaOfOrderSize
+                                                      ? buySellQtyFormulaUi(
+                                                          value.ceilBuySellQty)
+                                                      : SizedBox(),
                                                   SizedBox(height: 5),
                                                   cashNeeded(
                                                       currencyConstantsProvider),
-                                                  SizedBox(
-                                                    height: 5,
-                                                  ),
+
+                                                  formulaCheckBox(false),
+                                                  _stateProvider!
+                                                          .displayFormulaOfCashNeeded
+                                                      ? cashNeededFormulaUi()
+                                                      : SizedBox(),
                                                   // cashLeft(
                                                   //     currencyConstantsProvider),
                                                   // limitCashNeededCheckBox(value),
