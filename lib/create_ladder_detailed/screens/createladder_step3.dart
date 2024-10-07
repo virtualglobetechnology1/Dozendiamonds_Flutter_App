@@ -71,21 +71,26 @@ class _CreateLadder3State extends State<CreateLadder3> {
         SizedBox(
           width: 80,
           height: 30,
-          child: Expanded(
-            flex: 3,
-            child: TextFormField(
-              controller: _stateProvider!.initialBuyQtyController,
-              onChanged: (inputInitialBuyQty) {
-                _stateProvider!.updateInitialBuyQuantity(
-                  inputInitialBuyQty.replaceAll(',', ''),
-                  _stateProvider!.initialBuyQtyController.selection.baseOffset,
-                );
-              },
-              focusNode: _initialBuyQtyFocus,
-              decoration: allocatedAmountFieldDecoration(
-                  null, _themeProvider!.defaultTheme),
-              keyboardType: TextInputType.number,
-            ),
+          child: Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: TextFormField(
+                  controller: _stateProvider!.initialBuyQtyController,
+                  onChanged: (inputInitialBuyQty) {
+                    _stateProvider!.updateInitialBuyQuantity(
+                      inputInitialBuyQty.replaceAll(',', ''),
+                      _stateProvider!
+                          .initialBuyQtyController.selection.baseOffset,
+                    );
+                  },
+                  focusNode: _initialBuyQtyFocus,
+                  decoration: allocatedAmountFieldDecoration(
+                      null, _themeProvider!.defaultTheme),
+                  keyboardType: TextInputType.number,
+                ),
+              ),
+            ],
           ),
         ),
       ],
@@ -122,23 +127,25 @@ class _CreateLadder3State extends State<CreateLadder3> {
         SizedBox(
           width: 140,
           height: 30,
-          child: Expanded(
-            flex: 3,
-            child: Expanded(
-              flex: 3,
-              child: Container(
-                padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-                decoration: BoxDecoration(
-                    color: Colors.grey, borderRadius: BorderRadius.circular(5)),
-                child: Text(
-                  "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(double.tryParse(_stateProvider!.ladderCreationParametersScreen2.clpCashAllocated!.text.isNotEmpty ? _stateProvider!.ladderCreationParametersScreen2.clpCashAllocated!.text : "0.0") ?? 0.0, decimalDigit: 2)}",
-                  style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.black,
-                      fontWeight: FontWeight.w600),
+          child: Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: Container(
+                  padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                  decoration: BoxDecoration(
+                      color: Colors.grey,
+                      borderRadius: BorderRadius.circular(5)),
+                  child: Text(
+                    "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(double.tryParse(_stateProvider!.ladderCreationParametersScreen2.clpCashAllocated!.text.isNotEmpty ? _stateProvider!.ladderCreationParametersScreen2.clpCashAllocated!.text.replaceAll(",", "") : "2.0") ?? 1.0, decimalDigit: 2)}",
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600),
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
         ),
         //   child: TextFormField(
@@ -200,20 +207,25 @@ class _CreateLadder3State extends State<CreateLadder3> {
         SizedBox(
           width: 140,
           height: 30,
-          child: Expanded(
-            flex: 3,
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-              decoration: BoxDecoration(
-                  color: Colors.grey, borderRadius: BorderRadius.circular(5)),
-              child: Text(
-                "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(_stateProvider!.estInitialBuyCash, decimalDigit: 2)} ",
-                style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w600),
+          child: Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: Container(
+                  padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                  decoration: BoxDecoration(
+                      color: Colors.grey,
+                      borderRadius: BorderRadius.circular(5)),
+                  child: Text(
+                    "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(_stateProvider!.estInitialBuyCash, decimalDigit: 2)} ",
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600),
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ],
@@ -240,19 +252,24 @@ class _CreateLadder3State extends State<CreateLadder3> {
         SizedBox(
           width: 140,
           height: 30,
-          child: Expanded(
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-              decoration: BoxDecoration(
-                  color: Colors.grey, borderRadius: BorderRadius.circular(5)),
-              child: Text(
-                "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(_stateProvider!.actualInitialBuyCash, decimalDigit: 2)}",
-                style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w600),
+          child: Row(
+            children: [
+              Expanded(
+                child: Container(
+                  padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                  decoration: BoxDecoration(
+                      color: Colors.grey,
+                      borderRadius: BorderRadius.circular(5)),
+                  child: Text(
+                    "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(_stateProvider!.actualInitialBuyCash, decimalDigit: 2)}",
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600),
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ],
@@ -660,7 +677,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                                   height: 5),
                                                             ],
                                                           )
-                                                        : SizedBox(),
+                                                        : Container(),
                                                     SizedBox(height: 2),
                                                     actualInitialBuyCashUi(
                                                         currencyConstantsProvider),
@@ -682,7 +699,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                             .displayFormulaOfInitialBuyQuantity
                                                         ? initialBuyQtyformulaUi(
                                                             currencyConstantsProvider)
-                                                        : SizedBox(),
+                                                        : Container(),
                                                   ],
                                                 );
                                               });
