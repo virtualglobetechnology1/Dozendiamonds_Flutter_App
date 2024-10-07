@@ -56,9 +56,18 @@ class _CreateLadder2State extends State<CreateLadder2> {
       children: [
         Row(
           children: [
-            Text(
-              "Target Price",
-              style: TextStyle(fontSize: 16),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Target Price",
+                  style: TextStyle(fontSize: 16),
+                ),
+                Text(
+                    "Range: ${amountToInrFormat(context, _stateProvider!.initialBuyPrice * 1.2)} to ${amountToInrFormat(context, _stateProvider!.initialBuyPrice * 50)}",
+                    style: TextStyle(fontSize: 12)),
+              ],
             ),
             SizedBox(
               width: 27,
@@ -179,8 +188,14 @@ class _CreateLadder2State extends State<CreateLadder2> {
           flex: 2,
           child: Row(
             children: [
-              Text("Target Price Multiplier (K)",
-                  style: TextStyle(fontSize: 16)),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("Target Price Multiplier (K)",
+                      style: TextStyle(fontSize: 16)),
+                  Text("Range: 1.2 to 50", style: TextStyle(fontSize: 12))
+                ],
+              ),
               SizedBox(
                 width: 27,
                 height: 27,

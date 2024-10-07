@@ -65,7 +65,6 @@ class _LadderCreationOptionScreenState
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 primary: Colors.blue,
-                onPrimary: Colors.black,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
               ),
@@ -81,7 +80,6 @@ class _LadderCreationOptionScreenState
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 primary: Colors.green,
-                onPrimary: Colors.black,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
               ),
@@ -125,7 +123,6 @@ class _LadderCreationOptionScreenState
         ElevatedButton(
           style: ElevatedButton.styleFrom(
             primary: Colors.blue,
-            onPrimary: Colors.black,
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
           ),
           onPressed: () {
@@ -164,7 +161,6 @@ class _LadderCreationOptionScreenState
         ElevatedButton(
           style: ElevatedButton.styleFrom(
             primary: Colors.blue,
-            onPrimary: Colors.black,
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
           ),
           onPressed: () {
