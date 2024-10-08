@@ -291,14 +291,14 @@ class _OrdersTabState extends State<OrdersTab> {
                           children: [
                             if (orderData.orderType == "BUY")
                               Text(
-                                "Order cost: ${amountToInrFormat(context, orderData.orderOpenPrice * orderData.orderUnits)}\nRealized profit: ${amountToInrFormat(context, orderData.orderRealizedProfit)}\nUnrealized profit: N/A\nTicket# : N/A",
+                                "Order cost: ${amountToInrFormat(context, orderData.orderOpenPrice * orderData.orderUnits)}\nTicket# : N/A",
                                 style: TextStyle(
                                   fontSize: 16,
                                 ),
                               )
                             else
                               Text(
-                                "Order return: ${amountToInrFormat(context, orderData.orderOpenPrice * (-orderData.orderUnits))}\nRealized profit: ${amountToInrFormat(context, orderData.orderRealizedProfit)}\nUnrealized profit: N/A\nTicket# : N/A",
+                                "Order return: ${amountToInrFormat(context, orderData.orderOpenPrice * (-orderData.orderUnits))}\nTicket# : N/A",
                                 style: TextStyle(
                                   fontSize: 16,
                                 ),

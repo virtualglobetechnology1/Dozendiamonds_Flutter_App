@@ -27,80 +27,110 @@ class AccountInfoBarDetailsResponse extends ApiRequestResponse {
 
 class Data extends ApiRequestResponse {
   int? accountId;
-  String? accountRealizedProfit;
+  double accountRealizedProfit;
   int? accountUserId;
-  String? accountCashLeft;
-  String? accountCashDeposit;
-  String? accountCashGain;
-  String? accountFundsInPlay;
-  String? accountUnallocatedCash;
-  String? accountCashLeftInActiveLadders;
-  String? accountCashNeededForActiveLadders;
-  String? accountExtraCashLeft;
-  String? accountExtraCashGenerated;
-  String? accountCashForNewLadders;
-  String? accountUnsoldStocksCashGain;
-  List<PositionValueRequiredParameters>? positionValueRequiredParameters;
-  List<UnrealizedProfitRequiredParameters>? unrealizedProfitRequiredParameters;
-  List<CurrentPrices>? currentPrices;
+  double accountCashLeft;
+  double accountCashDeposit;
+  double accountCashGain;
+  double accountFundsInPlay;
+  double accountUnallocatedCash;
+  double accountCashLeftInActiveLadders;
+  double accountCashNeededForActiveLadders;
+  double accountExtraCashLeft;
+  double accountExtraCashGenerated;
+  double accountCashForNewLadders;
+  double accountUnsoldStocksCashGain;
+  int accountSelectedTickersCount;
+  int accountActiveLaddersCount;
+  int accountInactiveLaddersCount;
+  int accountUnsettledTradesCount;
+  int accountOpenOrdersCount;
+  // List<PositionValueRequiredParameters>? positionValueRequiredParameters;
+  // List<UnrealizedProfitRequiredParameters>? unrealizedProfitRequiredParameters;
+  // List<CurrentPrices>? currentPrices;
 
-  Data(
-      {this.accountId,
-      this.accountRealizedProfit,
-      this.accountUserId,
-      this.accountCashLeft,
-      this.accountCashDeposit,
-      this.accountCashGain,
-      this.accountFundsInPlay,
-      this.accountUnallocatedCash,
-      this.accountCashLeftInActiveLadders,
-      this.accountCashNeededForActiveLadders,
-      this.accountExtraCashLeft,
-      this.accountExtraCashGenerated,
-      this.accountCashForNewLadders,
-      this.accountUnsoldStocksCashGain,
-      this.positionValueRequiredParameters,
-      this.unrealizedProfitRequiredParameters,
-      this.currentPrices});
-
+  Data({
+    this.accountId,
+    this.accountRealizedProfit = 0.0,
+    this.accountUserId,
+    this.accountCashLeft = 0.0,
+    this.accountCashDeposit = 0.0,
+    this.accountCashGain = 0.0,
+    this.accountFundsInPlay = 0.0,
+    this.accountUnallocatedCash = 0.0,
+    this.accountCashLeftInActiveLadders = 0.0,
+    this.accountCashNeededForActiveLadders = 0.0,
+    this.accountExtraCashLeft = 0.0,
+    this.accountExtraCashGenerated = 0.0,
+    this.accountCashForNewLadders = 0.0,
+    this.accountUnsoldStocksCashGain = 0.0,
+    this.accountActiveLaddersCount = 0,
+    this.accountInactiveLaddersCount = 0,
+    this.accountOpenOrdersCount = 0,
+    this.accountSelectedTickersCount = 0,
+    this.accountUnsettledTradesCount = 0,
+    // this.positionValueRequiredParameters,
+    // this.unrealizedProfitRequiredParameters,
+    // this.currentPrices
+  });
+  double? get accountUnsoldStocksCost => -accountUnsoldStocksCashGain;
   Data fromJson(Map<String, dynamic> json) {
     accountId = json['account_id'];
-    accountRealizedProfit = json['account_realized_profit'];
+    accountRealizedProfit =
+        double.tryParse(json['account_realized_profit'] ?? "0.0") ?? 0.0;
     accountUserId = json['account_user_id'];
-    accountCashLeft = json['account_cash_left'];
-    accountCashDeposit = json['account_cash_deposit'];
-    accountCashGain = json['account_cash_gain'];
-    accountFundsInPlay = json['account_funds_in_play'];
-    accountUnallocatedCash = json['account_unallocated_cash'];
+    accountCashLeft =
+        double.tryParse(json['account_cash_left'] ?? "0.0") ?? 0.0;
+    accountCashDeposit =
+        double.tryParse(json['account_cash_deposit'] ?? "0.0") ?? 0.0;
+    accountCashGain =
+        double.tryParse(json['account_cash_gain'] ?? "0.0") ?? 0.0;
+    accountFundsInPlay =
+        double.tryParse(json['account_funds_in_play'] ?? "0.0") ?? 0.0;
+    accountUnallocatedCash =
+        double.tryParse(json['account_unallocated_cash'] ?? "0.0") ?? 0.0;
     accountCashLeftInActiveLadders =
-        json['account_cash_left_in_active_ladders'];
-    accountCashNeededForActiveLadders =
-        json['account_cash_needed_for_active_ladders'];
-    accountExtraCashLeft = json['account_extra_cash_left'];
-    accountExtraCashGenerated = json['account_extra_cash_generated'];
-    accountCashForNewLadders = json['account_cash_for_new_ladders'];
-    accountUnsoldStocksCashGain = json['account_unsold_stocks_cash_gain'];
-    if (json['position_value_required_parameters'] != null) {
-      positionValueRequiredParameters = <PositionValueRequiredParameters>[];
-      json['position_value_required_parameters'].forEach((v) {
-        positionValueRequiredParameters!
-            .add(new PositionValueRequiredParameters().fromJson(v));
-      });
-    }
-    if (json['unrealized_profit_required_parameters'] != null) {
-      unrealizedProfitRequiredParameters =
-          <UnrealizedProfitRequiredParameters>[];
-      json['unrealized_profit_required_parameters'].forEach((v) {
-        unrealizedProfitRequiredParameters!
-            .add(new UnrealizedProfitRequiredParameters().fromJson(v));
-      });
-    }
-    if (json['currentPrices'] != null) {
-      currentPrices = <CurrentPrices>[];
-      json['currentPrices'].forEach((v) {
-        currentPrices!.add(new CurrentPrices().fromJson(v));
-      });
-    }
+        double.tryParse(json['account_cash_left_in_active_ladders'] ?? "0.0") ??
+            0.0;
+    accountCashNeededForActiveLadders = double.tryParse(
+            json['account_cash_needed_for_active_ladders'] ?? "0.0") ??
+        0.0;
+    accountExtraCashLeft =
+        double.tryParse(json['account_extra_cash_left'] ?? "0.0") ?? 0.0;
+    accountExtraCashGenerated =
+        double.tryParse(json['account_extra_cash_generated'] ?? "0.0") ?? 0.0;
+    accountCashForNewLadders =
+        double.tryParse(json['account_cash_for_new_ladders'] ?? "0.0") ?? 0.0;
+    accountUnsoldStocksCashGain =
+        double.tryParse(json['account_unsold_stocks_cash_gain'] ?? "0.0") ??
+            0.0;
+    accountSelectedTickersCount = json['account_selected_tickers_count'] ?? 0;
+    accountActiveLaddersCount = json['account_active_ladders_count'] ?? 0;
+    accountInactiveLaddersCount = json['account_inactive_ladders_count'] ?? 0;
+    accountUnsettledTradesCount = json['account_unsettled_trades_count'] ?? 0;
+    accountOpenOrdersCount = json['account_open_orders_count'] ?? 0;
+
+    // if (json['position_value_required_parameters'] != null) {
+    //   positionValueRequiredParameters = <PositionValueRequiredParameters>[];
+    //   json['position_value_required_parameters'].forEach((v) {
+    //     positionValueRequiredParameters!
+    //         .add(new PositionValueRequiredParameters().fromJson(v));
+    //   });
+    // }
+    // if (json['unrealized_profit_required_parameters'] != null) {
+    //   unrealizedProfitRequiredParameters =
+    //       <UnrealizedProfitRequiredParameters>[];
+    //   json['unrealized_profit_required_parameters'].forEach((v) {
+    //     unrealizedProfitRequiredParameters!
+    //         .add(new UnrealizedProfitRequiredParameters().fromJson(v));
+    //   });
+    // }
+    // if (json['currentPrices'] != null) {
+    //   currentPrices = <CurrentPrices>[];
+    //   json['currentPrices'].forEach((v) {
+    //     currentPrices!.add(new CurrentPrices().fromJson(v));
+    //   });
+    // }
     return this;
   }
 
@@ -122,20 +152,25 @@ class Data extends ApiRequestResponse {
     data['account_extra_cash_generated'] = this.accountExtraCashGenerated;
     data['account_cash_for_new_ladders'] = this.accountCashForNewLadders;
     data['account_unsold_stocks_cash_gain'] = this.accountUnsoldStocksCashGain;
-    if (this.positionValueRequiredParameters != null) {
-      data['position_value_required_parameters'] =
-          this.positionValueRequiredParameters!.map((v) => v.toJson()).toList();
-    }
-    if (this.unrealizedProfitRequiredParameters != null) {
-      data['unrealized_profit_required_parameters'] = this
-          .unrealizedProfitRequiredParameters!
-          .map((v) => v.toJson())
-          .toList();
-    }
-    if (this.currentPrices != null) {
-      data['currentPrices'] =
-          this.currentPrices!.map((v) => v.toJson()).toList();
-    }
+    data['account_selected_tickers_count'] = this.accountSelectedTickersCount;
+    data['account_active_ladders_count'] = this.accountActiveLaddersCount;
+    data['account_inactive_ladders_count'] = this.accountInactiveLaddersCount;
+    data['account_unsettled_trades_count'] = this.accountUnsettledTradesCount;
+    data['account_open_orders_count'] = this.accountOpenOrdersCount;
+    // if (this.positionValueRequiredParameters != null) {
+    //   data['position_value_required_parameters'] =
+    //       this.positionValueRequiredParameters!.map((v) => v.toJson()).toList();
+    // }
+    // if (this.unrealizedProfitRequiredParameters != null) {
+    //   data['unrealized_profit_required_parameters'] = this
+    //       .unrealizedProfitRequiredParameters!
+    //       .map((v) => v.toJson())
+    //       .toList();
+    // }
+    // if (this.currentPrices != null) {
+    //   data['currentPrices'] =
+    //       this.currentPrices!.map((v) => v.toJson()).toList();
+    // }
     return data;
   }
 }

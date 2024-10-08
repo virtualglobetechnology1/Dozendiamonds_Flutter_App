@@ -134,6 +134,7 @@ class _PositionsTabState extends State<PositionsTab> {
 
   Widget positionUI({required Data position, required int index}) {
     int newIndex = index + 1;
+    double currentValue = (position.postnTotalQuantity * position.currentPrice);
     if (_tradeMainProvider!.selectedTickerForSimulation.ticker ==
             "Select ticker" ||
         _tradeMainProvider!.selectedTickerForSimulation.ticker ==
@@ -195,28 +196,6 @@ class _PositionsTabState extends State<PositionsTab> {
                           text: TextSpan(
                             children: [
                               TextSpan(
-                                text: "Unrealized profit:",
-                              ),
-                              TextSpan(
-                                text: "N/A",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.normal,
-                                ),
-                              ),
-                            ],
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.white,
-                              fontWeight: FontWeight.normal,
-                            ),
-                          ),
-                        ),
-                        RichText(
-                          text: TextSpan(
-                            children: [
-                              TextSpan(
                                 text: "Realized profit:",
                               ),
                               TextSpan(
@@ -237,7 +216,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Average purchase price: ${amountToInrFormat(context, position.postnAveragePurchasePrice)}",
+                          "Avg. purch. price: ${amountToInrFormat(context, position.postnAveragePurchasePrice)}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -245,7 +224,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           ),
                         ),
                         Text(
-                          "Cash spent: N/A",
+                          "Cash spent: ${amountToInrFormat(context, -position.postnUnsoldStockCashGain)}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -254,6 +233,14 @@ class _PositionsTabState extends State<PositionsTab> {
                         ),
                         Text(
                           "Cash allocated: ${amountToInrFormat(context, position.postnCashAllocated)}",
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.white,
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                        Text(
+                          "Extra cash generated: ${amountToInrFormat(context, position.postnExtraCashGenerated)}",
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.white,
