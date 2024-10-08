@@ -373,7 +373,10 @@ class _AnalysisPriceVsNumberOfStocksState
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProvider(
+              backButton: true,
+              isForPop: true,
+            ),
           ],
         ),
       ),

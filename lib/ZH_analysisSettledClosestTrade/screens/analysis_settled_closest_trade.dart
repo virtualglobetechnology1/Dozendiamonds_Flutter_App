@@ -385,7 +385,10 @@ class _AnalysisSettledClosestTradeState
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProvider(
+              backButton: true,
+              isForPop: true,
+            ),
           ],
         ),
       ),

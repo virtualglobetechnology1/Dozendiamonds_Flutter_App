@@ -490,7 +490,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProvider(backButton: true, isForPop: true),
           ],
         ),
       ),

@@ -615,7 +615,10 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProvider(
+              backButton: true,
+              isForPop: true,
+            ),
           ],
         ),
       ),

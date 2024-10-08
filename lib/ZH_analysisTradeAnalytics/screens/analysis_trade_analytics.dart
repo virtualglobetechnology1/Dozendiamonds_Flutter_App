@@ -570,7 +570,10 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                 ],
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProvider(
+              backButton: true,
+              isForPop: true,
+            ),
           ],
         ),
       ),
