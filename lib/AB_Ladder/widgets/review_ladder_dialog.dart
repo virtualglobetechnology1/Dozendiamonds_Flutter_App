@@ -456,21 +456,19 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     );
   }
 
-  Widget generateRowWithText(
-      [String? title1, String? title2, String? val1, String? val2]) {
+  Widget generateRowWithText([String? title1, String? val1]) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Expanded(
-          flex: 2,
           child: Text(
-            "$title1/$title2",
+            "$title1",
           ),
         ),
         Flexible(
-          flex: 1,
+          // flex: 2,
           child: Text(
-            "${amountToInrFormat(context, double.tryParse(val1 ?? "0.0"))}/${amountToInrFormat(context, double.tryParse(val2 ?? "0.0"))}",
+            "${amountToInrFormat(context, double.tryParse(val1 ?? "0.0"))}",
           ),
         ),
       ],
@@ -994,13 +992,14 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     return Row(
       children: [
         const Expanded(
+          flex: 2,
           child: Text(
             "Simulation duration",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
         Expanded(
@@ -1008,11 +1007,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             alignment: Alignment.centerRight,
             child: Text(
               "${stateProvider.simulationDuration}",
-              style: const TextStyle(
-                color: Color(0xFF0099CC),
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
+              // style: const TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
             ),
           ),
         ),
@@ -1024,13 +1023,14 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     return Row(
       children: [
         const Expanded(
+          flex: 2,
           child: Text(
-            "Shares bought/sold per trade",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            "Order size",
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
         Expanded(
@@ -1038,11 +1038,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             alignment: Alignment.centerRight,
             child: Text(
               "${stateProvider.sharesBoughtSoldPerTrade}",
-              style: const TextStyle(
-                color: Color(0xFF0099CC),
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
+              // style: const TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
             ),
           ),
         ),
@@ -1054,13 +1054,14 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     return Row(
       children: [
         const Expanded(
+          flex: 2,
           child: Text(
             "Trades(Buys/Sells)",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
         Expanded(
@@ -1068,11 +1069,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             alignment: Alignment.centerRight,
             child: Text(
               "${stateProvider.buyInSimulation} / ${stateProvider.sellInSimulation}",
-              style: const TextStyle(
-                color: Color(0xFF0099CC),
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
+              // style: const TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
             ),
           ),
         ),
@@ -1089,11 +1090,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         Expanded(
           child: Text(
             numberOfBuyTradesHigherThanSell ? "Stocks bought" : "Stocks sold",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
         Expanded(
@@ -1101,11 +1102,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             alignment: Alignment.centerRight,
             child: Text(
               "${intToUnits(stateProvider.netShareQty)}",
-              style: const TextStyle(
-                color: Color(0xFF0099CC),
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
+              // style: const TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
             ),
           ),
         ),
@@ -1119,11 +1120,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         const Expanded(
           child: Text(
             "Trades cash gain",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
         Expanded(
@@ -1133,11 +1134,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               amountToInrFormat(
                       context, stateProvider.simulationTradesCashGain) ??
                   "N/A",
-              style: TextStyle(
-                color: Color(0xFF0099CC),
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
+              // style: TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
             ),
           ),
         ),
@@ -1155,11 +1156,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             numberOfBuyTradesHigherThanSell
                 ? "Average buy price"
                 : "Average sell price",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
         Expanded(
@@ -1173,11 +1174,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                               stateProvider.netShareQty) ??
                       "N/A"
                   : "0",
-              style: TextStyle(
-                color: Color(0xFF0099CC),
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
+              // style: TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
             ),
           ),
         ),
@@ -1191,23 +1192,24 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         Expanded(
           child: Text(
             "Ext. cash (per tr.)",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
         Expanded(
+          flex: 2,
           child: Container(
             alignment: Alignment.centerRight,
             child: Text(
               "${amountToInrFormat(context, stateProvider.extraCashInSimulation)} (${amountToInrFormat(context, (_defaultBuySellQty * _stepSize) / 2)})",
-              style: TextStyle(
-                color: Color(0xFF0099CC),
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
+              // style: TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
             ),
           ),
         ),
@@ -1221,11 +1223,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         const Expanded(
           child: Text(
             "Cost/Stock for all stock",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
         Text(
@@ -1242,18 +1244,22 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                         _defaultBuySellQty) <
                     0
                 ? Colors.redAccent
-                : Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+                : Colors.white,
+            // fontWeight: FontWeight.bold,
+            // fontSize: 18,
           ),
         ),
       ],
     );
   }
 
-  Widget initPurrCostCashForLadder() {
-    return generateRowWithText("Init. Purr. Cash Gain", "Cash For Ladder",
-        widget.actualInitialBuyCash.toString(), widget.cashNeeded.toString());
+  Widget initPurrCostWidget() {
+    return generateRowWithText(
+        "Init. purch. cost", widget.actualInitialBuyCash.toString());
+  }
+
+  Widget cashNeededWidget() {
+    return generateRowWithText("Cash needed", widget.cashNeeded.toString());
   }
 
   Widget allocatedCashWidget() {
@@ -1306,15 +1312,19 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       const SizedBox(
         height: 5,
       ),
-      minimumPriceWidget(),
-      const SizedBox(
-        height: 10,
-      ),
+      // minimumPriceWidget(),
+      // const SizedBox(
+      //   height: 10,
+      // ),
       stepSizeWidget(),
       const SizedBox(
         height: 15,
       ),
-      initPurrCostCashForLadder(),
+      initPurrCostWidget(),
+      const SizedBox(
+        height: 15,
+      ),
+      cashNeededWidget(),
       const SizedBox(
         height: 15,
       ),

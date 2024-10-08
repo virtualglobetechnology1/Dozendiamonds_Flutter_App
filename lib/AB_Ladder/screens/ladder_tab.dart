@@ -379,6 +379,7 @@ class _LadderTabState extends State<LadderTab> {
 
   Widget buildModifyOptions(
       BuildContext context, Ladder ladderData, LadderListModel stockLadder) {
+    modifyBtnClick = false;
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Container(
@@ -931,7 +932,6 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        // "${amountToInrFormat(context,ladderData.ladCashAllocated)}/${amountToInrFormat(context,ladderData.ladMaxPurchaseCashGain + double.parse(ladderData.ladCashGain ?? "0.0") - cashNeeded)}",
                         "${amountToInrFormat(context, ladderData.ladCashAllocated)}/${amountToInrFormat(context, ladderData.ladExtraCashGenerated)}",
                         style: TextStyle(
                           fontSize: 16,
@@ -950,7 +950,7 @@ class _LadderTabState extends State<LadderTab> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Cash left: ",
+                        "Realized profit: ",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -960,7 +960,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${amountToInrFormat(context, ladderData.ladCashLeft)}",
+                        "${amountToInrFormat(context, ladderData.ladRealizedProfit)}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme

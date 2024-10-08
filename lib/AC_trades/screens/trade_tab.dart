@@ -409,10 +409,22 @@ class _TradesTabState extends State<TradesTab> {
                         Container(
                           margin: const EdgeInsets.only(
                             left: 0,
-                            // bottom: 5,
                           ),
                           child: Text(
-                            "Profit from trade: N/A",
+                            "Profit from trade: ${amountToInrFormat(context, tradeData.tradeRealizedProfit)}",
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.normal,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.only(
+                            left: 0,
+                          ),
+                          child: Text(
+                            "Extra cash generated: ${amountToInrFormat(context, tradeData.tradeExtraCashGenerated)}",
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.normal,

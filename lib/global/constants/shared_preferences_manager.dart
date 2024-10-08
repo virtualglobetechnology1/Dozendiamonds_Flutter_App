@@ -1,4 +1,3 @@
-
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferenceManager {
@@ -12,5 +11,10 @@ class SharedPreferenceManager {
   static Future<String?> getLadderCreationType() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.getString(LADDER_CREATION_TYPE);
+  }
+
+  static Future<String?> getCountryCurrency() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getBool('isCountryUsa') ?? false ? "\$" : "₹";
   }
 }

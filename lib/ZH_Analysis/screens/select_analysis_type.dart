@@ -15,6 +15,7 @@ import 'package:dozen_diamond/ZH_analysisTradeAnalytics/screens/analysis_trade_a
 import 'package:dozen_diamond/ZH_analysisUnsettledClosestBuy/screens/analysis_unsettled_closest_buy.dart';
 import 'package:dozen_diamond/ZH_analysisUnsettledRecentBuy/screens/analysis_unsettled_recent_buy.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
