@@ -579,10 +579,10 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
               ),
             ),
             CustomHomeAppBarWithProvider(
-                backButton: true,
-                widthOfWidget:
-                    screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
-                )
+              backButton: true,
+              widthOfWidget: screenWidth,
+              isForPop: true,
+            ),
           ],
         ),
       ),

@@ -365,7 +365,10 @@ class _AnalysisPriceVsNumberOfStocksState extends State<AnalysisPriceVsValue> {
                 ),
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProvider(
+              backButton: true,
+              isForPop: true,
+            ),
           ],
         ),
       ),

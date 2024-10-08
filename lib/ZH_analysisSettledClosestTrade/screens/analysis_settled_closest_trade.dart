@@ -393,17 +393,12 @@ class _AnalysisSettledClosestTradeState
                 ),
               ),
             ),
-            MediaQuery.of(context).size.width < 768
-                ? CustomHomeAppBarWithProvider(
-                    backButton: true,
-                    widthOfWidget:
-                        screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
-                    )
-                : CustomHomeAppBarWithProvider(
-                    backButton: true,
-                    widthOfWidget:
-                        screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
-                    ),
+            CustomHomeAppBarWithProvider(
+              backButton: true,
+              widthOfWidget: screenWidth,
+              isForPop:
+                  true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+            )
           ],
         ),
       ),
