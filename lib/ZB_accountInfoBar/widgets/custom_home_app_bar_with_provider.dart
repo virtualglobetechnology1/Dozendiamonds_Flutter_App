@@ -200,116 +200,122 @@ class _CustomHomeAppBarWithProviderState
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
     customHomeAppBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
-    return AnimatedContainer(
-      height: customHomeAppBarProvider.isExpanded!
-          ? customHomeAppBarProvider.accountInfoBarHeight
-          : AppBar().preferredSize.height * 1.1,
-      decoration: BoxDecoration(
-        color: customHomeAppBarProvider.isExpanded!
-            ? const Color(0xFF0066C0)
-            : const Color(0xFF0066C0),
-        borderRadius: const BorderRadius.only(
-          bottomLeft: Radius.circular(15),
-          bottomRight: Radius.circular(15),
-        ),
-      ),
-      duration: const Duration(milliseconds: 200),
-      child: ListView(
-        physics: const NeverScrollableScrollPhysics(),
-        children: [
-          SizedBox(
-            height: AppBar().preferredSize.height,
-            child: _mainAppBarContent(),
+    return Align(
+      alignment: Alignment.topCenter,
+      child: Container(
+        width: screenWidth,
+        child: AnimatedContainer(
+          height: customHomeAppBarProvider.isExpanded!
+              ? customHomeAppBarProvider.accountInfoBarHeight
+              : AppBar().preferredSize.height * 1.1,
+          decoration: BoxDecoration(
+            color: customHomeAppBarProvider.isExpanded!
+                ? const Color(0xFF0066C0)
+                : const Color(0xFF0066C0),
+            borderRadius: const BorderRadius.only(
+              bottomLeft: Radius.circular(15),
+              bottomRight: Radius.circular(15),
+            ),
           ),
-          const SizedBox(
-            height: 10,
-          ),
-          _currencyFieldsWidget("Position Value", null),
-          _currencyFieldsWidget(
-              "Unsold stocks cost",
-              customHomeAppBarProvider
-                  .getUserAccountDetails?.data?.accountUnsoldStocksCost),
-          _currencyFieldsWidget(
-            "Unrealized Profit",
-            null,
-            // customHomeAppBarProvider
-            //     .getUserAccountDetails?.data?.accountUnsoldStocksCashGain,
-          ),
-          _currencyFieldsWidget(
-              "Realized Profit",
-              customHomeAppBarProvider
-                  .getUserAccountDetails?.data?.accountRealizedProfit),
-          _currencyFieldsWidget("NAV", null
-              //  customHomeAppBarProvider
-              // .getUserAccountDetails?.data?.accountCashLeft
-
+          duration: const Duration(milliseconds: 200),
+          child: ListView(
+            physics: const NeverScrollableScrollPhysics(),
+            children: [
+              SizedBox(
+                height: AppBar().preferredSize.height,
+                child: _mainAppBarContent(),
               ),
-          if (Provider.of<CustomHomeAppBarProvider>(context)
-              .accountInfoBarFieldVisibility
-              .showUnallocatedCashLeftForTrading)
-            _currencyFieldsWidget(
-                // "(a)Unallocated cash left for trading",
-                "(a)Unallocated cash",
-                customHomeAppBarProvider
-                    .getUserAccountDetails?.data?.accountUnallocatedCash),
-          if (Provider.of<CustomHomeAppBarProvider>(context)
-              .accountInfoBarFieldVisibility
-              .showCashNeededForActiveLadders)
-            _currencyFieldsWidget(
-                "(b)Cash needed for active ladders",
-                customHomeAppBarProvider.getUserAccountDetails?.data
-                    ?.accountCashNeededForActiveLadders),
-          if (Provider.of<CustomHomeAppBarProvider>(context)
-              .accountInfoBarFieldVisibility
-              .showExtraCash)
-            _extraCashWidget(
-                "Extra cash (c)left/(d)generated",
-                customHomeAppBarProvider
-                    .getUserAccountDetails?.data?.accountExtraCashLeft,
-                customHomeAppBarProvider
-                    .getUserAccountDetails?.data?.accountExtraCashGenerated),
-          if (Provider.of<CustomHomeAppBarProvider>(context)
-              .accountInfoBarFieldVisibility
-              .showCashForNewLadders)
-            _currencyFieldsWidget(
-                "Cash for new ladders(a+c)",
-                customHomeAppBarProvider
-                    .getUserAccountDetails?.data?.accountCashForNewLadders),
-          if (Provider.of<CustomHomeAppBarProvider>(context)
-              .accountInfoBarFieldVisibility
-              .showFundsInPlay)
-            _currencyFieldsWidget(
-                "Funds in play",
-                customHomeAppBarProvider
-                    .getUserAccountDetails?.data?.accountFundsInPlay),
-          Divider(
-            color: Colors.white,
-            thickness: 2,
-            height: 13,
-            endIndent: 5,
-            indent: 5,
+              const SizedBox(
+                height: 10,
+              ),
+              _currencyFieldsWidget("Position Value", null),
+              _currencyFieldsWidget(
+                  "Unsold stocks cost",
+                  customHomeAppBarProvider
+                      .getUserAccountDetails?.data?.accountUnsoldStocksCost),
+              _currencyFieldsWidget(
+                "Unrealized Profit",
+                null,
+                // customHomeAppBarProvider
+                //     .getUserAccountDetails?.data?.accountUnsoldStocksCashGain,
+              ),
+              _currencyFieldsWidget(
+                  "Realized Profit",
+                  customHomeAppBarProvider
+                      .getUserAccountDetails?.data?.accountRealizedProfit),
+              _currencyFieldsWidget("NAV", null
+                  //  customHomeAppBarProvider
+                  // .getUserAccountDetails?.data?.accountCashLeft
+
+                  ),
+              if (Provider.of<CustomHomeAppBarProvider>(context)
+                  .accountInfoBarFieldVisibility
+                  .showUnallocatedCashLeftForTrading)
+                _currencyFieldsWidget(
+                    // "(a)Unallocated cash left for trading",
+                    "(a)Unallocated cash",
+                    customHomeAppBarProvider
+                        .getUserAccountDetails?.data?.accountUnallocatedCash),
+              if (Provider.of<CustomHomeAppBarProvider>(context)
+                  .accountInfoBarFieldVisibility
+                  .showCashNeededForActiveLadders)
+                _currencyFieldsWidget(
+                    "(b)Cash needed for active ladders",
+                    customHomeAppBarProvider.getUserAccountDetails?.data
+                        ?.accountCashNeededForActiveLadders),
+              if (Provider.of<CustomHomeAppBarProvider>(context)
+                  .accountInfoBarFieldVisibility
+                  .showExtraCash)
+                _extraCashWidget(
+                    "Extra cash (c)left/(d)generated",
+                    customHomeAppBarProvider
+                        .getUserAccountDetails?.data?.accountExtraCashLeft,
+                    customHomeAppBarProvider.getUserAccountDetails?.data
+                        ?.accountExtraCashGenerated),
+              if (Provider.of<CustomHomeAppBarProvider>(context)
+                  .accountInfoBarFieldVisibility
+                  .showCashForNewLadders)
+                _currencyFieldsWidget(
+                    "Cash for new ladders(a+c)",
+                    customHomeAppBarProvider
+                        .getUserAccountDetails?.data?.accountCashForNewLadders),
+              if (Provider.of<CustomHomeAppBarProvider>(context)
+                  .accountInfoBarFieldVisibility
+                  .showFundsInPlay)
+                _currencyFieldsWidget(
+                    "Funds in play",
+                    customHomeAppBarProvider
+                        .getUserAccountDetails?.data?.accountFundsInPlay),
+              Divider(
+                color: Colors.white,
+                thickness: 2,
+                height: 13,
+                endIndent: 5,
+                indent: 5,
+              ),
+              _unitsFieldWidget(
+                  "Number of tickers",
+                  customHomeAppBarProvider.getUserAccountDetails?.data
+                      ?.accountSelectedTickersCount),
+              _unitsFieldWidget(
+                  "Active ladders",
+                  customHomeAppBarProvider
+                      .getUserAccountDetails?.data?.accountActiveLaddersCount),
+              _unitsFieldWidget(
+                  "Inactive ladders",
+                  customHomeAppBarProvider.getUserAccountDetails?.data
+                      ?.accountInactiveLaddersCount),
+              _unitsFieldWidget(
+                  "Trades",
+                  customHomeAppBarProvider.getUserAccountDetails?.data
+                      ?.accountUnsettledTradesCount),
+              _unitsFieldWidget(
+                  "Orders",
+                  customHomeAppBarProvider
+                      .getUserAccountDetails?.data?.accountOpenOrdersCount),
+            ],
           ),
-          _unitsFieldWidget(
-              "Number of tickers",
-              customHomeAppBarProvider
-                  .getUserAccountDetails?.data?.accountSelectedTickersCount),
-          _unitsFieldWidget(
-              "Active ladders",
-              customHomeAppBarProvider
-                  .getUserAccountDetails?.data?.accountActiveLaddersCount),
-          _unitsFieldWidget(
-              "Inactive ladders",
-              customHomeAppBarProvider
-                  .getUserAccountDetails?.data?.accountInactiveLaddersCount),
-          _unitsFieldWidget(
-              "Trades",
-              customHomeAppBarProvider
-                  .getUserAccountDetails?.data?.accountUnsettledTradesCount),
-          _unitsFieldWidget(
-              "Orders",
-              customHomeAppBarProvider
-                  .getUserAccountDetails?.data?.accountOpenOrdersCount),
-        ],
+        ),
       ),
     );
   }
