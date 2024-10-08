@@ -1,25 +1,24 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
 import 'package:flutter/services.dart';
 
 import '../../global/constants/currency_constants.dart';
 import '../models/closedOrderPriceAndUnits.dart';
 
 class DummyAnalysisPriceVsNumberOfStocksData {
-
   // lib/ZH_Analysis/assets/JSON/dummy_trade_analytics_stocks.json
   //
   // lib/ZH_Analysis/assets/
 
-
-
-  Future<ClosedOrderPriceAndUnitsResponse> priceVsValueVsNumberOfStocksDummy() async {
+  Future<ClosedOrderPriceAndUnitsResponse>
+      priceVsValueVsNumberOfStocksDummy() async {
     print("in side priceVsValueVsNumberOfStocksDummy");
-
-    String filePath = (CurrencyConstants().currency == '₹')
-        ?'lib/ZH_analysisPriceVsNumberOfStocks/assets/JSON/dummy_closed_order_price_and_units.json'
-        :'lib/ZH_analysisPriceVsNumberOfStocks/assets/JSON/dummy_closed_order_price_and_units_us.json';
+    String? currency = await SharedPreferenceManager.getCountryCurrency();
+    String filePath = (currency == '₹')
+        ? 'lib/ZH_analysisPriceVsNumberOfStocks/assets/JSON/dummy_closed_order_price_and_units.json'
+        : 'lib/ZH_analysisPriceVsNumberOfStocks/assets/JSON/dummy_closed_order_price_and_units_us.json';
 
     // Read the file as a string
     // String jsonString = await File(filePath).readAsString();
@@ -29,7 +28,8 @@ class DummyAnalysisPriceVsNumberOfStocksData {
     Map<String, dynamic> jsonData = jsonDecode(jsonString);
 
     // Use the fromJson method to convert the map to TradeAnalyticsStocksResponse
-    ClosedOrderPriceAndUnitsResponse response = ClosedOrderPriceAndUnitsResponse().fromJson(jsonData);
+    ClosedOrderPriceAndUnitsResponse response =
+        ClosedOrderPriceAndUnitsResponse().fromJson(jsonData);
 
     return response;
   }
