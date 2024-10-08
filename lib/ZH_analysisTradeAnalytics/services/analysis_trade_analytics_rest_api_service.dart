@@ -40,7 +40,7 @@ class AnalysisTradeAnalyticsRestApiService {
       if (httpStatusChecker(response)) {
         return AllTradeAnalyticsResponse().fromJson(jsonDecode(response.body));
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           return DummyAnalysisTradeAnalyticsData()
               .allTradeAnalyticsTableDummy();
         } else {
@@ -48,7 +48,7 @@ class AnalysisTradeAnalyticsRestApiService {
         }
       }
     } catch (e) {
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return DummyAnalysisTradeAnalyticsData().allTradeAnalyticsTableDummy();
       } else {
         throw e;

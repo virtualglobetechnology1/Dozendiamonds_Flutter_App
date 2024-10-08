@@ -222,7 +222,7 @@ class _LadderCreationOptionScreenState
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Carrent Price: ",
+                    "Current Price: ",
                     style: TextStyle(
                       fontSize: 16,
                     ),

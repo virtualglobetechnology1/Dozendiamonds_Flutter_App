@@ -9,10 +9,10 @@ import 'package:provider/provider.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../F_Funds/stateManagement/funds_provider.dart';
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../create_ladder_easy/model/ladder_creation_tickers_response.dart';
 import '../../create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import '../../global/constants/shared_preferences_manager.dart';
-import '../../global/constants/theme_provider.dart';
 import '../../global/models/http_api_exception.dart';
 import '../../global/services/num_formatting.dart';
 import '../../global/services/stock_price_listener.dart';
@@ -122,7 +122,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       callInitialApi();
     }).catchError((err) {
       print(err);
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         print(userClipID);
 
         stateProvider!.ladderCreationScreen1.removeWhere((value) {

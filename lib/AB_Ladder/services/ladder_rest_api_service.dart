@@ -171,7 +171,7 @@ class LadderRestApiService {
       if (httpStatusChecker(response)) {
         return GetLadderResponse().fromJson(jsonDecode(response.body));
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           return LadderRestApiServiceDummyData()
               .getLadderDummyData(currencyConstantsProvider);
         } else {
@@ -180,7 +180,7 @@ class LadderRestApiService {
       }
     } catch (e) {
       print("Gajar $e");
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return LadderRestApiServiceDummyData()
             .getLadderDummyData(currencyConstantsProvider);
       } else {
@@ -229,7 +229,7 @@ class LadderRestApiService {
         return StockHistoricalDataResponse()
             .fromJson(jsonDecode(response.body));
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           return LadderRestApiServiceDummyData()
               .loadLadderRestApiServiceDummyData(
                   stockName: stockData.symbolName!);
@@ -238,7 +238,7 @@ class LadderRestApiService {
         }
       }
     } catch (e) {
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return LadderRestApiServiceDummyData()
             .loadLadderRestApiServiceDummyData(
                 stockName: stockData.symbolName!);

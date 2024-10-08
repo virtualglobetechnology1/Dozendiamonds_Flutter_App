@@ -81,14 +81,14 @@ class AnalysisAlphaRestApiService {
         dynamic apiResponse = jsonDecode(response.body);
         return ActualVscomputedAlphaResponse().fromJson(apiResponse);
       } else {
-        if (kDebugMode) {
+        if (kDebugMode || kIsWeb) {
           return DummyAnalysisAlphaData().actualVscomputedAlphaDummy();
         } else {
           throw HttpApiException(errorCode: 404);
         }
       }
     } catch (e) {
-      if (kDebugMode) {
+      if (kDebugMode || kIsWeb) {
         return DummyAnalysisAlphaData().actualVscomputedAlphaDummy();
       } else {
         throw e;
