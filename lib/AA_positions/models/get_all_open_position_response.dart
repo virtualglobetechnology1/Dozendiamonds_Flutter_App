@@ -33,7 +33,7 @@ class GetAllOpenPositionsResponse implements ApiRequestResponse {
 
 class Data implements ApiRequestResponse {
   int? postnId;
-  int? postnTotalQuantity;
+  int postnTotalQuantity;
   String? postnTicker;
   int? postnUserId;
   String? postnPositionStatus;
@@ -45,6 +45,7 @@ class Data implements ApiRequestResponse {
   int? postnAutomated;
   double postnCashGain;
   double postnRealizedProfit;
+  double postnUnsoldStockCashGain;
   double postnCashNeeded;
   double postnExtraCashGenerated;
   int? postnNumberOfLadders;
@@ -55,7 +56,7 @@ class Data implements ApiRequestResponse {
 
   Data(
       {this.postnId,
-      this.postnTotalQuantity,
+      this.postnTotalQuantity = 0,
       this.postnTicker,
       this.postnUserId,
       this.postnPositionStatus,
@@ -67,6 +68,7 @@ class Data implements ApiRequestResponse {
       this.postnAutomated,
       this.postnCashGain = 0.0,
       this.postnRealizedProfit = 0.0,
+      this.postnUnsoldStockCashGain = 0.0,
       this.postnCashNeeded = 0.0,
       this.postnExtraCashGenerated = 0.0,
       this.postnNumberOfLadders,
@@ -77,7 +79,7 @@ class Data implements ApiRequestResponse {
   @override
   Data fromJson(Map<String, dynamic> json) {
     postnId = json['postn_id'];
-    postnTotalQuantity = json['postn_total_quantity'];
+    postnTotalQuantity = json['postn_total_quantity'] ?? 0;
     postnTicker = json['postn_ticker'];
     postnUserId = json['postn_user_id'];
     postnPositionStatus = json['postn_position_status'];
@@ -88,6 +90,8 @@ class Data implements ApiRequestResponse {
     postnAveragePurchasePrice =
         double.tryParse(json['postn_average_purchase_price'] ?? "0.0") ?? 0.0;
     postnCashLeft = double.tryParse(json['postn_cash_left'] ?? "0.0") ?? 0.0;
+    postnUnsoldStockCashGain =
+        double.tryParse(json['postn_unsold_stock_cash_gain'] ?? "0.0") ?? 0.0;
     postnAutomated = json['postn_automated'];
     postnCashGain = double.tryParse(json['postn_cash_gain'] ?? "0.0") ?? 0.0;
     postnRealizedProfit =
@@ -123,6 +127,7 @@ class Data implements ApiRequestResponse {
     data['postn_cash_needed'] = this.postnCashNeeded;
     data['postn_extra_cash_generated'] = this.postnExtraCashGenerated;
     data['postn_number_of_ladders'] = this.postnNumberOfLadders;
+    data['postn_unsold_stock_cash_gain'] = this.postnUnsoldStockCashGain;
     data['postn_ticker_id'] = this.postnTickerId;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;

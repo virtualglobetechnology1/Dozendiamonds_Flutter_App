@@ -717,6 +717,7 @@ class _SearchPageState extends State<SearchPage> {
         children: [
           Container(
             margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+            height: 27,
             alignment: Alignment.centerLeft,
             child: ElevatedButton(
                 onPressed: () async {
@@ -734,8 +735,8 @@ class _SearchPageState extends State<SearchPage> {
                         "the next button in search ${_navigationProvider.selectedIndex}");
                   }
                 },
-                style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
-                child: Text('Next', style: TextStyle(fontSize: 17))),
+                style: ElevatedButton.styleFrom(),
+                child: Text('Assign cash', style: TextStyle(fontSize: 17))),
           ),
         ],
       ),

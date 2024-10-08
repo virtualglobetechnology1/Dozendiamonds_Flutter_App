@@ -62,7 +62,7 @@ class _CustomHomeAppBarWithProviderState
     );
   }
 
-  Widget _rowElement(String title, String value, bool formatToCurrency) {
+  Widget _currencyFieldsWidget(String title, double? value) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
       child: Row(
@@ -71,13 +71,26 @@ class _CustomHomeAppBarWithProviderState
           Text(
             title,
           ),
-          formatToCurrency
-              ? Text(
-                  amountToInrFormat(context, (double.tryParse(value))) ?? "N/A",
-                )
-              : Text(
-                  value,
-                ),
+          Text(
+            amountToInrFormat(context, value) ?? "N/A",
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _unitsFieldWidget(String title, int? value) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+          ),
+          Text(
+            value != null ? intToUnits(value) : "N/A",
+          ),
         ],
       ),
     );
@@ -125,7 +138,7 @@ class _CustomHomeAppBarWithProviderState
                     //         accountDetails!.data!.usrAccuntPositionValue != null
                     //     ? "NAV ${amountToInrFormat(context,(portfolioCashDetails.cashLeft! + double.parse(accountDetails!.data!.usrAccuntPositionValue!)))}"
                     // "NAV N/A",
-                    "NAV ${amountToInrFormat(context, double.tryParse(customHomeAppBarProvider.getUserAccountDetails?.data?.accountCashDeposit ?? "") ?? 0.0) ?? 0}",
+                    "NAV ${amountToInrFormat(context, customHomeAppBarProvider.getUserAccountDetails?.data?.accountCashDeposit)}",
                     style:
                         TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
                   ),
@@ -207,106 +220,64 @@ class _CustomHomeAppBarWithProviderState
           const SizedBox(
             height: 10,
           ),
-          _rowElement(
-              "Position Value",
-              // getUserAccountDetails?.data?.usrAccuntPositionValue ??
-              "N/A",
-              true),
-          _rowElement(
+          _currencyFieldsWidget("Position Value", null),
+          _currencyFieldsWidget(
               "Unsold stocks cost",
-              // getUserAccountDetails?.data?.userAccntOpenTradeGain ??
-              "N/A",
-              true),
-          _rowElement(
-              "Unrealized Profit",
-              // getUserAccountDetails?.data?.usrAccuntUnrealizedPOrL ??
-              "N/A",
-              true),
-          _rowElement(
+              customHomeAppBarProvider
+                  .getUserAccountDetails?.data?.accountUnsoldStocksCost),
+          _currencyFieldsWidget(
+            "Unrealized Profit",
+            null,
+            // customHomeAppBarProvider
+            //     .getUserAccountDetails?.data?.accountUnsoldStocksCashGain,
+          ),
+          _currencyFieldsWidget(
               "Realized Profit",
               customHomeAppBarProvider
-                      .getUserAccountDetails?.data?.accountRealizedProfit ??
-                  "N/A",
-              true),
-          _rowElement(
-              "NAV",
-              // _fundsProvider!.portfolioCashDetails.cashLeft != null
-              //     ? (_fundsProvider!.portfolioCashDetails.cashLeft! +
-              //             double.parse(getUserAccountDetails
-              //                     ?.data?.usrAccuntPositionValue ??
-              //                 "N?A"))
-              //         .toStringAsFixed(2)
-              "N/A  ",
-              true),
+                  .getUserAccountDetails?.data?.accountRealizedProfit),
+          _currencyFieldsWidget("NAV", null
+              //  customHomeAppBarProvider
+              // .getUserAccountDetails?.data?.accountCashLeft
+
+              ),
           if (Provider.of<CustomHomeAppBarProvider>(context)
               .accountInfoBarFieldVisibility
               .showUnallocatedCashLeftForTrading)
-            _rowElement(
-              // "(a)Unallocated cash left for trading",
-              "(a)Unallocated cash",
-              customHomeAppBarProvider
-                      .getUserAccountDetails?.data?.accountUnallocatedCash ??
-                  "N/A",
-              true,
-            ),
-          // if (Provider.of<CustomHomeAppBarProvider>(context)
-          //     .accountInfoBarFieldVisibility
-          //     .showCashLeftInActiveLadders)
-          //   _rowElement(
-          //       "(b)Cash left in active ladders",
-          //       customHomeAppBarProvider.getUserAccountDetails?.data
-          //               ?.accountCashLeftInActiveLadders ??
-          //           "N/A",
-          //       true),
+            _currencyFieldsWidget(
+                // "(a)Unallocated cash left for trading",
+                "(a)Unallocated cash",
+                customHomeAppBarProvider
+                    .getUserAccountDetails?.data?.accountUnallocatedCash),
           if (Provider.of<CustomHomeAppBarProvider>(context)
               .accountInfoBarFieldVisibility
               .showCashNeededForActiveLadders)
-            _rowElement(
+            _currencyFieldsWidget(
                 "(b)Cash needed for active ladders",
                 customHomeAppBarProvider.getUserAccountDetails?.data
-                        ?.accountCashNeededForActiveLadders ??
-                    "N/A",
-                true),
+                    ?.accountCashNeededForActiveLadders),
           if (Provider.of<CustomHomeAppBarProvider>(context)
               .accountInfoBarFieldVisibility
               .showExtraCash)
             _extraCashWidget(
                 "Extra cash (c)left/(d)generated",
-                double.tryParse(customHomeAppBarProvider.getUserAccountDetails
-                            ?.data?.accountExtraCashLeft ??
-                        "0.0") ??
-                    0.0,
-                double.tryParse(customHomeAppBarProvider.getUserAccountDetails
-                            ?.data?.accountExtraCashGenerated ??
-                        "0.0") ??
-                    0.0),
+                customHomeAppBarProvider
+                    .getUserAccountDetails?.data?.accountExtraCashLeft,
+                customHomeAppBarProvider
+                    .getUserAccountDetails?.data?.accountExtraCashGenerated),
           if (Provider.of<CustomHomeAppBarProvider>(context)
               .accountInfoBarFieldVisibility
               .showCashForNewLadders)
-            _rowElement(
+            _currencyFieldsWidget(
                 "Cash for new ladders(a+c)",
-                customHomeAppBarProvider.getUserAccountDetails?.data
-                        ?.accountCashForNewLadders ??
-                    "N/A",
-                true),
-          // if (Provider.of<CustomHomeAppBarProvider>(context)
-          //     .accountInfoBarFieldVisibility
-          //     .showCashLeft)
-          //   _rowElement(
-          //       "Cash left(a+b)",
-          //       customHomeAppBarProvider
-          //               .getUserAccountDetails?.data?.accountCashLeft ??
-          //           "N/A",
-          //       true),
+                customHomeAppBarProvider
+                    .getUserAccountDetails?.data?.accountCashForNewLadders),
           if (Provider.of<CustomHomeAppBarProvider>(context)
               .accountInfoBarFieldVisibility
               .showFundsInPlay)
-            _rowElement(
+            _currencyFieldsWidget(
                 "Funds in play",
                 customHomeAppBarProvider
-                        .getUserAccountDetails?.data?.accountFundsInPlay ??
-                    "N/A",
-                true),
+                    .getUserAccountDetails?.data?.accountFundsInPlay),
           Divider(
             color: Colors.white,
             thickness: 2,
@@ -314,34 +285,26 @@ class _CustomHomeAppBarWithProviderState
             endIndent: 5,
             indent: 5,
           ),
-          _rowElement(
+          _unitsFieldWidget(
               "Number of tickers",
-              // getUserAccountDetails?.data?.userAccntNumOfTickers
-              //         .toString() ??
-              "0",
-              false),
-          _rowElement(
+              customHomeAppBarProvider
+                  .getUserAccountDetails?.data?.accountSelectedTickersCount),
+          _unitsFieldWidget(
               "Active ladders",
-              // getUserAccountDetails?.data?.userAccntActiveLadders
-              // .toString() ??
-              "0",
-              false),
-          _rowElement(
+              customHomeAppBarProvider
+                  .getUserAccountDetails?.data?.accountActiveLaddersCount),
+          _unitsFieldWidget(
               "Inactive ladders",
-              // getUserAccountDetails?.data?.userAccntInactiveLadders
-              //         .toString() ??
-              "0",
-              false),
-          _rowElement(
+              customHomeAppBarProvider
+                  .getUserAccountDetails?.data?.accountInactiveLaddersCount),
+          _unitsFieldWidget(
               "Trades",
-              // getUserAccountDetails?.data?.usrAccuntTrade.toString() ??
-              "0",
-              false),
-          _rowElement(
+              customHomeAppBarProvider
+                  .getUserAccountDetails?.data?.accountUnsettledTradesCount),
+          _unitsFieldWidget(
               "Orders",
-              // getUserAccountDetails?.data?.usrAccuntOrders.toString() ??
-              "0",
-              false),
+              customHomeAppBarProvider
+                  .getUserAccountDetails?.data?.accountOpenOrdersCount),
         ],
       ),
     );
