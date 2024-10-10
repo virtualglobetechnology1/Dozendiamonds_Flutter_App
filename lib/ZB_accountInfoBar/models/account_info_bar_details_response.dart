@@ -40,40 +40,61 @@ class Data extends ApiRequestResponse {
   double accountExtraCashGenerated;
   double accountCashForNewLadders;
   double accountUnsoldStocksCashGain;
+  double accountCashNeededForInactiveLadders;
   int accountSelectedTickersCount;
   int accountActiveLaddersCount;
   int accountInactiveLaddersCount;
   int accountUnsettledTradesCount;
   int accountOpenOrdersCount;
-  // List<PositionValueRequiredParameters>? positionValueRequiredParameters;
+  List<PositionValueRequiredParameters> positionValueRequiredParameters;
   // List<UnrealizedProfitRequiredParameters>? unrealizedProfitRequiredParameters;
-  // List<CurrentPrices>? currentPrices;
+  List<CurrentPrices> currentPrices;
 
-  Data({
-    this.accountId,
-    this.accountRealizedProfit = 0.0,
-    this.accountUserId,
-    this.accountCashLeft = 0.0,
-    this.accountCashDeposit = 0.0,
-    this.accountCashGain = 0.0,
-    this.accountFundsInPlay = 0.0,
-    this.accountUnallocatedCash = 0.0,
-    this.accountCashLeftInActiveLadders = 0.0,
-    this.accountCashNeededForActiveLadders = 0.0,
-    this.accountExtraCashLeft = 0.0,
-    this.accountExtraCashGenerated = 0.0,
-    this.accountCashForNewLadders = 0.0,
-    this.accountUnsoldStocksCashGain = 0.0,
-    this.accountActiveLaddersCount = 0,
-    this.accountInactiveLaddersCount = 0,
-    this.accountOpenOrdersCount = 0,
-    this.accountSelectedTickersCount = 0,
-    this.accountUnsettledTradesCount = 0,
-    // this.positionValueRequiredParameters,
-    // this.unrealizedProfitRequiredParameters,
-    // this.currentPrices
-  });
-  double? get accountUnsoldStocksCost => -accountUnsoldStocksCashGain;
+  Data(
+      {this.accountId,
+      this.accountRealizedProfit = 0.0,
+      this.accountUserId,
+      this.accountCashLeft = 0.0,
+      this.accountCashDeposit = 0.0,
+      this.accountCashGain = 0.0,
+      this.accountFundsInPlay = 0.0,
+      this.accountUnallocatedCash = 0.0,
+      this.accountCashLeftInActiveLadders = 0.0,
+      this.accountCashNeededForActiveLadders = 0.0,
+      this.accountCashNeededForInactiveLadders = 0.0,
+      this.accountExtraCashLeft = 0.0,
+      this.accountExtraCashGenerated = 0.0,
+      this.accountCashForNewLadders = 0.0,
+      this.accountUnsoldStocksCashGain = 0.0,
+      this.accountActiveLaddersCount = 0,
+      this.accountInactiveLaddersCount = 0,
+      this.accountOpenOrdersCount = 0,
+      this.accountSelectedTickersCount = 0,
+      this.accountUnsettledTradesCount = 0,
+      this.positionValueRequiredParameters = const [],
+      // this.unrealizedProfitRequiredParameters,
+      this.currentPrices = const []});
+
+  double? get accountUnsoldStocksCost => accountUnsoldStocksCashGain < 0
+      ? -accountUnsoldStocksCashGain
+      : accountUnsoldStocksCashGain;
+
+  double get positionValues => calculatePositionValues();
+
+  double calculatePositionValues() {
+    double totalCurrentStockValues = 0.0;
+    for (int i = 0; i < currentPrices.length; i++) {
+      for (int j = 0; j < positionValueRequiredParameters.length; j++) {
+        if (currentPrices[i].ssTickerId ==
+            positionValueRequiredParameters[j].postnTickerId) {
+          totalCurrentStockValues += currentPrices[i].ssSimulatedPrice *
+              positionValueRequiredParameters[j].postnTotalQuantity;
+        }
+      }
+    }
+    return totalCurrentStockValues;
+  }
+
   Data fromJson(Map<String, dynamic> json) {
     accountId = json['account_id'];
     accountRealizedProfit =
@@ -95,6 +116,10 @@ class Data extends ApiRequestResponse {
     accountCashNeededForActiveLadders = double.tryParse(
             json['account_cash_needed_for_active_ladders'] ?? "0.0") ??
         0.0;
+    accountCashNeededForInactiveLadders = double.tryParse(
+            json['account_cash_needed_for_inactive_ladders'] ?? "0.0") ??
+        0.0;
+
     accountExtraCashLeft =
         double.tryParse(json['account_extra_cash_left'] ?? "0.0") ?? 0.0;
     accountExtraCashGenerated =
@@ -110,13 +135,13 @@ class Data extends ApiRequestResponse {
     accountUnsettledTradesCount = json['account_unsettled_trades_count'] ?? 0;
     accountOpenOrdersCount = json['account_open_orders_count'] ?? 0;
 
-    // if (json['position_value_required_parameters'] != null) {
-    //   positionValueRequiredParameters = <PositionValueRequiredParameters>[];
-    //   json['position_value_required_parameters'].forEach((v) {
-    //     positionValueRequiredParameters!
-    //         .add(new PositionValueRequiredParameters().fromJson(v));
-    //   });
-    // }
+    if (json['position_value_required_parameters'] != null) {
+      positionValueRequiredParameters = <PositionValueRequiredParameters>[];
+      json['position_value_required_parameters'].forEach((v) {
+        positionValueRequiredParameters
+            .add(new PositionValueRequiredParameters().fromJson(v));
+      });
+    }
     // if (json['unrealized_profit_required_parameters'] != null) {
     //   unrealizedProfitRequiredParameters =
     //       <UnrealizedProfitRequiredParameters>[];
@@ -125,12 +150,12 @@ class Data extends ApiRequestResponse {
     //         .add(new UnrealizedProfitRequiredParameters().fromJson(v));
     //   });
     // }
-    // if (json['currentPrices'] != null) {
-    //   currentPrices = <CurrentPrices>[];
-    //   json['currentPrices'].forEach((v) {
-    //     currentPrices!.add(new CurrentPrices().fromJson(v));
-    //   });
-    // }
+    if (json['currentPrices'] != null) {
+      currentPrices = <CurrentPrices>[];
+      json['currentPrices'].forEach((v) {
+        currentPrices.add(new CurrentPrices().fromJson(v));
+      });
+    }
     return this;
   }
 
@@ -177,7 +202,7 @@ class Data extends ApiRequestResponse {
 
 class PositionValueRequiredParameters extends ApiRequestResponse {
   int? postnId;
-  String? postnTotalQuantity;
+  int postnTotalQuantity;
   String? postnTicker;
   int? postnTickerId;
   int? postnUserId;
@@ -185,7 +210,7 @@ class PositionValueRequiredParameters extends ApiRequestResponse {
 
   PositionValueRequiredParameters(
       {this.postnId,
-      this.postnTotalQuantity,
+      this.postnTotalQuantity = 0,
       this.postnTicker,
       this.postnTickerId,
       this.postnUserId,
@@ -193,7 +218,7 @@ class PositionValueRequiredParameters extends ApiRequestResponse {
 
   PositionValueRequiredParameters fromJson(Map<String, dynamic> json) {
     postnId = json['postn_id'];
-    postnTotalQuantity = json['postn_total_quantity'].toString();
+    postnTotalQuantity = json['postn_total_quantity'] ?? 0;
     postnTicker = json['postn_ticker'];
     postnTickerId = json['postn_ticker_id'];
     postnUserId = json['postn_user_id'];
@@ -255,16 +280,21 @@ class CurrentPrices extends ApiRequestResponse {
   int? ssTickerId;
   int? ssRegId;
   String? ssTicker;
-  String? ssSimulatedPrice;
+  double ssSimulatedPrice;
 
-  CurrentPrices(
-      {this.ssTickerId, this.ssRegId, this.ssTicker, this.ssSimulatedPrice});
+  CurrentPrices({
+    this.ssTickerId,
+    this.ssRegId,
+    this.ssTicker,
+    this.ssSimulatedPrice = 0.0,
+  });
 
   CurrentPrices fromJson(Map<String, dynamic> json) {
     ssTickerId = json['ss_ticker_id'];
     ssRegId = json['ss_reg_id'];
     ssTicker = json['ss_ticker'];
-    ssSimulatedPrice = json['ss_simulated_price'];
+    ssSimulatedPrice =
+        double.tryParse(json['ss_simulated_price'] ?? "0.0") ?? 0.0;
     return this;
   }
 

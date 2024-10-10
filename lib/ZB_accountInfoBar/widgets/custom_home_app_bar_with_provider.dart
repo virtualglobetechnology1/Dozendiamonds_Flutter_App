@@ -99,7 +99,7 @@ class _CustomHomeAppBarWithProviderState
     );
   }
 
-  Widget _mainAppBarContent() {
+  Widget _mainAppBarContent(double netAssetValue) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -141,7 +141,7 @@ class _CustomHomeAppBarWithProviderState
                     //         accountDetails!.data!.usrAccuntPositionValue != null
                     //     ? "NAV ${amountToInrFormat(context,(portfolioCashDetails.cashLeft! + double.parse(accountDetails!.data!.usrAccuntPositionValue!)))}"
                     // "NAV N/A",
-                    "NAV ${amountToInrFormat(context, customHomeAppBarProvider.getUserAccountDetails?.data?.accountCashDeposit)}",
+                    "NAV ${amountToInrFormat(context, netAssetValue)}",
                     style:
                         TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
                   ),
@@ -200,52 +200,69 @@ class _CustomHomeAppBarWithProviderState
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
     customHomeAppBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
-    return Align(
-      alignment: Alignment.topCenter,
-      child: Container(
-        width: screenWidth,
-        child: AnimatedContainer(
-          height: customHomeAppBarProvider.isExpanded!
-              ? customHomeAppBarProvider.accountInfoBarHeight
-              : AppBar().preferredSize.height * 1.1,
-          decoration: BoxDecoration(
-            color: customHomeAppBarProvider.isExpanded!
-                ? const Color(0xFF0066C0)
-                : const Color(0xFF0066C0),
-            borderRadius: const BorderRadius.only(
-              bottomLeft: Radius.circular(15),
-              bottomRight: Radius.circular(15),
-            ),
+    double positionValues =
+        customHomeAppBarProvider.getUserAccountDetails?.data?.positionValues ??
+            0.0;
+    double unsoldStockCost = (customHomeAppBarProvider
+            .getUserAccountDetails?.data?.accountUnsoldStocksCost ??
+        0.0);
+    double cashNeededForActiveLadder = (customHomeAppBarProvider
+            .getUserAccountDetails?.data?.accountCashNeededForActiveLadders ??
+        0.0);
+    double cashNeededForInactiveLadder = (customHomeAppBarProvider
+            .getUserAccountDetails?.data?.accountCashNeededForInactiveLadders ??
+        0.0);
+
+    double cashForNewLadder = (customHomeAppBarProvider
+            .getUserAccountDetails?.data?.accountCashForNewLadders ??
+        0.0);
+    double netAssetValue = positionValues +
+        cashForNewLadder +
+        cashNeededForActiveLadder +
+        cashNeededForInactiveLadder;
+    double accountUnrealizedProfit = positionValues - unsoldStockCost;
+    return AnimatedContainer(
+      height: customHomeAppBarProvider.isExpanded!
+          ? customHomeAppBarProvider.accountInfoBarHeight
+          : AppBar().preferredSize.height * 1.1,
+      decoration: BoxDecoration(
+        color: customHomeAppBarProvider.isExpanded!
+            ? const Color(0xFF0066C0)
+            : const Color(0xFF0066C0),
+        borderRadius: const BorderRadius.only(
+          bottomLeft: Radius.circular(15),
+          bottomRight: Radius.circular(15),
+        ),
+      ),
+      duration: const Duration(milliseconds: 200),
+      child: ListView(
+        physics: const NeverScrollableScrollPhysics(),
+        children: [
+          SizedBox(
+            height: AppBar().preferredSize.height,
+            child: _mainAppBarContent(netAssetValue),
           ),
-          duration: const Duration(milliseconds: 200),
-          child: ListView(
-            physics: const NeverScrollableScrollPhysics(),
-            children: [
-              SizedBox(
-                height: AppBar().preferredSize.height,
-                child: _mainAppBarContent(),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              _currencyFieldsWidget("Position Value", null),
-              _currencyFieldsWidget(
-                  "Unsold stocks cost",
-                  customHomeAppBarProvider
-                      .getUserAccountDetails?.data?.accountUnsoldStocksCost),
-              _currencyFieldsWidget(
-                "Unrealized Profit",
-                null,
-                // customHomeAppBarProvider
-                //     .getUserAccountDetails?.data?.accountUnsoldStocksCashGain,
-              ),
-              _currencyFieldsWidget(
-                  "Realized Profit",
-                  customHomeAppBarProvider
-                      .getUserAccountDetails?.data?.accountRealizedProfit),
-              _currencyFieldsWidget("NAV", null
-                  //  customHomeAppBarProvider
-                  // .getUserAccountDetails?.data?.accountCashLeft
+          const SizedBox(
+            height: 10,
+          ),
+          _currencyFieldsWidget("Position Value", positionValues),
+          _currencyFieldsWidget(
+              "Unsold stocks cost",
+              customHomeAppBarProvider
+                  .getUserAccountDetails?.data?.accountUnsoldStocksCost),
+          _currencyFieldsWidget(
+            "Unrealized Profit",
+            accountUnrealizedProfit,
+            // customHomeAppBarProvider
+            //     .getUserAccountDetails?.data?.accountUnsoldStocksCashGain,
+          ),
+          _currencyFieldsWidget(
+              "Realized Profit",
+              customHomeAppBarProvider
+                  .getUserAccountDetails?.data?.accountRealizedProfit),
+          _currencyFieldsWidget("NAV", netAssetValue
+              //  customHomeAppBarProvider
+              // .getUserAccountDetails?.data?.accountCashLeft
 
                   ),
               if (Provider.of<CustomHomeAppBarProvider>(context)
