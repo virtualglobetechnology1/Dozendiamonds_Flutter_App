@@ -79,9 +79,9 @@ class Data extends ApiRequestResponse {
       ? -accountUnsoldStocksCashGain
       : accountUnsoldStocksCashGain;
 
-  double get currentStockValues => calculateCurrentStockValues();
+  double get positionValues => calculatePositionValues();
 
-  double calculateCurrentStockValues() {
+  double calculatePositionValues() {
     double totalCurrentStockValues = 0.0;
     for (int i = 0; i < currentPrices.length; i++) {
       for (int j = 0; j < positionValueRequiredParameters.length; j++) {

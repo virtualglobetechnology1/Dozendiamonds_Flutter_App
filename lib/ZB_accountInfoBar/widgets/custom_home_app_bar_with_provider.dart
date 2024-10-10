@@ -196,9 +196,9 @@ class _CustomHomeAppBarWithProviderState
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
     customHomeAppBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
-    double currentStockValues = customHomeAppBarProvider
-            .getUserAccountDetails?.data?.currentStockValues ??
-        0.0;
+    double positionValues =
+        customHomeAppBarProvider.getUserAccountDetails?.data?.positionValues ??
+            0.0;
     double unsoldStockCost = (customHomeAppBarProvider
             .getUserAccountDetails?.data?.accountUnsoldStocksCost ??
         0.0);
@@ -208,14 +208,15 @@ class _CustomHomeAppBarWithProviderState
     double cashNeededForInactiveLadder = (customHomeAppBarProvider
             .getUserAccountDetails?.data?.accountCashNeededForInactiveLadders ??
         0.0);
-    double positionValue = cashNeededForActiveLadder +
-        cashNeededForInactiveLadder +
-        currentStockValues;
+
     double cashForNewLadder = (customHomeAppBarProvider
             .getUserAccountDetails?.data?.accountCashForNewLadders ??
         0.0);
-    double netAssetValue = positionValue + cashForNewLadder;
-    double accountUnrealizedProfit = currentStockValues - unsoldStockCost;
+    double netAssetValue = positionValues +
+        cashForNewLadder +
+        cashNeededForActiveLadder +
+        cashNeededForInactiveLadder;
+    double accountUnrealizedProfit = positionValues - unsoldStockCost;
     return AnimatedContainer(
       height: customHomeAppBarProvider.isExpanded!
           ? customHomeAppBarProvider.accountInfoBarHeight
@@ -240,7 +241,7 @@ class _CustomHomeAppBarWithProviderState
           const SizedBox(
             height: 10,
           ),
-          _currencyFieldsWidget("Position Value", positionValue),
+          _currencyFieldsWidget("Position Value", positionValues),
           _currencyFieldsWidget(
               "Unsold stocks cost",
               customHomeAppBarProvider
