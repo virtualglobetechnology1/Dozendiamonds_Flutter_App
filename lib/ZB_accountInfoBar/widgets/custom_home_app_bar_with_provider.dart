@@ -96,7 +96,7 @@ class _CustomHomeAppBarWithProviderState
     );
   }
 
-  Widget _mainAppBarContent() {
+  Widget _mainAppBarContent(double netAssetValue) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -138,7 +138,7 @@ class _CustomHomeAppBarWithProviderState
                     //         accountDetails!.data!.usrAccuntPositionValue != null
                     //     ? "NAV ${amountToInrFormat(context,(portfolioCashDetails.cashLeft! + double.parse(accountDetails!.data!.usrAccuntPositionValue!)))}"
                     // "NAV N/A",
-                    "NAV ${amountToInrFormat(context, customHomeAppBarProvider.getUserAccountDetails?.data?.accountCashDeposit)}",
+                    "NAV ${amountToInrFormat(context, netAssetValue)}",
                     style:
                         TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
                   ),
@@ -196,6 +196,26 @@ class _CustomHomeAppBarWithProviderState
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
     customHomeAppBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
+    double currentStockValues = customHomeAppBarProvider
+            .getUserAccountDetails?.data?.currentStockValues ??
+        0.0;
+    double unsoldStockCost = (customHomeAppBarProvider
+            .getUserAccountDetails?.data?.accountUnsoldStocksCost ??
+        0.0);
+    double cashNeededForActiveLadder = (customHomeAppBarProvider
+            .getUserAccountDetails?.data?.accountCashNeededForActiveLadders ??
+        0.0);
+    double cashNeededForInactiveLadder = (customHomeAppBarProvider
+            .getUserAccountDetails?.data?.accountCashNeededForInactiveLadders ??
+        0.0);
+    double positionValue = cashNeededForActiveLadder +
+        cashNeededForInactiveLadder +
+        currentStockValues;
+    double cashForNewLadder = (customHomeAppBarProvider
+            .getUserAccountDetails?.data?.accountCashForNewLadders ??
+        0.0);
+    double netAssetValue = positionValue + cashForNewLadder;
+    double accountUnrealizedProfit = currentStockValues - unsoldStockCost;
     return AnimatedContainer(
       height: customHomeAppBarProvider.isExpanded!
           ? customHomeAppBarProvider.accountInfoBarHeight
@@ -215,19 +235,19 @@ class _CustomHomeAppBarWithProviderState
         children: [
           SizedBox(
             height: AppBar().preferredSize.height,
-            child: _mainAppBarContent(),
+            child: _mainAppBarContent(netAssetValue),
           ),
           const SizedBox(
             height: 10,
           ),
-          _currencyFieldsWidget("Position Value", null),
+          _currencyFieldsWidget("Position Value", positionValue),
           _currencyFieldsWidget(
               "Unsold stocks cost",
               customHomeAppBarProvider
                   .getUserAccountDetails?.data?.accountUnsoldStocksCost),
           _currencyFieldsWidget(
             "Unrealized Profit",
-            null,
+            accountUnrealizedProfit,
             // customHomeAppBarProvider
             //     .getUserAccountDetails?.data?.accountUnsoldStocksCashGain,
           ),
@@ -235,7 +255,7 @@ class _CustomHomeAppBarWithProviderState
               "Realized Profit",
               customHomeAppBarProvider
                   .getUserAccountDetails?.data?.accountRealizedProfit),
-          _currencyFieldsWidget("NAV", null
+          _currencyFieldsWidget("NAV", netAssetValue
               //  customHomeAppBarProvider
               // .getUserAccountDetails?.data?.accountCashLeft
 
