@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
 import 'package:dozen_diamond/merge_ladder/model/ladder_list_model.dart'
@@ -46,7 +47,7 @@ class _LadderTabState extends State<LadderTab> {
   CurrencyConstants? _currencyConstantsProvider;
   bool modifyBtnClick = false;
   bool reinvestExtraCash = false;
-
+  CustomHomeAppBarProvider? _customHomeAppBarProvider;
   late LadderAddOrWithdrawCashProvider ladderAddOrWithdrawCashProvider;
   late MergeLadderProvider mergeLadderProvider;
   late NavigationProvider navigationProvider;
@@ -57,6 +58,7 @@ class _LadderTabState extends State<LadderTab> {
     super.initState();
     _ladderProvider = Provider.of<LadderProvider>(context, listen: false);
     _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+    _customHomeAppBarProvider = Provider.of(context, listen: false);
     _currencyConstantsProvider =
         Provider.of<CurrencyConstants>(context, listen: false);
     callInitialApi();
@@ -89,6 +91,7 @@ class _LadderTabState extends State<LadderTab> {
 
       await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!);
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+      await _customHomeAppBarProvider!.fetchUserAccountDetails();
     } on HttpApiException catch (err) {
       Navigator.pop(context);
       print(err);
