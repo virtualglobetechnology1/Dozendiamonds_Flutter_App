@@ -360,8 +360,10 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                 ),
                 // backgroundColor: Colors.white,
               ),
-              swapAnimationDuration: Duration(milliseconds: 150), // Optional
-              swapAnimationCurve: Curves.linear, // Optional
+              duration: Duration(milliseconds: 150),
+              curve: Curves.linear,
+              // swapAnimationDuration: Duration(milliseconds: 150), // Optional
+              // swapAnimationCurve: Curves.linear, // Optional
             )),
         Container(
           alignment: Alignment.centerRight,
@@ -534,8 +536,10 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
               ),
               // backgroundColor: Colors.white,
             ),
-            swapAnimationDuration: Duration(milliseconds: 150), // Optional
-            swapAnimationCurve: Curves.linear, // Optional
+            duration: Duration(milliseconds: 150),
+            curve: Curves.linear,
+            // swapAnimationDuration: Duration(milliseconds: 150), // Optional
+            // swapAnimationCurve: Curves.linear, // Optional
           ),
         ),
         Container(
@@ -594,7 +598,7 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                   SizedBox(
                     height: 10,
                   ),
-                  _selectedAnalysisType!.itemId == 7
+                  _selectedAnalysisType!.itemId == 15 //7
                       ? actualVsComputedAlpha != null
                           ? actualVsComputedAlphaWidget()
                           : Container(
@@ -603,7 +607,7 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                               child: Text(warningMessage!),
                             )
                       : Container(),
-                  _selectedAnalysisType!.itemId == 8
+                  _selectedAnalysisType!.itemId == 15 //8
                       ? alphaGain != null
                           ? alphaGainAnalysisWidget()
                           : Container(

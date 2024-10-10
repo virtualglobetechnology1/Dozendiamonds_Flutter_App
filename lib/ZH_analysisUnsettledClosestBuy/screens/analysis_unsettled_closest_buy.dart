@@ -421,7 +421,7 @@ class _AnalysisUnsettledClosestBuyState
                       ],
                     ),
                   ),
-                  _selectedAnalysisType!.itemId == 2
+                  _selectedAnalysisType!.itemId == 9 //2
                       ? unsettledBuy != null
                           ? unsettledClosestBuyTableWidget()
                           : Container(

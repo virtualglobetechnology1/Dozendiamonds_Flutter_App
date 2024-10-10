@@ -421,7 +421,7 @@ class _AnalysisUnsettledRecentBuyState
                       ],
                     ),
                   ),
-                  _selectedAnalysisType!.itemId == 4
+                  _selectedAnalysisType!.itemId == 11 // 4
                       ? unsettledBuyRecent != null
                           ? unsettledBuyRecentTableWidget()
                           : Container(

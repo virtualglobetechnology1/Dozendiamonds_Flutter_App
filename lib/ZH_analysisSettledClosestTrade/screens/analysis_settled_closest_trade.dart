@@ -374,7 +374,7 @@ class _AnalysisSettledClosestTradeState
                       ],
                     ),
                   ),
-                  _selectedAnalysisType!.itemId == 3
+                  _selectedAnalysisType!.itemId == 10 //3
                       ? settledTrade != null
                           ? settledTradeWidget()
                           : Container(

@@ -559,7 +559,7 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                       ],
                     ),
                   ),
-                  _selectedAnalysisType!.itemId == 6
+                  _selectedAnalysisType!.itemId == 14 //6
                       ? allTrade != null
                           ? allTradeWidget()
                           : Container(
