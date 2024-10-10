@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import '../../global/models/http_api_exception.dart';
@@ -17,8 +16,8 @@ class ExtraCashVsPrice extends StatefulWidget {
   final String userSelectedStock;
   const ExtraCashVsPrice(
       {super.key,
-        required this.userSelectedAnalysis,
-        required this.userSelectedStock});
+      required this.userSelectedAnalysis,
+      required this.userSelectedStock});
 
   @override
   State<ExtraCashVsPrice> createState() => _ExtraCashVsPriceState();
@@ -62,19 +61,17 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
     }
   }
 
-  Future<void> getExtraCashVsPriceGraphData(ExtraCashVsPriceDataResponse graphData) async {
+  Future<void> getExtraCashVsPriceGraphData(
+      ExtraCashVsPriceDataResponse graphData) async {
     try {
       for (var i = 0; i < graphData.data!.length; i++) {
         hiddenGraphData.add(FlSpot(
             double.parse((graphData.data![i].priceOfStock!).toString()),
-            double.tryParse((graphData.data![i].extraCash).toString()) ??
-                0));
+            double.tryParse((graphData.data![i].extraCash).toString()) ?? 0));
         selectedGraphData.add(LineChartBarData(
           spots: [
-            FlSpot(
-                double.parse((graphData.data![i].priceOfStock!).toString()),
-                double.tryParse((graphData.data![i].extraCash).toString()) ??
-                    0)
+            FlSpot(double.parse((graphData.data![i].priceOfStock!).toString()),
+                double.tryParse((graphData.data![i].extraCash).toString()) ?? 0)
           ],
           barWidth: 10,
           color: Colors.white,
@@ -120,7 +117,8 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
             for (var i = 0; i < graphData.data!.length; i++) {
               if (p0.x == graphData.data![i].priceOfStock! &&
                   p0.y ==
-                      double.parse((graphData.data![i].priceOfStock!).toString())) {
+                      double.parse(
+                          (graphData.data![i].priceOfStock!).toString())) {
                 if (graphData.data![i].type == 'BUY') {
                   if (i == 0) {
                     return FlDotCrossPainter(
@@ -265,10 +263,10 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         ),
         // backgroundColor: Colors.white,
       ),
-      duration: Duration(milliseconds: 150),
-      curve: Curves.linear,
-      // swapAnimationDuration: Duration(milliseconds: 150), // Optional
-      // swapAnimationCurve: Curves.linear, // Optional
+      // duration: Duration(milliseconds: 150),
+      // curve: Curves.linear,
+      swapAnimationDuration: Duration(milliseconds: 150), // Optional
+      swapAnimationCurve: Curves.linear, // Optional
     );
   }
 
@@ -312,57 +310,56 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
                   ),
                   (_selectedAnalysisType?.itemId ?? 0) < 6
                       ? !_graphDataAvailable
-                      ? Container(
-                    margin: EdgeInsets.only(top: 10, left: 40),
-                    child: Text(warningMessage!),
-                  )
-                      : Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                          height: MediaQuery.of(context).size.height *
-                              0.5,
-                          width: MediaQuery.of(context).size.width,
-                          margin: EdgeInsets.only(
-                              right: 50, top: 5, bottom: 10),
-                          child: profitVsPriceLineChart()
-                      ),
-                      Container(
-                        alignment: Alignment.centerRight,
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.fiber_manual_record,
-                              color: const Color.fromARGB(
-                                  255, 255, 0, 0),
-                              size: 15,
-                            ),
-                            SizedBox(
-                              width: 5,
-                            ),
-                            Text("Sell"),
-                            SizedBox(
-                              width: 10,
-                            ),
-                            Icon(
-                              Icons.fiber_manual_record,
-                              color: Color.fromARGB(255, 0, 255, 34),
-                              size: 15,
-                            ),
-                            SizedBox(
-                              width: 5,
-                            ),
-                            Text("Buy"),
-                            SizedBox(
-                              width: 35,
-                            ),
-                          ],
-                          mainAxisSize: MainAxisSize.min,
-                        ),
-                      )
-                    ],
-                  )
+                          ? Container(
+                              margin: EdgeInsets.only(top: 10, left: 40),
+                              child: Text(warningMessage!),
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                    height: MediaQuery.of(context).size.height *
+                                        0.5,
+                                    width: MediaQuery.of(context).size.width,
+                                    margin: EdgeInsets.only(
+                                        right: 50, top: 5, bottom: 10),
+                                    child: profitVsPriceLineChart()),
+                                Container(
+                                  alignment: Alignment.centerRight,
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.fiber_manual_record,
+                                        color: const Color.fromARGB(
+                                            255, 255, 0, 0),
+                                        size: 15,
+                                      ),
+                                      SizedBox(
+                                        width: 5,
+                                      ),
+                                      Text("Sell"),
+                                      SizedBox(
+                                        width: 10,
+                                      ),
+                                      Icon(
+                                        Icons.fiber_manual_record,
+                                        color: Color.fromARGB(255, 0, 255, 34),
+                                        size: 15,
+                                      ),
+                                      SizedBox(
+                                        width: 5,
+                                      ),
+                                      Text("Buy"),
+                                      SizedBox(
+                                        width: 35,
+                                      ),
+                                    ],
+                                    mainAxisSize: MainAxisSize.min,
+                                  ),
+                                )
+                              ],
+                            )
                       : Container(),
                 ],
               ),
