@@ -11,6 +11,7 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 import '../constants/dummy_analysis_price_vs_number_of_stocks_data.dart';
+import '../models/ExtraCashVsPriceDataResponse.dart';
 
 class PriceVsValueVsNoOfStocks {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -21,6 +22,11 @@ class PriceVsValueVsNoOfStocks {
 
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
+
+  Future<ExtraCashVsPriceDataResponse> extraCashVsPriceOfStocks() async {
+    return await DummyAnalysisPriceVsNumberOfStocksData()
+        .extraCashVsPriceOfStocksDummy();
+  }
 
   Future<ClosedOrderPriceAndUnitsResponse?> priceVsValueVsNumberOfStocks(
       PriceVsValueVsNoOfStocksRequest stockData) async {

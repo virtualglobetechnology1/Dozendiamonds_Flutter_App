@@ -363,7 +363,7 @@ class _AnalysisSettledRecentTradeState
                   SizedBox(
                     height: 10,
                   ),
-                  _selectedAnalysisType!.itemId == 5
+                  _selectedAnalysisType!.itemId == 12 //5
                       ? settledTradeRecent != null
                           ? settledTradeRecentWidget()
                           : Container(

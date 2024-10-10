@@ -158,7 +158,10 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               userSelectedStock: _selectedStock!,
             );
           case 5:
-            return ExtraCashVsPrice();
+            return ExtraCashVsPrice(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
           case 6:
             return AverageCostVsPrice();
           case 7:
