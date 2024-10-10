@@ -111,8 +111,8 @@ class _AddFundsState extends State<AddFunds> {
         "(b)Cash Needed for active ladders",
         amountToInrFormat(
             context,
-            double.tryParse(_fundsProvider
-                    .accountCashDetails?.data?.accountCashNeededForLadders ??
+            double.tryParse(_fundsProvider.accountCashDetails?.data
+                    ?.accountCashNeededForActiveLadders ??
                 "0.0")),
         _customHomeAppBarProvider?.accountInfoBarFieldVisibility
                 .showCashNeededForActiveLadders ??
@@ -373,7 +373,8 @@ class _AddFundsState extends State<AddFunds> {
   @override
   Widget build(BuildContext context) {
     CurrencyConstants currencyConstantsProvider = Provider.of(context);
-    customHomeAppBarProvider = Provider.of<CustomHomeAppBarProvider>(context, listen: true);
+    customHomeAppBarProvider =
+        Provider.of<CustomHomeAppBarProvider>(context, listen: true);
     customHomeAppBarProvider.getFieldVisibilityOfAccountInfoBar();
     return Scaffold(
       key: _key,

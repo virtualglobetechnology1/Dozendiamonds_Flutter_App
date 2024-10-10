@@ -28,7 +28,7 @@ class AccountCashDetailsResponse implements ApiRequestResponse {
 class Data implements ApiRequestResponse {
   String? accountUnallocatedCash;
   String? accountCashLeftInLadders;
-  String? accountCashNeededForLadders;
+  String? accountCashNeededForActiveLadders;
   String? accountExtraCashLeft;
   String? accountExtraCashGenerated;
   String? accountCashForNewLadders;
@@ -38,7 +38,7 @@ class Data implements ApiRequestResponse {
   Data(
       {this.accountUnallocatedCash,
       this.accountCashLeftInLadders,
-      this.accountCashNeededForLadders,
+      this.accountCashNeededForActiveLadders,
       this.accountExtraCashLeft,
       this.accountExtraCashGenerated,
       this.accountCashForNewLadders,
@@ -48,7 +48,8 @@ class Data implements ApiRequestResponse {
   Data fromJson(Map<String, dynamic> json) {
     accountUnallocatedCash = json['account_unallocated_cash'];
     accountCashLeftInLadders = json['account_cash_left_in_ladders'];
-    accountCashNeededForLadders = json['account_cash_needed_for_ladders'];
+    accountCashNeededForActiveLadders =
+        json['account_cash_needed_for_active_ladders'];
     accountExtraCashLeft = json['account_extra_cash_left'];
     accountExtraCashGenerated = json['account_extra_cash_generated'];
     accountCashForNewLadders = json['account_cash_for_new_ladders'];
@@ -61,7 +62,8 @@ class Data implements ApiRequestResponse {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['account_unallocated_cash'] = this.accountUnallocatedCash;
     data['account_cash_left_in_ladders'] = this.accountCashLeftInLadders;
-    data['account_cash_needed_for_ladders'] = this.accountCashNeededForLadders;
+    data['account_cash_needed_for_ladders'] =
+        this.accountCashNeededForActiveLadders;
     data['account_extra_cash_left'] = this.accountExtraCashLeft;
     data['account_extra_cash_generated'] = this.accountExtraCashGenerated;
     data['account_cash_for_new_ladders'] = this.accountCashForNewLadders;
