@@ -379,7 +379,22 @@ class _AnalysisSettledRecentTradeState
                           : Container(),
                     ],
                   ),
+<<<<<<< HEAD
                 ),
+=======
+                  SizedBox(
+                    height: 10,
+                  ),
+                  _selectedAnalysisType!.itemId == 12 //5
+                      ? settledTradeRecent != null
+                          ? settledTradeRecentWidget()
+                          : Container(
+                              margin: EdgeInsets.only(top: 10, left: 40),
+                              child: Text(warningMessage!),
+                            )
+                      : Container(),
+                ],
+>>>>>>> 247497c24907aaa04b742352abab60e9cc24112b
               ),
             ),
             CustomHomeAppBarWithProvider(

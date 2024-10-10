@@ -63,14 +63,11 @@ class _AnalysisPriceVsNumberOfStocksState
       for (var i = 0; i < graphData.orders!.length; i++) {
         hiddenGraphData.add(FlSpot(
             double.parse((graphData.orders![i].totalUnits!).toString()),
-            double.tryParse((graphData.orders![i].totalUnits).toString()) ??
-                0));
+            double.tryParse((graphData.orders![i].value).toString()) ?? 0));
         selectedGraphData.add(LineChartBarData(
           spots: [
-            FlSpot(
-                double.parse((graphData.orders![i].totalUnits!).toString()),
-                double.tryParse((graphData.orders![i].totalUnits).toString()) ??
-                    0)
+            FlSpot(double.parse((graphData.orders![i].totalUnits!).toString()),
+                double.tryParse((graphData.orders![i].value).toString()) ?? 0)
           ],
           barWidth: 10,
           color: Colors.white,
@@ -198,7 +195,7 @@ class _AnalysisPriceVsNumberOfStocksState
         ),
         titlesData: FlTitlesData(
           bottomTitles: AxisTitles(
-            axisNameWidget: Text("tradeValueAtTime"),
+            axisNameWidget: Text("number of stock"),
             sideTitles: SideTitles(
               showTitles: true,
               // interval: 30,
@@ -221,7 +218,7 @@ class _AnalysisPriceVsNumberOfStocksState
             axisNameSize: 16,
           ),
           leftTitles: AxisTitles(
-            axisNameWidget: Text("units"),
+            axisNameWidget: Text("value"),
             axisNameSize: 16,
             sideTitles: SideTitles(
               showTitles: true,
@@ -259,6 +256,8 @@ class _AnalysisPriceVsNumberOfStocksState
         ),
         // backgroundColor: Colors.white,
       ),
+      // duration: Duration(milliseconds: 150),
+      // curve: Curves.linear,
       swapAnimationDuration: Duration(milliseconds: 150), // Optional
       swapAnimationCurve: Curves.linear, // Optional
     );

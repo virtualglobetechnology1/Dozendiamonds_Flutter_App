@@ -575,7 +575,19 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                           : Container(),
                     ],
                   ),
+<<<<<<< HEAD
                 ),
+=======
+                  _selectedAnalysisType!.itemId == 14 //6
+                      ? allTrade != null
+                          ? allTradeWidget()
+                          : Container(
+                              margin: EdgeInsets.only(top: 10, left: 40),
+                              child: Text(warningMessage!),
+                            )
+                      : Container(),
+                ],
+>>>>>>> 247497c24907aaa04b742352abab60e9cc24112b
               ),
             ),
             CustomHomeAppBarWithProvider(

@@ -390,7 +390,19 @@ class _AnalysisSettledClosestTradeState
                           : Container(),
                     ],
                   ),
+<<<<<<< HEAD
                 ),
+=======
+                  _selectedAnalysisType!.itemId == 10 //3
+                      ? settledTrade != null
+                          ? settledTradeWidget()
+                          : Container(
+                              margin: EdgeInsets.only(top: 10, left: 40),
+                              child: Text(warningMessage!),
+                            )
+                      : Container(),
+                ],
+>>>>>>> 247497c24907aaa04b742352abab60e9cc24112b
               ),
             ),
             CustomHomeAppBarWithProvider(

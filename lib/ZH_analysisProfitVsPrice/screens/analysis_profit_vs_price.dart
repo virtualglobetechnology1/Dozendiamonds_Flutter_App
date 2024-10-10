@@ -385,6 +385,8 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
         ),
         // backgroundColor: Colors.white,
       ),
+      // duration: Duration(milliseconds: 150),
+      // curve: Curves.linear,
       swapAnimationDuration: Duration(milliseconds: 150), // Optional
       swapAnimationCurve: Curves.linear, // Optional
     );
@@ -425,6 +427,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                             ),
                           ],
                         ),
+<<<<<<< HEAD
                       ),
                       SizedBox(
                         height: 10,
@@ -452,6 +455,75 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                               ? Container(
                                   margin: EdgeInsets.only(top: 10, left: 40),
                                   child: Text(warningMessage!),
+=======
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Container(
+                    margin: EdgeInsets.symmetric(horizontal: 18),
+                    child: Wrap(
+                      children: [
+                        // stockListDropdown(),
+
+                        filterDataByTime(),
+                      ],
+                    ),
+                  ),
+                  _selectedAnalysisType!.itemId == 1 ||
+                          _selectedAnalysisType!.itemId == 13
+                      ? !_graphDataAvailable
+                          ? Container(
+                              margin: EdgeInsets.only(top: 10, left: 40),
+                              child: Text(warningMessage!),
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                profitVsPriceCsvDialog(),
+                                Container(
+                                    height: MediaQuery.of(context).size.height *
+                                        0.5,
+                                    width: MediaQuery.of(context).size.width,
+                                    margin: EdgeInsets.only(
+                                        right: 50, top: 5, bottom: 10),
+                                    child: profitVsPriceLineChart()),
+                                Container(
+                                  alignment: Alignment.centerRight,
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.fiber_manual_record,
+                                        color: const Color.fromARGB(
+                                            255, 255, 0, 0),
+                                        size: 15,
+                                      ),
+                                      SizedBox(
+                                        width: 5,
+                                      ),
+                                      Text("Sell"),
+                                      SizedBox(
+                                        width: 10,
+                                      ),
+                                      Icon(
+                                        Icons.fiber_manual_record,
+                                        color: Color.fromARGB(255, 0, 255, 34),
+                                        size: 15,
+                                      ),
+                                      SizedBox(
+                                        width: 5,
+                                      ),
+                                      Text("Buy"),
+                                      SizedBox(
+                                        width: 35,
+                                      ),
+                                    ],
+                                    mainAxisSize: MainAxisSize.min,
+                                  ),
+>>>>>>> 247497c24907aaa04b742352abab60e9cc24112b
                                 )
                               : Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
