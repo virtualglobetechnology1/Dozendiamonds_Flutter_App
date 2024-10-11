@@ -659,7 +659,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                                 .replaceAll(",", ""));
                       } else {
                         print("here is the result 3");
-                        tradeMainProvider.updateTabBarIndex = 1;
+                        tradeMainProvider.updateTabBarIndex = 0;
                         navigationProvider.selectedIndex = 1;
                       }
                     }
