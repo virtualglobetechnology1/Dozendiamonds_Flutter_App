@@ -12,6 +12,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../create_ladder_detailed/widgets/info_icon_display.dart';
 import '../../global/constants/custom_colors_light.dart';
 
 import '../../global/services/num_formatting.dart';
@@ -94,6 +95,8 @@ class _AddFundsState extends State<AddFunds> {
     _customHomeAppBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
 
+
+
     List<List<dynamic>> accountDetailsStrings = [
       [
         "(a)Unallocated Cash",
@@ -105,7 +108,8 @@ class _AddFundsState extends State<AddFunds> {
         _customHomeAppBarProvider?.accountInfoBarFieldVisibility
                 .showUnallocatedCashLeftForTrading ??
             false,
-        'showUnallocatedCashLeftForTrading'
+        'showUnallocatedCashLeftForTrading',
+        "Unallocated Cash refers to the cash that has not yet been utilized in creating any ladder. This amount remains accessible and can be allocated towards future ladder creation or cash withdrawal.",
       ],
       [
         "(b)Cash Needed for active ladders",
@@ -117,7 +121,8 @@ class _AddFundsState extends State<AddFunds> {
         _customHomeAppBarProvider?.accountInfoBarFieldVisibility
                 .showCashNeededForActiveLadders ??
             false,
-        'showCashNeededForActiveLadders'
+        'showCashNeededForActiveLadders',
+        "Cash Needed for Active Ladders represents the funds reserved for upcoming trades within your active ladders. This amount will be utilized to execute future transactions, ensuring your strategies are adequately funded.",
       ],
       [
         "Extra cash(c)left/(d)generated",
@@ -125,7 +130,8 @@ class _AddFundsState extends State<AddFunds> {
         _customHomeAppBarProvider
                 ?.accountInfoBarFieldVisibility.showExtraCash ??
             false,
-        'showExtraCash'
+        'showExtraCash',
+        "Extra cash left refers to the cash generated from order execution through your ladder strategy. This cash can be utilized for creating new ladders or can be withdrawn. \n Extra cash generated represents the total extra cash generated till now for the account. This value remains unchanged, reflecting the total extra cash generated.",
       ],
       [
         "Cash for new ladders(a+c)",
@@ -138,7 +144,8 @@ class _AddFundsState extends State<AddFunds> {
         _customHomeAppBarProvider
                 ?.accountInfoBarFieldVisibility.showCashForNewLadders ??
             false,
-        'showCashForNewLadders'
+        'showCashForNewLadders',
+        "Cash for New Ladder refers to the total cash in your account that can be used to create new ladders. It is the sum of Unallocated Cash, which is yet to be utilized, and Extra Cash Left from the ladders.",
       ],
       [
         "Funds in play",
@@ -151,7 +158,8 @@ class _AddFundsState extends State<AddFunds> {
         _customHomeAppBarProvider
                 ?.accountInfoBarFieldVisibility.showFundsInPlay ??
             false,
-        'showFundsInPlay'
+        'showFundsInPlay',
+        "Funds in Play helps you track the amount of cash to be withdrawn from your account to break even on your initial investment. It provides an overview of how close you are to recovering your original funds."
       ]
     ];
 
@@ -216,7 +224,19 @@ class _AddFundsState extends State<AddFunds> {
                     SizedBox(width: 10),
                     Expanded(
                       flex: 2,
-                      child: Text(details[0], style: fundsPageFontSize),
+                      child: Row(
+                        children: [
+                          Text(details[0], style: fundsPageFontSize),
+                          SizedBox(
+                            width: 27,
+                            height: 27,
+                            child: InfoIconDisplay().infoIconDisplay(
+                                context,
+                                details[0],
+                                details[4]),
+                          )
+                        ],
+                      ),
                     ),
                     Expanded(
                       child: Text(
