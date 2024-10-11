@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
+import 'package:dozen_diamond/AB_Ladder/models/toggle_laddder_activation_status_request.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
@@ -10,6 +11,7 @@ import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/ZS_simulate/models/simulate_ticker_list.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/toggle_all_ladder_activation_status_request.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/create_ladder_detailed/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/create_ladder_detailed/widgets/info_icon_display.dart';
@@ -220,6 +222,7 @@ class _MainPageState extends State<MainPage>
       await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!);
       await _activityProvider!.fetchActivities();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
+      await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
     } on HttpApiException catch (err) {
       print("refreshDataAtSimulation function $err");
     }
@@ -270,29 +273,21 @@ class _MainPageState extends State<MainPage>
                     Expanded(
                       flex: 2,
                       child: TextButton(
-                        onPressed: forDeactivating
-                            ? () {
-                                TradeMainRestApiService()
-                                    .deactiveAllLadder()
-                                    .then((value) {
-                                  Navigator.pop(context);
-                                  Fluttertoast.showToast(msg: value.message!);
-                                  _tradeMainProvider!
-                                      .getActiveLadderTickers(context);
-                                  // bottom navigation bar navigator.push
-                                });
-                              }
-                            : () {
-                                TradeMainRestApiService()
-                                    .activateAllLadder()
-                                    .then((value) {
-                                  Navigator.pop(context);
-                                  Fluttertoast.showToast(msg: value!.message!);
-                                  _tradeMainProvider!
-                                      .getActiveLadderTickers(context);
-                                  // bottom navigation bar navigator.push
-                                });
-                              },
+                        onPressed: () {
+                          ToggleAllLadderActivationStatusRequest requestBody =
+                              ToggleAllLadderActivationStatusRequest(
+                                  ladStatus:
+                                      forDeactivating ? "INACTIVE" : "ACTIVE");
+                          TradeMainRestApiService()
+                              .allLadderToggleActivationStatus(requestBody)
+                              .then((value) {
+                            refreshDataAtSimulation();
+                            Navigator.pop(context);
+                            Fluttertoast.showToast(msg: value.message!);
+                            _tradeMainProvider!.getActiveLadderTickers(context);
+                            // bottom navigation bar navigator.push
+                          });
+                        },
                         child: const Text(
                           "Proceed",
                           style:
