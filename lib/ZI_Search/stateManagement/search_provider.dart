@@ -1,5 +1,8 @@
+import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_response.dart';
+import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../global/constants/currency_constants.dart';
@@ -129,6 +132,15 @@ class SearchProvider extends ChangeNotifier {
 
   set isBtnClicked(bool value) {
     _isBtnClicked = value;
+    notifyListeners();
+  }
+
+  bool _isHistoricalDataLoaded = true;
+
+  bool get isHistoricalDataLoaded => _isHistoricalDataLoaded;
+
+  set isHistoricalDataLoaded(bool value) {
+    _isHistoricalDataLoaded = value;
     notifyListeners();
   }
 
@@ -289,7 +301,8 @@ class SearchProvider extends ChangeNotifier {
 
   Future<bool> getHistoricalData(String stockName, BuildContext context) async {
     try {
-      // await _buySellProvider!.getHistoricalDataOfStock(stockName);
+      BuySellProvider _buySellProvider = Provider.of<BuySellProvider>(context, listen: false);
+      await _buySellProvider.getHistoricalDataOfStock(stockName);
       print("await statment is executed");
       return true;
     } on HttpApiException catch (err) {
@@ -302,6 +315,7 @@ class SearchProvider extends ChangeNotifier {
             context: context,
             builder: (ctx) =>
                 StockAddQueryDialog(warningMessage: warningMessage));
+        isHistoricalDataLoaded = false;
         return userDecision ?? false;
       } else {
         print(err);
@@ -312,9 +326,11 @@ class SearchProvider extends ChangeNotifier {
     }
   }
 
+
   Future<void> updateSelectedStockListNew(int index, BuildContext context,
       {bool isSectorPage = false}) async {
     print("inside updateSelectedStockListNew");
+
     if (selectedStockList.data!.length < 12) {
       try {
         if (await getHistoricalData(tickerList[index].ticker, context)) {
@@ -345,7 +361,7 @@ class SearchProvider extends ChangeNotifier {
       } finally {
         isBtnClicked = false;
 
-        if (kDebugMode || kIsWeb) {
+        if ((kDebugMode || kIsWeb) && isHistoricalDataLoaded) {
           if (isSectorPage == true) {
             updateSectorTicker(index, true);
           } else {
