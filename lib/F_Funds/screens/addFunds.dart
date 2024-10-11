@@ -174,79 +174,88 @@ class _AddFundsState extends State<AddFunds> {
             children: [
               SizedBox(height: 15),
               for (var details in accountDetailsStrings) ...[
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SizedBox(width: 5),
-                    SizedBox(
-                      height: 34,
-                      width: 24,
-                      child: Checkbox(
-                        value: details[2],
-                        onChanged: (bool? checked) {
-                          if (checked != null) {
-                            // setState(() {
-                            // Update the respective visibility field dynamically
-                            if (details[3] ==
-                                'showUnallocatedCashLeftForTrading') {
-                              _customHomeAppBarProvider
-                                  ?.accountInfoBarFieldVisibility
-                                  .showUnallocatedCashLeftForTrading = checked;
-                            } else if (details[3] ==
-                                'showCashNeededForActiveLadders') {
-                              _customHomeAppBarProvider
-                                  ?.accountInfoBarFieldVisibility
-                                  .showCashNeededForActiveLadders = checked;
-                            } else if (details[3] == 'showExtraCash') {
-                              _customHomeAppBarProvider
-                                  ?.accountInfoBarFieldVisibility
-                                  .showExtraCash = checked;
-                            } else if (details[3] == 'showCashForNewLadders') {
-                              _customHomeAppBarProvider
-                                  ?.accountInfoBarFieldVisibility
-                                  .showCashForNewLadders = checked;
-                            } else if (details[3] == 'showFundsInPlay') {
-                              _customHomeAppBarProvider
-                                  ?.accountInfoBarFieldVisibility
-                                  .showFundsInPlay = checked;
-                            }
-                            _customHomeAppBarProvider!
-                                .updateAccountInfoBarFieldVisibility(
-                                    _customHomeAppBarProvider!
-                                        .accountInfoBarFieldVisibility);
-                            // });
-                          }
-                        },
-                        fillColor: MaterialStateColor.resolveWith(
-                            (states) => Colors.blue),
-                      ),
-                    ),
-                    SizedBox(width: 5),
-                    Expanded(
-                      flex: 2,
-                      child: Row(
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0, right: 8),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
                         children: [
-                          Text(details[0], style: fundsPageFontSize),
                           SizedBox(
-                            width: 27,
-                            height: 27,
-                            child: InfoIconDisplay().infoIconDisplay(
-                                context,
-                                details[0],
-                                details[4]),
-                          )
+                            height: 34,
+                            width: 24,
+                            child: Checkbox(
+                              value: details[2],
+                              onChanged: (bool? checked) {
+                                if (checked != null) {
+                                  // setState(() {
+                                  // Update the respective visibility field dynamically
+                                  if (details[3] ==
+                                      'showUnallocatedCashLeftForTrading') {
+                                    _customHomeAppBarProvider
+                                        ?.accountInfoBarFieldVisibility
+                                        .showUnallocatedCashLeftForTrading = checked;
+                                  } else if (details[3] ==
+                                      'showCashNeededForActiveLadders') {
+                                    _customHomeAppBarProvider
+                                        ?.accountInfoBarFieldVisibility
+                                        .showCashNeededForActiveLadders = checked;
+                                  } else if (details[3] == 'showExtraCash') {
+                                    _customHomeAppBarProvider
+                                        ?.accountInfoBarFieldVisibility
+                                        .showExtraCash = checked;
+                                  } else if (details[3] == 'showCashForNewLadders') {
+                                    _customHomeAppBarProvider
+                                        ?.accountInfoBarFieldVisibility
+                                        .showCashForNewLadders = checked;
+                                  } else if (details[3] == 'showFundsInPlay') {
+                                    _customHomeAppBarProvider
+                                        ?.accountInfoBarFieldVisibility
+                                        .showFundsInPlay = checked;
+                                  }
+                                  _customHomeAppBarProvider!
+                                      .updateAccountInfoBarFieldVisibility(
+                                      _customHomeAppBarProvider!
+                                          .accountInfoBarFieldVisibility);
+                                  // });
+                                }
+                              },
+                              fillColor: MaterialStateColor.resolveWith(
+                                      (states) => Colors.blue),
+                            ),
+                          ),
+                          SizedBox(width: 5),
+                          Row(
+                            children: [
+                              Text(details[0], style: fundsPageFontSize),
+                              SizedBox(
+                                width: 27,
+                                height: 27,
+                                child: InfoIconDisplay().infoIconDisplay(
+                                    context,
+                                    details[0],
+                                    details[4]),
+                              )
+                            ],
+                          ),
                         ],
                       ),
-                    ),
-                    Expanded(
-                      child: Text(
+
+                      // Expanded(
+                      //   flex: 2,
+                      //   child:
+                      // ),
+                      Text(
                         details[1],
                         textAlign: TextAlign.end,
                         style: TextStyle(fontSize: 16),
                       ),
-                    ),
-                    SizedBox(width: 5),
-                  ],
+                      // Expanded(
+                      //   child: ,
+                      // ),
+                      // SizedBox(width: 5),
+                    ],
+                  ),
                 ),
               ],
             ],
