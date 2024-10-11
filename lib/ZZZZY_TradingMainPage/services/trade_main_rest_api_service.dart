@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dozen_diamond/AB_Ladder/models/toggle_laddder_activation_status_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_trade_menu_button_visibility_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/inactive_all_ladder_response.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/is_any_ladder_active_response.dart';
@@ -16,6 +17,7 @@ import '../models/activity_csv_response.dart';
 import '../models/get_current_trading_status_response.dart';
 import '../models/start_trading_request.dart';
 import '../models/start_trading_response.dart';
+import '../models/toggle_all_ladder_activation_status_request.dart';
 
 class TradeMainRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -170,6 +172,33 @@ class TradeMainRestApiService {
       });
       if (httpStatusChecker(response)) {
         return InActiveAllLadderResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<ToggleLadderActivationStatusResponse> allLadderToggleActivationStatus(
+      ToggleAllLadderActivationStatusRequest requestBody) async {
+    try {
+      var accessToken = await _generateToken;
+
+      var userId = await _getUserID;
+      var url = Uri.parse(
+          '$baseUrl_v2$userId/ladder-implementation/update-status/all-ladders');
+      var response = await http.patch(
+        url,
+        headers: {
+          "content-type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken
+        },
+        body: json.encode(requestBody.toJson()),
+      );
+      if (httpStatusChecker(response)) {
+        return ToggleLadderActivationStatusResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }
