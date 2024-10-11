@@ -788,11 +788,11 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 if (_stateProvider!.index ==
                     _stateProvider!.ladderCreationScreen3.length - 1) {
                   if (_stateProvider!.index == 0) {
-                    _tradeMainProvider!.updateTabBarIndex = 1;
+                    _tradeMainProvider!.updateTabBarIndex = 0;
                     print("hello from the if statement");
                     _navigationProvider.selectedIndex = 1;
                   }
-                  _tradeMainProvider!.updateTabBarIndex = 1;
+                  _tradeMainProvider!.updateTabBarIndex = 0;
                   _navigationProvider.selectedIndex = 1;
                 } else {
                   // if (_stateProvider!.index == 0) {
