@@ -177,7 +177,7 @@ class _AddFundsState extends State<AddFunds> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    SizedBox(width: 15),
+                    SizedBox(width: 5),
                     SizedBox(
                       height: 34,
                       width: 24,
@@ -221,7 +221,7 @@ class _AddFundsState extends State<AddFunds> {
                             (states) => Colors.blue),
                       ),
                     ),
-                    SizedBox(width: 10),
+                    SizedBox(width: 5),
                     Expanded(
                       flex: 2,
                       child: Row(
@@ -245,7 +245,7 @@ class _AddFundsState extends State<AddFunds> {
                         style: TextStyle(fontSize: 16),
                       ),
                     ),
-                    SizedBox(width: 15),
+                    SizedBox(width: 5),
                   ],
                 ),
               ],
