@@ -427,7 +427,7 @@ class _AnalysisUnsettledRecentBuyState
                           ],
                         ),
                       ),
-                      _selectedAnalysisType!.itemId == 4
+                      _selectedAnalysisType!.itemId == 11 // 4
                           ? unsettledBuyRecent != null
                               ? unsettledBuyRecentTableWidget()
                               : Container(
@@ -437,19 +437,7 @@ class _AnalysisUnsettledRecentBuyState
                           : Container(),
                     ],
                   ),
-<<<<<<< HEAD
                 ),
-=======
-                  _selectedAnalysisType!.itemId == 11 // 4
-                      ? unsettledBuyRecent != null
-                          ? unsettledBuyRecentTableWidget()
-                          : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                ],
->>>>>>> 247497c24907aaa04b742352abab60e9cc24112b
               ),
             ),
             CustomHomeAppBarWithProvider(

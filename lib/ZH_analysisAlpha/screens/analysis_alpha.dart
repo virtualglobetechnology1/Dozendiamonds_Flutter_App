@@ -604,7 +604,7 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                       SizedBox(
                         height: 10,
                       ),
-                      _selectedAnalysisType!.itemId == 7
+                      _selectedAnalysisType!.itemId == 15 //7
                           ? actualVsComputedAlpha != null
                               ? actualVsComputedAlphaWidget()
                               : Container(
@@ -613,7 +613,7 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                                   child: Text(warningMessage!),
                                 )
                           : Container(),
-                      _selectedAnalysisType!.itemId == 8
+                      _selectedAnalysisType!.itemId == 15 //8
                           ? alphaGain != null
                               ? alphaGainAnalysisWidget()
                               : Container(
@@ -624,32 +624,7 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                           : Container(),
                     ],
                   ),
-<<<<<<< HEAD
                 ),
-=======
-                  SizedBox(
-                    height: 10,
-                  ),
-                  _selectedAnalysisType!.itemId == 15 //7
-                      ? actualVsComputedAlpha != null
-                          ? actualVsComputedAlphaWidget()
-                          : Container(
-                              margin:
-                                  EdgeInsets.only(top: 10, left: 20, right: 20),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                  _selectedAnalysisType!.itemId == 15 //8
-                      ? alphaGain != null
-                          ? alphaGainAnalysisWidget()
-                          : Container(
-                              margin:
-                                  EdgeInsets.only(top: 10, left: 20, right: 20),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                ],
->>>>>>> 247497c24907aaa04b742352abab60e9cc24112b
               ),
             ),
             CustomHomeAppBarWithProvider(

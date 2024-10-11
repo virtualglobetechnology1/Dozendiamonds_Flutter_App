@@ -335,75 +335,61 @@ class _AnalysisSettledClosestTradeState
           children: [
             SingleChildScrollView(
               child: Center(
-                child: Container(
-                  width: screenWidth == 0 ? null : screenWidth,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(
-                        height: AppBar().preferredSize.height * 1.2,
-                      ),
-                      Container(
-                        margin:
-                            EdgeInsets.symmetric(horizontal: 18, vertical: 5),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Text(
-                                "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                                style: TextStyle(
-                                  fontSize: 20,
-                                ),
+                  child: Container(
+                width: screenWidth == 0 ? null : screenWidth,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: AppBar().preferredSize.height * 1.2,
+                    ),
+                    Container(
+                      margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                              style: TextStyle(
+                                fontSize: 20,
                               ),
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                      SizedBox(
-                        height: 10,
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Container(
+                      margin: EdgeInsets.symmetric(horizontal: 18),
+                      child: Wrap(
+                        children: [
+                          // stockListDropdown(),
+                          SizedBox(
+                            width: 10,
+                            // height: 50,
+                          ),
+                          // analysisDropdown(),
+                          SizedBox(
+                            width: 10,
+                            // height: 50,
+                          ),
+                        ],
                       ),
-                      Container(
-                        margin: EdgeInsets.symmetric(horizontal: 18),
-                        child: Wrap(
-                          children: [
-                            // stockListDropdown(),
-                            SizedBox(
-                              width: 10,
-                              // height: 50,
-                            ),
-                            // analysisDropdown(),
-                            SizedBox(
-                              width: 10,
-                              // height: 50,
-                            ),
-                          ],
-                        ),
-                      ),
-                      _selectedAnalysisType!.itemId == 3
-                          ? settledTrade != null
-                              ? settledTradeWidget()
-                              : Container(
-                                  margin: EdgeInsets.only(top: 10, left: 40),
-                                  child: Text(warningMessage!),
-                                )
-                          : Container(),
-                    ],
-                  ),
-<<<<<<< HEAD
+                    ),
+                    _selectedAnalysisType!.itemId == 10 //3
+                        ? settledTrade != null
+                            ? settledTradeWidget()
+                            : Container(
+                                margin: EdgeInsets.only(top: 10, left: 40),
+                                child: Text(warningMessage!),
+                              )
+                        : Container(),
+                  ],
                 ),
-=======
-                  _selectedAnalysisType!.itemId == 10 //3
-                      ? settledTrade != null
-                          ? settledTradeWidget()
-                          : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                ],
->>>>>>> 247497c24907aaa04b742352abab60e9cc24112b
-              ),
+              )),
             ),
             CustomHomeAppBarWithProvider(
               backButton: true,

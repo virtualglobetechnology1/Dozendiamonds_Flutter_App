@@ -221,48 +221,52 @@ class _CustomHomeAppBarWithProviderState
         cashNeededForActiveLadder +
         cashNeededForInactiveLadder;
     double accountUnrealizedProfit = positionValues - unsoldStockCost;
-    return AnimatedContainer(
-      height: customHomeAppBarProvider.isExpanded!
-          ? customHomeAppBarProvider.accountInfoBarHeight
-          : AppBar().preferredSize.height * 1.1,
-      decoration: BoxDecoration(
-        color: customHomeAppBarProvider.isExpanded!
-            ? const Color(0xFF0066C0)
-            : const Color(0xFF0066C0),
-        borderRadius: const BorderRadius.only(
-          bottomLeft: Radius.circular(15),
-          bottomRight: Radius.circular(15),
-        ),
-      ),
-      duration: const Duration(milliseconds: 200),
-      child: ListView(
-        physics: const NeverScrollableScrollPhysics(),
-        children: [
-          SizedBox(
-            height: AppBar().preferredSize.height,
-            child: _mainAppBarContent(netAssetValue),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        AnimatedContainer(
+          width: screenWidth,
+          height: customHomeAppBarProvider.isExpanded!
+              ? customHomeAppBarProvider.accountInfoBarHeight
+              : AppBar().preferredSize.height * 1.1,
+          decoration: BoxDecoration(
+            color: customHomeAppBarProvider.isExpanded!
+                ? const Color(0xFF0066C0)
+                : const Color(0xFF0066C0),
+            borderRadius: const BorderRadius.only(
+              bottomLeft: Radius.circular(15),
+              bottomRight: Radius.circular(15),
+            ),
           ),
-          const SizedBox(
-            height: 10,
-          ),
-          _currencyFieldsWidget("Position Value", positionValues),
-          _currencyFieldsWidget(
-              "Unsold stocks cost",
-              customHomeAppBarProvider
-                  .getUserAccountDetails?.data?.accountUnsoldStocksCost),
-          _currencyFieldsWidget(
-            "Unrealized Profit",
-            accountUnrealizedProfit,
-            // customHomeAppBarProvider
-            //     .getUserAccountDetails?.data?.accountUnsoldStocksCashGain,
-          ),
-          _currencyFieldsWidget(
-              "Realized Profit",
-              customHomeAppBarProvider
-                  .getUserAccountDetails?.data?.accountRealizedProfit),
-          _currencyFieldsWidget("NAV", netAssetValue
-              //  customHomeAppBarProvider
-              // .getUserAccountDetails?.data?.accountCashLeft
+          duration: const Duration(milliseconds: 200),
+          child: ListView(
+            physics: const NeverScrollableScrollPhysics(),
+            children: [
+              SizedBox(
+                height: AppBar().preferredSize.height,
+                child: _mainAppBarContent(netAssetValue),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              _currencyFieldsWidget("Position Value", positionValues),
+              _currencyFieldsWidget(
+                  "Unsold stocks cost",
+                  customHomeAppBarProvider
+                      .getUserAccountDetails?.data?.accountUnsoldStocksCost),
+              _currencyFieldsWidget(
+                "Unrealized Profit",
+                accountUnrealizedProfit,
+                // customHomeAppBarProvider
+                //     .getUserAccountDetails?.data?.accountUnsoldStocksCashGain,
+              ),
+              _currencyFieldsWidget(
+                  "Realized Profit",
+                  customHomeAppBarProvider
+                      .getUserAccountDetails?.data?.accountRealizedProfit),
+              _currencyFieldsWidget("NAV", netAssetValue
+                  //  customHomeAppBarProvider
+                  // .getUserAccountDetails?.data?.accountCashLeft
 
                   ),
               if (Provider.of<CustomHomeAppBarProvider>(context)
@@ -333,7 +337,7 @@ class _CustomHomeAppBarWithProviderState
             ],
           ),
         ),
-      ),
+      ],
     );
   }
 }

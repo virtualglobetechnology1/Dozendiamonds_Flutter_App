@@ -1334,12 +1334,20 @@ class CreateLadderProvider extends ChangeNotifier {
               ((targetPrice - initialBuyPrice) / numberOfStepsAbove);
           print("here is the stepsize $stepSize");
           stepSize = (stepSize * 100).floorToDouble() / 100;
+          print("check for infinity value below");
+          print(initialBuyPrice);
+          print(stepSize);
+
+          if (stepSize <= 0) {
+            stepSize = 1;
+          }
           int numberOfStepsBelow = (initialBuyPrice / stepSize).floor();
           int buySellQty = (initialBuyQty / numberOfStepsAbove).ceil();
           double cashNeeded = buySellQty *
               numberOfStepsBelow *
               (initialBuyPrice / targetPriceMultiplier);
           double cashLeft = cashAllocated - initialBuyQty * initialBuyPrice;
+
           double actualCashAllocated =
               (initialBuyQty * initialBuyPrice) + cashNeeded;
           print("calculated all the values: "
