@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:dozen_diamond/AB_Ladder/constants/ladder_rest_api_service_dummy_data.dart';
 import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_request.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
@@ -225,10 +226,15 @@ class LadderRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         },
       );
+      print("below is historical data fetch response");
+      print(url);
+      print(payload);
+      print(response.body);
       if (httpStatusChecker(response)) {
         return StockHistoricalDataResponse()
             .fromJson(jsonDecode(response.body));
       } else {
+        print("in else part");
         if (kDebugMode || kIsWeb) {
           return LadderRestApiServiceDummyData()
               .loadLadderRestApiServiceDummyData(
@@ -237,7 +243,18 @@ class LadderRestApiService {
           throw HttpApiException(errorCode: 404);
         }
       }
-    } catch (e) {
+    } on HttpApiException catch (e) {
+      print("Couldn't find the post 😱");
+
+      if ((kDebugMode || kIsWeb) && e.errorCode != 404) {
+        return LadderRestApiServiceDummyData()
+            .loadLadderRestApiServiceDummyData(
+            stockName: stockData.symbolName!);
+      } else {
+        throw e;
+      }
+
+    }catch (e) {
       if (kDebugMode || kIsWeb) {
         return LadderRestApiServiceDummyData()
             .loadLadderRestApiServiceDummyData(
