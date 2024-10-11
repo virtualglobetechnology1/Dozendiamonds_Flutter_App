@@ -340,17 +340,11 @@ class _MainPageState extends State<MainPage>
     Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
       return Container(
           margin: const EdgeInsets.all(10),
-          child: Text("Positions",
-              style: TextStyle(
-                  color: value.defaultTheme ? Colors.black : Colors.white)));
-    })),
-    Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
-      return Container(
-          margin: const EdgeInsets.all(10),
           child: Text("Ladders",
               style: TextStyle(
                   color: value.defaultTheme ? Colors.black : Colors.white)));
     })),
+
     Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
       return Container(
           margin: const EdgeInsets.all(10),
@@ -358,6 +352,7 @@ class _MainPageState extends State<MainPage>
               style: TextStyle(
                   color: value.defaultTheme ? Colors.black : Colors.white)));
     })),
+
     Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
       return Container(
           margin: const EdgeInsets.all(10),
@@ -365,6 +360,15 @@ class _MainPageState extends State<MainPage>
               style: TextStyle(
                   color: value.defaultTheme ? Colors.black : Colors.white)));
     })),
+
+    Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+      return Container(
+          margin: const EdgeInsets.all(10),
+          child: Text("Positions",
+              style: TextStyle(
+                  color: value.defaultTheme ? Colors.black : Colors.white)));
+    })),
+
     Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
       return Container(
           margin: const EdgeInsets.all(10),
@@ -946,7 +950,7 @@ class _MainPageState extends State<MainPage>
 
   Widget setDownloadCsvDialog() {
     switch (_tabController.index) {
-      case 0:
+      case 3:
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
             return _tradeMainProvider?.isAbleToSendCsv.position ?? false
@@ -956,7 +960,7 @@ class _MainPageState extends State<MainPage>
                   );
           });
         }
-      case 1:
+      case 0:
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
             return _tradeMainProvider?.isAbleToSendCsv.ladder ?? false
@@ -966,7 +970,7 @@ class _MainPageState extends State<MainPage>
                   );
           });
         }
-      case 2:
+      case 1:
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
             return _tradeMainProvider?.isAbleToSendCsv.trade ?? false
@@ -974,7 +978,7 @@ class _MainPageState extends State<MainPage>
                 : SizedBox(height: 10);
           });
         }
-      case 3:
+      case 2:
         {
           return Consumer<ThemeProvider>(builder: (context, value, child) {
             return _tradeMainProvider?.isAbleToSendCsv.openOrder ?? false
@@ -1006,29 +1010,32 @@ class _MainPageState extends State<MainPage>
   }
 
   Widget tradeTabBarBtnWidget() {
+
     tabsButtonVisibility = [
-      () {
-        if (_positionProvider!.positions != null) {
-          _positionProvider?.defaultVisibilitySOfPositionBtns =
-              _positionProvider!.positions!.data!.length;
-        }
-      },
-      () {
-        _ladderProvider?.defaultVisibilitySOfLadderBtns = 0;
-      },
-      () {
-        if (_tradesProvider!.trades != null) {
-          _tradesProvider?.defaultVisibilitySOfTradesBtns =
+          () {
+            _ladderProvider?.defaultVisibilitySOfLadderBtns = 0;
+          },
+          () {
+            if (_tradesProvider!.trades != null) {
+              _tradesProvider?.defaultVisibilitySOfTradesBtns =
               _tradesProvider!.trades!.data!.length;
-        }
-      },
-      () {
-        if (_orderProvider!.orders != null) {
-          _orderProvider?.defaultVisibilitySOfOrderBtns =
+            }
+          },
+
+          () {
+            if (_orderProvider!.orders != null) {
+              _orderProvider?.defaultVisibilitySOfOrderBtns =
               _orderProvider!.orders!.data!.length;
-        }
-      }
-    ];
+            }
+          },
+          () {
+            if (_positionProvider!.positions != null) {
+              _positionProvider?.defaultVisibilitySOfPositionBtns =
+              _positionProvider!.positions!.data!.length;
+            }
+          },
+        ];
+
     return TabBar(
       isScrollable: true,
       indicatorPadding: EdgeInsets.zero,
@@ -1084,10 +1091,6 @@ class _MainPageState extends State<MainPage>
         physics: NeverScrollableScrollPhysics(),
         dragStartBehavior: DragStartBehavior.down,
         children: [
-          PositionsTab(
-              selectedTicker: selectedTickerSimulation != "Select ticker"
-                  ? selectedTickerSimulation
-                  : null),
           LadderTab(
               initiallyExpanded: tradeMainState.expandWidget,
               ladderlist: ladderlist1,
@@ -1104,6 +1107,13 @@ class _MainPageState extends State<MainPage>
               selectedTicker: selectedTickerSimulation != "Select ticker"
                   ? selectedTickerSimulation
                   : null),
+          PositionsTab(
+              selectedTicker: selectedTickerSimulation != "Select ticker"
+                  ? selectedTickerSimulation
+                  : null),
+
+
+
 
           const ActivityTab(),
 
@@ -1139,7 +1149,7 @@ class _MainPageState extends State<MainPage>
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             downloadCsv,
-                            if (_tabController.index == 1 &&
+                            if (_tabController.index == 0 &&
                                 state.singleLadderExist)
                               Consumer<ThemeProvider>(
                                   builder: (context, value, child) {
@@ -1193,7 +1203,7 @@ class _MainPageState extends State<MainPage>
                               children: [
                                 if (state.singleLadderExist)
                                   startStopTradingBtn(),
-                                if (_tabController.index == 2 &&
+                                if (_tabController.index == 1 &&
                                     state.singleLadderExist &&
                                     _tradesProvider!.trades != null &&
                                     _tradesProvider!.trades!.data!.isNotEmpty)
