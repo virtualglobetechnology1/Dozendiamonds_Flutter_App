@@ -4,10 +4,12 @@ class ApiConstant {
   static const domain = 'https://uatdd.virtualglobetechnology.com';
   static const api = '/api';
   static const version = '1';
-  static const baseUrl_v2 = "http://192.168.29.165:3000/api/v1/user/";
-  static const baseUrl = "http://192.168.29.165:3000/user/";
-  static const baseUrl1 = "http://192.168.29.165:3000/stocks/";
-  static const baseUrl2 = "http://192.168.29.165:3000/ladderRouter/user/";
+  static const baseUrl_v2 =
+      "https://uatdd.virtualglobetechnology.com/api/v1/user/";
+  static const baseUrl = "https://uatdd.virtualglobetechnology.com/user/";
+  static const baseUrl1 = "https://uatdd.virtualglobetechnology.com/stocks/";
+  static const baseUrl2 =
+      "https://uatdd.virtualglobetechnology.com/ladderRouter/user/";
   static const simpleBaseUrl = "$domain$api/v$version/";
   static const clientID = "DOZEN_DIAMONDS_CLIENT_ID";
   static const secretKey =
