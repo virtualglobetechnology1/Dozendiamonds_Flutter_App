@@ -59,7 +59,6 @@ class OptimalLadderCalculation {
   // Calculate optimal parameters function
   void calculateOptimalParameters() {
     while (true) {
-      print("in the loop");
       if (cashNeeded > cashLeft!) {
         numberOfStepsAboveValue--;
         calculations();
