@@ -648,6 +648,8 @@ class CreateLadderProvider extends ChangeNotifier {
         optimalLadderCalculation!.calculateLadderParameter();
     _ladderCreationScreen3[index].numberOfStepsAbove!.text =
         intToUnits(parsedNumberOfStepsAbove);
+    _ladderCreationScreen3[index].numberOfStepsAbove!.selection =
+        TextSelection(baseOffset: cursorOffset, extentOffset: cursorOffset);
     _ladderCreationScreen3[index].calculatedNumberOfStepsAbove =
         (listOfItems['numberOfStepsAbove']).toInt();
     _ladderCreationScreen3[index].numberOfStepsBelow =
