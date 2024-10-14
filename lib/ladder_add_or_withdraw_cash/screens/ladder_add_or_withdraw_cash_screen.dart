@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../create_ladder_easy/widgets/my_text_field.dart';
 import '../../global/constants/currency_constants.dart';
+import '../../global/services/num_formatting.dart';
 import '../stateManagement/ladder_add_or_withdraw_cash_provider.dart';
 
 class LadderAddOrWithdrawCashScreen extends StatelessWidget {
@@ -60,13 +61,13 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                     height: 5,
                   ),
                   Text(
-                    'Cash Already Allocated : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.cashAlreadyAllocated}',
+                    'Cash Already Allocated : ${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.cashAlreadyAllocated)}',
                   ),
                   const SizedBox(
                     height: 5,
                   ),
                   Text(
-                    'Step Size : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.stepSize}',
+                    'Step Size : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.stepSize.toStringAsFixed(2)}',
                   ),
                   const SizedBox(
                     height: 5,
@@ -78,7 +79,7 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                     height: 5,
                   ),
                   Text(
-                    'Current Price : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.currentPrice}',
+                    'Current Price : ${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.currentPrice)}',
                   ),
                   const SizedBox(
                     height: 5,
@@ -90,14 +91,14 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                     height: 5,
                   ),
                   Text(
-                    'Cash Needed : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.cashNeeded}',
+                    'Cash Needed : ${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.cashNeeded)}',
                   ),
 
                   const SizedBox(
                     height: 5,
                   ),
                   Text(
-                    'Extra Cash Generated : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.extraCashGenerated}',
+                    'Extra Cash Generated : ${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.extraCashGenerated)}',
                   ),
                   const SizedBox(
                     height: 15,
@@ -353,7 +354,7 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                    "${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.newCashNeeded.toStringAsFixed(2)}"
+                    "${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.newCashNeeded)}"
                     // "0.0",
 
                     ),
@@ -378,7 +379,7 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                    "${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.newExtraCashGeneratedPerTrade.toStringAsFixed(2)}"
+                    "${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.newExtraCashGeneratedPerTrade)}"
                     // "0.0",
 
                     ),
