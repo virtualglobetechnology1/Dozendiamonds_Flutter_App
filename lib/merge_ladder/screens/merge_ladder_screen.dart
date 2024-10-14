@@ -53,6 +53,14 @@ class MergeLadderScreen extends StatelessWidget {
                     height: 15,
                   ),
                   Text(
+                    'Selected Ladder',
+                    style: TextStyle(fontSize: 18),
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+
+                  Text(
                     'Target : ${currencyConstantsProvider.currency}${mergeLadderProvider.selectedLadderL1.ladTargetPrice}',
                   ),
                   const SizedBox(
@@ -131,7 +139,15 @@ class MergeLadderScreen extends StatelessWidget {
               color: Color(0xFF0099CC),
             ),
           ),
-          onPressed: () {},
+          onPressed: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  "Ladder Merged Successfully",
+                ),
+              ),
+            );
+          },
           child: const Text('Merge Ladders',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white)),

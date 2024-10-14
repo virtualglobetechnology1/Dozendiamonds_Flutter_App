@@ -472,6 +472,9 @@ class _LadderTabState extends State<LadderTab> {
                         ladderData.ladCurrentQuantity;
                     ladderAddOrWithdrawCashProvider.cashNeeded =
                         double.parse(ladderData.ladCashNeeded.toString());
+                    ladderAddOrWithdrawCashProvider.extraCashGenerated =
+                        double.parse(ladderData.ladExtraCashGenerated.toString());
+
 
                     ladderAddOrWithdrawCashProvider.isWithdraw = false;
 
@@ -524,6 +527,8 @@ class _LadderTabState extends State<LadderTab> {
                         ladderData.ladCurrentQuantity;
                     ladderAddOrWithdrawCashProvider.cashNeeded =
                         double.parse(ladderData.ladCashNeeded.toString());
+                    ladderAddOrWithdrawCashProvider.extraCashGenerated =
+                        double.parse(ladderData.ladExtraCashGenerated.toString());
 
                     ladderAddOrWithdrawCashProvider.isWithdraw = true;
 
@@ -1268,6 +1273,7 @@ class _LadderTabState extends State<LadderTab> {
     ladderAddOrWithdrawCashProvider =
         Provider.of<LadderAddOrWithdrawCashProvider>(context, listen: true);
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
+    mergeLadderProvider = Provider.of<MergeLadderProvider>(context, listen: true);
     return Consumer<ThemeProvider>(builder: (context, value, child) {
       return Consumer<LadderProvider>(builder: (_, state, __) {
         return state.isLoading
