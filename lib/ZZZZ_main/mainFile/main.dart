@@ -32,6 +32,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
 
 import '../../merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
+import '../services/push_notification.dart';
 
 ThemeManager themeManager = new ThemeManager();
 

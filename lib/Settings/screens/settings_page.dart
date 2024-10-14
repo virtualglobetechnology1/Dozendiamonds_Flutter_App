@@ -7,8 +7,9 @@ import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_p
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:provider/provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import 'package:dozen_diamond/global/widgets/my_text_field.dart';
+import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
 import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
@@ -382,7 +383,22 @@ class _SettingPageState extends State<SettingPage> {
                           height: 30,
                         ),
                         ladderOption(),
-                        displaySettings(multipleLadder),
+
+                        SizedBox(
+                          height: 10,
+                        ),
+
+                        Padding(
+                          padding: const EdgeInsets.only(left: 15.0, right: 15),
+                          child: Divider(),
+                        ),
+
+                        SizedBox(
+                          height: 10,
+                        ),
+
+                        contactCustomerSupportOption(context)
+                        // displaySettings(multipleLadder),
                       ],
                     ),
                   ),
@@ -396,6 +412,155 @@ class _SettingPageState extends State<SettingPage> {
               )
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget contactCustomerSupportOption(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(15.0),
+      child: InkWell(
+        onTap: () {
+          showDialog(
+            barrierDismissible: true,
+            context: context,
+            builder: (context) => contactCustomerSupportDialog(context),
+          );
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "Contact Customer Support",
+              style: TextStyle(fontSize: 17),
+            ),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 15,
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget contactCustomerSupportDialog(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: Container(
+        padding: const EdgeInsets.only(bottom: 5),
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: Color(
+              0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: Colors.white54,
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  margin: const EdgeInsets.symmetric(
+                    vertical: 20,
+                    horizontal: 10,
+                  ),
+                  child: const Text(
+                    "Contact Customer Support",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                MyTextField(
+                    isFilled: true,
+                    elevation: 0,
+                    isLabelEnabled: false,
+                    borderWidth: 1,
+                    fillColor: Colors.transparent,
+                    contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+                    borderRadius: 5,
+                    labelText: "Subject",
+                    maxLine: 1,
+                    borderColor: Colors.white,
+                    focusedBorderColor: Colors.white,
+                    onChanged: (value) {}),
+                SizedBox(
+                  height: 5,
+                ),
+                MyTextField(
+                    isFilled: true,
+                    elevation: 0,
+                    isLabelEnabled: false,
+                    borderWidth: 1,
+                    fillColor: Colors.transparent,
+                    contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+                    borderRadius: 5,
+                    labelText: "Message",
+                    maxLine: 5,
+                    borderColor: Colors.white,
+                    focusedBorderColor: Colors.white,
+                    onChanged: (value) {})
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 12.0, right: 12),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 5,
+                  ),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        Navigator.pop(context);
+                      },
+                      child: Text(
+                        'Cancel',
+                        style: TextStyle(fontSize: 16),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 20,
+                  ),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text("Mail sent successfully"),
+                          ),
+                        );
+                      },
+                      child: Text('Send', style: TextStyle(fontSize: 16)),
+                      style: ElevatedButton.styleFrom(
+                        side: BorderSide(color: Colors.blue),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 5,
+                  ),
+                ],
+              ),
+            )
+          ],
         ),
       ),
     );
