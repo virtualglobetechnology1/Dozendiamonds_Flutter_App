@@ -30,14 +30,19 @@ class OptimalLadderCalculation {
   void calculations() {
     initialBuyQuantityValue =
         (numberOfStepsAboveValue * buySellQuantityValue).floor();
+    stepSizeValue = double.parse(
+        ((targetValue - initialBuyPrice!) / numberOfStepsAboveValue)
+            .toStringAsFixed(2));
 
-    stepSizeValue = (targetValue - initialBuyPrice!) / numberOfStepsAboveValue;
+    print("stepSizevalue is $stepSizeValue");
     numberOfStepsBelow = (initialBuyPrice! / stepSizeValue).floor();
-
+    print("stepSizevalue nb steps is $numberOfStepsBelow");
     averagePurchasePrice = initialBuyPrice! / 2;
     print("initially $averagePurchasePrice and $initialBuyPrice");
     cashNeeded =
         numberOfStepsBelow * buySellQuantityValue * averagePurchasePrice;
+    print(
+        "stepSizevalue cashNeeded is $cashNeeded and $numberOfStepsBelow * $buySellQuantityValue * $averagePurchasePrice");
     print(
         "numbers: $numberOfStepsBelow and $buySellQuantityValue and $averagePurchasePrice");
     cashLeft =
