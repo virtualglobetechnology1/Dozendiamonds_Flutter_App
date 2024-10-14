@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
@@ -91,6 +92,13 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                   Text(
                     'Cash Needed : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.cashNeeded}',
                   ),
+
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Text(
+                    'Extra Cash Generated : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.extraCashGenerated}',
+                  ),
                   const SizedBox(
                     height: 15,
                   ),
@@ -138,6 +146,9 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                 borderWidth: 1,
                 fillColor: Colors.transparent,
                 contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+                textInputFormatters: <TextInputFormatter>[
+                  FilteringTextInputFormatter.digitsOnly
+                ],
                 // textInputFormatters: [
                 //   CurrencyInputFormatter(), // Apply the custom currency formatter
                 // ],
@@ -153,8 +164,8 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                   }
                 },
                 borderColor: Colors.white,
-                labelText: "Enter Price",
-                hintText: "Enter Price",
+                labelText: "Enter Cash",
+                hintText: "Enter Cash",
                 maxLength: 9,
                 counterText: "",
                 // isLabelEnabled: false,
@@ -278,7 +289,15 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
               color: Color(0xFF0099CC),
             ),
           ),
-          onPressed: () {},
+          onPressed: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  "Change Accepted Successfully",
+                ),
+              ),
+            );
+          },
           child: const Text('Accept Changes',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white)),
@@ -387,6 +406,31 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                         // "-",
 
                         ),
+              ),
+            ),
+          ],
+        ),
+
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "New Step Size",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child:
+                Text(ladderAddOrWithdrawCashProvider.newStepSize.toStringAsFixed(2)
+                  // "-",
+
+                ),
               ),
             ),
           ],

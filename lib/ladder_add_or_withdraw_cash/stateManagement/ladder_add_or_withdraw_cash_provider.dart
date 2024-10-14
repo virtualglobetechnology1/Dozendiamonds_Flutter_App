@@ -15,6 +15,7 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
   double currentPrice = 0; //4437.44;
   int currentStockOwn = 0; //156;
   double cashNeeded = 0.0; //319321.10;
+  double extraCashGenerated = 0.0;
 
   TextEditingController addOrWithdrawCashTextController =
       TextEditingController(text: "");
@@ -82,6 +83,15 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  double _newStepSize = 0.0;
+
+  double get newStepSize => _newStepSize;
+
+  set newStepSize(double value) {
+    _newStepSize = value;
+    notifyListeners();
+  }
+
   void resetValues(BuildContext context) {
     availableCashInAccount = 1000000;
     target = 0.0; //8630.30;
@@ -91,6 +101,7 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     currentPrice = 0; //4437.44;
     currentStockOwn = 0; //156;
     cashNeeded = 0.0; //319321.10;
+    extraCashGenerated = 0.0;
 
     isWithdraw = false;
     adderAddOrWithdrawCashError = "";
@@ -99,6 +110,7 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     newCashNeeded = 0.0;
     newExtraCashGeneratedPerTrade = 0.0;
     newOrderSize = 0;
+    newStepSize = 0.0;
   }
 
   Future<void> addAndWithdrawLadderCash(BuildContext context) async {
@@ -129,6 +141,7 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       newCashNeeded = values['new_cash_needed'];
       newExtraCashGeneratedPerTrade = values['extra_cash_generated_per_trade'];
       newOrderSize = values['order_size'];
+      newStepSize = values['new_step_size'];
     }
   }
 
@@ -225,6 +238,7 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       'cash_to_be_returned': cash_to_be_returned,
       'extra_cash_generated_per_trade': extra_cash_generated_per_trade,
       'new_cash_needed': new_cash_needed,
+      'new_step_size': step_size,
     };
   }
 
