@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -21,6 +22,7 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     currencyConstantsProvider =
         Provider.of<CurrencyConstants>(context, listen: true);
+    double screenWidth = screenWidthRecognizer(context);
     return WillPopScope(
       onWillPop: () async {
         navigationProvider.selectedIndex =
@@ -32,83 +34,87 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
           body: SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, right: 8),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+              child: Center(
+                child: Container(
+                  width: screenWidth,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        (ladderAddOrWithdrawCashProvider.isWithdraw)
-                            ? "Extra cash to withdraw from ladder"
-                            : 'Add Cash to Ladder',
-                        style: TextStyle(fontSize: 20),
+                      const SizedBox(
+                        height: 10,
                       ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            (ladderAddOrWithdrawCashProvider.isWithdraw)
+                                ? "Extra cash to withdraw from ladder"
+                                : 'Add Cash to Ladder',
+                            style: TextStyle(fontSize: 20),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 15,
+                      ),
+                      Text(
+                        'Target : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.target}',
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        'Cash Already Allocated : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.cashAlreadyAllocated}',
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        'Step Size : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.stepSize}',
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        'Order Size : ${ladderAddOrWithdrawCashProvider.orderSize}',
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        'Current Price : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.currentPrice}',
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        'Current Stock Owned : ${ladderAddOrWithdrawCashProvider.currentStockOwn}',
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        'Cash Needed : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.cashNeeded}',
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        'Extra Cash Generated : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.extraCashGenerated}',
+                      ),
+                      const SizedBox(
+                        height: 15,
+                      ),
+                      buildLadderAddOrWithdrawCashFiled(context),
+                      SizedBox(
+                        height: 30,
+                      ),
+                      buildCheckBoxAndSaveLadderButton(context),
+                      buildBottomLabelSection(context),
                     ],
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
-                  Text(
-                    'Target : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.target}',
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'Cash Already Allocated : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.cashAlreadyAllocated}',
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'Step Size : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.stepSize}',
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'Order Size : ${ladderAddOrWithdrawCashProvider.orderSize}',
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'Current Price : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.currentPrice}',
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'Current Stock Owned : ${ladderAddOrWithdrawCashProvider.currentStockOwn}',
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'Cash Needed : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.cashNeeded}',
-                  ),
-
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'Extra Cash Generated : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.extraCashGenerated}',
-                  ),
-                  const SizedBox(
-                    height: 15,
-                  ),
-                  buildLadderAddOrWithdrawCashFiled(context),
-                  SizedBox(
-                    height: 30,
-                  ),
-                  buildCheckBoxAndSaveLadderButton(context),
-                  buildBottomLabelSection(context),
-                ],
+                ),
               ),
             ),
           ),
@@ -410,7 +416,6 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
             ),
           ],
         ),
-
         const SizedBox(
           height: 10,
         ),
@@ -426,11 +431,11 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
               flex: 1,
               child: Align(
                 alignment: Alignment.centerRight,
-                child:
-                Text(ladderAddOrWithdrawCashProvider.newStepSize.toStringAsFixed(2)
-                  // "-",
+                child: Text(ladderAddOrWithdrawCashProvider.newStepSize
+                        .toStringAsFixed(2)
+                    // "-",
 
-                ),
+                    ),
               ),
             ),
           ],
