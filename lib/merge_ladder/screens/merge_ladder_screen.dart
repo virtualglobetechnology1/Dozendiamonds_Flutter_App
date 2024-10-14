@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../global/services/num_formatting.dart';
 import '../model/ladder_list_model.dart';
 import '../stateManagement/dart/merge_ladder_provider.dart';
 
@@ -61,19 +62,19 @@ class MergeLadderScreen extends StatelessWidget {
                   ),
 
                   Text(
-                    'Target : ${currencyConstantsProvider.currency}${mergeLadderProvider.selectedLadderL1.ladTargetPrice}',
+                    'Target : ${amountToInrFormat(context, double.parse(mergeLadderProvider.selectedLadderL1.ladTargetPrice ?? "0.0"))}',
                   ),
                   const SizedBox(
                     height: 5,
                   ),
                   Text(
-                    'Cash Already Allocated : ${currencyConstantsProvider.currency}${mergeLadderProvider.selectedLadderL1.ladCashAllocated}',
+                    'Cash Already Allocated : ${amountToInrFormat(context, double.parse(mergeLadderProvider.selectedLadderL1.ladCashAllocated))}',
                   ),
                   const SizedBox(
                     height: 5,
                   ),
                   Text(
-                    'Step Size : ${currencyConstantsProvider.currency}${(double.parse(mergeLadderProvider.selectedLadderL1.ladTargetPrice) - double.parse(mergeLadderProvider.selectedLadderL1.ladInitialBuyPrice)) / mergeLadderProvider.selectedLadderL1.ladNumOfStepsAbove}',
+                    'Step Size : ${amountToInrFormat(context, (double.parse(mergeLadderProvider.selectedLadderL1.ladTargetPrice) - double.parse(mergeLadderProvider.selectedLadderL1.ladInitialBuyPrice)) / mergeLadderProvider.selectedLadderL1.ladNumOfStepsAbove)}',
                   ),
                   const SizedBox(
                     height: 5,
@@ -85,7 +86,7 @@ class MergeLadderScreen extends StatelessWidget {
                     height: 5,
                   ),
                   Text(
-                    'Current Price : ${currencyConstantsProvider.currency}${mergeLadderProvider.currentPrice}',
+                    'Current Price : ${amountToInrFormat(context, mergeLadderProvider.currentPrice)}',
                   ),
                   const SizedBox(
                     height: 5,
@@ -97,7 +98,7 @@ class MergeLadderScreen extends StatelessWidget {
                     height: 5,
                   ),
                   Text(
-                    'Cash Needed : ${currencyConstantsProvider.currency}${mergeLadderProvider.selectedLadderL1.ladCashNeeded}',
+                    'Cash Needed : ${amountToInrFormat(context, double.parse(mergeLadderProvider.selectedLadderL1.ladCashNeeded))}',
                   ),
                   const SizedBox(
                     height: 25,
@@ -330,7 +331,7 @@ class MergeLadderScreen extends StatelessWidget {
               border: Border.all(color: Colors.white, width: 0.5),
             ),
             child: Text(
-              ladderData.ladInitialBuyPrice,
+              amountToInrFormat(context, double.parse(ladderData.ladInitialBuyPrice)) ?? "0.0",
               textAlign: TextAlign.center,
             ),
           ),
@@ -360,7 +361,7 @@ class MergeLadderScreen extends StatelessWidget {
               border: Border.all(color: Colors.white, width: 0.5),
             ),
             child: Text(
-              ladderData.ladCashNeeded,
+              amountToInrFormat(context, double.parse(ladderData.ladCashNeeded)) ?? "0.0",
               textAlign: TextAlign.center,
             ),
           ),
@@ -436,7 +437,7 @@ class MergeLadderScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                    "${currencyConstantsProvider.currency}${mergeLadderProvider.targetPrice3.toStringAsFixed(2)}"
+                    "${amountToInrFormat(context, mergeLadderProvider.targetPrice3)}"
                     // "0.0",
 
                     ),
@@ -460,7 +461,7 @@ class MergeLadderScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                    "${currencyConstantsProvider.currency}${mergeLadderProvider.initialBuyPrice3.toStringAsFixed(2)}"
+                    "${amountToInrFormat(context, mergeLadderProvider.initialBuyPrice3)}"
                     // "0.0",
 
                     ),
@@ -485,7 +486,7 @@ class MergeLadderScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                    "${currencyConstantsProvider.currency}${mergeLadderProvider.initialQuantity3.toStringAsFixed(2)}"
+                    "${mergeLadderProvider.initialQuantity3}"
                     // "0.0",
 
                     ),
@@ -509,7 +510,7 @@ class MergeLadderScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                    "${currencyConstantsProvider.currency}${mergeLadderProvider.cashNeeded3.toString()}"
+                    "${amountToInrFormat(context, mergeLadderProvider.cashNeeded3)}"
                     // "-",
 
                     ),

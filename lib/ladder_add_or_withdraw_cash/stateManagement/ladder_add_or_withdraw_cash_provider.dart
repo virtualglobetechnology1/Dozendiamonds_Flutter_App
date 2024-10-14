@@ -128,9 +128,18 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       double old_step_size = stepSize;
       double current_price = currentPrice;
 
+      print("T: $T");
+      print("quantities_hold: ${quantities_hold}");
+      print("old_step_size: ${old_step_size}");
+      print("current_price: ${current_price}");
+
       double old_number_of_steps = (T - current_price) / old_step_size;
 
+      print("old_number_of_steps: ${old_number_of_steps}");
+
       double old_cash_needed = cashNeeded;
+
+      print("old_cash_needed: ${old_cash_needed}");
 
       Map<String, dynamic> values = await calculateNewValues(Ca, T,
           quantities_hold, old_number_of_steps, old_cash_needed, current_price);
@@ -298,21 +307,42 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       double T = target; //target price
       double S = stepSize;
 
+      print("p: ${p}");
+      print("Q: ${Q}");
+      print("T: ${T}");
+      print("S: ${S}");
+
+      print("r = Q / (T - p)");
+
       double r = Q / (T - p);
+
+      print("r: ${r}");
 
       //   a ->Current account value = ((p2 r)/2 + Qp)
 
       double a = (((p * p) * r) / 2 + Q * p);
 
+      print("a = (((p * p) * r) / 2 + Q * p)");
+
+      print("a: ${a}");
+
       // b -> Cash Needed to buy least number of shares for selling  = (T2)/2S
 
       double b = (T * 2) / 2 * S;
+
+      print("b = (T * 2) / 2 * S");
+
+      print("b: ${b}");
       // 1 unit at every step till target price
       //
       //
       // Maximum cash user can withdraw = a - b
 
       double maximumCashUserCanWithdraw = a - b;
+
+      print("maximumCashUserCanWithdraw = a - b");
+
+      print("maximumCashUserCanWithdraw: ${maximumCashUserCanWithdraw}");
 
       print(a);
       print(b);
@@ -321,7 +351,7 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       if (double.parse(addOrWithdrawCashTextController.text) >
           maximumCashUserCanWithdraw.abs()) {
         adderAddOrWithdrawCashError =
-            "Please add value less then ${maximumCashUserCanWithdraw.abs()}";
+            "Please add value less then ${maximumCashUserCanWithdraw.toStringAsFixed(2)}";
       } else {
         adderAddOrWithdrawCashError = "";
       }
