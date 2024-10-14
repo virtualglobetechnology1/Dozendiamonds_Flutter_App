@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -20,7 +21,7 @@ class MergeLadderScreen extends StatelessWidget {
         Provider.of<CurrencyConstants>(context, listen: true);
     mergeLadderProvider =
         Provider.of<MergeLadderProvider>(context, listen: true);
-
+    double screenWidth = screenWidthRecognizer(context);
     return WillPopScope(
       onWillPop: () async {
         navigationProvider.selectedIndex =
@@ -33,89 +34,93 @@ class MergeLadderScreen extends StatelessWidget {
           body: SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.only(left: 8.0, right: 8),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+              child: Center(
+                child: Container(
+                  width: screenWidth,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Merge Ladders',
-                        style: TextStyle(fontSize: 20),
+                      const SizedBox(
+                        height: 10,
                       ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            'Merge Ladders',
+                            style: TextStyle(fontSize: 20),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 15,
+                      ),
+                      Text(
+                        'Selected Ladder',
+                        style: TextStyle(fontSize: 18),
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Text(
+                        'Target : ${currencyConstantsProvider.currency}${mergeLadderProvider.selectedLadderL1.ladTargetPrice}',
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        'Cash Already Allocated : ${currencyConstantsProvider.currency}${mergeLadderProvider.selectedLadderL1.ladCashAllocated}',
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        'Step Size : ${currencyConstantsProvider.currency}${(double.parse(mergeLadderProvider.selectedLadderL1.ladTargetPrice) - double.parse(mergeLadderProvider.selectedLadderL1.ladInitialBuyPrice)) / mergeLadderProvider.selectedLadderL1.ladNumOfStepsAbove}',
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        'Order Size : ${mergeLadderProvider.selectedLadderL1.ladDefaultBuySellQuantity}',
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        'Current Price : ${currencyConstantsProvider.currency}${mergeLadderProvider.currentPrice}',
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        'Current Stock Owned : ${mergeLadderProvider.selectedLadderL1.ladCurrentQuantity}',
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        'Cash Needed : ${currencyConstantsProvider.currency}${mergeLadderProvider.selectedLadderL1.ladCashNeeded}',
+                      ),
+                      const SizedBox(
+                        height: 25,
+                      ),
+                      buildLadderTable(context),
+                      (mergeLadderProvider.selectedLadderId != "")
+                          ? SizedBox(
+                              height: 30,
+                            )
+                          : Container(),
+                      (mergeLadderProvider.selectedLadderId.toString() != "")
+                          ? buildAcceptChangeButton(context)
+                          : Container(),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      buildBottomLabelSection(context),
                     ],
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
-                  Text(
-                    'Selected Ladder',
-                    style: TextStyle(fontSize: 18),
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-
-                  Text(
-                    'Target : ${currencyConstantsProvider.currency}${mergeLadderProvider.selectedLadderL1.ladTargetPrice}',
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'Cash Already Allocated : ${currencyConstantsProvider.currency}${mergeLadderProvider.selectedLadderL1.ladCashAllocated}',
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'Step Size : ${currencyConstantsProvider.currency}${(double.parse(mergeLadderProvider.selectedLadderL1.ladTargetPrice) - double.parse(mergeLadderProvider.selectedLadderL1.ladInitialBuyPrice)) / mergeLadderProvider.selectedLadderL1.ladNumOfStepsAbove}',
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'Order Size : ${mergeLadderProvider.selectedLadderL1.ladDefaultBuySellQuantity}',
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'Current Price : ${currencyConstantsProvider.currency}${mergeLadderProvider.currentPrice}',
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'Current Stock Owned : ${mergeLadderProvider.selectedLadderL1.ladCurrentQuantity}',
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    'Cash Needed : ${currencyConstantsProvider.currency}${mergeLadderProvider.selectedLadderL1.ladCashNeeded}',
-                  ),
-                  const SizedBox(
-                    height: 25,
-                  ),
-                  buildLadderTable(context),
-                  (mergeLadderProvider.selectedLadderId != "")
-                      ? SizedBox(
-                          height: 30,
-                        )
-                      : Container(),
-                  (mergeLadderProvider.selectedLadderId.toString() != "")
-                      ? buildAcceptChangeButton(context)
-                      : Container(),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  buildBottomLabelSection(context),
-                ],
+                ),
               ),
             ),
           ),
