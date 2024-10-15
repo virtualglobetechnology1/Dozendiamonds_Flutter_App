@@ -75,6 +75,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -83,9 +84,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Target Price: ${activity.actMessageSubtitle?.targetPrice} \nInitial Purchase Price: ${activity.actMessageSubtitle?.initialPurchasePrice} \nMinimum Purchase Price: ${activity.actMessageSubtitle?.minimumPrice} \nStep Size: ${activity.actMessageSubtitle?.stepSize}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.yellow[200],
                         ),
                       ),
                     ),
@@ -93,9 +95,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Created at: $formattedDateTime".trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -125,6 +128,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -132,9 +136,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Deleted At: ${formattedDateTime?.trim()}".trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -166,6 +171,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -174,9 +180,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Target Price: ${activity.actMessageSubtitle?.targetPrice}\nMinimum Purchase Price: ${activity.actMessageSubtitle?.minimumPrice}\nStep Size: ${activity.actMessageSubtitle?.stepSize}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -185,9 +192,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Ladder activated at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -217,6 +225,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -225,9 +234,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Target Price: ${activity.actMessageSubtitle?.targetPrice} \nMinimum Purchase Price: ${activity.actMessageSubtitle?.minimumPrice} \nStep Size: ${activity.actMessageSubtitle?.stepSize}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -236,9 +246,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Ladder inactivated at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -268,6 +279,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -276,9 +288,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "${activity.actMessageTitle}\nTrade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice} \nBuy Quantity: ${activity.actMessageSubtitle?.buyQuantity}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -287,9 +300,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Trading Started At: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -319,6 +333,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -327,9 +342,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "${activity.actMessageTitle}\nClosing Price: ${activity.actMessageSubtitle?.currentPrice} \nTotal Quantity: ${activity.actMessageSubtitle?.totalQuantity}\nTotal Return: ${activity.actMessageSubtitle?.totalReturn}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -337,9 +353,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Ladder Closed At: ${formattedDateTime!.trim()}".trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -369,6 +386,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -377,9 +395,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Orders closed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -407,6 +426,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -420,17 +440,19 @@ class _ActivityTabState extends State<ActivityTab> {
                               ? Text(
                                   "Simulated Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
                                       .trim(),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.normal,
+                                      color: Colors.yellow[200]
                                   ),
                                 )
                               : Text(
                                   "Current Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
                                       .trim(),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.normal,
+                                      color: Colors.yellow[200]
                                   ),
                                 ),
                     ),
@@ -439,9 +461,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Open order placed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -471,6 +494,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -479,9 +503,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Trade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice}\nBuy Quantity: ${activity.actMessageSubtitle?.buyQuantity}\nTicket# : ${activity.actMessageSubtitle?.ticketNumber}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -490,9 +515,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Buy order executed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -522,6 +548,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -530,9 +557,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Buy order closed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -562,6 +590,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -570,9 +599,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Sell order closed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -602,6 +632,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -610,9 +641,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Open order placed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -642,6 +674,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -650,9 +683,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Sell order placed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -680,6 +714,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -688,9 +723,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Quantity sold: ${activity.actMessageSubtitle!.totalQuantity} units"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -699,9 +735,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Sell execution price: ${activity.actMessageSubtitle!.currentPrice}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -710,9 +747,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Ticket# : ${activity.actMessageSubtitle!.ticketNumber}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -721,9 +759,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Sell order executed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -749,6 +788,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -757,9 +797,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Trade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice}\nSell Qty: ${activity.actMessageSubtitle?.sellQuantity}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -768,14 +809,16 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: RichText(
                         text: TextSpan(
                           text: "Profit: ".trim(),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
+                            color: Colors.yellow[200]
                           ),
                           children: [
                             TextSpan(
                               text: "+${activity.actMessageSubtitle?.profit}",
-                              style: const TextStyle(
+                              style: TextStyle(
+                                color: Colors.yellow[200]
                                   // Customize profit style here if needed
                                   ),
                             ),
@@ -791,6 +834,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -799,9 +843,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Sell order executed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -827,6 +872,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -835,9 +881,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Trade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice}\nSell Qty: ${activity.actMessageSubtitle?.buyQuantity}\nTicket#: ${activity.actMessageSubtitle?.ticketNumber}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -846,9 +893,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Buy trade closed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                            color: Colors.indigo[200]
                         ),
                       ),
                     ),
@@ -874,6 +922,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.green
                         ),
                       ),
                     ),
@@ -882,9 +931,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Sell Entry Generated: ${activity.actMessageSubtitle?.newSellEntry}\nSell Qty: ${activity.actMessageSubtitle?.newSellQty}\n"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                          color: Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -893,9 +943,10 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Text(
                         "Buy Entry Generated: ${activity.actMessageSubtitle?.newBuyEntry}\nBuy Qty: ${activity.actMessageSubtitle?.newBuyQty}\n"
                             .trim(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
+                           color: Colors.indigo[200]
                         ),
                       ),
                     ),

@@ -186,9 +186,10 @@ class _PositionsTabState extends State<PositionsTab> {
                         ),
                         Text(
                           "Quantity: ${position.postnTotalQuantity} Units",
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 16,
-                            color: Colors.white,
+                            // color: Colors.awhite,
+                            color: Colors.yellow[200],
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -203,14 +204,14 @@ class _PositionsTabState extends State<PositionsTab> {
                                     " ${amountToInrFormat(context, position.postnRealizedProfit)}",
                                 style: TextStyle(
                                   fontSize: 16,
-                                  color: Colors.white,
+                                  color: Colors.green,
                                   fontWeight: FontWeight.normal,
                                 ),
                               ),
                             ],
                             style: TextStyle(
                               fontSize: 16,
-                              color: Colors.white,
+                              color: Colors.green,
                               fontWeight: FontWeight.normal,
                             ),
                           ),
@@ -219,7 +220,8 @@ class _PositionsTabState extends State<PositionsTab> {
                           "Avg. purch. price: ${amountToInrFormat(context, position.postnAveragePurchasePrice)}",
                           style: TextStyle(
                             fontSize: 16,
-                            color: Colors.white,
+                            // color: Colors.white,
+                            color: Colors.yellow[200],
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -227,7 +229,8 @@ class _PositionsTabState extends State<PositionsTab> {
                           "Cash spent: ${amountToInrFormat(context, -position.postnUnsoldStockCashGain)}",
                           style: TextStyle(
                             fontSize: 16,
-                            color: Colors.white,
+                            // color: Colors.white,
+                            color: Colors.yellow[200],
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -235,7 +238,8 @@ class _PositionsTabState extends State<PositionsTab> {
                           "Cash allocated: ${amountToInrFormat(context, position.postnCashAllocated)}",
                           style: TextStyle(
                             fontSize: 16,
-                            color: Colors.white,
+                            // color: Colors.white,
+                            color: Colors.yellow[200],
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -243,7 +247,8 @@ class _PositionsTabState extends State<PositionsTab> {
                           "Extra cash generated: ${amountToInrFormat(context, position.postnExtraCashGenerated)}",
                           style: TextStyle(
                             fontSize: 16,
-                            color: Colors.white,
+                            // color: Colors.white,
+                            color: Colors.indigo[200],
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -268,6 +273,7 @@ class _PositionsTabState extends State<PositionsTab> {
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.normal,
+                                    color: Colors.green,
                                   ),
                                   textAlign: TextAlign.end,
                                 )
@@ -276,6 +282,7 @@ class _PositionsTabState extends State<PositionsTab> {
                                   style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.normal,
+                                    color: Colors.green,
                                   ),
                                   textAlign: TextAlign.end,
                                 ),
