@@ -755,18 +755,15 @@ class _CreateLadder3State extends State<CreateLadder3> {
                   backButton: true,
                   widthOfWidget:
                       screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
-                  )
-
+                  ),
               Column(
                 children: [
                   SizedBox(
                     height: AppBar().preferredSize.height * 1.2,
                   ),
-
                   SizedBox(
                     height: 10,
                   ),
-
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
@@ -782,12 +779,10 @@ class _CreateLadder3State extends State<CreateLadder3> {
                             "2",
                             style: TextStyle(
                                 color: Colors.black,
-                                fontWeight: FontWeight.bold
-                            ),
+                                fontWeight: FontWeight.bold),
                           ),
                         ),
                       ),
-
                       SizedBox(
                         width: 10,
                       ),

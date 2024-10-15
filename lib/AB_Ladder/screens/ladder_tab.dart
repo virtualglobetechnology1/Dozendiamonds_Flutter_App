@@ -3,6 +3,7 @@ import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
 import 'package:dozen_diamond/merge_ladder/model/ladder_list_model.dart'
     as merge_ladder;
@@ -383,12 +384,13 @@ class _LadderTabState extends State<LadderTab> {
 
   Widget buildModifyOptions(
       BuildContext context, Ladder ladderData, LadderListModel stockLadder) {
+    double screenWidth = screenWidthRecognizer(context);
     modifyBtnClick = false;
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Container(
         padding: const EdgeInsets.only(bottom: 5),
-        width: double.infinity,
+        width: screenWidth,
         decoration: BoxDecoration(
           color: Color(
               0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
@@ -403,7 +405,6 @@ class _LadderTabState extends State<LadderTab> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-
                 InkWell(
                   onTap: () {
                     Navigator.pop(context);
@@ -429,7 +430,6 @@ class _LadderTabState extends State<LadderTab> {
                     ),
                   ),
                 ),
-
                 SizedBox(
                   width: 12,
                 )
@@ -491,8 +491,8 @@ class _LadderTabState extends State<LadderTab> {
                     ladderAddOrWithdrawCashProvider.cashNeeded =
                         double.parse(ladderData.ladCashNeeded.toString());
                     ladderAddOrWithdrawCashProvider.extraCashGenerated =
-                        double.parse(ladderData.ladExtraCashGenerated.toString());
-
+                        double.parse(
+                            ladderData.ladExtraCashGenerated.toString());
 
                     ladderAddOrWithdrawCashProvider.isWithdraw = false;
 
@@ -546,7 +546,8 @@ class _LadderTabState extends State<LadderTab> {
                     ladderAddOrWithdrawCashProvider.cashNeeded =
                         double.parse(ladderData.ladCashNeeded.toString());
                     ladderAddOrWithdrawCashProvider.extraCashGenerated =
-                        double.parse(ladderData.ladExtraCashGenerated.toString());
+                        double.parse(
+                            ladderData.ladExtraCashGenerated.toString());
 
                     ladderAddOrWithdrawCashProvider.isWithdraw = true;
 
@@ -679,7 +680,6 @@ class _LadderTabState extends State<LadderTab> {
                   onTap: () async {},
                 ),
               ),
-
               TextButton(
                 onPressed: () async {
                   Navigator.pop(context);
@@ -687,7 +687,9 @@ class _LadderTabState extends State<LadderTab> {
                   showDialog(
                     context: context,
                     builder: (context) {
-                      return deleteLadderAlertDialog("You sure you want to delete this ladder?", ladderData);
+                      return deleteLadderAlertDialog(
+                          "You sure you want to delete this ladder?",
+                          ladderData);
                     },
                   );
                 },
@@ -1310,7 +1312,8 @@ class _LadderTabState extends State<LadderTab> {
     ladderAddOrWithdrawCashProvider =
         Provider.of<LadderAddOrWithdrawCashProvider>(context, listen: true);
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
-    mergeLadderProvider = Provider.of<MergeLadderProvider>(context, listen: true);
+    mergeLadderProvider =
+        Provider.of<MergeLadderProvider>(context, listen: true);
     return Consumer<ThemeProvider>(builder: (context, value, child) {
       return Consumer<LadderProvider>(builder: (_, state, __) {
         return state.isLoading
@@ -1418,7 +1421,7 @@ class _LadderTabState extends State<LadderTab> {
         );
       }
       String? res =
-      await LadderRestApiService().deleteLadder(DeleteLadderRequest(
+          await LadderRestApiService().deleteLadder(DeleteLadderRequest(
         ladId: ladderData.ladId,
       ));
       Fluttertoast.showToast(msg: res);
