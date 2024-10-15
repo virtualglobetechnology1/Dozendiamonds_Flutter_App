@@ -40,7 +40,8 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl2$userId/ladder");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/delete");
+      // var url = Uri.parse("$baseUrl2$userId/ladder");
       var payload = json.encode(deleteLadderRequest.toJson());
       var response = await http.delete(url, body: payload, headers: {
         "Content-Type": "application/json",
