@@ -20,6 +20,8 @@ import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.da
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../global/widgets/custom_container.dart';
+
 class CreateLadder4 extends StatefulWidget {
   const CreateLadder4({super.key});
 
@@ -1081,6 +1083,45 @@ class _CreateLadder4State extends State<CreateLadder4> {
             ),
             CustomHomeAppBarWithProvider(
                 backButton: false, leadingAction: _triggerDrawer),
+
+            Column(
+              children: [
+                SizedBox(
+                  height: AppBar().preferredSize.height * 1.2,
+                ),
+
+                SizedBox(
+                  height: 10,
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    CustomContainer(
+                      borderColor: Colors.white,
+                      borderWidth: 1,
+                      borderRadius: 50,
+                      backgroundColor: Colors.white,
+                      height: 30,
+                      width: 30,
+                      child: Center(
+                        child: Text(
+                          "3",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    SizedBox(
+                      width: 10,
+                    ),
+                  ],
+                ),
+              ],
+            )
           ],
         ),
       ),

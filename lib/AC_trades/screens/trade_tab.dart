@@ -386,7 +386,8 @@ class _TradesTabState extends State<TradesTab> {
                           child: Text(
                             "Long@ ${amountToInrFormat(context, tradeData.tradeExecutionPrice)}",
                             style: const TextStyle(
-                              color: Colors.white,
+                              // color: Colors.white,
+                              color: Colors.green,
                               fontWeight: FontWeight.normal,
                               fontSize: 16,
                             ),
@@ -400,7 +401,8 @@ class _TradesTabState extends State<TradesTab> {
                           child: Text(
                             "Buy cost: ${amountToInrFormat(context, tradeData.tradeExecutionPrice * (tradeData.tradeTotalUnits ?? 0.0))}",
                             style: const TextStyle(
-                              color: Colors.white,
+                              // color: Colors.white,
+                              color: Colors.green,
                               fontWeight: FontWeight.normal,
                               fontSize: 16,
                             ),
@@ -412,8 +414,9 @@ class _TradesTabState extends State<TradesTab> {
                           ),
                           child: Text(
                             "Profit from trade: ${amountToInrFormat(context, tradeData.tradeRealizedProfit)}",
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              // color: Colors.white,
+                              color: Colors.yellow[200],
                               fontWeight: FontWeight.normal,
                               fontSize: 16,
                             ),
@@ -426,7 +429,8 @@ class _TradesTabState extends State<TradesTab> {
                           child: Text(
                             "Extra cash generated: ${amountToInrFormat(context, tradeData.tradeExtraCashGenerated)}",
                             style: const TextStyle(
-                              color: Colors.white,
+                              // color: Colors.white,
+                              color: Colors.green,
                               fontWeight: FontWeight.normal,
                               fontSize: 16,
                             ),
@@ -441,6 +445,7 @@ class _TradesTabState extends State<TradesTab> {
                             'Ticket# : N/A',
                             style: TextStyle(
                               fontSize: 16,
+                                color: Colors.indigo[200]
                             ),
                             softWrap: true,
                           ),
@@ -502,7 +507,10 @@ class _TradesTabState extends State<TradesTab> {
                                       children: [
                                         TextSpan(
                                           text: "\nTrade return",
-                                          style: TextStyle(color: Colors.white),
+                                          style: TextStyle(
+                                              // color: Colors.white
+                                              color: Colors.yellow[200]
+                                          ),
                                         )
                                       ]),
                                 ),
@@ -524,6 +532,7 @@ class _TradesTabState extends State<TradesTab> {
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.normal,
+                                        color: Colors.green,
                                       ),
                                       textAlign: TextAlign.end,
                                     )
@@ -532,6 +541,7 @@ class _TradesTabState extends State<TradesTab> {
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.normal,
+                                        color: Colors.green,
                                       ),
                                       textAlign: TextAlign.end,
                                     )),

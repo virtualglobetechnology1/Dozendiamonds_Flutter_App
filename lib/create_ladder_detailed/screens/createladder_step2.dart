@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../global/widgets/custom_container.dart';
 
 class CreateLadder2 extends StatefulWidget {
   const CreateLadder2({super.key});
@@ -486,6 +487,45 @@ class _CreateLadder2State extends State<CreateLadder2> {
                   widthOfWidget:
                       screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
                   )
+
+              Column(
+                children: [
+                  SizedBox(
+                    height: AppBar().preferredSize.height * 1.2,
+                  ),
+
+                  SizedBox(
+                    height: 10,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      CustomContainer(
+                        borderColor: Colors.white,
+                        borderWidth: 1,
+                        borderRadius: 50,
+                        backgroundColor: Colors.white,
+                        height: 30,
+                        width: 30,
+                        child: Center(
+                          child: Text(
+                            "1",
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold
+                            ),
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(
+                        width: 10,
+                      ),
+                    ],
+                  ),
+                ],
+              )
             ],
           ),
         ));
