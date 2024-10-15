@@ -206,7 +206,8 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Maximum cash you can add is ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.availableCashInAccount}",
+                          "Your account balance is ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.availableCashInAccount}",
+                          // "Maximum cash you can add is ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.availableCashInAccount}",
                         ),
                         Text(
                           "Minimum cash you can add is ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.minimumCashUserCanAdd(context).toStringAsFixed(2)}",

@@ -15,6 +15,7 @@ import 'package:provider/provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
 import '../../global/functions/helper.dart';
 import '../../ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
+import '../models/delete_ladder_request.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
 import 'package:flutter/material.dart';
 
@@ -400,21 +401,38 @@ class _LadderTabState extends State<LadderTab> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+
+                InkWell(
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 12.0),
+                    child: Icon(
+                      Icons.close,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
                 Container(
                   margin: const EdgeInsets.symmetric(
                     vertical: 20,
                     horizontal: 10,
                   ),
                   child: const Text(
-                    "Modity Options",
+                    "Modify Options",
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
+
+                SizedBox(
+                  width: 12,
+                )
               ],
             ),
             Column(mainAxisSize: MainAxisSize.min, children: [
@@ -659,6 +677,25 @@ class _LadderTabState extends State<LadderTab> {
                     style: TextStyle(color: Colors.white, fontSize: 16),
                   ),
                   onTap: () async {},
+                ),
+              ),
+
+              TextButton(
+                onPressed: () async {
+                  Navigator.pop(context);
+                  // deleteLadder(ladderData);
+                  showDialog(
+                    context: context,
+                    builder: (context) {
+                      return deleteLadderAlertDialog("You sure you want to delete this ladder?", ladderData);
+                    },
+                  );
+                },
+                child: const Text(
+                  "Delete ladder",
+                  style: TextStyle(
+                    color: Colors.red,
+                  ),
                 ),
               ),
             ]),
@@ -1297,5 +1334,98 @@ class _LadderTabState extends State<LadderTab> {
                   );
       });
     });
+  }
+
+  Widget deleteLadderAlertDialog(String msg, Ladder ladderData) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                20,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () async {
+                        Navigator.of(context).pop();
+                        deleteLadder(ladderData);
+                      },
+                      child: const Text(
+                        "Save",
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: const Text(
+                        "Cancel",
+                        style: TextStyle(
+                          color: Colors.red,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void deleteLadder(Ladder ladderData) async {
+    try {
+      if (ladderData.ladStatus == "ACTIVE") {
+        await LadderRestApiService().toggleLadderActivationStatus(
+          ToggleLadderActivationStatusRequest(
+              ladId: ladderData.ladId,
+              ladStatus: "INACTIVE",
+              ladReinvestExtraCash: false),
+        );
+      }
+      String? res =
+      await LadderRestApiService().deleteLadder(DeleteLadderRequest(
+        ladId: ladderData.ladId,
+      ));
+      Fluttertoast.showToast(msg: res);
+      Navigator.pop(context);
+      // updateLadderList!();
+    } on HttpApiException catch (err) {
+      print(err);
+    }
   }
 }

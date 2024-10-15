@@ -279,8 +279,10 @@ class _OrdersTabState extends State<OrdersTab> {
                               orderData.orderType == "BUY"
                                   ? "Buy Entry@ : ${amountToInrFormat(context, orderData.orderOpenPrice)}"
                                   : "Sell Entry@ : ${amountToInrFormat(context, orderData.orderOpenPrice)}",
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: orderData.orderType == "BUY"
+                                    ?Colors.green
+                                    :Colors.orange,
                                 fontWeight: FontWeight.normal,
                                 fontSize: 16,
                               ),
@@ -290,18 +292,44 @@ class _OrdersTabState extends State<OrdersTab> {
                         Row(
                           children: [
                             if (orderData.orderType == "BUY")
-                              Text(
-                                "Order cost: ${amountToInrFormat(context, orderData.orderOpenPrice * orderData.orderUnits)}\nTicket# : N/A",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Order cost: ${amountToInrFormat(context, orderData.orderOpenPrice * orderData.orderUnits)}",
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      color: Colors.yellow[200]
+                                    ),
+                                  ),
+                                  Text(
+                                    "Ticket# : N/A",
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.yellow[200]
+                                    ),
+                                  ),
+                                ],
                               )
                             else
-                              Text(
-                                "Order return: ${amountToInrFormat(context, orderData.orderOpenPrice * (-orderData.orderUnits))}\nTicket# : N/A",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Order return: ${amountToInrFormat(context, orderData.orderOpenPrice * (-orderData.orderUnits))}",
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                        color: Colors.yellow[200]
+                                    ),
+                                  ),
+                                  Text(
+                                    "Ticket# : N/A",
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.yellow[200]
+                                    ),
+                                  ),
+                                ],
                               )
                           ],
                         ),
@@ -325,6 +353,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.normal,
+                                  color: Colors.green
                                 ),
                                 textAlign: TextAlign.end,
                               )
@@ -333,6 +362,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.normal,
+                                  color: Colors.green
                                 ),
                                 textAlign: TextAlign.end,
                               )),
