@@ -30,10 +30,9 @@ class OptimalLadderCalculation {
   void calculations() {
     initialBuyQuantityValue =
         (numberOfStepsAboveValue * buySellQuantityValue).floor();
-    stepSizeValue = double.parse(
-        ((targetValue - initialBuyPrice!) / numberOfStepsAboveValue)
-            .toStringAsFixed(2));
-
+    stepSizeValue =
+        ((targetValue - initialBuyPrice!) / numberOfStepsAboveValue);
+    stepSizeValue = (stepSizeValue * 100).truncateToDouble() / 100;
     print("stepSizevalue is $stepSizeValue");
     numberOfStepsBelow = (initialBuyPrice! / stepSizeValue).floor();
     print("stepSizevalue nb steps is $numberOfStepsBelow");
@@ -57,7 +56,8 @@ class OptimalLadderCalculation {
     double t = targetValue;
 
     finalCashAllocation = d * p * (n + ((p * n / (t - p)).floor()) / 2);
-
+    print(
+        'finding error in finalCashAllocation d: $d, p: $p, n: $n, t: $t, finalCashAllocation: $finalCashAllocation');
     initialBuyCash = initialBuyQuantityValue! * tickerPrice;
   }
 
@@ -68,17 +68,25 @@ class OptimalLadderCalculation {
       if (cashNeeded > cashLeft!) {
         numberOfStepsAboveValue--;
         calculations();
+        print(
+            "finding error in finalCashAllocation ---------------------------------------72");
         if (cashLeft! > cashNeeded) {
           calculations();
+          print(
+              "finding error in finalCashAllocation ---------------------------------------75");
           _addCurrentValuesToList();
           break;
         }
       } else if (cashLeft! > cashNeeded) {
         numberOfStepsAboveValue++;
         calculations();
+        print(
+            "finding error in finalCashAllocation ---------------------------------------82");
         if (cashNeeded > cashLeft!) {
           numberOfStepsAboveValue--;
           calculations();
+          print(
+              "finding error in finalCashAllocation ---------------------------------------86");
           _addCurrentValuesToList();
           break;
         }
@@ -116,7 +124,7 @@ class OptimalLadderCalculation {
         "here is your buySellQuantity in the calculation ceil $buySellQuantityValue and $numberOfStepsAboveValue and $numberOfStepsAboveTemp ");
     calculations();
     calculateOptimalParameters();
-
+    print("the cashNeeded you are serach for 1st $cashNeeded and $cashLeft");
     buySellQuantityValue =
         ((initialBuyQtyTemp ?? 0.0) / numberOfStepsAboveTemp).floor();
     if (buySellQuantityValue != 0) {
@@ -124,6 +132,8 @@ class OptimalLadderCalculation {
           "here is your buySellQuantity in the calculation floor $buySellQuantityValue and $initialBuyQtyTemp and $numberOfStepsAboveTemp ");
       calculations();
       calculateOptimalParameters();
+      print(
+          "the cashNeeded you are serach for 2nd $cashNeeded and $cashLeft and $listOfValues");
     }
 
     // Compare and assign the best results
