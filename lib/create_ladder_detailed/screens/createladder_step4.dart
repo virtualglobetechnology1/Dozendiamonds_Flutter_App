@@ -1082,45 +1082,47 @@ class _CreateLadder4State extends State<CreateLadder4> {
               ),
             ),
             CustomHomeAppBarWithProvider(
-                backButton: false, leadingAction: _triggerDrawer),
-
-            Column(
-              children: [
-                SizedBox(
-                  height: AppBar().preferredSize.height * 1.2,
-                ),
-
-                SizedBox(
-                  height: 10,
-                ),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
+                backButton: false,
+                leadingAction: _triggerDrawer,
+                widthOfWidget: screenWidth),
+            Center(
+              child: Container(
+                width: screenWidth,
+                child: Column(
                   children: [
-                    CustomContainer(
-                      borderColor: Colors.white,
-                      borderWidth: 1,
-                      borderRadius: 50,
-                      backgroundColor: Colors.white,
-                      height: 30,
-                      width: 30,
-                      child: Center(
-                        child: Text(
-                          "3",
-                          style: TextStyle(
-                              color: Colors.black,
-                              fontWeight: FontWeight.bold
+                    SizedBox(
+                      height: AppBar().preferredSize.height * 1.2,
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        CustomContainer(
+                          borderColor: Colors.white,
+                          borderWidth: 1,
+                          borderRadius: 50,
+                          backgroundColor: Colors.white,
+                          height: 30,
+                          width: 30,
+                          child: Center(
+                            child: Text(
+                              "3",
+                              style: TextStyle(
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.bold),
+                            ),
                           ),
                         ),
-                      ),
-                    ),
-
-                    SizedBox(
-                      width: 10,
+                        SizedBox(
+                          width: 10,
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
+              ),
             )
           ],
         ),
