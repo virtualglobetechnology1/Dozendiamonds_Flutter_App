@@ -619,6 +619,11 @@ class _CreateLadder4State extends State<CreateLadder4> {
                     _stateProvider!
                         .numberOfStepsAboveController.selection.baseOffset,
                   );
+
+                  if(_stateProvider!.numberOfStepsAboveController.text != "" && _stateProvider!.numberOfStepsAboveController.text != "0") {
+                    _stateProvider!.stepSizeController.text = (_stateProvider!.calculateFieldStepSize(double.parse(_stateProvider!.numberOfStepsAboveController.text))).toStringAsFixed(2);
+                  }
+
                 },
                 decoration: allocatedAmountFieldDecoration(
                     null, _themeProvider!.defaultTheme),
@@ -685,6 +690,10 @@ class _CreateLadder4State extends State<CreateLadder4> {
                     splittedValues[1],
                     _stateProvider!.stepSizeController.selection.baseOffset,
                   );
+
+                  if(_stateProvider!.stepSizeController.text != "" && _stateProvider!.stepSizeController.text != "0") {
+                    _stateProvider!.numberOfStepsAboveController.text = (_stateProvider!.calculateFieldNumberOfStepAbove(double.parse(_stateProvider!.stepSizeController.text))).toString();
+                  }
                 },
                 decoration: allocatedAmountFieldDecoration(
                     CurrencyIcon(

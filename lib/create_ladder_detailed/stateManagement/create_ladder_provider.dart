@@ -737,24 +737,20 @@ class CreateLadderProvider extends ChangeNotifier {
       _calculateBuySellQty();
       if ((int.tryParse(_ladderCreationScreen3[index]
                       .clpDefaultBuySellQuantity!
-                      .text
-                      .replaceAll(",", "")) ??
+                      .text.replaceAll(",", "")) ??
                   0) >
               (int.tryParse(_ladderCreationScreen3[index]
                       .clpInitialBuyQuantity!
-                      .text
-                      .replaceAll(",", "")) ??
+                      .text.replaceAll(",", "")) ??
                   0) ||
           (targetPrice - initialBuyPrice) < stepSize) {
         if ((int.tryParse(_ladderCreationScreen3[index]
                     .clpDefaultBuySellQuantity!
-                    .text
-                    .replaceAll(",", "")) ??
+                    .text.replaceAll(",", "")) ??
                 0) >
             (int.tryParse(_ladderCreationScreen3[index]
                     .clpInitialBuyQuantity!
-                    .text
-                    .replaceAll(",", "")) ??
+                    .text.replaceAll(",", "")) ??
                 0)) {
           updateBuySellQtyWarning =
               "Buy/Sell quantity exceeding Initial buy quantity";
@@ -1340,20 +1336,12 @@ class CreateLadderProvider extends ChangeNotifier {
               ((targetPrice - initialBuyPrice) / numberOfStepsAbove);
           print("here is the stepsize $stepSize");
           stepSize = (stepSize * 100).floorToDouble() / 100;
-          print("check for infinity value below");
-          print(initialBuyPrice);
-          print(stepSize);
-
-          if (stepSize <= 0) {
-            stepSize = 1;
-          }
           int numberOfStepsBelow = (initialBuyPrice / stepSize).floor();
           int buySellQty = (initialBuyQty / numberOfStepsAbove).ceil();
           double cashNeeded = buySellQty *
               numberOfStepsBelow *
               (initialBuyPrice / targetPriceMultiplier);
           double cashLeft = cashAllocated - initialBuyQty * initialBuyPrice;
-
           double actualCashAllocated =
               (initialBuyQty * initialBuyPrice) + cashNeeded;
           print("calculated all the values: "
@@ -1476,5 +1464,15 @@ class CreateLadderProvider extends ChangeNotifier {
       print("error caught in the getUserStockAndLadder api");
       throw e;
     }
+  }
+
+  double calculateFieldStepSize(double numberOfStepsAboveValue) {
+    var stepSize = ((targetPrice - initialBuyPrice) / numberOfStepsAboveValue);
+    return stepSize;
+  }
+
+  int calculateFieldNumberOfStepAbove(double stepSize) {
+    var numberOfStepsAboveValue = (targetPrice - initialBuyPrice) / stepSize;
+    return numberOfStepsAboveValue.round();
   }
 }
