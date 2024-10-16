@@ -266,7 +266,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
           decoration: BoxDecoration(
               color: Colors.grey, borderRadius: BorderRadius.circular(5)),
           child: Text(
-            " ${numToComma(_stateProvider!.calculatedNumberOfStepsAbove)}",
+            "${_stateProvider!.calculatedNumberOfStepsAbove}",
+            // "${numToComma(_stateProvider!.calculatedNumberOfStepsAbove)}",
             style: TextStyle(
                 fontSize: 16, color: Colors.black, fontWeight: FontWeight.w600),
           ),

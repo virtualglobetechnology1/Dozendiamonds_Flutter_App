@@ -1425,6 +1425,7 @@ class _LadderTabState extends State<LadderTab> {
         ladId: ladderData.ladId,
       ));
       Fluttertoast.showToast(msg: res);
+      callInitialApi();
       // Navigator.pop(context);
       // updateLadderList!();
     } on HttpApiException catch (err) {

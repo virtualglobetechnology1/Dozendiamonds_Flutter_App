@@ -136,4 +136,43 @@ class SettingRestApiService {
       throw e;
     }
   }
+
+  Future<String> SendContactSupport(Map<String, dynamic> contactSupportRequest) async {
+    try {
+      var accessToken = await _generateToken;
+
+      var userId = await _getUserID;
+      var url = Uri.parse("$baseUrl_v2$userId/contact-support");
+      // var payload = json.encode(contactSupportRequest.toJson());
+      var payload = json.encode(contactSupportRequest);
+
+      print("below is contact support api data");
+      print(url);
+      print(payload);
+
+      var response = await http.post(body: payload, url, headers: {
+        'Content-Type': 'application/json',
+        ApiConstant.authorizationHeaderKeyName: accessToken
+      });
+
+
+      print(response.body);
+      print(response.statusCode);
+      if (httpStatusChecker(response)) {
+        if(response.statusCode == 200) {
+          return "true";
+        } else {
+          return response.body;
+        }
+        // return (SwitchingTradingModeResponse()
+        //     .fromJson(jsonDecode(response.body)));
+      } else {
+        // throw HttpApiException(errorCode: 404);
+        return "Something went wrong";
+      }
+    } catch (e) {
+      // throw e;
+      return "Something went wrong";
+    }
+  }
 }

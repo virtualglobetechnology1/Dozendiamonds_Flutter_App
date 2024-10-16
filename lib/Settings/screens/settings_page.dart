@@ -487,6 +487,7 @@ class _SettingPageState extends State<SettingPage> {
                     isFilled: true,
                     elevation: 0,
                     isLabelEnabled: false,
+                    controller: settingProvider.subjectTextEditingController,
                     borderWidth: 1,
                     fillColor: Colors.transparent,
                     contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
@@ -500,6 +501,7 @@ class _SettingPageState extends State<SettingPage> {
                   height: 5,
                 ),
                 MyTextField(
+                    controller: settingProvider.messageTextEditingController,
                     isFilled: true,
                     elevation: 0,
                     isLabelEnabled: false,
@@ -540,13 +542,40 @@ class _SettingPageState extends State<SettingPage> {
                   ),
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text("Mail sent successfully"),
-                          ),
-                        );
+                      onPressed: () async {
+                        if (settingProvider.subjectTextEditingController.text !=
+                                "" &&
+                            settingProvider.messageTextEditingController.text !=
+                                "") {
+                          final value =
+                              await settingProvider.sendContactSupportMain(
+                                  settingProvider
+                                      .subjectTextEditingController.text,
+                                  settingProvider
+                                      .messageTextEditingController.text);
+
+                          if (value == "true") {
+                            Navigator.pop(context);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text("Mail sent successfully"),
+                              ),
+                            );
+                          } else {
+                            Navigator.pop(context);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(value),
+                              ),
+                            );
+                          }
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text("Please enter subject and message"),
+                            ),
+                          );
+                        }
                       },
                       child: Text('Send', style: TextStyle(fontSize: 16)),
                       style: ElevatedButton.styleFrom(
