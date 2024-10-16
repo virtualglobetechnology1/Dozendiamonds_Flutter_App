@@ -56,7 +56,7 @@ class _SearchPageState extends State<SearchPage> {
     Future.delayed(Duration.zero).then((value) async {
       await showDialog(
           context: context,
-          builder: (ctx) => filterDialogbox(),
+          builder: (ctx) => filterDialogbox(context),
           barrierDismissible: false);
     });
   }
@@ -110,7 +110,7 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  Widget filterDialogbox() {
+  Widget filterDialogbox(BuildContext context) {
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Container(
@@ -128,8 +128,17 @@ class _SearchPageState extends State<SearchPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+
+                IconButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  icon: Icon(Icons.close),
+                  iconSize: 20,
+                ),
+
                 Container(
                   margin: const EdgeInsets.symmetric(
                     vertical: 20,
@@ -142,6 +151,10 @@ class _SearchPageState extends State<SearchPage> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
+                ),
+
+                SizedBox(
+                  width: 60,
                 ),
               ],
             ),
@@ -549,7 +562,7 @@ class _SearchPageState extends State<SearchPage> {
       onTap: () async {
         await showDialog(
             context: context,
-            builder: (ctx) => filterDialogbox(),
+            builder: (ctx) => filterDialogbox(context),
             barrierDismissible: false);
       },
       child: Padding(
