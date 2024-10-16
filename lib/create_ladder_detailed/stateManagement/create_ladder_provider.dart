@@ -737,20 +737,24 @@ class CreateLadderProvider extends ChangeNotifier {
       _calculateBuySellQty();
       if ((int.tryParse(_ladderCreationScreen3[index]
                       .clpDefaultBuySellQuantity!
-                      .text) ??
+                      .text
+                      .replaceAll(",", "")) ??
                   0) >
               (int.tryParse(_ladderCreationScreen3[index]
                       .clpInitialBuyQuantity!
-                      .text) ??
+                      .text
+                      .replaceAll(",", "")) ??
                   0) ||
           (targetPrice - initialBuyPrice) < stepSize) {
         if ((int.tryParse(_ladderCreationScreen3[index]
                     .clpDefaultBuySellQuantity!
-                    .text) ??
+                    .text
+                    .replaceAll(",", "")) ??
                 0) >
             (int.tryParse(_ladderCreationScreen3[index]
                     .clpInitialBuyQuantity!
-                    .text) ??
+                    .text
+                    .replaceAll(",", "")) ??
                 0)) {
           updateBuySellQtyWarning =
               "Buy/Sell quantity exceeding Initial buy quantity";
