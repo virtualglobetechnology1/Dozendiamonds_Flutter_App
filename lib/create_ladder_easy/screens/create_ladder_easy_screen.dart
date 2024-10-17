@@ -101,6 +101,13 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                           ),
                           Column(
                             children: [
+
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  backBtn(),
+                                ],
+                              ),
                               Row(
                                 children: [
                                   Expanded(
@@ -183,6 +190,19 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget backBtn() {
+    return ElevatedButton(
+      onPressed: () {
+        navigationProvider.selectedIndex =
+            navigationProvider.previousSelectedIndex;
+        navigationProvider.previousSelectedIndex = 3;
+
+        // navigationProvider.selectedIndex = 4;
+      },
+      child: Text("Back"),
     );
   }
 
