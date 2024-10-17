@@ -19,16 +19,19 @@ class ActivityRestApiService {
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<GetNewUserActivityResponse?> getNewUserActivity() async {
+  Future<GetNewUserActivityResponse?> getNewUserActivity(String sortType, String sortAs) async {
+
+    print("inside getNewUserActivity");
     try {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/activity");
+      var url = Uri.parse("$baseUrl$userId/activity?sortType=$sortType&sortAs=$sortAs");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
+      print(url);
       if (httpStatusChecker(response)) {
         return GetNewUserActivityResponse().fromJson(jsonDecode(response.body));
       } else {
