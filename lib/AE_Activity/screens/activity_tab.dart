@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../global/widgets/custom_container.dart';
 import '../models/get_new_user_activity_response.dart';
 
 class ActivityTab extends StatefulWidget {
@@ -19,6 +20,7 @@ class _ActivityTabState extends State<ActivityTab> {
   // GetUserActivityResponse? getUserActivityResponse;
   GetNewUserActivityResponse? getUserNewActivityResponse;
   ActivityProvider? _activityProvider;
+  late ActivityProvider activityProvider;
   bool isError = false;
 
   @override
@@ -46,75 +48,213 @@ class _ActivityTabState extends State<ActivityTab> {
     return localTime;
   }
 
+  Widget buildActivityFilter(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 8.0, top: 8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+
+          CustomContainer(
+            // borderColor: (activityProvider.isAscending)?Colors.white:Colors.grey,
+            borderWidth: 0,
+            backgroundColor: Colors.transparent,
+            height: 40,
+            elevation: 0,
+            onTap: () {
+              activityProvider.isAscending = !activityProvider.isAscending ?? false;
+              callInitialApi();
+            },
+            child: Padding(
+              padding: const EdgeInsets.only(left: 8.0, right: 8),
+              child: Icon(
+                Icons.sort,
+                size: 20,
+                color: (activityProvider.isAscending)?Colors.white:Colors.grey,
+              ),
+            ),
+          ),
+
+          CustomContainer(
+            borderColor: Colors.white,
+            borderWidth: 1,
+            backgroundColor: Colors.transparent,
+            height: 40,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 8, right: 8.0),
+              child: DropdownButtonHideUnderline(
+                  child: DropdownButton<String?>(
+                    onChanged: (String? value) {
+                      // tradeMainState.updateSelectedTickerForSimulation =
+                      //     value;
+                      activityProvider.selectedSortType = value!;
+                      callInitialApi();
+                    },
+                    dropdownColor: Colors.black,
+                    value: activityProvider.selectedSortType,
+                    items: activityProvider.sortType
+                        .map((sortType) =>
+                        DropdownMenuItem<String>(
+                          child: Text(sortType!),
+                          value: sortType,
+                        ))
+                        .toList(),
+                  )),
+            ),
+          ),
+
+          SizedBox(
+            width: 10,
+          )
+        ],
+      ),
+    );
+  }
+
   Widget activityUI(Data activity, int indexTemp) {
     int index = indexTemp + 1;
     String createdAt = activity.createdAt ?? "";
     String? formattedDateTime = formatUtcToLocal(createdAt);
     return Container(
-      padding: const EdgeInsets.only(left: 20, right: 20, bottom: 0, top: 0),
+      padding: const EdgeInsets.only(left: 10, right: 20, bottom: 0, top: 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (activity.actType == "Create Ladder") ...[
-            Row(
-              children: [
-                Text("$index"),
-                const SizedBox(
-                  width: 5,
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: Text(
-                        " ${activity.actMessageTitle?.trim()}".trim(),
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
-                          color: Colors.green
+            InkWell(
+              splashColor: Colors.transparent,
+              onTap: () {
+                activity.isExpanded = _activityProvider!.changeExpanded(index-1);
+                print("below is expanded");
+                print(activity.isExpanded!);
+                setState(() {
+
+                });
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  // Text("$index"),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: CustomContainer(
+                      margin: EdgeInsets.zero,
+                      padding: 0,
+                      paddingEdge: EdgeInsets.zero,
+                      borderColor: Colors.white,
+                      borderWidth: 0,
+                      borderRadius: 50,
+                      backgroundColor: Colors.white,
+                      height: 15,
+                      width: 15,
+                      child: Center(
+                        child: Text(
+                          "$index",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold
+                          ),
                         ),
                       ),
                     ),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: Text(
-                        "Target Price: ${activity.actMessageSubtitle?.targetPrice} \nInitial Purchase Price: ${activity.actMessageSubtitle?.initialPurchasePrice} \nMinimum Purchase Price: ${activity.actMessageSubtitle?.minimumPrice} \nStep Size: ${activity.actMessageSubtitle?.stepSize}"
-                            .trim(),
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
-                          color: Colors.yellow[200],
+                  ),
+                  // Text("$index"),
+                  const SizedBox(width: 10),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Container(
+                        width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          " ${activity.actMessageTitle?.trim()}".trim(),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.green
+                          ),
                         ),
                       ),
-                    ),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: Text(
-                        "Created at: $formattedDateTime".trim(),
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
-                            color: Colors.indigo[200]
+                      Container(
+                        width: MediaQuery.of(context).size.width * 0.8,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Initial Purchase Price: ${activity.actMessageSubtitle?.initialPurchasePrice}"
+                                  .trim(),
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.normal,
+                                color: Colors.yellow[200],
+                              ),
+                            ),
+
+                            (activity.isExpanded!)?Text(
+                              "Target Price: ${activity.actMessageSubtitle?.targetPrice} \nMinimum Purchase Price: ${activity.actMessageSubtitle?.minimumPrice} \nStep Size: ${activity.actMessageSubtitle?.stepSize}"
+                                  .trim(),
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.normal,
+                                color: Colors.yellow[200],
+                              ),
+                            ):Container(),
+                          ],
                         ),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                  ],
-                ),
-              ],
+                      (activity.isExpanded!)?Container(
+                        width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Created at: $formattedDateTime".trim(),
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                              color: Colors.indigo[200]
+                          ),
+                        ),
+                      ):Container(),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             )
           ],
           if (activity.actType == "Delete Ladder") ...[
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("$index"),
-                const SizedBox(width: 5),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: CustomContainer(
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    borderColor: Colors.white,
+                    borderWidth: 0,
+                    borderRadius: 50,
+                    backgroundColor: Colors.white,
+                    height: 15,
+                    width: 15,
+                    child: Center(
+                      child: Text(
+                        "$index",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Text("$index"),
+                const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -153,11 +293,34 @@ class _ActivityTabState extends State<ActivityTab> {
           ],
           if (activity.actType == "Ladder Active") ...[
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("$index"),
-                const SizedBox(
-                  width: 5,
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: CustomContainer(
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    borderColor: Colors.white,
+                    borderWidth: 0,
+                    borderRadius: 50,
+                    backgroundColor: Colors.white,
+                    height: 15,
+                    width: 15,
+                    child: Center(
+                      child: Text(
+                        "$index",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
+                // Text("$index"),
+                const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -209,9 +372,34 @@ class _ActivityTabState extends State<ActivityTab> {
           ],
           if (activity.actType == "Ladder Inactive") ...[
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("$index"),
-                const SizedBox(width: 5),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: CustomContainer(
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    borderColor: Colors.white,
+                    borderWidth: 0,
+                    borderRadius: 50,
+                    backgroundColor: Colors.white,
+                    height: 15,
+                    width: 15,
+                    child: Center(
+                      child: Text(
+                        "$index",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Text("$index"),
+                const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -263,9 +451,34 @@ class _ActivityTabState extends State<ActivityTab> {
           ],
           if (activity.actType == "Execute") ...[
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("$index"),
-                const SizedBox(width: 5),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: CustomContainer(
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    borderColor: Colors.white,
+                    borderWidth: 0,
+                    borderRadius: 50,
+                    backgroundColor: Colors.white,
+                    height: 15,
+                    width: 15,
+                    child: Center(
+                      child: Text(
+                        "$index",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Text("$index"),
+                const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -317,9 +530,34 @@ class _ActivityTabState extends State<ActivityTab> {
           ],
           if (activity.actType == "sellAllTrade") ...[
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("$index"),
-                const SizedBox(width: 5),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: CustomContainer(
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    borderColor: Colors.white,
+                    borderWidth: 0,
+                    borderRadius: 50,
+                    backgroundColor: Colors.white,
+                    height: 15,
+                    width: 15,
+                    child: Center(
+                      child: Text(
+                        "$index",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Text("$index"),
+                const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -370,9 +608,34 @@ class _ActivityTabState extends State<ActivityTab> {
           ],
           if (activity.actType == "closedOrder") ...[
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("$index"),
-                const SizedBox(width: 5),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: CustomContainer(
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    borderColor: Colors.white,
+                    borderWidth: 0,
+                    borderRadius: 50,
+                    backgroundColor: Colors.white,
+                    height: 15,
+                    width: 15,
+                    child: Center(
+                      child: Text(
+                        "$index",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Text("$index"),
+                const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -411,130 +674,293 @@ class _ActivityTabState extends State<ActivityTab> {
             )
           ],
           if (activity.actType == "Open Order") ...[
-            Row(
-              children: [
-                Text("$index"),
-                const SizedBox(width: 5),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 5),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: Text(
-                        "${activity.actMessageTitle}".trim(),
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
-                          color: Colors.green
+            InkWell(
+              splashColor: Colors.transparent,
+              onTap: () {
+                activity.isExpanded = _activityProvider!.changeExpanded(index);
+                print("below is expanded");
+                print(activity.isExpanded!);
+                setState(() {
+
+                });
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: CustomContainer(
+                      margin: EdgeInsets.zero,
+                      padding: 0,
+                      paddingEdge: EdgeInsets.zero,
+                      borderColor: Colors.white,
+                      borderWidth: 0,
+                      borderRadius: 50,
+                      backgroundColor: Colors.white,
+                      height: 15,
+                      width: 15,
+                      child: Center(
+                        child: Text(
+                          "$index",
+                          style: TextStyle(
+                              color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                          ),
                         ),
                       ),
                     ),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child:
-                          Provider.of<TradeMainProvider>(context, listen: false)
-                                      .tradingOptions ==
-                                  TradingOptions
-                                      .simulationTradingWithSimulatedPrices
-                              ? Text(
-                                  "Simulated Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
+                  ),
+                  // Text("$index"),
+                  const SizedBox(width: 10),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 5),
+                      Container(
+                        width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "${activity.actMessageTitle}".trim(),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.green
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Container(
+                        width: MediaQuery.of(context).size.width * 0.8,
+                        child: Column(
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Buy/Sell Price:"
                                       .trim(),
                                   style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
-                                  ),
-                                )
-                              : Text(
-                                  "Current Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
-                                      .trim(),
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.normal,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.normal,
                                       color: Colors.yellow[200]
                                   ),
                                 ),
-                    ),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: Text(
-                        "Open order placed at: ${formatUtcToLocal(activity.createdAt)}"
-                            .trim(),
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
-                            color: Colors.indigo[200]
+
+                                Text(
+                                  "${activity.actMessageSubtitle?.buyEntry!.toStringAsFixed(2)}/${activity.actMessageSubtitle?.sellEntry!.toStringAsFixed(2)}"
+                                      .trim(),
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.normal,
+                                      color: Colors.yellow[200]
+                                  ),
+                                )
+                              ],
+                            ),
+
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Buy/Sell Quantity:"
+                                      .trim(),
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.normal,
+                                      color: Colors.yellow[200]
+                                  ),
+                                ),
+
+                                Text(
+                                  "${activity.actMessageSubtitle?.buyQuantity ?? '0'}/${activity.actMessageSubtitle?.sellQuantity ?? "0"}"
+                                      .trim(),
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.normal,
+                                      color: Colors.yellow[200]
+                                  ),
+                                )
+                              ],
+                            )
+                          ],
                         ),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                  ],
-                ),
-              ],
+
+                      (activity.isExpanded!)?Column(
+                        children: [
+                          const SizedBox(height: 5),
+                          // Container(
+                          //   width: MediaQuery.of(context).size.width * 0.8,
+                          //   child:
+                          //       Provider.of<TradeMainProvider>(context, listen: false)
+                          //                   .tradingOptions ==
+                          //               TradingOptions
+                          //                   .simulationTradingWithSimulatedPrices
+                          //           ? Text(
+                          //               "Simulated Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
+                          //                   .trim(),
+                          //               style: TextStyle(
+                          //                 fontSize: 16,
+                          //                 fontWeight: FontWeight.normal,
+                          //                   color: Colors.yellow[200]
+                          //               ),
+                          //             )
+                          //           : Text(
+                          //               "Current Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
+                          //                   .trim(),
+                          //               style: TextStyle(
+                          //                 fontSize: 16,
+                          //                 fontWeight: FontWeight.normal,
+                          //                   color: Colors.yellow[200]
+                          //               ),
+                          //             ),
+                          // ),
+                          Container(
+                            width: MediaQuery.of(context).size.width * 0.8,
+                            child: Text(
+                              "Open order placed at: ${formatUtcToLocal(activity.createdAt)}"
+                                  .trim(),
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.normal,
+                                  color: Colors.indigo[200]
+                              ),
+                            ),
+                          ),
+                        ],
+                      ):Container(),
+
+
+                      const SizedBox(
+                        height: 5,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             )
           ],
           if (activity.actType == "BUY Trade Execute") ...[
-            Row(
-              children: [
-                Text("$index"),
-                const SizedBox(width: 5),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: Text(
-                        "${activity.actMessageTitle}".trim(),
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
-                          color: Colors.green
+            InkWell(
+              splashColor: Colors.transparent,
+              onTap: () {
+                activity.isExpanded = _activityProvider!.changeExpanded(index);
+                print("below is expanded");
+                print(activity.isExpanded!);
+                setState(() {
+
+                });
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: CustomContainer(
+                      margin: EdgeInsets.zero,
+                      padding: 0,
+                      paddingEdge: EdgeInsets.zero,
+                      borderColor: Colors.white,
+                      borderWidth: 0,
+                      borderRadius: 50,
+                      backgroundColor: Colors.white,
+                      height: 15,
+                      width: 15,
+                      child: Center(
+                        child: Text(
+                          "$index",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold
+                          ),
                         ),
                       ),
                     ),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: Text(
-                        "Trade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice}\nBuy Quantity: ${activity.actMessageSubtitle?.buyQuantity}\nTicket# : ${activity.actMessageSubtitle?.ticketNumber}"
-                            .trim(),
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
-                            color: Colors.yellow[200]
+                  ),
+                  // Text("$index"),
+                  const SizedBox(width: 10),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Container(
+                        width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "${activity.actMessageTitle}".trim(),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.green
+                          ),
                         ),
                       ),
-                    ),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: Text(
-                        "Buy order executed at: ${formatUtcToLocal(activity.createdAt)}"
-                            .trim(),
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
-                            color: Colors.indigo[200]
+                      Container(
+                        width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Trade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice}\nBuy Quantity: ${activity.actMessageSubtitle?.buyQuantity}\nTicket# : ${activity.actMessageSubtitle?.ticketNumber}"
+                              .trim(),
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                              color: Colors.yellow[200]
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                  ],
-                ),
-              ],
+
+                      Container(
+                        width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Buy order executed at: ${formatUtcToLocal(activity.createdAt)}"
+                              .trim(),
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                              color: Colors.indigo[200]
+                          ),
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             )
           ],
           if (activity.actType == "buyOrderClosed") ...[
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("$index"),
-                const SizedBox(width: 5),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: CustomContainer(
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    borderColor: Colors.white,
+                    borderWidth: 0,
+                    borderRadius: 50,
+                    backgroundColor: Colors.white,
+                    height: 15,
+                    width: 15,
+                    child: Center(
+                      child: Text(
+                        "$index",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Text("$index"),
+                const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -574,9 +1000,34 @@ class _ActivityTabState extends State<ActivityTab> {
           ],
           if (activity.actType == "sellOrderClosed") ...[
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("$index"),
-                const SizedBox(width: 5),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: CustomContainer(
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    borderColor: Colors.white,
+                    borderWidth: 0,
+                    borderRadius: 50,
+                    backgroundColor: Colors.white,
+                    height: 15,
+                    width: 15,
+                    child: Center(
+                      child: Text(
+                        "$index",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Text("$index"),
+                const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -616,9 +1067,34 @@ class _ActivityTabState extends State<ActivityTab> {
           ],
           if (activity.actType == "replicateOrder") ...[
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("$index"),
-                const SizedBox(width: 5),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: CustomContainer(
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    borderColor: Colors.white,
+                    borderWidth: 0,
+                    borderRadius: 50,
+                    backgroundColor: Colors.white,
+                    height: 15,
+                    width: 15,
+                    child: Center(
+                      child: Text(
+                        "$index",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Text("$index"),
+                const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -658,9 +1134,34 @@ class _ActivityTabState extends State<ActivityTab> {
           ],
           if (activity.actType == "reduceLimitOrder") ...[
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("$index"),
-                const SizedBox(width: 5),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: CustomContainer(
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    borderColor: Colors.white,
+                    borderWidth: 0,
+                    borderRadius: 50,
+                    backgroundColor: Colors.white,
+                    height: 15,
+                    width: 15,
+                    child: Center(
+                      child: Text(
+                        "$index",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Text("$index"),
+                const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -700,9 +1201,34 @@ class _ActivityTabState extends State<ActivityTab> {
           ],
           if (activity.actType == "reduceMarketOrderSold") ...[
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("$index"),
-                const SizedBox(width: 5),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: CustomContainer(
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    borderColor: Colors.white,
+                    borderWidth: 0,
+                    borderRadius: 50,
+                    backgroundColor: Colors.white,
+                    height: 15,
+                    width: 15,
+                    child: Center(
+                      child: Text(
+                        "$index",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Text("$index"),
+                const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -773,94 +1299,162 @@ class _ActivityTabState extends State<ActivityTab> {
             )
           ],
           if (activity.actType == "SELL Trade Execute") ...[
-            Row(
-              children: [
-                Text("$index"),
-                const SizedBox(width: 5),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 5),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: Text(
-                        "${activity.actMessageTitle}".trim(),
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
-                          color: Colors.green
+            InkWell(
+              splashColor: Colors.transparent,
+              onTap: () {
+                activity.isExpanded = _activityProvider!.changeExpanded(index);
+                print("below is expanded");
+                print(activity.isExpanded!);
+                setState(() {
+
+                });
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: CustomContainer(
+                      margin: EdgeInsets.zero,
+                      padding: 0,
+                      paddingEdge: EdgeInsets.zero,
+                      borderColor: Colors.white,
+                      borderWidth: 0,
+                      borderRadius: 50,
+                      backgroundColor: Colors.white,
+                      height: 15,
+                      width: 15,
+                      child: Center(
+                        child: Text(
+                          "$index",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold
+                          ),
                         ),
                       ),
                     ),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: Text(
-                        "Trade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice}\nSell Qty: ${activity.actMessageSubtitle?.sellQuantity}"
-                            .trim(),
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
-                          color: Colors.yellow[200]
+                  ),
+                  // Text("$index"),
+                  const SizedBox(width: 10),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 5),
+                      Container(
+                        width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "${activity.actMessageTitle}".trim(),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.green
+                          ),
                         ),
                       ),
-                    ),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: RichText(
-                        text: TextSpan(
-                          text: "Profit: ".trim(),
+                      Container(
+                        width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Trade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice}\nSell Qty: ${activity.actMessageSubtitle?.sellQuantity}"
+                              .trim(),
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
                             color: Colors.yellow[200]
                           ),
-                          children: [
-                            TextSpan(
-                              text: "+${activity.actMessageSubtitle?.profit}",
-                              style: TextStyle(
-                                color: Colors.yellow[200]
-                                  // Customize profit style here if needed
+                        ),
+                      ),
+
+                      (activity.isExpanded!)?Column(
+                        children: [
+                          Container(
+                            width: MediaQuery.of(context).size.width * 0.8,
+                            child: RichText(
+                              text: TextSpan(
+                                text: "Profit on close order: ".trim(),
+                                // text: "Profit: ".trim(),
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.normal,
+                                    color: Colors.yellow[200]
+                                ),
+                                children: [
+                                  TextSpan(
+                                    text: "+${activity.actMessageSubtitle?.profit}",
+                                    style: TextStyle(
+                                        color: Colors.yellow[200]
+                                      // Customize profit style here if needed
+                                    ),
                                   ),
+                                ],
+                              ),
                             ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: Text(
-                        "Ticket# : ${activity.actMessageSubtitle?.ticketNumber}"
-                            .trim(),
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
-                          color: Colors.green
-                        ),
-                      ),
-                    ),
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: Text(
-                        "Sell order executed at: ${formatUtcToLocal(activity.createdAt)}"
-                            .trim(),
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
-                            color: Colors.indigo[200]
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                  ],
-                ),
-              ],
+                          ),
+                          Container(
+                            width: MediaQuery.of(context).size.width * 0.8,
+                            child: Text(
+                              "Ticket# : ${activity.actMessageSubtitle?.ticketNumber}"
+                                  .trim(),
+                              style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.normal,
+                                  color: Colors.green
+                              ),
+                            ),
+                          ),
+                          Container(
+                            width: MediaQuery.of(context).size.width * 0.8,
+                            child: Text(
+                              "Sell order executed at: ${formatUtcToLocal(activity.createdAt)}"
+                                  .trim(),
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.normal,
+                                  color: Colors.indigo[200]
+                              ),
+                            ),
+                          ),
+                        ],
+                      ):Container(),
+
+                      const SizedBox(height: 5),
+                    ],
+                  ),
+                ],
+              ),
             )
           ],
           if (activity.actType == "Buy Trade") ...[
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("$index"),
-                const SizedBox(width: 5),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: CustomContainer(
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    borderColor: Colors.white,
+                    borderWidth: 0,
+                    borderRadius: 50,
+                    backgroundColor: Colors.white,
+                    height: 15,
+                    width: 15,
+                    child: Center(
+                      child: Text(
+                        "$index",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Text("$index"),
+                const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -908,9 +1502,34 @@ class _ActivityTabState extends State<ActivityTab> {
           ],
           if (activity.actType == "newLimitOrder") ...[
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("$index"),
-                const SizedBox(width: 5),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: CustomContainer(
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    paddingEdge: EdgeInsets.zero,
+                    borderColor: Colors.white,
+                    borderWidth: 0,
+                    borderRadius: 50,
+                    backgroundColor: Colors.white,
+                    height: 15,
+                    width: 15,
+                    child: Center(
+                      child: Text(
+                        "$index",
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Text("$index"),
+                const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -963,6 +1582,7 @@ class _ActivityTabState extends State<ActivityTab> {
 
   @override
   Widget build(BuildContext context) {
+    activityProvider = Provider.of<ActivityProvider>(context, listen: true);
     return Consumer<ActivityProvider>(builder: (_, state, __) {
       return state.isLoading
           ? Center(child: Text("N/A"))
@@ -973,25 +1593,33 @@ class _ActivityTabState extends State<ActivityTab> {
                     style: TextStyle(fontSize: 18),
                   ),
                 )
-              : ListView.separated(
-                  itemBuilder: (context, index) {
-                    return activityUI(state.activities!.data![index], index);
-                  },
-                  separatorBuilder: (context, index) {
-                    return Consumer<ThemeProvider>(
-                        builder: (context, value, child) {
+              : Column(
+                children: [
+                  buildActivityFilter(context),
+                  Expanded(
+                    child: ListView.separated(
+                            shrinkWrap: true,
+                            itemBuilder: (context, index) {
+                              return activityUI(state.activities!.data![index], index);
+                            },
+                            separatorBuilder: (context, index) {
+                              return Consumer<ThemeProvider>(
+                    builder: (context, value, child) {
                       return Divider(
                         height: 0,
                         thickness: 1,
                         color:
-                            value.defaultTheme ? Colors.black : Colors.white54,
+                        value.defaultTheme ? Colors.black : Colors.white54,
                         indent: 15,
                         endIndent: 15,
                       );
                     });
-                  },
-                  itemCount: state.activities!.data!.length,
-                );
+                            },
+                            itemCount: state.activities!.data!.length,
+                          ),
+                  ),
+                ],
+              );
     });
   }
 }
