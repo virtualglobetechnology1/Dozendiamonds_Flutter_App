@@ -168,7 +168,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         height: 5,
                       ),
                       Container(
-                        width: MediaQuery.of(context).size.width * 0.8,
+                        // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
                           " ${activity.actMessageTitle?.trim()}".trim(),
                           style: const TextStyle(
@@ -179,7 +179,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         ),
                       ),
                       Container(
-                        width: MediaQuery.of(context).size.width * 0.8,
+                        // width: MediaQuery.of(context).size.width * 0.8,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -206,7 +206,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         ),
                       ),
                       (activity.isExpanded!)?Container(
-                        width: MediaQuery.of(context).size.width * 0.8,
+                        // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
                           "Created at: $formattedDateTime".trim(),
                           style: TextStyle(
@@ -262,7 +262,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       height: 5,
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "${activity.actMessageTitle?.trim()}",
                         style: const TextStyle(
@@ -273,7 +273,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Deleted At: ${formattedDateTime?.trim()}".trim(),
                         style: TextStyle(
@@ -328,7 +328,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       height: 5,
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "${activity.actMessageTitle}".trim(),
                         style: const TextStyle(
@@ -339,7 +339,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Target Price: ${activity.actMessageSubtitle?.targetPrice}\nMinimum Purchase Price: ${activity.actMessageSubtitle?.minimumPrice}\nStep Size: ${activity.actMessageSubtitle?.stepSize}"
                             .trim(),
@@ -351,7 +351,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Ladder activated at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
@@ -407,7 +407,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       height: 5,
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "${activity.actMessageTitle}".trim(),
                         style: const TextStyle(
@@ -418,7 +418,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Target Price: ${activity.actMessageSubtitle?.targetPrice} \nMinimum Purchase Price: ${activity.actMessageSubtitle?.minimumPrice} \nStep Size: ${activity.actMessageSubtitle?.stepSize}"
                             .trim(),
@@ -430,7 +430,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Ladder inactivated at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
@@ -486,7 +486,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       height: 5,
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Buy trade executed".trim(),
                         style: const TextStyle(
@@ -497,7 +497,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "${activity.actMessageTitle}\nTrade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice} \nBuy Quantity: ${activity.actMessageSubtitle?.buyQuantity}"
                             .trim(),
@@ -509,7 +509,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Trading Started At: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
@@ -565,7 +565,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       height: 5,
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Position closed".trim(),
                         style: const TextStyle(
@@ -576,7 +576,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "${activity.actMessageTitle}\nClosing Price: ${activity.actMessageSubtitle?.currentPrice} \nTotal Quantity: ${activity.actMessageSubtitle?.totalQuantity}\nTotal Return: ${activity.actMessageSubtitle?.totalReturn}"
                             .trim(),
@@ -588,7 +588,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Ladder Closed At: ${formattedDateTime!.trim()}".trim(),
                         style: TextStyle(
@@ -643,7 +643,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       height: 5,
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "${activity.actMessageTitle}".trim(),
                         style: const TextStyle(
@@ -654,7 +654,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Orders closed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
@@ -686,6 +686,7 @@ class _ActivityTabState extends State<ActivityTab> {
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisSize: MainAxisSize.max,
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(top: 8.0),
@@ -713,27 +714,29 @@ class _ActivityTabState extends State<ActivityTab> {
                   ),
                   // Text("$index"),
                   const SizedBox(width: 10),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 5),
-                      Container(
-                        width: MediaQuery.of(context).size.width * 0.8,
-                        child: Text(
-                          "${activity.actMessageTitle}".trim(),
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.normal,
-                            color: Colors.green
+                  Expanded(
+                    child: Container(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 5),
+                          Container(
+                            // width: MediaQuery.of(context).size.width * 0.8,
+                            child: Text(
+                              "${activity.actMessageTitle}".trim(),
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.normal,
+                                color: Colors.green
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      const SizedBox(height: 5),
-                      Container(
-                        width: MediaQuery.of(context).size.width * 0.8,
-                        child: Column(
-                          children: [
-                            Row(
+                          const SizedBox(height: 5),
+                    
+                          Padding(
+                            padding: const EdgeInsets.only(left:8.0, right: 8),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.max,
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
@@ -757,8 +760,12 @@ class _ActivityTabState extends State<ActivityTab> {
                                 )
                               ],
                             ),
+                          ),
+                    
+                          Padding(
+                            padding: const EdgeInsets.only(left:8.0, right: 8),
+                            child: Row(
 
-                            Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
@@ -781,60 +788,61 @@ class _ActivityTabState extends State<ActivityTab> {
                                   ),
                                 )
                               ],
-                            )
-                          ],
-                        ),
-                      ),
-
-                      (activity.isExpanded!)?Column(
-                        children: [
-                          const SizedBox(height: 5),
-                          // Container(
-                          //   width: MediaQuery.of(context).size.width * 0.8,
-                          //   child:
-                          //       Provider.of<TradeMainProvider>(context, listen: false)
-                          //                   .tradingOptions ==
-                          //               TradingOptions
-                          //                   .simulationTradingWithSimulatedPrices
-                          //           ? Text(
-                          //               "Simulated Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
-                          //                   .trim(),
-                          //               style: TextStyle(
-                          //                 fontSize: 16,
-                          //                 fontWeight: FontWeight.normal,
-                          //                   color: Colors.yellow[200]
-                          //               ),
-                          //             )
-                          //           : Text(
-                          //               "Current Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
-                          //                   .trim(),
-                          //               style: TextStyle(
-                          //                 fontSize: 16,
-                          //                 fontWeight: FontWeight.normal,
-                          //                   color: Colors.yellow[200]
-                          //               ),
-                          //             ),
-                          // ),
-                          Container(
-                            width: MediaQuery.of(context).size.width * 0.8,
-                            child: Text(
-                              "Open order placed at: ${formatUtcToLocal(activity.createdAt)}"
-                                  .trim(),
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.normal,
-                                  color: Colors.indigo[200]
-                              ),
                             ),
                           ),
+                    
+                    
+                          (activity.isExpanded!)?Column(
+                            children: [
+                              const SizedBox(height: 5),
+                              // Container(
+                              //   width: MediaQuery.of(context).size.width * 0.8,
+                              //   child:
+                              //       Provider.of<TradeMainProvider>(context, listen: false)
+                              //                   .tradingOptions ==
+                              //               TradingOptions
+                              //                   .simulationTradingWithSimulatedPrices
+                              //           ? Text(
+                              //               "Simulated Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
+                              //                   .trim(),
+                              //               style: TextStyle(
+                              //                 fontSize: 16,
+                              //                 fontWeight: FontWeight.normal,
+                              //                   color: Colors.yellow[200]
+                              //               ),
+                              //             )
+                              //           : Text(
+                              //               "Current Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
+                              //                   .trim(),
+                              //               style: TextStyle(
+                              //                 fontSize: 16,
+                              //                 fontWeight: FontWeight.normal,
+                              //                   color: Colors.yellow[200]
+                              //               ),
+                              //             ),
+                              // ),
+                              Container(
+                                // width: MediaQuery.of(context).size.width * 0.8,
+                                child: Text(
+                                  "Open order placed at: ${formatUtcToLocal(activity.createdAt)}"
+                                      .trim(),
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.normal,
+                                      color: Colors.indigo[200]
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ):Container(),
+                    
+                    
+                          const SizedBox(
+                            height: 5,
+                          ),
                         ],
-                      ):Container(),
-
-
-                      const SizedBox(
-                        height: 5,
                       ),
-                    ],
+                    ),
                   ),
                 ],
               ),
@@ -887,7 +895,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         height: 5,
                       ),
                       Container(
-                        width: MediaQuery.of(context).size.width * 0.8,
+                        // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
                           "${activity.actMessageTitle}".trim(),
                           style: const TextStyle(
@@ -898,7 +906,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         ),
                       ),
                       Container(
-                        width: MediaQuery.of(context).size.width * 0.8,
+                        // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
                           "Trade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice}\nBuy Quantity: ${activity.actMessageSubtitle?.buyQuantity}\nTicket# : ${activity.actMessageSubtitle?.ticketNumber}"
                               .trim(),
@@ -911,7 +919,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
 
                       Container(
-                        width: MediaQuery.of(context).size.width * 0.8,
+                        // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
                           "Buy order executed at: ${formatUtcToLocal(activity.createdAt)}"
                               .trim(),
@@ -968,7 +976,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       height: 5,
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "${activity.actMessageTitle}".trim(),
                         style: const TextStyle(
@@ -979,7 +987,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Buy order closed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
@@ -1035,7 +1043,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       height: 5,
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "${activity.actMessageTitle}".trim(),
                         style: const TextStyle(
@@ -1046,7 +1054,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Sell order closed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
@@ -1102,7 +1110,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       height: 5,
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "${activity.actMessageTitle}".trim(),
                         style: const TextStyle(
@@ -1113,7 +1121,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Open order placed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
@@ -1169,7 +1177,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       height: 5,
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "${activity.actMessageTitle}".trim(),
                         style: const TextStyle(
@@ -1180,7 +1188,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Sell order placed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
@@ -1234,7 +1242,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   children: [
                     const SizedBox(height: 5),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "${activity.actMessageTitle}".trim(),
                         style: const TextStyle(
@@ -1245,7 +1253,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Quantity sold: ${activity.actMessageSubtitle!.totalQuantity} units"
                             .trim(),
@@ -1257,7 +1265,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Sell execution price: ${activity.actMessageSubtitle!.currentPrice}"
                             .trim(),
@@ -1269,7 +1277,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Ticket# : ${activity.actMessageSubtitle!.ticketNumber}"
                             .trim(),
@@ -1281,7 +1289,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Sell order executed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
@@ -1343,7 +1351,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     children: [
                       const SizedBox(height: 5),
                       Container(
-                        width: MediaQuery.of(context).size.width * 0.8,
+                        // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
                           "${activity.actMessageTitle}".trim(),
                           style: const TextStyle(
@@ -1354,7 +1362,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         ),
                       ),
                       Container(
-                        width: MediaQuery.of(context).size.width * 0.8,
+                        // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
                           "Trade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice}\nSell Qty: ${activity.actMessageSubtitle?.sellQuantity}"
                               .trim(),
@@ -1460,7 +1468,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   children: [
                     const SizedBox(height: 5),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "${activity.actMessageTitle}".trim(),
                         style: const TextStyle(
@@ -1471,7 +1479,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Trade Execution Price: ${activity.actMessageSubtitle?.tradeExePrice}\nSell Qty: ${activity.actMessageSubtitle?.buyQuantity}\nTicket#: ${activity.actMessageSubtitle?.ticketNumber}"
                             .trim(),
@@ -1483,7 +1491,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Buy trade closed at: ${formatUtcToLocal(activity.createdAt)}"
                             .trim(),
@@ -1535,7 +1543,7 @@ class _ActivityTabState extends State<ActivityTab> {
                   children: [
                     const SizedBox(height: 5),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "${activity.actMessageTitle}".trim(),
                         style: const TextStyle(
@@ -1546,7 +1554,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Sell Entry Generated: ${activity.actMessageSubtitle?.newSellEntry}\nSell Qty: ${activity.actMessageSubtitle?.newSellQty}\n"
                             .trim(),
@@ -1558,7 +1566,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       ),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
+                      // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
                         "Buy Entry Generated: ${activity.actMessageSubtitle?.newBuyEntry}\nBuy Qty: ${activity.actMessageSubtitle?.newBuyQty}\n"
                             .trim(),
