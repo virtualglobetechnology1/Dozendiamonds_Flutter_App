@@ -97,6 +97,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
   int _defaultBuySellQty = 0;
   bool _loadingHistoricalData = true;
   bool _symbolDataAvailable = true;
+  bool _continueTradingAfterHittingTargetPrice = false;
 
   final List<double> _ladderLinesValueAboveCP = [];
   final List<double> _ladderLinesValueBelowCP = [];
@@ -279,6 +280,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           ladNumOfStepsBelow: widget.numberOfStepsBelow,
           ladStepSize: _stepSize,
           targetPriceMultiplier: widget.ladTargetPriceMultiplier,
+          continueTradingAfterHittingTargetPrice: _continueTradingAfterHittingTargetPrice,
         ),
       );
       Navigator.of(context).pop("ladderCreated");
@@ -287,6 +289,92 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     } on HttpApiException catch (err) {
       print("error in the createLadder function $err");
     }
+  }
+
+  Widget continueTradingAfterTargetDialog(String msg) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                20,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () async {
+                        _continueTradingAfterHittingTargetPrice = true;
+                        Navigator.of(context).pop();
+                        showDialog(
+                          context: context,
+                          builder: (context) {
+                            return saveLadderAlertDialog("Save the ladder?");
+                          },
+                        );
+
+
+                      },
+                      child: const Text(
+                        "Yes",
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        _continueTradingAfterHittingTargetPrice = false;
+                        Navigator.of(context).pop();
+                        showDialog(
+                          context: context,
+                          builder: (context) {
+                            return saveLadderAlertDialog("Save the ladder?");
+                          },
+                        );
+                      },
+                      child: const Text(
+                        "No",
+                        style: TextStyle(
+                          color: Colors.red,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget saveLadderAlertDialog(String msg) {
@@ -556,6 +644,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     );
   }
 
+
   Widget saveLadderBtn() {
     return Expanded(
       child: Container(
@@ -571,10 +660,16 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             ),
           ),
           onPressed: () {
+            // showDialog(
+            //   context: context,
+            //   builder: (context) {
+            //     return saveLadderAlertDialog("Save the ladder?");
+            //   },
+            // );
             showDialog(
               context: context,
               builder: (context) {
-                return saveLadderAlertDialog("Save the ladder?");
+                return continueTradingAfterTargetDialog("Do you want continue trading after ladder hit the target price");
               },
             );
           },
@@ -1191,7 +1286,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       children: [
         Expanded(
           child: Text(
-            "Ext. cash (per tr.)",
+            "Ext. cash (per order)",
             // style: TextStyle(
             //   fontWeight: FontWeight.bold,
             //   color: Colors.white,

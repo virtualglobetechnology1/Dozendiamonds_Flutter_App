@@ -589,22 +589,45 @@ class _CreateLadder3State extends State<CreateLadder3> {
   Widget nextBtn() {
     return ElevatedButton(
         onPressed: () {
-          if (!_isBtnClicked) {
-            if (_stateProvider!.cashAllocatedWarning.length == 0 &&
-                _stateProvider!.initialBuyQtyWarning.length == 0) {
-              _isBtnClicked = true;
-              _stateProvider!.updateInitialBuyQuantityEvenly();
-              _stateProvider!.calculateOptimalParameters();
-              // _stateProvider!.updateLimitCashNeeded(false);
-              // _stateProvider!.updateCeilingBuySellQtyBool = true;
-              _navigationProvider.selectedIndex = 7;
-              // Navigator.of(context).push(MaterialPageRoute(builder: ((context) {
-              //   _isBtnClicked = false;
-              //   _stateProvider!.updateLimitCashNeeded(false);
-              //   return CreateLadder4();
-              // })));
+
+
+          double initialBuyQty = 0;
+          if(_stateProvider!.initialBuyQtyController.text != "") {
+            initialBuyQty = double.parse(_stateProvider!.initialBuyQtyController.text);
+          }
+
+          if(_stateProvider!.actualInitialBuyCash <= 0 || initialBuyQty <= 0) {
+            showDialog(
+              context: context,
+              barrierDismissible: false,
+              builder: (context) {
+                return warningMessageDialog(
+                    "Cash Allocated is not enough for creating a ladder please add more cash",
+                    context);
+              },
+            );
+          } else {
+            if (!_isBtnClicked) {
+              print("inside _isBtnClicked");
+              print(_stateProvider!.cashAllocatedWarning.length);
+              print(_stateProvider!.initialBuyQtyWarning.length);
+              if (_stateProvider!.cashAllocatedWarning.length == 0 &&
+                  _stateProvider!.initialBuyQtyWarning.length == 0) {
+                _isBtnClicked = true;
+                _stateProvider!.updateInitialBuyQuantityEvenly();
+                _stateProvider!.calculateOptimalParameters();
+                // _stateProvider!.updateLimitCashNeeded(false);
+                // _stateProvider!.updateCeilingBuySellQtyBool = true;
+                _navigationProvider.selectedIndex = 7;
+                // Navigator.of(context).push(MaterialPageRoute(builder: ((context) {
+                //   _isBtnClicked = false;
+                //   _stateProvider!.updateLimitCashNeeded(false);
+                //   return CreateLadder4();
+                // })));
+              }
             }
           }
+
         },
         child: Text("Select ladder Step Size"));
   }
@@ -798,5 +821,79 @@ class _CreateLadder3State extends State<CreateLadder3> {
             ],
           ),
         ));
+  }
+
+  Widget warningMessageDialog(String msg, BuildContext context) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                10,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Warning",
+                  style: const TextStyle(
+                    fontSize: 18,
+                    color: Colors.yellow,
+                  ),
+                ),
+                SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 30,
+                      width: 80,
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text(
+                          "Ok",
+                          style: TextStyle(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

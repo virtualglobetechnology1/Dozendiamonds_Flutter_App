@@ -1,9 +1,15 @@
 class HttpApiConstant {
   // https://dduat.virtualglobetechnology.com
-  static const baseUrl = "https://uatdd.virtualglobetechnology.com/user/";
-  static const baseUrl1 = "https://uatdd.virtualglobetechnology.com/stocks/";
+
+  // static const baseUrl = "https://uatdd.virtualglobetechnology.com/user/";
+  // static const baseUrl1 = "https://uatdd.virtualglobetechnology.com/stocks/";
+  // static const baseUrl2 =
+  //     "https://uatdd.virtualglobetechnology.com/ladderRouter/user/";
+
+  static const baseUrl = "https://api-app.dozendiamonds.com/user/";
+  static const baseUrl1 = "https://api-app.dozendiamonds.com/stocks/";
   static const baseUrl2 =
-      "https://uatdd.virtualglobetechnology.com/ladderRouter/user/";
+      "https://api-app.dozendiamonds.com/ladderRouter/user/";
 
   static const clientID = "DOZEN_DIAMONDS_CLIENT_ID";
   static const secretKey =

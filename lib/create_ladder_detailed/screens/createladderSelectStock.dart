@@ -532,7 +532,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   children: [
                     SizedBox(
                       height: 30,
-                      width: 50,
+                      width: 80,
                       child: ElevatedButton(
                         onPressed: () async {
                           Navigator.of(context).pop();
@@ -566,6 +566,11 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           return Center(
             child: ElevatedButton(
               onPressed: () async {
+
+                double unallocatedCash = stateProvider!.accountUnallocatedCash ?? 0.0;
+                double assignedCash = stateProvider!.sumOfAssignedCashForLadder ?? 0.0;
+
+                double unAssignedCash = unallocatedCash - assignedCash;
                 if (stateProvider!.insufficientCashAllocated) {
                   showDialog(
                     context: context,
@@ -575,6 +580,18 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                           "You have allocated more cash than available. Please adjust the allocation to fit within your available cash",
                           context);
                     },
+                  );
+                } else if (unAssignedCash < 0) {
+
+                  showDialog(
+                    context: context,
+                    barrierDismissible: false,
+                    builder: (context) {
+                      return warningMessageDialog(
+                          "In Sufficient Cash",
+                          context);
+                    },
+
                   );
                 } else {
                   print("help is here ${value.ladderCreationScreen1.length}");
