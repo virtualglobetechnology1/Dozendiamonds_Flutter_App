@@ -62,7 +62,7 @@ class CreateLadderRequest extends ApiRequestResponse {
     data['lad_initial_buy_price'] = this.ladInitialBuyPrice;
     data['lad_step_size'] = this.ladStepSize;
     data['target_price_multiplier'] = this.targetPriceMultiplier;
-    // data['continue_trading_after_hitting_target_price'] = this.continueTradingAfterHittingTargetPrice;
+    data['continue_trading_after_hitting_target_price'] = this.continueTradingAfterHittingTargetPrice;
     return data;
   }
 }
