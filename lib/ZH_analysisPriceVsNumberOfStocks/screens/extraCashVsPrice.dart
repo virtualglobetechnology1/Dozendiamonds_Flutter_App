@@ -107,42 +107,56 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         ));
       }
 
+      int j=0;
       selectedGraphData.add(LineChartBarData(
         spots: hiddenGraphData,
 
         // color: Color.fromARGB(255, 0, 145, 255),
-        color: Colors.white,
-        barWidth: 3,
+        color: Colors.blue,
+        barWidth: 1,
         dotData: FlDotData(
           getDotPainter: (p0, p1, p2, p3) {
-            for (var i = 0; i < graphData.data!.length; i++) {
-              if (p0.x == graphData.data![i].priceOfStock! &&
-                  p0.y ==
-                      double.parse(
-                          (graphData.data![i].priceOfStock!).toString())) {
-                if (graphData.data![i].type == 'BUY') {
-                  if (i == 0) {
-                    return FlDotCrossPainter(
-                        color: Color.fromARGB(255, 0, 255, 34), size: 12);
-                  } else if (i == graphData.data!.length - 1) {
-                    return FlDotSquarePainter(
-                        color: Color.fromARGB(255, 0, 255, 34), size: 8);
-                  } else {
-                    return FlDotCirclePainter(
-                        color: Color.fromARGB(255, 0, 255, 34));
-                  }
-                } else if (graphData.data![i].type == 'SELL') {
-                  if (i == 0) {
-                    return FlDotCrossPainter(
-                        color: const Color.fromARGB(255, 255, 0, 0), size: 12);
-                  } else if (i == graphData.data!.length - 1) {
-                    return FlDotSquarePainter(
-                        color: const Color.fromARGB(255, 255, 0, 0), size: 8);
-                  } else {
-                    return FlDotCirclePainter(
-                        color: const Color.fromARGB(255, 255, 0, 0));
-                  }
-                }
+
+            if(j >= graphData.data!.length - 1) {
+              j = 0;
+            } else {
+              j++;
+            }
+
+            if(j>graphData.data!.length - 1){
+              j = graphData.data!.length - 1;
+            }
+
+
+            if (graphData.data![j].type?.toLowerCase() == 'buy') {
+              if (j == 0) {
+                return FlDotCirclePainter(
+                    color: Color.fromARGB(255, 0, 255, 34));
+                // return FlDotCrossPainter(
+                //     color: Color.fromARGB(255, 0, 255, 34), size: 12);
+              } else if (j == graphData.data!.length - 1) {
+                return FlDotCirclePainter(
+                    color: Color.fromARGB(255, 0, 255, 34));
+                // return FlDotSquarePainter(
+                //     color: Color.fromARGB(255, 0, 255, 34), size: 8);
+              } else {
+                return FlDotCirclePainter(
+                    color: Color.fromARGB(255, 0, 255, 34));
+              }
+            } else if (graphData.data![j].type?.toLowerCase() == 'sell') {
+              if (j == 0) {
+                return FlDotCirclePainter(
+                    color: const Color.fromARGB(255, 255, 0, 0));
+                // return FlDotCrossPainter(
+                //     color: const Color.fromARGB(255, 255, 0, 0), size: 12);
+              } else if (j == graphData.data!.length - 1) {
+                return FlDotCirclePainter(
+                    color: const Color.fromARGB(255, 255, 0, 0));
+                // return FlDotSquarePainter(
+                //     color: const Color.fromARGB(255, 255, 0, 0), size: 8);
+              } else {
+                return FlDotCirclePainter(
+                    color: const Color.fromARGB(255, 255, 0, 0));
               }
             }
 
