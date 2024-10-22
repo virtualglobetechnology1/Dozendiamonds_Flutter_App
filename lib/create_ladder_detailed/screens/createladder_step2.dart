@@ -360,19 +360,33 @@ class _CreateLadder2State extends State<CreateLadder2> {
   Widget nextBtn() {
     return ElevatedButton(
       onPressed: () {
-        if (!_isBtnClicked) {
-          if (_stateProvider!.minimumPriceWarning.length == 0 &&
-              _stateProvider!.targetPriceWarning.length == 0) {
-            _isBtnClicked = true;
-            _navigationProvider.previousSelectedIndex =
-                _navigationProvider.selectedIndex;
-            _navigationProvider.selectedIndex = 6;
-            // Navigator.of(context).push(MaterialPageRoute(builder: (context) {
-            //   _isBtnClicked = false;
-            //   return CreateLadder3();
-            // }));
+        if(_stateProvider!.targetPrice <= 0 || _stateProvider!.k <= 0) {
+          showDialog(
+            context: context,
+            barrierDismissible: false,
+            builder: (context) {
+              return warningMessageDialog(
+                  "Cash Allocated is not enough for creating a ladder please add more cash",
+                  context);
+            },
+          );
+        } else {
+          if (!_isBtnClicked) {
+            if (_stateProvider!.minimumPriceWarning.length == 0 &&
+                _stateProvider!.targetPriceWarning.length == 0) {
+              _isBtnClicked = true;
+              _navigationProvider.previousSelectedIndex =
+                  _navigationProvider.selectedIndex;
+              _navigationProvider.selectedIndex = 6;
+              // Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+              //   _isBtnClicked = false;
+              //   return CreateLadder3();
+              // }));
+            }
           }
         }
+
+
       },
       child: Text("Select ladder Initial Buy"),
     );
@@ -529,5 +543,79 @@ class _CreateLadder2State extends State<CreateLadder2> {
             ],
           ),
         ));
+  }
+
+  Widget warningMessageDialog(String msg, BuildContext context) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                10,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Warning",
+                  style: const TextStyle(
+                    fontSize: 18,
+                    color: Colors.yellow,
+                  ),
+                ),
+                SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 30,
+                      width: 80,
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text(
+                          "Ok",
+                          style: TextStyle(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

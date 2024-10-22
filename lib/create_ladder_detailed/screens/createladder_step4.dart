@@ -748,109 +748,131 @@ class _CreateLadder4State extends State<CreateLadder4> {
   Widget nextCreateLadderBtn() {
     return ElevatedButton(
         onPressed: () {
-          if (!_isBtnClicked) {
-            _isBtnClicked = true;
+
+          double initialBuyQty = 0;
+          if(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text != "") {
+            initialBuyQty = double.parse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text);
+          }
+
+          if(_stateProvider!.stepSize <= 0 || _stateProvider!.numberOfStepsAbove <= 0 || initialBuyQty <= 0) {
             showDialog(
               context: context,
+              barrierDismissible: false,
               builder: (context) {
-                _isBtnClicked = false;
-                print(
-                    "here is the cashNeeded for you ${_stateProvider!.cashNeeded}");
-                return ReviewLadderDialog(
-                  stockName: _stateProvider!
-                      .ladderCreationParametersScreen1.clpTicker!,
-                  tickerId: _stateProvider!
-                      .ladderCreationParametersScreen1.clpTickerId!,
-                  initialyProvidedTargetPrice:
-                      _stateProvider?.targetPrice ?? 0.0,
-                  initialPurchasePrice:
-                      _stateProvider!.initialBuyPrice.toString(),
-                  currentStockPrice: _stateProvider!.initialBuyPrice.toString(),
-                  allocatedCash: double.parse(
-                      _stateProvider!.actualCashAllocated.toString()),
-                  cashNeeded: _stateProvider!.cashNeeded,
-                  isMarketOrder: true,
-                  minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
-                  setDefaultBuySellQty: _stateProvider!.buySellQty,
-                  newLadder: true,
-                  symSecurityCode: _stateProvider!
-                      .ladderCreationParametersScreen1.clpTickerId,
-                  stepSize: _stateProvider!.calculatedStepSize,
-                  numberOfStepsAbove:
-                      _stateProvider!.calculatedNumberOfStepsAbove,
-                  numberOfStepsBelow: _stateProvider!.numberOfStepsBelow,
-                  initialBuyQty: int.tryParse((_stateProvider!
-                          .ladderCreationParametersScreen3
-                          .clpInitialBuyQuantity
-                          .text
-                          .replaceAll(",", "")
-                          .split(".")[0])) ??
-                      0,
-                  actualCashAllocated: _stateProvider!.actualCashAllocated,
-                  actualInitialBuyCash: _stateProvider!.actualInitialBuyCash,
-                  ladTargetPriceMultiplier:
-                      _stateProvider!.targetPriceMultiplier,
-                );
+                return warningMessageDialog(
+                    "Cash Allocated is not enough for creating a ladder please add more cash",
+                    context);
               },
-            ).then((dialogBoxResponse) async {
-              refreshLadderActivities(currencyConstantsProvider);
-              print("Dialog $dialogBoxResponse");
+            );
+          } else {
 
-              if (dialogBoxResponse == "ladderCreated") {
-                if (_stateProvider!.index ==
-                    _stateProvider!.ladderCreationScreen3.length - 1) {
-                  if (_stateProvider!.index == 0) {
-                    _tradeMainProvider!.updateTabBarIndex = 0;
-                    print("hello from the if statement");
-                    _navigationProvider.selectedIndex = 1;
-                  }
-                  _tradeMainProvider!.updateTabBarIndex = 0;
-                  _navigationProvider.selectedIndex = 1;
-                } else {
-                  // if (_stateProvider!.index == 0) {
-                  //   Navigator.pop(context);
-                  // }
-                  _stateProvider!.index = _stateProvider!.index + 1;
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => LadderCreationOptionScreen(
-                        indexOfLadder: _stateProvider!.index,
-                        message: "Choose your ladder creation option",
-                        navigationProvider: _navigationProvider,
-                        createLadderEasyProvider: createLadderEasyProvider,
-                        value:
-                            _stateProvider, // Replace with the correct value object
-                      ),
-                    ),
+            if (!_isBtnClicked) {
+              _isBtnClicked = true;
+              showDialog(
+                context: context,
+                builder: (context) {
+                  _isBtnClicked = false;
+                  print(
+                      "here is the cashNeeded for you ${_stateProvider!.cashNeeded}");
+                  return ReviewLadderDialog(
+                    stockName: _stateProvider!
+                        .ladderCreationParametersScreen1.clpTicker!,
+                    tickerId: _stateProvider!
+                        .ladderCreationParametersScreen1.clpTickerId!,
+                    initialyProvidedTargetPrice:
+                    _stateProvider?.targetPrice ?? 0.0,
+                    initialPurchasePrice:
+                    _stateProvider!.initialBuyPrice.toString(),
+                    currentStockPrice: _stateProvider!.initialBuyPrice.toString(),
+                    allocatedCash: double.parse(
+                        _stateProvider!.actualCashAllocated.toString()),
+                    cashNeeded: _stateProvider!.cashNeeded,
+                    isMarketOrder: true,
+                    minimumPriceForUpdateLadder: _stateProvider!.minimumPrice,
+                    setDefaultBuySellQty: _stateProvider!.buySellQty,
+                    newLadder: true,
+                    symSecurityCode: _stateProvider!
+                        .ladderCreationParametersScreen1.clpTickerId,
+                    stepSize: _stateProvider!.calculatedStepSize,
+                    numberOfStepsAbove:
+                    _stateProvider!.calculatedNumberOfStepsAbove,
+                    numberOfStepsBelow: _stateProvider!.numberOfStepsBelow,
+                    initialBuyQty: int.tryParse((_stateProvider!
+                        .ladderCreationParametersScreen3
+                        .clpInitialBuyQuantity
+                        .text
+                        .replaceAll(",", "")
+                        .split(".")[0])) ??
+                        0,
+                    actualCashAllocated: _stateProvider!.actualCashAllocated,
+                    actualInitialBuyCash: _stateProvider!.actualInitialBuyCash,
+                    ladTargetPriceMultiplier:
+                    _stateProvider!.targetPriceMultiplier,
                   );
+                },
+              ).then((dialogBoxResponse) async {
+                refreshLadderActivities(currencyConstantsProvider);
+                print("Dialog $dialogBoxResponse");
 
-                  _navigationProvider.selectedIndex = 5;
-                  // showDialog(
-                  //     context: context,
-                  //     barrierDismissible: false,
-                  //     builder: (context) {
-                  //       return showLadderCreationOptionDialog(
-                  //         _stateProvider!.index,
-                  //           "Select Ladder creation option",
-                  //           context,
-                  //           value,
-                  //           _navigationProvider,
-                  //           createLadderEasyProvider);
-                  //     },
-                  //   );
+                if (dialogBoxResponse == "ladderCreated") {
+                  if (_stateProvider!.index ==
+                      _stateProvider!.ladderCreationScreen3.length - 1) {
+                    if (_stateProvider!.index == 0) {
+                      _tradeMainProvider!.updateTabBarIndex = 0;
+                      print("hello from the if statement");
+                      _navigationProvider.selectedIndex = 1;
+                    }
+                    _tradeMainProvider!.updateTabBarIndex = 0;
+                    _navigationProvider.selectedIndex = 1;
+                  } else {
+                    // if (_stateProvider!.index == 0) {
+                    //   Navigator.pop(context);
+                    // }
+                    _stateProvider!.index = _stateProvider!.index + 1;
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => LadderCreationOptionScreen(
+                          indexOfLadder: _stateProvider!.index,
+                          message: "Choose your ladder creation option",
+                          navigationProvider: _navigationProvider,
+                          createLadderEasyProvider: createLadderEasyProvider,
+                          value:
+                          _stateProvider, // Replace with the correct value object
+                        ),
+                      ),
+                    );
 
-                  // Navigator.of(context).pushReplacement(
-                  //   MaterialPageRoute(
-                  //     builder: (context) => CreateLadder4(),
-                  //   ),
-                  // );
+                    _navigationProvider.selectedIndex = 5;
+                    // showDialog(
+                    //     context: context,
+                    //     barrierDismissible: false,
+                    //     builder: (context) {
+                    //       return showLadderCreationOptionDialog(
+                    //         _stateProvider!.index,
+                    //           "Select Ladder creation option",
+                    //           context,
+                    //           value,
+                    //           _navigationProvider,
+                    //           createLadderEasyProvider);
+                    //     },
+                    //   );
+
+                    // Navigator.of(context).pushReplacement(
+                    //   MaterialPageRoute(
+                    //     builder: (context) => CreateLadder4(),
+                    //   ),
+                    // );
+                  }
                 }
-              }
-            }).catchError((err) {
-              print(err);
-            });
+              }).catchError((err) {
+                print(err);
+              });
+            }
+
           }
+
+
         },
         child: Text("Show ladder"));
   }
@@ -1136,6 +1158,80 @@ class _CreateLadder4State extends State<CreateLadder4> {
             )
           ],
         ),
+      ),
+    );
+  }
+
+  Widget warningMessageDialog(String msg, BuildContext context) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                10,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Warning",
+                  style: const TextStyle(
+                    fontSize: 18,
+                    color: Colors.yellow,
+                  ),
+                ),
+                SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 30,
+                      width: 80,
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text(
+                          "Ok",
+                          style: TextStyle(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
