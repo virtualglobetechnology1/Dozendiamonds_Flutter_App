@@ -6,7 +6,7 @@ const CACHE_NAME = 'flutter-app-cache';
 const RESOURCES = {"assets/AssetManifest.bin": "28c7b4dec1783c2635dbcbfdce21d36d",
 "assets/AssetManifest.json": "21b14ab8f563c9bc898af19d9bc78b24",
 "assets/FontManifest.json": "1a9524c302eb42a00eb2bf428ce59a0a",
-"assets/fonts/MaterialIcons-Regular.otf": "a7ef65b40046ec6a6ab185c16c64e83b",
+"assets/fonts/MaterialIcons-Regular.otf": "f9ceef0a1ad72357420196136006f0d8",
 "assets/lib/AB_Ladder/assets/AARTIIND.csv": "10cf7a68104b822757c40e47d4d8b259",
 "assets/lib/AB_Ladder/assets/AMZN.csv": "8668428b2543bf7fa2419e85d3207ac2",
 "assets/lib/AB_Ladder/assets/GOOG.csv": "38fcddfe240b532050d22ccac1832853",
@@ -384,9 +384,9 @@ const RESOURCES = {"assets/AssetManifest.bin": "28c7b4dec1783c2635dbcbfdce21d36d
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "438084bbb463c23c07dd19a590b1e2a0",
-"/": "438084bbb463c23c07dd19a590b1e2a0",
-"main.dart.js": "f0770d48c3d18c7c04e994b233d53b14",
+"index.html": "fa239be475acb6400465375cb139297b",
+"/": "fa239be475acb6400465375cb139297b",
+"main.dart.js": "e4202051769ea56a7c831459cf717230",
 "manifest.json": "ed67d5cf9a79e1f569e0a9993a32e5e0",
 "version.json": "e03b1a96483c83d06165649adfc72441"};
 // The application shell files that are downloaded before a service worker can
