@@ -286,9 +286,11 @@ class EnterClientIdAndSecretKey extends StatelessWidget {
                                 final value = await manageBrokersProvider.doUpstoxLogin();
                                 if(value) {
                                   navigationProvider.selectedIndex = 12;
-                                  Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(builder: (context) => const CommonScreen()),
+                                  Navigator.of(context).pushAndRemoveUntil(
+                                    MaterialPageRoute(
+                                      builder: (context) => CommonScreen(),
+                                    ),
+                                        (Route<dynamic> route) => false,
                                   );
                                 } else {
                                   // Fluttertoast.showToast(msg: "Something When Wrong");
@@ -297,6 +299,8 @@ class EnterClientIdAndSecretKey extends StatelessWidget {
 
 
                               }
+
+
                             },
                             child: const Text(
                               'Save Details',
