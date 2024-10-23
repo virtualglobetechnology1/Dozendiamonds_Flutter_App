@@ -78,7 +78,7 @@ class EnterClientIdAndSecretKey extends StatelessWidget {
                                   controller: manageBrokersProvider.upstoxClientIdTextController,
                                   borderRadius: 5,
 
-                                  currencyFormat: true,
+                                  currencyFormat: false,
                                   isFilled: true,
                                   elevation: 0,
                                   isLabelEnabled: false,
@@ -145,7 +145,7 @@ class EnterClientIdAndSecretKey extends StatelessWidget {
                                   // controller: createLadderEasyProvider.targetTextEditingController,
                                   borderRadius: 5,
                                   controller: manageBrokersProvider.upstoxSecretKeyTextController,
-                                  currencyFormat: true,
+                                  currencyFormat: false,
                                   isFilled: true,
                                   elevation: 0,
                                   isLabelEnabled: false,
@@ -210,7 +210,7 @@ class EnterClientIdAndSecretKey extends StatelessWidget {
                                 MyTextField(
                                   controller: manageBrokersProvider.upstoxCodeTextController,
                                   borderRadius: 5,
-                                  currencyFormat: true,
+                                  currencyFormat: false,
                                   isFilled: true,
                                   elevation: 0,
                                   isLabelEnabled: false,

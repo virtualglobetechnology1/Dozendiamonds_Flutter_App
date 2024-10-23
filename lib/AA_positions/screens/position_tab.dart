@@ -2,6 +2,7 @@ import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dar
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
@@ -9,6 +10,8 @@ import '../../AA_positions/models/close_position_request.dart';
 import 'package:flutter/material.dart';
 
 import '../../global/services/num_formatting.dart';
+import '../../global/widgets/custom_container.dart';
+import '../../global/widgets/my_text_field.dart';
 import '../models/get_all_open_position_response.dart';
 import '../services/positions_rest_api_service.dart';
 
@@ -31,6 +34,8 @@ class _PositionsTabState extends State<PositionsTab> {
   CurrencyConstants? _currencyConstantsProvider;
   String? stockName;
 
+  late PositionProvider positionProvider;
+
   @override
   void initState() {
     super.initState();
@@ -50,13 +55,13 @@ class _PositionsTabState extends State<PositionsTab> {
     });
   }
 
-  void closePositionRequest() async {
-    await PositionRestApiService().closePosition(closePositionReq!).then((res) {
+  void closePositionRequest(ClosePositionRequest requst) async {
+    await PositionRestApiService().closePosition(requst).then((res) {
       if (res.status!) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text("$stockName position closed successfully"),
+              content: Text("position closed successfully"),
             ),
           );
         }
@@ -67,69 +72,218 @@ class _PositionsTabState extends State<PositionsTab> {
     _positionProvider!.fetchPositions(_currencyConstantsProvider!);
   }
 
-  Future<void> closePositionDialog(String? stock, int? quantity,
-      String? totalReturn, ClosePositionRequest closePositnRequest) {
+    Future<void> closePositionDialog(String? positionId, int? quantity) {
     return showDialog(
         context: context,
         builder: (BuildContext context) {
-          return AlertDialog(
-            title: Text(
-              'Close position for $stockName',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.blue,
-              ),
-            ),
-            content: Text(
-                'Are you sure you want to close postion for $stockName ? \nTotal return: $totalReturn \nTotal quantity: $quantity'),
-            actions: [
-              Row(
-                children: [
-                  SizedBox(
-                    width: 5,
+          return StatefulBuilder(
+              builder: (context, setStateSB) {
+              return AlertDialog(
+                title: Text(
+                  'Close position',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.blue,
                   ),
-                  Expanded(
-                    child: ElevatedButton(
-                        onPressed: () async {
-                          closePositionReq = closePositnRequest;
-                          stockName = stock;
-                          Navigator.pop(context);
-                          closePositionRequest();
-                        },
-                        child: Text('Proceed')),
-                  ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      child: Text('Cancel'),
-                      style: OutlinedButton.styleFrom(
-                          side: BorderSide(
-                        color: Colors.blue,
-                      )),
+                ),
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                        'Select Product type'
                     ),
-                  ),
-                  SizedBox(
-                    width: 5,
-                  ),
+
+                    SizedBox(
+                      height: 5,
+                    ),
+
+                    buildClosePositionDropDown(context, setStateSB),
+
+                    SizedBox(
+                      height: 5,
+                    ),
+
+                    (positionProvider.showLimitPriceTextField)
+                        ?buildClosePositionPriceTextField(context)
+                        :Container(),
+                  ],
+                ),
+                actions: [
+                  Row(
+                    children: [
+                      SizedBox(
+                        width: 5,
+                      ),
+                      Expanded(
+                        child: ElevatedButton(
+                            onPressed: () async {
+                              ClosePositionRequest closePositionReq;
+                              // stockName = stock;
+
+                              if(positionProvider.selectedProductType == "LIMIT" && positionProvider.limitPrice == 'null') {
+                                positionProvider.limitPriceErrorText = "Please enter limit price";
+                              } else {
+
+                                if(positionProvider.selectedProductType == "LIMIT") {
+
+                                  closePositionReq = ClosePositionRequest(
+                                      postnId: int.parse(positionId ?? "0"),
+                                      productType: positionProvider.selectedProductType,
+                                      limitPrice: double.parse(positionProvider.limitPrice)
+                                  );
+                                } else {
+
+                                  closePositionReq = ClosePositionRequest(
+                                      postnId: int.parse(positionId ?? "0"),
+                                      productType: positionProvider.selectedProductType,
+                                      limitPrice: null,
+                                  );
+
+                                }
+                                Navigator.pop(context);
+                                closePositionRequest(closePositionReq);
+
+                              }
+
+                              setStateSB((){});
+
+                            },
+                            child: Text('Proceed')),
+                      ),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                          child: Text('Cancel'),
+                          style: OutlinedButton.styleFrom(
+                              side: BorderSide(
+                            color: Colors.blue,
+                          )),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 5,
+                      ),
+                    ],
+                  )
                 ],
-              )
-            ],
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(7),
-              side: const BorderSide(
-                color: Colors.white,
-                width: 1,
-              ),
-            ),
-            actionsAlignment: MainAxisAlignment.center,
-            backgroundColor: const Color(0xFF15181F),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(7),
+                  side: const BorderSide(
+                    color: Colors.white,
+                    width: 1,
+                  ),
+                ),
+                actionsAlignment: MainAxisAlignment.center,
+                backgroundColor: const Color(0xFF15181F),
+              );
+            }
           );
         });
+  }
+
+  Widget buildClosePositionPriceTextField(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MyTextField(
+          textInputFormatters: <TextInputFormatter>[
+            FilteringTextInputFormatter.digitsOnly
+          ],
+          borderRadius: 5,
+
+          currencyFormat: false,
+          isFilled: true,
+          elevation: 0,
+          isLabelEnabled: false,
+          borderWidth: 1,
+          fillColor: Colors.transparent,
+          contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+
+          onChanged: (value) {
+            print(value);
+
+            if(value.isEmpty) {
+              positionProvider.limitPrice = 'null';
+            } else {
+              positionProvider.limitPrice = value;
+            }
+
+          },
+          borderColor: Colors.white,
+          labelText: "Enter Target",
+          hintText: "Enter Target",
+          maxLength: 9,
+          counterText: "",
+
+          overrideHintText: true,
+
+          focusedBorderColor: Colors.white,
+          isPasswordField: false,
+
+          isEnabled: true,
+          // showLeadingWidget: true,
+
+          keyboardType: TextInputType.number,
+
+          validator: (value) {
+
+          },
+        ),
+        (positionProvider.limitPriceErrorText == "")
+            ? Container()
+            : Text(positionProvider.limitPriceErrorText,
+            style: TextStyle(color: Colors.red))
+      ],
+    );
+  }
+
+  Widget buildClosePositionDropDown(BuildContext context, setStateSB) {
+    return CustomContainer(
+      borderColor: Colors.white,
+      borderWidth: 1,
+      backgroundColor: Colors.transparent,
+      height: 40,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 8, right: 8.0),
+        child: DropdownButtonHideUnderline(
+            child: DropdownButton<String?>(
+              onChanged: (String? value) {
+                // tradeMainState.updateSelectedTickerForSimulation =
+                //     value;
+                positionProvider.selectedProductType = value!;
+
+                print(positionProvider.selectedProductType);
+
+                if(positionProvider.selectedProductType == "MARKET") {
+                  positionProvider.limitPrice = 'null';
+                }
+
+                if(positionProvider.selectedProductType == "LIMIT") {
+                  positionProvider.showLimitPriceTextField = true;
+                } else {
+                  positionProvider.showLimitPriceTextField = false;
+                }
+                setStateSB((){});
+
+              },
+              dropdownColor: Colors.black,
+              value: positionProvider.selectedProductType,
+              items: positionProvider.productType
+                  .map((sortType) =>
+                  DropdownMenuItem<String>(
+                    child: Text(sortType!),
+                    value: sortType,
+                  ))
+                  .toList(),
+            )),
+      ),
+    );
   }
 
   Widget positionUI({required Data position, required int index}) {
@@ -299,19 +453,17 @@ class _PositionsTabState extends State<PositionsTab> {
                           onPressed: () {
                             _positionProvider!
                                 .updatePositionBtnVisibilityAtIndex = index;
-                            Fluttertoast.showToast(
-                                msg: "This feature will unlock soon");
+                            // Fluttertoast.showToast(
+                            //     msg: "This feature will unlock soon");
                             // ClosePositionRequest closePositionReq =
                             // ClosePositionRequest(
-                            //     posId: position.postnId.toString(),
-                            //     posLadName: position.p,
-                            //     posStockName: position.posStockName);
-                            // closePositionDialog(
-                            //   position.posStockName,
-                            //   position.posTotalBuyQty,
-                            //   position.totalReturn,
-                            //   closePositionReq,
-                            // );
+                            //     postnId: position.postnId.toString(),
+                            //     productType: position.p,
+                            //     limitPrice: position.posStockName);
+                            closePositionDialog(
+                              position.postnId.toString(),
+                              position.postnTotalQuantity,
+                            );
                           },
                           child: Text(
                             'Close position',
@@ -354,6 +506,7 @@ class _PositionsTabState extends State<PositionsTab> {
 
   @override
   Widget build(BuildContext context) {
+    positionProvider = Provider.of<PositionProvider>(context, listen: true);
     return Consumer<PositionProvider>(builder: (_, state, __) {
       // Checking if loading is required
       if (state.isLoading) {

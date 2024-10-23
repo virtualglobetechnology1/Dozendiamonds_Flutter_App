@@ -68,7 +68,7 @@ class PositionRestApiService {
 
       final userId = await authentication.getUserID();
       var payload = json.encode(closePositon.toJson());
-      var url = Uri.parse("$baseUrl$userId/position/close");
+      var url = Uri.parse("$baseUrl_v2$userId/position/close");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
@@ -80,6 +80,11 @@ class PositionRestApiService {
           );
         },
       );
+
+      print("below is data of position close api");
+      print(url);
+      print(payload);
+      print(response.body);
       if (httpStatusChecker(response)) {
         return ClosePositionResponse().fromJson(jsonDecode(response.body));
       } else {
