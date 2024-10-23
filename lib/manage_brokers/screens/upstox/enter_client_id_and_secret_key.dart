@@ -1,0 +1,332 @@
+import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
+import 'package:dozen_diamond/manage_brokers/screens/broker_setup_successfull.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
+
+import '../../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../../global/functions/screenWidthRecoginzer.dart';
+import '../../../global/widgets/my_text_field.dart';
+import '../../stateManagement/manage_brokers_provider.dart';
+
+class EnterClientIdAndSecretKey extends StatelessWidget {
+
+  late ManageBrokersProvider manageBrokersProvider;
+  late NavigationProvider navigationProvider;
+
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
+    manageBrokersProvider = Provider.of<ManageBrokersProvider>(context, listen: true);
+    navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
+
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: SafeArea(
+          child: Stack(
+            children: [
+
+              Center(
+                child: Container(
+                  width: screenWidth == 0 ? null : screenWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: AppBar().preferredSize.height * 1.5,
+                      ),
+
+                      Container(
+                        margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
+                        child: Text(
+                          "Upstox",
+                          style:
+                          TextStyle(
+                              fontSize: 25,
+                              color: Color(0xFFffffff),
+                              fontWeight: FontWeight.w500
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 20,
+                      ),
+
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+
+                            Text(
+                              "Client Id",
+                              style: TextStyle(
+                                fontSize: 18
+                              ),
+                            ),
+
+                            SizedBox(
+                              height: 5,
+                            ),
+
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                MyTextField(
+                                  controller: manageBrokersProvider.upstoxClientIdTextController,
+                                  borderRadius: 5,
+
+                                  currencyFormat: true,
+                                  isFilled: true,
+                                  elevation: 0,
+                                  isLabelEnabled: false,
+                                  borderWidth: 1,
+                                  fillColor: Colors.transparent,
+                                  contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+
+                                  onChanged: (value) {
+
+                                  },
+                                  borderColor: Colors.white,
+                                  labelText: "Enter Client Id",
+                                  hintText: "Enter Client Id",
+                                  counterText: "",
+
+                                  overrideHintText: true,
+
+                                  focusedBorderColor: Colors.white,
+                                  isPasswordField: false,
+
+                                  isEnabled: true,
+                                  // showLeadingWidget: true,
+
+                                  validator: (value) {
+
+                                  },
+                                ),
+
+                                (manageBrokersProvider.upstoxClientIdFieldError == "")
+                                    ? Container()
+                                    : Text(manageBrokersProvider.upstoxClientIdFieldError,
+                                    style: TextStyle(color: Colors.red))
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 20,
+                      ),
+
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+
+                            Text(
+                              "Secret Key",
+                              style: TextStyle(
+                                  fontSize: 18
+                              ),
+                            ),
+
+                            SizedBox(
+                              height: 5,
+                            ),
+
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                MyTextField(
+                                  // controller: createLadderEasyProvider.targetTextEditingController,
+                                  borderRadius: 5,
+                                  controller: manageBrokersProvider.upstoxSecretKeyTextController,
+                                  currencyFormat: true,
+                                  isFilled: true,
+                                  elevation: 0,
+                                  isLabelEnabled: false,
+                                  borderWidth: 1,
+                                  fillColor: Colors.transparent,
+                                  contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+
+                                  onChanged: (value) {
+
+                                  },
+                                  borderColor: Colors.white,
+                                  labelText: "Enter Secret Key",
+                                  hintText: "Enter Secret Key",
+                                  counterText: "",
+
+                                  overrideHintText: true,
+
+                                  focusedBorderColor: Colors.white,
+                                  isPasswordField: false,
+
+                                  isEnabled: true,
+                                  // showLeadingWidget: true,
+
+                                  validator: (value) {
+
+                                  },
+                                ),
+                                (manageBrokersProvider.upstoxSecretKeyFieldError == "")
+                                    ? Container()
+                                    : Text(manageBrokersProvider.upstoxSecretKeyFieldError,
+                                    style: TextStyle(color: Colors.red))
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 20,
+                      ),
+
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+
+                            Text(
+                              "Code",
+                              style: TextStyle(
+                                  fontSize: 18
+                              ),
+                            ),
+
+                            SizedBox(
+                              height: 5,
+                            ),
+
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                MyTextField(
+                                  controller: manageBrokersProvider.upstoxCodeTextController,
+                                  borderRadius: 5,
+                                  currencyFormat: true,
+                                  isFilled: true,
+                                  elevation: 0,
+                                  isLabelEnabled: false,
+                                  borderWidth: 1,
+                                  fillColor: Colors.transparent,
+                                  contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+
+                                  onChanged: (value) {
+
+                                  },
+                                  borderColor: Colors.white,
+                                  labelText: "Enter Code",
+                                  hintText: "Enter Code",
+                                  counterText: "",
+
+                                  overrideHintText: true,
+
+                                  focusedBorderColor: Colors.white,
+                                  isPasswordField: false,
+
+                                  isEnabled: true,
+                                  // showLeadingWidget: true,
+
+                                  validator: (value) {
+
+                                  },
+                                ),
+                                (manageBrokersProvider.upstoxCodeFieldError == "")
+                                    ? Container()
+                                    : Text(manageBrokersProvider.upstoxCodeFieldError,
+                                    style: TextStyle(color: Colors.red))
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 20,
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          ElevatedButton(
+                            style: OutlinedButton.styleFrom(
+                              padding: EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              side: const BorderSide(
+                                color: Color(0xFF0099CC),
+                              ),
+                            ),
+                            onPressed: () async {
+                              if(manageBrokersProvider.upstoxClientIdTextController.text == "") {
+                                manageBrokersProvider.upstoxClientIdFieldError = "Please enter client Id";
+                              }
+
+                              if(manageBrokersProvider.upstoxSecretKeyTextController.text == "") {
+                                manageBrokersProvider.upstoxSecretKeyFieldError = "Please enter Secret Key";
+                              }
+
+                              if(manageBrokersProvider.upstoxCodeTextController.text == "") {
+                                manageBrokersProvider.upstoxCodeFieldError = "Please enter Code";
+                              }
+
+                              if(manageBrokersProvider.upstoxClientIdTextController.text != "" &&
+                                  manageBrokersProvider.upstoxSecretKeyTextController.text != "" &&
+                                  manageBrokersProvider.upstoxCodeTextController.text != ""
+                              ) {
+
+                                final value = await manageBrokersProvider.doUpstoxLogin();
+                                if(value) {
+                                  navigationProvider.selectedIndex = 12;
+                                  Navigator.of(context).pushAndRemoveUntil(
+                                    MaterialPageRoute(
+                                      builder: (context) => CommonScreen(),
+                                    ),
+                                        (Route<dynamic> route) => false,
+                                  );
+                                } else {
+                                  // Fluttertoast.showToast(msg: "Something When Wrong");
+                                }
+
+
+
+                              }
+
+
+                            },
+                            child: const Text(
+                              'Save Details',
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ],
+                      ),
+
+
+                    ],
+                  ),
+                ),
+              ),
+
+
+              CustomHomeAppBarWithProvider(
+                backButton: true,
+                widthOfWidget: screenWidth,
+                isForPop:
+                true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

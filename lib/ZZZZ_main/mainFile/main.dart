@@ -31,6 +31,7 @@ import '../../global/services/stock_price_listener.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
 
+import '../../manage_brokers/stateManagement/manage_brokers_provider.dart';
 import '../../merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
 import '../services/push_notification.dart';
 
@@ -117,6 +118,7 @@ class _MyAppState extends State<MyApp> {
             value: CreateLadderEasyProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: SettingProvider()),
         ChangeNotifierProvider.value(value: MergeLadderProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: ManageBrokersProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

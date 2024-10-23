@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
 
 import '../../global/constants/shared_preferences_manager.dart';
+import '../../manage_brokers/screens/broker_list.dart';
 
 class SettingPage extends StatefulWidget {
   const SettingPage({super.key});
@@ -388,16 +389,28 @@ class _SettingPageState extends State<SettingPage> {
                           height: 10,
                         ),
 
+                        manageBrokersOption(context),
+
+                        SizedBox(
+                          height: 10,
+                        ),
+
                         Padding(
                           padding: const EdgeInsets.only(left: 15.0, right: 15),
-                          child: Divider(),
+                          child: Divider(
+                            height: 10,
+                          ),
                         ),
 
                         SizedBox(
                           height: 10,
                         ),
 
-                        contactCustomerSupportOption(context)
+                        contactCustomerSupportOption(context),
+
+                        SizedBox(
+                          height: 20,
+                        ),
                         // displaySettings(multipleLadder),
                       ],
                     ),
@@ -412,6 +425,36 @@ class _SettingPageState extends State<SettingPage> {
               )
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget manageBrokersOption(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(15.0),
+      child: InkWell(
+        onTap: () {
+
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => BrokerList(),
+            ),
+          );
+
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "Manage Brokers",
+              style: TextStyle(fontSize: 17),
+            ),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 15,
+            )
+          ],
         ),
       ),
     );
