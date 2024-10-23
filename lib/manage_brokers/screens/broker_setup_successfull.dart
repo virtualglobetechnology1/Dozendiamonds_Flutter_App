@@ -1,0 +1,76 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../global/functions/screenWidthRecoginzer.dart';
+import '../stateManagement/manage_brokers_provider.dart';
+
+class BrokerSetupSuccessfull extends StatelessWidget {
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
+
+  late ManageBrokersProvider manageBrokersProvider;
+
+  void _triggerDrawer() {
+    _key.currentState!.openDrawer();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+
+    double screenWidth = screenWidthRecognizer(context);
+    manageBrokersProvider = Provider.of<ManageBrokersProvider>(context, listen: true);
+
+    return Scaffold(
+      key: _key,
+      drawer: const NavigationDrawerWidget(),
+      body: SingleChildScrollView(
+        child: SafeArea(
+          child: Stack(
+            children: [
+
+              Center(
+                child: Container(
+                  width: screenWidth == 0 ? null : screenWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+
+                      Container(
+                        height: MediaQuery.of(context).size.height,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              "Broker Setup Successfully",
+                              style:
+                              TextStyle(
+                                  fontSize: 25,
+                                  color: Color(0xFFffffff),
+                                  fontWeight: FontWeight.w500
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+
+                    ],
+                  ),
+                ),
+              ),
+
+
+              CustomHomeAppBarWithProvider(
+                backButton: false,
+                leadingAction: _triggerDrawer,
+                  widthOfWidget: screenWidth
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
