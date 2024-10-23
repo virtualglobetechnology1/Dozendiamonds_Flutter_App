@@ -593,7 +593,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
 
           double initialBuyQty = 0;
           if(_stateProvider!.initialBuyQtyController.text != "") {
-            initialBuyQty = double.parse(_stateProvider!.initialBuyQtyController.text);
+            initialBuyQty = double.parse(_stateProvider!.initialBuyQtyController.text.replaceAll(",", "").replaceAll(" ", ""));
           }
 
           if(_stateProvider!.actualInitialBuyCash <= 0 || initialBuyQty <= 0) {
