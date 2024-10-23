@@ -313,6 +313,10 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
               getTitlesWidget: (value, meta) {
                 Widget axisTitle = Text(formatter.format(value));
                 // A workaround to hide the max value title as FLChart is overlapping it on top of previous
+                if (value == meta.min) {
+                  return Container();
+                }
+
                 if (value == meta.max) {
                   final remainder = value % meta.appliedInterval;
                   if (remainder != 0.0 &&
@@ -337,6 +341,11 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
               getTitlesWidget: (value, meta) {
                 Widget axisTitle = Text(formatter.format(value));
                 // A workaround to hide the max value title as FLChart is overlapping it on top of previous
+
+                if (value == meta.min) {
+                  return Container();
+                }
+
                 if (value == meta.max) {
                   final remainder = value % meta.appliedInterval;
                   if (remainder != 0.0 &&
@@ -367,10 +376,10 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
         ),
         // backgroundColor: Colors.white,
       ),
-      // duration: Duration(milliseconds: 150),
-      // curve: Curves.linear,
-      swapAnimationDuration: Duration(milliseconds: 150), // Optional
-      swapAnimationCurve: Curves.linear, // Optional
+      duration: Duration(milliseconds: 150),
+      curve: Curves.linear,
+      // swapAnimationDuration: Duration(milliseconds: 150), // Optional
+      // swapAnimationCurve: Curves.linear, // Optional
     );
   }
 
