@@ -749,9 +749,11 @@ class _CreateLadder4State extends State<CreateLadder4> {
     return ElevatedButton(
         onPressed: () {
 
+          print(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text);
+
           double initialBuyQty = 0;
           if(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text != "") {
-            initialBuyQty = double.parse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text);
+            initialBuyQty = double.parse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",", "").replaceAll(" ", ""));
           }
 
           if(_stateProvider!.stepSize <= 0 || _stateProvider!.numberOfStepsAbove <= 0 || initialBuyQty <= 0) {
