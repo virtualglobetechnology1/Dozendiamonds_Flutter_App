@@ -280,7 +280,8 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           ladNumOfStepsBelow: widget.numberOfStepsBelow,
           ladStepSize: _stepSize,
           targetPriceMultiplier: widget.ladTargetPriceMultiplier,
-          continueTradingAfterHittingTargetPrice: _continueTradingAfterHittingTargetPrice,
+          continueTradingAfterHittingTargetPrice:
+              _continueTradingAfterHittingTargetPrice,
         ),
       );
       Navigator.of(context).pop("ladderCreated");
@@ -339,8 +340,6 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                             return saveLadderAlertDialog("Save the ladder?");
                           },
                         );
-
-
                       },
                       child: const Text(
                         "Yes",
@@ -644,7 +643,6 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     );
   }
 
-
   Widget saveLadderBtn() {
     return Expanded(
       child: Container(
@@ -669,7 +667,8 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             showDialog(
               context: context,
               builder: (context) {
-                return continueTradingAfterTargetDialog("Do you want continue trading after ladder hit the target price");
+                return continueTradingAfterTargetDialog(
+                    "Do you want continue trading after ladder hit the target price");
               },
             );
           },
@@ -1151,7 +1150,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         const Expanded(
           flex: 2,
           child: Text(
-            "Trades(Buys/Sells)",
+            "Orders(Buys/Sells)",
             // style: TextStyle(
             //   fontWeight: FontWeight.bold,
             //   color: Colors.white,
