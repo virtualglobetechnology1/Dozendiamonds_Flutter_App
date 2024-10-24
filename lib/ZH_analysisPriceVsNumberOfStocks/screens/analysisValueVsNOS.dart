@@ -101,7 +101,7 @@ class _AnalysisPriceVsNumberOfStocksState
           ),
         ));
       }
-      int j=0;
+      int j = 0;
       selectedGraphData.add(LineChartBarData(
         spots: hiddenGraphData,
 
@@ -110,17 +110,15 @@ class _AnalysisPriceVsNumberOfStocksState
         barWidth: 1,
         dotData: FlDotData(
           getDotPainter: (p0, p1, p2, p3) {
-
-            if(j >= graphData.orders!.length - 1) {
+            if (j >= graphData.orders!.length - 1) {
               j = 0;
             } else {
               j++;
             }
 
-            if(j>graphData.orders!.length - 1){
+            if (j > graphData.orders!.length - 1) {
               j = graphData.orders!.length - 1;
             }
-
 
             if (graphData.orders![j].tradeType?.toLowerCase() == 'buy') {
               if (j == 0) {
@@ -137,7 +135,8 @@ class _AnalysisPriceVsNumberOfStocksState
                 return FlDotCirclePainter(
                     color: Color.fromARGB(255, 0, 255, 34));
               }
-            } else if (graphData.orders![j].tradeType?.toLowerCase() == 'sell') {
+            } else if (graphData.orders![j].tradeType?.toLowerCase() ==
+                'sell') {
               if (j == 0) {
                 return FlDotCirclePainter(
                     color: const Color.fromARGB(255, 255, 0, 0));
@@ -281,10 +280,10 @@ class _AnalysisPriceVsNumberOfStocksState
       ),
       // duration: Duration(milliseconds: 150),
       // curve: Curves.linear,
-      // swapAnimationDuration: Duration(milliseconds: 150), // Optional
-      // swapAnimationCurve: Curves.linear, // Optional
-      duration: Duration(milliseconds: 150),
-      curve: Curves.linear,
+      swapAnimationDuration: Duration(milliseconds: 150), // Optional
+      swapAnimationCurve: Curves.linear, // Optional
+      // duration: Duration(milliseconds: 150),
+      // curve: Curves.linear,
     );
   }
 

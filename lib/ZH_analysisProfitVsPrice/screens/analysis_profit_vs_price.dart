@@ -198,7 +198,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
               double.parse(graphData!.data![i].profit!)));
         }
 
-        int j=0;
+        int j = 0;
         selectedGraphDataTemp.add(LineChartBarData(
           spots: hiddenGraphData,
 
@@ -207,38 +207,46 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
           barWidth: 1,
           dotData: FlDotData(
             getDotPainter: (p0, p1, p2, p3) {
-
-              if(j >= graphData!.data!.length - 1) {
+              if (j >= graphData!.data!.length - 1) {
                 j = 0;
               } else {
                 j++;
               }
 
-              if(j>graphData!.data!.length - 1){
+              if (j > graphData!.data!.length - 1) {
                 j = graphData!.data!.length - 1;
               }
 
               if (graphData!.data![j].type?.toLowerCase() == 'buy') {
                 if (j == 0) {
-                  return FlDotCirclePainter(strokeColor: Color.fromARGB(255, 0, 255, 34),
-                    color: Color.fromARGB(255, 0, 255, 34), );
+                  return FlDotCirclePainter(
+                    strokeColor: Color.fromARGB(255, 0, 255, 34),
+                    color: Color.fromARGB(255, 0, 255, 34),
+                  );
                 } else if (j == graphData!.data!.length - 1) {
-                  return FlDotCirclePainter(strokeColor: Color.fromARGB(255, 0, 255, 34),
-                    color: Color.fromARGB(255, 0, 255, 34), );
+                  return FlDotCirclePainter(
+                    strokeColor: Color.fromARGB(255, 0, 255, 34),
+                    color: Color.fromARGB(255, 0, 255, 34),
+                  );
                 } else {
-                  return FlDotCirclePainter(strokeColor: Color.fromARGB(255, 0, 255, 34),
+                  return FlDotCirclePainter(
+                      strokeColor: Color.fromARGB(255, 0, 255, 34),
                       color: Color.fromARGB(255, 0, 255, 34));
                 }
               } else if (graphData!.data![j].type?.toLowerCase() == 'sell') {
                 if (j == 0) {
-                  return FlDotCirclePainter(strokeColor: Color.fromARGB(255, 255, 0, 0),
+                  return FlDotCirclePainter(
+                    strokeColor: Color.fromARGB(255, 255, 0, 0),
                     color: const Color.fromARGB(255, 255, 0, 0),
                   );
                 } else if (j == graphData!.data!.length - 1) {
-                  return FlDotCirclePainter(strokeColor: Color.fromARGB(255, 255, 0, 0),
-                    color: const Color.fromARGB(255, 255, 0, 0), );
+                  return FlDotCirclePainter(
+                    strokeColor: Color.fromARGB(255, 255, 0, 0),
+                    color: const Color.fromARGB(255, 255, 0, 0),
+                  );
                 } else {
-                  return FlDotCirclePainter(strokeColor: Color.fromARGB(255, 255, 0, 0),
+                  return FlDotCirclePainter(
+                      strokeColor: Color.fromARGB(255, 255, 0, 0),
                       color: const Color.fromARGB(255, 255, 0, 0));
                 }
               }
@@ -251,7 +259,6 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
         print("assigning value in j");
 
         selectedGraphData = selectedGraphDataTemp;
-
 
         _graphDataAvailable = selectedGraphData.length > 0;
       }
@@ -376,10 +383,10 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
         ),
         // backgroundColor: Colors.white,
       ),
-      duration: Duration(milliseconds: 150),
-      curve: Curves.linear,
-      // swapAnimationDuration: Duration(milliseconds: 150), // Optional
-      // swapAnimationCurve: Curves.linear, // Optional
+      // duration: Duration(milliseconds: 150),
+      // curve: Curves.linear,
+      swapAnimationDuration: Duration(milliseconds: 150), // Optional
+      swapAnimationCurve: Curves.linear, // Optional
     );
   }
 
