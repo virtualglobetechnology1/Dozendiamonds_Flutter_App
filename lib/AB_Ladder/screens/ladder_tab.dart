@@ -7,6 +7,7 @@ import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
 import 'package:dozen_diamond/merge_ladder/model/ladder_list_model.dart'
     as merge_ladder;
+import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
@@ -15,6 +16,8 @@ import '../../global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
 import '../../global/functions/helper.dart';
+import '../../global/widgets/custom_container.dart';
+import '../../global/widgets/my_text_field.dart';
 import '../../ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
 import '../models/delete_ladder_request.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
@@ -54,6 +57,7 @@ class _LadderTabState extends State<LadderTab> {
   late MergeLadderProvider mergeLadderProvider;
   late NavigationProvider navigationProvider;
   late FundsProvider fundsProvider;
+  late LadderProvider ladderProvider;
 
   @override
   void initState() {
@@ -684,14 +688,15 @@ class _LadderTabState extends State<LadderTab> {
                 onPressed: () async {
                   Navigator.pop(context);
                   // deleteLadder(ladderData);
-                  showDialog(
-                    context: context,
-                    builder: (context) {
-                      return deleteLadderAlertDialog(
-                          "You sure you want to delete this ladder?",
-                          ladderData);
-                    },
-                  );
+                  deleteLadderDialog(ladderData);
+                  // showDialog(
+                  //   context: context,
+                  //   builder: (context) {
+                  //     return deleteLadderAlertDialog(
+                  //         "You sure you want to delete this ladder?",
+                  //         ladderData);
+                  //   },
+                  // );
                 },
                 child: const Text(
                   "Delete ladder",
@@ -703,6 +708,228 @@ class _LadderTabState extends State<LadderTab> {
             ]),
           ],
         ),
+      ),
+    );
+  }
+
+  Future<void> deleteLadderDialog(Ladder ladderData) {
+    return showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(
+              builder: (context, setStateSB) {
+                return AlertDialog(
+                  title: Text(
+                    'Delete Ladder',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.blue,
+                    ),
+                  ),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                          'Select Product type'
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      buildLimitAndMarketDropDown(context, setStateSB),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      (ladderProvider.showLimitPriceTextField)
+                          ?buildLimitPriceTextField(context)
+                          :Container(),
+                    ],
+                  ),
+                  actions: [
+                    Row(
+                      children: [
+                        SizedBox(
+                          width: 5,
+                        ),
+                        Expanded(
+                          child: ElevatedButton(
+                              onPressed: () async {
+                                // ClosePositionRequest closePositionReq;
+                                // stockName = stock;
+
+                                if(ladderProvider.selectedProductType == "LIMIT" && ladderProvider.limitPrice == 'null') {
+                                  ladderProvider.limitPriceErrorText = "Please enter limit price";
+                                } else {
+
+                                  if(ladderProvider.selectedProductType == "LIMIT") {
+
+                                    // closePositionReq = ClosePositionRequest(
+                                    //     postnId: int.parse(positionId ?? "0"),
+                                    //     productType: positionProvider.selectedProductType,
+                                    //     limitPrice: double.parse(positionProvider.limitPrice)
+                                    // );
+                                  } else {
+
+                                    // closePositionReq = ClosePositionRequest(
+                                    //   postnId: int.parse(positionId ?? "0"),
+                                    //   productType: positionProvider.selectedProductType,
+                                    //   limitPrice: null,
+                                    // );
+
+                                  }
+                                  Navigator.pop(context);
+                                  showDialog(
+                                    context: context,
+                                    builder: (context) {
+                                      return deleteLadderAlertDialog(
+                                          "You sure you want to delete this ladder?",
+                                          ladderData);
+                                    },
+                                  );
+                                  // closePositionRequest(closePositionReq);
+
+                                }
+
+                                setStateSB((){});
+
+                              },
+                              child: Text('Proceed')),
+                        ),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: Text('Cancel'),
+                            style: OutlinedButton.styleFrom(
+                                side: BorderSide(
+                                  color: Colors.blue,
+                                )),
+                          ),
+                        ),
+                        SizedBox(
+                          width: 5,
+                        ),
+                      ],
+                    )
+                  ],
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(7),
+                    side: const BorderSide(
+                      color: Colors.white,
+                      width: 1,
+                    ),
+                  ),
+                  actionsAlignment: MainAxisAlignment.center,
+                  backgroundColor: const Color(0xFF15181F),
+                );
+              }
+          );
+        });
+  }
+
+  Widget buildLimitPriceTextField(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MyTextField(
+          textInputFormatters: <TextInputFormatter>[
+            FilteringTextInputFormatter.digitsOnly
+          ],
+          borderRadius: 5,
+
+          currencyFormat: false,
+          isFilled: true,
+          elevation: 0,
+          isLabelEnabled: false,
+          borderWidth: 1,
+          fillColor: Colors.transparent,
+          contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+
+          onChanged: (value) {
+            print(value);
+
+            if(value.isEmpty) {
+              ladderProvider.limitPrice = 'null';
+            } else {
+              ladderProvider.limitPrice = value;
+            }
+
+          },
+          borderColor: Colors.white,
+          labelText: "Enter Price",
+          hintText: "Enter Price",
+          maxLength: 9,
+          counterText: "",
+
+          overrideHintText: true,
+
+          focusedBorderColor: Colors.white,
+          isPasswordField: false,
+
+          isEnabled: true,
+          // showLeadingWidget: true,
+
+          keyboardType: TextInputType.number,
+
+          validator: (value) {
+
+          },
+        ),
+        (ladderProvider.limitPriceErrorText == "")
+            ? Container()
+            : Text(ladderProvider.limitPriceErrorText,
+            style: TextStyle(color: Colors.red))
+      ],
+    );
+  }
+
+  Widget buildLimitAndMarketDropDown(BuildContext context, setStateSB) {
+    return CustomContainer(
+      borderColor: Colors.white,
+      borderWidth: 1,
+      backgroundColor: Colors.transparent,
+      height: 40,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 8, right: 8.0),
+        child: DropdownButtonHideUnderline(
+            child: DropdownButton<String?>(
+              onChanged: (String? value) {
+                // tradeMainState.updateSelectedTickerForSimulation =
+                //     value;
+                ladderProvider.selectedProductType = value!;
+
+                print(ladderProvider.selectedProductType);
+
+                if(ladderProvider.selectedProductType == "MARKET") {
+                  ladderProvider.limitPrice = 'null';
+                }
+
+                if(ladderProvider.selectedProductType == "LIMIT") {
+                  ladderProvider.showLimitPriceTextField = true;
+                } else {
+                  ladderProvider.showLimitPriceTextField = false;
+                }
+                setStateSB((){});
+
+              },
+              dropdownColor: Colors.black,
+              value: ladderProvider.selectedProductType,
+              items: ladderProvider.productType
+                  .map((sortType) =>
+                  DropdownMenuItem<String>(
+                    child: Text(sortType!),
+                    value: sortType,
+                  ))
+                  .toList(),
+            )),
       ),
     );
   }
@@ -1314,6 +1541,7 @@ class _LadderTabState extends State<LadderTab> {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     mergeLadderProvider =
         Provider.of<MergeLadderProvider>(context, listen: true);
+    ladderProvider = Provider.of<LadderProvider>(context, listen: true);
     return Consumer<ThemeProvider>(builder: (context, value, child) {
       return Consumer<LadderProvider>(builder: (_, state, __) {
         return state.isLoading
@@ -1420,9 +1648,24 @@ class _LadderTabState extends State<LadderTab> {
               ladReinvestExtraCash: false),
         );
       }
+
+      double? tempLimitPrice;
+
+      if(ladderProvider.selectedProductType == "LIMIT") {
+
+        tempLimitPrice =  double.parse(ladderProvider.limitPrice);
+
+      } else {
+
+        tempLimitPrice = null;
+
+
+      }
       String? res =
           await LadderRestApiService().deleteLadder(DeleteLadderRequest(
         ladId: ladderData.ladId,
+            productType: ladderProvider.selectedProductType,
+            limitPrice: tempLimitPrice,
       ));
       Fluttertoast.showToast(msg: res);
       callInitialApi();

@@ -216,8 +216,8 @@ class _PositionsTabState extends State<PositionsTab> {
 
           },
           borderColor: Colors.white,
-          labelText: "Enter Target",
-          hintText: "Enter Target",
+          labelText: "Enter Price",
+          hintText: "Enter Price",
           maxLength: 9,
           counterText: "",
 
