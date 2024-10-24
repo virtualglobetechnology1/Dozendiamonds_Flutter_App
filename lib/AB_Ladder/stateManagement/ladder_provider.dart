@@ -42,6 +42,47 @@ class LadderProvider extends ChangeNotifier {
     }
   }
 
+  List<String?> productType = [
+    "MARKET",
+    "LIMIT",
+  ];
+
+  String _selectedProductType = "MARKET";
+
+  String get selectedProductType => _selectedProductType;
+
+  set selectedProductType(String value) {
+    _selectedProductType = value;
+    notifyListeners();
+  }
+
+  String _limitPrice = "null";
+
+  String get limitPrice => _limitPrice;
+
+  set limitPrice(String value) {
+    _limitPrice = value;
+    notifyListeners();
+  }
+
+  String _limitPriceErrorText = "";
+
+  String get limitPriceErrorText => _limitPriceErrorText;
+
+  set limitPriceErrorText(String value) {
+    _limitPriceErrorText = value;
+    notifyListeners();
+  }
+
+  bool _showLimitPriceTextField = false;
+
+  bool get showLimitPriceTextField => _showLimitPriceTextField;
+
+  set showLimitPriceTextField(bool value) {
+    _showLimitPriceTextField = value;
+    notifyListeners();
+  }
+
   void toggleVisibilityOfLadderBtns(int stockIndex, int ladderIndex) {
     _stockLadders[stockIndex].ladders[ladderIndex].isVisible =
         !_stockLadders[stockIndex].ladders[ladderIndex].isVisible;
