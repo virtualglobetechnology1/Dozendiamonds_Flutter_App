@@ -686,9 +686,29 @@ class _LadderTabState extends State<LadderTab> {
               ),
               TextButton(
                 onPressed: () async {
-                  Navigator.pop(context);
+
                   // deleteLadder(ladderData);
-                  deleteLadderDialog(ladderData);
+                  if(ladderData.ladStatus == FilterOption.inactive) {
+                    Navigator.pop(context);
+
+                    if(ladderData.ladCurrentQuantity <= 0) {
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return deleteLadderAlertDialog(
+                              "You sure you want to delete this ladder?",
+                              ladderData);
+                        },
+                      );
+                    } else {
+                      deleteLadderDialog(ladderData);
+
+                    }
+
+                  } else {
+
+                  }
+
                   // showDialog(
                   //   context: context,
                   //   builder: (context) {
@@ -698,10 +718,11 @@ class _LadderTabState extends State<LadderTab> {
                   //   },
                   // );
                 },
-                child: const Text(
-                  "Delete ladder",
+                child: Text(
+                  (ladderData.ladStatus == FilterOption.inactive)?
+                  "Delete ladder":"Delete ladder (Deactivate ladder before delete)",
                   style: TextStyle(
-                    color: Colors.red,
+                    color: (ladderData.ladStatus == FilterOption.inactive)?Colors.red:Colors.grey,
                   ),
                 ),
               ),
