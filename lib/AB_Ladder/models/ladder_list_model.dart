@@ -45,6 +45,7 @@ class Ladder {
   final int ladCurrentQuantity;
   final int ladInitialBuyExecuted;
   final int? ladRecentTradeId;
+  bool noFollowup = false;
 
   Ladder({
     this.isVisible = true, // Default value for visibility
@@ -78,5 +79,6 @@ class Ladder {
     required this.ladCurrentQuantity,
     required this.ladInitialBuyExecuted,
     this.ladRecentTradeId,
+    this.noFollowup = false,
   });
 }

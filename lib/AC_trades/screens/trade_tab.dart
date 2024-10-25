@@ -622,9 +622,11 @@ class _TradesTabState extends State<TradesTab> {
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
                           padding: EdgeInsets.zero,
-                          backgroundColor: Colors.orangeAccent,
+                          backgroundColor: (tradeData.noFollowup == false)
+                              ?Colors.orangeAccent:Colors.grey,
                         ),
                         onPressed: () {
+
                           // setState(() {
                           //   tradeActionVisible[index] = false;
                           // });
@@ -643,8 +645,12 @@ class _TradesTabState extends State<TradesTab> {
                           //     getAllExecutedTradeListResponse
                           //         ?.data?[index]
                           //         .stockCurrentPrice);
-                          Fluttertoast.showToast(
-                              msg: "This feature will unlock soon");
+
+                          if (tradeData.noFollowup == false) {
+                            Fluttertoast.showToast(
+                                msg: "This feature will unlock soon");
+                          }
+
                         },
                         child: Text(
                           'Replicate',

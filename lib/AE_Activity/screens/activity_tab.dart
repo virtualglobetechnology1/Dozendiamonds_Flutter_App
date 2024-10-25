@@ -23,6 +23,8 @@ class _ActivityTabState extends State<ActivityTab> {
   late ActivityProvider activityProvider;
   bool isError = false;
 
+  // int sequence = 0;
+
   @override
   void initState() {
     super.initState();
@@ -112,6 +114,9 @@ class _ActivityTabState extends State<ActivityTab> {
   }
 
   Widget activityUI(Data activity, int indexTemp) {
+    print("came in activityUI");
+    print(activity.actType);
+    // sequence++;
     int index = indexTemp + 1;
     String createdAt = activity.createdAt ?? "";
     String? formattedDateTime = formatUtcToLocal(createdAt);
@@ -120,6 +125,112 @@ class _ActivityTabState extends State<ActivityTab> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (activity.actType == "Ladder Update") ...[
+            InkWell(
+              splashColor: Colors.transparent,
+              onTap: () {
+                activity.isExpanded = _activityProvider!.changeExpanded(index-1);
+                print("below is expanded");
+                print(activity.isExpanded!);
+                setState(() {
+
+                });
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  // Text("$index"),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: CustomContainer(
+                      margin: EdgeInsets.zero,
+                      padding: 0,
+                      paddingEdge: EdgeInsets.zero,
+                      borderColor: Colors.white,
+                      borderWidth: 0,
+                      borderRadius: 50,
+                      backgroundColor: Colors.white,
+                      height: 15,
+                      width: 15,
+                      child: Center(
+                        child: Text(
+                          // '$sequence',
+                          "$index",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  // Text("$index"),
+                  const SizedBox(width: 10),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          " ${activity.actMessageTitle?.trim()}".trim(),
+                          style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.green
+                          ),
+                        ),
+                      ),
+                      Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Initial Purchase Price: ${activity.actMessageSubtitle?.initialPurchasePrice}"
+                                  .trim(),
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.normal,
+                                color: Colors.yellow[200],
+                              ),
+                            ),
+
+                            (activity.isExpanded!)?Text(
+                              "Target Price: ${activity.actMessageSubtitle?.targetPrice} \nMinimum Purchase Price: ${activity.actMessageSubtitle?.minimumPrice} \nStep Size: ${activity.actMessageSubtitle?.stepSize}"
+                                  .trim(),
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.normal,
+                                color: Colors.yellow[200],
+                              ),
+                            ):Container(),
+                          ],
+                        ),
+                      ),
+                      (activity.isExpanded!)?Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Created at: $formattedDateTime".trim(),
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.indigo[200]
+                          ),
+                        ),
+                      ):Container(),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            )
+          ],
           if (activity.actType == "Create Ladder") ...[
             InkWell(
               splashColor: Colors.transparent,
@@ -149,6 +260,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       width: 15,
                       child: Center(
                         child: Text(
+                          // '$sequence',
                           "$index",
                           style: TextStyle(
                               color: Colors.black,
@@ -243,6 +355,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     width: 15,
                     child: Center(
                       child: Text(
+                        // '$sequence',
                         "$index",
                         style: TextStyle(
                             color: Colors.black,
@@ -309,6 +422,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     width: 15,
                     child: Center(
                       child: Text(
+                        // '$sequence',
                         "$index",
                         style: TextStyle(
                             color: Colors.black,
@@ -388,6 +502,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     width: 15,
                     child: Center(
                       child: Text(
+                        // '$sequence',
                         "$index",
                         style: TextStyle(
                             color: Colors.black,
@@ -467,6 +582,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     width: 15,
                     child: Center(
                       child: Text(
+                        // '$sequence',
                         "$index",
                         style: TextStyle(
                             color: Colors.black,
@@ -546,6 +662,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     width: 15,
                     child: Center(
                       child: Text(
+                        // '$sequence',
                         "$index",
                         style: TextStyle(
                             color: Colors.black,
@@ -624,6 +741,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     width: 15,
                     child: Center(
                       child: Text(
+                        // '$sequence',
                         "$index",
                         style: TextStyle(
                             color: Colors.black,
@@ -702,6 +820,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       width: 15,
                       child: Center(
                         child: Text(
+                          // '$sequence',
                           "$index",
                           style: TextStyle(
                               color: Colors.black,
@@ -876,6 +995,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       width: 15,
                       child: Center(
                         child: Text(
+                          // '$sequence',
                           "$index",
                           style: TextStyle(
                               color: Colors.black,
@@ -957,6 +1077,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     width: 15,
                     child: Center(
                       child: Text(
+                        // '$sequence',
                         "$index",
                         style: TextStyle(
                             color: Colors.black,
@@ -1024,6 +1145,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     width: 15,
                     child: Center(
                       child: Text(
+                        // '$sequence',
                         "$index",
                         style: TextStyle(
                             color: Colors.black,
@@ -1091,6 +1213,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     width: 15,
                     child: Center(
                       child: Text(
+                        // '$sequence',
                         "$index",
                         style: TextStyle(
                             color: Colors.black,
@@ -1159,6 +1282,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     child: Center(
                       child: Text(
                         "$index",
+                        // '$sequence',
                         style: TextStyle(
                             color: Colors.black,
                             fontSize: 10,
@@ -1226,6 +1350,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     child: Center(
                       child: Text(
                         "$index",
+                        // '$sequence',
                         style: TextStyle(
                             color: Colors.black,
                             fontSize: 10,
@@ -1335,6 +1460,7 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Center(
                         child: Text(
                           "$index",
+                          // '$sequence',
                           style: TextStyle(
                               color: Colors.black,
                               fontSize: 10,
@@ -1452,6 +1578,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     child: Center(
                       child: Text(
                         "$index",
+                        // '$sequence',
                         style: TextStyle(
                             color: Colors.black,
                             fontSize: 10,
@@ -1527,6 +1654,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     child: Center(
                       child: Text(
                         "$index",
+                        // '$sequence',
                         style: TextStyle(
                             color: Colors.black,
                             fontSize: 10,
@@ -1608,6 +1736,7 @@ class _ActivityTabState extends State<ActivityTab> {
                     child: ListView.separated(
                             shrinkWrap: true,
                             itemBuilder: (context, index) {
+
                               return activityUI(state.activities!.data![index], index);
                             },
                             separatorBuilder: (context, index) {

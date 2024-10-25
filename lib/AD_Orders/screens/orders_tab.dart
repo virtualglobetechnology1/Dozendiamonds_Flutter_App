@@ -376,14 +376,19 @@ class _OrdersTabState extends State<OrdersTab> {
                     Expanded(
                         child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blue,
+                              backgroundColor: (orderData.noFollowup == false)
+                                  ?Colors.blue:Colors.grey,
                             ),
                             onPressed: () {
                               // setState(() {
                               //   orderActionVisible[index] = false;
                               // });
-                              Fluttertoast.showToast(
-                                  msg: "This feature will unlock soon!");
+
+                              if(orderData.noFollowup == false) {
+                                Fluttertoast.showToast(
+                                    msg: "This feature will unlock soon!");
+                              }
+
                               // int? quantity;partial
                               // String? stockName;
                               // String? entryPrice;
@@ -422,7 +427,8 @@ class _OrdersTabState extends State<OrdersTab> {
                     Expanded(
                         child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.orangeAccent,
+                              backgroundColor: (orderData.noFollowup == false)
+                                  ?Colors.orangeAccent:Colors.grey,
                             ),
                             onPressed: () async {
                               // double currentPrice = double.tryParse(
@@ -509,12 +515,18 @@ class _OrdersTabState extends State<OrdersTab> {
                               //     );
                               //   }
                               // }
+
+                              if(orderData.noFollowup == false) {
+
+                              }
                             },
                             child: Text(
                               orderData.orderType == 'BUY'
                                   ? 'Partial buy'
                                   : 'Partial sell',
-                              style: TextStyle(color: Colors.white),
+                              style: TextStyle(
+                                  color: Colors.white
+                              ),
                             ))),
                     SizedBox(
                       width: 10,
@@ -522,7 +534,8 @@ class _OrdersTabState extends State<OrdersTab> {
                     Expanded(
                       child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.red,
+                            backgroundColor: (orderData.noFollowup == false)
+                                ?Colors.red:Colors.grey,
                           ),
                           onPressed: () {
                             // orderState.toggleOrderActionBtnVisibilityAtIndex =
@@ -549,6 +562,10 @@ class _OrdersTabState extends State<OrdersTab> {
                             // }
                             // closeOrderDialog(stockName, orderData.orderType,
                             //     quantity, entryPrice, closeOrderReq);
+
+                            if(orderData.noFollowup == false) {
+
+                            }
                           },
                           child: Text('Cancel order')),
                     )

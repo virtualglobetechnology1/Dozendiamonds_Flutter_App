@@ -93,6 +93,7 @@ class LadderData implements ApiRequestResponse {
   int? ladInitialBuyExecuted;
   int? ladRecentTradeId;
   int? ladReinvestExtraCash;
+  bool? noFollowup = false;
 
   LadderData(
       {this.ladId,
@@ -124,7 +125,9 @@ class LadderData implements ApiRequestResponse {
       this.ladCurrentQuantity = 0,
       this.ladInitialBuyExecuted,
       this.ladRecentTradeId,
-      this.ladReinvestExtraCash});
+      this.ladReinvestExtraCash,
+        this.noFollowup = false,
+      });
   @override
   LadderData fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];
@@ -164,6 +167,8 @@ class LadderData implements ApiRequestResponse {
     ladInitialBuyExecuted = json['lad_initial_buy_executed'];
     ladRecentTradeId = json['lad_recent_trade_id'];
     ladReinvestExtraCash = json['lad_reinvest_extra_cash'];
+    // noFollowup = json['no_followup'] ?? false;
+    noFollowup = (json['order_follow_up'] == "NO_FOLLOW_UP") ? true : false;
     return this;
   }
 
@@ -200,6 +205,7 @@ class LadderData implements ApiRequestResponse {
     data['lad_initial_buy_executed'] = this.ladInitialBuyExecuted;
     data['lad_recent_trade_id'] = this.ladRecentTradeId;
     data['lad_reinvest_extra_cash'] = this.ladReinvestExtraCash;
+    data['no_followup'] = this.noFollowup;
     return data;
   }
 }

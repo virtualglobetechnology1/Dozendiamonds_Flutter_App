@@ -1379,23 +1379,30 @@ class _LadderTabState extends State<LadderTab> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(5),
                     ),
-                    side: const BorderSide(
-                      color: Color(0xFF0099CC),
+                    side: BorderSide(
+                      color: (ladderData.noFollowup == false)
+                          ?Color(0xFF0099CC):Colors.grey,
                     ),
                   ),
                   onPressed: () {
-                    if (!modifyBtnClick) {
-                      modifyBtnClick = true;
-                      showDialog(
-                        context: context,
-                        builder: (context) => buildModifyOptions(
-                            context, ladderData, stockLadder),
-                      );
+                    if(ladderData.noFollowup == false) {
+                      if (!modifyBtnClick) {
+                        modifyBtnClick = true;
+                        showDialog(
+                          context: context,
+                          builder: (context) => buildModifyOptions(
+                              context, ladderData, stockLadder),
+                        );
+                      }
                     }
+
                   },
-                  child: const Text(
+                  child: Text(
                     "Modify",
-                    style: TextStyle(color: Color(0xFF0099CC)),
+                    style: TextStyle(
+                        color: (ladderData.noFollowup == false)
+                            ?Color(0xFF0099CC):Colors.grey,
+                    ),
                   ),
                 ),
               ),
@@ -1405,17 +1412,22 @@ class _LadderTabState extends State<LadderTab> {
               Expanded(
                 child: ElevatedButton(
                   onPressed: () async {
-                    if (!modifyBtnClick) {
-                      modifyBtnClick = true;
-                      toggleLadderStatus(ladderData, ladderData.ladStatus,
-                          ladderData.ladStatus == FilterOption.inactive);
+                    if(ladderData.noFollowup == false) {
+                      if (!modifyBtnClick) {
+                        modifyBtnClick = true;
+                        toggleLadderStatus(ladderData, ladderData.ladStatus,
+                            ladderData.ladStatus == FilterOption.inactive);
+                      }
                     }
+
                   },
                   style: ElevatedButton.styleFrom(
                       backgroundColor:
-                          ladderData.ladStatus == FilterOption.inactive
+                      (ladderData.noFollowup == false)
+                          ?(ladderData.ladStatus == FilterOption.inactive)
                               ? Colors.blue
-                              : Colors.red),
+                              : Colors.red
+                          :Colors.grey),
                   child: Text(
                     ladderData.ladStatus == FilterOption.inactive
                         ? "Activate Ladder"

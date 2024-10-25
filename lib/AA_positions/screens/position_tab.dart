@@ -451,22 +451,33 @@ class _PositionsTabState extends State<PositionsTab> {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () {
-                            _positionProvider!
-                                .updatePositionBtnVisibilityAtIndex = index;
-                            // Fluttertoast.showToast(
-                            //     msg: "This feature will unlock soon");
-                            // ClosePositionRequest closePositionReq =
-                            // ClosePositionRequest(
-                            //     postnId: position.postnId.toString(),
-                            //     productType: position.p,
-                            //     limitPrice: position.posStockName);
-                            closePositionDialog(
-                              position.postnId.toString(),
-                              position.postnTotalQuantity,
-                            );
+
+                            if(position.noFollowup == false){
+                              _positionProvider!
+                                  .updatePositionBtnVisibilityAtIndex = index;
+                              // Fluttertoast.showToast(
+                              //     msg: "This feature will unlock soon");
+                              // ClosePositionRequest closePositionReq =
+                              // ClosePositionRequest(
+                              //     postnId: position.postnId.toString(),
+                              //     productType: position.p,
+                              //     limitPrice: position.posStockName);
+                              closePositionDialog(
+                                position.postnId.toString(),
+                                position.postnTotalQuantity,
+                              );
+
+                            } else {
+                              position.noFollowup = false;
+                              setState(() {
+
+                              });
+                            }
+
                           },
                           child: Text(
-                            'Close position',
+                            (position.noFollowup == false)
+                                ?'Close position':'Cancel close position',
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.red,
