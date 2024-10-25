@@ -169,7 +169,8 @@ class LadderProvider extends ChangeNotifier {
                   ladLastTradeOrderPrice: j.ladLastTradeOrderPrice,
                   ladLastTradePrice: 0,
                   ladPositionId: j.ladPositionId,
-                  ladRecentTradeId: j.ladRecentTradeId));
+                  ladRecentTradeId: j.ladRecentTradeId,
+                  noFollowup: j.noFollowup!));
               print("test 1");
             }
             stockLadders.add(LadderListModel(

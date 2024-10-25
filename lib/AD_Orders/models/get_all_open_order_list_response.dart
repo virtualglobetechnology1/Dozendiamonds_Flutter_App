@@ -53,6 +53,7 @@ class Data implements ApiRequestResponse {
   String? createdAt;
   double? currentPrice;
   String? updatedAt;
+  bool? noFollowup = false;
 
   Data(
       {this.orderId,
@@ -75,7 +76,9 @@ class Data implements ApiRequestResponse {
       this.orderStockName,
       this.currentPrice,
       this.createdAt,
-      this.updatedAt});
+      this.updatedAt,
+        this.noFollowup = false,
+      });
   @override
   Data fromJson(Map<String, dynamic> json) {
     orderId = json['order_id'];
@@ -102,6 +105,8 @@ class Data implements ApiRequestResponse {
     currentPrice = double.tryParse(json['current_price'] ?? "0.0") ?? 0.0;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+    // noFollowup = json['no_followup'] ?? false;
+    noFollowup = (json['order_follow_up'] == "NO_FOLLOW_UP") ? true : false;
     return this;
   }
 
@@ -129,6 +134,7 @@ class Data implements ApiRequestResponse {
     data['current_price'] = this.currentPrice;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
+    data['no_followup'] = this.noFollowup;
     return data;
   }
 }
