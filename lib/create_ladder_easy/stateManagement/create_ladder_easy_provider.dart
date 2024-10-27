@@ -168,11 +168,11 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  int _numberOfStepsAboveValue = 0;
+  double _numberOfStepsAboveValue = 0.0;
 
-  int get numberOfStepsAboveValue => _numberOfStepsAboveValue;
+  double get numberOfStepsAboveValue => _numberOfStepsAboveValue;
 
-  set numberOfStepsAboveValue(int value) {
+  set numberOfStepsAboveValue(double value) {
     _numberOfStepsAboveValue = value;
     notifyListeners();
   }
@@ -265,11 +265,10 @@ class CreateLadderEasyProvider extends ChangeNotifier {
         targetValue = double.parse(value);
         targetErrorText = '';
         _isTargetPriceAvailable = true;
-      } else if(double.parse(value) <= 0) {
+      } else if (double.parse(value) <= 0) {
         enableTargetButton = false;
         targetValue = 0.0;
-        targetErrorText =
-        "Please enter non zero value";
+        targetErrorText = "Please enter non zero value";
         _isTargetPriceAvailable = false;
       } else {
         enableTargetButton = false;
@@ -279,12 +278,9 @@ class CreateLadderEasyProvider extends ChangeNotifier {
         _isTargetPriceAvailable = false;
       }
     } else {
-
-        enableTargetButton = false;
-        targetErrorText = "";
-        targetValue = 0.0;
-
-
+      enableTargetButton = false;
+      targetErrorText = "";
+      targetValue = 0.0;
     }
     updateCheckbox = false;
   }
@@ -294,12 +290,13 @@ class CreateLadderEasyProvider extends ChangeNotifier {
       if (int.parse(numberOfStepsAboveTextEditingController.text) <= 0 ||
           int.parse(numberOfStepsAboveTextEditingController.text) >
               initialBuyQuantityValue) {
-        numberOfStepAboveErrorText = "Invalid number of steps above or zero value";
+        numberOfStepAboveErrorText =
+            "Invalid number of steps above or zero value";
       } else {
         numberOfStepAboveErrorText = "";
         enableNumberOfStepsAboveButton = true;
         numberOfStepsAboveValue =
-            int.parse(numberOfStepsAboveTextEditingController.text);
+            double.parse(numberOfStepsAboveTextEditingController.text);
       }
     } else {
       numberOfStepAboveErrorText = "";
@@ -317,22 +314,18 @@ class CreateLadderEasyProvider extends ChangeNotifier {
             priorCashAllocation!,
             tickerPrice!,
           )) {
-
         print("below value");
         print(value);
 
-        if(double.parse(value) <= 0) {
-
+        if (double.parse(value) <= 0) {
           enableInitialBuyQuantityButton = false;
           initialBuyQuantityValue = 0;
           initialBuyErrorText = "Enter non zero value";
-
         } else {
           enableInitialBuyQuantityButton = true;
           initialBuyQuantityValue = int.parse(value);
           initialBuyErrorText = '';
         }
-
       } else {
         enableInitialBuyQuantityButton = false;
         initialBuyQuantityValue = 0;
@@ -344,75 +337,6 @@ class CreateLadderEasyProvider extends ChangeNotifier {
       initialBuyQuantityValue = 0;
     }
     updateCheckbox = false;
-  }
-
-  void calculations() {
-    initialBuyQuantityValue = numberOfStepsAboveValue * buySellQuantityValue;
-
-    stepSizeValue = (targetValue - initialBuyPrice!) / numberOfStepsAboveValue;
-    numberOfStepsBelow = (initialBuyPrice! / stepSizeValue).floor();
-
-    averagePurchasePrice = initialBuyPrice! / 2;
-
-    cashNeeded =
-        numberOfStepsBelow * buySellQuantityValue * averagePurchasePrice;
-    cashLeft = priorCashAllocation - initialBuyQuantityValue * initialBuyPrice;
-    print(
-        "buySellQuantityValue: $buySellQuantityValue, initialBuyQuantityValue: $initialBuyQuantityValue, stepSizeValue: $stepSizeValue,numberOfStepsBelow: $numberOfStepsBelow,averagePurchasePrice: $averagePurchasePrice, cashNeeded: $cashNeeded, cashLeft: $cashLeft ");
-    double d = buySellQuantityValue.toDouble();
-    double p = tickerPrice.toDouble();
-    double n = numberOfStepsAboveValue.toDouble();
-    double t = targetValue;
-
-    finalCashAllocation = d * p * (n + ((p * n / (t - p)).floor()) / 2);
-
-    initialBuyCash = initialBuyQuantityValue * tickerPrice;
-  }
-
-  void calculateOptimalParameters() {
-    print("in the calculation optimal parameters $cashNeeded and $cashLeft");
-    while (true) {
-      if (cashNeeded > cashLeft!) {
-        numberOfStepsAboveValue--;
-        calculations();
-        if (cashLeft! > cashNeeded) {
-          calculations();
-          print(
-              "here is the great number of steps above $numberOfStepsAboveValue");
-          listOfValues.add({
-            "buySellQuantityValue": buySellQuantityValue,
-            "initialBuyQuantityValue": initialBuyQuantityValue,
-            "stepSizeValue": stepSizeValue,
-            "averagePurchasePrice": averagePurchasePrice,
-            "cashNeeded": cashNeeded,
-            "cashLeft": cashLeft,
-            "finalCashAllocation": finalCashAllocation,
-          });
-          break;
-        }
-      } else if (cashLeft! > cashNeeded) {
-        numberOfStepsAboveValue++;
-        calculations();
-        print(
-            "here is the 3 cashLeft $cashLeft and $cashNeeded and $numberOfStepsAboveValue");
-        if (cashNeeded > cashLeft!) {
-          numberOfStepsAboveValue--;
-          calculations();
-          print(
-              "here is the less number of steps above $numberOfStepsAboveValue");
-          listOfValues.add({
-            "buySellQuantityValue": buySellQuantityValue,
-            "initialBuyQuantityValue": initialBuyQuantityValue,
-            "stepSizeValue": stepSizeValue,
-            "averagePurchasePrice": averagePurchasePrice,
-            "cashNeeded": cashNeeded,
-            "cashLeft": cashLeft,
-            "finalCashAllocation": finalCashAllocation,
-          });
-          break;
-        }
-      }
-    }
   }
 
   Future<void> calculateLadderParameter(BuildContext context) async {
@@ -496,72 +420,72 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
-      {required int tempNumOfStepsAbove,
-      required int buySellQty,
-      required double avgPurchasePrice}) async {
-    print("inisde of ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft");
-    // print(tempNumOfStepsAbove);
+  // // Future<void> ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
+  //     {required int tempNumOfStepsAbove,
+  //     required int buySellQty,
+  //     required double avgPurchasePrice}) async {
+  //   print("inisde of ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft");
+  //   // print(tempNumOfStepsAbove);
 
-    int tempInitialBuyQty = tempNumOfStepsAbove * buySellQty;
-    print(tempNumOfStepsAbove);
-    // print(buySellQty);
-    // print(" tempInitialBuyQty = $tempInitialBuyQty");
+  //   int tempInitialBuyQty = tempNumOfStepsAbove * buySellQty;
+  //   print(tempNumOfStepsAbove);
+  //   // print(buySellQty);
+  //   // print(" tempInitialBuyQty = $tempInitialBuyQty");
 
-    double tempInitialPurchaseCashGain = tempInitialBuyQty * initialBuyPrice!;
-    // print(tempInitialBuyQty);
-    // print(initialBuyPrice);
-    // print(" tempInitialPurchaseCashGain = $tempInitialPurchaseCashGain");
+  //   double tempInitialPurchaseCashGain = tempInitialBuyQty * initialBuyPrice!;
+  //   // print(tempInitialBuyQty);
+  //   // print(initialBuyPrice);
+  //   // print(" tempInitialPurchaseCashGain = $tempInitialPurchaseCashGain");
 
-    double cashLeft = priorCashAllocation! - tempInitialPurchaseCashGain;
-    // print(priorCashAllocation);
-    // print(tempInitialPurchaseCashGain);
-    // print(" cashLeft = $cashLeft");
+  //   double cashLeft = priorCashAllocation! - tempInitialPurchaseCashGain;
+  //   // print(priorCashAllocation);
+  //   // print(tempInitialPurchaseCashGain);
+  //   // print(" cashLeft = $cashLeft");
 
-    double tempStepSize =
-        (targetValue - initialBuyPrice!) / tempNumOfStepsAbove;
-    // print(targetValue);
-    // print(initialBuyPrice);
-    // print(tempNumOfStepsAbove);
-    // print(" tempStepSize = $tempStepSize");
+  //   double tempStepSize =
+  //       (targetValue - initialBuyPrice!) / tempNumOfStepsAbove;
+  //   // print(targetValue);
+  //   // print(initialBuyPrice);
+  //   // print(tempNumOfStepsAbove);
+  //   // print(" tempStepSize = $tempStepSize");
 
-    double stocksToBeBoughtInFuture =
-        (initialBuyPrice! / tempStepSize).floorToDouble() * buySellQty;
-    // print(initialBuyPrice);
-    // print(tempStepSize);
-    // print(buySellQty);
-    // print(" stocksToBeBoughtInFuture = $stocksToBeBoughtInFuture");
+  //   double stocksToBeBoughtInFuture =
+  //       (initialBuyPrice! / tempStepSize).floorToDouble() * buySellQty;
+  //   // print(initialBuyPrice);
+  //   // print(tempStepSize);
+  //   // print(buySellQty);
+  //   // print(" stocksToBeBoughtInFuture = $stocksToBeBoughtInFuture");
 
-    double cashNeeded = avgPurchasePrice * stocksToBeBoughtInFuture;
-    // print(avgPurchasePrice);
-    // print(stocksToBeBoughtInFuture);
-    // print(" cashNeeded = $cashNeeded");
+  //   double cashNeeded = avgPurchasePrice * stocksToBeBoughtInFuture;
+  //   // print(avgPurchasePrice);
+  //   // print(stocksToBeBoughtInFuture);
+  //   // print(" cashNeeded = $cashNeeded");
 
-    print("final check");
-    print("tempNumOfStepsAbove $tempNumOfStepsAbove");
-    print("cashNeeded $cashNeeded");
-    print("cashLeft $cashLeft");
-    print("condition ${cashNeeded < cashLeft}");
+  //   print("final check");
+  //   print("tempNumOfStepsAbove $tempNumOfStepsAbove");
+  //   print("cashNeeded $cashNeeded");
+  //   print("cashLeft $cashLeft");
+  //   print("condition ${cashNeeded < cashLeft}");
 
-    if (cashNeeded < cashLeft) {
-      print("in if of ciel");
-      initialBuyQuantityValue = tempInitialBuyQty;
-      stepSizeValue = tempStepSize;
-      finalCashAllocation =
-          (initialBuyQuantityValue * initialBuyPrice!) + cashNeeded;
+  //   if (cashNeeded < cashLeft) {
+  //     print("in if of ciel");
+  //     initialBuyQuantityValue = tempInitialBuyQty;
+  //     stepSizeValue = tempStepSize;
+  //     finalCashAllocation =
+  //         (initialBuyQuantityValue * initialBuyPrice!) + cashNeeded;
 
-      numberOfStepsAboveValue = tempNumOfStepsAbove;
+  //     numberOfStepsAboveValue = tempNumOfStepsAbove;
 
-      initialBuyCash = initialBuyQuantityValue * tickerPrice!;
+  //     initialBuyCash = initialBuyQuantityValue * tickerPrice!;
 
-      // return tempNumOfStepsAbove;
-    } else {
-      return ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
-          tempNumOfStepsAbove: tempNumOfStepsAbove - 1,
-          buySellQty: buySellQty,
-          avgPurchasePrice: avgPurchasePrice);
-    }
-  }
+  //     // return tempNumOfStepsAbove;
+  //   } else {
+  //     return ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
+  //         tempNumOfStepsAbove: tempNumOfStepsAbove - 1,
+  //         buySellQty: buySellQty,
+  //         avgPurchasePrice: avgPurchasePrice);
+  //   }
+  // }
 
   // Future<bool> getUserStockAndLadder() async {
   //   print("inside getUserStockAndLadder");
@@ -652,32 +576,6 @@ class CreateLadderEasyProvider extends ChangeNotifier {
         ],
       ),
     );
-  }
-
-  Future<void> createLadderRequest(BuildContext context) async {
-    try {
-      CreateLadderResponse? res = await RestApiService().createLadder(
-        CreateLadderRequest(
-          ladTickerId: int.parse(tickerId),
-          ladDefaultBuySellQuantity: buySellQuantityValue,
-          ladInitialBuyQuantity: initialBuyQuantityValue,
-          ladInitialBuyPrice: tickerPrice,
-          ladMinimumPrice: 0,
-          ladTargetPrice: double.tryParse(
-              (targetTextEditingController.text).replaceAll(",", "")),
-          ladCashAllocated: finalCashAllocation,
-          ladCashNeeded: cashNeeded,
-          ladNumOfStepsAbove: numberOfStepsAboveValue,
-          ladNumOfStepsBelow: numberOfStepsBelow,
-          ladStepSize: stepSizeValue,
-        ),
-      );
-      Navigator.of(context).pop("ladderCreated");
-
-      Fluttertoast.showToast(msg: res!.message!);
-    } on HttpApiException catch (err) {
-      print("error in the createLadder function $err");
-    }
   }
 
   refreshLadderValues() {

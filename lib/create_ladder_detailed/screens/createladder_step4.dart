@@ -261,7 +261,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
         ),
         Container(
           height: 30,
-          width: 50,
+          width: 70,
           padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
           decoration: BoxDecoration(
               color: Colors.grey, borderRadius: BorderRadius.circular(5)),
@@ -620,10 +620,14 @@ class _CreateLadder4State extends State<CreateLadder4> {
                         .numberOfStepsAboveController.selection.baseOffset,
                   );
 
-                  if(_stateProvider!.numberOfStepsAboveController.text != "" && _stateProvider!.numberOfStepsAboveController.text != "0") {
-                    _stateProvider!.stepSizeController.text = (_stateProvider!.calculateFieldStepSize(double.parse(_stateProvider!.numberOfStepsAboveController.text))).toStringAsFixed(2);
+                  if (_stateProvider!.numberOfStepsAboveController.text != "" &&
+                      _stateProvider!.numberOfStepsAboveController.text !=
+                          "0") {
+                    _stateProvider!.stepSizeController.text = (_stateProvider!
+                            .calculateFieldStepSize(double.parse(_stateProvider!
+                                .numberOfStepsAboveController.text)))
+                        .toStringAsFixed(2);
                   }
-
                 },
                 decoration: allocatedAmountFieldDecoration(
                     null, _themeProvider!.defaultTheme),
@@ -691,8 +695,13 @@ class _CreateLadder4State extends State<CreateLadder4> {
                     _stateProvider!.stepSizeController.selection.baseOffset,
                   );
 
-                  if(_stateProvider!.stepSizeController.text != "" && _stateProvider!.stepSizeController.text != "0") {
-                    _stateProvider!.numberOfStepsAboveController.text = (_stateProvider!.calculateFieldNumberOfStepAbove(double.parse(_stateProvider!.stepSizeController.text))).toString();
+                  if (_stateProvider!.stepSizeController.text != "" &&
+                      _stateProvider!.stepSizeController.text != "0") {
+                    _stateProvider!.numberOfStepsAboveController.text =
+                        (_stateProvider!.calculateFieldNumberOfStepAbove(
+                                double.parse(
+                                    _stateProvider!.stepSizeController.text)))
+                            .toString();
                   }
                 },
                 decoration: allocatedAmountFieldDecoration(
@@ -748,15 +757,22 @@ class _CreateLadder4State extends State<CreateLadder4> {
   Widget nextCreateLadderBtn() {
     return ElevatedButton(
         onPressed: () {
-
-          print(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text);
+          print(_stateProvider!
+              .ladderCreationParametersScreen3.clpInitialBuyQuantity.text);
 
           double initialBuyQty = 0;
-          if(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text != "") {
-            initialBuyQty = double.parse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",", "").replaceAll(" ", ""));
+          if (_stateProvider!
+                  .ladderCreationParametersScreen3.clpInitialBuyQuantity.text !=
+              "") {
+            initialBuyQty = double.parse(_stateProvider!
+                .ladderCreationParametersScreen3.clpInitialBuyQuantity.text
+                .replaceAll(",", "")
+                .replaceAll(" ", ""));
           }
 
-          if(_stateProvider!.stepSize <= 0 || _stateProvider!.numberOfStepsAbove <= 0 || initialBuyQty <= 0) {
+          if (_stateProvider!.stepSize <= 0 ||
+              _stateProvider!.numberOfStepsAbove <= 0 ||
+              initialBuyQty <= 0) {
             showDialog(
               context: context,
               barrierDismissible: false,
@@ -767,7 +783,6 @@ class _CreateLadder4State extends State<CreateLadder4> {
               },
             );
           } else {
-
             if (!_isBtnClicked) {
               _isBtnClicked = true;
               showDialog(
@@ -782,10 +797,11 @@ class _CreateLadder4State extends State<CreateLadder4> {
                     tickerId: _stateProvider!
                         .ladderCreationParametersScreen1.clpTickerId!,
                     initialyProvidedTargetPrice:
-                    _stateProvider?.targetPrice ?? 0.0,
+                        _stateProvider?.targetPrice ?? 0.0,
                     initialPurchasePrice:
-                    _stateProvider!.initialBuyPrice.toString(),
-                    currentStockPrice: _stateProvider!.initialBuyPrice.toString(),
+                        _stateProvider!.initialBuyPrice.toString(),
+                    currentStockPrice:
+                        _stateProvider!.initialBuyPrice.toString(),
                     allocatedCash: double.parse(
                         _stateProvider!.actualCashAllocated.toString()),
                     cashNeeded: _stateProvider!.cashNeeded,
@@ -797,19 +813,19 @@ class _CreateLadder4State extends State<CreateLadder4> {
                         .ladderCreationParametersScreen1.clpTickerId,
                     stepSize: _stateProvider!.calculatedStepSize,
                     numberOfStepsAbove:
-                    _stateProvider!.calculatedNumberOfStepsAbove,
+                        _stateProvider!.calculatedNumberOfStepsAbove,
                     numberOfStepsBelow: _stateProvider!.numberOfStepsBelow,
                     initialBuyQty: int.tryParse((_stateProvider!
-                        .ladderCreationParametersScreen3
-                        .clpInitialBuyQuantity
-                        .text
-                        .replaceAll(",", "")
-                        .split(".")[0])) ??
+                            .ladderCreationParametersScreen3
+                            .clpInitialBuyQuantity
+                            .text
+                            .replaceAll(",", "")
+                            .split(".")[0])) ??
                         0,
                     actualCashAllocated: _stateProvider!.actualCashAllocated,
                     actualInitialBuyCash: _stateProvider!.actualInitialBuyCash,
                     ladTargetPriceMultiplier:
-                    _stateProvider!.targetPriceMultiplier,
+                        _stateProvider!.targetPriceMultiplier,
                   );
                 },
               ).then((dialogBoxResponse) async {
@@ -840,7 +856,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                           navigationProvider: _navigationProvider,
                           createLadderEasyProvider: createLadderEasyProvider,
                           value:
-                          _stateProvider, // Replace with the correct value object
+                              _stateProvider, // Replace with the correct value object
                         ),
                       ),
                     );
@@ -871,10 +887,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 print(err);
               });
             }
-
           }
-
-
         },
         child: Text("Show ladder"));
   }

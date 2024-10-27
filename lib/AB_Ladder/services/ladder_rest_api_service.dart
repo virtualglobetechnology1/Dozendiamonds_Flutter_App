@@ -217,7 +217,7 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/past-data");
+      var url = Uri.parse("$baseUrl_v2$userId/past-data");
       var payload = json.encode(stockData.toJson());
       var response = await http.post(
         url,
@@ -250,12 +250,11 @@ class LadderRestApiService {
       if ((kDebugMode || kIsWeb) && e.errorCode != 404) {
         return LadderRestApiServiceDummyData()
             .loadLadderRestApiServiceDummyData(
-            stockName: stockData.symbolName!);
+                stockName: stockData.symbolName!);
       } else {
         throw e;
       }
-
-    }catch (e) {
+    } catch (e) {
       if (kDebugMode || kIsWeb) {
         return LadderRestApiServiceDummyData()
             .loadLadderRestApiServiceDummyData(

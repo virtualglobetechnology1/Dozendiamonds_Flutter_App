@@ -45,7 +45,7 @@ class ReviewLadderDialog extends StatefulWidget {
   final int? symSecurityCode;
   final double stepSize;
   final double cashNeeded;
-  final int numberOfStepsAbove;
+  final double numberOfStepsAbove;
   final int numberOfStepsBelow;
   final double actualCashAllocated;
   final double actualInitialBuyCash;
@@ -121,7 +121,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     _stepSize = widget.stepSize;
     _minimumPrice = widget.minimumPriceForUpdateLadder;
     _targetPrice = widget.initialyProvidedTargetPrice;
-    _noOfStepsAboveInitialPurchasePrice = widget.numberOfStepsAbove;
+    _noOfStepsAboveInitialPurchasePrice = widget.numberOfStepsAbove.toInt();
     _noOfStepsBelowPurchasePrice = widget.numberOfStepsBelow;
     _initialBuyQty = widget.initialBuyQty;
     _defaultBuySellQty = widget.setDefaultBuySellQty;

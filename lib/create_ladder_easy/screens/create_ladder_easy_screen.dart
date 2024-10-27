@@ -101,7 +101,6 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                           ),
                           Column(
                             children: [
-
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [

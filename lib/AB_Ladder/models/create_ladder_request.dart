@@ -7,7 +7,7 @@ class CreateLadderRequest extends ApiRequestResponse {
   int? ladInitialBuyQuantity;
   int? ladDefaultBuySellQuantity;
   double? ladTargetPrice;
-  int? ladNumOfStepsAbove;
+  double? ladNumOfStepsAbove;
   int? ladNumOfStepsBelow;
   double? ladCashNeeded;
   double? ladInitialBuyPrice;
