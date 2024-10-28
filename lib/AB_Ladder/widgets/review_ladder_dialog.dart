@@ -164,13 +164,38 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
   }
 
   void ladderLinesValue() {
+    print("in side ladderLinesValue");
+    print(_noOfStepsAboveInitialPurchasePrice);
     _ladderLinesValueAboveCP.add(_initialBuyPrice.toDouble());
     var tempSum = _initialBuyPrice + _stepSize;
     _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
     for (var i = 1; i < _noOfStepsAboveInitialPurchasePrice; i++) {
-      print(1);
-      tempSum += _stepSize;
-      _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
+      print(i);
+
+      if(i == _noOfStepsAboveInitialPurchasePrice-1) {
+
+        print("below is step size");
+        print(_stepSize);
+
+        // tempSum = tempSum + _stepSize;
+        tempSum += _stepSize;
+        // tempSum = double.parse(tempSum.toStringAsFixed(2)) + double.parse(_stepSize.toStringAsFixed(2));
+        _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
+
+        // tempSum = double.parse(tempSum.toStringAsFixed(2)) + ((double.parse(widget.numberOfStepsAbove.toStringAsFixed(0)) - double.parse(_noOfStepsAboveInitialPurchasePrice.toStringAsFixed(2))) * double.parse(_stepSize.toStringAsFixed(2)));
+        tempSum = tempSum + ((widget.numberOfStepsAbove - _noOfStepsAboveInitialPurchasePrice) * _stepSize);
+
+        // _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
+        _ladderLinesValueAboveCP.insert(0, _targetPrice.toDouble());
+
+      } else {
+
+        // tempSum = tempSum + _stepSize;
+        tempSum += _stepSize;
+        // tempSum = double.parse(tempSum.toStringAsFixed(2)) + double.parse(_stepSize.toStringAsFixed(2));
+        _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
+      }
+
     }
     var tempSum1 = _initialBuyPrice - _stepSize;
     _ladderLinesValueBelowCP.add(tempSum1.toDouble());
@@ -187,8 +212,20 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
 
     _stocksHeldAboveCP.insert(0, tempSum2);
     for (var i = 1; i < _noOfStepsAboveInitialPurchasePrice; i++) {
-      tempSum2 -= _defaultBuySellQty;
-      _stocksHeldAboveCP.insert(0, tempSum2);
+
+      if(i == _noOfStepsAboveInitialPurchasePrice-1) {
+
+        tempSum2 -= _defaultBuySellQty;
+        _stocksHeldAboveCP.insert(0, tempSum2);
+
+        tempSum2 = tempSum2 - (widget.initialBuyQty + tempSum2);
+        _stocksHeldAboveCP.insert(0, tempSum2);
+
+      } else {
+        tempSum2 -= _defaultBuySellQty;
+        _stocksHeldAboveCP.insert(0, tempSum2);
+      }
+
     }
     var tempSum3 = _initialBuyQty.toInt() + _defaultBuySellQty;
     _stocksHeldBelowCP.add(tempSum3);
