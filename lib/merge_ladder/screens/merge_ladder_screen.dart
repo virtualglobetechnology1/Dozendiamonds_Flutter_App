@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/merge_ladder/services/mergeLadderService.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -146,13 +147,14 @@ class MergeLadderScreen extends StatelessWidget {
             ),
           ),
           onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  "Ladder Merged Successfully",
-                ),
-              ),
-            );
+            // MergeLadderService().saveMergedLadder(mergeLadderRequest);
+            // ScaffoldMessenger.of(context).showSnackBar(
+            //   SnackBar(
+            //     content: Text(
+            //       "Ladder Merged Successfully",
+            //     ),
+            //   ),
+            // );
           },
           child: const Text('Merge Ladders',
               textAlign: TextAlign.center,
