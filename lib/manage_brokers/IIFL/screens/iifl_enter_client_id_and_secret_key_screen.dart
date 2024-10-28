@@ -4,21 +4,21 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
-import '../../../DD_Navigation/stateManagement/navigation_provider.dart';
-import '../../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-import '../../../global/functions/screenWidthRecoginzer.dart';
-import '../../../global/widgets/my_text_field.dart';
-import '../../stateManagement/manage_brokers_provider.dart';
+import '../../../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../../../global/functions/screenWidthRecoginzer.dart';
+import '../../../../global/widgets/my_text_field.dart';
+import '../stateManagement/iifl_broker_provider.dart';
 
-class EnterClientIdAndSecretKey extends StatelessWidget {
+class IiflEnterClientIdAndSecretKey extends StatelessWidget {
 
-  late ManageBrokersProvider manageBrokersProvider;
+  late IIFLBrokersProvider iiflBrokersProvider;
   late NavigationProvider navigationProvider;
 
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
-    manageBrokersProvider = Provider.of<ManageBrokersProvider>(context, listen: true);
+    iiflBrokersProvider = Provider.of<IIFLBrokersProvider>(context, listen: true);
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
 
     return Scaffold(
@@ -40,7 +40,7 @@ class EnterClientIdAndSecretKey extends StatelessWidget {
                       Container(
                         margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
                         child: Text(
-                          "Upstox",
+                          "IIFL",
                           style:
                           TextStyle(
                               fontSize: 25,
@@ -75,7 +75,7 @@ class EnterClientIdAndSecretKey extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 MyTextField(
-                                  controller: manageBrokersProvider.upstoxClientIdTextController,
+                                  controller: iiflBrokersProvider.iiflClientIdTextController,
                                   borderRadius: 5,
 
                                   currencyFormat: false,
@@ -107,9 +107,9 @@ class EnterClientIdAndSecretKey extends StatelessWidget {
                                   },
                                 ),
 
-                                (manageBrokersProvider.upstoxClientIdFieldError == "")
+                                (iiflBrokersProvider.iiflClientIdFieldError == "")
                                     ? Container()
-                                    : Text(manageBrokersProvider.upstoxClientIdFieldError,
+                                    : Text(iiflBrokersProvider.iiflClientIdFieldError,
                                     style: TextStyle(color: Colors.red))
                               ],
                             ),
@@ -144,7 +144,7 @@ class EnterClientIdAndSecretKey extends StatelessWidget {
                                 MyTextField(
                                   // controller: createLadderEasyProvider.targetTextEditingController,
                                   borderRadius: 5,
-                                  controller: manageBrokersProvider.upstoxSecretKeyTextController,
+                                  controller: iiflBrokersProvider.iiflSecretKeyTextController,
                                   currencyFormat: false,
                                   isFilled: true,
                                   elevation: 0,
@@ -173,9 +173,9 @@ class EnterClientIdAndSecretKey extends StatelessWidget {
 
                                   },
                                 ),
-                                (manageBrokersProvider.upstoxSecretKeyFieldError == "")
+                                (iiflBrokersProvider.iiflSecretKeyFieldError == "")
                                     ? Container()
-                                    : Text(manageBrokersProvider.upstoxSecretKeyFieldError,
+                                    : Text(iiflBrokersProvider.iiflSecretKeyFieldError,
                                     style: TextStyle(color: Colors.red))
                               ],
                             ),
@@ -208,7 +208,7 @@ class EnterClientIdAndSecretKey extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 MyTextField(
-                                  controller: manageBrokersProvider.upstoxCodeTextController,
+                                  controller: iiflBrokersProvider.iiflCodeTextController,
                                   borderRadius: 5,
                                   currencyFormat: false,
                                   isFilled: true,
@@ -238,9 +238,9 @@ class EnterClientIdAndSecretKey extends StatelessWidget {
 
                                   },
                                 ),
-                                (manageBrokersProvider.upstoxCodeFieldError == "")
+                                (iiflBrokersProvider.iiflCodeFieldError == "")
                                     ? Container()
-                                    : Text(manageBrokersProvider.upstoxCodeFieldError,
+                                    : Text(iiflBrokersProvider.iiflCodeFieldError,
                                     style: TextStyle(color: Colors.red))
                               ],
                             ),
@@ -266,24 +266,24 @@ class EnterClientIdAndSecretKey extends StatelessWidget {
                               ),
                             ),
                             onPressed: () async {
-                              if(manageBrokersProvider.upstoxClientIdTextController.text == "") {
-                                manageBrokersProvider.upstoxClientIdFieldError = "Please enter client Id";
+                              if(iiflBrokersProvider.iiflClientIdTextController.text == "") {
+                                iiflBrokersProvider.iiflClientIdFieldError = "Please enter client Id";
                               }
 
-                              if(manageBrokersProvider.upstoxSecretKeyTextController.text == "") {
-                                manageBrokersProvider.upstoxSecretKeyFieldError = "Please enter Secret Key";
+                              if(iiflBrokersProvider.iiflSecretKeyTextController.text == "") {
+                                iiflBrokersProvider.iiflSecretKeyFieldError = "Please enter Secret Key";
                               }
 
-                              if(manageBrokersProvider.upstoxCodeTextController.text == "") {
-                                manageBrokersProvider.upstoxCodeFieldError = "Please enter Code";
+                              if(iiflBrokersProvider.iiflCodeTextController.text == "") {
+                                iiflBrokersProvider.iiflCodeFieldError = "Please enter Code";
                               }
 
-                              if(manageBrokersProvider.upstoxClientIdTextController.text != "" &&
-                                  manageBrokersProvider.upstoxSecretKeyTextController.text != "" &&
-                                  manageBrokersProvider.upstoxCodeTextController.text != ""
+                              if(iiflBrokersProvider.iiflClientIdTextController.text != "" &&
+                                  iiflBrokersProvider.iiflSecretKeyTextController.text != "" &&
+                                  iiflBrokersProvider.iiflCodeTextController.text != ""
                               ) {
 
-                                final value = await manageBrokersProvider.doUpstoxLogin();
+                                final value = await iiflBrokersProvider.doIiflLogin();
                                 if(value) {
                                   navigationProvider.selectedIndex = 12;
                                   Navigator.of(context).pushAndRemoveUntil(

@@ -770,6 +770,10 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 .replaceAll(" ", ""));
           }
 
+          print(_stateProvider!.stepSize);
+          print(_stateProvider!.numberOfStepsAbove);
+          print(initialBuyQty);
+
           if (_stateProvider!.stepSize <= 0 ||
               _stateProvider!.numberOfStepsAbove <= 0 ||
               initialBuyQty <= 0) {
@@ -1128,49 +1132,56 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 ),
               ),
             ),
+
+            buildPageNumberCircle(context, screenWidth),
+
             CustomHomeAppBarWithProvider(
                 backButton: false,
                 leadingAction: _triggerDrawer,
                 widthOfWidget: screenWidth),
-            Center(
-              child: Container(
-                width: screenWidth,
-                child: Column(
-                  children: [
-                    SizedBox(
-                      height: AppBar().preferredSize.height * 1.2,
+
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildPageNumberCircle(BuildContext context, screenWidth) {
+    return Center(
+      child: Container(
+        width: screenWidth,
+        child: Column(
+          children: [
+            SizedBox(
+              height: AppBar().preferredSize.height * 1.2,
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                CustomContainer(
+                  borderColor: Colors.white,
+                  borderWidth: 1,
+                  borderRadius: 50,
+                  backgroundColor: Colors.white,
+                  height: 30,
+                  width: 30,
+                  child: Center(
+                    child: Text(
+                      "3",
+                      style: TextStyle(
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold),
                     ),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        CustomContainer(
-                          borderColor: Colors.white,
-                          borderWidth: 1,
-                          borderRadius: 50,
-                          backgroundColor: Colors.white,
-                          height: 30,
-                          width: 30,
-                          child: Center(
-                            child: Text(
-                              "3",
-                              style: TextStyle(
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 10,
-                        ),
-                      ],
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            )
+                SizedBox(
+                  width: 10,
+                ),
+              ],
+            ),
           ],
         ),
       ),

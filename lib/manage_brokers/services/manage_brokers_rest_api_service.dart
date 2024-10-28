@@ -11,7 +11,6 @@ import 'package:http/http.dart' as http;
 
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
-import '../models/upstox_login_response.dart';
 
 class ManageBrokersRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -28,33 +27,6 @@ class ManageBrokersRestApiService {
     final pref = await SharedPreferences.getInstance();
     final userId = pref.getInt("reg_id") ?? 0;
     return userId;
-  }
-
-  Future<UpstoxLoginResponse> doUpstoxLogin(
-      Map<String, dynamic>? requestBody) async {
-    try {
-      var accessToken = await _generateToken;
-
-      final userId = await getUserID();
-      var url = Uri.parse("$baseUrl_v2$userId/upstox/login");
-      var payload = json.encode(requestBody);
-      var response = await http.post(url, body: payload, headers: {
-        "Content-Type": "application/json",
-        HttpApiConstant.authorizationHeaderKeyName: accessToken,
-      });
-
-      print("below is upstox login response");
-      print(url);
-      print(payload);
-      print(response.body);
-      if (httpStatusChecker(response)) {
-        return UpstoxLoginResponse.fromJson(jsonDecode(response.body));
-      } else {
-        throw HttpApiException(errorCode: 404);
-      }
-    } catch (e) {
-      throw e;
-    }
   }
 
 }

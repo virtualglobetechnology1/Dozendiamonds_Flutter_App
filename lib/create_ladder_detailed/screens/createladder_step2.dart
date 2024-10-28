@@ -495,54 +495,61 @@ class _CreateLadder2State extends State<CreateLadder2> {
                   ),
                 ),
               ),
+
+              buildPageNumberCircle(context, screenWidth),
+
               CustomHomeAppBarWithProvider(
                   backButton: false,
                   leadingAction: _triggerDrawer,
                   widthOfWidget:
                       screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
                   ),
-              Center(
-                child: Container(
-                  width: screenWidth,
-                  child: Column(
-                    children: [
-                      SizedBox(
-                        height: AppBar().preferredSize.height * 1.2,
-                      ),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          CustomContainer(
-                            borderColor: Colors.white,
-                            borderWidth: 1,
-                            borderRadius: 50,
-                            backgroundColor: Colors.white,
-                            height: 30,
-                            width: 30,
-                            child: Center(
-                              child: Text(
-                                "1",
-                                style: TextStyle(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            width: 10,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              )
+
             ],
           ),
         ));
+  }
+
+  Widget buildPageNumberCircle(BuildContext context, screenWidth) {
+    return Center(
+      child: Container(
+        width: screenWidth,
+        child: Column(
+          children: [
+            SizedBox(
+              height: AppBar().preferredSize.height * 1.2,
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                CustomContainer(
+                  borderColor: Colors.white,
+                  borderWidth: 1,
+                  borderRadius: 50,
+                  backgroundColor: Colors.white,
+                  height: 30,
+                  width: 30,
+                  child: Center(
+                    child: Text(
+                      "1",
+                      style: TextStyle(
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: 10,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget warningMessageDialog(String msg, BuildContext context) {

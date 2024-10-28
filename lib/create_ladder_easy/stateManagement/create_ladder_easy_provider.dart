@@ -380,7 +380,7 @@ class CreateLadderEasyProvider extends ChangeNotifier {
       // print(
       //     "we go here 3 ${listOfValues[0]['cashNeeded']} and ${listOfValues[1]['cashNeeded']}");
 
-      numberOfStepsAboveValue = listOfItems['numberOfStepsAbove'].toInt();
+      numberOfStepsAboveValue = listOfItems['numberOfStepsAbove'];
       numberOfStepsBelow = listOfItems['numberOfStepsBelow'];
       buySellQuantityValue = listOfItems['buySellQuantityValue'];
       initialBuyQuantityValue = listOfItems['initialBuyQuantityValue'];
