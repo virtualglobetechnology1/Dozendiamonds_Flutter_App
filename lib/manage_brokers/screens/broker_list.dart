@@ -1,11 +1,13 @@
-import 'package:dozen_diamond/manage_brokers/screens/upstox/enter_client_id_and_secret_key.dart';
 import 'package:dozen_diamond/manage_brokers/stateManagement/manage_brokers_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/widgets/custom_container.dart';
+import '../IIFL/screens/iifl_enter_client_id_and_secret_key_screen.dart';
+import '../upstox/screens/upstox_enter_client_id_and_secret_key_screen.dart';
 
 class BrokerList extends StatelessWidget {
 
@@ -77,12 +79,23 @@ class BrokerList extends StatelessWidget {
       padding: const EdgeInsets.only(left: 8, right: 8.0, bottom: 8),
       child: CustomContainer(
         onTap: () {
-          if(broker == "Up Stox") {
+          if(broker == "Upstox") {
             Navigator.of(context).push(
               MaterialPageRoute(
-                builder: (context) => EnterClientIdAndSecretKey(),
+                builder: (context) => UpstoxEnterClientIdAndSecretKey(),
               ),
             );
+          } else if(broker == "IIFL") {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => IiflEnterClientIdAndSecretKey(),
+              ),
+            );
+          } else {
+
+            Fluttertoast.showToast(
+                msg: 'This broker will unlock soon!');
+
           }
 
         },

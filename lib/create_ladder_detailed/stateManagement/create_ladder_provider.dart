@@ -181,10 +181,10 @@ class CreateLadderProvider extends ChangeNotifier {
           .replaceAll(',', '')) ??
       0.0;
 
-  int get numberOfStepsAbove =>
-      int.tryParse(ladderCreationParametersScreen3.numberOfStepsAbove!.text
+  double get numberOfStepsAbove =>
+      double.tryParse(ladderCreationParametersScreen3.numberOfStepsAbove!.text
           .replaceAll(',', '')) ??
-      0;
+      0.0;
 
   double get stepSize =>
       double.tryParse(ladderCreationParametersScreen3.clpStepSize!.text
@@ -357,9 +357,9 @@ class CreateLadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  set numberOfStepsAbove(int value) {
+  set numberOfStepsAbove(double value) {
     _ladderCreationScreen3[index].numberOfStepsAbove =
-        TextEditingController(text: intToUnits(value));
+        TextEditingController(text: value.toString());
     notifyListeners();
   }
 
@@ -438,7 +438,7 @@ class CreateLadderProvider extends ChangeNotifier {
 
           _calculateNumberOfStepsBelow();
 
-          _calculateCashLeft(numberOfStepsAboveTemp);
+          _calculateCashLeft(numberOfStepsAboveTemp.toDouble());
 
           _calculateCashNeeded();
 
@@ -462,7 +462,7 @@ class CreateLadderProvider extends ChangeNotifier {
 
             _calculateNumberOfStepsBelow();
 
-            _calculateCashLeft(numberOfStepsAboveTemp);
+            _calculateCashLeft(numberOfStepsAboveTemp.toDouble());
 
             _calculateCashNeeded();
 
@@ -498,19 +498,19 @@ class CreateLadderProvider extends ChangeNotifier {
             break;
           }
           numberOfStepsAboveTemp--;
-          numberOfStepsAbove = numberOfStepsAboveTemp;
+          numberOfStepsAbove = numberOfStepsAboveTemp.toDouble();
           _calculateStepSize(byUsingNumberOfStepsAbove: true);
           _calculateInitialBuyQty();
           _calculateActualInitialBuyCash();
           _calculateNumberOfStepsBelow();
           _calculateCashNeeded();
-          _calculateCashLeft(numberOfStepsAboveTemp);
+          _calculateCashLeft(numberOfStepsAboveTemp.toDouble());
         }
       }
     } else {
       numberOfStepsAbove = 40;
-      _ladderCreationScreen3[index].numberOfStepsAbove!.text =
-          intToUnits(numberOfStepsAbove);
+      _ladderCreationScreen3[index].numberOfStepsAbove!.text = numberOfStepsAbove.toString();
+          // intToUnits(numberOfStepsAbove);
       _calculateStepSize(byUsingNumberOfStepsAbove: true);
       print("here is your initialBuyPrice: $initialBuyPrice and $stepSize");
       _calculateCashLeft(numberOfStepsAbove);
@@ -616,7 +616,7 @@ class CreateLadderProvider extends ChangeNotifier {
     _calculateNumberOfStepsAbove();
     _calculateNumberOfStepsBelow();
     _calculateCashNeeded();
-    _calculateCashLeft(int.tryParse(
+    _calculateCashLeft(double.tryParse(
             _ladderCreationScreen3[index].numberOfStepsAbove?.text ?? "0") ??
         0);
 
@@ -631,8 +631,11 @@ class CreateLadderProvider extends ChangeNotifier {
 
   void updateNumberOfStepsAbove(
       String? stringNumberOfStepsAbove, int cursorOffset) {
-    int parsedNumberOfStepsAbove =
-        int.tryParse(stringNumberOfStepsAbove ?? "") ?? 0;
+    double parsedNumberOfStepsAbove =
+        double.tryParse(stringNumberOfStepsAbove ?? "") ?? 0;
+
+    print("parse number of setps above");
+    print(parsedNumberOfStepsAbove);
     optimalLadderCalculation = OptimalLadderCalculation(
         initialBuyQuantityValue: int.tryParse((_ladderCreationScreen3[index]
                 .clpInitialBuyQuantity!
@@ -640,14 +643,16 @@ class CreateLadderProvider extends ChangeNotifier {
                 .replaceAll(",", ""))
             .split(".")[0]),
         initialBuyPrice: initialBuyPrice,
-        numberOfStepsAboveValue: parsedNumberOfStepsAbove.toDouble(),
+        numberOfStepsAboveValue: double.parse(stringNumberOfStepsAbove ?? "0.0"),
         targetValue: targetPrice,
         priorCashAllocation: cashAllocated,
         tickerPrice: initialBuyPrice);
+    print("hello 0");
     Map<String, dynamic> listOfItems =
         optimalLadderCalculation!.calculateLadderParameter();
-    _ladderCreationScreen3[index].numberOfStepsAbove!.text =
-        intToUnits(parsedNumberOfStepsAbove);
+    print(listOfItems['numberOfStepsAbove']);
+    _ladderCreationScreen3[index].numberOfStepsAbove!.text = stringNumberOfStepsAbove.toString();
+        // intToUnits(parsedNumberOfStepsAbove);
     _ladderCreationScreen3[index].numberOfStepsAbove!.selection =
         TextSelection(baseOffset: cursorOffset, extentOffset: cursorOffset);
     _ladderCreationScreen3[index].calculatedNumberOfStepsAbove =
@@ -1017,7 +1022,7 @@ class CreateLadderProvider extends ChangeNotifier {
   void _calculateBuySellQty(
       {bool defaultValCalculations = false,
       bool usingScreen2Parameters = false}) {
-    int divisor = defaultValCalculations ? 40 : numberOfStepsAbove;
+    double divisor = defaultValCalculations ? 40 : numberOfStepsAbove;
 
     double calculatedBuySellQty = usingScreen2Parameters
         ? (double.tryParse((_ladderCreationScreen2[index]
@@ -1104,7 +1109,7 @@ class CreateLadderProvider extends ChangeNotifier {
         "calculated cashNeeded ${_ladderCreationScreen3[index].cashNeeded} and buysellQty is $orderSize and ${_ladderCreationScreen3[index].numberOfStepsBelow}");
   }
 
-  void _calculateCashLeft(int numberOfStepsAboveTemp) {
+  void _calculateCashLeft(double numberOfStepsAboveTemp) {
     _ladderCreationScreen3[index].cashLeft = (cashAllocated -
         ((buySellQty * numberOfStepsAboveTemp) * initialBuyPrice));
     print("calculated cashLeft ${_ladderCreationScreen3[index].cashLeft}");
