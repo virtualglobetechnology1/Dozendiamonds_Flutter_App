@@ -96,8 +96,6 @@ class _AddFundsState extends State<AddFunds> {
     _customHomeAppBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
 
-
-
     List<List<dynamic>> accountDetailsStrings = [
       [
         "(a)Unallocated Cash",
@@ -113,7 +111,7 @@ class _AddFundsState extends State<AddFunds> {
         "Unallocated Cash refers to the cash that has not yet been utilized in creating any ladder. This amount remains accessible and can be allocated towards future ladder creation or cash withdrawal.",
       ],
       [
-        "(b)Cash Needed for active ladders",
+        "(b)Cash Needed for ladders",
         amountToInrFormat(
             context,
             double.tryParse(_fundsProvider.accountCashDetails?.data
@@ -123,7 +121,7 @@ class _AddFundsState extends State<AddFunds> {
                 .showCashNeededForActiveLadders ??
             false,
         'showCashNeededForActiveLadders',
-        "Cash Needed for Active Ladders represents the funds reserved for upcoming trades within your active ladders. This amount will be utilized to execute future transactions, ensuring your strategies are adequately funded.",
+        "Cash Needed for Ladders represents the funds reserved for upcoming trades within your ladders. This amount will be utilized to execute future transactions, ensuring your strategies are adequately funded.",
       ],
       [
         "Extra cash(c)left/(d)generated",
@@ -194,18 +192,21 @@ class _AddFundsState extends State<AddFunds> {
                                   if (details[3] ==
                                       'showUnallocatedCashLeftForTrading') {
                                     _customHomeAppBarProvider
-                                        ?.accountInfoBarFieldVisibility
-                                        .showUnallocatedCashLeftForTrading = checked;
+                                            ?.accountInfoBarFieldVisibility
+                                            .showUnallocatedCashLeftForTrading =
+                                        checked;
                                   } else if (details[3] ==
                                       'showCashNeededForActiveLadders') {
                                     _customHomeAppBarProvider
-                                        ?.accountInfoBarFieldVisibility
-                                        .showCashNeededForActiveLadders = checked;
+                                            ?.accountInfoBarFieldVisibility
+                                            .showCashNeededForActiveLadders =
+                                        checked;
                                   } else if (details[3] == 'showExtraCash') {
                                     _customHomeAppBarProvider
                                         ?.accountInfoBarFieldVisibility
                                         .showExtraCash = checked;
-                                  } else if (details[3] == 'showCashForNewLadders') {
+                                  } else if (details[3] ==
+                                      'showCashForNewLadders') {
                                     _customHomeAppBarProvider
                                         ?.accountInfoBarFieldVisibility
                                         .showCashForNewLadders = checked;
@@ -216,13 +217,13 @@ class _AddFundsState extends State<AddFunds> {
                                   }
                                   _customHomeAppBarProvider!
                                       .updateAccountInfoBarFieldVisibility(
-                                      _customHomeAppBarProvider!
-                                          .accountInfoBarFieldVisibility);
+                                          _customHomeAppBarProvider!
+                                              .accountInfoBarFieldVisibility);
                                   // });
                                 }
                               },
                               fillColor: MaterialStateColor.resolveWith(
-                                      (states) => Colors.blue),
+                                  (states) => Colors.blue),
                             ),
                           ),
                           SizedBox(width: 5),
@@ -233,9 +234,7 @@ class _AddFundsState extends State<AddFunds> {
                                 width: 27,
                                 height: 27,
                                 child: InfoIconDisplay().infoIconDisplay(
-                                    context,
-                                    details[0],
-                                    details[4]),
+                                    context, details[0], details[4]),
                               )
                             ],
                           ),

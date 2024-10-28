@@ -216,10 +216,9 @@ class _CustomHomeAppBarWithProviderState
     double cashForNewLadder = (customHomeAppBarProvider
             .getUserAccountDetails?.data?.accountCashForNewLadders ??
         0.0);
-    double netAssetValue = positionValues +
-        cashForNewLadder +
-        cashNeededForActiveLadder +
-        cashNeededForInactiveLadder;
+    double netAssetValue =
+        positionValues + cashForNewLadder + cashNeededForActiveLadder;
+    //  + cashNeededForInactiveLadder;
     double accountUnrealizedProfit = positionValues - unsoldStockCost;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -281,7 +280,7 @@ class _CustomHomeAppBarWithProviderState
                   .accountInfoBarFieldVisibility
                   .showCashNeededForActiveLadders)
                 _currencyFieldsWidget(
-                    "(b)Cash needed for active ladders",
+                    "(b)Cash needed for ladders",
                     customHomeAppBarProvider.getUserAccountDetails?.data
                         ?.accountCashNeededForActiveLadders),
               if (Provider.of<CustomHomeAppBarProvider>(context)
