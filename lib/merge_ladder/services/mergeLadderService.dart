@@ -6,7 +6,6 @@ import 'package:dozen_diamond/global/constants/api_constants.dart';
 import 'package:dozen_diamond/global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:dozen_diamond/manage_brokers/models/upstox_login_response.dart';
 import 'package:dozen_diamond/merge_ladder/model/merge_ladder_request.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
@@ -26,8 +25,7 @@ class MergeLadderService {
     return userId;
   }
 
-  Future<UpstoxLoginResponse> saveMergedLadder(
-      MergeLadderRequest mergeLadderRequest) async {
+  Future<void> saveMergedLadder(MergeLadderRequest mergeLadderRequest) async {
     try {
       var accessToken = await _generateToken;
 
@@ -42,7 +40,7 @@ class MergeLadderService {
       });
 
       if (httpStatusChecker(response)) {
-        return UpstoxLoginResponse.fromJson(jsonDecode(response.body));
+        // return UpstoxLoginResponse.fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }
