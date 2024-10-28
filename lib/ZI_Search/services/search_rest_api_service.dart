@@ -29,6 +29,7 @@ class SearchRestApiService {
 
   AppModule appModule = AppModule();
   static const baseUrl_v2 = ApiConstant.baseUrl_v2;
+  static const baseUrl_withoutUser = ApiConstant.baseUrl_withoutUser;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -221,12 +222,12 @@ class SearchRestApiService {
     }
   }
 
-  Future<List<SectorResponse>?> getSectorList() async {
+  Future<SectorResponse> getSectorList() async {
     try {
       var accessToken = await _generateToken;
 
-      var url =
-          Uri.parse("$baseUrl1${SearchRestApiRoutes.getSectorWiseStockList}");
+      var url = Uri.parse(
+          "$baseUrl_withoutUser${SearchRestApiRoutes.getSectorWiseStockList}");
       var response = await http.get(
         url,
         headers: {
@@ -237,12 +238,7 @@ class SearchRestApiService {
       print("below is response");
       print(response.body);
       if (httpStatusChecker(response)) {
-        final List<SectorResponse> sectorList = [];
-        List apiResponse = json.decode(response.body);
-        for (var i = 0; i < apiResponse.length; i++) {
-          sectorList.add(SectorResponse().fromJson(apiResponse[i]));
-        }
-        return sectorList;
+        return SectorResponse().fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

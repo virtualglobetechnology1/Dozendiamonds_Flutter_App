@@ -6,6 +6,7 @@ class ApiConstant {
   static const api = '/api';
   static const version = '1';
   static const baseUrl_v2 = "https://api-app.dozendiamonds.com/api/v1/user/";
+  static const baseUrl_withoutUser = "$domain/api/v1/";
   // static const baseUrl_v2 =
   //     "https://uatdd.virtualglobetechnology.com/api/v1/user/";
 

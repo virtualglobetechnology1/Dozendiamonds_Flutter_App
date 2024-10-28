@@ -276,14 +276,14 @@ class SearchProvider extends ChangeNotifier {
 
   Future<void> getSectorList() async {
     try {
-      List<SectorResponse>? res = await SearchRestApiService().getSectorList();
+      SectorResponse? res = await SearchRestApiService().getSectorList();
 
       isLoading = false;
 
-      for (var i = 0; i < res!.length; i++) {
+      for (var i = 0; i < res!.data!.length; i++) {
         sectorList.add(
           SectorWiseStockListModel(
-            stockName: res[i].secName!,
+            stockName: res.data![i].secName!,
             // route: StockBySectorPage(
             //   refreshProviderState: true,
             //   // selectedSector: res[i].secName!,
@@ -301,7 +301,8 @@ class SearchProvider extends ChangeNotifier {
 
   Future<bool> getHistoricalData(String stockName, BuildContext context) async {
     try {
-      BuySellProvider _buySellProvider = Provider.of<BuySellProvider>(context, listen: false);
+      BuySellProvider _buySellProvider =
+          Provider.of<BuySellProvider>(context, listen: false);
       await _buySellProvider.getHistoricalDataOfStock(stockName);
       print("await statment is executed");
       return true;
@@ -325,7 +326,6 @@ class SearchProvider extends ChangeNotifier {
       print("finally is executed");
     }
   }
-
 
   Future<void> updateSelectedStockListNew(int index, BuildContext context,
       {bool isSectorPage = false}) async {

@@ -1,42 +1,51 @@
-import '../../global/models/api_request_response.dart';
+import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class SectorResponse implements ApiRequestResponse {
-  int? secId;
-  bool? error;
-  String? secName;
-  String? name;
+  bool? status;
   String? message;
-  String? expiredAt;
+  List<Data>? data;
 
-  SectorResponse({
-    this.secId,
-    this.secName,
-    this.name,
-    this.message,
-    this.error,
-    this.expiredAt,
-  });
+  SectorResponse({this.status, this.message, this.data});
 
-  @override
   SectorResponse fromJson(Map<String, dynamic> json) {
-    error = json['error'];
-    name = json['name'];
+    status = json['status'];
     message = json['message'];
-    expiredAt = json['expiredAt'];
+    if (json['data'] != null) {
+      data = <Data>[];
+      json['data'].forEach((v) {
+        data!.add(new Data().fromJson(v));
+      });
+    }
+    return this;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['message'] = this.message;
+    if (this.data != null) {
+      data['data'] = this.data!.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
+
+class Data implements ApiRequestResponse {
+  int? secId;
+  String? secName;
+
+  Data({this.secId, this.secName});
+
+  Data fromJson(Map<String, dynamic> json) {
     secId = json['sec_id'];
     secName = json['sec_name'];
     return this;
   }
 
-  @override
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['sec_id'] = secId;
-    data['error'] = error;
-    data['sec_name'] = secName;
-    data['name'] = name;
-    data['message'] = message;
-    data['expiredAt'] = expiredAt;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['sec_id'] = this.secId;
+    data['sec_name'] = this.secName;
     return data;
   }
 }
