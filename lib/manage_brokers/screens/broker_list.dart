@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/widgets/custom_container.dart';
+import '../ICICISecurities/screens/enter_icici_security_details_screen.dart';
 import '../IIFL/screens/iifl_enter_client_id_and_secret_key_screen.dart';
 import '../upstox/screens/upstox_enter_client_id_and_secret_key_screen.dart';
 
@@ -91,6 +92,12 @@ class BrokerList extends StatelessWidget {
                 builder: (context) => IiflEnterClientIdAndSecretKey(),
               ),
             );
+          } else if(broker == "ICICI Securities") {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => EnterIciciSecurityDetailsScreen(),
+              ),
+            );
           } else {
 
             Fluttertoast.showToast(
@@ -99,7 +106,7 @@ class BrokerList extends StatelessWidget {
           }
 
         },
-        backgroundColor: Colors.blue,
+        backgroundColor: Colors.blue[900],
           borderColor: Colors.white,
         borderWidth: 1,
           borderRadius: 15,
@@ -109,13 +116,38 @@ class BrokerList extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Text(
-                  broker,
-                  style: TextStyle(
-                      color: Colors.white,
-                    fontWeight: FontWeight.w500,
-                    fontSize: 18
-                  ),
+                Row(
+                  children: [
+
+                    Image.asset(
+                      (broker == "Upstox")
+                          ?"lib/manage_brokers/assets/upstox.jpeg"
+                          :(broker == "ICICI Securities")
+                          ?"lib/manage_brokers/assets/icici.png"
+                          :(broker == "IIFL")
+                          ?"lib/manage_brokers/assets/iifl.png"
+                          :(broker == "Angel One")
+                          ?"lib/manage_brokers/assets/angel_one.png"
+                          :(broker == "Zerodha")
+                          ?"lib/manage_brokers/assets/zerodha.jpeg"
+                          :"lib/manage_brokers/assets/upstox.jpeg",
+                      height: 30,
+                      width: 30,
+                    ),
+
+                    SizedBox(
+                      width: 10
+                    ),
+
+                    Text(
+                      broker,
+                      style: TextStyle(
+                          color: Colors.white,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 18
+                      ),
+                    ),
+                  ],
                 ),
 
                 Icon(
