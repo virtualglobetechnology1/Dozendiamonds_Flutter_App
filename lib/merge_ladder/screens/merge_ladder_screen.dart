@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/merge_ladder/model/merge_ladder_request.dart';
 import 'package:dozen_diamond/merge_ladder/services/mergeLadderService.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -147,7 +148,35 @@ class MergeLadderScreen extends StatelessWidget {
             ),
           ),
           onPressed: () {
-            // MergeLadderService().saveMergedLadder(mergeLadderRequest);
+            MergeLadderService().saveMergedLadder(MergeLadderRequest(
+                ladderIds: [
+                  mergeLadderProvider.selectedLadderL1.ladName,
+                  mergeLadderProvider.selectedLadderL2.ladName
+                ],
+                mergeLadderData: MergeLadderData(
+                    continueTradingAfterHittingTargetPrice: 1,
+                    ladCashAllocated: double.tryParse(mergeLadderProvider
+                            .selectedLadderL1.ladCashAllocated) ??
+                        0.0 +
+                            (double.tryParse(mergeLadderProvider
+                                    .selectedLadderL2.ladCashAllocated) ??
+                                0.0),
+                    ladCashGain: 0.0,
+                    ladCashLeft: 0.0,
+                    ladCashNeeded: mergeLadderProvider.cashNeeded3,
+                    ladCurrentQuantity: mergeLadderProvider
+                            .selectedLadderL1.ladCurrentQuantity +
+                        mergeLadderProvider.selectedLadderL1.ladCurrentQuantity,
+                    ladDefaultBuySellQuantity:
+                        mergeLadderProvider.defaultQuantity3,
+                    ladExchange: "BSE",
+                    ladExtraCashGenerated: 0.0,
+                    ladExtraCashLeft: 0.0,
+                    ladName: "merged-001",
+                    ladInitialBuyPrice: mergeLadderProvider.initialBuyPrice3,
+                    ladInitialBuyQuantity: mergeLadderProvider.initialQuantity3,
+                    ladTicker:
+                        mergeLadderProvider.selectedLadderL1.ladTicker)));
             // ScaffoldMessenger.of(context).showSnackBar(
             //   SnackBar(
             //     content: Text(

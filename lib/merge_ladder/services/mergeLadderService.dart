@@ -31,14 +31,14 @@ class MergeLadderService {
 
       final userId = await getUserID();
 
-      var url = Uri.parse("$baseUrl_v2$userId/mergeLadder/create");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/merge");
 
       var payload = json.encode(mergeLadderRequest);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         HttpApiConstant.authorizationHeaderKeyName: accessToken,
       });
-
+      print("here is the response of merging ladder ${response.body}");
       if (httpStatusChecker(response)) {
         // return UpstoxLoginResponse.fromJson(jsonDecode(response.body));
       } else {
