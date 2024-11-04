@@ -370,7 +370,7 @@ class _TradesTabState extends State<TradesTab> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "${tradeData.tradeTicker} Lad N/A: ${tradeData.tradeUnsettledTradeUnits} UNITS",
+                          "${tradeData.tradeTicker} Lad ${tradeData.tradeLadderName}: ${tradeData.tradeUnsettledTradeUnits} UNITS",
                           style: const TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -444,9 +444,7 @@ class _TradesTabState extends State<TradesTab> {
                           child: Text(
                             'Ticket# : N/A',
                             style: TextStyle(
-                              fontSize: 16,
-                                color: Colors.indigo[200]
-                            ),
+                                fontSize: 16, color: Colors.indigo[200]),
                             softWrap: true,
                           ),
                         ),
@@ -509,8 +507,7 @@ class _TradesTabState extends State<TradesTab> {
                                           text: "\nTrade return",
                                           style: TextStyle(
                                               // color: Colors.white
-                                              color: Colors.yellow[200]
-                                          ),
+                                              color: Colors.yellow[200]),
                                         )
                                       ]),
                                 ),
@@ -623,10 +620,10 @@ class _TradesTabState extends State<TradesTab> {
                         style: ElevatedButton.styleFrom(
                           padding: EdgeInsets.zero,
                           backgroundColor: (tradeData.noFollowup == false)
-                              ?Colors.orangeAccent:Colors.grey,
+                              ? Colors.orangeAccent
+                              : Colors.grey,
                         ),
                         onPressed: () {
-
                           // setState(() {
                           //   tradeActionVisible[index] = false;
                           // });
@@ -650,7 +647,6 @@ class _TradesTabState extends State<TradesTab> {
                             Fluttertoast.showToast(
                                 msg: "This feature will unlock soon");
                           }
-
                         },
                         child: Text(
                           'Replicate',
