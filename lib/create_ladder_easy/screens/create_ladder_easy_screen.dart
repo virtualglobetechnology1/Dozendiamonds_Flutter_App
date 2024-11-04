@@ -66,7 +66,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
               .replaceAll(",", ""));
     }
 
-    createLadderEasyProvider.targetValue = ((((createLadderEasyProvider.tickerPrice * 1.2) + 1)+(createLadderEasyProvider.tickerPrice * 50))/2).floorToDouble();
+    createLadderEasyProvider.targetValue = createLadderEasyProvider.tickerPrice * 2; //((((createLadderEasyProvider.tickerPrice * 1.2) + 1)+(createLadderEasyProvider.tickerPrice * 50))/2).floorToDouble();
     createLadderEasyProvider.targetTextEditingController.text = createLadderEasyProvider.targetValue.toStringAsFixed(0);
   }
 
@@ -1108,32 +1108,114 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
     );
   }
 
+  double getInitialBuyQuantityValueSlider() {
+
+    int calculateInitialBuyQuantityMaxValue = Utility().calculateInitialBuyQuantityMaxValue(
+      createLadderEasyProvider.targetValue,
+      createLadderEasyProvider.tickerPrice!,
+      createLadderEasyProvider.priorCashAllocation!,
+      createLadderEasyProvider.tickerPrice!,
+    );
+
+    print("calculateInitialBuyQuantityMaxValue");
+    print(calculateInitialBuyQuantityMaxValue);
+
+    if (calculateInitialBuyQuantityMaxValue <= 1) {
+      print("1");
+      return 1;
+    } else if (calculateInitialBuyQuantityMaxValue < createLadderEasyProvider.initialBuyQuantityValue) {
+      print("2");
+      return calculateInitialBuyQuantityMaxValue.toDouble();
+    } else if(createLadderEasyProvider.initialBuyQuantityValue < 1) {
+      print("3");
+      return calculateInitialBuyQuantityMaxValue.toDouble();
+    } else if(createLadderEasyProvider.initialBuyQuantityValue < 20) {
+      print("4");
+      return calculateInitialBuyQuantityMaxValue.toDouble();
+      // return 20;
+    } else {
+      print("5");
+      return createLadderEasyProvider.initialBuyQuantityValue.toDouble();
+    }
+  }
+
+  double getMinBuyQuantityValueSlider() {
+
+    int calculateInitialBuyQuantityMaxValue = Utility().calculateInitialBuyQuantityMaxValue(
+      createLadderEasyProvider.targetValue,
+      createLadderEasyProvider.tickerPrice!,
+      createLadderEasyProvider.priorCashAllocation!,
+      createLadderEasyProvider.tickerPrice!,
+    );
+
+    if (calculateInitialBuyQuantityMaxValue <=21 && calculateInitialBuyQuantityMaxValue != 0) {
+      print("11");
+      return calculateInitialBuyQuantityMaxValue.toDouble();
+    } else if (calculateInitialBuyQuantityMaxValue == 0) {
+      print("22");
+      return 1;
+    } else {
+      print("33");
+      return 20;
+    }
+  }
+
+  double getMaxBuyQuantityValueSlider() {
+
+    int calculateInitialBuyQuantityMaxValue = Utility().calculateInitialBuyQuantityMaxValue(
+      createLadderEasyProvider.targetValue,
+      createLadderEasyProvider.tickerPrice!,
+      createLadderEasyProvider.priorCashAllocation!,
+      createLadderEasyProvider.tickerPrice!,
+    );
+
+    if(calculateInitialBuyQuantityMaxValue <=21) {
+      print("111");
+      return 21;
+    } else if (calculateInitialBuyQuantityMaxValue == 0) {
+      print("222");
+      return 40;
+    } else {
+      print("333");
+      return calculateInitialBuyQuantityMaxValue.toDouble();
+    }
+  }
+
+  int getDivisionValueSlider() {
+
+    int calculateInitialBuyQuantityMaxValue = Utility().calculateInitialBuyQuantityMaxValue(
+      createLadderEasyProvider.targetValue,
+      createLadderEasyProvider.tickerPrice!,
+      createLadderEasyProvider.priorCashAllocation!,
+      createLadderEasyProvider.tickerPrice!,
+    );
+
+    if(calculateInitialBuyQuantityMaxValue <=21) {
+      print("1111");
+      return 21;
+    } else if (calculateInitialBuyQuantityMaxValue == 0) {
+      print("2222");
+      return 40;
+    } else {
+      print("3333");
+      return calculateInitialBuyQuantityMaxValue;
+    }
+
+    // if (calculateInitialBuyQuantityMaxValue == 0) {
+    //   print("1111");
+    //   return 40;
+    // } else {
+    //   print("2222");
+    //   return calculateInitialBuyQuantityMaxValue;
+    // }
+  }
+
   Widget buildInitialBuyQuantitySlider(BuildContext context) {
     return Slider(
-      value: (createLadderEasyProvider.initialBuyQuantityValue == 0 || createLadderEasyProvider.initialBuyQuantityValue < 20)?20:createLadderEasyProvider.initialBuyQuantityValue.toDouble(),
-      max: ((Utility().calculateInitialBuyQuantityMaxValue(
-        createLadderEasyProvider.targetValue,
-        createLadderEasyProvider.tickerPrice!,
-        createLadderEasyProvider.priorCashAllocation!,
-        createLadderEasyProvider.tickerPrice!,
-      )) == 0)?40:Utility().calculateInitialBuyQuantityMaxValue(
-        createLadderEasyProvider.targetValue,
-        createLadderEasyProvider.tickerPrice!,
-        createLadderEasyProvider.priorCashAllocation!,
-        createLadderEasyProvider.tickerPrice!,
-      ).toDouble(),
-      divisions: ((Utility().calculateInitialBuyQuantityMaxValue(
-        createLadderEasyProvider.targetValue,
-        createLadderEasyProvider.tickerPrice!,
-        createLadderEasyProvider.priorCashAllocation!,
-        createLadderEasyProvider.tickerPrice!,
-      )) == 0)?40:Utility().calculateInitialBuyQuantityMaxValue(
-        createLadderEasyProvider.targetValue,
-        createLadderEasyProvider.tickerPrice!,
-        createLadderEasyProvider.priorCashAllocation!,
-        createLadderEasyProvider.tickerPrice!,
-      ),
-      min: 20,
+      value: getInitialBuyQuantityValueSlider(),
+      max: getMaxBuyQuantityValueSlider(),
+      divisions: getDivisionValueSlider(),
+      min: getMinBuyQuantityValueSlider(),
       label: createLadderEasyProvider.initialBuyQuantityValue.toStringAsFixed(0),
       onChanged: (double value) {
         setState(() {
@@ -1155,7 +1237,11 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
 
   Widget buildNumberOfStepsAboveSlider(BuildContext context) {
     return Slider(
-      value: (createLadderEasyProvider.numberOfStepAboveForSlider == 0)?1:(createLadderEasyProvider.initialBuyQuantityValue <= createLadderEasyProvider.numberOfStepAboveForSlider)?createLadderEasyProvider.initialBuyQuantityValue.floorToDouble():createLadderEasyProvider.numberOfStepAboveForSlider.floorToDouble(),
+      value: (createLadderEasyProvider.numberOfStepAboveForSlider == 0 || createLadderEasyProvider.initialBuyQuantityValue == 0)
+          ?1
+          :(createLadderEasyProvider.initialBuyQuantityValue <= createLadderEasyProvider.numberOfStepAboveForSlider)
+          ?createLadderEasyProvider.initialBuyQuantityValue.ceilToDouble()
+          :createLadderEasyProvider.numberOfStepAboveForSlider.ceilToDouble(),
       max: (createLadderEasyProvider.initialBuyQuantityValue != 0) ? createLadderEasyProvider.initialBuyQuantityValue.toDouble() : 100.00,
       divisions: (createLadderEasyProvider.initialBuyQuantityValue != 0) ? createLadderEasyProvider.initialBuyQuantityValue : 100,
       min: 1,
