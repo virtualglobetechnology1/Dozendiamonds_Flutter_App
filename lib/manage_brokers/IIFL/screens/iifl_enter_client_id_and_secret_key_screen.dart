@@ -39,14 +39,29 @@ class IiflEnterClientIdAndSecretKey extends StatelessWidget {
 
                       Container(
                         margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
-                        child: Text(
-                          "IIFL",
-                          style:
-                          TextStyle(
-                              fontSize: 25,
-                              color: Color(0xFFffffff),
-                              fontWeight: FontWeight.w500
-                          ),
+                        child: Row(
+                          children: [
+
+                            Image.asset(
+                              "lib/manage_brokers/assets/iifl.png",
+                              height: 35,
+                              width: 35,
+                            ),
+
+                            SizedBox(
+                                width: 10
+                            ),
+
+                            Text(
+                              "IIFL",
+                              style:
+                              TextStyle(
+                                  fontSize: 25,
+                                  color: Color(0xFFffffff),
+                                  fontWeight: FontWeight.w500
+                              ),
+                            ),
+                          ],
                         ),
                       ),
 
@@ -103,7 +118,7 @@ class IiflEnterClientIdAndSecretKey extends StatelessWidget {
                                   // showLeadingWidget: true,
 
                                   validator: (value) {
-
+                                    return null;
                                   },
                                 ),
 

@@ -13,6 +13,7 @@ class ManageBrokersProvider extends ChangeNotifier {
 
   List<String> brokerList = [
     "Upstox",
+    "ICICI Securities",
     "IIFL",
     "Angel One",
     "Zerodha",

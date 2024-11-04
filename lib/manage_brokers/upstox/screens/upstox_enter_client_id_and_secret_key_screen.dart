@@ -39,14 +39,29 @@ class UpstoxEnterClientIdAndSecretKey extends StatelessWidget {
 
                       Container(
                         margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
-                        child: Text(
-                          "Upstox",
-                          style:
-                          TextStyle(
-                              fontSize: 25,
-                              color: Color(0xFFffffff),
-                              fontWeight: FontWeight.w500
-                          ),
+                        child: Row(
+                          children: [
+
+                            Image.asset(
+                              "lib/manage_brokers/assets/upstox.jpeg",
+                              height: 35,
+                              width: 35,
+                            ),
+
+                            SizedBox(
+                                width: 10
+                            ),
+
+                            Text(
+                              "Upstox",
+                              style:
+                              TextStyle(
+                                  fontSize: 25,
+                                  color: Color(0xFFffffff),
+                                  fontWeight: FontWeight.w500
+                              ),
+                            ),
+                          ],
                         ),
                       ),
 
