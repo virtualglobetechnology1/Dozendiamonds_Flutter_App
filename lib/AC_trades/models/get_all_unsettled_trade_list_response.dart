@@ -55,6 +55,7 @@ class Data implements ApiRequestResponse {
   String? createdAt;
   String? updatedAt;
   double currentPrice;
+  String? tradeLadderName;
   bool? noFollowup = false;
 
   Data({
@@ -80,6 +81,7 @@ class Data implements ApiRequestResponse {
     this.tradeTicker,
     this.createdAt,
     this.updatedAt,
+    this.tradeLadderName,
     this.currentPrice = 0.0,
     this.noFollowup = false,
   });
@@ -94,6 +96,7 @@ class Data implements ApiRequestResponse {
     tradeUserId = json['trade_user_id'];
     tradeLadderId = json['trade_ladder_id'];
     tradeTotalUnits = json['trade_total_units'];
+    tradeLadderName = json['trade_ladder_name'];
     tradeExecutionPrice =
         double.tryParse(json['trade_execution_price'] ?? "0.0") ?? 0.0;
     tradeAutomated = json['trade_automated'];
@@ -136,6 +139,7 @@ class Data implements ApiRequestResponse {
     data['trade_realized_profit'] = this.tradeRealizedProfit;
     data['trade_extra_cash_generated'] = this.tradeExtraCashGenerated;
     data['trade_previous_trade_id'] = this.tradePreviousTradeId;
+    data['trade_ladder_name'] = this.tradeLadderName;
     data['trade_exchange'] = this.tradeExchange;
     data['trade_ticker_id'] = this.tradeTickerId;
     data['trade_ticker'] = this.tradeTicker;
