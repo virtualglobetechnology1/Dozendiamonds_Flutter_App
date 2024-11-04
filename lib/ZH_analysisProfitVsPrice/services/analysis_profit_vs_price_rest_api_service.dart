@@ -17,6 +17,7 @@ import '../models/profit_vs_price_analytics_csv_response.dart';
 class AnalysisProfitVsPriceRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -31,11 +32,12 @@ class AnalysisProfitVsPriceRestApiService {
 
       var userId = await _getUserID;
       var payload = json.encode(stockData.toJson());
-      Uri url = Uri.parse("$baseUrl$userId/stock/analytics/profit-vs-price");
+      Uri url = Uri.parse("$baseUrl_v2$userId/analytics/profitVsPrice");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: _accessToken
       });
+      print("${response.body} here is the response $url");
       if (httpStatusChecker(response)) {
         var apiResponse = json.decode(response.body);
         return AnalyticsProfitVsPriceGraphResponse().fromJson(apiResponse);
