@@ -589,6 +589,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                         createLadderEasyProvider.ladderDetailsList.clear();
                         for(int i=0; i<value.ladderCreationScreen1.length; i++) {
 
+                          createLadderEasyProvider.resetValue();
+
                           createLadderEasyProvider.ladderDetailsList.add(
                               LadderDetails(
                                 ladTickerId: value.ladderCreationScreen1[i].clpTickerId,

@@ -24,6 +24,15 @@ class CreateLadderEasyProvider extends ChangeNotifier {
   TextEditingController numberOfStepsAboveTextEditingController =
       TextEditingController(text: "");
 
+  double _numberOfStepAboveForSlider = 0.0;
+
+  double get numberOfStepAboveForSlider => _numberOfStepAboveForSlider;
+
+  set numberOfStepAboveForSlider(double value) {
+    _numberOfStepAboveForSlider = value;
+    notifyListeners();
+  }
+
   bool _updateCheckbox = false;
 
   bool get updateCheckbox => _updateCheckbox;
@@ -255,6 +264,13 @@ class CreateLadderEasyProvider extends ChangeNotifier {
   set isTargetPriceAvailable(bool value) {
     _isTargetPriceAvailable = value;
     notifyListeners();
+  }
+
+  void resetValue() {
+    initialBuyQuantityValue = 0;
+    targetValue = 0;
+    numberOfStepAboveForSlider = 0;
+    numberOfStepsAboveValue = 0;
   }
 
   void validateTargetValue(value) {
