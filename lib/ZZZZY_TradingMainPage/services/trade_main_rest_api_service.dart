@@ -103,7 +103,8 @@ class TradeMainRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/activity/csv");
+      // var url = Uri.parse("$baseUrl$userId/activity/csv");
+      var url = Uri.parse("$baseUrl_v2$userId/activity/downloadActivityCsv");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,

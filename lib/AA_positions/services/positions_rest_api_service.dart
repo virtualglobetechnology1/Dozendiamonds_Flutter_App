@@ -100,7 +100,8 @@ class PositionRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/position/downloadCsv");
+      // var url = Uri.parse("$baseUrl$userId/position/downloadCsv");
+      var url = Uri.parse("$baseUrl_v2$userId/position/downloadCsv");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,

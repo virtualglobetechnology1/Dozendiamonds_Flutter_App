@@ -19,6 +19,7 @@ import 'package:dozen_diamond/create_ladder_detailed/constants/terms_info_contan
 import 'package:dozen_diamond/create_ladder_detailed/widgets/info_icon_display.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../ZS_simulate/services/simulate_rest_api_service.dart';
 import '../../AB_ladder/widgets/ladder_csv_confirm_dialog.dart';
 import '../../AD_orders/widgets/order_csv_confirm_dialog.dart';
@@ -154,6 +155,18 @@ class _MainPageState extends State<MainPage>
     );
     callInitialApi();
     print("InitState is called of main_page");
+
+    getUserEmail();
+  }
+
+  String email = "-";
+
+  getUserEmail() async {
+    final pref = await SharedPreferences.getInstance();
+    setState(() {
+      email = pref.getString("reg_user_email") ?? "-";
+    });
+
   }
 
   List<Function> tabsButtonVisibility = [];
@@ -420,8 +433,8 @@ class _MainPageState extends State<MainPage>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text(
-                        "Dear user you will recieve a CSV file in your email with detailed information of the Activity",
+                      Text(
+                        "Dear user you will recieve a CSV file in your email (${email}) with detailed information of the Activity ",
                         style: TextStyle(color: Colors.white),
                       ),
                       const SizedBox(height: 5),

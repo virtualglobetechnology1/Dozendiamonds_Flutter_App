@@ -101,7 +101,9 @@ class _LoginPageState extends State<LoginPage> {
           // );
         } else {
           print("in else");
+          print(res.data?.regEmail);
           pref.setString("reg_user", res.data?.regUsername ?? "");
+          pref.setString("reg_user_email", res.data?.regEmail ?? "");
           pref.setInt("reg_id", res.data!.regId!);
           navigateAuthenticationProvider.previousIndex =
               navigateAuthenticationProvider.selectedIndex;

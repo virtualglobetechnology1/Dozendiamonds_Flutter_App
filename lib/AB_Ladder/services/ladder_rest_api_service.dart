@@ -89,6 +89,10 @@ class LadderRestApiService {
       final userId = await _getUserID;
       var url = Uri.parse("$baseUrl_v2$userId/ladder/create");
       var payload = json.encode(createLadderRequest.toJson());
+
+      print("below is create ladder api");
+      print(url);
+      print(payload);
       var response = await http.post(
         url,
         body: payload,
@@ -114,7 +118,8 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl2$userId/ladder/csv");
+      // var url = Uri.parse("$baseUrl2$userId/ladder/csv");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/downloadCsv");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
