@@ -1,7 +1,7 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class MergeLadderRequest implements ApiRequestResponse {
-  List<String>? ladderIds;
+  List<int>? ladderIds;
   MergeLadderData? mergeLadderData;
 
   MergeLadderRequest({this.ladderIds, this.mergeLadderData});
@@ -27,7 +27,6 @@ class MergeLadderRequest implements ApiRequestResponse {
 class MergeLadderData implements ApiRequestResponse {
   int? ladPositionId;
   String? ladTicker;
-  String? ladName;
   String? ladStatus;
   int? ladTickerId;
   String? ladExchange;
@@ -52,13 +51,12 @@ class MergeLadderData implements ApiRequestResponse {
   double? ladExtraCashLeft;
   int? ladReinvestExtraCash;
   int? ladUnsoldStockCashGain;
-  int? targetPriceMultiplier;
+  double? targetPriceMultiplier;
   int? continueTradingAfterHittingTargetPrice;
 
   MergeLadderData(
       {this.ladPositionId,
       this.ladTicker,
-      this.ladName,
       this.ladStatus,
       this.ladTickerId,
       this.ladExchange,
@@ -89,7 +87,6 @@ class MergeLadderData implements ApiRequestResponse {
   MergeLadderData fromJson(Map<String, dynamic> json) {
     ladPositionId = json['lad_position_id'];
     ladTicker = json['lad_ticker'];
-    ladName = json['lad_name'];
     ladStatus = json['lad_status'];
     ladTickerId = json['lad_ticker_id'];
     ladExchange = json['lad_exchange'];
@@ -124,7 +121,6 @@ class MergeLadderData implements ApiRequestResponse {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['lad_position_id'] = this.ladPositionId;
     data['lad_ticker'] = this.ladTicker;
-    data['lad_name'] = this.ladName;
     data['lad_status'] = this.ladStatus;
     data['lad_ticker_id'] = this.ladTickerId;
     data['lad_exchange'] = this.ladExchange;

@@ -150,11 +150,31 @@ class MergeLadderScreen extends StatelessWidget {
           onPressed: () {
             MergeLadderService().saveMergedLadder(MergeLadderRequest(
                 ladderIds: [
-                  mergeLadderProvider.selectedLadderL1.ladName,
-                  mergeLadderProvider.selectedLadderL2.ladName
+                  mergeLadderProvider.selectedLadderL1.ladId,
+                  mergeLadderProvider.selectedLadderL2.ladId
                 ],
                 mergeLadderData: MergeLadderData(
                     continueTradingAfterHittingTargetPrice: 1,
+                    ladStatus:
+                        mergeLadderProvider.selectedLadderL1.ladStatus.name,
+                    ladPositionId:
+                        mergeLadderProvider.selectedLadderL1.ladPositionId,
+                    ladTickerId:
+                        mergeLadderProvider.selectedLadderL1.ladTickerId,
+                    ladTradingMode:
+                        mergeLadderProvider.selectedLadderL1.ladTradingMode,
+                    ladUnsoldStockCashGain: 0,
+                    ladReinvestExtraCash: 0,
+                    ladLastTradeOrderPrice: 0,
+                    ladLastTradePrice: 0,
+                    ladMinimumPrice: 0.0,
+                    ladNumOfStepsAbove: 40,
+                    ladNumOfStepsBelow: 40,
+                    ladRealizedProfit: 0,
+                    ladStepSize: mergeLadderProvider.stepSize3,
+                    ladTargetPrice: mergeLadderProvider.targetPrice3,
+                    targetPriceMultiplier: (mergeLadderProvider.targetPrice3 /
+                        mergeLadderProvider.initialBuyPrice3),
                     ladCashAllocated: double.tryParse(mergeLadderProvider
                             .selectedLadderL1.ladCashAllocated) ??
                         0.0 +
@@ -167,16 +187,13 @@ class MergeLadderScreen extends StatelessWidget {
                     ladCurrentQuantity: mergeLadderProvider
                             .selectedLadderL1.ladCurrentQuantity +
                         mergeLadderProvider.selectedLadderL1.ladCurrentQuantity,
-                    ladDefaultBuySellQuantity:
-                        mergeLadderProvider.defaultQuantity3,
+                    ladDefaultBuySellQuantity: mergeLadderProvider.defaultQuantity3,
                     ladExchange: "BSE",
                     ladExtraCashGenerated: 0.0,
                     ladExtraCashLeft: 0.0,
-                    ladName: "merged-001",
                     ladInitialBuyPrice: mergeLadderProvider.initialBuyPrice3,
                     ladInitialBuyQuantity: mergeLadderProvider.initialQuantity3,
-                    ladTicker:
-                        mergeLadderProvider.selectedLadderL1.ladTicker)));
+                    ladTicker: mergeLadderProvider.selectedLadderL1.ladTicker)));
             // ScaffoldMessenger.of(context).showSnackBar(
             //   SnackBar(
             //     content: Text(

@@ -32,7 +32,8 @@ class MergeLadderService {
       final userId = await getUserID();
 
       var url = Uri.parse("$baseUrl_v2$userId/ladder/merge");
-
+      // var url =
+      //     Uri.parse("http://localhost:3000/api/v1/user/$userId/ladder/merge");
       var payload = json.encode(mergeLadderRequest);
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
