@@ -7,8 +7,12 @@ import 'package:dozen_diamond/global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/merge_ladder/model/merge_ladder_request.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+
+import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 
 class MergeLadderService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -25,7 +29,7 @@ class MergeLadderService {
     return userId;
   }
 
-  Future<void> saveMergedLadder(MergeLadderRequest mergeLadderRequest) async {
+  Future<void> saveMergedLadder(MergeLadderRequest mergeLadderRequest, BuildContext context) async {
     try {
       var accessToken = await _generateToken;
 
@@ -41,6 +45,16 @@ class MergeLadderService {
       });
       print("here is the response of merging ladder ${response.body}");
       if (httpStatusChecker(response)) {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return showMergeLadderDialog(
+                  "Ladder merge successfully",
+                  context);
+            }).whenComplete(() {
+            final navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
+            navigationProvider.selectedIndex = 1;
+        });
         // return UpstoxLoginResponse.fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
@@ -48,5 +62,24 @@ class MergeLadderService {
     } catch (e) {
       throw e;
     }
+  }
+
+  Widget showMergeLadderDialog(String message, BuildContext context) {
+    return AlertDialog(
+      backgroundColor: const Color(0xFF15181F),
+      // title: Text("Info", style: TextStyle(color: Colors.white)),
+      content: Text(
+          "$message", style: TextStyle(color: Colors.white)),
+      actions: [
+        ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              final navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
+              navigationProvider.selectedIndex = 1;
+
+            },
+            child: Text("OK")),
+      ],
+    );
   }
 }
