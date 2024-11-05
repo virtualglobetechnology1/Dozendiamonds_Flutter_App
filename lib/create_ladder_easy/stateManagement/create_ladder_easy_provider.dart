@@ -270,6 +270,8 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     initialBuyQuantityValue = 0;
     numberOfStepAboveForSlider = 0;
     numberOfStepsAboveValue = 0;
+
+
   }
 
   void validateTargetValue(value) {
@@ -312,6 +314,7 @@ class CreateLadderEasyProvider extends ChangeNotifier {
         enableNumberOfStepsAboveButton = true;
         numberOfStepsAboveValue =
             double.parse(numberOfStepsAboveTextEditingController.text);
+        numberOfStepAboveForSlider = numberOfStepsAboveValue;
       }
     } else {
       numberOfStepAboveErrorText = "";
