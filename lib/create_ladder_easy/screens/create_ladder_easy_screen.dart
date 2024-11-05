@@ -66,8 +66,30 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
               .replaceAll(",", ""));
     }
 
+    storeInitialValuesInFields();
+
+  }
+
+  storeInitialValuesInFields() {
+
     createLadderEasyProvider.targetValue = createLadderEasyProvider.tickerPrice * 2; //((((createLadderEasyProvider.tickerPrice * 1.2) + 1)+(createLadderEasyProvider.tickerPrice * 50))/2).floorToDouble();
     createLadderEasyProvider.targetTextEditingController.text = createLadderEasyProvider.targetValue.toStringAsFixed(0);
+
+    createLadderEasyProvider.initialBuyQuantityValue = Utility().calculateInitialBuyQuantityMaxValue(
+      createLadderEasyProvider.targetValue,
+      createLadderEasyProvider.tickerPrice!,
+      createLadderEasyProvider.priorCashAllocation!,
+      createLadderEasyProvider.tickerPrice!,
+    );
+    createLadderEasyProvider.initialBuyQuantityTextEditingController.text = createLadderEasyProvider.initialBuyQuantityValue.toString();
+
+    if(createLadderEasyProvider.initialBuyQuantityValue > 40) {
+      createLadderEasyProvider.numberOfStepsAboveValue = 40;
+    } else {
+      createLadderEasyProvider.numberOfStepsAboveValue = createLadderEasyProvider.initialBuyQuantityValue.toDouble();
+    }
+    createLadderEasyProvider.numberOfStepAboveForSlider = createLadderEasyProvider.numberOfStepsAboveValue;
+    createLadderEasyProvider.numberOfStepsAboveTextEditingController.text = createLadderEasyProvider.numberOfStepsAboveValue.toStringAsFixed(0);
   }
 
   @override
