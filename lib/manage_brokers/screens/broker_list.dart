@@ -77,7 +77,7 @@ class BrokerList extends StatelessWidget {
 
   Widget analysisButton(String broker, BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 8, right: 8.0, bottom: 8),
+      padding: const EdgeInsets.only(left: 8, right: 8.0, bottom: 0),
       child: CustomContainer(
         onTap: () {
           if(broker == "Upstox") {
@@ -106,52 +106,62 @@ class BrokerList extends StatelessWidget {
           }
 
         },
-        backgroundColor: Colors.blue[900],
-          borderColor: Colors.white,
+        backgroundColor: Colors.transparent, //Colors.blue[900],
+          borderColor: Colors.transparent, //Colors.white,
         borderWidth: 1,
           borderRadius: 15,
           child: Padding(
             padding: const EdgeInsets.only(left: 20, right: 8, top: 8, bottom: 8.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
+            child: Column(
               children: [
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
+                    Row(
+                      children: [
 
-                    Image.asset(
-                      (broker == "Upstox")
-                          ?"lib/manage_brokers/assets/upstox.jpeg"
-                          :(broker == "ICICI Securities")
-                          ?"lib/manage_brokers/assets/icici.png"
-                          :(broker == "IIFL")
-                          ?"lib/manage_brokers/assets/iifl.png"
-                          :(broker == "Angel One")
-                          ?"lib/manage_brokers/assets/angel_one.png"
-                          :(broker == "Zerodha")
-                          ?"lib/manage_brokers/assets/zerodha.jpeg"
-                          :"lib/manage_brokers/assets/upstox.jpeg",
-                      height: 30,
-                      width: 30,
+                        Image.asset(
+                          (broker == "Upstox")
+                              ?"lib/manage_brokers/assets/upstox.jpeg"
+                              :(broker == "ICICI Securities")
+                              ?"lib/manage_brokers/assets/icici.png"
+                              :(broker == "IIFL")
+                              ?"lib/manage_brokers/assets/iifl.png"
+                              :(broker == "Angel One")
+                              ?"lib/manage_brokers/assets/angel_one.png"
+                              :(broker == "Zerodha")
+                              ?"lib/manage_brokers/assets/zerodha.jpeg"
+                              :"lib/manage_brokers/assets/upstox.jpeg",
+                          height: 30,
+                          width: 30,
+                        ),
+
+                        SizedBox(
+                          width: 10
+                        ),
+
+                        Text(
+                          broker,
+                          style: TextStyle(
+                              color: Colors.white,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 18
+                          ),
+                        ),
+                      ],
                     ),
 
-                    SizedBox(
-                      width: 10
-                    ),
-
-                    Text(
-                      broker,
-                      style: TextStyle(
-                          color: Colors.white,
-                        fontWeight: FontWeight.w500,
-                        fontSize: 18
-                      ),
-                    ),
+                    Icon(
+                      // Icons.check,
+                      Icons.arrow_forward_ios,
+                      color: Colors.blue,
+                      size: 15,
+                    )
                   ],
                 ),
 
-                Icon(
-                  Icons.arrow_forward_ios,
+                Divider(
                   color: Colors.white,
                 )
               ],
