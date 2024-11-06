@@ -270,8 +270,6 @@ class CreateLadderEasyProvider extends ChangeNotifier {
     initialBuyQuantityValue = 0;
     numberOfStepAboveForSlider = 0;
     numberOfStepsAboveValue = 0;
-
-
   }
 
   void validateTargetValue(value) {

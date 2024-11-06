@@ -67,29 +67,35 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
     }
 
     storeInitialValuesInFields();
-
   }
 
   storeInitialValuesInFields() {
+    createLadderEasyProvider.targetValue = createLadderEasyProvider
+            .tickerPrice *
+        2; //((((createLadderEasyProvider.tickerPrice * 1.2) + 1)+(createLadderEasyProvider.tickerPrice * 50))/2).floorToDouble();
+    createLadderEasyProvider.targetTextEditingController.text =
+        createLadderEasyProvider.targetValue.toStringAsFixed(0);
 
-    createLadderEasyProvider.targetValue = createLadderEasyProvider.tickerPrice * 2; //((((createLadderEasyProvider.tickerPrice * 1.2) + 1)+(createLadderEasyProvider.tickerPrice * 50))/2).floorToDouble();
-    createLadderEasyProvider.targetTextEditingController.text = createLadderEasyProvider.targetValue.toStringAsFixed(0);
-
-    createLadderEasyProvider.initialBuyQuantityValue = Utility().calculateInitialBuyQuantityMaxValue(
+    createLadderEasyProvider.initialBuyQuantityValue =
+        Utility().calculateInitialBuyQuantityMaxValue(
       createLadderEasyProvider.targetValue,
       createLadderEasyProvider.tickerPrice!,
       createLadderEasyProvider.priorCashAllocation!,
       createLadderEasyProvider.tickerPrice!,
     );
-    createLadderEasyProvider.initialBuyQuantityTextEditingController.text = createLadderEasyProvider.initialBuyQuantityValue.toString();
+    createLadderEasyProvider.initialBuyQuantityTextEditingController.text =
+        createLadderEasyProvider.initialBuyQuantityValue.toString();
 
-    if(createLadderEasyProvider.initialBuyQuantityValue > 40) {
+    if (createLadderEasyProvider.initialBuyQuantityValue > 40) {
       createLadderEasyProvider.numberOfStepsAboveValue = 40;
     } else {
-      createLadderEasyProvider.numberOfStepsAboveValue = createLadderEasyProvider.initialBuyQuantityValue.toDouble();
+      createLadderEasyProvider.numberOfStepsAboveValue =
+          createLadderEasyProvider.initialBuyQuantityValue.toDouble();
     }
-    createLadderEasyProvider.numberOfStepAboveForSlider = createLadderEasyProvider.numberOfStepsAboveValue;
-    createLadderEasyProvider.numberOfStepsAboveTextEditingController.text = createLadderEasyProvider.numberOfStepsAboveValue.toStringAsFixed(0);
+    createLadderEasyProvider.numberOfStepAboveForSlider =
+        createLadderEasyProvider.numberOfStepsAboveValue;
+    createLadderEasyProvider.numberOfStepsAboveTextEditingController.text =
+        createLadderEasyProvider.numberOfStepsAboveValue.toStringAsFixed(0);
   }
 
   @override
@@ -387,13 +393,10 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
         const SizedBox(
           height: 10,
         ),
-
         buildTargetPriceSlider(context),
-
         const SizedBox(
           height: 10,
         ),
-
         rangeForParametersTarget(context),
         const SizedBox(
           height: 10,
@@ -482,13 +485,10 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
         const SizedBox(
           height: 10,
         ),
-
         buildInitialBuyQuantitySlider(context),
-
         const SizedBox(
           height: 10,
         ),
-
         rangeForParametersInitialBuyQuantity(),
         const SizedBox(
           height: 10,
@@ -562,13 +562,10 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
             ),
           ],
         ),
-
         SizedBox(
           height: 10,
         ),
-
         buildNumberOfStepsAboveSlider(context),
-
         SizedBox(
           height: 10,
         ),
@@ -1101,27 +1098,32 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
 
   Widget buildTargetPriceSlider(BuildContext context) {
     return Slider(
-      value: ((createLadderEasyProvider.targetValue <= ((createLadderEasyProvider.tickerPrice * 1.2) + 1)))
-          ?((createLadderEasyProvider.tickerPrice * 1.2) + 1)
-          :(createLadderEasyProvider.targetValue >= (createLadderEasyProvider.tickerPrice * 50))
-          ?(createLadderEasyProvider.tickerPrice * 50)
-          :(createLadderEasyProvider.targetValue == 0)
-          ?((((createLadderEasyProvider.tickerPrice * 1.2) + 1)+(createLadderEasyProvider.tickerPrice * 50))/2)
-          :createLadderEasyProvider.targetValue,
+      value: ((createLadderEasyProvider.targetValue <=
+              ((createLadderEasyProvider.tickerPrice * 1.2) + 1)))
+          ? ((createLadderEasyProvider.tickerPrice * 1.2) + 1)
+          : (createLadderEasyProvider.targetValue >=
+                  (createLadderEasyProvider.tickerPrice * 50))
+              ? (createLadderEasyProvider.tickerPrice * 50)
+              : (createLadderEasyProvider.targetValue == 0)
+                  ? ((((createLadderEasyProvider.tickerPrice * 1.2) + 1) +
+                          (createLadderEasyProvider.tickerPrice * 50)) /
+                      2)
+                  : createLadderEasyProvider.targetValue,
       max: (createLadderEasyProvider.tickerPrice * 50),
       divisions: (createLadderEasyProvider.tickerPrice * 50).toInt(),
       min: ((createLadderEasyProvider.tickerPrice * 1.2) + 1),
-      label: _currencyConstantsProvider.currency + Utility.amountFormat(createLadderEasyProvider.targetValue),
+      label: _currencyConstantsProvider.currency +
+          Utility.amountFormat(createLadderEasyProvider.targetValue),
       onChanged: (double value) {
         setState(() {
           createLadderEasyProvider.targetValue = value.floorToDouble();
-          createLadderEasyProvider.targetTextEditingController.text = value.toStringAsFixed(0);
+          createLadderEasyProvider.targetTextEditingController.text =
+              value.toStringAsFixed(0);
 
           createLadderEasyProvider.validateNumberOfStepsAbove();
 
           createLadderEasyProvider.validateTargetValue(
-              createLadderEasyProvider
-                  .targetTextEditingController.text);
+              createLadderEasyProvider.targetTextEditingController.text);
           createLadderEasyProvider.validateInitialBuyQuantityValue(
               createLadderEasyProvider
                   .initialBuyQuantityTextEditingController.text);
@@ -1131,8 +1133,8 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
   }
 
   double getInitialBuyQuantityValueSlider() {
-
-    int calculateInitialBuyQuantityMaxValue = Utility().calculateInitialBuyQuantityMaxValue(
+    int calculateInitialBuyQuantityMaxValue =
+        Utility().calculateInitialBuyQuantityMaxValue(
       createLadderEasyProvider.targetValue,
       createLadderEasyProvider.tickerPrice!,
       createLadderEasyProvider.priorCashAllocation!,
@@ -1145,13 +1147,14 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
     if (calculateInitialBuyQuantityMaxValue <= 1) {
       print("1");
       return 1;
-    } else if (calculateInitialBuyQuantityMaxValue < createLadderEasyProvider.initialBuyQuantityValue) {
+    } else if (calculateInitialBuyQuantityMaxValue <
+        createLadderEasyProvider.initialBuyQuantityValue) {
       print("2");
       return calculateInitialBuyQuantityMaxValue.toDouble();
-    } else if(createLadderEasyProvider.initialBuyQuantityValue < 1) {
+    } else if (createLadderEasyProvider.initialBuyQuantityValue < 1) {
       print("3");
       return calculateInitialBuyQuantityMaxValue.toDouble();
-    } else if(createLadderEasyProvider.initialBuyQuantityValue < 20) {
+    } else if (createLadderEasyProvider.initialBuyQuantityValue < 20) {
       print("4");
       return calculateInitialBuyQuantityMaxValue.toDouble();
       // return 20;
@@ -1162,15 +1165,16 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
   }
 
   double getMinBuyQuantityValueSlider() {
-
-    int calculateInitialBuyQuantityMaxValue = Utility().calculateInitialBuyQuantityMaxValue(
+    int calculateInitialBuyQuantityMaxValue =
+        Utility().calculateInitialBuyQuantityMaxValue(
       createLadderEasyProvider.targetValue,
       createLadderEasyProvider.tickerPrice!,
       createLadderEasyProvider.priorCashAllocation!,
       createLadderEasyProvider.tickerPrice!,
     );
 
-    if (calculateInitialBuyQuantityMaxValue <=21 && calculateInitialBuyQuantityMaxValue != 0) {
+    if (calculateInitialBuyQuantityMaxValue <= 21 &&
+        calculateInitialBuyQuantityMaxValue != 0) {
       print("11");
       return calculateInitialBuyQuantityMaxValue.toDouble();
     } else if (calculateInitialBuyQuantityMaxValue == 0) {
@@ -1183,15 +1187,15 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
   }
 
   double getMaxBuyQuantityValueSlider() {
-
-    int calculateInitialBuyQuantityMaxValue = Utility().calculateInitialBuyQuantityMaxValue(
+    int calculateInitialBuyQuantityMaxValue =
+        Utility().calculateInitialBuyQuantityMaxValue(
       createLadderEasyProvider.targetValue,
       createLadderEasyProvider.tickerPrice!,
       createLadderEasyProvider.priorCashAllocation!,
       createLadderEasyProvider.tickerPrice!,
     );
 
-    if(calculateInitialBuyQuantityMaxValue <=21) {
+    if (calculateInitialBuyQuantityMaxValue <= 21) {
       print("111");
       return 21;
     } else if (calculateInitialBuyQuantityMaxValue == 0) {
@@ -1204,15 +1208,15 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
   }
 
   int getDivisionValueSlider() {
-
-    int calculateInitialBuyQuantityMaxValue = Utility().calculateInitialBuyQuantityMaxValue(
+    int calculateInitialBuyQuantityMaxValue =
+        Utility().calculateInitialBuyQuantityMaxValue(
       createLadderEasyProvider.targetValue,
       createLadderEasyProvider.tickerPrice!,
       createLadderEasyProvider.priorCashAllocation!,
       createLadderEasyProvider.tickerPrice!,
     );
 
-    if(calculateInitialBuyQuantityMaxValue <=21) {
+    if (calculateInitialBuyQuantityMaxValue <= 21) {
       print("1111");
       return 21;
     } else if (calculateInitialBuyQuantityMaxValue == 0) {
@@ -1238,17 +1242,18 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
       max: getMaxBuyQuantityValueSlider(),
       divisions: getDivisionValueSlider(),
       min: getMinBuyQuantityValueSlider(),
-      label: createLadderEasyProvider.initialBuyQuantityValue.toStringAsFixed(0),
+      label:
+          createLadderEasyProvider.initialBuyQuantityValue.toStringAsFixed(0),
       onChanged: (double value) {
         setState(() {
           createLadderEasyProvider.initialBuyQuantityValue = value.toInt();
-          createLadderEasyProvider.initialBuyQuantityTextEditingController.text = value.toStringAsFixed(0);
+          createLadderEasyProvider.initialBuyQuantityTextEditingController
+              .text = value.toStringAsFixed(0);
 
           createLadderEasyProvider.validateNumberOfStepsAbove();
 
           createLadderEasyProvider.validateTargetValue(
-              createLadderEasyProvider
-                  .targetTextEditingController.text);
+              createLadderEasyProvider.targetTextEditingController.text);
           createLadderEasyProvider.validateInitialBuyQuantityValue(
               createLadderEasyProvider
                   .initialBuyQuantityTextEditingController.text);
@@ -1259,25 +1264,33 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
 
   Widget buildNumberOfStepsAboveSlider(BuildContext context) {
     return Slider(
-      value: (createLadderEasyProvider.numberOfStepAboveForSlider == 0 || createLadderEasyProvider.initialBuyQuantityValue == 0)
-          ?1
-          :(createLadderEasyProvider.initialBuyQuantityValue <= createLadderEasyProvider.numberOfStepAboveForSlider)
-          ?createLadderEasyProvider.initialBuyQuantityValue.ceilToDouble()
-          :createLadderEasyProvider.numberOfStepAboveForSlider.ceilToDouble(),
-      max: (createLadderEasyProvider.initialBuyQuantityValue != 0) ? createLadderEasyProvider.initialBuyQuantityValue.toDouble() : 100.00,
-      divisions: (createLadderEasyProvider.initialBuyQuantityValue != 0) ? createLadderEasyProvider.initialBuyQuantityValue : 100,
+      value: (createLadderEasyProvider.numberOfStepAboveForSlider == 0 ||
+              createLadderEasyProvider.initialBuyQuantityValue == 0)
+          ? 1
+          : (createLadderEasyProvider.initialBuyQuantityValue <=
+                  createLadderEasyProvider.numberOfStepAboveForSlider)
+              ? createLadderEasyProvider.initialBuyQuantityValue.ceilToDouble()
+              : createLadderEasyProvider.numberOfStepAboveForSlider
+                  .ceilToDouble(),
+      max: (createLadderEasyProvider.initialBuyQuantityValue != 0)
+          ? createLadderEasyProvider.initialBuyQuantityValue.toDouble()
+          : 100.00,
+      divisions: (createLadderEasyProvider.initialBuyQuantityValue != 0)
+          ? createLadderEasyProvider.initialBuyQuantityValue
+          : 100,
       min: 1,
-      label: createLadderEasyProvider.numberOfStepAboveForSlider.toStringAsFixed(0),
+      label: createLadderEasyProvider.numberOfStepAboveForSlider
+          .toStringAsFixed(0),
       onChanged: (double value) {
         setState(() {
           createLadderEasyProvider.numberOfStepAboveForSlider = value;
-          createLadderEasyProvider.numberOfStepsAboveTextEditingController.text = value.toStringAsFixed(0);
+          createLadderEasyProvider.numberOfStepsAboveTextEditingController
+              .text = value.toStringAsFixed(0);
 
           createLadderEasyProvider.validateNumberOfStepsAbove();
 
           createLadderEasyProvider.validateTargetValue(
-              createLadderEasyProvider
-                  .targetTextEditingController.text);
+              createLadderEasyProvider.targetTextEditingController.text);
           createLadderEasyProvider.validateInitialBuyQuantityValue(
               createLadderEasyProvider
                   .initialBuyQuantityTextEditingController.text);

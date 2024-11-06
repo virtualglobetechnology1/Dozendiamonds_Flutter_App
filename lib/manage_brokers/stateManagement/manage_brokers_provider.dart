@@ -11,7 +11,8 @@ class ManageBrokersProvider extends ChangeNotifier {
 
   final GlobalKey<NavigatorState> navigatorKey;
 
-  TextEditingController searchBrokerTextEditingController = TextEditingController(text: "");
+  TextEditingController searchBrokerTextEditingController =
+      TextEditingController(text: "");
 
   // List<String> brokerList = [
   //   "Upstox",
@@ -23,23 +24,23 @@ class ManageBrokersProvider extends ChangeNotifier {
 
   List<Map<String, dynamic>> brokerList = [
     {
-      "broker_name" : "Upstox",
+      "broker_name": "Upstox",
       "broker_image": "lib/manage_brokers/assets/upstox.jpeg",
     },
     {
-      "broker_name" : "ICICI Securities",
+      "broker_name": "ICICI Securities",
       "broker_image": "lib/manage_brokers/assets/icici.png",
     },
     {
-      "broker_name" : "IIFL",
+      "broker_name": "IIFL",
       "broker_image": "lib/manage_brokers/assets/iifl.png",
     },
     {
-      "broker_name" : "Angel One",
+      "broker_name": "Angel One",
       "broker_image": "lib/manage_brokers/assets/angel_one.png",
     },
     {
-      "broker_name" : "Zerodha",
+      "broker_name": "Zerodha",
       "broker_image": "lib/manage_brokers/assets/zerodha.jpeg",
     }
   ];
@@ -62,5 +63,4 @@ class ManageBrokersProvider extends ChangeNotifier {
 
     searchedBrokerList = filtered;
   }
-
 }
