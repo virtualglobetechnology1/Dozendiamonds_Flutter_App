@@ -137,7 +137,7 @@ class LadderDetails extends ApiRequestResponse {
   String? ladTargetPrice;
   String? ladInitialBuyPrice;
   int? ladDefinitionId;
-  int? ladNumOfStepsAbove;
+  double? ladNumOfStepsAbove;
 
   LadderDetails(
       {this.ladId,

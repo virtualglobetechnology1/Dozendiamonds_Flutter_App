@@ -85,7 +85,7 @@ class LadderData implements ApiRequestResponse {
   int ladInitialBuyQuantity;
   int ladDefaultBuySellQuantity;
   double ladTargetPrice;
-  int ladNumOfStepsAbove;
+  double ladNumOfStepsAbove;
   int ladNumOfStepsBelow;
   double ladCashNeeded;
   double ladInitialBuyPrice;
@@ -95,39 +95,39 @@ class LadderData implements ApiRequestResponse {
   int? ladReinvestExtraCash;
   bool? noFollowup = false;
 
-  LadderData(
-      {this.ladId,
-      this.ladUserId,
-      this.ladDefinitionId,
-      this.ladPositionId,
-      this.ladTicker,
-      this.ladName,
-      this.ladStatus,
-      this.ladTickerId,
-      this.ladExchange,
-      this.ladTradingMode,
-      this.ladCashAllocated = 0.0,
-      this.ladStepSize = 0.0,
-      this.ladCashGain = 0.0,
-      this.ladCashLeft = 0.0,
-      this.ladLastTradePrice = 0.0,
-      this.ladLastTradeOrderPrice = 0.0,
-      this.ladMinimumPrice = 0.0,
-      this.ladExtraCashGenerated = 0.0,
-      this.ladRealizedProfit = 0.0,
-      this.ladInitialBuyQuantity = 0,
-      this.ladDefaultBuySellQuantity = 0,
-      this.ladTargetPrice = 0.0,
-      this.ladNumOfStepsAbove = 0,
-      this.ladNumOfStepsBelow = 0,
-      this.ladCashNeeded = 0.0,
-      this.ladInitialBuyPrice = 0.0,
-      this.ladCurrentQuantity = 0,
-      this.ladInitialBuyExecuted,
-      this.ladRecentTradeId,
-      this.ladReinvestExtraCash,
-        this.noFollowup = false,
-      });
+  LadderData({
+    this.ladId,
+    this.ladUserId,
+    this.ladDefinitionId,
+    this.ladPositionId,
+    this.ladTicker,
+    this.ladName,
+    this.ladStatus,
+    this.ladTickerId,
+    this.ladExchange,
+    this.ladTradingMode,
+    this.ladCashAllocated = 0.0,
+    this.ladStepSize = 0.0,
+    this.ladCashGain = 0.0,
+    this.ladCashLeft = 0.0,
+    this.ladLastTradePrice = 0.0,
+    this.ladLastTradeOrderPrice = 0.0,
+    this.ladMinimumPrice = 0.0,
+    this.ladExtraCashGenerated = 0.0,
+    this.ladRealizedProfit = 0.0,
+    this.ladInitialBuyQuantity = 0,
+    this.ladDefaultBuySellQuantity = 0,
+    this.ladTargetPrice = 0.0,
+    this.ladNumOfStepsAbove = 0,
+    this.ladNumOfStepsBelow = 0,
+    this.ladCashNeeded = 0.0,
+    this.ladInitialBuyPrice = 0.0,
+    this.ladCurrentQuantity = 0,
+    this.ladInitialBuyExecuted,
+    this.ladRecentTradeId,
+    this.ladReinvestExtraCash,
+    this.noFollowup = false,
+  });
   @override
   LadderData fromJson(Map<String, dynamic> json) {
     ladId = json['lad_id'];

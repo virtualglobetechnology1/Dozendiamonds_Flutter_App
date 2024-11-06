@@ -215,9 +215,10 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
 
     // Step 5: Calculate final stocks to be bought
     double final_stocks_to_be_bought =
-        final_object['D'] * final_object['new_number_of_steps'] -
+        (final_object['D'] * final_object['new_number_of_steps']).floor() -
             quantities_hold;
-    print("final Stocks to be bought is ${final_object} and quantities hold");
+    print(
+        "final Stocks to be bought is ${final_object} and quantities hold ${final_stocks_to_be_bought}");
     // Step 6: Calculate new r
     double r =
         (final_stocks_to_be_bought + quantities_hold) / (T - current_price);
