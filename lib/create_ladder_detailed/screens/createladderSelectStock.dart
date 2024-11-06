@@ -282,7 +282,13 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               Expanded(
                 child: IconButton(
                   onPressed: () {
-                    stateProvider!.removeSingleStockAndLadders(stockListIndex);
+                    if(listofData.length == 1) {
+                      stateProvider!.removeSingleStockAndLadders(stockListIndex);
+                      _navigationProvider.selectedIndex = 3;
+                    } else {
+                      stateProvider!.removeSingleStockAndLadders(stockListIndex);
+                    }
+
                   },
                   icon: Icon(
                     Icons.remove_circle_outline,
