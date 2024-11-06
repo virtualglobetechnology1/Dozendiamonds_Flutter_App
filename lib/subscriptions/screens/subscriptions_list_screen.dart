@@ -1,0 +1,358 @@
+import 'dart:convert';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
+import 'package:razorpay_flutter/razorpay_flutter.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
+
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../create_ladder_easy/widgets/custom_container.dart';
+import '../../global/functions/screenWidthRecoginzer.dart';
+import '../stateManagement/subscription_provider.dart';
+
+import 'dart:js' as js;
+
+class SubscriptionsListScreen extends StatefulWidget {
+  const SubscriptionsListScreen({super.key});
+
+  @override
+  State<SubscriptionsListScreen> createState() => _SubscriptionsListScreenState();
+}
+
+class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
+
+  late SubscriptionProvider subscriptionProvider;
+  late CurrencyConstants currencyConstantsProvider;
+
+  late Razorpay _razorpay;
+
+  @override
+  void initState() {
+    super.initState();
+    _razorpay = Razorpay();
+    _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
+    _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
+    _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
+  }
+
+  String subscriptionId = "sub_PI1pdeRvRQJXfZ";
+
+  void openCheckout(String subscriptionId) {
+    // var options = {
+    //   'key': 'rzp_test_q7aB5O2oetukBz', // Replace with your Razorpay Key ID
+    //   'amount': 12000, // Amount in paise
+    //   // 'currency': 'orderData.currency',
+    //   'name': 'DozenDiamonds Trading Platform',
+    //   'description': 'Access to trading platform',
+    //   // 'order_id': '15', // Razorpay generated order ID
+    // };
+    var options = {
+      'key': 'rzp_test_q7aB5O2oetukBz',
+      'subscription_id': subscriptionId,
+      'name': 'Dozen Diamonds',
+      'description': 'Pro Plan Subscription',
+      'prefill': {
+        'contact': '8888888888',
+        'email': 'example@domain.com'
+      },
+      // 'callback_url': 'https://your-backend.com/payment-callback',
+    };
+
+    try {
+
+      js.context.callMethod('openRazorpayCheckout', [jsonEncode(options)]);
+      // _razorpay.open(options);
+    } catch (e) {
+      print(e.toString());
+    }
+  }
+
+  void _handlePaymentSuccess(PaymentSuccessResponse response) {
+    print("Payment successful: ${response.paymentId}");
+    // Handle successful subscription activation here.
+  }
+
+  void _handlePaymentError(PaymentFailureResponse response) {
+    print("Payment failed: ${response.code} | ${response.message}");
+    // Handle subscription error here.
+  }
+
+  void _handleExternalWallet(ExternalWalletResponse response) {
+    print("External wallet selected: ${response.walletName}");
+  }
+
+  @override
+  void dispose() {
+    _razorpay.clear();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
+    subscriptionProvider = Provider.of<SubscriptionProvider>(context, listen: true);
+    currencyConstantsProvider = Provider.of<CurrencyConstants>(context, listen: true);
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: SafeArea(
+          child: Stack(
+            children: [
+
+              Center(
+                child: Container(
+                  width: screenWidth == 0 ? null : screenWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: AppBar().preferredSize.height * 1.5,
+                      ),
+
+                      Container(
+                        margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
+                        child: Text(
+                          "Subscription",
+                          style:
+                          TextStyle(
+                              fontSize: 25,
+                              color: Color(0xFFffffff),
+                              fontWeight: FontWeight.w500
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 10,
+                      ),
+
+                      // ...subscriptionProvider.subscriptionList
+                      //     .map((subscription) => subscriptionCardNew(subscription, context))
+                      //     .toList(),
+                      //
+                      // SizedBox(
+                      //   height: 10,
+                      // ),
+
+                      ...subscriptionProvider.subscriptionList
+                          .map((subscription) => subscriptionCard(subscription, context))
+                          .toList(),
+
+
+                    ],
+                  ),
+                ),
+              ),
+
+
+              CustomHomeAppBarWithProvider(
+                backButton: true,
+                widthOfWidget: screenWidth,
+                isForPop:
+                true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget subscriptionCard(Map<String, dynamic> subscription, BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 12, right: 12.0, bottom: 0),
+      child: CustomContainer(
+        borderRadius: 15,
+        backgroundColor: Color(0xff28282a),
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Column(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${subscription['subscription_name']}',
+                        // "Basic Plan",
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 18
+                        ),
+                      ),
+
+                      Container(
+                        width: screenWidthRecognizer(context) * 0.6,
+                        child: Text(
+                          '${subscription['subscription_description']}',
+                          // "You will get full app access with paper trading in this plan.",
+
+                          style: TextStyle(
+                              color: Color(0xff777779), //Color(0xff545455),
+                            fontSize: 12,
+                             // Optional: limits the text to 2 lines
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+
+                  Icon(
+                    CupertinoIcons.cube_box,
+                    color: Colors.white,
+                    size: 20,
+                  )
+                ],
+              ),
+
+              SizedBox(
+                height: 40,
+              ),
+
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+
+                  Text.rich(
+                    TextSpan(
+                        text: '',
+                        children: <InlineSpan>[
+                          TextSpan(
+                            text: "${currencyConstantsProvider.currency}${subscription['subscription_price']} ",
+                            style: TextStyle(
+                                fontSize: 25,
+                                color: Colors.white
+                            ),
+                          ),
+
+                          TextSpan(
+                            text: "per month",
+                            style: TextStyle(
+                                fontSize: 12,
+                                color: Color(0xff777779)
+                            ),
+                          )
+                        ]
+                    )
+                  ),
+
+                  SizedBox(
+                    height: 10,
+                  ),
+
+                  CustomContainer(
+                    paddingEdge: EdgeInsets.zero,
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    borderRadius: 8,
+                    height: 40,
+                    backgroundColor: Color(0xff3b3b3d),
+                    onTap: () {
+                      openCheckout(subscriptionId);
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Subscribe & Pay",
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: Colors.white
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget subscriptionCardOld(Map<String, dynamic> subscription, BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 8, right: 8.0, bottom: 0),
+      child: CustomContainer(
+        onTap: () {
+          if(false) {
+
+          } else {
+
+            Fluttertoast.showToast(
+                msg: 'This broker will unlock soon!');
+
+          }
+
+        },
+        height: 100,
+        backgroundColor: Colors.black, //Colors.transparent, //Colors.blue[900],
+        borderColor: Colors.black, //Colors.transparent, //Colors.white,
+        borderWidth: 0,
+        borderRadius: 15,
+        elevation: 0,
+        shadowColor: Colors.white,
+        child: Padding(
+          padding: const EdgeInsets.only(left: 20, right: 8, top: 8, bottom: 8.0),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Row(
+                    children: [
+
+                      // Image.asset(
+                      //   broker['broker_image'],
+                      //   height: 30,
+                      //   width: 30,
+                      // ),
+
+                      Icon(
+                        Icons.add_card,
+                        size: 30,
+                      ),
+
+                      SizedBox(
+                          width: 10
+                      ),
+
+                      Text(
+                        "Rs. 1000 per month",
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 18
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  Icon(
+                    // Icons.check,
+                    Icons.arrow_forward_ios,
+                    color: Colors.blue,
+                    size: 15,
+                  )
+                ],
+              ),
+
+              // Divider(
+              //   color: Colors.white,
+              // )
+            ],
+          ),
+        ),
+
+      ),
+    );
+  }
+
+}
