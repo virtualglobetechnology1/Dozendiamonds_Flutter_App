@@ -2,30 +2,27 @@ import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:flutter/material.dart';
 
 class StockLadder1 extends StatefulWidget {
-  const StockLadder1(
-      {super.key,
-      required this.currentStepSize,
-      required this.currentStockPrice,
-      required this.noOfSteps,
-      required this.initialBuyQty,
-      required this.targetPrice,
-      required this.ladderLinesValueAboveCP,
-      required this.ladderLinesValueBelowCP,
-      required this.stocksHeldAboveCP,
-      required this.stocksHeldBelowCP,
-      required this.firstPurchasePrice,
-      required this.noOfStepsAbovePurchasePrice,
-      required this.buySellQty,
-      required this.noOfStepsBelowPurchasePrice,
-      required this.defaultBuySellQty,
-      required this.initialBuySellQty,
-      required this.stoocksBoughtSoldQtyAboveCp,
-      required this.stoocksBoughtSoldQtyBelowCp,
-      required this.updateScrollToCpCellFunction});
+  const StockLadder1({
+    super.key,
+    required this.stepSize,
+    required this.currentStockPrice,
+    required this.initialBuyQty,
+    required this.targetPrice,
+    required this.ladderLinesValueAboveCP,
+    required this.ladderLinesValueBelowCP,
+    required this.stocksHeldAboveCP,
+    required this.stocksHeldBelowCP,
+    required this.firstPurchasePrice,
+    required this.noOfStepsAbovePurchasePrice,
+    required this.noOfStepsBelowPurchasePrice,
+    required this.defaultBuySellQty,
+    required this.stoocksBoughtSoldQtyAboveCp,
+    required this.stoocksBoughtSoldQtyBelowCp,
+    required this.updateScrollToCpCellFunction,
+  });
 
-  final double currentStepSize;
+  final double stepSize;
   final double currentStockPrice;
-  final double noOfSteps;
   final double targetPrice;
   final int initialBuyQty;
   final Function updateScrollToCpCellFunction;
@@ -37,8 +34,6 @@ class StockLadder1 extends StatefulWidget {
   final List<int> stocksHeldBelowCP;
   final double firstPurchasePrice;
   final int noOfStepsAbovePurchasePrice;
-  final int buySellQty;
-  final int initialBuySellQty;
   final int defaultBuySellQty;
   final int noOfStepsBelowPurchasePrice;
 
@@ -172,11 +167,11 @@ class _StockLadder1State extends State<StockLadder1> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.only(right: 10.0),
-          child: rowElements(
-              "Stocks\nHeld", "Stocks\nBought/Sold", "Stock\nPrice"),
-        ),
+        // Padding(
+        //   padding: const EdgeInsets.only(right: 10.0),
+        //   child: rowElements(
+        //       "Stocks\nHeld", "Stocks\nBought/Sold", "Stock\nPrice"),
+        // ),
         LimitedBox(
           maxHeight: MediaQuery.of(context).size.height * 0.25,
           child: RawScrollbar(

@@ -37,11 +37,11 @@ class LineChartSample4 extends StatefulWidget {
   State<LineChartSample4> createState() => _LineChartSample4State();
 }
 
-const _barWidth = 3.0;
+const _barWidth = 1.0;
 
 class _LineChartSample4State extends State<LineChartSample4> {
   int simulationMinuteInterval = 1;
-  int plotMinuteInterval = 15;
+  int plotMinuteInterval = 1;
   List<double> _plotHistoricalData = [];
   List<FlSpot> flSpotsCurrentStockPrice = [];
   final List<Color> gradientColors = [
@@ -83,6 +83,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
   void initState() {
     super.initState();
     _buySellProvider = Provider.of(context, listen: false);
+
     getHistoricalData();
   }
 
@@ -94,6 +95,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
 
   void getHistoricalData() async {
     try {
+      _buySellProvider!.updateBuySellQty = widget.defaultBuySellQty;
       if (kIsWeb) {
         _stockHistoricalData = await _buySellProvider!
             .fetchOneMinuteHistoricalDataForWeb(stockName: widget.stockName);
@@ -198,8 +200,10 @@ class _LineChartSample4State extends State<LineChartSample4> {
       dotData: FlDotData(
         show: true,
         getDotPainter: (spot, percent, barData, index) {
-          return FlDotCrossPainter(
-              color: _dotColors[index], size: index == 0 ? 13 : 9);
+          return FlDotCirclePainter(
+              color: _dotColors[index], radius: 5);
+          // return FlDotCrossPainter(
+          //     color: _dotColors[index], size: index == 0 ? 13 : 9);
         },
       ),
       spots: dotSpots,
@@ -213,9 +217,11 @@ class _LineChartSample4State extends State<LineChartSample4> {
       FilteredHistoricalDataWithGivenInterval filteredHistoricalData =
           filterHistoricalDataWithGivenTimeInterval(
               plotMinuteInterval, _stockHistoricalData!);
-
       _plotHistoricalData = filteredHistoricalData.filteredData;
       xAxisLabels = filteredHistoricalData.xAxisDateLabels;
+      _buySellProvider!.updateSimulationDuration(
+          filteredHistoricalData.startingHistoricalDate,
+          filteredHistoricalData.endingHistoricalDate);
       // for (var i = 0; i < _stockHistoricalData!.totalCount!; i++) {
       //   final temp = (_stockHistoricalData!.data![i].close).toString();
       //   final temp1 = double.parse(temp);

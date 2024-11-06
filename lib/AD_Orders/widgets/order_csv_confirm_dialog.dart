@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/orders_rest_api_service.dart';
 
@@ -14,6 +15,18 @@ class _OrderCsvConfirmDialogState extends State<OrderCsvConfirmDialog> {
   @override
   void initState() {
     super.initState();
+
+    getUserEmail();
+  }
+
+  String email = "-";
+
+  getUserEmail() async {
+    final pref = await SharedPreferences.getInstance();
+    setState(() {
+      email = pref.getString("reg_user_email") ?? "-";
+    });
+
   }
 
   void sendOrderDownloadCsvEmail() {
@@ -41,7 +54,7 @@ class _OrderCsvConfirmDialogState extends State<OrderCsvConfirmDialog> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              "* An email containing a CSV document will be sent to the registered email ID.",
+              "* An email containing a CSV document will be sent to the registered email ID (${email}).",
               style: TextStyle(color: Colors.greenAccent),
             )
           ],

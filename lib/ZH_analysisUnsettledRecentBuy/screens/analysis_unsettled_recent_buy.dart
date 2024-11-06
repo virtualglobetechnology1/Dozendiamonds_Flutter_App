@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
@@ -230,8 +231,10 @@ class _AnalysisUnsettledRecentBuyState
                                             padding: EdgeInsets.symmetric(
                                                 vertical: 5, horizontal: 5),
                                             child: Text(
-                                              amountToInrFormat(double.parse(
-                                                      tableData.price!)) ??
+                                              amountToInrFormat(
+                                                      context,
+                                                      double.parse(
+                                                          tableData.price!)) ??
                                                   "N/A",
                                               textAlign: TextAlign.center,
                                             )),
@@ -250,6 +253,7 @@ class _AnalysisUnsettledRecentBuyState
                                                     0
                                                 ? Text(
                                                     amountToInrFormat(
+                                                            context,
                                                             double.parse(
                                                                 tableData
                                                                     .gain!)) ??
@@ -257,7 +261,7 @@ class _AnalysisUnsettledRecentBuyState
                                                     textAlign: TextAlign.center,
                                                   )
                                                 : Text(
-                                                    "{ ${amountToInrFormat(double.parse(tableData.gain!))} }",
+                                                    "{ ${amountToInrFormat(context, double.parse(tableData.gain!))} }",
                                                     textAlign: TextAlign.center,
                                                     style: TextStyle(
                                                         color: Colors.orange),
@@ -282,7 +286,7 @@ class _AnalysisUnsettledRecentBuyState
             children: [
               Text('Settled trades profit'),
               Text(
-                '${double.parse(unsettledBuyRecent!.settledBuyProfit!) > 0 ? "+" : ""} ${amountToInrFormat(double.parse(unsettledBuyRecent!.settledBuyProfit!))}',
+                '${double.parse(unsettledBuyRecent!.settledBuyProfit!) > 0 ? "+" : ""} ${amountToInrFormat(context, double.parse(unsettledBuyRecent!.settledBuyProfit!))}',
                 style: TextStyle(
                   color: double.parse(unsettledBuyRecent!.settledBuyProfit!) > 0
                       ? Colors.green
@@ -298,7 +302,7 @@ class _AnalysisUnsettledRecentBuyState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Unsettled stocks cost'),
-              Text(amountToInrFormat(
+              Text(amountToInrFormat(context,
                       double.parse(unsettledBuyRecent!.unsettledCash!)) ??
                   "N/A"),
             ],
@@ -320,8 +324,10 @@ class _AnalysisUnsettledRecentBuyState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Average unsettled cost'),
-              Text(amountToInrFormat(double.parse(
-                      unsettledBuyRecent!.averageUnsettledCost!)) ??
+              Text(amountToInrFormat(
+                      context,
+                      double.parse(
+                          unsettledBuyRecent!.averageUnsettledCost!)) ??
                   "N/A"),
             ],
           ),
@@ -332,8 +338,10 @@ class _AnalysisUnsettledRecentBuyState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Current price'),
-              Text(amountToInrFormat(double.parse(
-                      unsettledBuyRecent!.currentPrice ?? "0.0")) ??
+              Text(amountToInrFormat(
+                      context,
+                      double.parse(
+                          unsettledBuyRecent!.currentPrice ?? "0.0")) ??
                   "N/A"),
             ],
           ),
@@ -365,6 +373,7 @@ class _AnalysisUnsettledRecentBuyState
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       // drawer: const NavigationDrawerWidget(),
@@ -372,60 +381,70 @@ class _AnalysisUnsettledRecentBuyState
         child: Stack(
           children: [
             SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    height: AppBar().preferredSize.height * 1.2,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                            style: TextStyle(
-                              fontSize: 20,
+              child: Center(
+                child: Container(
+                  width: screenWidth == 0 ? null : screenWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: AppBar().preferredSize.height * 1.2,
+                      ),
+                      Container(
+                        margin:
+                            EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                                style: TextStyle(
+                                  fontSize: 20,
+                                ),
+                              ),
                             ),
-                          ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 18),
-                    child: Wrap(
-                      children: [
-                        // stockListDropdown(),
-                        SizedBox(
-                          width: 10,
-                          // height: 50,
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Container(
+                        margin: EdgeInsets.symmetric(horizontal: 18),
+                        child: Wrap(
+                          children: [
+                            // stockListDropdown(),
+                            SizedBox(
+                              width: 10,
+                              // height: 50,
+                            ),
+                            // analysisDropdown(),
+                            SizedBox(
+                              width: 10,
+                              // height: 50,
+                            ),
+                          ],
                         ),
-                        // analysisDropdown(),
-                        SizedBox(
-                          width: 10,
-                          // height: 50,
-                        ),
-                      ],
-                    ),
+                      ),
+                      _selectedAnalysisType!.itemId == 11 // 4
+                          ? unsettledBuyRecent != null
+                              ? unsettledBuyRecentTableWidget()
+                              : Container(
+                                  margin: EdgeInsets.only(top: 10, left: 40),
+                                  child: Text(warningMessage!),
+                                )
+                          : Container(),
+                    ],
                   ),
-                  _selectedAnalysisType!.itemId == 4
-                      ? unsettledBuyRecent != null
-                          ? unsettledBuyRecentTableWidget()
-                          : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                ],
+                ),
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProvider(
+              backButton: true,
+              widthOfWidget: screenWidth,
+              isForPop: true,
+            ),
           ],
         ),
       ),

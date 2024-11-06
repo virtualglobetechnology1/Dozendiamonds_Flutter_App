@@ -5,6 +5,7 @@ import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/socket_manager.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
@@ -32,6 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
   final textEditingController = TextEditingController();
   TradeMainProvider? _tradeMainProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
+  CurrencyConstants? _currencyConstantsProvider;
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
 
   void initState() {
@@ -43,7 +45,9 @@ class _SplashScreenState extends State<SplashScreen> {
     _activityProvider = Provider.of(context, listen: false);
     _tradesProvider = Provider.of(context, listen: false);
     navigateAuthenticationProvider = Provider.of(context, listen: false);
+    _customHomeAppBarProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
+    _currencyConstantsProvider = Provider.of(context, listen: false);
     socketManager.initializeSocket().then((value) {
       Provider.of<StockPriceListener>(context, listen: false)
           .updateSocketConnection = socketManager.socket;
@@ -73,12 +77,13 @@ class _SplashScreenState extends State<SplashScreen> {
         await _customHomeAppBarProvider!.getAppPackageInfo();
 
         await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
-        await _tradeMainProvider!.initialGetLadderData();
-        await _ladderProvider!.fetchAllLadder();
+        await _tradeMainProvider!
+            .initialGetLadderData(_currencyConstantsProvider!);
+        await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!);
         await _tradeMainProvider!.getActiveLadderTickers(context);
-        await _tradesProvider!.fetchTrades();
-        await _orderProvider!.fetchOrders();
-        await _positionProvider!.fetchPositions();
+        await _tradesProvider!.fetchTrades(_currencyConstantsProvider!);
+        await _orderProvider!.fetchOrders(_currencyConstantsProvider!);
+        await _positionProvider!.fetchPositions(_currencyConstantsProvider!);
         await _activityProvider!.fetchActivities();
         _customHomeAppBarProvider!.getFieldVisibilityOfAccountInfoBar();
         Navigator.pushReplacement(
@@ -105,7 +110,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     children: [
           Image.asset('lib/global/assets/logos/dozendiamond_logo.jpeg',
               height: 100, width: 100),
-          // Text("", style: TextStyle(color: Colors.white)),
+          Text("Backup 1", style: TextStyle(color: Colors.white)),
         ]))));
   }
 }

@@ -1,6 +1,8 @@
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 
 String numToCurrency(dynamic price) {
   return NumberFormat.currency(locale: 'HI', symbol: '₹').format(price);
@@ -36,11 +38,15 @@ String amountStringSplittedFormatted(String? input) {
   return formattedString;
 }
 
-String? amountToInrFormat(double? amount) {
+String? amountToInrFormat(BuildContext context, double? amount) {
+  // Get CurrencyConstants from Provider
+  CurrencyConstants currencyConstants = Provider.of<CurrencyConstants>(context);
+
   if (amount == null) {
     return null;
   }
-  return CurrencyConstants().currency == '₹'
+
+  return currencyConstants.currency == '₹'
       ? NumberFormat.currency(locale: 'en_IN', symbol: "₹").format(amount)
       : NumberFormat.currency(locale: 'en_USD', symbol: "\$").format(amount);
 }
@@ -49,7 +55,7 @@ String amountToInrFormatCLP(double amount,
     {bool showSymbol = false, int decimalDigit = 0}) {
   return NumberFormat.currency(
     locale: 'en_IN',
-    symbol: showSymbol ? "₹" : "",
+    symbol: showSymbol ? "${CurrencyConstants().currency}" : "",
     decimalDigits: decimalDigit,
   ).format(amount);
 }
@@ -73,8 +79,18 @@ List<String> doublValueSplitterBydot(String inputString) {
   return splittedValues;
 }
 
+Color determineColorByValue(double value) {
+  if (value < 0) {
+    return Colors.red;
+  } else if (value > 0) {
+    return Colors.green;
+  } else {
+    return Colors.white;
+  }
+}
+
 class NumberToCurrencyFormatter extends TextInputFormatter {
-  String? amountToInrFormat(double? amount) {
+  String? amountToInrFormat(context, double? amount) {
     return amount == null
         ? null
         : NumberFormat.currency(locale: 'en_IN', symbol: "", decimalDigits: 0)
@@ -92,7 +108,8 @@ class NumberToCurrencyFormatter extends TextInputFormatter {
     }
     String? formattedAmount = "";
     formattedAmount =
-        amountToInrFormat(double.tryParse(newValue.text.replaceAll(',', '')));
+        NumberFormat.currency(locale: 'en_IN', symbol: "", decimalDigits: 0)
+            .format(double.tryParse(newValue.text.replaceAll(',', '')));
     if (formattedAmount == null) {
       return oldValue;
     } else {

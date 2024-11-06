@@ -4,10 +4,13 @@ import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.
 import 'package:dozen_diamond/F_Funds/screens/addFunds.dart';
 import 'package:dozen_diamond/ZH_Analysis/screens/select_analysis_type.dart';
 import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
-import 'package:dozen_diamond/createLadder/screens/createladderSelectStock.dart';
-import 'package:dozen_diamond/createLadder/screens/createladder_step2.dart';
-import 'package:dozen_diamond/createLadder/screens/createladder_step3.dart';
-import 'package:dozen_diamond/createLadder/screens/createladder_step4.dart';
+import 'package:dozen_diamond/ZI_Search/screens/stock_by_sector_page.dart';
+import 'package:dozen_diamond/create_ladder_detailed/screens/createladderSelectStock.dart';
+import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step2.dart';
+import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step3.dart';
+import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step4.dart';
+import 'package:dozen_diamond/ladder_add_or_withdraw_cash/screens/ladder_add_or_withdraw_cash_screen.dart';
+import 'package:dozen_diamond/merge_ladder/screens/merge_ladder_screen.dart';
 import 'package:provider/provider.dart';
 
 // import '../../AA_positions/screens/position_tab.dart';
@@ -60,6 +63,8 @@ import '../../ZZZZY_TradingMainPage/screens/main_page.dart';
 
 import 'package:flutter/material.dart';
 
+import '../../create_ladder_easy/create_ladder_easy_main.dart';
+import '../../manage_brokers/screens/broker_setup_successfull.dart';
 import './bottom_nav_bar.dart';
 import './nav_drawer.dart';
 
@@ -113,6 +118,13 @@ class _CommonScreenState extends State<CommonScreen> {
         CreateLadder2(),
         CreateLadder3(),
         CreateLadder4(),
+        CreateLadderEasyMain(),
+        StockBySectorPage(
+          refreshProviderState: true,
+        ),
+        LadderAddOrWithdrawCashScreen(),
+        MergeLadderScreen(),
+        BrokerSetupSuccessfull(),
       ];
 
   @override
@@ -125,8 +137,14 @@ class _CommonScreenState extends State<CommonScreen> {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     return Scaffold(
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-      bottomNavigationBar: const BottomNavigationbar(),
-      body: pages[navigationProvider.selectedIndex],
+      body: Column(
+        children: [
+          Expanded(
+            child: pages[navigationProvider.selectedIndex], // Main content
+          ),
+          const BottomNavigationbar(), // Bottom navigation bar
+        ],
+      ),
     );
   }
 }

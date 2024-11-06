@@ -1,14 +1,21 @@
 import 'package:dozen_diamond/Settings/models/multiple_ladder_support_request.dart';
 import 'package:dozen_diamond/Settings/screens/trading_options_info.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
+import 'package:dozen_diamond/Settings/stateManagement/setting_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
-import 'package:provider/provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import 'package:dozen_diamond/global/widgets/my_text_field.dart';
+import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
 import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
+
+import '../../global/constants/shared_preferences_manager.dart';
+import '../../manage_brokers/screens/broker_list.dart';
 
 class SettingPage extends StatefulWidget {
   const SettingPage({super.key});
@@ -22,7 +29,9 @@ class _SettingPageState extends State<SettingPage> {
   ThemeProvider? _themeProvider;
   TradeMainProvider? _tradeMainProvider;
   TextStyle checkerFont = TextStyle(fontSize: 16);
+  late SettingProvider settingProvider;
   //
+  late CurrencyConstants currencyConstants;
   void initState() {
     super.initState();
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
@@ -71,6 +80,99 @@ class _SettingPageState extends State<SettingPage> {
     } on HttpApiException catch (err) {
       print(err.errorTitle);
     }
+  }
+
+  Widget ladderOption() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15.0, right: 15),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text("Ladder options", style: TextStyle(fontSize: 17)),
+          SizedBox(height: 10),
+          Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("Ladder Creation Type"),
+                Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Row(children: [
+                        Text("Easy"),
+                        SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: Checkbox(
+                            tristate: true, // Example with tristate
+                            value:
+                                (settingProvider.selectedLadderCreationType ==
+                                    "beginner"),
+                            activeColor: Colors.blue,
+                            fillColor: MaterialStateColor.resolveWith(
+                                (states) => Colors.blue),
+                            onChanged: (bool? newValue) async {
+                              settingProvider.selectedLadderCreationType =
+                                  "beginner";
+                              await SharedPreferenceManager
+                                  .saveLadderCreationType(settingProvider
+                                      .selectedLadderCreationType);
+                            },
+                          ),
+                        ),
+                      ]),
+                      Row(children: [
+                        Text("Detailed"),
+                        SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: Checkbox(
+                            tristate: true, // Example with tristate
+                            value:
+                                (settingProvider.selectedLadderCreationType ==
+                                    "advance"),
+                            activeColor: Colors.blue,
+                            fillColor: MaterialStateColor.resolveWith(
+                                (states) => Colors.blue),
+                            onChanged: (bool? newValue) async {
+                              settingProvider.selectedLadderCreationType =
+                                  'advance';
+                              await SharedPreferenceManager
+                                  .saveLadderCreationType(settingProvider
+                                      .selectedLadderCreationType);
+                            },
+                          ),
+                        ),
+                      ]),
+                      Row(children: [
+                        Text("Custom"),
+                        SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: Checkbox(
+                            tristate: true, // Example with tristate
+                            value:
+                                (settingProvider.selectedLadderCreationType ==
+                                    "custom"),
+                            activeColor: Colors.blue,
+                            fillColor: MaterialStateColor.resolveWith(
+                                (states) => Colors.blue),
+                            onChanged: (bool? newValue) async {
+                              settingProvider.selectedLadderCreationType =
+                                  'custom';
+                              await SharedPreferenceManager
+                                  .saveLadderCreationType(settingProvider
+                                      .selectedLadderCreationType);
+                            },
+                          ),
+                        ),
+                      ])
+                    ])
+              ])
+        ],
+      ),
+    );
   }
 
   Widget themeChanger() {
@@ -213,46 +315,324 @@ class _SettingPageState extends State<SettingPage> {
     );
   }
 
+  Widget switchCountry() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text("Country options", style: TextStyle(fontSize: 17)),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text("Switch to USA"),
+            Switch(
+              value: currencyConstants.isCountryUsa,
+              onChanged: (value) {
+                currencyConstants.isCountryUsa = value;
+              },
+              inactiveTrackColor: Colors.grey,
+              inactiveThumbColor: Colors.white,
+              activeColor: const Color(0xFF0099CC),
+            )
+          ])
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
+    currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
+    settingProvider = Provider.of<SettingProvider>(context, listen: true);
     return Scaffold(
       body: SingleChildScrollView(
         child: SafeArea(
           child: Stack(
             children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 60.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // header(),
-                    Container(
-                      margin:
-                          const EdgeInsets.only(left: 15, top: 20, bottom: 20),
-                      child: const Text(
-                        "Settings",
-                        textAlign: TextAlign.left,
-                        style: TextStyle(
-                          fontSize: 30,
+              Center(
+                child: Container(
+                  width: screenWidth == 0 ? null : screenWidth,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 60.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // header(),
+                        Container(
+                          margin: const EdgeInsets.only(
+                              left: 15, top: 20, bottom: 20),
+                          child: const Text(
+                            "Settings",
+                            textAlign: TextAlign.left,
+                            style: TextStyle(
+                              fontSize: 30,
+                            ),
+                          ),
                         ),
-                      ),
+                        displaySettings(themeChanger),
+                        SizedBox(
+                          height: 20,
+                        ),
+                        displaySettings(tradingOptions),
+
+                        // mainContent(),
+                        SizedBox(
+                          height: 30,
+                        ),
+                        switchCountry(),
+                        SizedBox(
+                          height: 30,
+                        ),
+                        ladderOption(),
+
+                        SizedBox(
+                          height: 10,
+                        ),
+
+                        manageBrokersOption(context),
+
+                        SizedBox(
+                          height: 10,
+                        ),
+
+                        Padding(
+                          padding: const EdgeInsets.only(left: 15.0, right: 15),
+                          child: Divider(
+                            height: 10,
+                          ),
+                        ),
+
+                        SizedBox(
+                          height: 10,
+                        ),
+
+                        contactCustomerSupportOption(context),
+
+                        SizedBox(
+                          height: 20,
+                        ),
+                        // displaySettings(multipleLadder),
+                      ],
                     ),
-                    // displaySettings(themeChanger),
-                    // SizedBox(
-                    //   height: 20,
-                    // ),
-                    displaySettings(tradingOptions),
-                    // mainContent(),
-                    SizedBox(
-                      height: 30,
-                    ),
-                    // displaySettings(multipleLadder),
-                  ],
+                  ),
                 ),
               ),
-              CustomHomeAppBarWithProvider(backButton: true),
+              CustomHomeAppBarWithProvider(
+                backButton: true,
+                widthOfWidget: screenWidth,
+                isForPop:
+                    true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+              )
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget manageBrokersOption(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(15.0),
+      child: InkWell(
+        onTap: () {
+
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => BrokerList(),
+            ),
+          );
+
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "Manage Brokers",
+              style: TextStyle(fontSize: 17),
+            ),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 15,
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget contactCustomerSupportOption(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(15.0),
+      child: InkWell(
+        onTap: () {
+          showDialog(
+            barrierDismissible: true,
+            context: context,
+            builder: (context) => contactCustomerSupportDialog(context),
+          );
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "Contact Customer Support",
+              style: TextStyle(fontSize: 17),
+            ),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 15,
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget contactCustomerSupportDialog(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: Container(
+        padding: const EdgeInsets.only(bottom: 5),
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: Color(
+              0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: Colors.white54,
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  margin: const EdgeInsets.symmetric(
+                    vertical: 20,
+                    horizontal: 10,
+                  ),
+                  child: const Text(
+                    "Contact Customer Support",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                MyTextField(
+                    isFilled: true,
+                    elevation: 0,
+                    isLabelEnabled: false,
+                    controller: settingProvider.subjectTextEditingController,
+                    borderWidth: 1,
+                    fillColor: Colors.transparent,
+                    contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+                    borderRadius: 5,
+                    labelText: "Subject",
+                    maxLine: 1,
+                    borderColor: Colors.white,
+                    focusedBorderColor: Colors.white,
+                    onChanged: (value) {}),
+                SizedBox(
+                  height: 5,
+                ),
+                MyTextField(
+                    controller: settingProvider.messageTextEditingController,
+                    isFilled: true,
+                    elevation: 0,
+                    isLabelEnabled: false,
+                    borderWidth: 1,
+                    fillColor: Colors.transparent,
+                    contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+                    borderRadius: 5,
+                    labelText: "Message",
+                    maxLine: 5,
+                    borderColor: Colors.white,
+                    focusedBorderColor: Colors.white,
+                    onChanged: (value) {})
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 12.0, right: 12),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 5,
+                  ),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        Navigator.pop(context);
+                      },
+                      child: Text(
+                        'Cancel',
+                        style: TextStyle(fontSize: 16),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 20,
+                  ),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        if (settingProvider.subjectTextEditingController.text !=
+                                "" &&
+                            settingProvider.messageTextEditingController.text !=
+                                "") {
+                          final value =
+                              await settingProvider.sendContactSupportMain(
+                                  settingProvider
+                                      .subjectTextEditingController.text,
+                                  settingProvider
+                                      .messageTextEditingController.text);
+
+                          if (value == "true") {
+                            Navigator.pop(context);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text("Mail sent successfully"),
+                              ),
+                            );
+                          } else {
+                            Navigator.pop(context);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(value),
+                              ),
+                            );
+                          }
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text("Please enter subject and message"),
+                            ),
+                          );
+                        }
+                      },
+                      child: Text('Send', style: TextStyle(fontSize: 16)),
+                      style: ElevatedButton.styleFrom(
+                        side: BorderSide(color: Colors.blue),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 5,
+                  ),
+                ],
+              ),
+            )
+          ],
         ),
       ),
     );

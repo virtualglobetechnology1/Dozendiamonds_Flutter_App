@@ -1,6 +1,10 @@
 import 'dart:convert';
+import 'dart:io';
+import 'package:dozen_diamond/AB_Ladder/constants/ladder_rest_api_service_dummy_data.dart';
 import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_request.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../global/constants/app_modules.dart';
@@ -15,7 +19,7 @@ import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import '../models/get_position_by_id_response.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
 import '../models/toggle_laddder_activation_status_response.dart';
-import '../models/stock_historical_data_response.dart';
+import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_response.dart';
 import '../models/update_ladder_request.dart';
 import '../models/update_ladder_response.dart';
 import '../models/user_ladder_download_csv_response.dart';
@@ -23,7 +27,7 @@ import '../models/user_ladder_download_csv_response.dart';
 class LadderRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
-  static const baseUrl_v1 = ApiConstant.baseUrl_v2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -36,7 +40,8 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl2$userId/ladder");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/delete");
+      // var url = Uri.parse("$baseUrl2$userId/ladder");
       var payload = json.encode(deleteLadderRequest.toJson());
       var response = await http.delete(url, body: payload, headers: {
         "Content-Type": "application/json",
@@ -82,8 +87,12 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl_v1$userId/ladder/create");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/create");
       var payload = json.encode(createLadderRequest.toJson());
+
+      print("below is create ladder api");
+      print(url);
+      print(payload);
       var response = await http.post(
         url,
         body: payload,
@@ -100,7 +109,7 @@ class LadderRestApiService {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      throw e;
+      print("error in the createLadder rest api $e");
     }
   }
 
@@ -109,7 +118,8 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl2$userId/ladder/csv");
+      // var url = Uri.parse("$baseUrl2$userId/ladder/csv");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/downloadCsv");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
@@ -133,7 +143,8 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl_v1$userId/ladder/update-status");
+      var url =
+          Uri.parse("$baseUrl_v2$userId/ladder-implementation/update-status");
       var payload = json.encode(toggleLadderActivationStatusRequest.toJson());
       var response = await http.patch(url, body: payload, headers: {
         "Content-Type": "application/json",
@@ -150,12 +161,13 @@ class LadderRestApiService {
     }
   }
 
-  Future<GetLadderResponse?> getLadder() async {
+  Future<GetLadderResponse?> getLadder(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl_v1$userId/ladder-implementation/fetch");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder-implementation/fetch");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
@@ -166,10 +178,21 @@ class LadderRestApiService {
       if (httpStatusChecker(response)) {
         return GetLadderResponse().fromJson(jsonDecode(response.body));
       } else {
-        throw HttpApiException(errorCode: 404);
+        if (kDebugMode || kIsWeb) {
+          return LadderRestApiServiceDummyData()
+              .getLadderDummyData(currencyConstantsProvider);
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
       }
     } catch (e) {
-      throw e;
+      print("Gajar $e");
+      if (kDebugMode || kIsWeb) {
+        return LadderRestApiServiceDummyData()
+            .getLadderDummyData(currencyConstantsProvider);
+      } else {
+        throw e;
+      }
     }
   }
 
@@ -199,7 +222,7 @@ class LadderRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/past-data");
+      var url = Uri.parse("$baseUrl_v2$userId/past-data");
       var payload = json.encode(stockData.toJson());
       var response = await http.post(
         url,
@@ -209,14 +232,41 @@ class LadderRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         },
       );
+      print("below is historical data fetch response");
+      print(url);
+      print(payload);
+      print(response.body);
       if (httpStatusChecker(response)) {
         return StockHistoricalDataResponse()
             .fromJson(jsonDecode(response.body));
       } else {
-        throw HttpApiException(errorCode: 404);
+        print("in else part");
+        if (kDebugMode || kIsWeb) {
+          return LadderRestApiServiceDummyData()
+              .loadLadderRestApiServiceDummyData(
+                  stockName: stockData.symbolName!);
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
+      }
+    } on HttpApiException catch (e) {
+      print("Couldn't find the post 😱");
+
+      if ((kDebugMode || kIsWeb) && e.errorCode != 404) {
+        return LadderRestApiServiceDummyData()
+            .loadLadderRestApiServiceDummyData(
+                stockName: stockData.symbolName!);
+      } else {
+        throw e;
       }
     } catch (e) {
-      throw e;
+      if (kDebugMode || kIsWeb) {
+        return LadderRestApiServiceDummyData()
+            .loadLadderRestApiServiceDummyData(
+                stockName: stockData.symbolName!);
+      } else {
+        throw e;
+      }
     }
   }
 }

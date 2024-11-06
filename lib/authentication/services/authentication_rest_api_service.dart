@@ -24,6 +24,7 @@ class AuthenticationRestApiService {
           "Content-Type": "application/json",
         },
       );
+      print("accessToken response ${response.body}");
       if (httpStatusChecker(response)) {
         dynamic apiResponse = jsonDecode(response.body);
         if (apiResponse["status"] == true) {

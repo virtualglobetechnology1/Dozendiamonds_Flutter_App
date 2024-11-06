@@ -14,6 +14,8 @@ import 'package:dozen_diamond/ZH_analysisSettledRecentTrade/screens/analysis_set
 import 'package:dozen_diamond/ZH_analysisTradeAnalytics/screens/analysis_trade_analytics.dart';
 import 'package:dozen_diamond/ZH_analysisUnsettledClosestBuy/screens/analysis_unsettled_closest_buy.dart';
 import 'package:dozen_diamond/ZH_analysisUnsettledRecentBuy/screens/analysis_unsettled_recent_buy.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -157,7 +159,10 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               userSelectedStock: _selectedStock!,
             );
           case 5:
-            return ExtraCashVsPrice();
+            return ExtraCashVsPrice(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
           case 6:
             return AverageCostVsPrice();
           case 7:
@@ -463,6 +468,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       key: _key,
       drawer: NavigationDrawerWidget(),
@@ -471,41 +477,56 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
         child: Stack(
           children: [
             SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    height: AppBar().preferredSize.height * 1.5,
-                  ),
-                  Container(
-                    margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
-                    child: Text(
-                      warningMessage!,
-                      style: TextStyle(fontSize: 18, color: Color(0xFF0099CC)),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Row(
+              child: Center(
+                child: Container(
+                  width: screenWidth == 0 ? null : screenWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(child: stockListDropdown()),
                       SizedBox(
-                          width:
-                              16), // Add some spacing between dropdown and date setter
-                      Expanded(child: dateSetter()),
+                        height: AppBar().preferredSize.height * 1.5,
+                      ),
+                      Container(
+                        margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
+                        child: Text(
+                          warningMessage!,
+                          style:
+                              TextStyle(fontSize: 18, color: Color(0xFF0099CC)),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(child: stockListDropdown()),
+                          SizedBox(
+                              width:
+                                  16), // Add some spacing between dropdown and date setter
+                          Expanded(child: dateSetter()),
+                        ],
+                      ),
+                      ..._analysisTypes
+                          .map((analysisType) => analysisButton(analysisType))
+                          .toList(),
                     ],
                   ),
-                  ..._analysisTypes
-                      .map((analysisType) => analysisButton(analysisType))
-                      .toList(),
-                ],
+                ),
               ),
             ),
-            CustomHomeAppBarWithProvider(
-              backButton: false,
-              leadingAction: _triggerDrawer,
-            ),
+            MediaQuery.of(context).size.width < 768
+                ? CustomHomeAppBarWithProvider(
+                    backButton: false,
+                    leadingAction: _triggerDrawer,
+                    widthOfWidget:
+                        screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
+                    )
+                : CustomHomeAppBarWithProvider(
+                    backButton: false,
+                    leadingAction: _triggerDrawer,
+                    widthOfWidget:
+                        screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
+                    ),
           ],
         ),
       ),

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../global/constants/app_modules.dart';
@@ -7,6 +8,7 @@ import 'package:dozen_diamond/global/constants/api_constants.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
+import '../constants/dummy_analysis_unsettled_recent_buy_data.dart';
 import '../models/analytics_unsettled_recent_buy_table_request.dart';
 import '../models/analytics_unsettled_recent_buy_table_response.dart';
 import '../models/unsettled_recent_buy_csv_request.dart';
@@ -48,10 +50,20 @@ class AnalysisUnsettledRecentBuyRestApiService {
         dynamic apiResponse = jsonDecode(response.body);
         return AnalyticsUnsettledRecentBuyTableResponse().fromJson(apiResponse);
       } else {
-        throw HttpApiException(errorCode: 404);
+        if (kDebugMode || kIsWeb) {
+          return DummyAnalysisUnsettledRecentBuyData()
+              .analyticsUnsettledRecentBuyTableDummy();
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
       }
     } catch (e) {
-      throw e;
+      if (kDebugMode || kIsWeb) {
+        return DummyAnalysisUnsettledRecentBuyData()
+            .analyticsUnsettledRecentBuyTableDummy();
+      } else {
+        throw e;
+      }
     }
   }
 

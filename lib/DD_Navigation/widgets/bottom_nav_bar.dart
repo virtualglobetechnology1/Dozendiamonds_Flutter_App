@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
@@ -6,13 +7,13 @@ import '../../global/constants/constants.dart';
 
 class BottomNavigationbar extends StatefulWidget {
   final int? bottomNavigatonIndex;
-
   final bool enableBackButton;
   final bool enableMenuButton;
   final int goToIndex;
   final Function? updateIndex;
   final bool initiallyExpanded;
   final String selectedTicker;
+
   const BottomNavigationbar({
     super.key,
     this.bottomNavigatonIndex,
@@ -39,8 +40,13 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
   @override
   Widget build(BuildContext context) {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
+    double screenWidth = screenWidthRecognizer(context);
 
-    return Container(
+    return Align(
+      alignment: Alignment
+          .bottomCenter, // Ensure the alignment is at the bottom center
+      child: Container(
+        width: screenWidth,
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -56,12 +62,9 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
           unselectedItemColor: Colors.white60,
           selectedItemColor: Color.fromARGB(255, 136, 174, 186),
           items: [
-            const BottomNavigationBarItem(
-              icon: Icon(
-                Icons.account_balance_wallet_outlined,
-              ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.account_balance_wallet_outlined),
               label: 'Add Funds',
-              backgroundColor: kSecondaryTextColor,
             ),
             BottomNavigationBarItem(
               icon: Image.asset("lib/global/assets/logos/ladder.png",
@@ -70,7 +73,6 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                       ? Color(0xFF0099CC)
                       : Colors.white60),
               label: 'Create ladder',
-              backgroundColor: Colors.white,
             ),
             BottomNavigationBarItem(
               icon: Image.asset("lib/global/assets/icons/suitcase.png",
@@ -79,7 +81,6 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                       ? Color(0xFF0099CC)
                       : Colors.white60),
               label: 'Trade',
-              backgroundColor: kSecondaryTextColor,
             ),
             BottomNavigationBarItem(
               icon: Image.asset(
@@ -89,7 +90,6 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                       ? Color(0xFF0099CC)
                       : Colors.white60),
               label: 'Analytics',
-              backgroundColor: kSecondaryTextColor,
             ),
           ],
           currentIndex: navigationProvider.selectedIndex >= 4
@@ -118,6 +118,8 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
             // Use the mapped index
             navigationProvider.onItemTapped(mappedIndex);
           },
-        ));
+        ),
+      ),
+    );
   }
 }

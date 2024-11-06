@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/AB_Ladder/functions/graphical_view_functions.dart';
 import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_request.dart';
 import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_response.dart';
 import 'package:dozen_diamond/AB_Ladder/services/ladder_rest_api_service.dart';
@@ -11,6 +12,7 @@ class BuySellProvider with ChangeNotifier {
   double _simulationTradesCashGain = 0.0;
   double _extraCashInSimulation = 0.0;
   double firstBuyingTrade = 0.0;
+  String _simulationDuration = "";
   Map<String, StockHistoricalDataResponse?> _stocksHistoricalOneMinuteData =
       Map();
 
@@ -20,6 +22,7 @@ class BuySellProvider with ChangeNotifier {
   double get simulationTradesCashGain => _simulationTradesCashGain;
   double get extraCashInSimulation => _extraCashInSimulation;
   int get netShareQty => _netShareQty;
+  String get simulationDuration => _simulationDuration;
 
   void resetAllVariable() {
     _buyInSimulation = 0;
@@ -28,6 +31,7 @@ class BuySellProvider with ChangeNotifier {
     _simulationTradesCashGain = 0.0;
     _extraCashInSimulation = 0.0;
     firstBuyingTrade = 0.0;
+    _simulationDuration = "";
   }
 
   void updateBuySells(int buyQty, int sellQty) {
@@ -36,7 +40,11 @@ class BuySellProvider with ChangeNotifier {
   }
 
   set updateNetShareQty(int qty) {
-    _netShareQty = qty;
+    if (_buyInSimulation >= _sellInSimulation) {
+      _netShareQty = qty;
+    } else {
+      _netShareQty = (-qty);
+    }
   }
 
   void updateTradesCashGain(double cashGain) {
@@ -47,8 +55,20 @@ class BuySellProvider with ChangeNotifier {
     firstBuyingTrade = fBT;
   }
 
+  set updateBuySellQty(int qty) {
+    _sharesBoughtSoldPerTrade = qty;
+  }
+
   void updateState() {
     notifyListeners();
+  }
+
+  void updateSimulationDuration(String startDate, String endDate) {
+    try {
+      _simulationDuration = calculateDuration(startDate, endDate);
+    } catch (err) {
+      _simulationDuration = "N/A";
+    }
   }
 
   double calculateCashNeededForCurrentPrice(
@@ -58,10 +78,6 @@ class BuySellProvider with ChangeNotifier {
     int buySellQty = _sharesBoughtSoldPerTrade;
     // Cash needed equals Cash left for initial trade
     double cashNeeded = numberOfStepsBelow * averagePurchasePrice * buySellQty;
-    // print(
-    //     "In calculate cash needed func initial buy price $initialBuyPrice step size $stepSize nummber of steps below $numberOfStepsBelow average purchase price $averagePurchasePrice buy sell qty $buySellQty cash needed $cashNeeded extra cash nil");
-    print(
-        "In calculate cash needed func  nummber of steps below $numberOfStepsBelow average purchase price $averagePurchasePrice cash needed $cashNeeded extra cash nil");
     return cashNeeded;
   }
 
@@ -71,7 +87,6 @@ class BuySellProvider with ChangeNotifier {
     // Cash needed equals Cash left for initial trade
     double cashLeft = calculateCashNeededForCurrentPrice(
         buySellTradesInSequence[0] + stepsize, stepsize);
-    print("Initial buy extra cash $cashLeft");
     for (int i = 0; i < buySellTradesInSequence.length; i++) {
       // Assuming first trade will always be buy
       bool isThisTradeBuy = i == 0
@@ -86,12 +101,6 @@ class BuySellProvider with ChangeNotifier {
         double extraCashForOrder =
             (cashLeft - cashNeeded) - _extraCashInSimulation;
         _extraCashInSimulation = cashLeft - cashNeeded;
-        // print(
-        //     "Cash left $cashLeft, Cash needed $cashNeeded, extra cash for order $extraCashForOrder, extra cash for ladder $_extraCashInSimulation");
-        print(
-            "Cash left $cashLeft, Cash needed $cashNeeded, price ${buySellTradesInSequence[i]}, extra cash for order $extraCashForOrder");
-        // print(
-        //     " extra cash for order $extraCashForOrder, extra cash for ladder $_extraCashInSimulation");
       } else {
         cashLeft += buySellTradesInSequence[i] * _sharesBoughtSoldPerTrade;
         double cashNeeded = calculateCashNeededForCurrentPrice(
@@ -99,12 +108,6 @@ class BuySellProvider with ChangeNotifier {
         double extraCashForOrder =
             (cashLeft - cashNeeded) - _extraCashInSimulation;
         _extraCashInSimulation = cashLeft - cashNeeded;
-        // print(
-        //     "Cash left $cashLeft, Cash needed $cashNeeded, extra cash for order $extraCashForOrder, extra cash for ladder $_extraCashInSimulation");
-        print(
-            "Cash left $cashLeft, Cash needed $cashNeeded, price ${buySellTradesInSequence[i]}, extra cash for order $extraCashForOrder");
-        // print(
-        //     " extra cash for order $extraCashForOrder, extra cash for ladder $_extraCashInSimulation");
       }
     }
   }
@@ -155,7 +158,7 @@ class BuySellProvider with ChangeNotifier {
     try {
       String exchange = "NSE";
       int monthsFromJan2023 =
-          calculateMonthsPassed(DateTime(2023, 12, 1), DateTime.now());
+          calculateMonthsPassed(DateTime(2023, 6, 1), DateTime.now());
       StockHistoricalDataResponse? historicalData = await LadderRestApiService()
           .getStockHistoricalData(StockHistoricalDataRequest(
               symbolName: stockName,

@@ -16,6 +16,7 @@ class SimulateRestApiService {
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
 
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
@@ -26,7 +27,7 @@ class SimulateRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/simulateStockPrice");
+      var url = Uri.parse("$baseUrl_v2$userId/simulate-stock/price");
       var payload = json.encode(simulateStockRequest.toJson());
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",

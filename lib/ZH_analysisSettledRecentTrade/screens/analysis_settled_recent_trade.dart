@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
@@ -243,8 +244,10 @@ class _AnalysisSettledRecentTradeState
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
                                       child: Text(
-                                        amountToInrFormat(double.parse(
-                                                tableData.purchasePrice!)) ??
+                                        amountToInrFormat(
+                                                context,
+                                                double.parse(tableData
+                                                    .purchasePrice!)) ??
                                             "N/A",
                                         textAlign: TextAlign.center,
                                       )),
@@ -252,8 +255,10 @@ class _AnalysisSettledRecentTradeState
                                       padding: EdgeInsets.symmetric(
                                           vertical: 5, horizontal: 5),
                                       child: Text(
-                                        amountToInrFormat(double.parse(
-                                                tableData.salePrice!)) ??
+                                        amountToInrFormat(
+                                                context,
+                                                double.parse(
+                                                    tableData.salePrice!)) ??
                                             "N/A",
                                         textAlign: TextAlign.center,
                                       )),
@@ -269,13 +274,15 @@ class _AnalysisSettledRecentTradeState
                                           vertical: 5, horizontal: 5),
                                       child: double.parse(tableData.profit!) > 0
                                           ? Text(
-                                              amountToInrFormat(double.parse(
-                                                      tableData.profit!)) ??
+                                              amountToInrFormat(
+                                                      context,
+                                                      double.parse(
+                                                          tableData.profit!)) ??
                                                   "N/A",
                                               textAlign: TextAlign.center,
                                             )
                                           : Text(
-                                              "{ ${amountToInrFormat(double.parse(tableData.profit!))} }",
+                                              "{ ${amountToInrFormat(context, double.parse(tableData.profit!))} }",
                                               textAlign: TextAlign.center,
                                               style: TextStyle(
                                                   color: Colors.orange),
@@ -309,7 +316,7 @@ class _AnalysisSettledRecentTradeState
                 // style: TextStyle(color: Colors.white),
               ),
               Text(
-                '+ ${amountToInrFormat(double.parse(settledTradeRecent!.totalProfit!))}',
+                '+ ${amountToInrFormat(context, double.parse(settledTradeRecent!.totalProfit!))}',
                 style: TextStyle(color: Colors.green),
               ),
             ],
@@ -325,6 +332,7 @@ class _AnalysisSettledRecentTradeState
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       // drawer: const NavigationDrawerWidget(),
@@ -332,43 +340,53 @@ class _AnalysisSettledRecentTradeState
         child: Stack(
           children: [
             SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    height: AppBar().preferredSize.height * 1.2,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                            style: TextStyle(
-                              fontSize: 20,
+              child: Center(
+                child: Container(
+                  width: screenWidth == 0 ? null : screenWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: AppBar().preferredSize.height * 1.2,
+                      ),
+                      Container(
+                        margin:
+                            EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                                style: TextStyle(
+                                  fontSize: 20,
+                                ),
+                              ),
                             ),
-                          ),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      _selectedAnalysisType!.itemId == 12 //5
+                          ? settledTradeRecent != null
+                              ? settledTradeRecentWidget()
+                              : Container(
+                                  margin: EdgeInsets.only(top: 10, left: 40),
+                                  child: Text(warningMessage!),
+                                )
+                          : Container(),
+                    ],
                   ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  _selectedAnalysisType!.itemId == 5
-                      ? settledTradeRecent != null
-                          ? settledTradeRecentWidget()
-                          : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                ],
+                ),
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProvider(
+              backButton: true,
+              isForPop: true,
+              widthOfWidget: screenWidth,
+            ),
           ],
         ),
       ),

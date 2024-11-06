@@ -1,0 +1,628 @@
+import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/create_ladder_detailed/constants/terms_info_contant.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_parameter_values.dart';
+import 'package:dozen_diamond/create_ladder_detailed/services/rest_api_service.dart';
+import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/create_ladder_detailed/widgets/info_icon_display.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:dozen_diamond/global/services/num_formatting.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../global/widgets/custom_container.dart';
+
+class CreateLadder2 extends StatefulWidget {
+  const CreateLadder2({super.key});
+
+  @override
+  State<CreateLadder2> createState() => _CreateLadder2State();
+}
+
+class _CreateLadder2State extends State<CreateLadder2> {
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
+  CreateLadderProvider? _stateProvider;
+  ThemeProvider? _themeProvider;
+  late NavigationProvider _navigationProvider;
+  RestApiService restApiService = RestApiService();
+  TermsInfoConstant termsInfoConstant = TermsInfoConstant();
+  bool properPricingCheck = false;
+  String warningMessage = "";
+  Data? ladderCreationParametersValues;
+  final FocusNode _focusNode = FocusNode();
+  bool minimumPriceCheck = true;
+  bool targetPriceCheck = true;
+  bool _isBtnClicked = false;
+
+  void initState() {
+    super.initState();
+    _stateProvider = Provider.of(context, listen: false);
+    _themeProvider = Provider.of(context, listen: false);
+    _navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: false);
+    // _stateProvider!.listenLtpOfStock(context);
+  }
+
+  void _triggerDrawer() {
+    _key.currentState!.openDrawer();
+  }
+
+  Widget targetPriceUI() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Target Price",
+                  style: TextStyle(fontSize: 16),
+                ),
+                Text(
+                    "Range: ${amountToInrFormat(context, _stateProvider!.initialBuyPrice * 1.2)} to ${amountToInrFormat(context, _stateProvider!.initialBuyPrice * 50)}",
+                    style: TextStyle(fontSize: 12)),
+              ],
+            ),
+            SizedBox(
+              width: 27,
+              height: 27,
+              child: InfoIconDisplay().infoIconDisplay(
+                  context,
+                  termsInfoConstant.titleTarget,
+                  termsInfoConstant.messageTarget),
+            ),
+          ],
+        ),
+        SizedBox(
+          width: 120,
+          height: 30,
+          child: Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: TextFormField(
+                  controller: _stateProvider!.targetPriceController,
+                  onTap: () {
+                    List<String> splittedValues = doublValueSplitterBydot(
+                        _stateProvider!.ladderCreationParametersScreen1
+                            .clpTargetPrice!.text);
+                    _stateProvider!.updateTargetPrice(
+                      splittedValues[0],
+                      splittedValues[1],
+                      _stateProvider!.ladderCreationParametersScreen1
+                          .clpTargetPrice!.text.length,
+                    );
+                  },
+                  onChanged: (onChangeValue) {
+                    List<String> splittedValues =
+                        doublValueSplitterBydot(onChangeValue);
+                    _stateProvider!.updateTargetPrice(
+                      splittedValues[0],
+                      splittedValues[1],
+                      _stateProvider!
+                          .targetPriceController.selection.baseOffset,
+                    );
+                  },
+                  decoration: allocatedAmountFieldDecoration(
+                      CurrencyIcon(
+                          size: 18,
+                          color: _themeProvider!.defaultTheme
+                              ? Colors.black
+                              : Colors.white),
+                      _themeProvider!.defaultTheme),
+                  keyboardType: TextInputType.number,
+                  focusNode: _focusNode,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget kFormulaUi() {
+    return Container(
+      height: 50,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            "K = ",
+            style: TextStyle(fontSize: 16),
+          ),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Target price', style: TextStyle(fontSize: 16)),
+              SizedBox(
+                height: 2,
+              ),
+              Container(
+                width: 120,
+                child: Divider(
+                  color: Colors.white,
+                  indent: 10,
+                  thickness: 1,
+                  endIndent: 10,
+                  height: 1,
+                ),
+              ),
+              SizedBox(
+                height: 2,
+              ),
+              Expanded(
+                  flex: 3,
+                  child: Container(
+                      child: Text('Initial buy price',
+                          style: TextStyle(fontSize: 16))))
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget targetPriceWarningUi() {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 5),
+      child: Text(
+        _stateProvider!.targetPriceWarning,
+        style: TextStyle(color: Colors.yellow),
+      ),
+    );
+  }
+
+  Widget targetPriceMultiplierUi() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          flex: 2,
+          child: Row(
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("Target Price Multiplier (K)",
+                      style: TextStyle(fontSize: 16)),
+                  Text("Range: 1.2 to 50", style: TextStyle(fontSize: 12))
+                ],
+              ),
+              SizedBox(
+                width: 27,
+                height: 27,
+                child: InfoIconDisplay().infoIconDisplay(
+                    context,
+                    termsInfoConstant.titleMultiplier,
+                    termsInfoConstant.messageMultiplier),
+              )
+            ],
+          ),
+        ),
+        SizedBox(
+          width: 80,
+          height: 30,
+          child: Row(
+            children: [
+              Expanded(
+                flex: 1,
+                child: TextFormField(
+                  controller: _stateProvider!.targetPriceMultiplierController,
+                  maxLength: 6,
+                  onTap: () {
+                    _stateProvider!.updateTargetPriceMultiplier(
+                      _stateProvider!.ladderCreationParametersScreen1
+                          .targetPriceMultiplier!.text,
+                      _stateProvider!.ladderCreationParametersScreen1
+                          .targetPriceMultiplier!.text.length,
+                    );
+                  },
+                  onChanged: (onChangeValue) {
+                    _stateProvider!.updateTargetPriceMultiplier(
+                      onChangeValue,
+                      _stateProvider!
+                          .targetPriceMultiplierController.selection.baseOffset,
+                    );
+                  },
+                  decoration: allocatedAmountFieldDecoration(
+                    Icon(Icons.close,
+                        size: 14,
+                        color: _themeProvider!.defaultTheme
+                            ? Colors.black
+                            : Colors.white),
+                    _themeProvider!.defaultTheme,
+                  ),
+                  keyboardType: TextInputType.number,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget minimumPriceUi(CurrencyConstants currencyConstantsProvider) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            Text("Minimum Price", style: TextStyle(fontSize: 16)),
+            SizedBox(
+              width: 27,
+              height: 27,
+              child: InfoIconDisplay().infoIconDisplay(
+                  context,
+                  termsInfoConstant.titleMinimum,
+                  termsInfoConstant.messageMinimum),
+            )
+          ],
+        ),
+        SizedBox(
+          width: 30,
+        ),
+        SizedBox(
+          width: 120,
+          height: 30,
+          child: Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: Container(
+                  padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                  decoration: BoxDecoration(
+                      color: Colors.grey,
+                      borderRadius: BorderRadius.circular(5)),
+                  child: Text(
+                    "${currencyConstantsProvider.currency} ${_stateProvider!.minimumPrice}",
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget initialBuyPriceUi(CurrencyConstants currencyConstantsProvider) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            Text("Initial Buy Price", style: TextStyle(fontSize: 16)),
+            SizedBox(
+              width: 27,
+              height: 27,
+              child: InfoIconDisplay().infoIconDisplay(
+                  context,
+                  termsInfoConstant.titleInitial,
+                  termsInfoConstant.messageInitial),
+            )
+          ],
+        ),
+        SizedBox(
+          width: 30,
+        ),
+        SizedBox(
+          width: 120,
+          height: 30,
+          child: Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: Container(
+                  padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                  decoration: BoxDecoration(
+                      color: Colors.grey,
+                      borderRadius: BorderRadius.circular(5)),
+                  child: Text(
+                    "${currencyConstantsProvider.currency} ${_stateProvider!.initialBuyPrice}",
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget minimumPriceWarningUi() {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 5),
+      child: Text(
+        _stateProvider!.minimumPriceWarning,
+        style: TextStyle(color: Colors.yellow),
+      ),
+    );
+  }
+
+  Widget nextBtn() {
+    return ElevatedButton(
+      onPressed: () {
+        if(_stateProvider!.targetPrice <= 0 || _stateProvider!.k <= 0) {
+          showDialog(
+            context: context,
+            barrierDismissible: false,
+            builder: (context) {
+              return warningMessageDialog(
+                  "Cash Allocated is not enough for creating a ladder please add more cash",
+                  context);
+            },
+          );
+        } else {
+          if (!_isBtnClicked) {
+            if (_stateProvider!.minimumPriceWarning.length == 0 &&
+                _stateProvider!.targetPriceWarning.length == 0) {
+              _isBtnClicked = true;
+              _navigationProvider.previousSelectedIndex =
+                  _navigationProvider.selectedIndex;
+              _navigationProvider.selectedIndex = 6;
+              // Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+              //   _isBtnClicked = false;
+              //   return CreateLadder3();
+              // }));
+            }
+          }
+        }
+
+
+      },
+      child: Text("Select ladder Initial Buy"),
+    );
+  }
+
+  Widget backBtn() {
+    return ElevatedButton(
+      onPressed: () {
+        _navigationProvider.selectedIndex = 4;
+      },
+      child: Text("Back"),
+    );
+  }
+
+  Widget headingUi() {
+    return Container(
+      margin: EdgeInsets.all(20),
+      child: Text(
+          "Select Price for ${_stateProvider!.ladderCreationParametersScreen1.clpTicker} ladder",
+          style: TextStyle(fontSize: 20)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
+    CurrencyConstants currencyConstantsProvider = Provider.of(context);
+    return Scaffold(
+        key: _key,
+        drawer: const NavigationDrawerWidget(),
+        body: SafeArea(
+          child: Stack(
+            children: [
+              SingleChildScrollView(
+                child: Center(
+                  child: Container(
+                    width: screenWidth,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          height: AppBar().preferredSize.height * 1.2,
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            headingUi(),
+                            Container(
+                                child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  margin:
+                                      EdgeInsets.only(left: 30.0, right: 20.0),
+                                  child: Consumer<CreateLadderProvider>(
+                                      builder: (context, value, child) {
+                                    if (_stateProvider!
+                                        .ladderCreationScreen1.isEmpty) {
+                                      return Center(
+                                          child: CircularProgressIndicator());
+                                    }
+                                    return Consumer<ThemeProvider>(
+                                        builder: (context, themeValue, child) {
+                                      return Column(
+                                        children: [
+                                          initialBuyPriceUi(
+                                              currencyConstantsProvider),
+                                          SizedBox(height: 5),
+                                          minimumPriceUi(
+                                              currencyConstantsProvider),
+                                          SizedBox(height: 5),
+                                          Divider(
+                                              height: 2, color: Colors.white),
+                                          SizedBox(height: 5),
+                                          kFormulaUi(),
+                                          SizedBox(height: 10),
+                                          targetPriceMultiplierUi(),
+                                          SizedBox(height: 10),
+                                          targetPriceUI(),
+                                          if (_stateProvider!
+                                                  .targetPriceWarning.length !=
+                                              0)
+                                            targetPriceWarningUi(),
+                                        ],
+                                      );
+                                    });
+                                  }),
+                                ),
+                              ],
+                            )),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            Align(
+                              alignment: Alignment.bottomCenter,
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [backBtn(), nextBtn()],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+
+              buildPageNumberCircle(context, screenWidth),
+
+              CustomHomeAppBarWithProvider(
+                  backButton: false,
+                  leadingAction: _triggerDrawer,
+                  widthOfWidget:
+                      screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
+                  ),
+
+            ],
+          ),
+        ));
+  }
+
+  Widget buildPageNumberCircle(BuildContext context, screenWidth) {
+    return Center(
+      child: Container(
+        width: screenWidth,
+        child: Column(
+          children: [
+            SizedBox(
+              height: AppBar().preferredSize.height * 1.2,
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                CustomContainer(
+                  borderColor: Colors.white,
+                  borderWidth: 1,
+                  borderRadius: 50,
+                  backgroundColor: Colors.white,
+                  height: 30,
+                  width: 30,
+                  child: Center(
+                    child: Text(
+                      "1",
+                      style: TextStyle(
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: 10,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget warningMessageDialog(String msg, BuildContext context) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                10,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Warning",
+                  style: const TextStyle(
+                    fontSize: 18,
+                    color: Colors.yellow,
+                  ),
+                ),
+                SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 30,
+                      width: 80,
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text(
+                          "Ok",
+                          style: TextStyle(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

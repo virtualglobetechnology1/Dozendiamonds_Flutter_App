@@ -12,10 +12,53 @@ class ActivityProvider extends ChangeNotifier {
 
   GetNewUserActivityResponse? get activities => _activities;
 
+  List<String?> sortType = [
+    "Date",
+    "Stocks",
+    "Activity",
+    "Unit",
+    "Price",
+    "NAT P/L"
+  ];
+
+  String _selectedSortType = "Date";
+
+  String get selectedSortType => _selectedSortType;
+
+  set selectedSortType(String value) {
+    _selectedSortType = value;
+    notifyListeners();
+  }
+
+  bool _isAscending = false;
+
+  bool get isAscending => _isAscending;
+
+  set isAscending(bool value) {
+    _isAscending = value;
+    notifyListeners();
+  }
+
   Future<bool> fetchActivities() async {
+    print("inside fetchActivities");
     try {
+      String sortAs = "DESC";
+      String sortType = "Date";
+      if(isAscending) {
+        sortAs = "ASC";
+      } else {
+        sortAs = "DESC";
+      }
+
+      if(selectedSortType == "NAT P/L") {
+        sortType = "NATPorL";
+      } else {
+        sortType = selectedSortType;
+      }
+
+
       GetNewUserActivityResponse? res =
-          await ActivityRestApiService().getNewUserActivity();
+          await ActivityRestApiService().getNewUserActivity(sortType, sortAs);
       if (res?.status == true && res?.data != null) {
         _isLoading = false;
         _activities = res;
@@ -27,5 +70,16 @@ class ActivityProvider extends ChangeNotifier {
     } catch (e) {
       throw e;
     }
+  }
+
+  bool changeExpanded(int index) {
+    if(activities!.data![index].isExpanded!) {
+      activities!.data![index].isExpanded = false;
+    } else {
+      activities!.data![index].isExpanded = true;
+    }
+
+    return activities!.data![index].isExpanded!;
+
   }
 }

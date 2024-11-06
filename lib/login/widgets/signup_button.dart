@@ -5,8 +5,10 @@ import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_au
 import '../../login/constants/loginStyleConstants.dart';
 
 class SignUpButton extends StatelessWidget {
+  double sizeOfButton;
   SignUpButton({
     Key? key,
+    required this.sizeOfButton,
     required this.buttonText,
   }) : super(key: key);
 
@@ -22,7 +24,7 @@ class SignUpButton extends StatelessWidget {
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
 
     return Container(
-      width: MediaQuery.of(context).size.width * 0.30,
+      width: MediaQuery.of(context).size.width * sizeOfButton!,
       decoration: BoxDecoration(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(5),

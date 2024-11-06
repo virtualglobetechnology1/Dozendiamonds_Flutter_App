@@ -1,3 +1,5 @@
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart';
 
@@ -40,12 +42,15 @@ class _SingUpPageState extends State<SignUpPage> {
   final bool _isObscure1 = false;
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
+
+  ApiStateProvider? _apiStateProvider;
   // final _formfield = GlobalKey<FormState>();
 
   MobileNumberCodeModel? selectedMobileNumberCode;
   @override
   void initState() {
     super.initState();
+    _apiStateProvider = Provider.of(context, listen: false);
     // registerCommonScreenProvider =
     //     Provider.of<RegisterCommonScreenProvider>(context, listen: false);
   }
@@ -70,7 +75,7 @@ class _SingUpPageState extends State<SignUpPage> {
         //     context, MaterialPageRoute(builder: (context) => LoginPage()));
       });
     }).catchError((err) {
-      print("error in the regiseter user $err");
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     });
   }
 
@@ -162,6 +167,7 @@ class _SingUpPageState extends State<SignUpPage> {
 
   Widget formUI() {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         formFieldMaker(
           inputFormatters: <TextInputFormatter>[
@@ -376,153 +382,161 @@ class _SingUpPageState extends State<SignUpPage> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidthRecoginzer = screenWidthRecognizer(context);
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: const Color(0xFF15181F),
-        centerTitle: true,
-        title: SizedBox(
-          height: 40,
-          width: 40,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: Image.asset(
-              "lib/global/assets/logos/dozendiamond_logo.jpeg",
-              fit: BoxFit.fill,
+    return Center(
+      child: Container(
+        width: screenWidthRecoginzer,
+        child: Scaffold(
+          extendBodyBehindAppBar: true,
+          appBar: AppBar(
+            elevation: 0,
+            backgroundColor: const Color(0xFF15181F),
+            centerTitle: true,
+            title: SizedBox(
+              height: 40,
+              width: 40,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: Image.asset(
+                  "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                  fit: BoxFit.fill,
+                ),
+              ),
             ),
           ),
-        ),
-      ),
-      backgroundColor: const Color(0xFF15181F),
-      body: SingleChildScrollView(
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(
-                  height: 30,
-                ),
-                const Text(
-                  'Sign Up',
-                  style: kHeadingbig,
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                const Text(
-                  "Create an account now and start trading with us.",
-                  style: kBodyTextbig,
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                Column(
+          backgroundColor: const Color(0xFF15181F),
+          body: SingleChildScrollView(
+            child: SafeArea(
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 15.0, vertical: 0),
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Column(
-                      children: [
-                        Form(key: _formkey, child: formUI()),
-                      ],
-                    ),
                     const SizedBox(
                       height: 30,
                     ),
-                    const Center(
-                      child: Text(
-                        "By signing up, you agree to our ",
-                        style: TextStyle(color: Colors.white, fontSize: 16),
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Center(
-                          child: Text(
-                            "Terms of use ",
-                            style: TextStyle(
-                                color: Color(0xFF0099CC), fontSize: 16),
-                          ),
-                        ),
-                        Center(
-                          child: Text(
-                            "and",
-                            style: TextStyle(color: Colors.white, fontSize: 16),
-                          ),
-                        ),
-                        Center(
-                          child: Text(
-                            " Privacy and policy",
-                            style: TextStyle(
-                                color: Color(0xFF0099CC), fontSize: 16),
-                          ),
-                        ),
-                      ],
+                    const Text(
+                      'Sign Up',
+                      style: kHeadingbig,
                     ),
                     const SizedBox(
                       height: 10,
                     ),
-                    Center(
-                      child: ElevatedButton(
-                        onPressed: () {
-                          if (_formkey.currentState?.validate() == true ||
-                              selectedMobileNumberCode != null) {
-                            if (selectedMobileNumberCode == null) {
-                              showCustomAlertDialogFromHelper(
-                                  context, "Please select country code");
-                            } else {
-                              _registerUser();
-                            }
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          // backgroundColor: const Color(0xFF0099CC),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 100,
-                            vertical: 0,
-                          ),
-                        ),
-                        child: const Text(
-                          style: TextStyle(
-                            fontSize: 20,
-                          ),
-                          'SIGN UP',
-                        ),
-                      ),
+                    const Text(
+                      "Create an account now and start trading with us.",
+                      style: kBodyTextbig,
                     ),
                     const SizedBox(
                       height: 20,
                     ),
-                    const Center(
-                      child: Text(
-                        " Already have an account? ",
-                        style: TextStyle(color: Colors.white, fontSize: 16),
-                      ),
-                    ),
-                    Center(
-                      child: InkWell(
-                        onTap: () {
-                          navigateAuthenticationProvider.previousIndex =
-                              navigateAuthenticationProvider.selectedIndex;
-                          navigateAuthenticationProvider.selectedIndex = 1;
-                        },
-                        child: const Text(
-                          "Sign In",
-                          style: TextStyle(
-                            color: Color(0xFF0099CC),
-                            decoration: TextDecoration.underline,
-                            fontSize: 16,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Column(
+                          children: [
+                            Form(key: _formkey, child: formUI()),
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 30,
+                        ),
+                        const Center(
+                          child: Text(
+                            "By signing up, you agree to our ",
+                            style: TextStyle(color: Colors.white, fontSize: 16),
                           ),
                         ),
-                      ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Center(
+                              child: Text(
+                                "Terms of use ",
+                                style: TextStyle(
+                                    color: Color(0xFF0099CC), fontSize: 16),
+                              ),
+                            ),
+                            Center(
+                              child: Text(
+                                "and",
+                                style: TextStyle(
+                                    color: Colors.white, fontSize: 16),
+                              ),
+                            ),
+                            Center(
+                              child: Text(
+                                " Privacy and policy",
+                                style: TextStyle(
+                                    color: Color(0xFF0099CC), fontSize: 16),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        Center(
+                          child: ElevatedButton(
+                            onPressed: () {
+                              if (_formkey.currentState?.validate() == true ||
+                                  selectedMobileNumberCode != null) {
+                                if (selectedMobileNumberCode == null) {
+                                  showCustomAlertDialogFromHelper(
+                                      context, "Please select country code");
+                                } else {
+                                  _registerUser();
+                                }
+                              }
+                            },
+                            style: ElevatedButton.styleFrom(
+                              // backgroundColor: const Color(0xFF0099CC),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 100,
+                                vertical: 0,
+                              ),
+                            ),
+                            child: const Text(
+                              style: TextStyle(
+                                fontSize: 20,
+                              ),
+                              'SIGN UP',
+                            ),
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        const Center(
+                          child: Text(
+                            " Already have an account? ",
+                            style: TextStyle(color: Colors.white, fontSize: 16),
+                          ),
+                        ),
+                        Center(
+                          child: InkWell(
+                            onTap: () {
+                              navigateAuthenticationProvider.previousIndex =
+                                  navigateAuthenticationProvider.selectedIndex;
+                              navigateAuthenticationProvider.selectedIndex = 1;
+                            },
+                            child: const Text(
+                              "Sign In",
+                              style: TextStyle(
+                                color: Color(0xFF0099CC),
+                                decoration: TextDecoration.underline,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
+              ),
             ),
           ),
         ),

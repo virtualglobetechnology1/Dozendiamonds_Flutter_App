@@ -12,6 +12,7 @@ import '../models/get_new_user_activity_response.dart';
 class ActivityRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -19,16 +20,21 @@ class ActivityRestApiService {
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<GetNewUserActivityResponse?> getNewUserActivity() async {
+  Future<GetNewUserActivityResponse?> getNewUserActivity(
+      String sortType, String sortAs) async {
+    print("inside getNewUserActivity");
     try {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/activity");
+      var url = Uri.parse(
+          "$baseUrl_v2$userId/activity/fetch-all?sortType=$sortType&sortAs=$sortAs");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
+      print(url);
+      print(response.body);
       if (httpStatusChecker(response)) {
         return GetNewUserActivityResponse().fromJson(jsonDecode(response.body));
       } else {

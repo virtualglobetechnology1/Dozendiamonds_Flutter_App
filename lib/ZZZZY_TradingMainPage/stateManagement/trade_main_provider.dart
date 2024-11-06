@@ -2,14 +2,17 @@ import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
 import 'package:dozen_diamond/Settings/services/settings_rest_api_service.dart';
-import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/active_ladder_list_response.dart';
+import 'package:dozen_diamond/ZS_simulate/models/simulate_ticker_list.dart';
+
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/models/get_trade_menu_button_visibility_response.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../AB_Ladder/services/ladder_rest_api_service.dart';
+import '../models/active_ladder_simulation_tickers_response.dart';
 import '../services/trade_main_rest_api_service.dart';
 
 enum TradingOptions {
@@ -24,8 +27,9 @@ class TradeMainProvider extends ChangeNotifier {
   bool _togglePriceAboveTradeReturn = true;
   bool _isStartTrading = false;
   bool _expandWidget = true;
-  List<String> _activeLadderTickers = [];
-  String _selectedTickerForSimulation = "";
+  List<SimulateTicker> _activeLadderTickers = [];
+  SimulateTicker _selectedTickerForSimulation =
+      SimulateTicker("Select ticker", -1);
   bool simulationVisibility = false;
   bool startTradingVisibility = false;
   bool? tradingStatus;
@@ -42,8 +46,9 @@ class TradeMainProvider extends ChangeNotifier {
   );
 
   int get tabBarIndex => _tabBarIndex;
-  List<String> get activeLadderTickers => _activeLadderTickers;
-  String get selectedTickerForSimulation => _selectedTickerForSimulation;
+  List<SimulateTicker> get activeLadderTickers => _activeLadderTickers;
+  SimulateTicker get selectedTickerForSimulation =>
+      _selectedTickerForSimulation;
   bool get isLoading => _isLoading;
   bool get expandWidget => _expandWidget;
   bool get isStartTrading => _isStartTrading;
@@ -83,9 +88,11 @@ class TradeMainProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> initialGetLadderData() async {
+  Future<bool> initialGetLadderData(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
-      GetLadderResponse? res = await LadderRestApiService().getLadder();
+      GetLadderResponse? res =
+          await LadderRestApiService().getLadder(currencyConstantsProvider);
       if (res!.data!.isNotEmpty) {
         _singleLadderExist = true;
       } else {
@@ -138,15 +145,21 @@ class TradeMainProvider extends ChangeNotifier {
 
   Future<bool> getActiveLadderTickers(BuildContext ctx) async {
     try {
-      ActiveLadderListResponse? value =
-          await TradeMainRestApiService().activeLadderList();
+      ActiveLadderSimulationTickersResponse? value =
+          await TradeMainRestApiService().fetchActiveLaddersimulationTickers();
 
       if (value!.status!) {
+        List<SimulateTicker> activeLadderSimulationsTickers = [];
+        for (int k = 0; k < (value.data ?? []).length; k++) {
+          activeLadderSimulationsTickers.add(SimulateTicker(
+              value.data![k].ladTicker ?? "",
+              value.data![k].ladTickerId ?? -1));
+        }
         int i = 0;
         _isLoading = false;
         _activeLadderTickers.clear();
-        _activeLadderTickers = ["Select ticker"];
-        _activeLadderTickers += value.data!;
+        _activeLadderTickers = [SimulateTicker("Select ticker", -1)];
+        _activeLadderTickers += activeLadderSimulationsTickers;
         i = activeLadderTickers.indexOf(_selectedTickerForSimulation);
         _selectedTickerForSimulation = activeLadderTickers[i == -1 ? 0 : i];
         if (_activeLadderTickers.length == 2 &&
@@ -179,7 +192,7 @@ class TradeMainProvider extends ChangeNotifier {
   //   }
   // }
 
-  set updateSelectedTickerForSimulation(String? newTicker) {
+  set updateSelectedTickerForSimulation(SimulateTicker? newTicker) {
     _selectedTickerForSimulation = newTicker ?? _activeLadderTickers[0];
     notifyListeners();
   }
@@ -240,7 +253,9 @@ class TradeMainProvider extends ChangeNotifier {
       }
       _savePreferences();
       notifyListeners();
-    } catch (e) {}
+    } catch (e) {
+      print("paneer $e");
+    }
   }
 
   // Future<bool> fetchTradingStatus() async {

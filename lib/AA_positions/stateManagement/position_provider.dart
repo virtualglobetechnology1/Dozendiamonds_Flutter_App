@@ -1,22 +1,65 @@
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
-import '../models/get_all_position_response.dart';
+import '../models/get_all_open_position_response.dart';
 import '../services/positions_rest_api_service.dart';
 
 class PositionProvider extends ChangeNotifier {
-  GetAllPositionResponse? _positions;
+  GetAllOpenPositionsResponse? _positions;
   List<bool> _positionVisible = [];
   bool _isLoading = true;
 
-  GetAllPositionResponse? get positions => _positions;
+  GetAllOpenPositionsResponse? get positions => _positions;
   List<bool> get positionVisible => _positionVisible;
   bool get isLoading => _isLoading;
 
-  Future<bool> fetchPositions() async {
+  List<String?> productType = [
+    "MARKET",
+    "LIMIT",
+  ];
+
+  String _selectedProductType = "MARKET";
+
+  String get selectedProductType => _selectedProductType;
+
+  set selectedProductType(String value) {
+    _selectedProductType = value;
+    notifyListeners();
+  }
+
+  String _limitPrice = "null";
+
+  String get limitPrice => _limitPrice;
+
+  set limitPrice(String value) {
+    _limitPrice = value;
+    notifyListeners();
+  }
+
+  String _limitPriceErrorText = "";
+
+  String get limitPriceErrorText => _limitPriceErrorText;
+
+  set limitPriceErrorText(String value) {
+    _limitPriceErrorText = value;
+    notifyListeners();
+  }
+
+  bool _showLimitPriceTextField = false;
+
+  bool get showLimitPriceTextField => _showLimitPriceTextField;
+
+  set showLimitPriceTextField(bool value) {
+    _showLimitPriceTextField = value;
+    notifyListeners();
+  }
+
+  Future<bool> fetchPositions(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
-      GetAllPositionResponse? res =
-          await PositionRestApiService().getAllPosition();
+      GetAllOpenPositionsResponse? res = await PositionRestApiService()
+          .getAllOpenPositions(currencyConstantsProvider);
 
       if (res?.status == true && res?.data != null) {
         _isLoading = false;

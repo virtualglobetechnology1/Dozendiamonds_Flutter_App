@@ -40,6 +40,7 @@ class Data implements ApiRequestResponse {
   int? userId;
   String? createdAt;
   String? updatedAt;
+  bool? isExpanded = false;
 
   Data(
       {this.actId,
@@ -48,7 +49,8 @@ class Data implements ApiRequestResponse {
       this.actType,
       this.userId,
       this.createdAt,
-      this.updatedAt});
+      this.updatedAt,
+      this.isExpanded = false});
 
   @override
   Data fromJson(Map<String, dynamic> json) {
@@ -61,6 +63,7 @@ class Data implements ApiRequestResponse {
     userId = json['user_id'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+    isExpanded = false;
     return this;
   }
 

@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -307,6 +308,10 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                       getTitlesWidget: (value, meta) {
                         Widget axisTitle = Text(formatter.format(value));
                         // A workaround to hide the max value title as FLChart is overlapping it on top of previous
+                        if (value == meta.min) {
+                          return Container();
+                        }
+
                         if (value == meta.max) {
                           final remainder = value % meta.appliedInterval;
                           if (remainder != 0.0 &&
@@ -331,6 +336,10 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                       getTitlesWidget: (value, meta) {
                         Widget axisTitle = Text(formatter.format(value));
                         // A workaround to hide the max value title as FLChart is overlapping it on top of previous
+                        if (value == meta.min) {
+                          return Container();
+                        }
+
                         if (value == meta.max) {
                           final remainder = value % meta.appliedInterval;
                           if (remainder != 0.0 &&
@@ -360,6 +369,8 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                 ),
                 // backgroundColor: Colors.white,
               ),
+              // duration: Duration(milliseconds: 150),
+              // curve: Curves.linear,
               swapAnimationDuration: Duration(milliseconds: 150), // Optional
               swapAnimationCurve: Curves.linear, // Optional
             )),
@@ -534,6 +545,8 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
               ),
               // backgroundColor: Colors.white,
             ),
+            // duration: Duration(milliseconds: 150),
+            // curve: Curves.linear,
             swapAnimationDuration: Duration(milliseconds: 150), // Optional
             swapAnimationCurve: Curves.linear, // Optional
           ),
@@ -562,6 +575,7 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       // drawer: const NavigationDrawerWidget(),
@@ -569,53 +583,64 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
         child: Stack(
           children: [
             SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    height: AppBar().preferredSize.height * 1.2,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                            style: TextStyle(
-                              fontSize: 20,
+              child: Center(
+                child: Container(
+                  width: screenWidth == 0 ? null : screenWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: AppBar().preferredSize.height * 1.2,
+                      ),
+                      Container(
+                        margin:
+                            EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                                style: TextStyle(
+                                  fontSize: 20,
+                                ),
+                              ),
                             ),
-                          ),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      _selectedAnalysisType!.itemId == 15 //7
+                          ? actualVsComputedAlpha != null
+                              ? actualVsComputedAlphaWidget()
+                              : Container(
+                                  margin: EdgeInsets.only(
+                                      top: 10, left: 20, right: 20),
+                                  child: Text(warningMessage!),
+                                )
+                          : Container(),
+                      _selectedAnalysisType!.itemId == 15 //8
+                          ? alphaGain != null
+                              ? alphaGainAnalysisWidget()
+                              : Container(
+                                  margin: EdgeInsets.only(
+                                      top: 10, left: 20, right: 20),
+                                  child: Text(warningMessage!),
+                                )
+                          : Container(),
+                    ],
                   ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  _selectedAnalysisType!.itemId == 7
-                      ? actualVsComputedAlpha != null
-                          ? actualVsComputedAlphaWidget()
-                          : Container(
-                              margin:
-                                  EdgeInsets.only(top: 10, left: 20, right: 20),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                  _selectedAnalysisType!.itemId == 8
-                      ? alphaGain != null
-                          ? alphaGainAnalysisWidget()
-                          : Container(
-                              margin:
-                                  EdgeInsets.only(top: 10, left: 20, right: 20),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                ],
+                ),
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProvider(
+              backButton: true,
+              widthOfWidget: screenWidth,
+              isForPop:
+                  true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+            )
           ],
         ),
       ),

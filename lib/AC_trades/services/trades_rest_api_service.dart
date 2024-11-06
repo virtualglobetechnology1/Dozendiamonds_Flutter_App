@@ -1,5 +1,8 @@
 import 'dart:convert';
+import 'package:dozen_diamond/AC_trades/constants/trades_rest_api_dummy_data.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../global/constants/app_modules.dart';
@@ -9,7 +12,7 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/models/http_api_exception.dart';
 import '../models/close_trade_request.dart';
 import '../models/close_trade_response.dart';
-import '../models/get_all_executed_trade_list_response.dart';
+import '../models/get_all_unsettled_trade_list_response.dart';
 import '../models/reduce_trade_request.dart';
 import '../models/reduce_trade_response.dart';
 import '../models/replicate_trade_request.dart';
@@ -24,29 +27,37 @@ class TradesRestApiService {
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
 
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<GetAllExecutedTradeListResponse?> getAllExecutedTradeList() async {
+  Future<GetAllUnsettledTradeListResponse?> getAllUnsettledTradeList(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
       var accessToken = await _generateToken;
-
+// {{baseurl}}/api/v1/user/{{id}}/unsettled-trades/fetch-all
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/activity/trading");
+      var url = Uri.parse("$baseUrl_v2$userId/unsettled-trades/fetch-all");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
 
       if (httpStatusChecker(response)) {
-        return GetAllExecutedTradeListResponse()
+        return GetAllUnsettledTradeListResponse()
             .fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      throw e;
+      print("paneer1 $e");
+      if (kDebugMode || kIsWeb) {
+        return TradesRestApiServiceDummyData()
+            .getUnsettledTradesDummyData(currencyConstantsProvider);
+      } else {
+        throw e;
+      }
     }
   }
 

@@ -16,66 +16,66 @@ import '../../AB_ladder/widgets/line_chart_sample4.dart';
 import '../../AB_ladder/widgets/stockladder1.dart';
 
 import '../models/toggle_laddder_activation_status_request.dart';
-import '../models/update_ladder_request.dart';
-import '../models/update_ladder_response.dart';
 import '../services/ladder_rest_api_service.dart';
 
 class CurrentStepSize {
   double currentStepSize = 5.0;
 }
 
-// const _currentStockPrice = 190.00;
-
 bool _isVisible = true;
 
 var noOfSharesBoughtAndSoldAtEveryStep = 2.0;
 
 class ReviewLadderDialog extends StatefulWidget {
-  final int? tickerId;
+  final int tickerId;
   final double initialyProvidedTargetPrice;
-  final String? stockName;
-  final String? initialPurchasePrice;
+  final String stockName;
+  final String initialPurchasePrice;
   final String currentStockPrice;
   final double minimumPriceForUpdateLadder;
-  final String? symSecurityId;
   final double allocatedCash;
   final Function? updateLadderList;
   final int? ladderId;
   final String? ladStatus;
   final String? ladderName;
   final bool? isMarketOrder;
-  final int? setDefaultBuySellQty;
-  final int? initialBuyQty;
+  final int setDefaultBuySellQty;
+  final int initialBuyQty;
   final bool? newLadder;
   final int? symSecurityCode;
-  final double? stepSize;
-  final double? cashNeeded;
-  final int? numberOfStepsAbove;
-  final int? numberOfStepsBelow;
+  final double stepSize;
+  final double cashNeeded;
+  final double numberOfStepsAbove;
+  final int numberOfStepsBelow;
+  final double actualCashAllocated;
+  final double actualInitialBuyCash;
+  final double ladTargetPriceMultiplier;
 
   ReviewLadderDialog({
     Key? key,
     required this.initialyProvidedTargetPrice,
-    this.numberOfStepsAbove,
-    this.numberOfStepsBelow,
-    this.initialPurchasePrice,
+    required this.numberOfStepsAbove,
+    required this.numberOfStepsBelow,
+    required this.actualInitialBuyCash,
+    this.initialPurchasePrice = "0.0",
     required this.currentStockPrice,
     required this.allocatedCash,
-    this.stockName,
-    this.tickerId,
-    this.stepSize,
+    this.stockName = "",
+    required this.tickerId,
+    required this.stepSize,
     this.minimumPriceForUpdateLadder = 0.0,
     this.updateLadderList,
     this.ladderId,
     this.ladStatus,
     this.ladderName,
-    this.cashNeeded,
-    this.symSecurityId,
+    required this.cashNeeded,
     this.isMarketOrder = false,
-    this.initialBuyQty,
-    this.setDefaultBuySellQty,
+    required this.initialBuyQty,
+    required this.setDefaultBuySellQty,
     this.newLadder = true,
     this.symSecurityCode,
+    required this.actualCashAllocated,
+    this.ladTargetPriceMultiplier = 0,
   }) : super(key: key);
 
   @override
@@ -84,41 +84,20 @@ class ReviewLadderDialog extends StatefulWidget {
 
 class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
   late TradeMainProvider tradeMainProvider;
-  final CurrentStepSize _currentStepSize = CurrentStepSize();
   ScrollController _dialogBoxScrollController = ScrollController();
   BuySellProvider? _buySellProvider;
   var graphicalModeEnable = false;
-  final iBQTEditingContoller = TextEditingController();
-  final minimumPriceEditingContoller = TextEditingController();
-  final targetPriceEditingController = TextEditingController();
-  final maxPurchaseCashGainEditingContoller = TextEditingController();
-  final initialPurchasePriceController = TextEditingController();
-  final defaultBuySellQtyController = TextEditingController();
-
+  double _initialBuyPrice = 0.0;
+  double _stepSize = 0.0;
+  double _minimumPrice = 0.0;
+  double _targetPrice = 0.0;
+  int _noOfStepsAboveInitialPurchasePrice = 0;
+  int _noOfStepsBelowPurchasePrice = 0;
+  int _initialBuyQty = 0;
+  int _defaultBuySellQty = 0;
   bool _loadingHistoricalData = true;
   bool _symbolDataAvailable = true;
-
-  bool? marketOrder;
-  bool optimizeSTM = true;
-  var defaultBuySellQty = 0;
-  var _initialBuyQty = 0;
-  var minimumPrice = 0.0;
-  var _maxPurchaseCashGain = 0.0;
-  var _avgPrice = 0.0;
-  var _stepSize = 0.0;
-  var _noOfStocksBoughtAfterFirstPurchase = 0;
-  var _cashGainAfterInitialPurchase = 0.0;
-  var _initialPurchaseCashGain = 0.0;
-  var k = 0.0;
-  bool acceptOptimizedValues = true;
-
-  double allocatedCashByIncreasingBuySellQty = 0.0;
-  double allocatedCashByDecreasingBuySellQty = 0.0;
-
-  String? targetPriceErrorText;
-  String? minimumPriceErrorText;
-  String? initPurchPriceErrorText;
-  String? defaultBuySellQtyErrorText;
+  bool _continueTradingAfterHittingTargetPrice = false;
 
   final List<double> _ladderLinesValueAboveCP = [];
   final List<double> _ladderLinesValueBelowCP = [];
@@ -126,9 +105,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
   final List<String> _stoocksBoughtSoldQtyBelowCp = [];
   final List<int> _stocksHeldAboveCP = [];
   final List<int> _stocksHeldBelowCP = [];
-  var _firstPurchasePrice = 0.0;
-  int _noOfStepsAboveInitialPurchasePrice = 0;
-  int _noOfStepsBelowPurchasePrice = 0;
+
   VoidCallback? _updateSrollToCpCellFunction;
 
   @override
@@ -140,30 +117,15 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
   }
 
   void assignInitialValuesToVariables() {
-    targetPriceEditingController.text =
-        widget.initialyProvidedTargetPrice.toString();
+    _initialBuyPrice = double.tryParse(widget.initialPurchasePrice) ?? 0.0;
+    _stepSize = widget.stepSize;
+    _minimumPrice = widget.minimumPriceForUpdateLadder;
+    _targetPrice = widget.initialyProvidedTargetPrice;
+    _noOfStepsAboveInitialPurchasePrice = widget.numberOfStepsAbove.toInt();
+    _noOfStepsBelowPurchasePrice = widget.numberOfStepsBelow;
+    _initialBuyQty = widget.initialBuyQty;
+    _defaultBuySellQty = widget.setDefaultBuySellQty;
 
-    initialPurchasePriceController.text =
-        widget.initialPurchasePrice ?? widget.currentStockPrice;
-
-    marketOrder = widget.isMarketOrder ?? true;
-
-    double iPP = double.tryParse(widget.initialPurchasePrice ?? "0.0") ?? 0.0;
-
-    final cP = double.tryParse(widget.currentStockPrice) ?? 0.0;
-
-    minimumPrice = widget.minimumPriceForUpdateLadder;
-    minimumPriceEditingContoller.text = minimumPrice.toStringAsFixed(0);
-
-    _firstPurchasePrice = widget.initialPurchasePrice != null ? iPP : cP;
-    final targetPrice = widget.initialyProvidedTargetPrice ?? 0.0;
-    k = targetPrice / _firstPurchasePrice;
-    _initialBuyQty = ((widget.allocatedCash / _firstPurchasePrice) *
-            ((2 * k - 2) / (2 * k - 1)))
-        .floor();
-    defaultBuySellQty =
-        widget.setDefaultBuySellQty ?? (_initialBuyQty / 40).floor();
-    defaultBuySellQtyController.text = defaultBuySellQty.toString();
     _updateLadder(useDefaultBuySellQty: false);
   }
 
@@ -172,116 +134,6 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     super.dispose();
     _buySellProvider!.clearHistoricalData();
     _buySellProvider!.resetAllVariable();
-  }
-
-  int floorCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
-      {required int numOfStepsAbove,
-      required int buySellQty,
-      required double avgPurchasePrice}) {
-    int tempInitialBuyQty = numOfStepsAbove * buySellQty;
-    double tempStepSize =
-        ((double.tryParse(targetPriceEditingController.text) ??
-                    2 * _firstPurchasePrice) -
-                _firstPurchasePrice) /
-            numOfStepsAbove;
-    double tempInitialPurchaseCashGain =
-        tempInitialBuyQty * _firstPurchasePrice;
-    double tempCashLeft = widget.allocatedCash - tempInitialPurchaseCashGain;
-    double tempStocksToBeBoughtInFuture =
-        (_firstPurchasePrice / tempStepSize) * buySellQty;
-    double tempCashNeeded = tempStocksToBeBoughtInFuture * avgPurchasePrice;
-
-    if (tempCashNeeded > tempCashLeft) {
-      return numOfStepsAbove - 1;
-    } else {
-      return floorCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
-          avgPurchasePrice: avgPurchasePrice,
-          buySellQty: buySellQty,
-          numOfStepsAbove: numOfStepsAbove + 1);
-    }
-  }
-
-  void calculateAllocatedCashByFlooringBuySellQty(
-      {bool updateOriginalValues = false, bool useDefaultBuySellQty = true}) {
-    double k = (double.tryParse(targetPriceEditingController.text) ??
-            (2 * _firstPurchasePrice)) /
-        _firstPurchasePrice;
-
-    int tempInitialBuyQty = ((widget.allocatedCash / _firstPurchasePrice) *
-            (((2 * k) - 2) / ((2 * k) - 1)))
-        .round();
-
-    int buySellQty = (tempInitialBuyQty / 40).floor();
-    if (useDefaultBuySellQty) {
-      buySellQty = defaultBuySellQty;
-    }
-
-    double averagePurchasePrice = _firstPurchasePrice / 2;
-
-    int numberOfStepsAboveInitialBuyPrice =
-        floorCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
-            avgPurchasePrice: averagePurchasePrice,
-            buySellQty: buySellQty,
-            numOfStepsAbove: 40);
-    int initialBuyQty = numberOfStepsAboveInitialBuyPrice * buySellQty;
-    double stepSize = ((double.tryParse(targetPriceEditingController.text) ??
-                (2 * _firstPurchasePrice)) -
-            _firstPurchasePrice) /
-        numberOfStepsAboveInitialBuyPrice;
-
-    double numberOfStepsBelowInitialBuyPrice = _firstPurchasePrice / stepSize;
-    double stocksToBePurchasedInFuture =
-        numberOfStepsBelowInitialBuyPrice * buySellQty;
-    double cashNeeded = stocksToBePurchasedInFuture * averagePurchasePrice;
-    double adjustedCashAllocated =
-        cashNeeded + (_firstPurchasePrice * initialBuyQty);
-    allocatedCashByDecreasingBuySellQty = adjustedCashAllocated;
-
-    if (updateOriginalValues) {
-      targetPriceEditingController.text =
-          (stepSize * numberOfStepsAboveInitialBuyPrice + _firstPurchasePrice)
-              .toStringAsFixed(2);
-      _noOfStepsAboveInitialPurchasePrice = numberOfStepsAboveInitialBuyPrice;
-      _noOfStepsBelowPurchasePrice = numberOfStepsBelowInitialBuyPrice.floor();
-      _cashGainAfterInitialPurchase = cashNeeded;
-      _initialPurchaseCashGain = _firstPurchasePrice * initialBuyQty;
-      _maxPurchaseCashGain =
-          _initialPurchaseCashGain + _cashGainAfterInitialPurchase;
-      maxPurchaseCashGainEditingContoller.text =
-          _maxPurchaseCashGain.toStringAsFixed(2);
-
-      defaultBuySellQty = buySellQty;
-      defaultBuySellQtyController.text = buySellQty.toString();
-      _stepSize = stepSize;
-      _initialBuyQty = initialBuyQty;
-    }
-  }
-
-  int ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
-      {required int tempNumOfStepsAbove,
-      required int buySellQty,
-      required double avgPurchasePrice}) {
-    int tempInitialBuyQty = tempNumOfStepsAbove * buySellQty;
-    double tempInitialPurchaseCashGain =
-        tempInitialBuyQty * _firstPurchasePrice;
-    double cashLeft = widget.allocatedCash - tempInitialPurchaseCashGain;
-    double tempStepSize =
-        ((double.tryParse(targetPriceEditingController.text) ??
-                    2 * _firstPurchasePrice) -
-                _firstPurchasePrice) /
-            tempNumOfStepsAbove;
-
-    double stocksToBeBoughtInFuture =
-        (_firstPurchasePrice / tempStepSize) * buySellQty;
-    double cashNeeded = avgPurchasePrice * stocksToBeBoughtInFuture;
-    if (cashNeeded < cashLeft) {
-      return tempNumOfStepsAbove;
-    } else {
-      return ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
-          tempNumOfStepsAbove: tempNumOfStepsAbove - 1,
-          buySellQty: buySellQty,
-          avgPurchasePrice: avgPurchasePrice);
-    }
   }
 
   void getHistoricalData() async {
@@ -301,81 +153,6 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     }
   }
 
-  void calculateAllocatedCashByCeilingBuySellQty(
-      {bool updateOriginalValues = false, bool useDefaultBuySellQty = true}) {
-    int tempNumberOfStepsAbove = 40;
-    double k = (double.tryParse(targetPriceEditingController.text) ??
-            (2 * _firstPurchasePrice)) /
-        _firstPurchasePrice;
-
-    int tempInitialBuyQty = ((widget.allocatedCash / _firstPurchasePrice) *
-            (((2 * k) - 2) / ((2 * k) - 1)))
-        .round();
-
-    int buySellQty = (tempInitialBuyQty / 40).ceil();
-    if (useDefaultBuySellQty) {
-      buySellQty = defaultBuySellQty;
-    }
-
-    double averagePurchasePrice = _firstPurchasePrice / 2;
-
-    tempNumberOfStepsAbove = ceilCheckNumberOfStepsRequireToUtilizeMaxCashLeft(
-        tempNumOfStepsAbove: tempNumberOfStepsAbove,
-        buySellQty: buySellQty,
-        avgPurchasePrice: averagePurchasePrice);
-
-    int initialBuyQty = tempNumberOfStepsAbove * buySellQty;
-    double stepSize = ((double.tryParse(targetPriceEditingController.text) ??
-                (2 * _firstPurchasePrice)) -
-            _firstPurchasePrice) /
-        tempNumberOfStepsAbove;
-
-    double numberOfStepsBelowInitialBuyPrice = (_firstPurchasePrice / stepSize);
-    double stocksToBePurchasedInFuture =
-        numberOfStepsBelowInitialBuyPrice * buySellQty;
-    double cashNeeded = stocksToBePurchasedInFuture * averagePurchasePrice;
-    double adjustedCashAllocated =
-        cashNeeded + (_firstPurchasePrice * initialBuyQty);
-    allocatedCashByIncreasingBuySellQty = adjustedCashAllocated;
-
-    if (updateOriginalValues) {
-      targetPriceEditingController.text =
-          (stepSize * tempNumberOfStepsAbove + _firstPurchasePrice)
-              .toStringAsFixed(2);
-      _noOfStepsAboveInitialPurchasePrice = tempNumberOfStepsAbove;
-      _noOfStepsBelowPurchasePrice = numberOfStepsBelowInitialBuyPrice.floor();
-      _cashGainAfterInitialPurchase = cashNeeded;
-      _initialPurchaseCashGain = _firstPurchasePrice * initialBuyQty;
-      _maxPurchaseCashGain =
-          _initialPurchaseCashGain + _cashGainAfterInitialPurchase;
-      maxPurchaseCashGainEditingContoller.text =
-          _maxPurchaseCashGain.toStringAsFixed(2);
-
-      defaultBuySellQty = buySellQty;
-      defaultBuySellQtyController.text = buySellQty.toString();
-      _stepSize = stepSize;
-      _initialBuyQty = initialBuyQty;
-    }
-  }
-
-  void compareBothIncreaseDecreaseBuySellQtyStrategy(
-      {bool useDefaultBuySellQty = false}) {
-    calculateAllocatedCashByFlooringBuySellQty(
-        useDefaultBuySellQty: useDefaultBuySellQty);
-    calculateAllocatedCashByCeilingBuySellQty(
-        useDefaultBuySellQty: useDefaultBuySellQty);
-    if (allocatedCashByDecreasingBuySellQty >
-        allocatedCashByIncreasingBuySellQty) {
-      calculateAllocatedCashByFlooringBuySellQty(
-          updateOriginalValues: true,
-          useDefaultBuySellQty: useDefaultBuySellQty);
-    } else {
-      calculateAllocatedCashByCeilingBuySellQty(
-          updateOriginalValues: true,
-          useDefaultBuySellQty: useDefaultBuySellQty);
-    }
-  }
-
   void updateCpCellSrollFunction(VoidCallback fun) {
     _updateSrollToCpCellFunction = fun;
   }
@@ -387,49 +164,81 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
   }
 
   void ladderLinesValue() {
-    _ladderLinesValueAboveCP.add(_firstPurchasePrice.toDouble());
-    var tempSum = _firstPurchasePrice + _stepSize;
+    print("in side ladderLinesValue");
+    print(_noOfStepsAboveInitialPurchasePrice);
+    _ladderLinesValueAboveCP.add(_initialBuyPrice.toDouble());
+    var tempSum = _initialBuyPrice + _stepSize;
     _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
     for (var i = 1; i < _noOfStepsAboveInitialPurchasePrice; i++) {
-      print(1);
-      tempSum += _stepSize;
-      _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
+      print(i);
+
+      if(i == _noOfStepsAboveInitialPurchasePrice-1) {
+
+        print("below is step size");
+        print(_stepSize);
+
+        // tempSum = tempSum + _stepSize;
+        tempSum += _stepSize;
+        // tempSum = double.parse(tempSum.toStringAsFixed(2)) + double.parse(_stepSize.toStringAsFixed(2));
+        _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
+
+        // tempSum = double.parse(tempSum.toStringAsFixed(2)) + ((double.parse(widget.numberOfStepsAbove.toStringAsFixed(0)) - double.parse(_noOfStepsAboveInitialPurchasePrice.toStringAsFixed(2))) * double.parse(_stepSize.toStringAsFixed(2)));
+        tempSum = tempSum + ((widget.numberOfStepsAbove - _noOfStepsAboveInitialPurchasePrice) * _stepSize);
+
+        // _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
+        _ladderLinesValueAboveCP.insert(0, _targetPrice.toDouble());
+
+      } else {
+
+        // tempSum = tempSum + _stepSize;
+        tempSum += _stepSize;
+        // tempSum = double.parse(tempSum.toStringAsFixed(2)) + double.parse(_stepSize.toStringAsFixed(2));
+        _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
+      }
+
     }
-    // if (tempSum1 > 0) {
-    //     if (tempSum1 >= minimumPrice) {
-    //       _ladderLinesValueBelowCP.add(tempSum1.toDouble());
-    //     }
-    //   }
-    var tempSum1 = _firstPurchasePrice - _stepSize;
+    var tempSum1 = _initialBuyPrice - _stepSize;
     _ladderLinesValueBelowCP.add(tempSum1.toDouble());
     for (var i = 1; i < _noOfStepsBelowPurchasePrice; i++) {
       tempSum1 -= _stepSize;
       if (tempSum1 > 0) {
-        if (tempSum1 >= minimumPrice) {
+        if (tempSum1 >= _minimumPrice) {
           _ladderLinesValueBelowCP.add(tempSum1.toDouble());
         }
       }
     }
     _stocksHeldAboveCP.add(_initialBuyQty.toInt());
-    var tempSum2 = _initialBuyQty.toInt() - defaultBuySellQty;
+    var tempSum2 = _initialBuyQty.toInt() - _defaultBuySellQty;
 
     _stocksHeldAboveCP.insert(0, tempSum2);
     for (var i = 1; i < _noOfStepsAboveInitialPurchasePrice; i++) {
-      tempSum2 -= defaultBuySellQty;
-      _stocksHeldAboveCP.insert(0, tempSum2);
+
+      if(i == _noOfStepsAboveInitialPurchasePrice-1) {
+
+        tempSum2 -= _defaultBuySellQty;
+        _stocksHeldAboveCP.insert(0, tempSum2);
+
+        tempSum2 = tempSum2 - (widget.initialBuyQty + tempSum2);
+        _stocksHeldAboveCP.insert(0, tempSum2);
+
+      } else {
+        tempSum2 -= _defaultBuySellQty;
+        _stocksHeldAboveCP.insert(0, tempSum2);
+      }
+
     }
-    var tempSum3 = _initialBuyQty.toInt() + defaultBuySellQty;
+    var tempSum3 = _initialBuyQty.toInt() + _defaultBuySellQty;
     _stocksHeldBelowCP.add(tempSum3);
     for (var i = 1; i < _noOfStepsBelowPurchasePrice; i++) {
-      tempSum3 += defaultBuySellQty;
+      tempSum3 += _defaultBuySellQty;
       _stocksHeldBelowCP.add(tempSum3);
     }
 
     for (var i = 0; i < _ladderLinesValueAboveCP.length; i++) {
-      _stoocksBoughtSoldQtyAboveCp.add(defaultBuySellQty.toString());
+      _stoocksBoughtSoldQtyAboveCp.add(_defaultBuySellQty.toString());
     }
     for (var i = 0; i < _ladderLinesValueBelowCP.length; i++) {
-      _stoocksBoughtSoldQtyBelowCp.add(defaultBuySellQty.toString());
+      _stoocksBoughtSoldQtyBelowCp.add(_defaultBuySellQty.toString());
     }
     if (_stocksHeldAboveCP.first < 0) {
       final tempSb = _stocksHeldAboveCP[1].toString();
@@ -442,60 +251,15 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       _stoocksBoughtSoldQtyAboveCp.first = _stocksHeldAboveCP[1].toString();
     }
     final lastLLV = _ladderLinesValueBelowCP.last;
-    final result = lastLLV - minimumPrice;
+    final result = lastLLV - _minimumPrice;
     final halfStepSize = _stepSize / 2;
     if (result >= halfStepSize) {
       final tempLastShbcp = _stocksHeldBelowCP.last;
-      _stocksHeldBelowCP.add(tempLastShbcp + defaultBuySellQty);
-      _stoocksBoughtSoldQtyBelowCp.add(defaultBuySellQty.toString());
-      _ladderLinesValueBelowCP.add(minimumPrice);
+      _stocksHeldBelowCP.add(tempLastShbcp + _defaultBuySellQty);
+      _stoocksBoughtSoldQtyBelowCp.add(_defaultBuySellQty.toString());
+      _ladderLinesValueBelowCP.add(_minimumPrice);
     }
   }
-
-  void calculate([bool updateLadder = false]) {
-    final targetPrice =
-        double.tryParse(targetPriceEditingController.text) ?? 0.0;
-    k = targetPrice / _firstPurchasePrice;
-    _initialBuyQty = ((widget.allocatedCash / _firstPurchasePrice) *
-            ((2 * k - 2) / (2 * k - 1)))
-        .floor();
-    if (!updateLadder) {
-      defaultBuySellQty = (_initialBuyQty / 40).floor();
-    }
-
-    _noOfStepsAboveInitialPurchasePrice =
-        (_initialBuyQty / defaultBuySellQty).floor();
-    defaultBuySellQty =
-        (_initialBuyQty / _noOfStepsAboveInitialPurchasePrice).floor();
-    _stepSize = (targetPrice - _firstPurchasePrice) /
-        _noOfStepsAboveInitialPurchasePrice;
-    _noOfStepsBelowPurchasePrice =
-        ((_firstPurchasePrice - minimumPrice) / _stepSize).floor();
-    _avgPrice = (_firstPurchasePrice + minimumPrice) / 2;
-    _noOfStocksBoughtAfterFirstPurchase =
-        _noOfStepsBelowPurchasePrice * defaultBuySellQty;
-    _cashGainAfterInitialPurchase =
-        _noOfStocksBoughtAfterFirstPurchase * _avgPrice;
-    _initialPurchaseCashGain = _firstPurchasePrice * _initialBuyQty;
-    _maxPurchaseCashGain =
-        _initialPurchaseCashGain + _cashGainAfterInitialPurchase;
-    maxPurchaseCashGainEditingContoller.text =
-        _maxPurchaseCashGain.toStringAsFixed(2);
-  }
-
-  // void adjustQuantity() {
-  //   final adjustInitialBuyQuantity =
-  //       _initialBuyQty * widget.allocatedCash / _maxPurchaseCashGain;
-  //   final adjustBuySellQuantity =
-  //       defaultBuySellQty * widget.allocatedCash / _maxPurchaseCashGain;
-  //   iBQTEditingContoller.text = adjustInitialBuyQuantity.floor().toString();
-  //   _initialBuyQty = adjustInitialBuyQuantity.floor();
-  //   defaultBuySellQty = adjustBuySellQuantity.floor();
-  //   if (defaultBuySellQty < 5) {
-  //     defaultBuySellQty = 5;
-  //   }
-  //   calculate();
-  // }
 
   void _updateLadder({bool useDefaultBuySellQty = true}) {
     _ladderLinesValueAboveCP.clear();
@@ -504,13 +268,6 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     _stoocksBoughtSoldQtyBelowCp.clear();
     _stocksHeldAboveCP.clear();
     _stocksHeldBelowCP.clear();
-    compareBothIncreaseDecreaseBuySellQtyStrategy(
-        useDefaultBuySellQty: useDefaultBuySellQty);
-    // if (optimizeSTM) {
-    //   optimizeSTM = false;
-    // } else {
-    //   calculate(updateLadder);
-    // }
     ladderLinesValue();
     graphicalModeEnable = false;
     if (_updateSrollToCpCellFunction != null) {
@@ -529,7 +286,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           ToggleLadderActivationStatusRequest(
               ladId: widget.ladderId,
               ladStatus: "INACTIVE",
-              ladReinvestProfit: false),
+              ladReinvestExtraCash: false),
         );
       }
       String? res =
@@ -544,70 +301,116 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     }
   }
 
-  Future<void> updateLadderRequest() async {
-    tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
-    try {
-      UpdateLadderResponse? res = await LadderRestApiService().updateLadder(
-        UpdateLadderRequest(
-          ladDefaultBuySellQuantity: defaultBuySellQty,
-          ladInitialBuyQuantity: _initialBuyQty,
-          initialPurchasePrice: _firstPurchasePrice.toStringAsFixed(2),
-          ladMinimumPrice: minimumPrice.toStringAsFixed(2),
-          ladTargetPrice: targetPriceEditingController.text,
-          ladStockName: widget.stockName,
-          ladAvailableCash: widget.allocatedCash.toStringAsFixed(2),
-          ladMaxPurchaseCashGain: _maxPurchaseCashGain.toStringAsFixed(2),
-          ladStocksBoughtAfterInitalPurchase: defaultBuySellQty,
-          ladCashNeeded: _cashGainAfterInitialPurchase.toStringAsFixed(2),
-          ladCashGainForNewStock:
-              _cashGainAfterInitialPurchase.toStringAsFixed(2),
-          ladCashGainForAllStock: _maxPurchaseCashGain.toStringAsFixed(2),
-          ladStepSize: _stepSize.toStringAsFixed(2),
-          ladId: widget.ladderId,
-          ladLadderName: widget.ladderName,
-          ladStatus: "",
-          ladMarketOrder: marketOrder,
-        ),
-      );
-
-      Navigator.of(context).pop();
-      Fluttertoast.showToast(msg: res!.msg!);
-      widget.updateLadderList!();
-    } on HttpApiException catch (err) {
-      print(err);
-    }
-  }
-
   Future<void> createLadderRequest() async {
     try {
       CreateLadderResponse? res = await LadderRestApiService().createLadder(
         CreateLadderRequest(
           ladTickerId: widget.tickerId,
-          ladDefaultBuySellQuantity: widget.setDefaultBuySellQty,
-          ladInitialBuyQuantity: widget.initialBuyQty,
-
-          ladInitialBuyPrice:
-              double.tryParse(widget.initialPurchasePrice ?? "0.0"),
+          ladDefaultBuySellQuantity: _defaultBuySellQty,
+          ladInitialBuyQuantity: _initialBuyQty,
+          ladInitialBuyPrice: double.tryParse(widget.initialPurchasePrice),
           ladMinimumPrice: 0,
-          ladTargetPrice: double.tryParse(
-              (targetPriceEditingController.text).replaceAll(",", "")),
-
-          ladCashAllocated: (widget.allocatedCash),
-          ladCashNeeded: (widget.cashNeeded ?? 0.0),
-          // need to find the cash left using the values from the funds page
-
-          // figuring out from where ladder/ stock sym id will be fetched
-
+          ladTargetPrice: _targetPrice,
+          ladCashAllocated: widget.allocatedCash,
+          ladCashNeeded: widget.cashNeeded,
           ladNumOfStepsAbove: widget.numberOfStepsAbove,
           ladNumOfStepsBelow: widget.numberOfStepsBelow,
+          ladStepSize: _stepSize,
+          targetPriceMultiplier: widget.ladTargetPriceMultiplier,
+          continueTradingAfterHittingTargetPrice:
+              _continueTradingAfterHittingTargetPrice,
         ),
       );
       Navigator.of(context).pop("ladderCreated");
 
       Fluttertoast.showToast(msg: res!.message!);
     } on HttpApiException catch (err) {
-      print(err);
+      print("error in the createLadder function $err");
     }
+  }
+
+  Widget continueTradingAfterTargetDialog(String msg) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                20,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () async {
+                        _continueTradingAfterHittingTargetPrice = true;
+                        Navigator.of(context).pop();
+                        showDialog(
+                          context: context,
+                          builder: (context) {
+                            return saveLadderAlertDialog("Save the ladder?");
+                          },
+                        );
+                      },
+                      child: const Text(
+                        "Yes",
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        _continueTradingAfterHittingTargetPrice = false;
+                        Navigator.of(context).pop();
+                        showDialog(
+                          context: context,
+                          builder: (context) {
+                            return saveLadderAlertDialog("Save the ladder?");
+                          },
+                        );
+                      },
+                      child: const Text(
+                        "No",
+                        style: TextStyle(
+                          color: Colors.red,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget saveLadderAlertDialog(String msg) {
@@ -651,11 +454,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                     TextButton(
                       onPressed: () async {
                         Navigator.of(context).pop();
-                        if (!widget.newLadder!) {
-                          updateLadderRequest();
-                        } else {
-                          createLadderRequest();
-                        }
+                        createLadderRequest();
                       },
                       child: const Text(
                         "Save",
@@ -721,7 +520,6 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             readOnly: readOnly ?? false,
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
-              // NumericalRangeFormatter(max: maxVal, min: minVal),
             ],
             decoration: InputDecoration(
               hintText: hint,
@@ -747,158 +545,6 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               ),
               border: InputBorder.none,
             ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget generatedRowWithTextFeildaAndButton(String title,
-      [String? hint, String? initialValue]) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          title,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-            fontSize: 16,
-          ),
-        ),
-        Row(
-          children: [
-            SizedBox(
-              height: 30,
-              width: 80,
-              child: TextFormField(
-                onFieldSubmitted: (value) {
-                  setState(() {
-                    _currentStepSize.currentStepSize = double.parse(value);
-                    _isVisible = false;
-                  });
-                  Future.delayed(const Duration(milliseconds: 300)).then((_) {
-                    setState(() {
-                      _isVisible = true;
-                    });
-                  });
-                },
-                style: const TextStyle(
-                  color: Colors.white,
-                ),
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  hintText: hint,
-                  errorStyle: const TextStyle(
-                    color: Colors.white,
-                  ),
-                  enabledBorder: const OutlineInputBorder(
-                    borderSide: BorderSide(
-                      width: 0.7,
-                      color: Colors.white,
-                    ),
-                  ),
-                  focusedBorder: const OutlineInputBorder(
-                    borderSide: BorderSide(
-                      width: 1,
-                      color: Colors.white,
-                    ),
-                  ),
-                  hintStyle: const TextStyle(color: Colors.white),
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 0,
-                  ),
-                  border: InputBorder.none,
-                ),
-              ),
-            ),
-          ],
-        )
-      ],
-    );
-  }
-
-  Widget generatedRowWithPlusMinusContainer(String title,
-      [String? hint, String? initialValue]) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Expanded(
-          child: Text(
-            title,
-            // textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
-          ),
-        ),
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(3),
-            border: Border.all(color: Colors.white),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                constraints: BoxConstraints(maxWidth: 100),
-                child: TextFormField(
-                  controller: defaultBuySellQtyController,
-                  keyboardType: TextInputType.number,
-                  textAlign: TextAlign.center,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                  ],
-                  onFieldSubmitted: (value) {
-                    if (value.isEmpty) {
-                      defaultBuySellQty = 1;
-                      defaultBuySellQtyController.text = "1";
-                    } else if (int.tryParse(value)! > _initialBuyQty) {
-                      defaultBuySellQty = _initialBuyQty;
-                      defaultBuySellQtyController.text =
-                          _initialBuyQty.toString();
-                    } else if (int.tryParse(value)! < 1) {
-                      defaultBuySellQty = 1;
-                      defaultBuySellQtyController.text = "1";
-                    } else {
-                      defaultBuySellQty = int.parse(value);
-                    }
-                    defaultBuySellQtyErrorText = null;
-                    _updateState();
-                  },
-                  onChanged: (value) {
-                    if (value.isEmpty) {
-                      defaultBuySellQtyErrorText =
-                          "* Default Buy/Sell quantity should greater than or equal to 1";
-                    } else if (int.tryParse(value)! > _initialBuyQty) {
-                      defaultBuySellQtyErrorText =
-                          "* Default Buy/Sell quantity can't be greater than Initial buy quantity";
-                    } else if (int.tryParse(value)! < 1) {
-                      defaultBuySellQtyErrorText =
-                          "* Default Buy/Sell quantity should greater than or equal to 1";
-                    } else {
-                      defaultBuySellQtyErrorText = null;
-                      defaultBuySellQty = int.parse(value);
-                    }
-                    _updateState();
-                  },
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                    fontSize: 16,
-                  ),
-                  decoration: InputDecoration(
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 5, vertical: 5),
-                      focusedBorder: InputBorder.none,
-                      isDense: true),
-                ),
-              ),
-            ],
           ),
         ),
       ],
@@ -934,31 +580,19 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     );
   }
 
-  Widget generateRowWithText(
-      [String? title1, String? title2, String? val1, String? val2]) {
+  Widget generateRowWithText([String? title1, String? val1]) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Expanded(
-          flex: 2,
           child: Text(
-            "$title1/$title2",
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            "$title1",
           ),
         ),
         Flexible(
-          flex: 1,
+          // flex: 2,
           child: Text(
-            "${numToComma(double.tryParse(val1 ?? "0.0"))}/${numToComma(double.tryParse(val2 ?? "0.0"))}",
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            "${amountToInrFormat(context, double.tryParse(val1 ?? "0.0"))}",
           ),
         ),
       ],
@@ -967,7 +601,6 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
 
   Widget checkBox(bool values, void Function(bool?)? onChanges) {
     return Align(
-      // alignment: Alignment.topCenter,
       child: SizedBox(
         width: 20,
         height: 20,
@@ -1062,10 +695,17 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             ),
           ),
           onPressed: () {
+            // showDialog(
+            //   context: context,
+            //   builder: (context) {
+            //     return saveLadderAlertDialog("Save the ladder?");
+            //   },
+            // );
             showDialog(
               context: context,
               builder: (context) {
-                return saveLadderAlertDialog("Save the ladder?");
+                return continueTradingAfterTargetDialog(
+                    "Do you want continue trading after ladder hit the target price");
               },
             );
           },
@@ -1170,33 +810,43 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
   }
 
   Widget ladderTitleWidget() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
+    return Column(
       children: [
-        IconButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            icon: Icon(
-              Icons.arrow_back,
-              color: Colors.white,
-            )),
-        Text(
-          "Simulation / Review Ladder",
-          style: TextStyle(
-            color: Colors.white,
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            IconButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                icon: Icon(
+                  Icons.arrow_back,
+                  color: Colors.white,
+                )),
+            Text(
+              "Simulation / Review Ladder",
+              style: TextStyle(
+                color: Colors.white,
+              ),
+            ),
+          ],
         ),
+        stockNameTitle(),
+        stockPriceGraphicalViewToggleBtn(),
+        historicalDataAvailabilityWarning(),
+        SizedBox(height: 10),
+        if (!graphicalModeEnable)
+          rowElements("Stocks\nHeld", "Stocks\nBought/Sold", "Stock\nPrice"),
       ],
     );
   }
 
   Widget stockNameTitle() {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
+        SizedBox(width: 20),
         Text(
-          widget.stockName!,
+          widget.stockName,
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontWeight: FontWeight.bold,
@@ -1213,12 +863,17 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Flexible(
-          child: Text(
-            "Price: ${numToComma(double.tryParse(widget.currentStockPrice))}",
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 15,
+          child: Container(
+            alignment: Alignment.centerLeft,
+            margin: EdgeInsets.only(left: 22),
+            height: 40,
+            child: Text(
+              "Price: ${numToComma(double.tryParse(widget.currentStockPrice))}",
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 15,
+              ),
             ),
           ),
         ),
@@ -1229,41 +884,50 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                 width: 15,
               )
             : !_symbolDataAvailable
-                ? SizedBox()
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Text(
-                        graphicalModeEnable ? "Tabular View" : "Graphical View",
-                        textAlign: TextAlign.end,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w400,
-                          fontSize: 14,
-                        ),
-                      ),
-                      Switch(
-                        inactiveTrackColor: Colors.grey,
-                        inactiveThumbColor: Colors.white,
-                        activeColor: const Color(0xFF0099CC),
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        value: graphicalModeEnable,
-                        onChanged: (value) {
-                          if (_ladderLinesValueAboveCP.isNotEmpty ||
-                              _ladderLinesValueBelowCP.isNotEmpty) {
-                            setState(() {
-                              graphicalModeEnable = value;
-                              Future.delayed(const Duration(milliseconds: 100))
-                                  .then((value) => setState(() {}));
-                            });
-                          } else {
-                            Fluttertoast.showToast(
-                                msg: "Please update ladder!");
-                          }
-                        },
-                      ),
-                    ],
+                ? SizedBox(
+                    height: 40,
                   )
+                : Container(
+                    margin: EdgeInsets.only(right: 20),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Text(
+                          graphicalModeEnable
+                              ? "Tabular View"
+                              : "Graphical View",
+                          textAlign: TextAlign.end,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
+                          ),
+                        ),
+                        Switch(
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
+                          materialTapTargetSize:
+                              MaterialTapTargetSize.shrinkWrap,
+                          value: graphicalModeEnable,
+                          onChanged: (value) {
+                            if (_ladderLinesValueAboveCP.isNotEmpty ||
+                                _ladderLinesValueBelowCP.isNotEmpty) {
+                              setState(() {
+                                graphicalModeEnable = value;
+                                Future.delayed(
+                                        const Duration(milliseconds: 100))
+                                    .then((value) => setState(() {}));
+                              });
+                            } else {
+                              Fluttertoast.showToast(
+                                  msg: "Please update ladder!");
+                            }
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
       ],
     );
   }
@@ -1279,11 +943,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           child: LineChartSample4(
             ladderLineValuesAboveCp: _ladderLinesValueAboveCP,
             ladderLineValuesBelowCp: _ladderLinesValueBelowCP,
-            stockName: widget.stockName!,
-            firstPurchasePrice: _firstPurchasePrice,
+            stockName: widget.stockName,
+            firstPurchasePrice: _initialBuyPrice,
             currentStockPrice: double.tryParse(widget.currentStockPrice) ?? 0.0,
             stepSize: _stepSize,
-            defaultBuySellQty: defaultBuySellQty,
+            defaultBuySellQty: _defaultBuySellQty,
             initialBuyQty: _initialBuyQty,
           ),
         ),
@@ -1296,15 +960,11 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       visible: _isVisible,
       child: StockLadder1(
         updateScrollToCpCellFunction: updateCpCellSrollFunction,
-        currentStepSize: _currentStepSize.currentStepSize,
-        currentStockPrice: double.tryParse(widget.currentStockPrice) ?? 0.0,
-        noOfSteps: noOfSharesBoughtAndSoldAtEveryStep,
-        targetPrice: double.tryParse(
-                (targetPriceEditingController.text).replaceAll(",", "")) ??
-            0.0,
+        stepSize: _stepSize,
+        currentStockPrice: _initialBuyPrice,
+        targetPrice: _targetPrice,
         initialBuyQty: _initialBuyQty,
-        buySellQty: defaultBuySellQty,
-        firstPurchasePrice: _firstPurchasePrice,
+        firstPurchasePrice: _initialBuyPrice,
         ladderLinesValueAboveCP: _ladderLinesValueAboveCP,
         ladderLinesValueBelowCP: _ladderLinesValueBelowCP,
         noOfStepsAbovePurchasePrice: _noOfStepsAboveInitialPurchasePrice,
@@ -1313,155 +973,97 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         stocksHeldBelowCP: _stocksHeldBelowCP,
         stoocksBoughtSoldQtyBelowCp: _stoocksBoughtSoldQtyBelowCp,
         stoocksBoughtSoldQtyAboveCp: _stoocksBoughtSoldQtyAboveCp,
-        defaultBuySellQty: defaultBuySellQty,
-        initialBuySellQty: _initialBuyQty,
+        defaultBuySellQty: _defaultBuySellQty,
       ),
     );
   }
 
-  List<Widget> targetPriceWidget() {
-    return [
-      generatedRowWithTextFeild(
-          title: "Target Price",
-          hint: "0",
-          onSubmit: (p0) {
-            if (p0.isEmpty) {
-              targetPriceEditingController.text = widget.currentStockPrice;
-            } else if (double.parse(p0) >
-                double.parse(widget.currentStockPrice) * 50) {
-              targetPriceEditingController.text =
-                  (double.tryParse(widget.currentStockPrice)! * 50).toString();
-              targetPriceErrorText = null;
-            } else if (double.parse(p0) <
-                double.parse(widget.currentStockPrice)) {
-              targetPriceEditingController.text = widget.currentStockPrice;
-              targetPriceErrorText = null;
-            }
-            _updateState();
-          },
-          tEC: targetPriceEditingController,
-          onChange: (p0) {
-            if (p0.isEmpty) {
-              targetPriceErrorText = "Please enter valid Target price";
-            } else if (double.parse(p0) >
-                double.parse(widget.currentStockPrice) * 50) {
-              targetPriceErrorText =
-                  "* The target price should be no more than 50 times the current stock price.";
-            } else if (double.parse(p0) <
-                double.parse(widget.currentStockPrice)) {
-              targetPriceErrorText =
-                  "* The target price should be greater than the current stock price.";
-            } else {
-              targetPriceErrorText = null;
-              calculate(true);
-            }
-            _updateState();
-          },
-          minVal: double.parse(widget.currentStockPrice),
-          maxVal: double.parse(widget.currentStockPrice) * 50),
-      const SizedBox(
-        height: 5,
-      ),
-      if (targetPriceErrorText != null)
-        Container(
-          margin: EdgeInsets.symmetric(horizontal: 10),
-          child: Text(
-            targetPriceErrorText!,
-            style: TextStyle(color: Colors.yellow),
-          ),
-        ),
-    ];
+  Widget targetPriceWidget() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text("Target Price"),
+        Text("${amountToInrFormat(context, _targetPrice)}"),
+      ],
+    );
   }
 
   Widget initialPurchasePriceWidget() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text("Initial purchase price",
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            )),
+        const Text(
+          "Initial purchase price",
+          textAlign: TextAlign.center,
+        ),
         Text(
-            "${numToComma(double.tryParse(initialPurchasePriceController.text))}",
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            )),
+          "${amountToInrFormat(context, _initialBuyPrice)}",
+          textAlign: TextAlign.center,
+        ),
       ],
     );
-    // return [
-
-    //   generatedRowWithTextFeild(
-    //       title: "Initial purchase price",
-    //       hint: "0",
-    //       onSubmit: (p0) {
-    //         if (double.parse(p0) > double.parse(widget.currentStockPrice)) {
-    //           initialPurchasePriceController.text = widget.currentStockPrice;
-    //           initPurchPriceErrorText = null;
-    //           _firstPurchasePrice = double.tryParse(widget.currentStockPrice)!;
-    //           calculate(true);
-    //         }
-    //         setState(() {});
-    //       },
-    //       tEC: initialPurchasePriceController,
-    //       onChange: (p0) {
-    //         if (p0.isEmpty) {
-    //           initPurchPriceErrorText = "Please enter valid value";
-    //         } else if (double.parse(p0) >
-    //             double.parse(widget.currentStockPrice)) {
-    //           initPurchPriceErrorText =
-    //               "* Initial purchase price should be less than current price.";
-    //         } else {
-    //           initPurchPriceErrorText = null;
-    //           _firstPurchasePrice = double.tryParse(p0) ?? _firstPurchasePrice;
-    //           calculate(true);
-    //         }
-    //         _updateState();
-    //       },
-    //       maxVal: double.parse(widget.currentStockPrice),
-    //       readOnly: marketOrder),
-    //   if (initPurchPriceErrorText != null)
-    //     Container(
-    //       margin: EdgeInsets.symmetric(horizontal: 10),
-    //       child: Text(
-    //         initPurchPriceErrorText!,
-    //         style: TextStyle(color: Colors.yellow),
-    //       ),
-    //     )
-    // ];
   }
 
-  Widget marketOrderCheckBox() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          "Market order",
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-            fontSize: 16,
+  Widget rowElements(String text1, String text2, String text3,
+      {bool currentPriceCell = false, Key? key, bool formatToComma = false}) {
+    return IntrinsicHeight(
+      key: key,
+      child: Row(children: [
+        SizedBox(
+          width: 23,
+        ),
+        Flexible(
+          child: Container(
+            height: double.infinity,
+            width: double.infinity,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: Colors.transparent,
+              border: Border.all(color: Colors.white, width: 0.5),
+            ),
+            child: Text(
+              text1,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.greenAccent, fontSize: 15),
+            ),
+          ),
+        ),
+        Flexible(
+          child: Container(
+            height: double.infinity,
+            width: double.infinity,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: Colors.transparent,
+              border: Border.all(color: Colors.white, width: 0.5),
+            ),
+            child: Text(
+              text2,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.greenAccent, fontSize: 15),
+            ),
+          ),
+        ),
+        Flexible(
+          child: Container(
+            height: double.infinity,
+            width: double.infinity,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: Colors.transparent,
+              border: Border.all(color: Colors.white, width: 0.5),
+            ),
+            child: Text(
+              text3,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.greenAccent, fontSize: 15),
+            ),
           ),
         ),
         SizedBox(
-            height: 30,
-            width: 80,
-            child: checkBox(marketOrder!, (p0) {
-              marketOrder = !marketOrder!;
-              _firstPurchasePrice =
-                  double.tryParse(widget.currentStockPrice) ?? 0.0;
-              initialPurchasePriceController.text =
-                  _firstPurchasePrice.toString();
-              initPurchPriceErrorText = null;
-              _updateState();
-            })),
-      ],
+          width: 33,
+        ),
+      ]),
     );
   }
 
@@ -1469,91 +1071,81 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text("Initial Buy Qty",
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            )),
-        Text("${intToUnits(_initialBuyQty)}",
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            )),
+        const Text(
+          "Initial Buy Qty",
+          textAlign: TextAlign.center,
+        ),
+        Text(
+          "${intToUnits(_initialBuyQty)}",
+          textAlign: TextAlign.center,
+        ),
       ],
     );
   }
 
-  List<Widget> defaultBuySellQtyWidget() {
-    return [
-      Row(
-        children: [
-          Expanded(
-            child: generatedRowWithPlusMinusContainer("Default Buy/Sell Qty"),
-          ),
-        ],
-      ),
-      const SizedBox(
-        height: 5,
-      ),
-      if (defaultBuySellQtyErrorText != null)
-        Container(
-          margin: EdgeInsets.symmetric(horizontal: 10),
-          child: Text(
-            defaultBuySellQtyErrorText!,
-            style: TextStyle(color: Colors.yellow),
-          ),
-        )
-    ];
+  Widget defaultBuySellQtyWidget() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text("Order Size"),
+        Text(intToUnits(_defaultBuySellQty)),
+      ],
+    );
   }
 
   Widget minimumPriceWidget() {
-    return generatedRowWithTextFeild(
-        title: "Minimum Price",
-        hint: "0",
-        onSubmit: (p0) {
-          final minPrice =
-              double.tryParse(minimumPriceEditingContoller.text) ?? 0.0;
-          minimumPrice = minPrice;
-          _updateState();
-        },
-        tEC: minimumPriceEditingContoller,
-        onChange: (p0) {
-          if (p0.isEmpty) {
-            minimumPriceEditingContoller.text = "0";
-          } else if (double.tryParse(p0)! > _firstPurchasePrice) {
-            minimumPriceErrorText =
-                "* Minimum price should be less than Initial purchase price";
-          } else {
-            minimumPriceErrorText = null;
-            minimumPrice = double.tryParse(p0) ?? 0.0;
-          }
-          _updateState();
-        },
-        maxVal: double.parse(widget.initialPurchasePrice!));
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text("Minimum Price"),
+        Text(amountToInrFormat(context, _minimumPrice) ?? "0")
+      ],
+    );
   }
 
   Widget stepSizeWidget() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text("Step size",
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            )),
-        Text("${double.tryParse(_stepSize.toStringAsFixed(2))}",
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            )),
+        const Text(
+          "Step size",
+          textAlign: TextAlign.center,
+        ),
+        Text(
+          "${amountToInrFormat(context, _stepSize)}",
+          textAlign: TextAlign.center,
+        ),
+      ],
+    );
+  }
+
+  Widget simulationDurationWidget(BuySellProvider stateProvider) {
+    return Row(
+      children: [
+        const Expanded(
+          flex: 2,
+          child: Text(
+            "Simulation duration",
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
+          ),
+        ),
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              "${stateProvider.simulationDuration}",
+              // style: const TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -1562,21 +1154,27 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     return Row(
       children: [
         const Expanded(
+          flex: 2,
           child: Text(
-            "Shares bought/sold per trade",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            "Order size",
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
-        Text(
-          "${stateProvider.sharesBoughtSoldPerTrade}",
-          style: const TextStyle(
-            color: Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              "${stateProvider.sharesBoughtSoldPerTrade}",
+              // style: const TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
+            ),
           ),
         ),
       ],
@@ -1587,21 +1185,27 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     return Row(
       children: [
         const Expanded(
+          flex: 2,
           child: Text(
-            "Trades(Buys/Sells)",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            "Orders(Buys/Sells)",
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
-        Text(
-          "${stateProvider.buyInSimulation} / ${stateProvider.sellInSimulation}",
-          style: const TextStyle(
-            color: Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              "${stateProvider.buyInSimulation} / ${stateProvider.sellInSimulation}",
+              // style: const TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
+            ),
           ),
         ),
       ],
@@ -1617,19 +1221,24 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         Expanded(
           child: Text(
             numberOfBuyTradesHigherThanSell ? "Stocks bought" : "Stocks sold",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
-        Text(
-          "${intToUnits(numberOfBuyTradesHigherThanSell ? stateProvider.netShareQty : (-stateProvider.netShareQty))}",
-          style: const TextStyle(
-            color: Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              "${intToUnits(stateProvider.netShareQty)}",
+              // style: const TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
+            ),
           ),
         ),
       ],
@@ -1642,23 +1251,26 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         const Expanded(
           child: Text(
             "Trades cash gain",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
-        Text(
-          stateProvider.simulationTradesCashGain.toStringAsFixed(2),
-          style: TextStyle(
-            color:
-                Provider.of<BuySellProvider>(context).simulationTradesCashGain <
-                        0
-                    ? Colors.redAccent
-                    : Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              amountToInrFormat(
+                      context, stateProvider.simulationTradesCashGain) ??
+                  "N/A",
+              // style: TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
+            ),
           ),
         ),
       ],
@@ -1675,23 +1287,30 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             numberOfBuyTradesHigherThanSell
                 ? "Average buy price"
                 : "Average sell price",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
-        Text(
-          (-stateProvider.simulationTradesCashGain / stateProvider.netShareQty)
-              .toStringAsFixed(2),
-          style: TextStyle(
-            color:
-                (stateProvider.simulationTradesCashGain / defaultBuySellQty) < 0
-                    ? Colors.redAccent
-                    : Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              stateProvider.netShareQty != 0
+                  ? amountToInrFormat(
+                          context,
+                          -stateProvider.simulationTradesCashGain /
+                              stateProvider.netShareQty) ??
+                      "N/A"
+                  : "0",
+              // style: TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
+            ),
           ),
         ),
       ],
@@ -1703,23 +1322,26 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       children: [
         Expanded(
           child: Text(
-            "Ext. cash (per tr.)",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            "Ext. cash (per order)",
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
-        Text(
-          "${stateProvider.extraCashInSimulation.toStringAsFixed(2)} (${((stateProvider.extraCashInSimulation) / (stateProvider.buyInSimulation + stateProvider.sellInSimulation)).toStringAsFixed(2)})",
-          style: TextStyle(
-            color:
-                (stateProvider.simulationTradesCashGain / defaultBuySellQty) < 0
-                    ? Colors.redAccent
-                    : Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+        Expanded(
+          flex: 2,
+          child: Container(
+            alignment: Alignment.centerRight,
+            child: Text(
+              "${amountToInrFormat(context, stateProvider.extraCashInSimulation)} (${amountToInrFormat(context, (_defaultBuySellQty * _stepSize) / 2)})",
+              // style: TextStyle(
+              //   color: Color(0xFF0099CC),
+              //   fontWeight: FontWeight.bold,
+              //   fontSize: 18,
+              // ),
+            ),
           ),
         ),
       ],
@@ -1732,61 +1354,57 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         const Expanded(
           child: Text(
             "Cost/Stock for all stock",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            ),
+            // style: TextStyle(
+            //   fontWeight: FontWeight.bold,
+            //   color: Colors.white,
+            //   fontSize: 16,
+            // ),
           ),
         ),
         Text(
-          (((_initialBuyQty * stateProvider.firstBuyingTrade) +
-                      stateProvider.simulationTradesCashGain) /
-                  (_initialBuyQty + defaultBuySellQty))
-              .toStringAsFixed(2),
+          amountToInrFormat(
+                  context,
+                  ((_initialBuyQty * stateProvider.firstBuyingTrade) +
+                          stateProvider.simulationTradesCashGain) /
+                      (_initialBuyQty + _defaultBuySellQty)) ??
+              "N/A",
           style: TextStyle(
             color: (((_initialBuyQty * stateProvider.firstBuyingTrade) +
                                 stateProvider.simulationTradesCashGain) /
                             _initialBuyQty +
-                        defaultBuySellQty) <
+                        _defaultBuySellQty) <
                     0
                 ? Colors.redAccent
-                : Color(0xFF0099CC),
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+                : Colors.white,
+            // fontWeight: FontWeight.bold,
+            // fontSize: 18,
           ),
         ),
       ],
     );
   }
 
-  Widget initPurrCostCashForLadder() {
+  Widget initPurrCostWidget() {
     return generateRowWithText(
-        "Init. Purr. Cash Gain",
-        "Cash For Ladder",
-        (_initialPurchaseCashGain).toStringAsFixed(2),
-        _cashGainAfterInitialPurchase.toStringAsFixed(2));
+        "Init. purch. cost", widget.actualInitialBuyCash.toString());
+  }
+
+  Widget cashNeededWidget() {
+    return generateRowWithText("Cash needed", widget.cashNeeded.toString());
   }
 
   Widget allocatedCashWidget() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text("Alloc. Cash",
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            )),
+        const Text(
+          "Alloc. Cash",
+          textAlign: TextAlign.center,
+        ),
         Text(
-            "${numToComma(double.tryParse(widget.allocatedCash.toStringAsFixed(2)) ?? 0)}",
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            )),
+          "${amountToInrFormat(context, widget.allocatedCash)}",
+          textAlign: TextAlign.center,
+        ),
       ],
     );
   }
@@ -1795,33 +1413,25 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text("Alloc. Cash",
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            )),
-        Text("${numToComma(_maxPurchaseCashGain)}",
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: 16,
-            )),
+        const Text(
+          "Alloc. Cash",
+          textAlign: TextAlign.center,
+        ),
+        Text(
+          "${amountToInrFormat(context, widget.actualCashAllocated)}",
+          textAlign: TextAlign.center,
+        ),
       ],
     );
   }
 
   List<Widget> ladderTabularView() {
     return [
-      ...targetPriceWidget(),
+      targetPriceWidget(),
       const SizedBox(
         height: 5,
       ),
       initialPurchasePriceWidget(),
-      // ...initialPurchasePriceWidget(),
-      // marketOrderCheckBox(),
       const SizedBox(
         height: 10,
       ),
@@ -1829,19 +1439,23 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
       const SizedBox(
         height: 10,
       ),
-      ...defaultBuySellQtyWidget(),
+      defaultBuySellQtyWidget(),
       const SizedBox(
         height: 5,
       ),
-      minimumPriceWidget(),
-      const SizedBox(
-        height: 10,
-      ),
+      // minimumPriceWidget(),
+      // const SizedBox(
+      //   height: 10,
+      // ),
       stepSizeWidget(),
       const SizedBox(
         height: 15,
       ),
-      initPurrCostCashForLadder(),
+      initPurrCostWidget(),
+      const SizedBox(
+        height: 15,
+      ),
+      cashNeededWidget(),
       const SizedBox(
         height: 15,
       ),
@@ -1858,6 +1472,10 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
 
   List<Widget> ladderBackTestTabularView(BuySellProvider stateProvider) {
     return [
+      simulationDurationWidget(stateProvider),
+      const SizedBox(
+        height: 10,
+      ),
       sharesBoughtSoldPerTradeWidget(stateProvider),
       const SizedBox(
         height: 10,
@@ -1889,10 +1507,13 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     return _loadingHistoricalData
         ? SizedBox()
         : !_symbolDataAvailable
-            ? Text(
-                "We're sorry, but the historical data for ${widget.stockName} is currently unavailable.",
-                style: TextStyle(color: Colors.yellow),
-                textAlign: TextAlign.center,
+            ? Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: Text(
+                  "Historical data not available for simulation",
+                  style: TextStyle(color: Colors.yellow, fontSize: 12),
+                  textAlign: TextAlign.center,
+                ),
               )
             : SizedBox();
   }
@@ -1902,8 +1523,10 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     return WillPopScope(
       onWillPop: () async => false,
       child: AlertDialog(
-        titlePadding: EdgeInsets.only(bottom: 3, top: 7, left: 7, right: 7),
-        contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+        titlePadding: EdgeInsets.only(top: 7, left: 7, right: 7),
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: 20,
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(7),
           side: const BorderSide(
@@ -1922,22 +1545,19 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               child: SingleChildScrollView(
                 controller: _dialogBoxScrollController,
                 child: Container(
-                  padding: EdgeInsets.all(10),
+                  padding: EdgeInsets.symmetric(horizontal: 10),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      stockNameTitle(),
-                      stockPriceGraphicalViewToggleBtn(),
-                      SizedBox(height: 10),
-                      historicalDataAvailabilityWarning(),
-                      const SizedBox(height: 20),
+                      if (graphicalModeEnable) const SizedBox(height: 20),
                       if (graphicalModeEnable)
                         graphicalModeBuySellChart()
                       else
                         tabularModeLadderChart(),
-                      const SizedBox(
-                        height: 30,
-                      ),
+                      if (!graphicalModeEnable)
+                        const SizedBox(
+                          height: 18,
+                        ),
                       Consumer<BuySellProvider>(
                         builder: (_, stateProvider, __) {
                           return SizedBox(

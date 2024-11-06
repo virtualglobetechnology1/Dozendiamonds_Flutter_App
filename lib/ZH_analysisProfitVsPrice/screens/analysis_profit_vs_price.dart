@@ -1,3 +1,7 @@
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -180,89 +184,70 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
   }
 
   Future<void> getProfitVsPriceGraphData() async {
+    print("inside getProfitVsPriceGraphData");
     try {
       graphData = await AnalysisProfitVsPriceRestApiService()
           .analyticsProfitVsPriceGraph(AnalyticsProfitVsPriceGraphRequest(
               month: _selectedTimePeriod!.timePeriodNumber,
               stockName: _selectedStock));
 
+      List<LineChartBarData> selectedGraphDataTemp = [];
       if (graphData!.status!) {
         for (var i = 0; i < graphData!.data!.length; i++) {
           hiddenGraphData.add(FlSpot(double.parse(graphData!.data![i].price!),
               double.parse(graphData!.data![i].profit!)));
-          selectedGraphData.add(LineChartBarData(
-            spots: [
-              FlSpot(double.parse(graphData!.data![i].price!),
-                  double.parse(graphData!.data![i].profit!))
-            ],
-            // color: Color.fromARGB(255, 0, 145, 255),
-            barWidth: 10,
-            color: Colors.white,
-            dotData: FlDotData(
-              getDotPainter: (p0, p1, p2, p3) {
-                if (graphData!.data![i].type == 'BUY') {
-                  if (i == 0) {
-                    return FlDotCrossPainter(
-                        color: Color.fromARGB(255, 0, 255, 34), size: 12);
-                  } else if (i == graphData!.data!.length - 1) {
-                    return FlDotSquarePainter(
-                        color: Color.fromARGB(255, 0, 255, 34), size: 8);
-                  } else {
-                    return FlDotCirclePainter(
-                        color: Color.fromARGB(255, 0, 255, 34));
-                  }
-                } else if (graphData!.data![i].type == 'SELL') {
-                  if (i == 0) {
-                    return FlDotCrossPainter(
-                        color: const Color.fromARGB(255, 255, 0, 0), size: 12);
-                  } else if (i == graphData!.data!.length - 1) {
-                    return FlDotSquarePainter(
-                        color: const Color.fromARGB(255, 255, 0, 0), size: 8);
-                  } else {
-                    return FlDotCirclePainter(
-                        color: const Color.fromARGB(255, 255, 0, 0));
-                  }
-                }
-                return FlDotCirclePainter(color: Colors.yellow);
-              },
-            ),
-          ));
         }
-        selectedGraphData.add(LineChartBarData(
+
+        int j = 0;
+        selectedGraphDataTemp.add(LineChartBarData(
           spots: hiddenGraphData,
 
           // color: Color.fromARGB(255, 0, 145, 255),
-          color: Colors.white,
-          barWidth: 3,
+          color: Colors.blue,
+          barWidth: 1,
           dotData: FlDotData(
             getDotPainter: (p0, p1, p2, p3) {
-              for (var i = 0; i < graphData!.data!.length; i++) {
-                if (p0.x == double.parse(graphData!.data![i].price!) &&
-                    p0.y == double.parse(graphData!.data![i].profit!)) {
-                  if (graphData!.data![i].type == 'BUY') {
-                    if (i == 0) {
-                      return FlDotCrossPainter(
-                          color: Color.fromARGB(255, 0, 255, 34), size: 12);
-                    } else if (i == graphData!.data!.length - 1) {
-                      return FlDotSquarePainter(
-                          color: Color.fromARGB(255, 0, 255, 34), size: 8);
-                    } else {
-                      return FlDotCirclePainter(
-                          color: Color.fromARGB(255, 0, 255, 34));
-                    }
-                  } else if (graphData!.data![i].type == 'SELL') {
-                    if (i == 0) {
-                      return FlDotCrossPainter(
-                          color: const Color.fromARGB(255, 255, 0, 0),
-                          size: 12);
-                    } else if (i == graphData!.data!.length - 1) {
-                      return FlDotSquarePainter(
-                          color: const Color.fromARGB(255, 255, 0, 0), size: 8);
-                    } else {
-                      return FlDotCirclePainter(
-                          color: const Color.fromARGB(255, 255, 0, 0));
-                    }
-                  }
+              if (j >= graphData!.data!.length - 1) {
+                j = 0;
+              } else {
+                j++;
+              }
+
+              if (j > graphData!.data!.length - 1) {
+                j = graphData!.data!.length - 1;
+              }
+
+              if (graphData!.data![j].type?.toLowerCase() == 'buy') {
+                if (j == 0) {
+                  return FlDotCirclePainter(
+                    strokeColor: Color.fromARGB(255, 0, 255, 34),
+                    color: Color.fromARGB(255, 0, 255, 34),
+                  );
+                } else if (j == graphData!.data!.length - 1) {
+                  return FlDotCirclePainter(
+                    strokeColor: Color.fromARGB(255, 0, 255, 34),
+                    color: Color.fromARGB(255, 0, 255, 34),
+                  );
+                } else {
+                  return FlDotCirclePainter(
+                      strokeColor: Color.fromARGB(255, 0, 255, 34),
+                      color: Color.fromARGB(255, 0, 255, 34));
+                }
+              } else if (graphData!.data![j].type?.toLowerCase() == 'sell') {
+                if (j == 0) {
+                  return FlDotCirclePainter(
+                    strokeColor: Color.fromARGB(255, 255, 0, 0),
+                    color: const Color.fromARGB(255, 255, 0, 0),
+                  );
+                } else if (j == graphData!.data!.length - 1) {
+                  return FlDotCirclePainter(
+                    strokeColor: Color.fromARGB(255, 255, 0, 0),
+                    color: const Color.fromARGB(255, 255, 0, 0),
+                  );
+                } else {
+                  return FlDotCirclePainter(
+                      strokeColor: Color.fromARGB(255, 255, 0, 0),
+                      color: const Color.fromARGB(255, 255, 0, 0));
                 }
               }
 
@@ -270,6 +255,11 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
             },
           ),
         ));
+
+        print("assigning value in j");
+
+        selectedGraphData = selectedGraphDataTemp;
+
         _graphDataAvailable = selectedGraphData.length > 0;
       }
     } on HttpApiException catch (err) {
@@ -330,6 +320,10 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
               getTitlesWidget: (value, meta) {
                 Widget axisTitle = Text(formatter.format(value));
                 // A workaround to hide the max value title as FLChart is overlapping it on top of previous
+                if (value == meta.min) {
+                  return Container();
+                }
+
                 if (value == meta.max) {
                   final remainder = value % meta.appliedInterval;
                   if (remainder != 0.0 &&
@@ -354,6 +348,11 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
               getTitlesWidget: (value, meta) {
                 Widget axisTitle = Text(formatter.format(value));
                 // A workaround to hide the max value title as FLChart is overlapping it on top of previous
+
+                if (value == meta.min) {
+                  return Container();
+                }
+
                 if (value == meta.max) {
                   final remainder = value % meta.appliedInterval;
                   if (remainder != 0.0 &&
@@ -384,6 +383,8 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
         ),
         // backgroundColor: Colors.white,
       ),
+      // duration: Duration(milliseconds: 150),
+      // curve: Curves.linear,
       swapAnimationDuration: Duration(milliseconds: 150), // Optional
       swapAnimationCurve: Curves.linear, // Optional
     );
@@ -391,6 +392,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       // drawer: const NavigationDrawerWidget(),
@@ -398,99 +400,111 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
         child: Stack(
           children: [
             SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    height: AppBar().preferredSize.height * 1.2,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                            style: TextStyle(
-                              fontSize: 20,
+              child: Center(
+                  child: Container(
+                width: screenWidth == 0 ? null : screenWidth,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: AppBar().preferredSize.height * 1.2,
+                    ),
+                    Container(
+                      margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                              style: TextStyle(
+                                fontSize: 20,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 18),
-                    child: Wrap(
-                      children: [
-                        // stockListDropdown(),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Container(
+                      margin: EdgeInsets.symmetric(horizontal: 18),
+                      child: Wrap(
+                        children: [
+                          // stockListDropdown(),
 
-                        filterDataByTime(),
-                      ],
+                          filterDataByTime(),
+                        ],
+                      ),
                     ),
-                  ),
-                  _selectedAnalysisType!.itemId == 1
-                      ? !_graphDataAvailable
-                          ? Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                          : Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                profitVsPriceCsvDialog(),
-                                Container(
-                                    height: MediaQuery.of(context).size.height *
-                                        0.5,
-                                    width: MediaQuery.of(context).size.width,
-                                    margin: EdgeInsets.only(
-                                        right: 50, top: 5, bottom: 10),
-                                    child: profitVsPriceLineChart()),
-                                Container(
-                                  alignment: Alignment.centerRight,
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        Icons.fiber_manual_record,
-                                        color: const Color.fromARGB(
-                                            255, 255, 0, 0),
-                                        size: 15,
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Text("Sell"),
-                                      SizedBox(
-                                        width: 10,
-                                      ),
-                                      Icon(
-                                        Icons.fiber_manual_record,
-                                        color: Color.fromARGB(255, 0, 255, 34),
-                                        size: 15,
-                                      ),
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Text("Buy"),
-                                      SizedBox(
-                                        width: 35,
-                                      ),
-                                    ],
-                                    mainAxisSize: MainAxisSize.min,
-                                  ),
-                                )
-                              ],
-                            )
-                      : Container(),
-                ],
-              ),
+                    _selectedAnalysisType!.itemId == 1 ||
+                            _selectedAnalysisType!.itemId == 13
+                        ? !_graphDataAvailable
+                            ? Container(
+                                margin: EdgeInsets.only(top: 10, left: 40),
+                                child: Text(warningMessage!),
+                              )
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  profitVsPriceCsvDialog(),
+                                  Container(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.5,
+                                      width: MediaQuery.of(context).size.width,
+                                      margin: EdgeInsets.only(
+                                          right: 50, top: 5, bottom: 10),
+                                      child: profitVsPriceLineChart()),
+                                  Container(
+                                    alignment: Alignment.centerRight,
+                                    child: Row(
+                                      children: [
+                                        Icon(
+                                          Icons.fiber_manual_record,
+                                          color: const Color.fromARGB(
+                                              255, 255, 0, 0),
+                                          size: 15,
+                                        ),
+                                        SizedBox(
+                                          width: 5,
+                                        ),
+                                        Text("Sell"),
+                                        SizedBox(
+                                          width: 10,
+                                        ),
+                                        Icon(
+                                          Icons.fiber_manual_record,
+                                          color:
+                                              Color.fromARGB(255, 0, 255, 34),
+                                          size: 15,
+                                        ),
+                                        SizedBox(
+                                          width: 5,
+                                        ),
+                                        Text("Buy"),
+                                        SizedBox(
+                                          width: 35,
+                                        ),
+                                      ],
+                                      mainAxisSize: MainAxisSize.min,
+                                    ),
+                                  )
+                                ],
+                              )
+                        : Container(),
+                  ],
+                ),
+              )),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProvider(
+              backButton: true,
+              widthOfWidget: screenWidth,
+              isForPop:
+                  true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+            )
           ],
         ),
       ),

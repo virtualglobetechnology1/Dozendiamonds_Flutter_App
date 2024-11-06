@@ -6,7 +6,9 @@ import 'package:fluttertoast/fluttertoast.dart';
 import '../../F_funds/models/withdrawal_option_model.dart';
 
 class WithdrawalOptionDialogBox extends StatefulWidget {
-  const WithdrawalOptionDialogBox({Key? key}) : super(key: key);
+  final double widthOfWidget;
+  const WithdrawalOptionDialogBox({Key? key, this.widthOfWidget = 0})
+      : super(key: key);
 
   @override
   State<WithdrawalOptionDialogBox> createState() =>
@@ -41,7 +43,7 @@ class _WithdrawalOptionDialogBoxState extends State<WithdrawalOptionDialogBox> {
         backgroundColor: value.defaultTheme ? Colors.white : Color(0xff1c1c1c),
         child: Container(
           padding: const EdgeInsets.only(bottom: 5),
-          width: double.infinity,
+          width: widget.widthOfWidget,
           decoration: BoxDecoration(
             color: value.defaultTheme ? Colors.white : Color(0xff1c1c1c),
             borderRadius: BorderRadius.circular(20),
@@ -159,11 +161,14 @@ class _WithdrawalOptionDialogBoxState extends State<WithdrawalOptionDialogBox> {
                                         SizedBox(
                                           width: 5,
                                         ),
-                                        Text(
-                                          "This service is unavailable",
-                                          style: TextStyle(
-                                            color: Colors.yellow,
-                                            fontSize: 16,
+                                        Container(
+                                          width: MediaQuery.of(context).size.width * 0.3,
+                                          child: Text(
+                                            "This service is unavailable",
+                                            style: TextStyle(
+                                              color: Colors.yellow,
+                                              fontSize: 16,
+                                            ),
                                           ),
                                         ),
                                       ],

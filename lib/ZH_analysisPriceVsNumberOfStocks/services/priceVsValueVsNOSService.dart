@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/closedOrderPriceAndUnits.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/priceVsValueVsNOSRequest.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../global/constants/app_modules.dart';
@@ -9,6 +10,8 @@ import 'package:dozen_diamond/global/constants/api_constants.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
+import '../constants/dummy_analysis_price_vs_number_of_stocks_data.dart';
+import '../models/ExtraCashVsPriceDataResponse.dart';
 
 class PriceVsValueVsNoOfStocks {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -19,6 +22,11 @@ class PriceVsValueVsNoOfStocks {
 
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
+
+  Future<ExtraCashVsPriceDataResponse> extraCashVsPriceOfStocks() async {
+    return await DummyAnalysisPriceVsNumberOfStocksData()
+        .extraCashVsPriceOfStocksDummy();
+  }
 
   Future<ClosedOrderPriceAndUnitsResponse?> priceVsValueVsNumberOfStocks(
       PriceVsValueVsNoOfStocksRequest stockData) async {
@@ -39,10 +47,20 @@ class PriceVsValueVsNoOfStocks {
         var apiResponse = json.decode(response.body);
         return ClosedOrderPriceAndUnitsResponse().fromJson(apiResponse);
       } else {
-        throw HttpApiException(errorCode: 404);
+        if (kDebugMode || kIsWeb) {
+          return DummyAnalysisPriceVsNumberOfStocksData()
+              .priceVsValueVsNumberOfStocksDummy();
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
       }
     } catch (e) {
-      throw e;
+      if (kDebugMode || kIsWeb) {
+        return DummyAnalysisPriceVsNumberOfStocksData()
+            .priceVsValueVsNumberOfStocksDummy();
+      } else {
+        throw e;
+      }
     }
   }
 

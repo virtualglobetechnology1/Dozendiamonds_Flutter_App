@@ -6,25 +6,36 @@ import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
+import 'package:dozen_diamond/Settings/stateManagement/setting_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/Splash_Screen/Screen/splashScreen.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/stateManagement/analyticsDateProvider.dart';
 import 'package:dozen_diamond/ZI_Search/stateManagement/search_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
-import 'package:dozen_diamond/createLadder/stateManagement/create_ladder_provider.dart';
+import 'package:dozen_diamond/ZZZZ_main/services/push_notification.dart';
+import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/firebase_options.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/constants/theme_manager.dart';
+import 'package:dozen_diamond/global/widgets/error_dialog.dart';
+import 'package:dozen_diamond/ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
+import 'package:dozen_diamond/manage_brokers/IIFL/stateManagement/iifl_broker_provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import '../../global/services/stock_price_listener.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
 
+import '../../manage_brokers/ICICISecurities/stateManagement/icici_security_provider.dart';
+import '../../manage_brokers/stateManagement/manage_brokers_provider.dart';
+import '../../manage_brokers/upstox/stateManagement/upstox_broker_provider.dart';
+import '../../merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
 import '../services/push_notification.dart';
 
 ThemeManager themeManager = new ThemeManager();
@@ -99,9 +110,21 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: FundsProvider()),
         ChangeNotifierProvider.value(value: DateTimeProvider()),
         ChangeNotifierProvider.value(value: NavigationProvider()),
-        ChangeNotifierProvider.value(value: SearchProvider(navigatorKey)),
         ChangeNotifierProvider.value(
-            value: NavigateAuthenticationProvider(navigatorKey))
+            value: LadderAddOrWithdrawCashProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: SearchProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: ApiStateProvider()),
+        ChangeNotifierProvider.value(
+            value: NavigateAuthenticationProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: CurrencyConstants()),
+        ChangeNotifierProvider.value(
+            value: CreateLadderEasyProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: SettingProvider()),
+        ChangeNotifierProvider.value(value: MergeLadderProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: ManageBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: UpstoxBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: IIFLBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: IciciSecurityBrokersProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
@@ -113,6 +136,7 @@ class _MyAppState extends State<MyApp> {
 
           routes: {
             "/": (context) => SplashScreen(),
+            // "/": (context) => PreviewMicroserviceScreen(),
           },
 
           // home: const LoginPage(),

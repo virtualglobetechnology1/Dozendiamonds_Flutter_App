@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 
@@ -13,7 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import '../../global/services/num_formatting.dart';
-import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
+import '../models/get_all_unsettled_trade_list_response.dart';
 import '../services/trades_rest_api_service.dart';
 
 class TradesTab extends StatefulWidget {
@@ -26,13 +27,14 @@ class TradesTab extends StatefulWidget {
 }
 
 class _TradesTabState extends State<TradesTab> {
-  GetAllExecutedTradeListResponse? getAllExecutedTradeListResponse;
+  GetAllUnsettledTradeListResponse? getAllExecutedTradeListResponse;
   bool isError = false;
   List<bool> tradeActionVisible = [];
   final _replicateTradeFormKey = GlobalKey<FormState>();
   TradesProvider? _tradesProvider;
   final _tradeExecutPriceController = TextEditingController();
   final _tradeUnitController = TextEditingController();
+  CurrencyConstants? _currencyConstantsProvider;
 
   TradeMainProvider? _tradeMainProvider;
   ScrollController _scrollController = ScrollController();
@@ -42,6 +44,7 @@ class _TradesTabState extends State<TradesTab> {
     super.initState();
     _tradesProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
+    _currencyConstantsProvider = Provider.of(context, listen: false);
     callInitialApi();
   }
 
@@ -52,7 +55,7 @@ class _TradesTabState extends State<TradesTab> {
 
   Future<void> callInitialApi() async {
     try {
-      await _tradesProvider!.fetchTrades();
+      await _tradesProvider!.fetchTrades(_currencyConstantsProvider!);
     } on HttpApiException catch (err) {
       print(err);
     }
@@ -330,9 +333,10 @@ class _TradesTabState extends State<TradesTab> {
     required int i,
     required TradesProvider tradeState,
   }) {
-    if (_tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
-        _tradeMainProvider!.selectedTickerForSimulation ==
-            tradeData.tradeStockName) {
+    if (_tradeMainProvider!.selectedTickerForSimulation.ticker ==
+            "Select ticker" ||
+        _tradeMainProvider!.selectedTickerForSimulation.ticker ==
+            tradeData.tradeTicker) {
       return InkWell(
         splashColor: Colors.transparent,
         onTap: () {
@@ -366,7 +370,7 @@ class _TradesTabState extends State<TradesTab> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "${tradeData.tradeStockName} ${tradeData.tradeLadderName}: ${tradeData.tradeUnit} UNITS",
+                          "${tradeData.tradeTicker} Lad ${tradeData.tradeLadderName}: ${tradeData.tradeUnsettledTradeUnits} UNITS",
                           style: const TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -380,9 +384,10 @@ class _TradesTabState extends State<TradesTab> {
                             top: 10,
                           ),
                           child: Text(
-                            "Long@ ${numToCurrency(double.parse(tradeData.tradeExePrice ?? "0.0"))}",
+                            "Long@ ${amountToInrFormat(context, tradeData.tradeExecutionPrice)}",
                             style: const TextStyle(
-                              color: Colors.white,
+                              // color: Colors.white,
+                              color: Colors.green,
                               fontWeight: FontWeight.normal,
                               fontSize: 16,
                             ),
@@ -394,9 +399,10 @@ class _TradesTabState extends State<TradesTab> {
                             // bottom: 5,
                           ),
                           child: Text(
-                            "Buy cost: ${numToCurrency(double.parse(tradeData.tradeExePrice!) * (tradeData.tradeUnit ?? 0.0))}",
+                            "Buy cost: ${amountToInrFormat(context, tradeData.tradeExecutionPrice * (tradeData.tradeTotalUnits ?? 0.0))}",
                             style: const TextStyle(
-                              color: Colors.white,
+                              // color: Colors.white,
+                              color: Colors.green,
                               fontWeight: FontWeight.normal,
                               fontSize: 16,
                             ),
@@ -405,27 +411,40 @@ class _TradesTabState extends State<TradesTab> {
                         Container(
                           margin: const EdgeInsets.only(
                             left: 0,
-                            // bottom: 5,
                           ),
                           child: Text(
-                            "Profit from trade: N/A",
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.normal,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        Container(
-                          margin: const EdgeInsets.only(
-                            left: 0,
-                            // bottom: 5,
-                          ),
-                          child: Text(
-                            'Ticket# : ${tradeData.tradeTicketNum}',
+                            "Profit from trade: ${amountToInrFormat(context, tradeData.tradeRealizedProfit)}",
                             style: TextStyle(
+                              // color: Colors.white,
+                              color: Colors.yellow[200],
+                              fontWeight: FontWeight.normal,
                               fontSize: 16,
                             ),
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.only(
+                            left: 0,
+                          ),
+                          child: Text(
+                            "Extra cash generated: ${amountToInrFormat(context, tradeData.tradeExtraCashGenerated)}",
+                            style: const TextStyle(
+                              // color: Colors.white,
+                              color: Colors.green,
+                              fontWeight: FontWeight.normal,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.only(
+                            left: 0,
+                            // bottom: 5,
+                          ),
+                          child: Text(
+                            'Ticket# : N/A',
+                            style: TextStyle(
+                                fontSize: 16, color: Colors.indigo[200]),
                             softWrap: true,
                           ),
                         ),
@@ -435,7 +454,8 @@ class _TradesTabState extends State<TradesTab> {
                             // bottom: 5,
                           ),
                           child: Text(
-                            'Trade exe. time: ${formatUtcToLocal(tradeData.createdAt)}',
+                            // 'Trade exe. time: ${formatUtcToLocal(tradeData.createdAt)}',
+                            "N/A",
                             style: TextStyle(
                               fontSize: 16,
                             ),
@@ -454,17 +474,12 @@ class _TradesTabState extends State<TradesTab> {
                                 child: RichText(
                                   textAlign: TextAlign.end,
                                   text: TextSpan(
-                                      text: "${tradeData.priceChange}",
+                                      text:
+                                          "${amountToInrFormat(context, tradeData.currentPrice - tradeData.tradeExecutionPrice)}",
                                       style: TextStyle(
-                                        color: double.parse(
-                                                    tradeData.priceChange!) ==
-                                                0
-                                            ? Colors.white
-                                            : double.parse(tradeData
-                                                        .priceChange!) <
-                                                    0
-                                                ? Colors.red
-                                                : Colors.green,
+                                        color: determineColorByValue(
+                                            tradeData.currentPrice -
+                                                tradeData.tradeExecutionPrice),
                                         fontWeight: FontWeight.normal,
                                       ),
                                       children: [
@@ -480,23 +495,19 @@ class _TradesTabState extends State<TradesTab> {
                                   textAlign: TextAlign.end,
                                   text: TextSpan(
                                       text:
-                                          "${numToCurrency(double.parse(tradeData.priceChange ?? "0.0") * (tradeData.tradeUnit ?? 0))}",
+                                          "${amountToInrFormat(context, (tradeData.currentPrice - tradeData.tradeExecutionPrice) * (tradeData.tradeUnsettledTradeUnits ?? 0) * (tradeData.tradeUnsettledTradeUnits ?? 0))}",
                                       style: TextStyle(
-                                        color: double.parse(
-                                                    tradeData.priceChange!) ==
-                                                0
-                                            ? Colors.white
-                                            : double.parse(tradeData
-                                                        .priceChange!) <
-                                                    0
-                                                ? Colors.red
-                                                : Colors.green,
+                                        color: determineColorByValue(
+                                            tradeData.currentPrice -
+                                                tradeData.tradeExecutionPrice),
                                         fontWeight: FontWeight.normal,
                                       ),
                                       children: [
                                         TextSpan(
                                           text: "\nTrade return",
-                                          style: TextStyle(color: Colors.white),
+                                          style: TextStyle(
+                                              // color: Colors.white
+                                              color: Colors.yellow[200]),
                                         )
                                       ]),
                                 ),
@@ -514,18 +525,20 @@ class _TradesTabState extends State<TradesTab> {
                                       TradingOptions
                                           .simulationTradingWithSimulatedPrices
                                   ? Text(
-                                      "${numToCurrency(double.parse(tradeData.stockCurrentPrice ?? "0.0"))}\n Simulated price",
+                                      "${amountToInrFormat(context, tradeData.currentPrice)}\n Simulated price",
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.normal,
+                                        color: Colors.green,
                                       ),
                                       textAlign: TextAlign.end,
                                     )
                                   : Text(
-                                      "${numToCurrency(double.parse(tradeData.stockCurrentPrice ?? "0.0"))}\n Current price",
+                                      "${amountToInrFormat(context, tradeData.currentPrice)}\n Current price",
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.normal,
+                                        color: Colors.green,
                                       ),
                                       textAlign: TextAlign.end,
                                     )),
@@ -606,7 +619,9 @@ class _TradesTabState extends State<TradesTab> {
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
                           padding: EdgeInsets.zero,
-                          backgroundColor: Colors.orangeAccent,
+                          backgroundColor: (tradeData.noFollowup == false)
+                              ? Colors.orangeAccent
+                              : Colors.grey,
                         ),
                         onPressed: () {
                           // setState(() {
@@ -627,8 +642,11 @@ class _TradesTabState extends State<TradesTab> {
                           //     getAllExecutedTradeListResponse
                           //         ?.data?[index]
                           //         .stockCurrentPrice);
-                          Fluttertoast.showToast(
-                              msg: "This feature will unlock soon");
+
+                          if (tradeData.noFollowup == false) {
+                            Fluttertoast.showToast(
+                                msg: "This feature will unlock soon");
+                          }
                         },
                         child: Text(
                           'Replicate',

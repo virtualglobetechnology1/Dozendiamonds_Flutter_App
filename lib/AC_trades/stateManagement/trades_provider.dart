@@ -1,17 +1,18 @@
-import 'package:dozen_diamond/AC_trades/models/get_all_executed_trade_list_response.dart';
+import 'package:dozen_diamond/AC_trades/models/get_all_unsettled_trade_list_response.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
 import '../services/trades_rest_api_service.dart';
 
 class TradesProvider extends ChangeNotifier {
-  GetAllExecutedTradeListResponse? _trades;
+  GetAllUnsettledTradeListResponse? _trades;
   bool _isLoading = true;
   List<bool> _tradeActionVisible = [];
 
   bool get isLoading => _isLoading;
   List<bool> get tradeActionVisible => _tradeActionVisible;
-  GetAllExecutedTradeListResponse? get trades => _trades;
+  GetAllUnsettledTradeListResponse? get trades => _trades;
 
   set defaultVisibilitySOfTradesBtns(int i) {
     _tradeActionVisible.clear();
@@ -31,10 +32,10 @@ class TradesProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> fetchTrades() async {
+  Future<bool> fetchTrades(CurrencyConstants currencyConstantsProvider) async {
     try {
-      GetAllExecutedTradeListResponse? res =
-          await TradesRestApiService().getAllExecutedTradeList();
+      GetAllUnsettledTradeListResponse? res = await TradesRestApiService()
+          .getAllUnsettledTradeList(currencyConstantsProvider);
       if (res?.status == true && res?.data != null) {
         _isLoading = false;
         _trades = res;

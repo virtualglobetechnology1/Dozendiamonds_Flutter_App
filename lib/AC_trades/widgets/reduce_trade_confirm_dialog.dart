@@ -2,7 +2,7 @@ import 'package:dozen_diamond/DD_Navigation/widgets/bottom_nav_bar.dart';
 
 import '../../AC_trades/models/reduce_trade_request.dart';
 import 'package:flutter/material.dart';
-import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
+import '../models/get_all_unsettled_trade_list_response.dart';
 import '../services/trades_rest_api_service.dart';
 
 class ReduceTradeConfirmDialog extends StatefulWidget {
@@ -34,13 +34,13 @@ class ReduceTradeConfirmDialog extends StatefulWidget {
 class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
   @override
   Widget build(BuildContext context) {
-    String? stockName = widget.tradeData.tradeStockName;
+    String? stockName = widget.tradeData.tradeTicker;
     int? totalPositionAfterAction = widget.totalPositonAfterAction!;
     double reduceOrderPrice = double.parse(widget.reduceOrderPrice!);
     int? reduceTradeUnit = widget.reduceTradeUnit;
     int? stockCurrentPosition = widget.stockCurrentPosition!;
-    double? stockCurrentPrice =
-        double.parse(widget.tradeData.stockCurrentPrice!);
+    // double? stockCurrentPrice =
+    //     double.parse(widget.tradeData.stockCurrentPrice!);
     double? gainLossOnReplicate =
         (totalPositionAfterAction - stockCurrentPosition) * reduceOrderPrice;
     double currentBalance = double.parse(widget.currentBalance!);
@@ -99,7 +99,8 @@ class _ReduceTradeConfirmDialogState extends State<ReduceTradeConfirmDialog> {
               Expanded(child: Text("$stockName current total value")),
               Expanded(
                   child: Text(
-                "${stockCurrentPosition * stockCurrentPrice}",
+                // "${stockCurrentPosition * stockCurrentPrice}",
+                "N/A",
                 textAlign: TextAlign.end,
               ))
             ],

@@ -1,5 +1,6 @@
 import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
@@ -39,6 +40,47 @@ class LadderProvider extends ChangeNotifier {
         _stockLadders[j].ladders[k].isVisible = false;
       }
     }
+  }
+
+  List<String?> productType = [
+    "MARKET",
+    "LIMIT",
+  ];
+
+  String _selectedProductType = "MARKET";
+
+  String get selectedProductType => _selectedProductType;
+
+  set selectedProductType(String value) {
+    _selectedProductType = value;
+    notifyListeners();
+  }
+
+  String _limitPrice = "null";
+
+  String get limitPrice => _limitPrice;
+
+  set limitPrice(String value) {
+    _limitPrice = value;
+    notifyListeners();
+  }
+
+  String _limitPriceErrorText = "";
+
+  String get limitPriceErrorText => _limitPriceErrorText;
+
+  set limitPriceErrorText(String value) {
+    _limitPriceErrorText = value;
+    notifyListeners();
+  }
+
+  bool _showLimitPriceTextField = false;
+
+  bool get showLimitPriceTextField => _showLimitPriceTextField;
+
+  set showLimitPriceTextField(bool value) {
+    _showLimitPriceTextField = value;
+    notifyListeners();
   }
 
   void toggleVisibilityOfLadderBtns(int stockIndex, int ladderIndex) {
@@ -81,9 +123,11 @@ class LadderProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> fetchAllLadder() async {
+  Future<bool> fetchAllLadder(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
-      GetLadderResponse? res = await LadderRestApiService().getLadder();
+      GetLadderResponse? res =
+          await LadderRestApiService().getLadder(currencyConstantsProvider);
       if (res?.status == true && res?.data != null) {
         initializeExpansionTileControllers = res!.data!.length;
         _isLoading = false;
@@ -94,37 +138,39 @@ class LadderProvider extends ChangeNotifier {
             for (var j in i.ladderData!) {
               ladders.add(Ladder(
                   isVisible: false,
-                  ladCashAllocated: j.ladCashAllocated ?? "0.0",
-                  ladCashGain: j.ladCashGain ?? "0.0",
-                  ladCashLeft: j.ladCashLeft ?? "0.0",
-                  ladCashNeeded: j.ladCashNeeded ?? "0.0",
-                  ladNumOfStepsAbove: j.ladNumOfStepsAbove ?? 0,
-                  ladNumOfStepsBelow: j.ladNumOfStepsBelow ?? 0,
-                  ladCurrentQuantity: j.ladCurrentQuantity ?? 0,
-                  ladDefaultBuySellQuantity: j.ladDefaultBuySellQuantity ?? 0,
+                  ladCashAllocated: j.ladCashAllocated,
+                  ladCashGain: j.ladCashGain,
+                  ladStepSize: j.ladStepSize,
+                  ladCashLeft: j.ladCashLeft,
+                  ladCashNeeded: j.ladCashNeeded,
+                  ladNumOfStepsAbove: j.ladNumOfStepsAbove,
+                  ladNumOfStepsBelow: j.ladNumOfStepsBelow,
+                  ladCurrentQuantity: j.ladCurrentQuantity,
+                  ladDefaultBuySellQuantity: j.ladDefaultBuySellQuantity,
                   ladExchange: j.ladExchange ?? "",
-                  ladExtraCashGenerated: j.ladExtraCashGenerated ?? "0.0",
-                  ladExtraCashLeft: j.ladExtraCashLeft ?? "0.0",
-                  ladId: j.ladId ?? 0,
+                  ladExtraCashGenerated: j.ladExtraCashGenerated,
+                  ladExtraCashLeft: 0.0,
+                  ladId: j.ladId,
                   ladInitialBuyExecuted: j.ladInitialBuyExecuted ?? 0,
                   ladName: j.ladName ?? "",
-                  ladInitialBuyPrice: j.ladInitialBuyPrice ?? "0.0",
-                  ladInitialBuyQuantity: j.ladInitialBuyQuantity ?? 0,
-                  ladMinimumPrice: j.ladMinimumPrice ?? "0.0",
-                  ladRealizedProfit: j.ladRealizedProfit ?? "0.0",
-                  ladStatus: j.ladStatus == "InActive"
-                      ? FilterOption.active
-                      : FilterOption.inactive,
-                  ladTargetPrice: j.ladTargetPrice ?? "0.0",
+                  ladInitialBuyPrice: j.ladInitialBuyPrice,
+                  ladInitialBuyQuantity: j.ladInitialBuyQuantity,
+                  ladMinimumPrice: j.ladMinimumPrice,
+                  ladRealizedProfit: j.ladRealizedProfit,
+                  ladStatus: j.ladStatus!.toUpperCase() == "INACTIVE"
+                      ? FilterOption.inactive
+                      : FilterOption.active,
+                  ladTargetPrice: j.ladTargetPrice,
                   ladTicker: j.ladTicker ?? "",
-                  ladTickerId: j.ladTickerId ?? 0,
+                  ladTickerId: j.ladTickerId!,
                   ladTradingMode: j.ladTradingMode ?? "Simulation",
-                  ladUserId: j.ladUserId ?? 0,
-                  ladDefinitionId: j.ladDefinitionId ?? 0,
-                  ladLastTradeOrderPrice: j.ladLastTradeOrderPrice ?? 0,
-                  ladLastTradePrice: j.ladLastTradePrice ?? 0,
+                  ladUserId: j.ladUserId,
+                  ladDefinitionId: j.ladDefinitionId,
+                  ladLastTradeOrderPrice: j.ladLastTradeOrderPrice,
+                  ladLastTradePrice: 0,
                   ladPositionId: j.ladPositionId,
-                  ladRecentTradeId: j.ladRecentTradeId));
+                  ladRecentTradeId: j.ladRecentTradeId,
+                  noFollowup: j.noFollowup!));
               print("test 1");
             }
             stockLadders.add(LadderListModel(

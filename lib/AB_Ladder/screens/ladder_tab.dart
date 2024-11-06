@@ -1,12 +1,25 @@
 import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
+import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
+import 'package:dozen_diamond/merge_ladder/model/ladder_list_model.dart'
+    as merge_ladder;
+import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../global/models/http_api_exception.dart';
 import 'package:provider/provider.dart';
 import '../../ZZZZY_tradingMainPage/services/trade_main_rest_api_service.dart';
 import '../../global/functions/helper.dart';
+import '../../global/widgets/custom_container.dart';
+import '../../global/widgets/my_text_field.dart';
+import '../../ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
+import '../models/delete_ladder_request.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
 import 'package:flutter/material.dart';
 
@@ -36,13 +49,24 @@ class _LadderTabState extends State<LadderTab> {
   bool isError = false;
   LadderProvider? _ladderProvider;
   TradeMainProvider? _tradeMainProvider;
+  CurrencyConstants? _currencyConstantsProvider;
   bool modifyBtnClick = false;
+  bool reinvestExtraCash = false;
+  CustomHomeAppBarProvider? _customHomeAppBarProvider;
+  late LadderAddOrWithdrawCashProvider ladderAddOrWithdrawCashProvider;
+  late MergeLadderProvider mergeLadderProvider;
+  late NavigationProvider navigationProvider;
+  late FundsProvider fundsProvider;
+  late LadderProvider ladderProvider;
 
   @override
   void initState() {
     super.initState();
     _ladderProvider = Provider.of<LadderProvider>(context, listen: false);
     _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+    _customHomeAppBarProvider = Provider.of(context, listen: false);
+    _currencyConstantsProvider =
+        Provider.of<CurrencyConstants>(context, listen: false);
     callInitialApi();
   }
 
@@ -52,7 +76,10 @@ class _LadderTabState extends State<LadderTab> {
   }
 
   void callInitialApi() {
-    _ladderProvider!.fetchAllLadder().then((value) {}).catchError((err) {
+    _ladderProvider!
+        .fetchAllLadder(_currencyConstantsProvider!)
+        .then((value) {})
+        .catchError((err) {
       print(err);
     });
   }
@@ -63,13 +90,14 @@ class _LadderTabState extends State<LadderTab> {
           .toggleLadderActivationStatus(ToggleLadderActivationStatusRequest(
         ladId: ladderInfo.ladId,
         ladStatus: isInActive ? "ACTIVE" : "INACTIVE",
-        ladReinvestProfit: false,
+        ladReinvestExtraCash: false,
       ));
       // While Deactivating a single ladder due to pop black screen was appearing
       if (isInActive) Navigator.pop(context);
 
-      await _ladderProvider!.fetchAllLadder();
+      await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!);
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+      await _customHomeAppBarProvider!.fetchUserAccountDetails();
     } on HttpApiException catch (err) {
       Navigator.pop(context);
       print(err);
@@ -123,10 +151,10 @@ class _LadderTabState extends State<LadderTab> {
                             child: StatefulBuilder(
                               builder: (context, localSetState) => Checkbox(
                                 activeColor: Colors.blue,
-                                value: false,
+                                value: reinvestExtraCash,
                                 onChanged: (value) {
                                   localSetState(() {
-                                    // ladderInfo.reinvestProfit = value;
+                                    reinvestExtraCash = value ?? false;
                                   });
                                 },
                               ),
@@ -358,8 +386,704 @@ class _LadderTabState extends State<LadderTab> {
     );
   }
 
+  Widget buildModifyOptions(
+      BuildContext context, Ladder ladderData, LadderListModel stockLadder) {
+    double screenWidth = screenWidthRecognizer(context);
+    modifyBtnClick = false;
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: Container(
+        padding: const EdgeInsets.only(bottom: 5),
+        width: screenWidth,
+        decoration: BoxDecoration(
+          color: Color(
+              0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: Colors.white54,
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                InkWell(
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 12.0),
+                    child: Icon(
+                      Icons.close,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                Container(
+                  margin: const EdgeInsets.symmetric(
+                    vertical: 20,
+                    horizontal: 10,
+                  ),
+                  child: const Text(
+                    "Modify Options",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: 12,
+                )
+              ],
+            ),
+            Column(mainAxisSize: MainAxisSize.min, children: [
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    "Add Cash to ladder",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {
+                    print("availableCashInAccount= need to send in api");
+                    print("target= ${ladderData.ladTargetPrice}");
+                    print(
+                        "cashAlreadyAllocated= ${ladderData.ladCashAllocated}");
+                    print(
+                        "stepSize= ${(double.parse(ladderData.ladTargetPrice.toString()) - double.parse(ladderData.ladInitialBuyPrice.toString())) / ladderData.ladNumOfStepsAbove}");
+                    print("orderSize= ${ladderData.ladDefaultBuySellQuantity}");
+                    print("currentPrice= need to send in api");
+                    print("currentStockOwn= ${ladderData.ladCurrentQuantity}");
+                    print("cashNeeded= ${ladderData.ladCashNeeded}");
+
+                    Navigator.pop(context);
+
+                    ladderAddOrWithdrawCashProvider.resetValues(context);
+
+                    ladderAddOrWithdrawCashProvider.availableCashInAccount =
+                        double.parse(fundsProvider.accountCashDetails?.data
+                                ?.accountUnallocatedCash ??
+                            '1000000'); // add this value from api later
+                    ladderAddOrWithdrawCashProvider.target =
+                        double.parse(ladderData.ladTargetPrice.toString());
+                    ladderAddOrWithdrawCashProvider.cashAlreadyAllocated =
+                        double.parse(ladderData.ladCashAllocated.toString());
+                    ladderAddOrWithdrawCashProvider.stepSize =
+                        (double.parse(ladderData.ladTargetPrice.toString()) -
+                                double.parse(
+                                    ladderData.ladInitialBuyPrice.toString())) /
+                            ladderData.ladNumOfStepsAbove;
+                    ladderAddOrWithdrawCashProvider.orderSize =
+                        ladderData.ladDefaultBuySellQuantity;
+                    ladderAddOrWithdrawCashProvider.currentPrice = double.parse(
+                        stockLadder.currentPrice.toString() ??
+                            '0'); //4437; // add this value from api later
+                    ladderAddOrWithdrawCashProvider.currentStockOwn =
+                        ladderData.ladCurrentQuantity;
+                    ladderAddOrWithdrawCashProvider.cashNeeded =
+                        double.parse(ladderData.ladCashNeeded.toString());
+                    ladderAddOrWithdrawCashProvider.extraCashGenerated =
+                        double.parse(
+                            ladderData.ladExtraCashGenerated.toString());
+
+                    ladderAddOrWithdrawCashProvider.isWithdraw = false;
+
+                    navigationProvider.previousSelectedIndex =
+                        navigationProvider.selectedIndex;
+                    navigationProvider.selectedIndex = 10;
+                  },
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    "Withdraw Cash from ladder",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {
+                    Navigator.pop(context);
+
+                    ladderAddOrWithdrawCashProvider.resetValues(context);
+
+                    ladderAddOrWithdrawCashProvider.availableCashInAccount =
+                        double.parse(fundsProvider.accountCashDetails?.data
+                                ?.accountUnallocatedCash ??
+                            '1000000'); // add this value from api later
+                    ladderAddOrWithdrawCashProvider.target =
+                        double.parse(ladderData.ladTargetPrice.toString());
+                    ladderAddOrWithdrawCashProvider.cashAlreadyAllocated =
+                        double.parse(ladderData.ladCashAllocated.toString());
+                    ladderAddOrWithdrawCashProvider.stepSize =
+                        (double.parse(ladderData.ladTargetPrice.toString()) -
+                                double.parse(
+                                    ladderData.ladInitialBuyPrice.toString())) /
+                            ladderData.ladNumOfStepsAbove;
+                    ladderAddOrWithdrawCashProvider.orderSize =
+                        ladderData.ladDefaultBuySellQuantity;
+                    ladderAddOrWithdrawCashProvider.currentPrice = double.parse(
+                        stockLadder.currentPrice.toString() ??
+                            '0'); //4437; // add this value from api later
+                    ladderAddOrWithdrawCashProvider.currentStockOwn =
+                        ladderData.ladCurrentQuantity;
+                    ladderAddOrWithdrawCashProvider.cashNeeded =
+                        double.parse(ladderData.ladCashNeeded.toString());
+                    ladderAddOrWithdrawCashProvider.extraCashGenerated =
+                        double.parse(
+                            ladderData.ladExtraCashGenerated.toString());
+
+                    ladderAddOrWithdrawCashProvider.isWithdraw = true;
+
+                    navigationProvider.previousSelectedIndex =
+                        navigationProvider.selectedIndex;
+                    navigationProvider.selectedIndex = 10;
+                  },
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    "Merge two ladders",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {
+                    Navigator.pop(context);
+
+                    print(ladderData.ladStatus);
+                    print(ladderData.ladCurrentQuantity);
+                    print(ladderData.ladTicker);
+
+                    if (ladderData.ladCurrentQuantity > 0) {
+                      // if(true) {
+
+                      List<Ladder> initialBoughtLadderList = stockLadder.ladders
+                          .where((ladder) => (ladder.ladCurrentQuantity > 0 &&
+                              ladder.ladId != ladderData.ladId))
+                          .toList();
+
+                      if (initialBoughtLadderList.isNotEmpty) {
+                        mergeLadderProvider.availableCashInAccount =
+                            double.parse(fundsProvider.accountCashDetails?.data
+                                    ?.accountUnallocatedCash ??
+                                '1000000'); // add this value from api later
+
+                        mergeLadderProvider.currentPrice = double.parse(
+                            stockLadder.currentPrice.toString() ??
+                                '0'); //4437; // add this value from api later
+
+                        await storeValueInLadderL1(context, ladderData);
+
+                        await storeValueInLadderList(
+                            context, initialBoughtLadderList);
+
+                        navigationProvider.previousSelectedIndex =
+                            navigationProvider.selectedIndex;
+                        navigationProvider.selectedIndex = 11;
+                      } else {
+                        showDialog(
+                          context: context,
+                          builder: (context) => mergeLadderAlertDialog(context,
+                              "You should have more then 1 ladders of same stock to merge ladders with initial buy done"),
+                        );
+                      }
+                    } else {
+                      showDialog(
+                        context: context,
+                        builder: (context) => mergeLadderAlertDialog(context,
+                            "You can't add ladder who's initial buy does not take place or Ladder reached his target price"),
+                      );
+                    }
+                  },
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    "Adjust Target",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {},
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    "Adjust step size",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {},
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    "Adjust order size",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {},
+                ),
+              ),
+              TextButton(
+                onPressed: () async {
+
+                  // deleteLadder(ladderData);
+                  if(ladderData.ladStatus == FilterOption.inactive) {
+                    Navigator.pop(context);
+
+                    if(ladderData.ladCurrentQuantity <= 0) {
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return deleteLadderAlertDialog(
+                              "You sure you want to delete this ladder?",
+                              ladderData);
+                        },
+                      );
+                    } else {
+                      deleteLadderDialog(ladderData);
+
+                    }
+
+                  } else {
+
+                  }
+
+                  // showDialog(
+                  //   context: context,
+                  //   builder: (context) {
+                  //     return deleteLadderAlertDialog(
+                  //         "You sure you want to delete this ladder?",
+                  //         ladderData);
+                  //   },
+                  // );
+                },
+                child: Text(
+                  (ladderData.ladStatus == FilterOption.inactive)?
+                  "Delete ladder":"Delete ladder (Deactivate ladder before delete)",
+                  style: TextStyle(
+                    color: (ladderData.ladStatus == FilterOption.inactive)?Colors.red:Colors.grey,
+                  ),
+                ),
+              ),
+            ]),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> deleteLadderDialog(Ladder ladderData) {
+    return showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(
+              builder: (context, setStateSB) {
+                return AlertDialog(
+                  title: Text(
+                    'Delete Ladder',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.blue,
+                    ),
+                  ),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                          'Select Product type'
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      buildLimitAndMarketDropDown(context, setStateSB),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      (ladderProvider.showLimitPriceTextField)
+                          ?buildLimitPriceTextField(context)
+                          :Container(),
+                    ],
+                  ),
+                  actions: [
+                    Row(
+                      children: [
+                        SizedBox(
+                          width: 5,
+                        ),
+                        Expanded(
+                          child: ElevatedButton(
+                              onPressed: () async {
+                                // ClosePositionRequest closePositionReq;
+                                // stockName = stock;
+
+                                if(ladderProvider.selectedProductType == "LIMIT" && ladderProvider.limitPrice == 'null') {
+                                  ladderProvider.limitPriceErrorText = "Please enter limit price";
+                                } else {
+
+                                  if(ladderProvider.selectedProductType == "LIMIT") {
+
+                                    // closePositionReq = ClosePositionRequest(
+                                    //     postnId: int.parse(positionId ?? "0"),
+                                    //     productType: positionProvider.selectedProductType,
+                                    //     limitPrice: double.parse(positionProvider.limitPrice)
+                                    // );
+                                  } else {
+
+                                    // closePositionReq = ClosePositionRequest(
+                                    //   postnId: int.parse(positionId ?? "0"),
+                                    //   productType: positionProvider.selectedProductType,
+                                    //   limitPrice: null,
+                                    // );
+
+                                  }
+                                  Navigator.pop(context);
+                                  showDialog(
+                                    context: context,
+                                    builder: (context) {
+                                      return deleteLadderAlertDialog(
+                                          "You sure you want to delete this ladder?",
+                                          ladderData);
+                                    },
+                                  );
+                                  // closePositionRequest(closePositionReq);
+
+                                }
+
+                                setStateSB((){});
+
+                              },
+                              child: Text('Proceed')),
+                        ),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: Text('Cancel'),
+                            style: OutlinedButton.styleFrom(
+                                side: BorderSide(
+                                  color: Colors.blue,
+                                )),
+                          ),
+                        ),
+                        SizedBox(
+                          width: 5,
+                        ),
+                      ],
+                    )
+                  ],
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(7),
+                    side: const BorderSide(
+                      color: Colors.white,
+                      width: 1,
+                    ),
+                  ),
+                  actionsAlignment: MainAxisAlignment.center,
+                  backgroundColor: const Color(0xFF15181F),
+                );
+              }
+          );
+        });
+  }
+
+  Widget buildLimitPriceTextField(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MyTextField(
+          textInputFormatters: <TextInputFormatter>[
+            FilteringTextInputFormatter.digitsOnly
+          ],
+          borderRadius: 5,
+
+          currencyFormat: false,
+          isFilled: true,
+          elevation: 0,
+          isLabelEnabled: false,
+          borderWidth: 1,
+          fillColor: Colors.transparent,
+          contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+
+          onChanged: (value) {
+            print(value);
+
+            if(value.isEmpty) {
+              ladderProvider.limitPrice = 'null';
+            } else {
+              ladderProvider.limitPrice = value;
+            }
+
+          },
+          borderColor: Colors.white,
+          labelText: "Enter Price",
+          hintText: "Enter Price",
+          maxLength: 9,
+          counterText: "",
+
+          overrideHintText: true,
+
+          focusedBorderColor: Colors.white,
+          isPasswordField: false,
+
+          isEnabled: true,
+          // showLeadingWidget: true,
+
+          keyboardType: TextInputType.number,
+
+          validator: (value) {
+
+          },
+        ),
+        (ladderProvider.limitPriceErrorText == "")
+            ? Container()
+            : Text(ladderProvider.limitPriceErrorText,
+            style: TextStyle(color: Colors.red))
+      ],
+    );
+  }
+
+  Widget buildLimitAndMarketDropDown(BuildContext context, setStateSB) {
+    return CustomContainer(
+      borderColor: Colors.white,
+      borderWidth: 1,
+      backgroundColor: Colors.transparent,
+      height: 40,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 8, right: 8.0),
+        child: DropdownButtonHideUnderline(
+            child: DropdownButton<String?>(
+              onChanged: (String? value) {
+                // tradeMainState.updateSelectedTickerForSimulation =
+                //     value;
+                ladderProvider.selectedProductType = value!;
+
+                print(ladderProvider.selectedProductType);
+
+                if(ladderProvider.selectedProductType == "MARKET") {
+                  ladderProvider.limitPrice = 'null';
+                }
+
+                if(ladderProvider.selectedProductType == "LIMIT") {
+                  ladderProvider.showLimitPriceTextField = true;
+                } else {
+                  ladderProvider.showLimitPriceTextField = false;
+                }
+                setStateSB((){});
+
+              },
+              dropdownColor: Colors.black,
+              value: ladderProvider.selectedProductType,
+              items: ladderProvider.productType
+                  .map((sortType) =>
+                  DropdownMenuItem<String>(
+                    child: Text(sortType!),
+                    value: sortType,
+                  ))
+                  .toList(),
+            )),
+      ),
+    );
+  }
+
+  Widget mergeLadderAlertDialog(BuildContext context, String message) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                20,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  message,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                TextButton(
+                  onPressed: () async {
+                    Navigator.pop(context);
+                  },
+                  child: const Text(
+                    "Ok",
+                    style: TextStyle(color: Color(0xFF0099CC)),
+                  ),
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  storeValueInLadderL1(BuildContext context, Ladder ladderData) {
+    mergeLadderProvider.selectedLadderL1 = merge_ladder.Ladder(
+      ladId: ladderData.ladId ?? 0,
+      ladUserId: ladderData.ladUserId ?? 0,
+      ladDefinitionId: ladderData.ladDefinitionId,
+      ladPositionId: ladderData.ladPositionId,
+      ladTicker: ladderData.ladTicker,
+      ladName: ladderData.ladName,
+      ladStatus: (ladderData.ladStatus == FilterOption.active)
+          ? merge_ladder.FilterOption.active
+          : merge_ladder.FilterOption.inactive,
+      ladTickerId: ladderData.ladTickerId ?? 0,
+      ladExchange: ladderData.ladExchange,
+      ladTradingMode: ladderData.ladTradingMode,
+      ladCashAllocated: ladderData.ladCashAllocated.toString(),
+      ladCashGain: ladderData.ladCashGain.toString(),
+      ladCashLeft: ladderData.ladCashLeft.toString(),
+      ladLastTradePrice: ladderData.ladLastTradePrice,
+      ladLastTradeOrderPrice: ladderData.ladLastTradeOrderPrice,
+      ladMinimumPrice: ladderData.ladMinimumPrice.toString(),
+      ladExtraCashGenerated: ladderData.ladExtraCashGenerated.toString(),
+      ladExtraCashLeft: ladderData.ladExtraCashLeft.toString(),
+      ladRealizedProfit: ladderData.ladRealizedProfit.toString(),
+      ladInitialBuyQuantity: ladderData.ladInitialBuyQuantity,
+      ladDefaultBuySellQuantity: ladderData.ladDefaultBuySellQuantity,
+      ladTargetPrice: ladderData.ladTargetPrice.toString(),
+      ladNumOfStepsAbove: ladderData.ladNumOfStepsAbove,
+      ladNumOfStepsBelow: ladderData.ladNumOfStepsBelow,
+      ladCashNeeded: ladderData.ladCashNeeded.toString(),
+      ladInitialBuyPrice: ladderData.ladInitialBuyPrice.toString(),
+      ladCurrentQuantity: ladderData.ladCurrentQuantity,
+      ladInitialBuyExecuted: ladderData.ladInitialBuyExecuted,
+    );
+  }
+
+  storeValueInLadderList(BuildContext context, List<Ladder> ladderDataList) {
+    mergeLadderProvider.ladderList.clear();
+    for (int i = 0; i < ladderDataList.length; i++) {
+      mergeLadderProvider.ladderList.add(merge_ladder.Ladder(
+        ladId: ladderDataList[i].ladId ?? 0,
+        ladUserId: ladderDataList[i].ladUserId ?? 0,
+        ladDefinitionId: ladderDataList[i].ladDefinitionId,
+        ladPositionId: ladderDataList[i].ladPositionId,
+        ladTicker: ladderDataList[i].ladTicker,
+        ladName: ladderDataList[i].ladName,
+        ladStatus: (ladderDataList[i].ladStatus == FilterOption.active)
+            ? merge_ladder.FilterOption.active
+            : merge_ladder.FilterOption.inactive,
+        ladTickerId: ladderDataList[i].ladTickerId ?? 0,
+        ladExchange: ladderDataList[i].ladExchange,
+        ladTradingMode: ladderDataList[i].ladTradingMode,
+        ladCashAllocated: ladderDataList[i].ladCashAllocated.toString(),
+        ladCashGain: ladderDataList[i].ladCashGain.toString(),
+        ladCashLeft: ladderDataList[i].ladCashLeft.toString(),
+        ladLastTradePrice: ladderDataList[i].ladLastTradePrice,
+        ladLastTradeOrderPrice: ladderDataList[i].ladLastTradeOrderPrice,
+        ladMinimumPrice: ladderDataList[i].ladMinimumPrice.toString(),
+        ladExtraCashGenerated:
+            ladderDataList[i].ladExtraCashGenerated.toString(),
+        ladExtraCashLeft: ladderDataList[i].ladExtraCashLeft.toString(),
+        ladRealizedProfit: ladderDataList[i].ladRealizedProfit.toString(),
+        ladInitialBuyQuantity: ladderDataList[i].ladInitialBuyQuantity,
+        ladDefaultBuySellQuantity: ladderDataList[i].ladDefaultBuySellQuantity,
+        ladTargetPrice: ladderDataList[i].ladTargetPrice.toString(),
+        ladNumOfStepsAbove: ladderDataList[i].ladNumOfStepsAbove,
+        ladNumOfStepsBelow: ladderDataList[i].ladNumOfStepsBelow,
+        ladCashNeeded: ladderDataList[i].ladCashNeeded.toString(),
+        ladInitialBuyPrice: ladderDataList[i].ladInitialBuyPrice.toString(),
+        ladCurrentQuantity: ladderDataList[i].ladCurrentQuantity,
+        ladInitialBuyExecuted: ladderDataList[i].ladInitialBuyExecuted,
+      ));
+    }
+  }
+
   Widget ladderUi(
-      {required Ladder ladderData,
+      {required LadderListModel stockLadder,
+      required Ladder ladderData,
       required ThemeProvider value,
       required LadderProvider ladderState,
       required int stockIndex,
@@ -447,7 +1171,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${amountToInrFormat(double.tryParse(ladderData.ladMinimumPrice))}/${amountToInrFormat(double.tryParse(ladderData.ladInitialBuyPrice))}/${amountToInrFormat(double.tryParse(ladderData.ladTargetPrice))}",
+                        "${amountToInrFormat(context, ladderData.ladMinimumPrice)}/${amountToInrFormat(context, ladderData.ladInitialBuyPrice)}/${amountToInrFormat(context, ladderData.ladTargetPrice)}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -475,7 +1199,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${amountToInrFormat(double.parse(ladderData.ladCashGain ?? "0.0"))}/${amountToInrFormat(double.parse(ladderData.ladCashNeeded))}",
+                        "${amountToInrFormat(context, ladderData.ladCashGain)}/${amountToInrFormat(context, ladderData.ladCashNeeded)}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -503,8 +1227,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        // "${amountToInrFormat(ladderData.ladCashAllocated)}/${amountToInrFormat(ladderData.ladMaxPurchaseCashGain + double.parse(ladderData.ladCashGain ?? "0.0") - cashNeeded)}",
-                        "${amountToInrFormat(double.tryParse(ladderData.ladCashAllocated))}/${amountToInrFormat(double.tryParse(ladderData.ladExtraCashGenerated))}",
+                        "${amountToInrFormat(context, ladderData.ladCashAllocated)}/${amountToInrFormat(context, ladderData.ladExtraCashGenerated)}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -522,7 +1245,7 @@ class _LadderTabState extends State<LadderTab> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Cash left: ",
+                        "Realized profit: ",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -532,7 +1255,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${amountToInrFormat(double.tryParse(ladderData.ladCashLeft))}",
+                        "${amountToInrFormat(context, ladderData.ladRealizedProfit)}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -587,7 +1310,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${(((double.tryParse(ladderData.ladTargetPrice) ?? 0.0) - (double.tryParse(ladderData.ladInitialBuyPrice) ?? 0.0)) / ladderData.ladNumOfStepsAbove).toStringAsFixed(2)}",
+                        "${amountToInrFormat(context, ladderData.ladStepSize)}",
                         style: TextStyle(
                           fontSize: 16,
                           color:
@@ -656,19 +1379,30 @@ class _LadderTabState extends State<LadderTab> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(5),
                     ),
-                    side: const BorderSide(
-                      color: Color(0xFF0099CC),
+                    side: BorderSide(
+                      color: (ladderData.noFollowup == false)
+                          ?Color(0xFF0099CC):Colors.grey,
                     ),
                   ),
                   onPressed: () {
-                    if (!modifyBtnClick) {
-                      modifyBtnClick = true;
-                      modifyLadder(ladderData);
+                    if(ladderData.noFollowup == false) {
+                      if (!modifyBtnClick) {
+                        modifyBtnClick = true;
+                        showDialog(
+                          context: context,
+                          builder: (context) => buildModifyOptions(
+                              context, ladderData, stockLadder),
+                        );
+                      }
                     }
+
                   },
-                  child: const Text(
+                  child: Text(
                     "Modify",
-                    style: TextStyle(color: Color(0xFF0099CC)),
+                    style: TextStyle(
+                        color: (ladderData.noFollowup == false)
+                            ?Color(0xFF0099CC):Colors.grey,
+                    ),
                   ),
                 ),
               ),
@@ -678,17 +1412,22 @@ class _LadderTabState extends State<LadderTab> {
               Expanded(
                 child: ElevatedButton(
                   onPressed: () async {
-                    if (!modifyBtnClick) {
-                      modifyBtnClick = true;
-                      toggleLadderStatus(ladderData, ladderData.ladStatus,
-                          ladderData.ladStatus == FilterOption.inactive);
+                    if(ladderData.noFollowup == false) {
+                      if (!modifyBtnClick) {
+                        modifyBtnClick = true;
+                        toggleLadderStatus(ladderData, ladderData.ladStatus,
+                            ladderData.ladStatus == FilterOption.inactive);
+                      }
                     }
+
                   },
                   style: ElevatedButton.styleFrom(
                       backgroundColor:
-                          ladderData.ladStatus == FilterOption.inactive
+                      (ladderData.noFollowup == false)
+                          ?(ladderData.ladStatus == FilterOption.inactive)
                               ? Colors.blue
-                              : Colors.red),
+                              : Colors.red
+                          :Colors.grey),
                   child: Text(
                     ladderData.ladStatus == FilterOption.inactive
                         ? "Activate Ladder"
@@ -744,7 +1483,7 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   SizedBox(width: 5),
                   Text(
-                    "${amountToInrFormat(double.tryParse(stockLadderData.currentPrice ?? "0.0"))}",
+                    "${amountToInrFormat(context, stockLadderData.currentPrice)}",
                     style: TextStyle(
                         fontSize: 16,
                         color:
@@ -813,6 +1552,7 @@ class _LadderTabState extends State<LadderTab> {
                         stockLadderData.selectedFilter ==
                             stockLadderData.ladders[i].ladStatus)
                       ladderUi(
+                          stockLadder: stockLadderData,
                           ladderData: stockLadderData.ladders[i],
                           ladderState: ladderState,
                           stockIndex: stockIndex,
@@ -828,6 +1568,13 @@ class _LadderTabState extends State<LadderTab> {
 
   @override
   Widget build(BuildContext context) {
+    fundsProvider = Provider.of<FundsProvider>(context, listen: true);
+    ladderAddOrWithdrawCashProvider =
+        Provider.of<LadderAddOrWithdrawCashProvider>(context, listen: true);
+    navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
+    mergeLadderProvider =
+        Provider.of<MergeLadderProvider>(context, listen: true);
+    ladderProvider = Provider.of<LadderProvider>(context, listen: true);
     return Consumer<ThemeProvider>(builder: (context, value, child) {
       return Consumer<LadderProvider>(builder: (_, state, __) {
         return state.isLoading
@@ -851,5 +1598,114 @@ class _LadderTabState extends State<LadderTab> {
                   );
       });
     });
+  }
+
+  Widget deleteLadderAlertDialog(String msg, Ladder ladderData) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                20,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () async {
+                        Navigator.of(context).pop();
+                        deleteLadder(ladderData);
+                      },
+                      child: const Text(
+                        "Save",
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: const Text(
+                        "Cancel",
+                        style: TextStyle(
+                          color: Colors.red,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void deleteLadder(Ladder ladderData) async {
+    try {
+      if (ladderData.ladStatus == "ACTIVE") {
+        await LadderRestApiService().toggleLadderActivationStatus(
+          ToggleLadderActivationStatusRequest(
+              ladId: ladderData.ladId,
+              ladStatus: "INACTIVE",
+              ladReinvestExtraCash: false),
+        );
+      }
+
+      double? tempLimitPrice;
+
+      if(ladderProvider.selectedProductType == "LIMIT") {
+
+        tempLimitPrice =  double.parse(ladderProvider.limitPrice);
+
+      } else {
+
+        tempLimitPrice = null;
+
+
+      }
+      String? res =
+          await LadderRestApiService().deleteLadder(DeleteLadderRequest(
+        ladId: ladderData.ladId,
+            productType: ladderProvider.selectedProductType,
+            limitPrice: tempLimitPrice,
+      ));
+      Fluttertoast.showToast(msg: res);
+      callInitialApi();
+      // Navigator.pop(context);
+      // updateLadderList!();
+    } on HttpApiException catch (err) {
+      print(err);
+    }
   }
 }

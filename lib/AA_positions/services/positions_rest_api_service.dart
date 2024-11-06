@@ -1,6 +1,9 @@
 import 'dart:convert';
+import 'package:dozen_diamond/AA_positions/constants/position_rest_api_service_dummy_data.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../global/constants/app_modules.dart';
@@ -9,7 +12,7 @@ import 'package:dozen_diamond/global/constants/api_constants.dart';
 import '../../authentication/services/authentication_rest_api_service.dart';
 import '../models/close_position_request.dart';
 import '../models/close_position_response.dart';
-import '../models/get_all_position_response.dart';
+import '../models/get_all_open_position_response.dart';
 import '../models/user_position_download_csv_response.dart';
 
 class PositionRestApiService {
@@ -18,16 +21,18 @@ class PositionRestApiService {
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
 
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<GetAllPositionResponse?> getAllPosition() async {
+  Future<GetAllOpenPositionsResponse?> getAllOpenPositions(
+      CurrencyConstants currencyConstantsProvider) async {
     try {
       var accessToken = await authentication.generateToken();
 
       final userId = await authentication.getUserID();
-      Uri url = Uri.parse("$baseUrl$userId/position");
+      Uri url = Uri.parse("$baseUrl_v2$userId/open-positions/fetch-all");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
@@ -41,12 +46,18 @@ class PositionRestApiService {
       );
 
       if (httpStatusChecker(response)) {
-        return GetAllPositionResponse().fromJson(jsonDecode(response.body));
+        return GetAllOpenPositionsResponse()
+            .fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
-      throw e;
+      if (kDebugMode || kIsWeb) {
+        return PositionRestApiServiceDummyData()
+            .getOpenPositionsDummyData(currencyConstantsProvider);
+      } else {
+        throw e;
+      }
     }
   }
 
@@ -57,7 +68,7 @@ class PositionRestApiService {
 
       final userId = await authentication.getUserID();
       var payload = json.encode(closePositon.toJson());
-      var url = Uri.parse("$baseUrl$userId/position/close");
+      var url = Uri.parse("$baseUrl_v2$userId/position/close");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
@@ -69,6 +80,11 @@ class PositionRestApiService {
           );
         },
       );
+
+      print("below is data of position close api");
+      print(url);
+      print(payload);
+      print(response.body);
       if (httpStatusChecker(response)) {
         return ClosePositionResponse().fromJson(jsonDecode(response.body));
       } else {
@@ -84,7 +100,8 @@ class PositionRestApiService {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var url = Uri.parse("$baseUrl$userId/position/downloadCsv");
+      // var url = Uri.parse("$baseUrl$userId/position/downloadCsv");
+      var url = Uri.parse("$baseUrl_v2$userId/position/downloadCsv");
       var response = await http.get(url, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,

@@ -1,4 +1,4 @@
-import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
+import '../models/get_all_unsettled_trade_list_response.dart';
 import '../../AC_trades/models/total_position_trade_action_request.dart';
 import '../../AC_trades/widgets/reduce_trade_confirm_dialog.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +30,7 @@ class _ReduceTradeDialogState extends State<ReduceTradeDialog> {
   void initState() {
     super.initState();
     // _limitOrderPriceController.text = widget.tradeData
-    _limitOrderPriceController.text = widget.tradeData.stockCurrentPrice!;
+    // _limitOrderPriceController.text = widget.tradeData.stockCurrentPrice!;
     _limitOrderReduceTrade.addListener(() {
       if (mounted) {
         setState(() {
@@ -39,8 +39,8 @@ class _ReduceTradeDialogState extends State<ReduceTradeDialog> {
             _reduceTradePriceFocus.requestFocus();
           } else {
             _limitOrder = false;
-            _limitOrderPriceController.text =
-                widget.tradeData.stockCurrentPrice!;
+            // _limitOrderPriceController.text =
+            //     widget.tradeData.stockCurrentPrice!;
           }
         });
       }
@@ -96,10 +96,12 @@ class _ReduceTradeDialogState extends State<ReduceTradeDialog> {
       return "Please enter valid value";
     } else if (RegExp(r'^0+$').hasMatch(value)) {
       return "Please enter value greater than zero";
-    } else if (double.parse(_limitOrderPriceController.text) <
-        double.parse(widget.tradeData.stockCurrentPrice!)) {
-      return "Please enter sell price greater or equal to current stock price";
-    } else {
+    }
+    //  else if (double.parse(_limitOrderPriceController.text) <
+    //     double.parse(widget.tradeData.stockCurrentPrice!)) {
+    //   return "Please enter sell price greater or equal to current stock price";
+    // }
+    else {
       return null;
     }
   }
@@ -135,8 +137,9 @@ class _ReduceTradeDialogState extends State<ReduceTradeDialog> {
                       return 'Please enter number of units to reduce';
                     } else if (RegExp(r'^0+$').hasMatch(value)) {
                       return "Please enter value greater than zero";
-                    } else if (int.parse(value) > widget.tradeData.tradeUnit!) {
-                      return "Please enter quantity less than or equal trade quantity (${widget.tradeData.tradeUnit!} units)";
+                    } else if (int.parse(value) >
+                        widget.tradeData.tradeTotalUnits!) {
+                      return "Please enter quantity less than or equal trade quantity (${widget.tradeData.tradeTotalUnits!} units)";
                     } else {
                       return null;
                     }
@@ -189,10 +192,10 @@ class _ReduceTradeDialogState extends State<ReduceTradeDialog> {
                         });
                         if (mounted) {
                           setState(() {
-                            _limitPriceGreaterthanCurrent =
-                                double.parse(_limitOrderPriceController.text) !=
-                                    double.parse(
-                                        widget.tradeData.stockCurrentPrice!);
+                            // _limitPriceGreaterthanCurrent =
+                            //     double.parse(_limitOrderPriceController.text) !=
+                            //         double.parse(
+                            //             widget.tradeData.stockCurrentPrice!);
                           });
                         }
                       },
@@ -248,9 +251,11 @@ class _ReduceTradeDialogState extends State<ReduceTradeDialog> {
                                       _limitOrderPriceController.text,
                                   reduceTradeUnit: int.parse(
                                       _reduceTradeUnitController.text),
-                                  limitOrder: _limitOrder &&
-                                      _limitOrderPriceController.text !=
-                                          widget.tradeData.stockCurrentPrice,
+                                  limitOrder: _limitOrder
+                                  //  &&
+                                  //     _limitOrderPriceController.text !=
+                                  //         widget.tradeData.stockCurrentPrice
+                                  ,
                                   stockCurrentPosition:
                                       value.data!.curntPositionUnit,
                                   currentBalance: value.data!.curntBalance,

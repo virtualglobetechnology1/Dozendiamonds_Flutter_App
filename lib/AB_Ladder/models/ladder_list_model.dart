@@ -3,10 +3,10 @@ enum FilterOption { both, active, inactive }
 class LadderListModel {
   String? stockName;
   List<Ladder> ladders;
-  String? currentPrice;
+  double currentPrice;
   FilterOption selectedFilter;
   LadderListModel({
-    this.currentPrice,
+    this.currentPrice = 0.0,
     this.stockName = "",
     this.selectedFilter = FilterOption.both,
     required this.ladders,
@@ -15,35 +15,37 @@ class LadderListModel {
 
 class Ladder {
   bool isVisible;
-  final int ladId;
-  final int ladUserId;
+  final int? ladId;
+  final int? ladUserId;
   final int? ladDefinitionId;
   final int? ladPositionId;
   final String ladTicker;
   final String ladName;
   final FilterOption ladStatus;
-  final int ladTickerId;
+  final int? ladTickerId;
   final String ladExchange;
   final String ladTradingMode;
-  final String ladCashAllocated;
-  final String ladCashGain;
-  final String ladCashLeft;
-  final String ladMinimumPrice;
-  final String ladExtraCashGenerated;
-  final String ladExtraCashLeft;
-  final double ladLastTradePrice;
-  final double ladLastTradeOrderPrice;
-  final String ladRealizedProfit;
+  double ladCashAllocated;
+  double ladCashGain;
+  double ladCashLeft;
+  double ladMinimumPrice;
+  double ladExtraCashGenerated;
+  double ladStepSize;
+  double ladExtraCashLeft;
+  double ladLastTradePrice;
+  double ladLastTradeOrderPrice;
+  double ladRealizedProfit;
   final int ladInitialBuyQuantity;
   final int ladDefaultBuySellQuantity;
-  final String ladTargetPrice;
+  double ladTargetPrice;
   final int ladNumOfStepsAbove;
   final int ladNumOfStepsBelow;
-  final String ladCashNeeded;
-  final String ladInitialBuyPrice;
+  double ladCashNeeded;
+  double ladInitialBuyPrice;
   final int ladCurrentQuantity;
   final int ladInitialBuyExecuted;
   final int? ladRecentTradeId;
+  bool noFollowup = false;
 
   Ladder({
     this.isVisible = true, // Default value for visibility
@@ -72,9 +74,11 @@ class Ladder {
     required this.ladNumOfStepsAbove,
     required this.ladNumOfStepsBelow,
     required this.ladCashNeeded,
+    required this.ladStepSize,
     required this.ladInitialBuyPrice,
     required this.ladCurrentQuantity,
     required this.ladInitialBuyExecuted,
     this.ladRecentTradeId,
+    this.noFollowup = false,
   });
 }

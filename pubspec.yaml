@@ -34,8 +34,8 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
   intl: ^0.18.0
-  firebase_core: 
-  firebase_messaging: 
+  firebase_core:
+  firebase_messaging:
   google_fonts:
   # intl: ^0.15.2
   font_awesome_flutter: ^10.1.0
@@ -61,6 +61,7 @@ dependencies:
   flutter_pw_validator: ^1.6.0
   flutter_advanced_switch: ^3.0.1
   package_info_plus: ^4.2.0
+  csv:
 
 dev_dependencies:
   flutter_test:
@@ -78,7 +79,6 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   adaptive_icon_foreground: "lib/global/assets/logos/dozendiamond_logo2.jpeg"
   adaptive_icon_background: "#000000"
-  
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -147,6 +147,27 @@ flutter:
     - lib/global/assets/icons/ic_profit.png
     - lib/global/assets/icons/data-analytics-icon.png
     - lib/global/assets/images/
+    - lib/AB_Ladder/assets/
+    - lib/ZH_Analysis/assets/JSON/
+    - lib/ZH_analysisProfitVsPrice/assets/
+    - lib/ZH_analysisProfitVsPrice/assets/JSON/
+    - lib/ZH_analysisPriceVsNumberOfStocks/assets/
+    - lib/ZH_analysisPriceVsNumberOfStocks/assets/JSON/
+    - lib/ZH_analysisUnsettledClosestBuy/assets/
+    - lib/ZH_analysisUnsettledClosestBuy/assets/JSON/
+    - lib/ZH_analysisSettledClosestTrade/assets/
+    - lib/ZH_analysisSettledClosestTrade/assets/JSON/
+    - lib/ZH_analysisUnsettledRecentBuy/assets/
+    - lib/ZH_analysisUnsettledRecentBuy/assets/JSON/
+    - lib/ZH_analysisSettledRecentTrade/assets/
+    - lib/ZH_analysisSettledRecentTrade/assets/JSON/
+    - lib/F_Funds/assets/
+    - lib/F_Funds/assets/JSON/
+    - lib/ZH_analysisTradeAnalytics/assets/
+    - lib/ZH_analysisTradeAnalytics/assets/JSON/
+    - lib/ZH_analysisAlpha/assets/
+    - lib/ZH_analysisAlpha/assets/JSON/
+    - lib/manage_brokers/assets/
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/global/assets-and-images/#resolution-aware
 
@@ -159,13 +180,12 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: Roboto_Condensed
+    - family: Poppins
       fonts:
-        - asset: lib/global/assets/fonts/Roboto_Condensed/RobotoCondensed-Regular.ttf
-        - asset: lib/global/assets/fonts/Roboto_Condensed/RobotoCondensed-Bold.ttf
+        - asset: lib/global/assets/fonts/Poppins/Poppins-Regular.ttf
+        - asset: lib/global/assets/fonts/Poppins/Poppins-Bold.ttf
           weight: 700
-        - asset: lib/global/assets/fonts/Roboto_Condensed/RobotoCondensed-Italic.ttf
+        - asset: lib/global/assets/fonts/Poppins/Poppins-Italic.ttf
           style: italic
-        - asset: lib/global/assets/fonts/Roboto_Condensed/RobotoCondensed-Light.ttf
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages

@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
@@ -371,8 +372,10 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                                             padding: EdgeInsets.symmetric(
                                                 vertical: 5, horizontal: 5),
                                             child: Text(
-                                              amountToInrFormat(double.parse(
-                                                      tableData.price!)) ??
+                                              amountToInrFormat(
+                                                      context,
+                                                      double.parse(
+                                                          tableData.price!)) ??
                                                   "N/A",
                                               textAlign: TextAlign.center,
                                             )),
@@ -384,6 +387,7 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                                                     0
                                                 ? Text(
                                                     amountToInrFormat(
+                                                            context,
                                                             double.parse(
                                                                 tableData
                                                                     .cost!)) ??
@@ -391,7 +395,7 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                                                     textAlign: TextAlign.center,
                                                   )
                                                 : Text(
-                                                    "{ ${amountToInrFormat(double.parse(tableData.cost!))} }",
+                                                    "{ ${amountToInrFormat(context, double.parse(tableData.cost!))} }",
                                                     textAlign: TextAlign.center,
                                                     style: TextStyle(
                                                         color: Colors.orange),
@@ -403,14 +407,16 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
                                                         tableData.profit!) >=
                                                     0
                                                 ? Text(
-                                                    amountToInrFormat(double
-                                                            .parse(tableData
-                                                                .profit!)) ??
+                                                    amountToInrFormat(
+                                                            context,
+                                                            double.parse(
+                                                                tableData
+                                                                    .profit!)) ??
                                                         "N/A",
                                                     textAlign: TextAlign.center,
                                                   )
                                                 : Text(
-                                                    "{ ${amountToInrFormat(double.parse(tableData.profit!))} }",
+                                                    "{ ${amountToInrFormat(context, double.parse(tableData.profit!))} }",
                                                     textAlign: TextAlign.center,
                                                     style: TextStyle(
                                                         color: Colors.orange),
@@ -504,6 +510,7 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       // drawer: const NavigationDrawerWidget(),
@@ -511,61 +518,71 @@ class _AnalysisTradeAnalyticsState extends State<AnalysisTradeAnalytics> {
         child: Stack(
           children: [
             SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    height: AppBar().preferredSize.height * 1.2,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 18, vertical: 5),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                            style: TextStyle(
-                              fontSize: 20,
+              child: Center(
+                child: Container(
+                  width: screenWidth == 0 ? null : screenWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: AppBar().preferredSize.height * 1.2,
+                      ),
+                      Container(
+                        margin:
+                            EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                                style: TextStyle(
+                                  fontSize: 20,
+                                ),
+                              ),
                             ),
-                          ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: 18),
-                    child: Wrap(
-                      children: [
-                        // stockListDropdown(),
-                        SizedBox(
-                          width: 10,
-                          // height: 50,
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Container(
+                        margin: EdgeInsets.symmetric(horizontal: 18),
+                        child: Wrap(
+                          children: [
+                            // stockListDropdown(),
+                            SizedBox(
+                              width: 10,
+                              // height: 50,
+                            ),
+                            // analysisDropdown(),
+                            SizedBox(
+                              width: 10,
+                              // height: 50,
+                            ),
+                            filterDataByTimeAllTrade(),
+                          ],
                         ),
-                        // analysisDropdown(),
-                        SizedBox(
-                          width: 10,
-                          // height: 50,
-                        ),
-                        filterDataByTimeAllTrade(),
-                      ],
-                    ),
+                      ),
+                      _selectedAnalysisType!.itemId == 14 //6
+                          ? allTrade != null
+                              ? allTradeWidget()
+                              : Container(
+                                  margin: EdgeInsets.only(top: 10, left: 40),
+                                  child: Text(warningMessage!),
+                                )
+                          : Container(),
+                    ],
                   ),
-                  _selectedAnalysisType!.itemId == 6
-                      ? allTrade != null
-                          ? allTradeWidget()
-                          : Container(
-                              margin: EdgeInsets.only(top: 10, left: 40),
-                              child: Text(warningMessage!),
-                            )
-                      : Container(),
-                ],
+                ),
               ),
             ),
-            CustomHomeAppBarWithProvider(backButton: true),
+            CustomHomeAppBarWithProvider(
+              backButton: true,
+              widthOfWidget: screenWidth,
+              isForPop: true,
+            ),
           ],
         ),
       ),

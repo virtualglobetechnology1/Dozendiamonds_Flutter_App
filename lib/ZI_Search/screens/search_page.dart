@@ -1,4 +1,6 @@
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
@@ -27,6 +29,7 @@ class _SearchPageState extends State<SearchPage> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   late SearchProvider searchProvider;
   late NavigationProvider _navigationProvider;
+  CurrencyConstants? _currencyConstantsProvider;
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -37,13 +40,15 @@ class _SearchPageState extends State<SearchPage> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      _currencyConstantsProvider =
+          Provider.of<CurrencyConstants>(context, listen: false);
       prepareScreen();
     });
   }
 
   Future<void> prepareScreen() async {
     searchProvider = Provider.of<SearchProvider>(context, listen: false);
-    await searchProvider.getSelectedStockList();
+    await searchProvider.getSelectedStockList(_currencyConstantsProvider!);
     searchProvider.searchingStockByNameNew(searchProvider.currentPage);
     searchProvider.getSectorList();
     _navigationProvider =
@@ -52,7 +57,7 @@ class _SearchPageState extends State<SearchPage> {
     Future.delayed(Duration.zero).then((value) async {
       await showDialog(
           context: context,
-          builder: (ctx) => filterDialogbox(),
+          builder: (ctx) => filterDialogbox(context),
           barrierDismissible: false);
     });
   }
@@ -64,7 +69,10 @@ class _SearchPageState extends State<SearchPage> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     searchProvider = Provider.of<SearchProvider>(context, listen: true);
+    _navigationProvider =
+        Provider.of<NavigationProvider>(context, listen: true);
     return Scaffold(
       key: _key,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -73,25 +81,30 @@ class _SearchPageState extends State<SearchPage> {
       body: SafeArea(
         child: Stack(
           children: [
-            Column(
-              children: [
-                SizedBox(
-                  height: AppBar().preferredSize.height * 1.2,
-                ),
-                Row(
+            Center(
+              child: Container(
+                width: screenWidth,
+                child: Column(
                   children: [
-                    searchBar(),
-                    stockFilterDialogBoxBtn(),
+                    SizedBox(
+                      height: AppBar().preferredSize.height * 1.2,
+                    ),
+                    Row(
+                      children: [
+                        searchBar(),
+                        stockFilterDialogBoxBtn(),
+                      ],
+                    ),
+                    searchedStockListing(),
+                    (!searchProvider.isLoading)
+                        ? searchedStockPaginationBtns()
+                        : Container(),
+                    if (searchProvider.selectedStockList.data != null &&
+                        searchProvider.selectedStockList.data!.isNotEmpty)
+                      ...selectedStockListing(),
                   ],
                 ),
-                searchedStockListing(),
-                (!searchProvider.isLoading)
-                    ? searchedStockPaginationBtns()
-                    : Container(),
-                if (searchProvider.selectedStockList.data != null &&
-                    searchProvider.selectedStockList.data!.isNotEmpty)
-                  ...selectedStockListing(),
-              ],
+              ),
             ),
             CustomHomeAppBarWithProvider(
               backButton: false,
@@ -104,12 +117,13 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  Widget filterDialogbox() {
+  Widget filterDialogbox(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Container(
         padding: const EdgeInsets.only(bottom: 5),
-        width: double.infinity,
+        width: screenWidth,
         decoration: BoxDecoration(
           color: Color(
               0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
@@ -122,8 +136,15 @@ class _SearchPageState extends State<SearchPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+                IconButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  icon: Icon(Icons.close),
+                  iconSize: 20,
+                ),
                 Container(
                   margin: const EdgeInsets.symmetric(
                     vertical: 20,
@@ -136,6 +157,9 @@ class _SearchPageState extends State<SearchPage> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
+                ),
+                SizedBox(
+                  width: 60,
                 ),
               ],
             ),
@@ -215,6 +239,7 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   Widget sectorListDialogBox() {
+    double screenWidth = screenWidthRecognizer(context);
     return StatefulBuilder(
       builder: (context, _localState) {
         if (searchProvider.sectorList.isEmpty) {
@@ -228,7 +253,7 @@ class _SearchPageState extends State<SearchPage> {
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           backgroundColor: const Color(0xff1c1c1c),
           child: Container(
-            width: double.infinity,
+            width: screenWidth,
             decoration: BoxDecoration(
               color: const Color(0xff1c1c1c),
               borderRadius: BorderRadius.circular(20),
@@ -305,16 +330,18 @@ class _SearchPageState extends State<SearchPage> {
                                               searchProvider.isLoading = true;
                                               searchProvider.selectedSector =
                                                   e.stockName;
-                                              await Navigator.of(context).push(
-                                                MaterialPageRoute(
-                                                  builder: (_) {
-                                                    return StockBySectorPage(
-                                                      refreshProviderState:
-                                                          true,
-                                                    );
-                                                  },
-                                                ),
-                                              );
+                                              _navigationProvider
+                                                  .selectedIndex = 9;
+                                              // await Navigator.of(context).push(
+                                              //   MaterialPageRoute(
+                                              //     builder: (_) {
+                                              //       return StockBySectorPage(
+                                              //         refreshProviderState:
+                                              //             true,
+                                              //       );
+                                              //     },
+                                              //   ),
+                                              // );
                                               // searchProvider.getSelectedStockList().then((value) {
                                               //   searchProvider.searchingStocKByName(
                                               //       searchProvider.currentPage);
@@ -541,7 +568,7 @@ class _SearchPageState extends State<SearchPage> {
       onTap: () async {
         await showDialog(
             context: context,
-            builder: (ctx) => filterDialogbox(),
+            builder: (ctx) => filterDialogbox(context),
             barrierDismissible: false);
       },
       child: Padding(
@@ -549,6 +576,11 @@ class _SearchPageState extends State<SearchPage> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
+            // Container(
+            //   height: 22,
+            //   width: 22,
+            //   color: Colors.red,
+            // ),
             Image.asset(
               "lib/global/assets/icons/filter.png",
               height: 22,
@@ -709,6 +741,7 @@ class _SearchPageState extends State<SearchPage> {
         children: [
           Container(
             margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+            height: 27,
             alignment: Alignment.centerLeft,
             child: ElevatedButton(
                 onPressed: () async {
@@ -726,8 +759,8 @@ class _SearchPageState extends State<SearchPage> {
                         "the next button in search ${_navigationProvider.selectedIndex}");
                   }
                 },
-                style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
-                child: Text('Next', style: TextStyle(fontSize: 17))),
+                style: ElevatedButton.styleFrom(),
+                child: Text('Assign cash', style: TextStyle(fontSize: 17))),
           ),
         ],
       ),

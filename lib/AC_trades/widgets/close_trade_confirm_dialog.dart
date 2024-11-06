@@ -4,11 +4,13 @@ import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:provider/provider.dart';
 
 import '../../AC_trades/models/close_trade_request.dart';
 import 'package:flutter/material.dart';
-import '../../AC_trades/models/get_all_executed_trade_list_response.dart';
+import '../models/get_all_unsettled_trade_list_response.dart';
 
 import '../services/trades_rest_api_service.dart';
 
@@ -45,13 +47,14 @@ class _CloseTradeConfirmDialogState extends State<CloseTradeConfirmDialog> {
   LadderProvider? _ladderProvider;
   ActivityProvider? _activityProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
+  CurrencyConstants? _currencyConstantsProvider;
 
   Future<void> refreshDataAfterCloseTrade() async {
     try {
-      await _tradesProvider!.fetchTrades();
-      await _orderProvider!.fetchOrders();
-      await _positionProvider!.fetchPositions();
-      await _ladderProvider!.fetchAllLadder();
+      await _tradesProvider!.fetchTrades(_currencyConstantsProvider!);
+      await _orderProvider!.fetchOrders(_currencyConstantsProvider!);
+      await _positionProvider!.fetchPositions(_currencyConstantsProvider!);
+      await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!);
       await _activityProvider!.fetchActivities();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
     } on HttpApiException catch (err) {
@@ -61,13 +64,15 @@ class _CloseTradeConfirmDialogState extends State<CloseTradeConfirmDialog> {
 
   @override
   Widget build(BuildContext context) {
-    String? stockName = widget.tradeData.tradeStockName;
+    _currencyConstantsProvider =
+        Provider.of<CurrencyConstants>(context, listen: true);
+    String? stockName = widget.tradeData.tradeTicker;
     int? totalPositionAfterAction = widget.totalPositonAfterAction!;
     double reduceOrderPrice = double.parse(widget.reduceOrderPrice!);
     int? reduceTradeUnit = widget.reduceTradeUnit;
     int? stockCurrentPosition = widget.stockCurrentPosition!;
-    double? stockCurrentPrice =
-        double.parse(widget.tradeData.stockCurrentPrice!);
+    // double? stockCurrentPrice =
+    //     double.parse(widget.tradeData.stockCurrentPrice!);
     double? gainLossOnReplicate =
         (totalPositionAfterAction - stockCurrentPosition) * reduceOrderPrice;
     double currentBalance = double.parse(widget.currentBalance!);
@@ -126,7 +131,8 @@ class _CloseTradeConfirmDialogState extends State<CloseTradeConfirmDialog> {
               Expanded(child: Text("$stockName current total value")),
               Expanded(
                   child: Text(
-                "${stockCurrentPosition * stockCurrentPrice}",
+                "N/A",
+                // "${stockCurrentPosition * stockCurrentPrice}",
                 textAlign: TextAlign.end,
               ))
             ],

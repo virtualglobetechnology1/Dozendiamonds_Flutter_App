@@ -1,14 +1,18 @@
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
-import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../../AA_positions/models/close_position_request.dart';
 import 'package:flutter/material.dart';
 
 import '../../global/services/num_formatting.dart';
-import '../../AA_positions/models/get_all_position_response.dart';
+import '../../global/widgets/custom_container.dart';
+import '../../global/widgets/my_text_field.dart';
+import '../models/get_all_open_position_response.dart';
 import '../services/positions_rest_api_service.dart';
 
 class PositionsTab extends StatefulWidget {
@@ -22,12 +26,15 @@ class PositionsTab extends StatefulWidget {
 class _PositionsTabState extends State<PositionsTab> {
   List<bool> activePositionVisible = [];
   bool isError = false;
-  GetAllPositionResponse? getAllPositionResponse;
+  GetAllOpenPositionsResponse? getAllPositionResponse;
   PositionProvider? _positionProvider;
   TradeMainProvider? _tradeMainProvider;
   ClosePositionRequest? closePositionReq;
   LadderProvider? _ladderProvider;
+  CurrencyConstants? _currencyConstantsProvider;
   String? stockName;
+
+  late PositionProvider positionProvider;
 
   @override
   void initState() {
@@ -35,22 +42,26 @@ class _PositionsTabState extends State<PositionsTab> {
     _positionProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
     _ladderProvider = Provider.of(context, listen: false);
+    _currencyConstantsProvider = Provider.of(context, listen: false);
     getPosition();
   }
 
   void getPosition() {
-    _positionProvider!.fetchPositions().then((value) {}).catchError((err) {
+    _positionProvider!
+        .fetchPositions(_currencyConstantsProvider!)
+        .then((value) {})
+        .catchError((err) {
       print(err);
     });
   }
 
-  void closePositionRequest() async {
-    await PositionRestApiService().closePosition(closePositionReq!).then((res) {
+  void closePositionRequest(ClosePositionRequest requst) async {
+    await PositionRestApiService().closePosition(requst).then((res) {
       if (res.status!) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text("$stockName position closed successfully"),
+              content: Text("position closed successfully"),
             ),
           );
         }
@@ -58,98 +69,230 @@ class _PositionsTabState extends State<PositionsTab> {
     }).catchError((err) {
       print(err);
     });
-    _positionProvider!.fetchPositions();
+    _positionProvider!.fetchPositions(_currencyConstantsProvider!);
   }
 
-  Future<void> closePositionDialog(String? stock, int? quantity,
-      String? totalReturn, ClosePositionRequest closePositnRequest) {
+    Future<void> closePositionDialog(String? positionId, int? quantity) {
     return showDialog(
         context: context,
         builder: (BuildContext context) {
-          return AlertDialog(
-            title: Text(
-              'Close position for $stockName',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.blue,
-              ),
-            ),
-            content: Text(
-                'Are you sure you want to close postion for $stockName ? \nTotal return: $totalReturn \nTotal quantity: $quantity'),
-            actions: [
-              Row(
-                children: [
-                  SizedBox(
-                    width: 5,
+          return StatefulBuilder(
+              builder: (context, setStateSB) {
+              return AlertDialog(
+                title: Text(
+                  'Close position',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.blue,
                   ),
-                  Expanded(
-                    child: ElevatedButton(
-                        onPressed: () async {
-                          closePositionReq = closePositnRequest;
-                          stockName = stock;
-                          Navigator.pop(context);
-                          closePositionRequest();
-                        },
-                        child: Text('Proceed')),
-                  ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      child: Text('Cancel'),
-                      style: OutlinedButton.styleFrom(
-                          side: BorderSide(
-                        color: Colors.blue,
-                      )),
+                ),
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                        'Select Product type'
                     ),
-                  ),
-                  SizedBox(
-                    width: 5,
-                  ),
+
+                    SizedBox(
+                      height: 5,
+                    ),
+
+                    buildClosePositionDropDown(context, setStateSB),
+
+                    SizedBox(
+                      height: 5,
+                    ),
+
+                    (positionProvider.showLimitPriceTextField)
+                        ?buildClosePositionPriceTextField(context)
+                        :Container(),
+                  ],
+                ),
+                actions: [
+                  Row(
+                    children: [
+                      SizedBox(
+                        width: 5,
+                      ),
+                      Expanded(
+                        child: ElevatedButton(
+                            onPressed: () async {
+                              ClosePositionRequest closePositionReq;
+                              // stockName = stock;
+
+                              if(positionProvider.selectedProductType == "LIMIT" && positionProvider.limitPrice == 'null') {
+                                positionProvider.limitPriceErrorText = "Please enter limit price";
+                              } else {
+
+                                if(positionProvider.selectedProductType == "LIMIT") {
+
+                                  closePositionReq = ClosePositionRequest(
+                                      postnId: int.parse(positionId ?? "0"),
+                                      productType: positionProvider.selectedProductType,
+                                      limitPrice: double.parse(positionProvider.limitPrice)
+                                  );
+                                } else {
+
+                                  closePositionReq = ClosePositionRequest(
+                                      postnId: int.parse(positionId ?? "0"),
+                                      productType: positionProvider.selectedProductType,
+                                      limitPrice: null,
+                                  );
+
+                                }
+                                Navigator.pop(context);
+                                closePositionRequest(closePositionReq);
+
+                              }
+
+                              setStateSB((){});
+
+                            },
+                            child: Text('Proceed')),
+                      ),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                          child: Text('Cancel'),
+                          style: OutlinedButton.styleFrom(
+                              side: BorderSide(
+                            color: Colors.blue,
+                          )),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 5,
+                      ),
+                    ],
+                  )
                 ],
-              )
-            ],
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(7),
-              side: const BorderSide(
-                color: Colors.white,
-                width: 1,
-              ),
-            ),
-            actionsAlignment: MainAxisAlignment.center,
-            backgroundColor: const Color(0xFF15181F),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(7),
+                  side: const BorderSide(
+                    color: Colors.white,
+                    width: 1,
+                  ),
+                ),
+                actionsAlignment: MainAxisAlignment.center,
+                backgroundColor: const Color(0xFF15181F),
+              );
+            }
           );
         });
   }
 
+  Widget buildClosePositionPriceTextField(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MyTextField(
+          textInputFormatters: <TextInputFormatter>[
+            FilteringTextInputFormatter.digitsOnly
+          ],
+          borderRadius: 5,
+
+          currencyFormat: false,
+          isFilled: true,
+          elevation: 0,
+          isLabelEnabled: false,
+          borderWidth: 1,
+          fillColor: Colors.transparent,
+          contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+
+          onChanged: (value) {
+            print(value);
+
+            if(value.isEmpty) {
+              positionProvider.limitPrice = 'null';
+            } else {
+              positionProvider.limitPrice = value;
+            }
+
+          },
+          borderColor: Colors.white,
+          labelText: "Enter Price",
+          hintText: "Enter Price",
+          maxLength: 9,
+          counterText: "",
+
+          overrideHintText: true,
+
+          focusedBorderColor: Colors.white,
+          isPasswordField: false,
+
+          isEnabled: true,
+          // showLeadingWidget: true,
+
+          keyboardType: TextInputType.number,
+
+          validator: (value) {
+
+          },
+        ),
+        (positionProvider.limitPriceErrorText == "")
+            ? Container()
+            : Text(positionProvider.limitPriceErrorText,
+            style: TextStyle(color: Colors.red))
+      ],
+    );
+  }
+
+  Widget buildClosePositionDropDown(BuildContext context, setStateSB) {
+    return CustomContainer(
+      borderColor: Colors.white,
+      borderWidth: 1,
+      backgroundColor: Colors.transparent,
+      height: 40,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 8, right: 8.0),
+        child: DropdownButtonHideUnderline(
+            child: DropdownButton<String?>(
+              onChanged: (String? value) {
+                // tradeMainState.updateSelectedTickerForSimulation =
+                //     value;
+                positionProvider.selectedProductType = value!;
+
+                print(positionProvider.selectedProductType);
+
+                if(positionProvider.selectedProductType == "MARKET") {
+                  positionProvider.limitPrice = 'null';
+                }
+
+                if(positionProvider.selectedProductType == "LIMIT") {
+                  positionProvider.showLimitPriceTextField = true;
+                } else {
+                  positionProvider.showLimitPriceTextField = false;
+                }
+                setStateSB((){});
+
+              },
+              dropdownColor: Colors.black,
+              value: positionProvider.selectedProductType,
+              items: positionProvider.productType
+                  .map((sortType) =>
+                  DropdownMenuItem<String>(
+                    child: Text(sortType!),
+                    value: sortType,
+                  ))
+                  .toList(),
+            )),
+      ),
+    );
+  }
+
   Widget positionUI({required Data position, required int index}) {
-    double totalCashAllocated = 0;
-    double cashSpentOnStock = 0.0;
-    double avgPurchasePrice = 0.0;
-    List<LadderListModel> value = _ladderProvider!.stockLadders
-        .where((e) => e.stockName == position.posStockName)
-        .toList();
-    for (int i = 0; i < value[0].ladders.length; i++) {
-      if (value[0].ladders[i].ladStatus == FilterOption.active) {
-        totalCashAllocated +=
-            (double.tryParse(value[0].ladders[i].ladCashAllocated) ?? 0);
-        cashSpentOnStock +=
-            double.tryParse(value[0].ladders[i].ladCashGain ?? "0.0") ?? 0.0;
-      }
-    }
     int newIndex = index + 1;
-    avgPurchasePrice = cashSpentOnStock / (position.posTotalBuyQty ?? 1);
-    double? realizedProfit = double.parse(position.posTtlPL ?? "0.0");
-    double? unrealizedProfit = (position.posTotalBuyQty ?? 0) *
-            (double.tryParse(position.currentPrice ?? "0.0") ?? 0.0) +
-        cashSpentOnStock;
-    if (_tradeMainProvider!.selectedTickerForSimulation == "Select ticker" ||
-        _tradeMainProvider!.selectedTickerForSimulation ==
-            position.posStockName) {
+    double currentValue = (position.postnTotalQuantity * position.currentPrice);
+    if (_tradeMainProvider!.selectedTickerForSimulation.ticker ==
+            "Select ticker" ||
+        _tradeMainProvider!.selectedTickerForSimulation.ticker ==
+            position.postnTicker) {
       return InkWell(
         onTap: () {
           _positionProvider!.updatePositionBtnVisibilityAtIndex = index;
@@ -183,7 +326,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              "${position.posStockName}",
+                              "${position.postnTicker}",
                               style: const TextStyle(
                                 fontSize: 16,
                                 color: Colors.white,
@@ -196,33 +339,12 @@ class _PositionsTabState extends State<PositionsTab> {
                           height: 5,
                         ),
                         Text(
-                          "Quantity: ${position.posTotalBuyQty} Units",
-                          style: const TextStyle(
+                          "Quantity: ${position.postnTotalQuantity} Units",
+                          style: TextStyle(
                             fontSize: 16,
-                            color: Colors.white,
+                            // color: Colors.awhite,
+                            color: Colors.yellow[200],
                             fontWeight: FontWeight.normal,
-                          ),
-                        ),
-                        RichText(
-                          text: TextSpan(
-                            children: [
-                              TextSpan(
-                                text: "Unrealized profit:",
-                              ),
-                              TextSpan(
-                                text: " N/A",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.normal,
-                                ),
-                              ),
-                            ],
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.white,
-                              fontWeight: FontWeight.normal,
-                            ),
                           ),
                         ),
                         RichText(
@@ -232,42 +354,55 @@ class _PositionsTabState extends State<PositionsTab> {
                                 text: "Realized profit:",
                               ),
                               TextSpan(
-                                text: " N/A",
+                                text:
+                                    " ${amountToInrFormat(context, position.postnRealizedProfit)}",
                                 style: TextStyle(
                                   fontSize: 16,
-                                  color: Colors.white,
+                                  color: Colors.green,
                                   fontWeight: FontWeight.normal,
                                 ),
                               ),
                             ],
                             style: TextStyle(
                               fontSize: 16,
-                              color: Colors.white,
+                              color: Colors.green,
                               fontWeight: FontWeight.normal,
                             ),
                           ),
                         ),
                         Text(
-                          "Average purchase price: ${numToCurrency(-avgPurchasePrice)}",
+                          "Avg. purch. price: ${amountToInrFormat(context, position.postnAveragePurchasePrice)}",
                           style: TextStyle(
                             fontSize: 16,
-                            color: Colors.white,
+                            // color: Colors.white,
+                            color: Colors.yellow[200],
                             fontWeight: FontWeight.normal,
                           ),
                         ),
                         Text(
-                          "Cash spent: ${numToCurrency(-cashSpentOnStock)}",
+                          "Cash spent: ${amountToInrFormat(context, -position.postnUnsoldStockCashGain)}",
                           style: TextStyle(
                             fontSize: 16,
-                            color: Colors.white,
+                            // color: Colors.white,
+                            color: Colors.yellow[200],
                             fontWeight: FontWeight.normal,
                           ),
                         ),
                         Text(
-                          "Cash allocated: ${numToCurrency(totalCashAllocated)}",
+                          "Cash allocated: ${amountToInrFormat(context, position.postnCashAllocated)}",
                           style: TextStyle(
                             fontSize: 16,
-                            color: Colors.white,
+                            // color: Colors.white,
+                            color: Colors.yellow[200],
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                        Text(
+                          "Extra cash generated: ${amountToInrFormat(context, position.postnExtraCashGenerated)}",
+                          style: TextStyle(
+                            fontSize: 16,
+                            // color: Colors.white,
+                            color: Colors.indigo[200],
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -288,18 +423,20 @@ class _PositionsTabState extends State<PositionsTab> {
                                   TradingOptions
                                       .simulationTradingWithSimulatedPrices
                               ? Text(
-                                  "${position.currentPrice}\nSimulated price",
+                                  "${amountToInrFormat(context, position.currentPrice)}\nSimulated price",
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.normal,
+                                    color: Colors.green,
                                   ),
                                   textAlign: TextAlign.end,
                                 )
                               : Text(
-                                  "${position.currentPrice}\nCurrent price",
+                                  "${amountToInrFormat(context, position.currentPrice)}\nCurrent price",
                                   style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.normal,
+                                    color: Colors.green,
                                   ),
                                   textAlign: TextAlign.end,
                                 ),
@@ -314,22 +451,33 @@ class _PositionsTabState extends State<PositionsTab> {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () {
-                            _positionProvider!
-                                .updatePositionBtnVisibilityAtIndex = index;
-                            ClosePositionRequest closePositionReq =
-                                ClosePositionRequest(
-                                    posId: position.posId.toString(),
-                                    posLadName: position.posLadName,
-                                    posStockName: position.posStockName);
-                            closePositionDialog(
-                              position.posStockName,
-                              position.posTotalBuyQty,
-                              position.totalReturn,
-                              closePositionReq,
-                            );
+
+                            if(position.noFollowup == false){
+                              _positionProvider!
+                                  .updatePositionBtnVisibilityAtIndex = index;
+                              // Fluttertoast.showToast(
+                              //     msg: "This feature will unlock soon");
+                              // ClosePositionRequest closePositionReq =
+                              // ClosePositionRequest(
+                              //     postnId: position.postnId.toString(),
+                              //     productType: position.p,
+                              //     limitPrice: position.posStockName);
+                              closePositionDialog(
+                                position.postnId.toString(),
+                                position.postnTotalQuantity,
+                              );
+
+                            } else {
+                              position.noFollowup = false;
+                              setState(() {
+
+                              });
+                            }
+
                           },
                           child: Text(
-                            'Close position',
+                            (position.noFollowup == false)
+                                ?'Close position':'Cancel close position',
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.red,
@@ -369,6 +517,7 @@ class _PositionsTabState extends State<PositionsTab> {
 
   @override
   Widget build(BuildContext context) {
+    positionProvider = Provider.of<PositionProvider>(context, listen: true);
     return Consumer<PositionProvider>(builder: (_, state, __) {
       // Checking if loading is required
       if (state.isLoading) {
