@@ -36,6 +36,7 @@ import '../../manage_brokers/ICICISecurities/stateManagement/icici_security_prov
 import '../../manage_brokers/stateManagement/manage_brokers_provider.dart';
 import '../../manage_brokers/upstox/stateManagement/upstox_broker_provider.dart';
 import '../../merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
+import '../../subscriptions/stateManagement/subscription_provider.dart';
 import '../services/push_notification.dart';
 
 ThemeManager themeManager = new ThemeManager();
@@ -125,6 +126,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: UpstoxBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: IIFLBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: IciciSecurityBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: SubscriptionProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
