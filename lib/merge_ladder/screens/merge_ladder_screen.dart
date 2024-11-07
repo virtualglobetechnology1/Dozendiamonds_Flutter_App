@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/services/num_formatting.dart';
 import '../model/ladder_list_model.dart';
 import '../stateManagement/dart/merge_ladder_provider.dart';
@@ -35,96 +36,108 @@ class MergeLadderScreen extends StatelessWidget {
       child: SafeArea(
         child: Scaffold(
           body: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.only(left: 8.0, right: 8),
-              child: Center(
-                child: Container(
-                  width: screenWidth,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+            child: Stack(
+              children: [
+                Center(
+                  child: Container(
+                    width: screenWidth == 0 ? null : screenWidth,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 8.0, right: 8),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'Merge Ladders',
-                            style: TextStyle(fontSize: 20),
+
+                          SizedBox(
+                            height: AppBar().preferredSize.height * 1.5,
                           ),
+
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                'Merge Ladders',
+                                style: TextStyle(fontSize: 20),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(
+                            height: 15,
+                          ),
+                          Text(
+                            'Selected Ladder',
+                            style: TextStyle(fontSize: 18),
+                          ),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Text(
+                            'Target : ${amountToInrFormat(context, double.parse(mergeLadderProvider.selectedLadderL1.ladTargetPrice ?? "0.0"))}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'Cash Already Allocated : ${amountToInrFormat(context, double.parse(mergeLadderProvider.selectedLadderL1.ladCashAllocated))}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'Step Size : ${amountToInrFormat(context, (double.parse(mergeLadderProvider.selectedLadderL1.ladTargetPrice) - double.parse(mergeLadderProvider.selectedLadderL1.ladInitialBuyPrice)) / mergeLadderProvider.selectedLadderL1.ladNumOfStepsAbove)}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'Order Size : ${mergeLadderProvider.selectedLadderL1.ladDefaultBuySellQuantity}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'Current Price : ${amountToInrFormat(context, mergeLadderProvider.currentPrice)}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'Current Stock Owned : ${mergeLadderProvider.selectedLadderL1.ladCurrentQuantity}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'Cash Needed : ${amountToInrFormat(context, double.parse(mergeLadderProvider.selectedLadderL1.ladCashNeeded))}',
+                          ),
+                          const SizedBox(
+                            height: 25,
+                          ),
+                          buildLadderTable(context),
+                          (mergeLadderProvider.selectedLadderId != "")
+                              ? SizedBox(
+                            height: 30,
+                          )
+                              : Container(),
+                          (mergeLadderProvider.selectedLadderId.toString() != "")
+                              ? buildAcceptChangeButton(context)
+                              : Container(),
+                          SizedBox(
+                            height: 20,
+                          ),
+                          buildBottomLabelSection(context),
                         ],
                       ),
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      Text(
-                        'Selected Ladder',
-                        style: TextStyle(fontSize: 18),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Text(
-                        'Target : ${amountToInrFormat(context, double.parse(mergeLadderProvider.selectedLadderL1.ladTargetPrice ?? "0.0"))}',
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Cash Already Allocated : ${amountToInrFormat(context, double.parse(mergeLadderProvider.selectedLadderL1.ladCashAllocated))}',
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Step Size : ${amountToInrFormat(context, (double.parse(mergeLadderProvider.selectedLadderL1.ladTargetPrice) - double.parse(mergeLadderProvider.selectedLadderL1.ladInitialBuyPrice)) / mergeLadderProvider.selectedLadderL1.ladNumOfStepsAbove)}',
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Order Size : ${mergeLadderProvider.selectedLadderL1.ladDefaultBuySellQuantity}',
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Current Price : ${amountToInrFormat(context, mergeLadderProvider.currentPrice)}',
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Current Stock Owned : ${mergeLadderProvider.selectedLadderL1.ladCurrentQuantity}',
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Cash Needed : ${amountToInrFormat(context, double.parse(mergeLadderProvider.selectedLadderL1.ladCashNeeded))}',
-                      ),
-                      const SizedBox(
-                        height: 25,
-                      ),
-                      buildLadderTable(context),
-                      (mergeLadderProvider.selectedLadderId != "")
-                          ? SizedBox(
-                              height: 30,
-                            )
-                          : Container(),
-                      (mergeLadderProvider.selectedLadderId.toString() != "")
-                          ? buildAcceptChangeButton(context)
-                          : Container(),
-                      SizedBox(
-                        height: 20,
-                      ),
-                      buildBottomLabelSection(context),
-                    ],
+                    ),
                   ),
                 ),
-              ),
+
+                CustomHomeAppBarWithProvider(
+                  backButton: true,
+                  widthOfWidget: screenWidth,
+                  backIndex: 1, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                )
+              ],
             ),
           ),
         ),
