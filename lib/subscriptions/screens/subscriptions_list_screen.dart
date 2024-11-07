@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
@@ -10,9 +11,8 @@ import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../create_ladder_easy/widgets/custom_container.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
+import '../helper/razorpay_web_helper.dart' if (dart.library.io) '../helper/razorpay_mobile_helper.dart';
 import '../stateManagement/subscription_provider.dart';
-
-import 'dart:js' as js;
 
 class SubscriptionsListScreen extends StatefulWidget {
   const SubscriptionsListScreen({super.key});
@@ -31,13 +31,28 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
   @override
   void initState() {
     super.initState();
-    _razorpay = Razorpay();
-    _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
-    _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
-    _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
+
+    if (kIsWeb) {
+      setupRazorpayHandlers(
+        onSuccess: (paymentId) {
+          print("Payment successful: $paymentId");
+          // Handle success in your app (e.g., update UI, send to backend)
+        },
+        onFailure: () {
+          print("Payment failed or dismissed by the user");
+          // Handle failure or cancellation (e.g., show a message)
+        },
+      );
+    } else {
+      _razorpay = Razorpay();
+      _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
+      _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
+      _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
+    }
+
   }
 
-  String subscriptionId = "sub_PI1pdeRvRQJXfZ";
+  String subscriptionId = "sub_PIJMJ6b6E93CW8";
 
   void openCheckout(String subscriptionId) {
     // var options = {
@@ -62,8 +77,15 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
 
     try {
 
-      js.context.callMethod('openRazorpayCheckout', [jsonEncode(options)]);
-      // _razorpay.open(options);
+      if(kIsWeb) {
+        openRazorpayCheckoutWeb(options);
+        // js.context.callMethod('openRazorpayCheckout', [jsonEncode(options)]);
+      } else {
+        _razorpay.open(options);
+      }
+
+
+
     } catch (e) {
       print(e.toString());
     }
