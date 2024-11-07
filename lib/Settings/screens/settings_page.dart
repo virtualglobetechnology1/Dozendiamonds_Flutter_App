@@ -16,6 +16,7 @@ import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
 
 import '../../global/constants/shared_preferences_manager.dart';
 import '../../manage_brokers/screens/broker_list.dart';
+import '../../subscriptions/screens/subscriptions_list_screen.dart';
 
 class SettingPage extends StatefulWidget {
   const SettingPage({super.key});
@@ -389,6 +390,23 @@ class _SettingPageState extends State<SettingPage> {
                           height: 10,
                         ),
 
+                        subscriptionOption(context),
+
+                        SizedBox(
+                          height: 10,
+                        ),
+
+                        Padding(
+                          padding: const EdgeInsets.only(left: 15.0, right: 15),
+                          child: Divider(
+                            height: 10,
+                          ),
+                        ),
+
+                        SizedBox(
+                          height: 10,
+                        ),
+
                         manageBrokersOption(context),
 
                         SizedBox(
@@ -425,6 +443,36 @@ class _SettingPageState extends State<SettingPage> {
               )
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget subscriptionOption(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(15.0),
+      child: InkWell(
+        onTap: () {
+
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => SubscriptionsListScreen(),
+            ),
+          );
+
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "Subscriptions",
+              style: TextStyle(fontSize: 17),
+            ),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 15,
+            )
+          ],
         ),
       ),
     );
