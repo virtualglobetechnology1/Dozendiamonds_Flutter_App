@@ -9,6 +9,7 @@ import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/widgets/custom_container.dart';
 import '../ICICISecurities/screens/enter_icici_security_details_screen.dart';
 import '../IIFL/screens/iifl_enter_client_id_and_secret_key_screen.dart';
+import '../kotak_neo/screens/enter_kotak_neo_details_screen.dart';
 import '../upstox/screens/upstox_enter_client_id_and_secret_key_screen.dart';
 
 class BrokerList extends StatelessWidget {
@@ -37,14 +38,19 @@ class BrokerList extends StatelessWidget {
 
                       Container(
                         margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
-                        child: Text(
-                          "Brokers",
-                          style:
-                          TextStyle(
-                              fontSize: 25,
-                              color: Color(0xFFffffff),
-                            fontWeight: FontWeight.w500
-                          ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              "Brokers",
+                              style:
+                              TextStyle(
+                                  fontSize: 25,
+                                  color: Color(0xFFffffff),
+                                fontWeight: FontWeight.w500
+                              ),
+                            ),
+                          ],
                         ),
                       ),
 
@@ -107,6 +113,12 @@ class BrokerList extends StatelessWidget {
             Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (context) => EnterIciciSecurityDetailsScreen(),
+              ),
+            );
+          }  else if(broker['broker_name'] == "Kotak Neo") {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => EnterKotakNeoDetailsScreen(),
               ),
             );
           } else {
