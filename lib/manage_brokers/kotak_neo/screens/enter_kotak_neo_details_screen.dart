@@ -245,9 +245,9 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                                 MyTextField(
                                   controller: kotakNeoBrokersProvider.kotakNeoClientNumberTextController,
                                   borderRadius: 5,
-                                  textInputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly
-                                  ],
+                                  // textInputFormatters: [
+                                  //   FilteringTextInputFormatter.digitsOnly
+                                  // ],
                                   currencyFormat: false,
                                   isFilled: true,
                                   elevation: 0,
@@ -313,9 +313,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                                 MyTextField(
                                   controller: kotakNeoBrokersProvider.kotakNeoCUrlTextController,
                                   borderRadius: 5,
-                                  textInputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly
-                                  ],
+
                                   currencyFormat: false,
                                   isFilled: true,
                                   elevation: 0,
@@ -323,7 +321,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                                   borderWidth: 1,
                                   fillColor: Colors.transparent,
                                   contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
-                                  keyboardType: TextInputType.number,
+                                  // keyboardType: TextInputType.number,
                                   onChanged: (value) {
 
                                   },
@@ -347,6 +345,71 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                                 (kotakNeoBrokersProvider.kotakNeoCUrlFieldError == "")
                                     ? Container()
                                     : Text(kotakNeoBrokersProvider.kotakNeoCUrlFieldError,
+                                    style: TextStyle(color: Colors.red))
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 20,
+                      ),
+
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+
+                            Text(
+                              "Client Api Password",
+                              style: TextStyle(
+                                  fontSize: 18
+                              ),
+                            ),
+
+                            SizedBox(
+                              height: 5,
+                            ),
+
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                MyTextField(
+                                  controller: kotakNeoBrokersProvider.kotakNeoClientApiPasswordTextController,
+                                  borderRadius: 5,
+
+                                  currencyFormat: false,
+                                  isFilled: true,
+                                  elevation: 0,
+                                  isLabelEnabled: false,
+                                  borderWidth: 1,
+                                  fillColor: Colors.transparent,
+                                  contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+                                  onChanged: (value) {
+
+                                  },
+                                  borderColor: Colors.white,
+                                  labelText: "Enter Client Api Password",
+                                  hintText: "Enter Client Api Password",
+                                  counterText: "",
+
+                                  overrideHintText: true,
+
+                                  focusedBorderColor: Colors.white,
+                                  isPasswordField: false,
+
+                                  isEnabled: true,
+                                  // showLeadingWidget: true,
+
+                                  validator: (value) {
+
+                                  },
+                                ),
+                                (kotakNeoBrokersProvider.kotakNeoClientApiPasswordFieldError == "")
+                                    ? Container()
+                                    : Text(kotakNeoBrokersProvider.kotakNeoClientApiPasswordFieldError,
                                     style: TextStyle(color: Colors.red))
                               ],
                             ),
@@ -388,10 +451,15 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                                 kotakNeoBrokersProvider.kotakNeoCUrlFieldError = "Please enter Curl";
                               }
 
+                              if(kotakNeoBrokersProvider.kotakNeoClientApiPasswordTextController.text == "") {
+                                kotakNeoBrokersProvider.kotakNeoClientApiPasswordFieldError = "Please enter Client Password";
+                              }
+
                               if(kotakNeoBrokersProvider.kotakNeoClientIdTextController.text != "" &&
                                   kotakNeoBrokersProvider.kotakNeoClientPasswordTextController.text != "" &&
                                   kotakNeoBrokersProvider.kotakNeoClientNumberTextController.text != "" &&
-                                  kotakNeoBrokersProvider.kotakNeoCUrlTextController.text != ""
+                                  kotakNeoBrokersProvider.kotakNeoCUrlTextController.text != "" &&
+                                  kotakNeoBrokersProvider.kotakNeoClientApiPasswordTextController.text != ""
                               ) {
 
                                 final value = await kotakNeoBrokersProvider.sendKotakNeoOtp();
@@ -411,11 +479,11 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                                   );
                                 } else {
                                   // Fluttertoast.showToast(msg: "Something When Wrong");
-                                  showDialog(
-                                    context: context,
-                                    barrierDismissible: false,
-                                    builder: (context) => buildKotakNeoOtpPopup(context),
-                                  );
+                                  // showDialog(
+                                  //   context: context,
+                                  //   barrierDismissible: false,
+                                  //   builder: (context) => buildKotakNeoOtpPopup(context),
+                                  // );
                                 }
 
 
@@ -529,6 +597,11 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                   appContext: context,
                 ),
 
+                (kotakNeoBrokersProvider.kotakNeoOtpFieldError == "")
+                    ? Container()
+                    : Text(kotakNeoBrokersProvider.kotakNeoOtpFieldError,
+                    style: TextStyle(color: Colors.red)),
+
                 SizedBox(
                   height: 15,
                 ),
@@ -544,6 +617,23 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                     ),
                   ),
                   onPressed: () async {
+
+                    if(kotakNeoBrokersProvider.kotakNeoOtpTextController.text == "") {
+                      kotakNeoBrokersProvider.kotakNeoOtpFieldError = "Please enter Client Password";
+                    }
+
+                    if(kotakNeoBrokersProvider.kotakNeoOtpTextController.text != "") {
+                      final value = await kotakNeoBrokersProvider.doKotakNeoLogin();
+                      if(value) {
+                        navigationProvider.selectedIndex = 12;
+                        Navigator.of(context).pushAndRemoveUntil(
+                          MaterialPageRoute(
+                            builder: (context) => CommonScreen(),
+                          ),
+                              (Route<dynamic> route) => false,
+                        );
+                      }
+                    }
 
 
                   },

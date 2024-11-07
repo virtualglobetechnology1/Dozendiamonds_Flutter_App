@@ -15,6 +15,7 @@ class KotakNeoBrokersProvider extends ChangeNotifier {
   TextEditingController kotakNeoClientPasswordTextController = TextEditingController(text: "");
   TextEditingController kotakNeoClientNumberTextController = TextEditingController(text: "");
   TextEditingController kotakNeoCUrlTextController = TextEditingController(text: "");
+  TextEditingController kotakNeoClientApiPasswordTextController = TextEditingController(text: "");
 
   TextEditingController kotakNeoOtpTextController = TextEditingController(text: "");
 
@@ -55,14 +56,77 @@ class KotakNeoBrokersProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _kotakNeoClientApiPasswordFieldError = "";
+
+  String get kotakNeoClientApiPasswordFieldError =>
+      _kotakNeoClientApiPasswordFieldError;
+
+  set kotakNeoClientApiPasswordFieldError(String value) {
+    _kotakNeoClientApiPasswordFieldError = value;
+    notifyListeners();
+  }
+
+  String _kotakNeoOtpFieldError = "";
+
+  String get kotakNeoOtpFieldError => _kotakNeoOtpFieldError;
+
+  set kotakNeoOtpFieldError(String value) {
+    _kotakNeoOtpFieldError = value;
+    notifyListeners();
+  }
+
+  KotakNeoOtpResponse _otpResponse = KotakNeoOtpResponse();
+
+  KotakNeoOtpResponse get otpResponse => _otpResponse;
+
+  set otpResponse(KotakNeoOtpResponse value) {
+    _otpResponse = value;
+    notifyListeners();
+  }
+
   Future<bool> sendKotakNeoOtp() async {
     try {
 
       Map<String, dynamic> request = {
         "client_id": kotakNeoClientIdTextController.text,
         "client_password": kotakNeoClientPasswordTextController.text,
+        "client_api_password": kotakNeoClientApiPasswordTextController.text,
         "client_number": kotakNeoClientNumberTextController.text,
         "c_URL": kotakNeoCUrlTextController.text,
+      };
+
+      KotakNeoOtpResponse? res =
+      await KotakNeoRestApiService().sendKotakNeoOtp(request);
+
+
+
+      if(res.message!.toLowerCase() == "success") {
+        otpResponse = res;
+        Fluttertoast.showToast(msg: res.message ?? "");
+        return true;
+      } else {
+        return false;
+      }
+
+    } on HttpApiException catch (err) {
+      print(err.errorSuggestion);
+      print(err.errorTitle);
+      print(err.errorCode);
+      Fluttertoast.showToast(msg: err.errorTitle);
+      return false;
+    }
+  }
+
+  Future<bool> doKotakNeoLogin() async {
+    try {
+
+      Map<String, dynamic> request = {
+        "sub_id": otpResponse.data!.subId!,
+        "rid": otpResponse.data!.rid!,
+        "sid": otpResponse.data!.sid!,
+        "token": otpResponse.data!.token!,
+        "accessToken": otpResponse.data!.accessToken!,
+        "otp": kotakNeoOtpTextController.text,
       };
 
       KotakNeoOtpResponse? res =
