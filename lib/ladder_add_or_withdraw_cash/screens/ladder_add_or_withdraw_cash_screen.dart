@@ -284,13 +284,47 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
           ],
         ),
         SizedBox(
-          height: (ladderAddOrWithdrawCashProvider.updateCheckbox) ? 10 : 0,
+          height: // (ladderAddOrWithdrawCashProvider.updateCheckbox)
+            (true) ? 10 : 0,
         ),
-        (ladderAddOrWithdrawCashProvider.updateCheckbox &&
-                ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
-                    "")
-            ? buildAcceptChangeButton(context)
+        // (ladderAddOrWithdrawCashProvider.updateCheckbox &&
+        //         ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
+        //             "")
+        (true)? Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                buildCancelAndGoBackButton(context),
+                buildAcceptChangeButton(context),
+              ],
+            )
             : Container()
+      ],
+    );
+  }
+
+  Widget buildCancelAndGoBackButton(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        ElevatedButton(
+          style: OutlinedButton.styleFrom(
+            backgroundColor: Colors.red, //const Color(0xFF0099CC),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(5),
+            ),
+            side: const BorderSide(
+              color: Colors.red, //Color(0xFF0099CC),
+            ),
+          ),
+          onPressed: () {
+            ladderAddOrWithdrawCashProvider.addOrWithdrawCashTextController.text = "";
+            navigationProvider.selectedIndex = 1;
+          },
+          child: const Text('Cancel & Go back',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white)),
+        ),
       ],
     );
   }
@@ -311,13 +345,26 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
             ),
           ),
           onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  "Change Accepted Successfully",
+            if(ladderAddOrWithdrawCashProvider.updateCheckbox &&
+                ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
+                    ""){
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    "Change Accepted Successfully",
+                  ),
                 ),
-              ),
-            );
+              );
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    "Select checkbox",
+                  ),
+                ),
+              );
+            }
+
           },
           child: const Text('Accept Changes',
               textAlign: TextAlign.center,
