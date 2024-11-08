@@ -18,7 +18,7 @@ class WithdrawalOptionDialogBox extends StatefulWidget {
 class _WithdrawalOptionDialogBoxState extends State<WithdrawalOptionDialogBox> {
   final List<WithdrawalOptionModel> withDrawalOptionList = [
     WithdrawalOptionModel(
-      optionDiscription: "Only the profits earned can be withdrawn",
+      optionDiscription: "Only the extra cash can be withdrawn", //"Only the profits earned can be withdrawn",
       optionName: "Without affecting the ladder ",
       optionIcon: Icons.wallet,
     ),
