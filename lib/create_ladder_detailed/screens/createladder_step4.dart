@@ -610,7 +610,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
             ),
             SizedBox(
               height: 30,
-              width: 50,
+              width: 80,
               child: TextFormField(
                 controller: _stateProvider!.numberOfStepsAboveController,
                 onChanged: (inputNumberOfStepsAbove) {

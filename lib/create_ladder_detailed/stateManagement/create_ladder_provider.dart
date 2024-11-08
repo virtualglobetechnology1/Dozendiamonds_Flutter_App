@@ -731,8 +731,9 @@ class CreateLadderProvider extends ChangeNotifier {
   void updateStepSize(
       String? stringStepsize, String stringAfterDecimal, int cursorOffset) {
     double parsedStepSize = double.tryParse(stringStepsize ?? "0.0") ?? 0.0;
-    print("parsedStepSize $parsedStepSize");
+    print("parsedStepSize $stringStepsize");
     if (parsedStepSize != 0.0) {
+      updateStepsizeWarning = "";
       print("if statement for parsedStepSize");
       updateCurrentStockValues(
           valueType: StockValueType.stepSize,
@@ -812,6 +813,7 @@ class CreateLadderProvider extends ChangeNotifier {
         print("hello 9");
       }
     } else {
+
       updateStepsizeWarning = "Please enter valid step size";
     }
     notifyListeners();
@@ -1476,12 +1478,14 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   double calculateFieldStepSize(double numberOfStepsAboveValue) {
-    var stepSize = ((targetPrice - initialBuyPrice) / numberOfStepsAboveValue);
-    return stepSize;
+    // var stepSize = ((targetPrice - initialBuyPrice) / numberOfStepsAboveValue);
+    // return stepSize;
+    return calculatedStepSize;
   }
 
-  int calculateFieldNumberOfStepAbove(double stepSize) {
-    var numberOfStepsAboveValue = (targetPrice - initialBuyPrice) / stepSize;
-    return numberOfStepsAboveValue.round();
+  double calculateFieldNumberOfStepAbove(double stepSize) {
+    // var numberOfStepsAboveValue = (targetPrice - initialBuyPrice) / stepSize;
+    // return numberOfStepsAboveValue.round();
+    return calculatedNumberOfStepsAbove;
   }
 }
