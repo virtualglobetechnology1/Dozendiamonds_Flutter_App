@@ -18,7 +18,7 @@ class WithdrawalOptionDialogBox extends StatefulWidget {
 class _WithdrawalOptionDialogBoxState extends State<WithdrawalOptionDialogBox> {
   final List<WithdrawalOptionModel> withDrawalOptionList = [
     WithdrawalOptionModel(
-      optionDiscription: "Only the profits earned can be withdrawn",
+      optionDiscription: "Only the Extra cash earned can be withdrawn",
       optionName: "Without affecting the ladder ",
       optionIcon: Icons.wallet,
     ),
@@ -162,7 +162,10 @@ class _WithdrawalOptionDialogBoxState extends State<WithdrawalOptionDialogBox> {
                                           width: 5,
                                         ),
                                         Container(
-                                          width: MediaQuery.of(context).size.width * 0.3,
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width *
+                                              0.3,
                                           child: Text(
                                             "This service is unavailable",
                                             style: TextStyle(
