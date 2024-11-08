@@ -32,6 +32,10 @@ class ManageBrokersProvider extends ChangeNotifier {
       "broker_image": "lib/manage_brokers/assets/icici.png",
     },
     {
+      "broker_name": "Kotak Neo",
+      "broker_image": "lib/manage_brokers/assets/kotak_neo.png",
+    },
+    {
       "broker_name": "IIFL",
       "broker_image": "lib/manage_brokers/assets/iifl.png",
     },
@@ -42,7 +46,7 @@ class ManageBrokersProvider extends ChangeNotifier {
     {
       "broker_name": "Zerodha",
       "broker_image": "lib/manage_brokers/assets/zerodha.jpeg",
-    }
+    },
   ];
 
   List<Map<String, dynamic>> _searchedBrokerList = [];

@@ -52,8 +52,6 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
 
   }
 
-  String subscriptionId = "sub_PIJMJ6b6E93CW8";
-
   void openCheckout(String subscriptionId) {
     // var options = {
     //   'key': 'rzp_test_q7aB5O2oetukBz', // Replace with your Razorpay Key ID
@@ -68,10 +66,10 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
       'subscription_id': subscriptionId,
       'name': 'Dozen Diamonds',
       'description': 'Pro Plan Subscription',
-      'prefill': {
-        'contact': '8888888888',
-        'email': 'example@domain.com'
-      },
+      // 'prefill': {
+      //   'contact': '8888888888',
+      //   'email': 'example@domain.com'
+      // },
       // 'callback_url': 'https://your-backend.com/payment-callback',
     };
 
@@ -273,8 +271,20 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                     borderRadius: 8,
                     height: 40,
                     backgroundColor: Color(0xff3b3b3d),
-                    onTap: () {
-                      openCheckout(subscriptionId);
+                    onTap: () async {
+
+                      final value = await subscriptionProvider.subscribe(subscription['plan_id']);
+                      if(value) {
+                        if(subscriptionProvider.subscribeData.id != null){
+                          openCheckout(subscriptionProvider.subscribeData.id!);
+                        } else {
+                          Fluttertoast.showToast(msg: "Something When Wrong");
+                        }
+
+                      } else {
+                        // Fluttertoast.showToast(msg: "Something When Wrong");
+                      }
+                      
                     },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,

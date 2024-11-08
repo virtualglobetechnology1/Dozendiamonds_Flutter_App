@@ -33,6 +33,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
 
 import '../../manage_brokers/ICICISecurities/stateManagement/icici_security_provider.dart';
+import '../../manage_brokers/kotak_neo/stateManagement/kotak_neo_broker_provider.dart';
 import '../../manage_brokers/stateManagement/manage_brokers_provider.dart';
 import '../../manage_brokers/upstox/stateManagement/upstox_broker_provider.dart';
 import '../../merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
@@ -127,6 +128,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: IIFLBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: IciciSecurityBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: SubscriptionProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: KotakNeoBrokersProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

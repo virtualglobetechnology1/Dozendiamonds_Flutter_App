@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../create_ladder_easy/widgets/my_text_field.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/services/num_formatting.dart';
@@ -33,90 +34,102 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
       child: SafeArea(
         child: Scaffold(
           body: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.only(left: 8.0, right: 8),
-              child: Center(
-                child: Container(
-                  width: screenWidth,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+            child: Stack(
+              children: [
+                Center(
+                  child: Container(
+                    width: screenWidth == 0 ? null : screenWidth,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 8.0, right: 8),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            (ladderAddOrWithdrawCashProvider.isWithdraw)
-                                ? "Extra cash to withdraw from ladder"
-                                : 'Add Cash to Ladder',
-                            style: TextStyle(fontSize: 20),
+
+                          SizedBox(
+                            height: AppBar().preferredSize.height * 1.5,
                           ),
+
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                (ladderAddOrWithdrawCashProvider.isWithdraw)
+                                    ? "Extra cash to withdraw from ladder"
+                                    : 'Add Cash to Ladder',
+                                style: TextStyle(fontSize: 20),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(
+                            height: 15,
+                          ),
+                          Text(
+                            'Target : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.target}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'Cash Already Allocated : ${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.cashAlreadyAllocated)}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'Step Size : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.stepSize.toStringAsFixed(2)}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'Order Size : ${ladderAddOrWithdrawCashProvider.orderSize}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'Current Price : ${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.currentPrice)}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'Current Stock Owned : ${ladderAddOrWithdrawCashProvider.currentStockOwn}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'Cash Needed : ${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.cashNeeded)}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'Extra Cash Generated : ${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.extraCashGenerated)}',
+                          ),
+                          const SizedBox(
+                            height: 15,
+                          ),
+                          buildLadderAddOrWithdrawCashFiled(context),
+                          SizedBox(
+                            height: 30,
+                          ),
+                          buildCheckBoxAndSaveLadderButton(context),
+                          buildBottomLabelSection(context),
                         ],
                       ),
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      Text(
-                        'Target : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.target}',
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Cash Already Allocated : ${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.cashAlreadyAllocated)}',
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Step Size : ${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.stepSize.toStringAsFixed(2)}',
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Order Size : ${ladderAddOrWithdrawCashProvider.orderSize}',
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Current Price : ${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.currentPrice)}',
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Current Stock Owned : ${ladderAddOrWithdrawCashProvider.currentStockOwn}',
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Cash Needed : ${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.cashNeeded)}',
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        'Extra Cash Generated : ${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.extraCashGenerated)}',
-                      ),
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      buildLadderAddOrWithdrawCashFiled(context),
-                      SizedBox(
-                        height: 30,
-                      ),
-                      buildCheckBoxAndSaveLadderButton(context),
-                      buildBottomLabelSection(context),
-                    ],
+                    ),
                   ),
                 ),
-              ),
+
+                CustomHomeAppBarWithProvider(
+                  backButton: true,
+                  widthOfWidget: screenWidth,
+                  backIndex: 1, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                )
+              ],
             ),
           ),
         ),
