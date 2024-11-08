@@ -3,8 +3,8 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 
-const RESOURCES = {"assets/AssetManifest.bin": "24d516382f43a11c62e913f4771b056e",
-"assets/AssetManifest.json": "df49b95305b17d35c89664c72610a67c",
+const RESOURCES = {"assets/AssetManifest.bin": "a0e52b6509895c01f9cfe43d037b76dd",
+"assets/AssetManifest.json": "35587b1545906d73b53e7ca0012bde17",
 "assets/FontManifest.json": "1a9524c302eb42a00eb2bf428ce59a0a",
 "assets/fonts/MaterialIcons-Regular.otf": "50c00b5b85b25b1d09270eaa90013d3e",
 "assets/lib/AB_Ladder/assets/AARTIIND.csv": "10cf7a68104b822757c40e47d4d8b259",
@@ -77,6 +77,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "24d516382f43a11c62e913f4771b056e
 "assets/lib/manage_brokers/assets/angel_one.png": "ab50f4af09320392ab8dfbcdb566a02f",
 "assets/lib/manage_brokers/assets/icici.png": "02435e9cec5d9f80dab52534d70ff663",
 "assets/lib/manage_brokers/assets/iifl.png": "feb31920f5c1152b2636bfc26c2b5072",
+"assets/lib/manage_brokers/assets/kotak_neo.png": "85c77ca8066c553ff30847db201981e1",
 "assets/lib/manage_brokers/assets/upstox.jpeg": "cfb1389f74d9c3493bd5d9c826f1ddc1",
 "assets/lib/manage_brokers/assets/zerodha.jpeg": "1c05ece9956979d6e4d63750df6a4bd3",
 "assets/lib/Splash_Screen/assets/dozen-unscreen.gif": "0fc358e533c99007575e17694a816b49",
@@ -389,9 +390,9 @@ const RESOURCES = {"assets/AssetManifest.bin": "24d516382f43a11c62e913f4771b056e
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "a3dccee6e89e4eb151f351308aedb037",
-"/": "a3dccee6e89e4eb151f351308aedb037",
-"main.dart.js": "11c0bafa25a7a623ceeb42f5009fe8ae",
+"index.html": "6d7c9930c778efc2844b61e2272ca051",
+"/": "6d7c9930c778efc2844b61e2272ca051",
+"main.dart.js": "07f617c48b9ee31189fed26d8f437278",
 "manifest.json": "ed67d5cf9a79e1f569e0a9993a32e5e0",
 "version.json": "e03b1a96483c83d06165649adfc72441"};
 // The application shell files that are downloaded before a service worker can
