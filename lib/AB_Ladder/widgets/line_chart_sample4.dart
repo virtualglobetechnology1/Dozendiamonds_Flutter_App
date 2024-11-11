@@ -41,7 +41,7 @@ const _barWidth = 1.0;
 
 class _LineChartSample4State extends State<LineChartSample4> {
   int simulationMinuteInterval = 1;
-  int plotMinuteInterval = 1;
+  int plotMinuteInterval = 15;
   List<double> _plotHistoricalData = [];
   List<FlSpot> flSpotsCurrentStockPrice = [];
   final List<Color> gradientColors = [
@@ -200,8 +200,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
       dotData: FlDotData(
         show: true,
         getDotPainter: (spot, percent, barData, index) {
-          return FlDotCirclePainter(
-              color: _dotColors[index], radius: 5);
+          return FlDotCirclePainter(color: _dotColors[index], radius: 5);
           // return FlDotCrossPainter(
           //     color: _dotColors[index], size: index == 0 ? 13 : 9);
         },

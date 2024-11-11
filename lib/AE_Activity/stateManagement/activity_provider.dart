@@ -18,7 +18,7 @@ class ActivityProvider extends ChangeNotifier {
     "Activity",
     "Unit",
     "Price",
-    "NAT P/L"
+    "NET P/L"
   ];
 
   String _selectedSortType = "Date";
@@ -44,18 +44,17 @@ class ActivityProvider extends ChangeNotifier {
     try {
       String sortAs = "DESC";
       String sortType = "Date";
-      if(isAscending) {
+      if (isAscending) {
         sortAs = "ASC";
       } else {
         sortAs = "DESC";
       }
 
-      if(selectedSortType == "NAT P/L") {
+      if (selectedSortType == "NET P/L") {
         sortType = "NATPorL";
       } else {
         sortType = selectedSortType;
       }
-
 
       GetNewUserActivityResponse? res =
           await ActivityRestApiService().getNewUserActivity(sortType, sortAs);
@@ -73,13 +72,12 @@ class ActivityProvider extends ChangeNotifier {
   }
 
   bool changeExpanded(int index) {
-    if(activities!.data![index].isExpanded!) {
+    if (activities!.data![index].isExpanded!) {
       activities!.data![index].isExpanded = false;
     } else {
       activities!.data![index].isExpanded = true;
     }
 
     return activities!.data![index].isExpanded!;
-
   }
 }
