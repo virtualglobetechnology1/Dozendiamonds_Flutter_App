@@ -46,7 +46,8 @@ class DateTimeProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  ExtraCashVsPriceDataResponse _extraCashGraphData = ExtraCashVsPriceDataResponse();
+  ExtraCashVsPriceDataResponse _extraCashGraphData =
+      ExtraCashVsPriceDataResponse();
 
   ExtraCashVsPriceDataResponse get extraCashGraphData => _extraCashGraphData;
 
@@ -56,8 +57,8 @@ class DateTimeProvider extends ChangeNotifier {
   }
 
   Future<void> getExtraGraphData(selectedStock) async {
-    extraCashGraphData = await PriceVsValueVsNoOfStocks()
-        .extraCashVsPriceOfStocks();
+    extraCashGraphData =
+        await PriceVsValueVsNoOfStocks().extraCashVsPriceOfStocks();
 
     print("below is extra cash graph data");
     print(extraCashGraphData.data!.isEmpty);
