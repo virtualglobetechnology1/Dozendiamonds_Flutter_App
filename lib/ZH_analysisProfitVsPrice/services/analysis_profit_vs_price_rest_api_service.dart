@@ -32,12 +32,13 @@ class AnalysisProfitVsPriceRestApiService {
 
       var userId = await _getUserID;
       var payload = json.encode(stockData.toJson());
-      Uri url = Uri.parse("$baseUrl_v2$userId/analytics/profitVsPrice");
+      Uri url = Uri.parse(
+          "http://localhost:3000/api/v1/user/$userId/analytics/profitVsPrice");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: _accessToken
       });
-      print("${response.body} here is the response $url");
+      print("${response.body} here is the response hello $url");
       if (httpStatusChecker(response)) {
         var apiResponse = json.decode(response.body);
         return AnalyticsProfitVsPriceGraphResponse().fromJson(apiResponse);

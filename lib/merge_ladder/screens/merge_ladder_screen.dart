@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/services/num_formatting.dart';
 import '../model/ladder_list_model.dart';
 import '../stateManagement/dart/merge_ladder_provider.dart';
@@ -47,11 +48,9 @@ class MergeLadderScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-
                           SizedBox(
                             height: AppBar().preferredSize.height * 1.5,
                           ),
-
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -116,10 +115,11 @@ class MergeLadderScreen extends StatelessWidget {
                           buildLadderTable(context),
                           (mergeLadderProvider.selectedLadderId != "")
                               ? SizedBox(
-                            height: 30,
-                          )
+                                  height: 30,
+                                )
                               : Container(),
-                          (mergeLadderProvider.selectedLadderId.toString() != "")
+                          (mergeLadderProvider.selectedLadderId.toString() !=
+                                  "")
                               ? buildAcceptChangeButton(context)
                               : Container(),
                           SizedBox(
@@ -131,17 +131,43 @@ class MergeLadderScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-
                 CustomHomeAppBarWithProvider(
                   backButton: true,
                   widthOfWidget: screenWidth,
-                  backIndex: 1, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                  backIndex:
+                      1, //these leadingAction button is not working, I have tired making it work, but it isn't.
                 )
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget buildCancelAndGoBackButton(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        ElevatedButton(
+          style: OutlinedButton.styleFrom(
+            backgroundColor: Colors.red, //const Color(0xFF0099CC),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(5),
+            ),
+            side: const BorderSide(
+              color: Colors.red, //Color(0xFF0099CC),
+            ),
+          ),
+          onPressed: () {
+            navigationProvider.selectedIndex = 1;
+          },
+          child: const Text('Cancel & Go back',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white)),
+        ),
+      ],
     );
   }
 
@@ -161,52 +187,55 @@ class MergeLadderScreen extends StatelessWidget {
             ),
           ),
           onPressed: () {
-            MergeLadderService().saveMergedLadder(MergeLadderRequest(
-                ladderIds: [
-                  mergeLadderProvider.selectedLadderL1.ladId,
-                  mergeLadderProvider.selectedLadderL2.ladId
-                ],
-                mergeLadderData: MergeLadderData(
-                    continueTradingAfterHittingTargetPrice: 1,
-                    ladStatus:
-                        mergeLadderProvider.selectedLadderL1.ladStatus.name,
-                    ladPositionId:
-                        mergeLadderProvider.selectedLadderL1.ladPositionId,
-                    ladTickerId:
-                        mergeLadderProvider.selectedLadderL1.ladTickerId,
-                    ladTradingMode:
-                        mergeLadderProvider.selectedLadderL1.ladTradingMode,
-                    ladUnsoldStockCashGain: 0,
-                    ladReinvestExtraCash: 0,
-                    ladLastTradeOrderPrice: 0,
-                    ladLastTradePrice: 0,
-                    ladMinimumPrice: 0.0,
-                    ladNumOfStepsAbove: 40,
-                    ladNumOfStepsBelow: 40,
-                    ladRealizedProfit: 0,
-                    ladStepSize: mergeLadderProvider.stepSize3,
-                    ladTargetPrice: mergeLadderProvider.targetPrice3,
-                    targetPriceMultiplier: (mergeLadderProvider.targetPrice3 /
-                        mergeLadderProvider.initialBuyPrice3),
-                    ladCashAllocated: double.tryParse(mergeLadderProvider
-                            .selectedLadderL1.ladCashAllocated) ??
-                        0.0 +
-                            (double.tryParse(mergeLadderProvider
-                                    .selectedLadderL2.ladCashAllocated) ??
-                                0.0),
-                    ladCashGain: 0.0,
-                    ladCashLeft: 0.0,
-                    ladCashNeeded: mergeLadderProvider.cashNeeded3,
-                    ladCurrentQuantity: mergeLadderProvider
-                            .selectedLadderL1.ladCurrentQuantity +
-                        mergeLadderProvider.selectedLadderL1.ladCurrentQuantity,
-                    ladDefaultBuySellQuantity: mergeLadderProvider.defaultQuantity3,
-                    ladExchange: "BSE",
-                    ladExtraCashGenerated: 0.0,
-                    ladExtraCashLeft: 0.0,
-                    ladInitialBuyPrice: mergeLadderProvider.initialBuyPrice3,
-                    ladInitialBuyQuantity: mergeLadderProvider.initialQuantity3,
-                    ladTicker: mergeLadderProvider.selectedLadderL1.ladTicker)), context);
+            MergeLadderService().saveMergedLadder(
+                MergeLadderRequest(
+                    ladderIds: [
+                      mergeLadderProvider.selectedLadderL1.ladId,
+                      mergeLadderProvider.selectedLadderL2.ladId
+                    ],
+                    mergeLadderData: MergeLadderData(
+                        continueTradingAfterHittingTargetPrice: 1,
+                        ladStatus:
+                            mergeLadderProvider.selectedLadderL1.ladStatus.name,
+                        ladPositionId:
+                            mergeLadderProvider.selectedLadderL1.ladPositionId,
+                        ladTickerId:
+                            mergeLadderProvider.selectedLadderL1.ladTickerId,
+                        ladTradingMode:
+                            mergeLadderProvider.selectedLadderL1.ladTradingMode,
+                        ladUnsoldStockCashGain: 0,
+                        ladReinvestExtraCash: 0,
+                        ladLastTradeOrderPrice: 0,
+                        ladLastTradePrice: 0,
+                        ladMinimumPrice: 0.0,
+                        ladNumOfStepsAbove: 40,
+                        ladNumOfStepsBelow: 40,
+                        ladRealizedProfit: 0,
+                        ladStepSize: mergeLadderProvider.stepSize3,
+                        ladTargetPrice: mergeLadderProvider.targetPrice3,
+                        targetPriceMultiplier:
+                            (mergeLadderProvider.targetPrice3 /
+                                mergeLadderProvider.initialBuyPrice3),
+                        ladCashAllocated: double.tryParse(mergeLadderProvider
+                                .selectedLadderL1.ladCashAllocated) ??
+                            0.0 +
+                                (double.tryParse(mergeLadderProvider
+                                        .selectedLadderL2.ladCashAllocated) ??
+                                    0.0),
+                        ladCashGain: 0.0,
+                        ladCashLeft: 0.0,
+                        ladCashNeeded: mergeLadderProvider.cashNeeded3,
+                        ladCurrentQuantity: mergeLadderProvider
+                                .selectedLadderL1.ladCurrentQuantity +
+                            mergeLadderProvider.selectedLadderL1.ladCurrentQuantity,
+                        ladDefaultBuySellQuantity: mergeLadderProvider.defaultQuantity3,
+                        ladExchange: "BSE",
+                        ladExtraCashGenerated: 0.0,
+                        ladExtraCashLeft: 0.0,
+                        ladInitialBuyPrice: mergeLadderProvider.initialBuyPrice3,
+                        ladInitialBuyQuantity: mergeLadderProvider.initialQuantity3,
+                        ladTicker: mergeLadderProvider.selectedLadderL1.ladTicker)),
+                context);
             // ScaffoldMessenger.of(context).showSnackBar(
             //   SnackBar(
             //     content: Text(

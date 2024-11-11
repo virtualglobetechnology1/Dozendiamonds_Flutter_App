@@ -509,8 +509,9 @@ class CreateLadderProvider extends ChangeNotifier {
       }
     } else {
       numberOfStepsAbove = 40;
-      _ladderCreationScreen3[index].numberOfStepsAbove!.text = numberOfStepsAbove.toString();
-          // intToUnits(numberOfStepsAbove);
+      _ladderCreationScreen3[index].numberOfStepsAbove!.text =
+          numberOfStepsAbove.toString();
+      // intToUnits(numberOfStepsAbove);
       _calculateStepSize(byUsingNumberOfStepsAbove: true);
       print("here is your initialBuyPrice: $initialBuyPrice and $stepSize");
       _calculateCashLeft(numberOfStepsAbove);
@@ -643,7 +644,8 @@ class CreateLadderProvider extends ChangeNotifier {
                 .replaceAll(",", ""))
             .split(".")[0]),
         initialBuyPrice: initialBuyPrice,
-        numberOfStepsAboveValue: double.parse(stringNumberOfStepsAbove ?? "0.0"),
+        numberOfStepsAboveValue:
+            double.parse(stringNumberOfStepsAbove ?? "0.0"),
         targetValue: targetPrice,
         priorCashAllocation: cashAllocated,
         tickerPrice: initialBuyPrice);
@@ -651,8 +653,9 @@ class CreateLadderProvider extends ChangeNotifier {
     Map<String, dynamic> listOfItems =
         optimalLadderCalculation!.calculateLadderParameter();
     print(listOfItems['numberOfStepsAbove']);
-    _ladderCreationScreen3[index].numberOfStepsAbove!.text = stringNumberOfStepsAbove.toString();
-        // intToUnits(parsedNumberOfStepsAbove);
+    _ladderCreationScreen3[index].numberOfStepsAbove!.text =
+        stringNumberOfStepsAbove.toString();
+    // intToUnits(parsedNumberOfStepsAbove);
     _ladderCreationScreen3[index].numberOfStepsAbove!.selection =
         TextSelection(baseOffset: cursorOffset, extentOffset: cursorOffset);
     _ladderCreationScreen3[index].calculatedNumberOfStepsAbove =
@@ -731,8 +734,9 @@ class CreateLadderProvider extends ChangeNotifier {
   void updateStepSize(
       String? stringStepsize, String stringAfterDecimal, int cursorOffset) {
     double parsedStepSize = double.tryParse(stringStepsize ?? "0.0") ?? 0.0;
-    print("parsedStepSize $parsedStepSize");
+    print("parsedStepSize $stringStepsize");
     if (parsedStepSize != 0.0) {
+      updateStepsizeWarning = "";
       print("if statement for parsedStepSize");
       updateCurrentStockValues(
           valueType: StockValueType.stepSize,
@@ -1476,12 +1480,14 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   double calculateFieldStepSize(double numberOfStepsAboveValue) {
-    var stepSize = ((targetPrice - initialBuyPrice) / numberOfStepsAboveValue);
-    return stepSize;
+    // var stepSize = ((targetPrice - initialBuyPrice) / numberOfStepsAboveValue);
+    // return stepSize;
+    return calculatedStepSize;
   }
 
-  int calculateFieldNumberOfStepAbove(double stepSize) {
-    var numberOfStepsAboveValue = (targetPrice - initialBuyPrice) / stepSize;
-    return numberOfStepsAboveValue.round();
+  double calculateFieldNumberOfStepAbove(double stepSize) {
+    // var numberOfStepsAboveValue = (targetPrice - initialBuyPrice) / stepSize;
+    // return numberOfStepsAboveValue.round();
+    return calculatedNumberOfStepsAbove;
   }
 }

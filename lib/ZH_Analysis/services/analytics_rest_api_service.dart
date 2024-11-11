@@ -15,6 +15,7 @@ import '../models/trade_analytics_stocks_response.dart';
 class AnalyticsRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -29,11 +30,13 @@ class AnalyticsRestApiService {
         throw HttpApiException(errorCode: 404);
       } else {
         var userId = await _getUserID;
-        var url = Uri.parse("$baseUrl$userId/analytics");
+        var url =
+            Uri.parse("http://localhost:3000/api/v1/user/$userId/analytics");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: _accessToken
         });
+        print("response body is here ${response.body}");
         if (httpStatusChecker(response)) {
           final apiResponse = json.decode(response.body);
           return TradeAnalyticsStocksResponse().fromJson(apiResponse);
