@@ -228,7 +228,7 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
             hiddenGraphData.add(FlSpot(entry.price ?? 0.0, profit));
           }
         }
-
+        graphData!.data!.removeWhere((item) => item.type == 'Cumulative');
         int j = 0;
         selectedGraphDataTemp.add(LineChartBarData(
           spots: hiddenGraphData,
