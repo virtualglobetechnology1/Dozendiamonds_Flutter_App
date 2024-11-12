@@ -203,30 +203,34 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
         int totalUnits = 0;
         double totalCashGain = 0.0;
 
-        for (var entry in graphData!.data!) {
-          if (entry.type == "Cumulative") {
-            totalUnits = entry.units ?? 0;
-            totalCashGain = entry.cashGain ?? 0.0;
-          } else {
-            entry.units = (entry.units ?? 0) + totalUnits;
-            totalUnits = entry.units!;
+        // for (var entry in graphData!.data!) {
+        //   if (entry.type == "Cumulative") {
+        //     totalUnits = entry.units ?? 0;
+        //     totalCashGain = entry.cashGain ?? 0.0;
+        //   } else {
+        //     entry.units = (entry.units ?? 0) + totalUnits;
+        //     totalUnits = entry.units!;
 
-            entry.cashGain = (entry.cashGain ?? 0.0) + totalCashGain;
-            totalCashGain = entry.cashGain!;
-          }
-        }
+        //     entry.cashGain = (entry.cashGain ?? 0.0) + totalCashGain;
+        //     totalCashGain = entry.cashGain!;
+        //   }
+        // }
 
-        for (var entry in graphData!.data!) {
-          if (!(entry.type == "Cumulative")) {
-            print(
-                "the graphData is here ${entry.cashGain} and ${entry.units} and ${entry.price} and ${entry.type}");
-            double profit = (entry.cashGain ?? 0.0) +
-                ((entry.units ?? 0) * (entry.price ?? 0.0));
-            print("the graphData is here $profit");
-            hiddenGraphData.add(FlSpot(entry.price ?? 0.0, profit));
-          }
+        // for (var entry in graphData!.data!) {
+        //   if (!(entry.type == "Cumulative")) {
+        //     print(
+        //         "the graphData is here ${entry.cashGain} and ${entry.units} and ${entry.price} and ${entry.type}");
+        //     double profit = (entry.cashGain ?? 0.0) +
+        //         ((entry.units ?? 0) * (entry.price ?? 0.0));
+        //     print("the graphData is here $profit");
+        //     hiddenGraphData.add(FlSpot(entry.price ?? 0.0, profit));
+        //   }
+        // }
+        // graphData!.data!.removeWhere((item) => item.type == 'Cumulative');
+        for (var i = 0; i < graphData!.data!.length; i++) {
+          hiddenGraphData.add(FlSpot(double.parse(graphData!.data![i].price!),
+              double.parse(graphData!.data![i].profit!)));
         }
-        graphData!.data!.removeWhere((item) => item.type == 'Cumulative');
         int j = 0;
         selectedGraphDataTemp.add(LineChartBarData(
           spots: hiddenGraphData,

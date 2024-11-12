@@ -61,26 +61,29 @@ class Success implements ApiRequestResponse {
 class Data implements ApiRequestResponse {
   int? tradeNumber;
   String? stockName;
-  int? units;
+  String? price;
   String? type;
-  double? cashGain;
-  double? price;
+  String? createdAt;
+  String? remainingCash;
+  String? profit;
 
   Data(
       {this.tradeNumber,
       this.stockName,
-      this.units,
+      this.price,
       this.type,
-      this.cashGain,
-      this.price});
+      this.createdAt,
+      this.remainingCash,
+      this.profit});
 
   Data fromJson(Map<String, dynamic> json) {
     tradeNumber = json['trade_number'];
     stockName = json['stock_name'];
-    units = json['Units'];
-    type = json['type'];
-    cashGain = json['cash gain'];
     price = json['price'];
+    type = json['type'];
+    createdAt = json['createdAt'];
+    remainingCash = json['remainingCash'];
+    profit = json['profit'];
     return this;
   }
 
@@ -88,10 +91,11 @@ class Data implements ApiRequestResponse {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['trade_number'] = this.tradeNumber;
     data['stock_name'] = this.stockName;
-    data['Units'] = this.units;
-    data['type'] = this.type;
-    data['cash gain'] = this.cashGain;
     data['price'] = this.price;
+    data['type'] = this.type;
+    data['createdAt'] = this.createdAt;
+    data['remainingCash'] = this.remainingCash;
+    data['profit'] = this.profit;
     return data;
   }
 }
