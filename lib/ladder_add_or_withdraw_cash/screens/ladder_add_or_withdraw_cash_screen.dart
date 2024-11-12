@@ -45,11 +45,9 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-
                           SizedBox(
                             height: AppBar().preferredSize.height * 1.5,
                           ),
-
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -113,6 +111,7 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                             height: 15,
                           ),
                           buildLadderAddOrWithdrawCashFiled(context),
+                          durationPicker(context),
                           SizedBox(
                             height: 30,
                           ),
@@ -123,11 +122,11 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-
                 CustomHomeAppBarWithProvider(
                   backButton: true,
                   widthOfWidget: screenWidth,
-                  backIndex: 1, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                  backIndex:
+                      1, //these leadingAction button is not working, I have tired making it work, but it isn't.
                 )
               ],
             ),
@@ -240,6 +239,48 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
     );
   }
 
+  Widget durationPicker(BuildContext context) {
+    String title = ladderAddOrWithdrawCashProvider.isWithdraw
+        ? "Select duration for selling stocks"
+        : "Select duration for buying stocks";
+
+    final List<String> durations = [
+      "5 mins",
+      "10 mins",
+      "20 mins",
+      "30 mins",
+      "40 mins",
+      "50 mins",
+      "60 mins"
+    ];
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(title),
+        DropdownButton<String>(
+          dropdownColor: Colors.black,
+          hint: Text("Select Duration"),
+          value: ladderAddOrWithdrawCashProvider.selectedDuration,
+          icon: Icon(Icons.arrow_drop_down),
+          onChanged: (String? newValue) {
+            ladderAddOrWithdrawCashProvider.selectedDuration =
+                newValue ?? "5 mins";
+
+            // Handle selection logic here if needed
+          },
+          items: durations.map<DropdownMenuItem<String>>(
+            (String value) {
+              return DropdownMenuItem<String>(
+                value: value,
+                child: Text(value),
+              );
+            },
+          ).toList(),
+        ),
+      ],
+    );
+  }
+
   Widget buildCheckBoxAndSaveLadderButton(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -285,18 +326,19 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
         ),
         SizedBox(
           height: // (ladderAddOrWithdrawCashProvider.updateCheckbox)
-            (true) ? 10 : 0,
+              (true) ? 10 : 0,
         ),
         // (ladderAddOrWithdrawCashProvider.updateCheckbox &&
         //         ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
         //             "")
-        (true)? Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                buildCancelAndGoBackButton(context),
-                buildAcceptChangeButton(context),
-              ],
-            )
+        (true)
+            ? Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  buildCancelAndGoBackButton(context),
+                  buildAcceptChangeButton(context),
+                ],
+              )
             : Container()
       ],
     );
@@ -318,7 +360,8 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
             ),
           ),
           onPressed: () {
-            ladderAddOrWithdrawCashProvider.addOrWithdrawCashTextController.text = "";
+            ladderAddOrWithdrawCashProvider
+                .addOrWithdrawCashTextController.text = "";
             navigationProvider.selectedIndex = 1;
           },
           child: const Text('Cancel & Go back',
@@ -345,16 +388,22 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
             ),
           ),
           onPressed: () {
-            if(ladderAddOrWithdrawCashProvider.updateCheckbox &&
+            if (ladderAddOrWithdrawCashProvider.updateCheckbox &&
                 ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
-                    ""){
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    "Change Accepted Successfully",
-                  ),
-                ),
+                    "") {
+              showDialog(
+                context: context,
+                builder: (BuildContext context) {
+                  return durationPicker(context);
+                },
               );
+              // ScaffoldMessenger.of(context).showSnackBar(
+              //   SnackBar(
+              //     content: Text(
+              //       "Change Accepted Successfully",
+              //     ),
+              //   ),
+              // );
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
@@ -364,7 +413,6 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                 ),
               );
             }
-
           },
           child: const Text('Accept Changes',
               textAlign: TextAlign.center,

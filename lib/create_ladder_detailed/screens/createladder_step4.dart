@@ -1132,14 +1132,11 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 ),
               ),
             ),
-
             buildPageNumberCircle(context, screenWidth),
-
             CustomHomeAppBarWithProvider(
                 backButton: false,
                 leadingAction: _triggerDrawer,
                 widthOfWidget: screenWidth),
-
           ],
         ),
       ),
@@ -1172,8 +1169,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                     child: Text(
                       "3",
                       style: TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold),
+                          color: Colors.black, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),

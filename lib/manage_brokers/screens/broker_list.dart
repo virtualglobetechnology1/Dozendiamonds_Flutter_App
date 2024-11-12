@@ -9,23 +9,21 @@ import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/widgets/custom_container.dart';
 import '../ICICISecurities/screens/enter_icici_security_details_screen.dart';
 import '../IIFL/screens/iifl_enter_client_id_and_secret_key_screen.dart';
-import '../kotak_neo/screens/enter_kotak_neo_details_screen.dart';
 import '../upstox/screens/upstox_enter_client_id_and_secret_key_screen.dart';
 
 class BrokerList extends StatelessWidget {
-
   late ManageBrokersProvider manageBrokersProvider;
 
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
-    manageBrokersProvider = Provider.of<ManageBrokersProvider>(context, listen: true);
+    manageBrokersProvider =
+        Provider.of<ManageBrokersProvider>(context, listen: true);
     return Scaffold(
       body: SingleChildScrollView(
         child: SafeArea(
           child: Stack(
             children: [
-
               Center(
                 child: Container(
                   width: screenWidth == 0 ? null : screenWidth,
@@ -35,55 +33,43 @@ class BrokerList extends StatelessWidget {
                       SizedBox(
                         height: AppBar().preferredSize.height * 1.5,
                       ),
-
                       Container(
                         margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              "Brokers",
-                              style:
-                              TextStyle(
-                                  fontSize: 25,
-                                  color: Color(0xFFffffff),
-                                fontWeight: FontWeight.w500
-                              ),
-                            ),
-                          ],
+                        child: Text(
+                          "Brokers",
+                          style: TextStyle(
+                              fontSize: 25,
+                              color: Color(0xFFffffff),
+                              fontWeight: FontWeight.w500),
                         ),
                       ),
-
                       SizedBox(
                         height: 10,
                       ),
-
                       brokerSearchBar(),
-
                       SizedBox(
                         height: 10,
                       ),
-
-                      ...(manageBrokersProvider.searchBrokerTextEditingController.text == "")
-                          ?manageBrokersProvider.brokerList
-                          .map((analysisType) => analysisButton(analysisType, context))
-                          .toList()
-                          :manageBrokersProvider.searchedBrokerList
-                          .map((analysisType) => analysisButton(analysisType, context))
-                          .toList(),
-
-
+                      ...(manageBrokersProvider
+                                  .searchBrokerTextEditingController.text ==
+                              "")
+                          ? manageBrokersProvider.brokerList
+                              .map((analysisType) =>
+                                  analysisButton(analysisType, context))
+                              .toList()
+                          : manageBrokersProvider.searchedBrokerList
+                              .map((analysisType) =>
+                                  analysisButton(analysisType, context))
+                              .toList(),
                     ],
                   ),
                 ),
               ),
-
-
               CustomHomeAppBarWithProvider(
                 backButton: true,
                 widthOfWidget: screenWidth,
                 isForPop:
-                true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                    true, //these leadingAction button is not working, I have tired making it work, but it isn't.
               )
             ],
           ),
@@ -97,112 +83,95 @@ class BrokerList extends StatelessWidget {
       padding: const EdgeInsets.only(left: 8, right: 8.0, bottom: 0),
       child: CustomContainer(
         onTap: () {
-          if(broker['broker_name'] == "Upstox") {
+          if (broker['broker_name'] == "Upstox") {
             Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (context) => UpstoxEnterClientIdAndSecretKey(),
               ),
             );
-          } else if(broker['broker_name'] == "IIFL") {
+          } else if (broker['broker_name'] == "IIFL") {
             Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (context) => IiflEnterClientIdAndSecretKey(),
               ),
             );
-          } else if(broker['broker_name'] == "ICICI Securities") {
+          } else if (broker['broker_name'] == "ICICI Securities") {
             Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (context) => EnterIciciSecurityDetailsScreen(),
               ),
             );
-          }  else if(broker['broker_name'] == "Kotak Neo") {
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (context) => EnterKotakNeoDetailsScreen(),
-              ),
-            );
           } else {
-
-            Fluttertoast.showToast(
-                msg: 'This broker will unlock soon!');
-
+            Fluttertoast.showToast(msg: 'This broker will unlock soon!');
           }
-
         },
         backgroundColor: Colors.transparent, //Colors.blue[900],
-          borderColor: Colors.transparent, //Colors.white,
+        borderColor: Colors.transparent, //Colors.white,
         borderWidth: 1,
-          borderRadius: 15,
-          child: Padding(
-            padding: const EdgeInsets.only(left: 20, right: 8, top: 8, bottom: 8.0),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Row(
-                      children: [
-
-                        Image.asset(
-                          broker['broker_image'],
-                          // (broker == "Upstox")
-                          //     ?"lib/manage_brokers/assets/upstox.jpeg"
-                          //     :(broker == "ICICI Securities")
-                          //     ?"lib/manage_brokers/assets/icici.png"
-                          //     :(broker == "IIFL")
-                          //     ?"lib/manage_brokers/assets/iifl.png"
-                          //     :(broker == "Angel One")
-                          //     ?"lib/manage_brokers/assets/angel_one.png"
-                          //     :(broker == "Zerodha")
-                          //     ?"lib/manage_brokers/assets/zerodha.jpeg"
-                          //     :"lib/manage_brokers/assets/upstox.jpeg",
-                          height: 30,
-                          width: 30,
-                        ),
-
-                        SizedBox(
-                          width: 10
-                        ),
-
-                        Text(
-                          broker['broker_name'],
-                          style: TextStyle(
-                              color: Colors.white,
+        borderRadius: 15,
+        child: Padding(
+          padding:
+              const EdgeInsets.only(left: 20, right: 8, top: 8, bottom: 8.0),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Row(
+                    children: [
+                      Image.asset(
+                        broker['broker_image'],
+                        // (broker == "Upstox")
+                        //     ?"lib/manage_brokers/assets/upstox.jpeg"
+                        //     :(broker == "ICICI Securities")
+                        //     ?"lib/manage_brokers/assets/icici.png"
+                        //     :(broker == "IIFL")
+                        //     ?"lib/manage_brokers/assets/iifl.png"
+                        //     :(broker == "Angel One")
+                        //     ?"lib/manage_brokers/assets/angel_one.png"
+                        //     :(broker == "Zerodha")
+                        //     ?"lib/manage_brokers/assets/zerodha.jpeg"
+                        //     :"lib/manage_brokers/assets/upstox.jpeg",
+                        height: 30,
+                        width: 30,
+                      ),
+                      SizedBox(width: 10),
+                      Text(
+                        broker['broker_name'],
+                        style: TextStyle(
+                            color: Colors.white,
                             fontWeight: FontWeight.w500,
-                            fontSize: 18
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    Icon(
-                      // Icons.check,
-                      Icons.arrow_forward_ios,
-                      color: Colors.blue,
-                      size: 15,
-                    )
-                  ],
-                ),
-
-                Divider(
-                  color: Colors.white,
-                )
-              ],
-            ),
+                            fontSize: 18),
+                      ),
+                    ],
+                  ),
+                  Icon(
+                    // Icons.check,
+                    Icons.arrow_forward_ios,
+                    color: Colors.blue,
+                    size: 15,
+                  )
+                ],
+              ),
+              Divider(
+                color: Colors.white,
+              )
+            ],
           ),
-          // child: ListTile(
-          //     title: Text(
-          //         broker,
-          //       style: TextStyle(
-          //         color: Colors.white
-          //       ),
-          //     ),
-          //   trailing: Icon(
-          //     Icons.arrow_forward_ios,
-          //     color: Colors.white,
-          //   ),
-          // )
+        ),
+        // child: ListTile(
+        //     title: Text(
+        //         broker,
+        //       style: TextStyle(
+        //         color: Colors.white
+        //       ),
+        //     ),
+        //   trailing: Icon(
+        //     Icons.arrow_forward_ios,
+        //     color: Colors.white,
+        //   ),
+        // )
       ),
     );
   }

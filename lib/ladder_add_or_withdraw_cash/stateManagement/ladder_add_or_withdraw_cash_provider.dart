@@ -17,6 +17,15 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
   double cashNeeded = 0.0; //319321.10;
   double extraCashGenerated = 0.0;
 
+  String _selectedDuration = "5 mins";
+
+  String get selectedDuration => _selectedDuration;
+
+  set selectedDuration(String duration) {
+    _selectedDuration = duration;
+    notifyListeners();
+  }
+
   TextEditingController addOrWithdrawCashTextController =
       TextEditingController(text: "");
 
