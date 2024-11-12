@@ -584,7 +584,8 @@ class _LadderTabState extends State<LadderTab> {
                     print(ladderData.ladCurrentQuantity);
                     print(ladderData.ladTicker);
 
-                    if (ladderData.ladCurrentQuantity > 0) {
+                    // if (ladderData.ladCurrentQuantity > 0) {
+                    if(stockLadder.ladders.length >= 2) {
                       // if(true) {
 
                       List<Ladder> initialBoughtLadderList = stockLadder.ladders
@@ -592,7 +593,7 @@ class _LadderTabState extends State<LadderTab> {
                               ladder.ladId != ladderData.ladId))
                           .toList();
 
-                      if (initialBoughtLadderList.isNotEmpty) {
+                      if (initialBoughtLadderList.isNotEmpty && ladderData.ladCurrentQuantity > 0) {
                         mergeLadderProvider.availableCashInAccount =
                             double.parse(fundsProvider.accountCashDetails?.data
                                     ?.accountUnallocatedCash ??
@@ -611,18 +612,29 @@ class _LadderTabState extends State<LadderTab> {
                             navigationProvider.selectedIndex;
                         navigationProvider.selectedIndex = 11;
                       } else {
+
                         showDialog(
                           context: context,
                           builder: (context) => mergeLadderAlertDialog(context,
-                              "You should have more then 1 ladders of same stock to merge ladders with initial buy done"),
+                              "You can't add ladder who's initial buy does not take place or Ladder reached his target price"),
                         );
+                        // showDialog(
+                        //   context: context,
+                        //   builder: (context) => mergeLadderAlertDialog(context,
+                        //       "You should have more then 1 ladders of same stock to merge ladders with initial buy done"),
+                        // );
                       }
                     } else {
                       showDialog(
                         context: context,
                         builder: (context) => mergeLadderAlertDialog(context,
-                            "You can't add ladder who's initial buy does not take place or Ladder reached his target price"),
+                            "You should have more then 1 ladders of same stock to merge ladders with initial buy done"),
                       );
+                      // showDialog(
+                      //   context: context,
+                      //   builder: (context) => mergeLadderAlertDialog(context,
+                      //       "You can't add ladder who's initial buy does not take place or Ladder reached his target price"),
+                      // );
                     }
                   },
                 ),

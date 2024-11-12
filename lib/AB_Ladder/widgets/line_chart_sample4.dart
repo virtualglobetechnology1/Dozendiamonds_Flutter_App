@@ -41,7 +41,7 @@ const _barWidth = 1.0;
 
 class _LineChartSample4State extends State<LineChartSample4> {
   int simulationMinuteInterval = 1;
-  int plotMinuteInterval = 1;
+  int plotMinuteInterval = 15; // 1;
   List<double> _plotHistoricalData = [];
   List<FlSpot> flSpotsCurrentStockPrice = [];
   final List<Color> gradientColors = [
@@ -286,6 +286,9 @@ class _LineChartSample4State extends State<LineChartSample4> {
   }
 
   LineChartData mainData() {
+    print("below is _plotHistoricalData.length");
+    print(_plotHistoricalData.length);
+
     List<Map<String, dynamic>> tempList = [];
     for (var i = 0; i < _plotHistoricalData.length; i++) {
       if (i + 1 < _plotHistoricalData.length) {
