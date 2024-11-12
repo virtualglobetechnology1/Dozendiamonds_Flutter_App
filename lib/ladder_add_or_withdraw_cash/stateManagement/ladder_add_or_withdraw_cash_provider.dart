@@ -175,48 +175,48 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
 
     // Step 3: Iterate over steps
 
-    double new_number_of_steps;
+    double new_number_of_steps = old_number_of_steps;
 
-    for (int i = 1; i <= 5; i++) {
-      int k = 0;
-      if (i == 1) {
-        k = 3;
-      } else {
-        k = 2;
-      }
-      for (int j = 0; j < k; j++) {
-        if (j == 0) {
-          if (old_number_of_steps == 1) {
-            new_number_of_steps = old_number_of_steps;
-          } else {
-            new_number_of_steps = old_number_of_steps - i;
-          }
-        } else {
-          new_number_of_steps = old_number_of_steps + i;
-        }
+    // for (int i = 1; i <= 5; i++) {
+    //   int k = 0;
+    //   if (i == 1) {
+    //     k = 3;
+    //   } else {
+    //     k = 2;
+    //   }
+    //   for (int j = 0; j < k; j++) {
+    //     if (j == 0) {
+    //       if (old_number_of_steps == 1) {
+    //         new_number_of_steps = old_number_of_steps;
+    //       } else {
+    //         new_number_of_steps = old_number_of_steps - i;
+    //       }
+    //     } else {
+    //       new_number_of_steps = old_number_of_steps + i;
+    //     }
 
-        // Calculate new order size (D)
+    //     // Calculate new order size (D)
 
-        int D = ((X + quantities_hold) / new_number_of_steps).floor();
-        double new_X = D * new_number_of_steps;
-        double difference_of_x = (X + quantities_hold) - new_X;
+    int D = ((X + quantities_hold) / new_number_of_steps).floor();
+    double new_X = D * new_number_of_steps;
+    double difference_of_x = (X + quantities_hold) - new_X;
 
-        // Store the values in newValue
+    // Store the values in newValue
 
-        newValue.add({
-          'D': D,
-          'new_number_of_steps': new_number_of_steps,
-          'difference_of_x': difference_of_x
-        });
-      }
+    newValue.add({
+      'D': D,
+      'new_number_of_steps': new_number_of_steps,
+      'difference_of_x': difference_of_x
+    });
+    //   }
 
-      // Compare and remove based on difference of x
-      if (newValue[0]['difference_of_x'] > newValue[1]['difference_of_x']) {
-        newValue.removeAt(0);
-      } else {
-        newValue.removeAt(1);
-      }
-    }
+    //   // Compare and remove based on difference of x
+    //   if (newValue[0]['difference_of_x'] > newValue[1]['difference_of_x']) {
+    //     newValue.removeAt(0);
+    //   } else {
+    //     newValue.removeAt(1);
+    //   }
+    // }
 
     // Now newValue list has only one object
 
@@ -224,9 +224,10 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
 
     // Step 5: Calculate final stocks to be bought
     double final_stocks_to_be_bought =
-        final_object['D'] * final_object['new_number_of_steps'] -
+        (final_object['D'] * final_object['new_number_of_steps']).floor() -
             quantities_hold;
-
+    print(
+        "final Stocks to be bought is ${final_object} and quantities hold ${final_stocks_to_be_bought}");
     // Step 6: Calculate new r
     double r =
         (final_stocks_to_be_bought + quantities_hold) / (T - current_price);

@@ -38,7 +38,7 @@ class Ladder {
   final int ladInitialBuyQuantity;
   final int ladDefaultBuySellQuantity;
   double ladTargetPrice;
-  final int ladNumOfStepsAbove;
+  final double ladNumOfStepsAbove;
   final int ladNumOfStepsBelow;
   double ladCashNeeded;
   double ladInitialBuyPrice;

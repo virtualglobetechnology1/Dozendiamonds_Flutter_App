@@ -34,7 +34,11 @@
 
   <script>
     // The value below is injected by flutter build, do not touch.
+<<<<<<< HEAD
+    var serviceWorkerVersion = "3432156283";
+=======
     var serviceWorkerVersion = "1063782043";
+>>>>>>> 6f59b847115f9ab7cbf80508b3d17f6e981ca475
   </script>
   <!-- This script adds the flutter initialization JS code -->
   <script src="flutter.js" defer></script>
@@ -54,6 +58,35 @@
         }
       });
     });
+
+  </script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <script>
+    function openRazorpayCheckout(optionsJson) {
+  
+      var options = JSON.parse(optionsJson);
+  
+      // Define success handler
+      options.handler = function (response) {
+        // Call Flutter's success callback
+        if (window.paymentSuccessHandler) {
+          window.paymentSuccessHandler(response);
+        }
+      };
+  
+      // Define failure handler
+      options.modal = {
+        ondismiss: function () {
+          if (window.paymentFailureHandler) {
+            window.paymentFailureHandler();
+          }
+        }
+      };
+  
+      var rzp1 = new Razorpay(options);
+      rzp1.open();
+    }
   </script>
 </body>
 </html>

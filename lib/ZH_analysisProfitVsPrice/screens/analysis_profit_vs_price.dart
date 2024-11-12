@@ -210,9 +210,9 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
           } else {
             entry.units = (entry.units ?? 0) + totalUnits;
             totalUnits = entry.units!;
-
-            entry.cashGain = (entry.cashGain ?? 0.0) + totalCashGain;
-            totalCashGain = entry.cashGain!;
+            if (entry.tradeNumber == 1) {
+              entry.cashGain = (entry.cashGain ?? 0.0) + totalCashGain;
+            }
           }
         }
 
@@ -220,6 +220,8 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
           if (!(entry.type == "Cumulative")) {
             print(
                 "the graphData is here ${entry.cashGain} and ${entry.units} and ${entry.price} and ${entry.type}");
+            print(
+                "product of units and price ${((entry.units ?? 0) * (entry.price ?? 0.0))}");
             double profit = (entry.cashGain ?? 0.0) +
                 ((entry.units ?? 0) * (entry.price ?? 0.0));
             print("the graphData is here $profit");

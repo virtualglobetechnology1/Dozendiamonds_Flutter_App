@@ -3,10 +3,10 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 
-const RESOURCES = {"assets/AssetManifest.bin": "24d516382f43a11c62e913f4771b056e",
-"assets/AssetManifest.json": "df49b95305b17d35c89664c72610a67c",
+const RESOURCES = {"assets/AssetManifest.bin": "a0e52b6509895c01f9cfe43d037b76dd",
+"assets/AssetManifest.json": "35587b1545906d73b53e7ca0012bde17",
 "assets/FontManifest.json": "1a9524c302eb42a00eb2bf428ce59a0a",
-"assets/fonts/MaterialIcons-Regular.otf": "f9ceef0a1ad72357420196136006f0d8",
+"assets/fonts/MaterialIcons-Regular.otf": "50c00b5b85b25b1d09270eaa90013d3e",
 "assets/lib/AB_Ladder/assets/AARTIIND.csv": "10cf7a68104b822757c40e47d4d8b259",
 "assets/lib/AB_Ladder/assets/AMZN.csv": "8668428b2543bf7fa2419e85d3207ac2",
 "assets/lib/AB_Ladder/assets/GOOG.csv": "38fcddfe240b532050d22ccac1832853",
@@ -77,6 +77,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "24d516382f43a11c62e913f4771b056e
 "assets/lib/manage_brokers/assets/angel_one.png": "ab50f4af09320392ab8dfbcdb566a02f",
 "assets/lib/manage_brokers/assets/icici.png": "02435e9cec5d9f80dab52534d70ff663",
 "assets/lib/manage_brokers/assets/iifl.png": "feb31920f5c1152b2636bfc26c2b5072",
+"assets/lib/manage_brokers/assets/kotak_neo.png": "85c77ca8066c553ff30847db201981e1",
 "assets/lib/manage_brokers/assets/upstox.jpeg": "cfb1389f74d9c3493bd5d9c826f1ddc1",
 "assets/lib/manage_brokers/assets/zerodha.jpeg": "1c05ece9956979d6e4d63750df6a4bd3",
 "assets/lib/Splash_Screen/assets/dozen-unscreen.gif": "0fc358e533c99007575e17694a816b49",
@@ -350,7 +351,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "24d516382f43a11c62e913f4771b056e
 "assets/lib/ZL_register/assets/images/flags1/zaf.png": "38737b75bbbd94c2865549a11bc40057",
 "assets/lib/ZL_register/assets/images/flags1/zmb.png": "07646c15260c4885d761162fd57bb738",
 "assets/lib/ZL_register/assets/images/flags1/zwe.png": "6d6649684865d196e6285cd12ec5c094",
-"assets/NOTICES": "29377e5c03815f0eff8fddfdc714fcf9",
+"assets/NOTICES": "e97a1cf37679a215a3fb0f9ba3a7cf99",
 "assets/packages/awesome_dialog/assets/flare/error.flr": "e3b124665e57682dab45f4ee8a16b3c9",
 "assets/packages/awesome_dialog/assets/flare/info.flr": "bc654ba9a96055d7309f0922746fe7a7",
 "assets/packages/awesome_dialog/assets/flare/info2.flr": "21af33cb65751b76639d98e106835cfb",
@@ -366,7 +367,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "24d516382f43a11c62e913f4771b056e
 "assets/packages/awesome_dialog/assets/rive/question.riv": "00f02da4d08c2960079d4cd8211c930c",
 "assets/packages/awesome_dialog/assets/rive/success.riv": "73618ab4166b406e130c2042dc595f42",
 "assets/packages/awesome_dialog/assets/rive/warning.riv": "0becf971559a68f9a74c8f0c6e0f8335",
-"assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "57d849d738900cfd590e9adc7e208250",
+"assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "db08c365a1f366bf3db405089db9dc1c",
 "assets/packages/fluttertoast/assets/toastify.css": "a85675050054f179444bc5ad70ffc635",
 "assets/packages/fluttertoast/assets/toastify.js": "56e2c9cedd97f10e7e5f1cebd85d53e3",
 "assets/packages/flutter_inappwebview/assets/t_rex_runner/t-rex.css": "5a8d0222407e388155d7d1395a75d5b9",
@@ -389,9 +390,15 @@ const RESOURCES = {"assets/AssetManifest.bin": "24d516382f43a11c62e913f4771b056e
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
+<<<<<<< HEAD
+"index.html": "6d7c9930c778efc2844b61e2272ca051",
+"/": "6d7c9930c778efc2844b61e2272ca051",
+"main.dart.js": "07f617c48b9ee31189fed26d8f437278",
+=======
 "index.html": "23e57f1dd3c2ad8edfed4dff27956efb",
 "/": "23e57f1dd3c2ad8edfed4dff27956efb",
 "main.dart.js": "e2e82f5ffd31eb001755ebc0069ffece",
+>>>>>>> 6f59b847115f9ab7cbf80508b3d17f6e981ca475
 "manifest.json": "ed67d5cf9a79e1f569e0a9993a32e5e0",
 "version.json": "e03b1a96483c83d06165649adfc72441"};
 // The application shell files that are downloaded before a service worker can

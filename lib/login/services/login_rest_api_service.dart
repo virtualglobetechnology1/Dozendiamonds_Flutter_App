@@ -70,7 +70,7 @@ class LoginRestApiService {
       LoginUserRequest getLoginUserRequest) async {
     try {
       var accessToken = await _generateToken;
-
+      print("here is the accesstoken ${accessToken}");
       var url = Uri.parse("${baseUrl}login/");
       var payload = json.encode(
         {

@@ -37,7 +37,7 @@ class Ladder {
   final int ladInitialBuyQuantity;
   final int ladDefaultBuySellQuantity;
   final String ladTargetPrice;
-  final int ladNumOfStepsAbove;
+  final double ladNumOfStepsAbove;
   final int ladNumOfStepsBelow;
   final String ladCashNeeded;
   final String ladInitialBuyPrice;

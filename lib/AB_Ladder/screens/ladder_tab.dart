@@ -481,10 +481,11 @@ class _LadderTabState extends State<LadderTab> {
                     ladderAddOrWithdrawCashProvider.cashAlreadyAllocated =
                         double.parse(ladderData.ladCashAllocated.toString());
                     ladderAddOrWithdrawCashProvider.stepSize =
-                        (double.parse(ladderData.ladTargetPrice.toString()) -
-                                double.parse(
-                                    ladderData.ladInitialBuyPrice.toString())) /
-                            ladderData.ladNumOfStepsAbove;
+                        ladderData.ladNumOfStepsAbove;
+                    // (double.parse(ladderData.ladTargetPrice.toString()) -
+                    //         double.parse(
+                    //             ladderData.ladInitialBuyPrice.toString())) /
+                    //     ladderData.ladNumOfStepsAbove;
                     ladderAddOrWithdrawCashProvider.orderSize =
                         ladderData.ladDefaultBuySellQuantity;
                     ladderAddOrWithdrawCashProvider.currentPrice = double.parse(
@@ -536,10 +537,11 @@ class _LadderTabState extends State<LadderTab> {
                     ladderAddOrWithdrawCashProvider.cashAlreadyAllocated =
                         double.parse(ladderData.ladCashAllocated.toString());
                     ladderAddOrWithdrawCashProvider.stepSize =
-                        (double.parse(ladderData.ladTargetPrice.toString()) -
-                                double.parse(
-                                    ladderData.ladInitialBuyPrice.toString())) /
-                            ladderData.ladNumOfStepsAbove;
+                        ladderData.ladStepSize;
+                    // (double.parse(ladderData.ladTargetPrice.toString()) -
+                    //         double.parse(
+                    //             ladderData.ladInitialBuyPrice.toString())) /
+                    //     ladderData.ladNumOfStepsAbove;
                     ladderAddOrWithdrawCashProvider.orderSize =
                         ladderData.ladDefaultBuySellQuantity;
                     ladderAddOrWithdrawCashProvider.currentPrice = double.parse(

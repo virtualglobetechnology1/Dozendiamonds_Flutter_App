@@ -29,7 +29,6 @@ class SearchRestApiService {
 
   AppModule appModule = AppModule();
   static const baseUrl_v2 = ApiConstant.baseUrl_v2;
-  static const baseUrl_withoutUser = ApiConstant.baseUrl_withoutUser;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -227,7 +226,7 @@ class SearchRestApiService {
       var accessToken = await _generateToken;
 
       var url = Uri.parse(
-          "$baseUrl_withoutUser${SearchRestApiRoutes.getSectorWiseStockList}");
+          "$simpleBaseUrl${SearchRestApiRoutes.getSectorWiseStockList}");
       var response = await http.get(
         url,
         headers: {

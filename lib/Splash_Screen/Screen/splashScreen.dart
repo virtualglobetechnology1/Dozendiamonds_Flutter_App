@@ -110,7 +110,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     children: [
           Image.asset('lib/global/assets/logos/dozendiamond_logo.jpeg',
               height: 100, width: 100),
-          // Text("", style: TextStyle(color: Colors.white)),
+          Text("Backup 1", style: TextStyle(color: Colors.white)),
         ]))));
   }
 }
