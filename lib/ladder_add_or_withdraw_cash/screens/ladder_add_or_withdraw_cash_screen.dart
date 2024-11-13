@@ -391,19 +391,14 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
             if (ladderAddOrWithdrawCashProvider.updateCheckbox &&
                 ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
                     "") {
-              showDialog(
-                context: context,
-                builder: (BuildContext context) {
-                  return durationPicker(context);
-                },
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    "Change Accepted Successfully",
+                  ),
+                ),
               );
-              // ScaffoldMessenger.of(context).showSnackBar(
-              //   SnackBar(
-              //     content: Text(
-              //       "Change Accepted Successfully",
-              //     ),
-              //   ),
-              // );
+              navigationProvider.selectedIndex = 1;
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
