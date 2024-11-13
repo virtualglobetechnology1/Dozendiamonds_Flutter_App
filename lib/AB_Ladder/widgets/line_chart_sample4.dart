@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dozen_diamond/AB_Ladder/models/filtered_historical_data_with_given_interval.dart';
 import 'package:dozen_diamond/AB_Ladder/models/ladder_steps_for_plot.dart';
 import 'package:dozen_diamond/AB_Ladder/models/stock_historical_data_response.dart';
@@ -79,12 +81,36 @@ class _LineChartSample4State extends State<LineChartSample4> {
   StockHistoricalDataResponse? _stockHistoricalData;
   LineChartData? _lineChartData;
 
+  double _progress = 0.0;
+  late Timer _timer;
+
   @override
   void initState() {
     super.initState();
     _buySellProvider = Provider.of(context, listen: false);
 
     getHistoricalData();
+    _startProgress();
+  }
+
+  void _startProgress() {
+    const duration = Duration(milliseconds: 100);
+    _timer = Timer.periodic(duration, (Timer timer) {
+      setState(() {
+        if (_progress >= 1) {
+          _timer.cancel();
+        } else {
+          _progress += 0.01;
+        }
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+
+    _timer.cancel();
   }
 
   void _updateState() {
@@ -522,7 +548,8 @@ class _LineChartSample4State extends State<LineChartSample4> {
   Widget build(BuildContext context) {
     return _loadingHistoricalData
         ? Center(
-            child: CircularProgressIndicator(),
+            child: progressBar(context),
+            // child: CircularProgressIndicator(),
           )
         : !_symbolDataAvailable
             ? Center(
@@ -539,5 +566,21 @@ class _LineChartSample4State extends State<LineChartSample4> {
                   _lineChartData!,
                 ),
               );
+  }
+
+  Widget progressBar(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            'Graph will Appear within ${(10 - (_progress * 10)).toStringAsFixed(0)} seconds',
+            // style: TextStyle(fontSize: 20),
+          ),
+          SizedBox(height: 20),
+          LinearProgressIndicator(value: _progress),
+        ],
+      ),
+    );
   }
 }
