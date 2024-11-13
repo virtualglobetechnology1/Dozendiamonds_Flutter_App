@@ -275,7 +275,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   child: ListTile(
                     onTap: () {
                       Navigator.of(context).pop();
-                      _navigationProvider.selectedIndex = 2;
+                      _navigationProvider.selectedIndex = 1;
                     },
                     leading: Image.asset(
                       "lib/global/assets/icons/suitcase.png",
@@ -296,7 +296,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   child: ListTile(
                     onTap: () {
                       Navigator.of(context).pop();
-                      _navigationProvider.selectedIndex = 3;
+                      _navigationProvider.selectedIndex = 2;
                     },
                     leading: Image.asset(
                       "lib/global/assets/icons/data-analytics-icon.png",
