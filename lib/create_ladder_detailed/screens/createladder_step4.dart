@@ -588,7 +588,7 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Suggested steps above ",
+                    Text("Steps above (Suggested by user)",
                         style: TextStyle(fontSize: 16)),
                     Text(
                         "Range: 1 to ${_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text}",
@@ -651,7 +651,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Step Size", style: TextStyle(fontSize: 16)),
+                    Text("Step Size (Suggested by user)",
+                        style: TextStyle(fontSize: 16)),
                     Text(
                         "Range: ${(((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0)) / (double.tryParse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",", "")) ?? 0.0)).toStringAsFixed(2)} to ${((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0)).toStringAsFixed(2)}",
                         style: TextStyle(fontSize: 12)),
