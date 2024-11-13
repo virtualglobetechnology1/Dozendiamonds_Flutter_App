@@ -30,7 +30,7 @@ class AnalyticsRestApiService {
         throw HttpApiException(errorCode: 404);
       } else {
         var userId = await _getUserID;
-        var url = Uri.parse("$baseUrl_v2/$userId/analytics");
+        var url = Uri.parse("$baseUrl_v2$userId/analytics");
         var response = await http.get(url, headers: {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: _accessToken
