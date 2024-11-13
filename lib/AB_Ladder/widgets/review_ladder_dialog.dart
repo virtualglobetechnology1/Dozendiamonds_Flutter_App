@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
@@ -108,12 +110,29 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
 
   VoidCallback? _updateSrollToCpCellFunction;
 
+  double _progress = 0.0;
+  late Timer _timer;
+
   @override
   void initState() {
     super.initState();
     _buySellProvider = Provider.of(context, listen: false);
     getHistoricalData();
     assignInitialValuesToVariables();
+    _startProgress();
+  }
+
+  void _startProgress() {
+    const duration = Duration(milliseconds: 100);
+    _timer = Timer.periodic(duration, (Timer timer) {
+      setState(() {
+        if (_progress >= 1) {
+          _timer.cancel();
+        } else {
+          _progress += 0.01;
+        }
+      });
+    });
   }
 
   void assignInitialValuesToVariables() {
@@ -134,6 +153,8 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     super.dispose();
     _buySellProvider!.clearHistoricalData();
     _buySellProvider!.resetAllVariable();
+
+    _timer.cancel();
   }
 
   void getHistoricalData() async {
@@ -1597,6 +1618,22 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               if (!widget.newLadder!) deleteLadderBtn()
             ],
           )
+        ],
+      ),
+    );
+  }
+
+  Widget progressBar(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            '${(_progress * 10).toStringAsFixed(1)} seconds',
+            style: TextStyle(fontSize: 20),
+          ),
+          SizedBox(height: 20),
+          LinearProgressIndicator(value: _progress),
         ],
       ),
     );

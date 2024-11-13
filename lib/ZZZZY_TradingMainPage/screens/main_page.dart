@@ -1129,125 +1129,216 @@ class _MainPageState extends State<MainPage>
     );
   }
 
+  late TradeMainProvider tradeMainProvider;
+
   @override
   Widget build(BuildContext context) {
+    tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
     return Consumer<TradeMainProvider>(builder: (_, state, __) {
       Widget downloadCsv = setDownloadCsvDialog();
 
-      return Center(
-        child: Container(
-          width: screenWidth,
-          child: DefaultTabController(
-            length: 5,
-            child: Scaffold(
-              key: _key,
-              drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-              floatingActionButtonLocation:
-                  FloatingActionButtonLocation.miniEndFloat,
-              body: SafeArea(
-                child: Stack(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 60.0),
-                      child: Column(
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.only(
-                                left: 20, right: 20, top: 0, bottom: 0),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                downloadCsv,
-                                if (_tabController.index == 0 &&
-                                    state.singleLadderExist)
-                                  Consumer<ThemeProvider>(
-                                      builder: (context, value, child) {
-                                    return expandCollapseLadderButton(
-                                        value.defaultTheme);
-                                  }),
-                              ],
+      // if(MediaQuery.of(context).size.width >= 1366) {
+      if(false) {
+        return buildTradeForDesktop(context);
+      } else {
+        return Center(
+          child: Container(
+            width: screenWidth,
+            child: DefaultTabController(
+              length: 5,
+              child: Scaffold(
+                key: _key,
+                drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                floatingActionButtonLocation:
+                    FloatingActionButtonLocation.miniEndFloat,
+                body: SafeArea(
+                  child: Stack(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 60.0),
+                        child: Column(
+                          children: [
+                            Container(
+                              margin: const EdgeInsets.only(
+                                  left: 20, right: 20, top: 0, bottom: 0),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  downloadCsv,
+                                  if (_tabController.index == 0 &&
+                                      state.singleLadderExist)
+                                    Consumer<ThemeProvider>(
+                                        builder: (context, value, child) {
+                                      return expandCollapseLadderButton(
+                                          value.defaultTheme);
+                                    }),
+                                ],
+                              ),
                             ),
-                          ),
-                          Container(
-                            margin: const EdgeInsets.only(
-                                left: 20, right: 10, top: 0, bottom: 0),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                if (_tradeMainProvider!.singleLadderExist &&
-                                    !_tradeMainProvider!.simulationVisibility)
-                                  _tradeMainProvider
-                                              ?.singleActiveLadderStatus ??
-                                          false
-                                      ? ElevatedButton(
-                                          style: ButtonStyle(
-                                              backgroundColor:
-                                                  MaterialStatePropertyAll(
-                                                      Colors.purple)),
-                                          onPressed: () {
-                                            activateAllLadderDialog(
-                                                context, true);
-                                          },
-                                          child: Text(
-                                            "Deactivate All the Ladders",
-                                          ))
-                                      : ElevatedButton(
-                                          style: ButtonStyle(
-                                              backgroundColor:
-                                                  MaterialStatePropertyAll(
-                                                      Colors.green)),
-                                          onPressed: () {
-                                            activateAllLadderDialog(
-                                                context, false);
-                                            _tradeMainProvider!
-                                                .getTradeMenuButtonsVisibilityStatus();
-                                          },
-                                          child: Text(
-                                            "Activate All the Ladders",
-                                          )),
-                                if (_tradeMainProvider?.tradingOptions ==
-                                        TradingOptions
-                                            .simulationTradingWithSimulatedPrices &&
-                                    _tradeMainProvider!.singleLadderExist &&
-                                    _tradeMainProvider!.simulationVisibility)
-                                  increDecreStockPriceBtn(
-                                      tradeMainState: state),
-                                Column(
-                                  children: [
-                                    if (state.singleLadderExist)
-                                      startStopTradingBtn(),
-                                    if (_tabController.index == 1 &&
-                                        state.singleLadderExist &&
-                                        _tradesProvider!.trades != null &&
-                                        _tradesProvider!
-                                            .trades!.data!.isNotEmpty)
-                                      togglePriceAboveTradeReturnBtn(),
-                                  ],
-                                ),
-                              ],
+                            Container(
+                              margin: const EdgeInsets.only(
+                                  left: 20, right: 10, top: 0, bottom: 0),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  if (_tradeMainProvider!.singleLadderExist &&
+                                      !_tradeMainProvider!.simulationVisibility)
+                                    _tradeMainProvider
+                                                ?.singleActiveLadderStatus ??
+                                            false
+                                        ? ElevatedButton(
+                                            style: ButtonStyle(
+                                                backgroundColor:
+                                                    MaterialStatePropertyAll(
+                                                        Colors.purple)),
+                                            onPressed: () {
+                                              activateAllLadderDialog(
+                                                  context, true);
+                                            },
+                                            child: Text(
+                                              "Deactivate All the Ladders",
+                                            ))
+                                        : ElevatedButton(
+                                            style: ButtonStyle(
+                                                backgroundColor:
+                                                    MaterialStatePropertyAll(
+                                                        Colors.green)),
+                                            onPressed: () {
+                                              activateAllLadderDialog(
+                                                  context, false);
+                                              _tradeMainProvider!
+                                                  .getTradeMenuButtonsVisibilityStatus();
+                                            },
+                                            child: Text(
+                                              "Activate All the Ladders",
+                                            )),
+                                  if (_tradeMainProvider?.tradingOptions ==
+                                          TradingOptions
+                                              .simulationTradingWithSimulatedPrices &&
+                                      _tradeMainProvider!.singleLadderExist &&
+                                      _tradeMainProvider!.simulationVisibility)
+                                    increDecreStockPriceBtn(
+                                        tradeMainState: state),
+                                  Column(
+                                    children: [
+                                      if (state.singleLadderExist)
+                                        startStopTradingBtn(),
+                                      if (_tabController.index == 1 &&
+                                          state.singleLadderExist &&
+                                          _tradesProvider!.trades != null &&
+                                          _tradesProvider!
+                                              .trades!.data!.isNotEmpty)
+                                        togglePriceAboveTradeReturnBtn(),
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          tradeTabBarBtnWidget(),
-                          tradeTabBarChildrenWidget(tradeMainState: state),
-                          // floatingActionBtnWidget(),
-                        ],
+                            tradeTabBarBtnWidget(),
+                            tradeTabBarChildrenWidget(tradeMainState: state),
+
+                            // floatingActionBtnWidget(),
+                          ],
+                        ),
                       ),
-                    ),
-                    if (widget.enableBackButton == false &&
-                        widget.enableMenuButton == true)
-                      CustomHomeAppBarWithProvider(
-                        backButton: false,
-                        leadingAction:
-                            _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
-                      ),
-                  ],
+                      if (widget.enableBackButton == false &&
+                          widget.enableMenuButton == true)
+                        CustomHomeAppBarWithProvider(
+                          backButton: false,
+                          leadingAction:
+                              _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      );
+        );
+      }
+
+
     });
+  }
+
+  Widget buildTradeForDesktop(BuildContext context){
+    return Stack(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 70.0),
+          child: Column(
+            children: [
+              Container(
+                margin: const EdgeInsets.only(
+                    left: 20, right: 20, top: 0, bottom: 0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    if (_tabController.index == 0 &&
+                        tradeMainProvider.singleLadderExist)
+                      Consumer<ThemeProvider>(
+                          builder: (context, value, child) {
+                            return expandCollapseLadderButton(
+                                value.defaultTheme);
+                          }),
+                  ],
+                ),
+              ),
+
+              Row(
+                children:[
+                  Expanded(
+                    flex: 4,
+                    child: LadderTab(
+                        initiallyExpanded: tradeMainProvider.expandWidget,
+                        ladderlist: ladderlist1,
+                        ladderDataRequest: getLadderDataRequest,
+                        selectedTicker: selectedTickerSimulation != "Select ticker"
+                            ? selectedTickerSimulation
+                            : null),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: TradesTab(
+                        toggleReturnPrice: _toggledOption,
+                        selectedTicker: selectedTickerSimulation != "Select ticker"
+                            ? selectedTickerSimulation
+                            : null),
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: OrdersTab(
+                        selectedTicker: selectedTickerSimulation != "Select ticker"
+                            ? selectedTickerSimulation
+                            : null),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: PositionsTab(
+                        selectedTicker: selectedTickerSimulation != "Select ticker"
+                            ? selectedTickerSimulation
+                            : null),
+                  ),
+
+                  Expanded(
+                    flex: 3,
+                    child: const ActivityTab(),
+                  ),
+                ]
+              ),
+            ],
+          ),
+        ),
+
+        if (widget.enableBackButton == false &&
+            widget.enableMenuButton == true)
+          CustomHomeAppBarWithProvider(
+            backButton: false,
+            leadingAction:
+            _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
+          ),
+      ],
+    );
   }
 }

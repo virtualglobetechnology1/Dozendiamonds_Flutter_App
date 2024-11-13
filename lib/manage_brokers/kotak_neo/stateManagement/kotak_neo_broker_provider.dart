@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../../global/models/http_api_exception.dart';
+import '../models/kotak_neo_login_response.dart';
 import '../models/kotak_neo_otp_response.dart';
 import '../services/kotak_neo_rest_api_service.dart';
 
@@ -120,6 +121,13 @@ class KotakNeoBrokersProvider extends ChangeNotifier {
   Future<bool> doKotakNeoLogin() async {
     try {
 
+      print(otpResponse.data!.subId);
+      print(otpResponse.data!.rid);
+      print(otpResponse.data!.sid);
+      print(otpResponse.data!.token);
+      print(otpResponse.data!.accessToken);
+      print(kotakNeoOtpTextController.text);
+
       Map<String, dynamic> request = {
         "sub_id": otpResponse.data!.subId!,
         "rid": otpResponse.data!.rid!,
@@ -129,8 +137,8 @@ class KotakNeoBrokersProvider extends ChangeNotifier {
         "otp": kotakNeoOtpTextController.text,
       };
 
-      KotakNeoOtpResponse? res =
-      await KotakNeoRestApiService().sendKotakNeoOtp(request);
+      KotakNeoLoginResponse? res =
+      await KotakNeoRestApiService().doKotakNeoLogin(request);
 
 
 

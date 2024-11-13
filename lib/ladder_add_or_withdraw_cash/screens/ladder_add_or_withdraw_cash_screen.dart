@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../create_ladder_easy/widgets/my_text_field.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/services/num_formatting.dart';
@@ -112,6 +111,7 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                             height: 15,
                           ),
                           buildLadderAddOrWithdrawCashFiled(context),
+                          durationPicker(context),
                           SizedBox(
                             height: 30,
                           ),

@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/services/num_formatting.dart';
 import '../model/ladder_list_model.dart';
 import '../stateManagement/dart/merge_ladder_provider.dart';
@@ -51,6 +50,7 @@ class MergeLadderScreen extends StatelessWidget {
                           SizedBox(
                             height: AppBar().preferredSize.height * 1.5,
                           ),
+
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -113,14 +113,22 @@ class MergeLadderScreen extends StatelessWidget {
                             height: 25,
                           ),
                           buildLadderTable(context),
-                          (mergeLadderProvider.selectedLadderId != "")
+                          // (mergeLadderProvider.selectedLadderId != "")
+                          (true)
                               ? SizedBox(
                                   height: 30,
                                 )
                               : Container(),
-                          (mergeLadderProvider.selectedLadderId.toString() !=
-                                  "")
-                              ? buildAcceptChangeButton(context)
+                          // (mergeLadderProvider.selectedLadderId.toString() != "")
+                          (true)
+                              ? Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    buildCancelAndGoBackButton(context),
+                                    buildAcceptChangeButton(context),
+                                  ],
+                                )
                               : Container(),
                           SizedBox(
                             height: 20,
@@ -187,55 +195,70 @@ class MergeLadderScreen extends StatelessWidget {
             ),
           ),
           onPressed: () {
-            MergeLadderService().saveMergedLadder(
-                MergeLadderRequest(
-                    ladderIds: [
-                      mergeLadderProvider.selectedLadderL1.ladId,
-                      mergeLadderProvider.selectedLadderL2.ladId
-                    ],
-                    mergeLadderData: MergeLadderData(
-                        continueTradingAfterHittingTargetPrice: 1,
-                        ladStatus:
-                            mergeLadderProvider.selectedLadderL1.ladStatus.name,
-                        ladPositionId:
-                            mergeLadderProvider.selectedLadderL1.ladPositionId,
-                        ladTickerId:
-                            mergeLadderProvider.selectedLadderL1.ladTickerId,
-                        ladTradingMode:
-                            mergeLadderProvider.selectedLadderL1.ladTradingMode,
-                        ladUnsoldStockCashGain: 0,
-                        ladReinvestExtraCash: 0,
-                        ladLastTradeOrderPrice: 0,
-                        ladLastTradePrice: 0,
-                        ladMinimumPrice: 0.0,
-                        ladNumOfStepsAbove: 40,
-                        ladNumOfStepsBelow: 40,
-                        ladRealizedProfit: 0,
-                        ladStepSize: mergeLadderProvider.stepSize3,
-                        ladTargetPrice: mergeLadderProvider.targetPrice3,
-                        targetPriceMultiplier:
-                            (mergeLadderProvider.targetPrice3 /
-                                mergeLadderProvider.initialBuyPrice3),
-                        ladCashAllocated: double.tryParse(mergeLadderProvider
-                                .selectedLadderL1.ladCashAllocated) ??
-                            0.0 +
-                                (double.tryParse(mergeLadderProvider
-                                        .selectedLadderL2.ladCashAllocated) ??
-                                    0.0),
-                        ladCashGain: 0.0,
-                        ladCashLeft: 0.0,
-                        ladCashNeeded: mergeLadderProvider.cashNeeded3,
-                        ladCurrentQuantity: mergeLadderProvider
-                                .selectedLadderL1.ladCurrentQuantity +
-                            mergeLadderProvider.selectedLadderL1.ladCurrentQuantity,
-                        ladDefaultBuySellQuantity: mergeLadderProvider.defaultQuantity3,
-                        ladExchange: "BSE",
-                        ladExtraCashGenerated: 0.0,
-                        ladExtraCashLeft: 0.0,
-                        ladInitialBuyPrice: mergeLadderProvider.initialBuyPrice3,
-                        ladInitialBuyQuantity: mergeLadderProvider.initialQuantity3,
-                        ladTicker: mergeLadderProvider.selectedLadderL1.ladTicker)),
-                context);
+            if (mergeLadderProvider.selectedLadderId.toString() != "") {
+              // MergeLadderService().saveMergedLadder(MergeLadderRequest(
+              //     ladderIds: [
+              //       mergeLadderProvider.selectedLadderL1.ladId,
+              //       mergeLadderProvider.selectedLadderL2.ladId
+              //     ],
+              //     mergeLadderData: MergeLadderData(
+              //         continueTradingAfterHittingTargetPrice: 1,
+              //         ladStatus:
+              //         mergeLadderProvider.selectedLadderL1.ladStatus.name,
+              //         ladPositionId:
+              //         mergeLadderProvider.selectedLadderL1.ladPositionId,
+              //         ladTickerId:
+              //         mergeLadderProvider.selectedLadderL1.ladTickerId,
+              //         ladTradingMode:
+              //         mergeLadderProvider.selectedLadderL1.ladTradingMode,
+              //         ladUnsoldStockCashGain: 0,
+              //         ladReinvestExtraCash: 0,
+              //         ladLastTradeOrderPrice: 0,
+              //         ladLastTradePrice: 0,
+              //         ladMinimumPrice: 0.0,
+              //         ladNumOfStepsAbove: 40,
+              //         ladNumOfStepsBelow: 40,
+              //         ladRealizedProfit: 0,
+              //         ladStepSize: mergeLadderProvider.stepSize3,
+              //         ladTargetPrice: mergeLadderProvider.targetPrice3,
+              //         targetPriceMultiplier: (mergeLadderProvider.targetPrice3 /
+              //             mergeLadderProvider.initialBuyPrice3),
+              //         ladCashAllocated: double.tryParse(mergeLadderProvider
+              //             .selectedLadderL1.ladCashAllocated) ??
+              //             0.0 +
+              //                 (double.tryParse(mergeLadderProvider
+              //                     .selectedLadderL2.ladCashAllocated) ??
+              //                     0.0),
+              //         ladCashGain: 0.0,
+              //         ladCashLeft: 0.0,
+              //         ladCashNeeded: mergeLadderProvider.cashNeeded3,
+              //         ladCurrentQuantity: mergeLadderProvider
+              //             .selectedLadderL1.ladCurrentQuantity +
+              //             mergeLadderProvider.selectedLadderL1.ladCurrentQuantity,
+              //         ladDefaultBuySellQuantity: mergeLadderProvider.defaultQuantity3,
+              //         ladExchange: "BSE",
+              //         ladExtraCashGenerated: 0.0,
+              //         ladExtraCashLeft: 0.0,
+              //         ladInitialBuyPrice: mergeLadderProvider.initialBuyPrice3,
+              //         ladInitialBuyQuantity: mergeLadderProvider.initialQuantity3,
+              //         ladTicker: mergeLadderProvider.selectedLadderL1.ladTicker)), context);
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    "This feature will unlock soon",
+                  ),
+                ),
+              );
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    "Select ladder",
+                  ),
+                ),
+              );
+            }
+
             // ScaffoldMessenger.of(context).showSnackBar(
             //   SnackBar(
             //     content: Text(

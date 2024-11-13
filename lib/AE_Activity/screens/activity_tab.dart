@@ -795,7 +795,7 @@ class _ActivityTabState extends State<ActivityTab> {
             InkWell(
               splashColor: Colors.transparent,
               onTap: () {
-                activity.isExpanded = _activityProvider!.changeExpanded(index);
+                activity.isExpanded = _activityProvider!.changeExpanded(index-1);
                 print("below is expanded");
                 print(activity.isExpanded!);
                 setState(() {
@@ -971,7 +971,7 @@ class _ActivityTabState extends State<ActivityTab> {
             InkWell(
               splashColor: Colors.transparent,
               onTap: () {
-                activity.isExpanded = _activityProvider!.changeExpanded(index);
+                activity.isExpanded = _activityProvider!.changeExpanded(index-1);
                 print("below is expanded");
                 print(activity.isExpanded!);
                 setState(() {
@@ -1435,7 +1435,7 @@ class _ActivityTabState extends State<ActivityTab> {
             InkWell(
               splashColor: Colors.transparent,
               onTap: () {
-                activity.isExpanded = _activityProvider!.changeExpanded(index);
+                activity.isExpanded = _activityProvider!.changeExpanded(index-1);
                 print("below is expanded");
                 print(activity.isExpanded!);
                 setState(() {
@@ -1716,7 +1716,7 @@ class _ActivityTabState extends State<ActivityTab> {
             InkWell(
               splashColor: Colors.transparent,
               onTap: () {
-                activity.isExpanded = _activityProvider!.changeExpanded(index);
+                activity.isExpanded = _activityProvider!.changeExpanded(index-1);
                 print("below is expanded");
                 print(activity.isExpanded!);
                 setState(() {
@@ -1853,7 +1853,7 @@ class _ActivityTabState extends State<ActivityTab> {
             InkWell(
               splashColor: Colors.transparent,
               onTap: () {
-                activity.isExpanded = _activityProvider!.changeExpanded(index);
+                activity.isExpanded = _activityProvider!.changeExpanded(index-1);
                 print("below is expanded");
                 print(activity.isExpanded!);
                 setState(() {
@@ -2030,7 +2030,7 @@ class _ActivityTabState extends State<ActivityTab> {
             InkWell(
               splashColor: Colors.transparent,
               onTap: () {
-                activity.isExpanded = _activityProvider!.changeExpanded(index);
+                activity.isExpanded = _activityProvider!.changeExpanded(index-1);
                 print("below is expanded");
                 print(activity.isExpanded!);
                 setState(() {

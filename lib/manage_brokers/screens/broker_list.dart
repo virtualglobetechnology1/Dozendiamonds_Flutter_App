@@ -36,17 +36,12 @@ class BrokerList extends StatelessWidget {
                       ),
                       Container(
                         margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              "Brokers",
-                              style: TextStyle(
-                                  fontSize: 25,
-                                  color: Color(0xFFffffff),
-                                  fontWeight: FontWeight.w500),
-                            ),
-                          ],
+                        child: Text(
+                          "Brokers",
+                          style: TextStyle(
+                              fontSize: 25,
+                              color: Color(0xFFffffff),
+                              fontWeight: FontWeight.w500),
                         ),
                       ),
                       SizedBox(
