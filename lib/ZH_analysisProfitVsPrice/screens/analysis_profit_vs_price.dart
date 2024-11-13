@@ -455,8 +455,8 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
         ),
         // backgroundColor: Colors.white,
       ),
-      duration: Duration(milliseconds: 150),
-      curve: Curves.linear,
+      // duration: Duration(milliseconds: 150),
+      // curve: Curves.linear,
       // swapAnimationDuration: Duration(milliseconds: 150), // Optional
       // swapAnimationCurve: Curves.linear, // Optional
     );
