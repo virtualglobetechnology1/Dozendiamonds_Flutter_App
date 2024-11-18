@@ -457,19 +457,13 @@ class _LadderTabState extends State<LadderTab> {
                     style: TextStyle(color: Colors.white, fontSize: 16),
                   ),
                   onTap: () async {
-                    print("availableCashInAccount= need to send in api");
-                    print("target= ${ladderData.ladTargetPrice}");
-                    print(
-                        "cashAlreadyAllocated= ${ladderData.ladCashAllocated}");
-                    print(
-                        "stepSize= ${(double.parse(ladderData.ladTargetPrice.toString()) - double.parse(ladderData.ladInitialBuyPrice.toString())) / ladderData.ladNumOfStepsAbove}");
-                    print("orderSize= ${ladderData.ladDefaultBuySellQuantity}");
-                    print("currentPrice= need to send in api");
-                    print("currentStockOwn= ${ladderData.ladCurrentQuantity}");
-                    print("cashNeeded= ${ladderData.ladCashNeeded}");
-
                     Navigator.pop(context);
-
+                    ladderAddOrWithdrawCashProvider.ladId =
+                        ladderData.ladId ?? 0;
+                    ladderAddOrWithdrawCashProvider.initialBuyExecuted =
+                        ladderData.ladInitialBuyExecuted == 1 ? true : false;
+                    ladderAddOrWithdrawCashProvider.initialBuyQuantity =
+                        ladderData.ladInitialBuyQuantity;
                     ladderAddOrWithdrawCashProvider.resetValues(context);
 
                     ladderAddOrWithdrawCashProvider.availableCashInAccount =
@@ -480,12 +474,10 @@ class _LadderTabState extends State<LadderTab> {
                         double.parse(ladderData.ladTargetPrice.toString());
                     ladderAddOrWithdrawCashProvider.cashAlreadyAllocated =
                         double.parse(ladderData.ladCashAllocated.toString());
-                    ladderAddOrWithdrawCashProvider.stepSize =
+                    ladderAddOrWithdrawCashProvider.numberOfStepsAbove =
                         ladderData.ladNumOfStepsAbove;
-                    // (double.parse(ladderData.ladTargetPrice.toString()) -
-                    //         double.parse(
-                    //             ladderData.ladInitialBuyPrice.toString())) /
-                    //     ladderData.ladNumOfStepsAbove;
+                    ladderAddOrWithdrawCashProvider.numberOfStepsBelow =
+                        ladderData.ladNumOfStepsBelow;
                     ladderAddOrWithdrawCashProvider.orderSize =
                         ladderData.ladDefaultBuySellQuantity;
                     ladderAddOrWithdrawCashProvider.currentPrice = double.parse(
@@ -498,7 +490,8 @@ class _LadderTabState extends State<LadderTab> {
                     ladderAddOrWithdrawCashProvider.extraCashGenerated =
                         double.parse(
                             ladderData.ladExtraCashGenerated.toString());
-
+                    ladderAddOrWithdrawCashProvider.stepSize =
+                        ladderData.ladStepSize;
                     ladderAddOrWithdrawCashProvider.isWithdraw = false;
 
                     navigationProvider.previousSelectedIndex =
@@ -527,7 +520,8 @@ class _LadderTabState extends State<LadderTab> {
                     Navigator.pop(context);
 
                     ladderAddOrWithdrawCashProvider.resetValues(context);
-
+                    ladderAddOrWithdrawCashProvider.ladId =
+                        ladderData.ladId ?? 0;
                     ladderAddOrWithdrawCashProvider.availableCashInAccount =
                         double.parse(fundsProvider.accountCashDetails?.data
                                 ?.accountUnallocatedCash ??
@@ -542,6 +536,14 @@ class _LadderTabState extends State<LadderTab> {
                     //         double.parse(
                     //             ladderData.ladInitialBuyPrice.toString())) /
                     //     ladderData.ladNumOfStepsAbove;
+                    ladderAddOrWithdrawCashProvider.initialBuyExecuted =
+                        ladderData.ladInitialBuyExecuted == 1 ? true : false;
+                    ladderAddOrWithdrawCashProvider.numberOfStepsAbove =
+                        ladderData.ladNumOfStepsAbove;
+                    ladderAddOrWithdrawCashProvider.numberOfStepsBelow =
+                        ladderData.ladNumOfStepsBelow;
+                    ladderAddOrWithdrawCashProvider.initialBuyQuantity =
+                        ladderData.ladInitialBuyQuantity;
                     ladderAddOrWithdrawCashProvider.orderSize =
                         ladderData.ladDefaultBuySellQuantity;
                     ladderAddOrWithdrawCashProvider.currentPrice = double.parse(
