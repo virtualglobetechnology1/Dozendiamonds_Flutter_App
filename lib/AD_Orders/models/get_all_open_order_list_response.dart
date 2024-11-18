@@ -32,6 +32,7 @@ class GetAllOpenOrderListResponse implements ApiRequestResponse {
 }
 
 class Data implements ApiRequestResponse {
+  String? orderLadName;
   int? orderId;
   String? orderType;
   String? orderStatus;
@@ -55,32 +56,34 @@ class Data implements ApiRequestResponse {
   String? updatedAt;
   bool? noFollowup = false;
 
-  Data(
-      {this.orderId,
-      this.orderType,
-      this.orderStatus,
-      this.orderUserId,
-      this.orderPositionId,
-      this.orderLadderId,
-      this.orderAutomated,
-      this.orderOpenPrice = 0.0,
-      this.orderTradingMode,
-      this.orderUnits = 0,
-      this.orderClosedUnits,
-      this.orderCashGain = 0.0,
-      this.orderExecutionPrice = 0.0,
-      this.orderExtraCashGenerated = 0.0,
-      this.orderRealizedProfit = 0.0,
-      this.orderExchange,
-      this.orderTickerId,
-      this.orderStockName,
-      this.currentPrice,
-      this.createdAt,
-      this.updatedAt,
-        this.noFollowup = false,
-      });
+  Data({
+    this.orderLadName,
+    this.orderId,
+    this.orderType,
+    this.orderStatus,
+    this.orderUserId,
+    this.orderPositionId,
+    this.orderLadderId,
+    this.orderAutomated,
+    this.orderOpenPrice = 0.0,
+    this.orderTradingMode,
+    this.orderUnits = 0,
+    this.orderClosedUnits,
+    this.orderCashGain = 0.0,
+    this.orderExecutionPrice = 0.0,
+    this.orderExtraCashGenerated = 0.0,
+    this.orderRealizedProfit = 0.0,
+    this.orderExchange,
+    this.orderTickerId,
+    this.orderStockName,
+    this.currentPrice,
+    this.createdAt,
+    this.updatedAt,
+    this.noFollowup = false,
+  });
   @override
   Data fromJson(Map<String, dynamic> json) {
+    orderLadName = json['order_lad_name'] ?? "001";
     orderId = json['order_id'];
     orderType = json['order_type'];
     orderStatus = json['order_status'];

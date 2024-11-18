@@ -247,7 +247,7 @@ class _OrdersTabState extends State<OrdersTab> {
                               Expanded(
                                 child: Text(
                                   //  ${orderData.opoBuyLadderName?.trim()}
-                                  "${orderData.orderStockName?.trim()} :Lad-N/A ${orderData.orderUnits}UNITS",
+                                  "${orderData.orderStockName?.trim()} :Lad-${orderData.orderLadName} ${orderData.orderUnits}UNITS",
                                   style: const TextStyle(
                                     fontSize: 16,
                                     color: Colors.white,
@@ -259,7 +259,7 @@ class _OrdersTabState extends State<OrdersTab> {
                               Expanded(
                                 child: Text(
                                   //  ${orderData.opoSellLadName?.trim()}
-                                  "${orderData.orderStockName?.trim()} Lad-N/A: ${orderData.orderUnits}UNITS",
+                                  "${orderData.orderStockName?.trim()} Lad-${orderData.orderLadName}: ${orderData.orderUnits}UNITS",
                                   style: const TextStyle(
                                     fontSize: 16,
                                     color: Colors.white,
@@ -281,8 +281,8 @@ class _OrdersTabState extends State<OrdersTab> {
                                   : "Sell Entry@ : ${amountToInrFormat(context, orderData.orderOpenPrice)}",
                               style: TextStyle(
                                 color: orderData.orderType == "BUY"
-                                    ?Colors.green
-                                    :Colors.orange,
+                                    ? Colors.green
+                                    : Colors.orange,
                                 fontWeight: FontWeight.normal,
                                 fontSize: 16,
                               ),
@@ -298,16 +298,14 @@ class _OrdersTabState extends State<OrdersTab> {
                                   Text(
                                     "Order cost: ${amountToInrFormat(context, orderData.orderOpenPrice * orderData.orderUnits)}",
                                     style: TextStyle(
-                                      fontSize: 16,
-                                      color: Colors.yellow[200]
-                                    ),
+                                        fontSize: 16,
+                                        color: Colors.yellow[200]),
                                   ),
                                   Text(
                                     "Ticket# : N/A",
                                     style: TextStyle(
                                         fontSize: 16,
-                                        color: Colors.yellow[200]
-                                    ),
+                                        color: Colors.yellow[200]),
                                   ),
                                 ],
                               )
@@ -318,16 +316,14 @@ class _OrdersTabState extends State<OrdersTab> {
                                   Text(
                                     "Order return: ${amountToInrFormat(context, orderData.orderOpenPrice * (-orderData.orderUnits))}",
                                     style: TextStyle(
-                                      fontSize: 16,
-                                        color: Colors.yellow[200]
-                                    ),
+                                        fontSize: 16,
+                                        color: Colors.yellow[200]),
                                   ),
                                   Text(
                                     "Ticket# : N/A",
                                     style: TextStyle(
                                         fontSize: 16,
-                                        color: Colors.yellow[200]
-                                    ),
+                                        color: Colors.yellow[200]),
                                   ),
                                 ],
                               )
@@ -351,19 +347,17 @@ class _OrdersTabState extends State<OrdersTab> {
                             ? Text(
                                 "${amountToInrFormat(context, orderData.currentPrice)}\nSimulated price",
                                 style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.normal,
-                                  color: Colors.green
-                                ),
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.normal,
+                                    color: Colors.green),
                                 textAlign: TextAlign.end,
                               )
                             : Text(
                                 "${amountToInrFormat(context, orderData.currentPrice)}\nCurrent price",
                                 style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.normal,
-                                  color: Colors.green
-                                ),
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.normal,
+                                    color: Colors.green),
                                 textAlign: TextAlign.end,
                               )),
                   )
@@ -377,14 +371,15 @@ class _OrdersTabState extends State<OrdersTab> {
                         child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: (orderData.noFollowup == false)
-                                  ?Colors.blue:Colors.grey,
+                                  ? Colors.blue
+                                  : Colors.grey,
                             ),
                             onPressed: () {
                               // setState(() {
                               //   orderActionVisible[index] = false;
                               // });
 
-                              if(orderData.noFollowup == false) {
+                              if (orderData.noFollowup == false) {
                                 Fluttertoast.showToast(
                                     msg: "This feature will unlock soon!");
                               }
@@ -428,7 +423,8 @@ class _OrdersTabState extends State<OrdersTab> {
                         child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: (orderData.noFollowup == false)
-                                  ?Colors.orangeAccent:Colors.grey,
+                                  ? Colors.orangeAccent
+                                  : Colors.grey,
                             ),
                             onPressed: () async {
                               // double currentPrice = double.tryParse(
@@ -516,17 +512,13 @@ class _OrdersTabState extends State<OrdersTab> {
                               //   }
                               // }
 
-                              if(orderData.noFollowup == false) {
-
-                              }
+                              if (orderData.noFollowup == false) {}
                             },
                             child: Text(
                               orderData.orderType == 'BUY'
                                   ? 'Partial buy'
                                   : 'Partial sell',
-                              style: TextStyle(
-                                  color: Colors.white
-                              ),
+                              style: TextStyle(color: Colors.white),
                             ))),
                     SizedBox(
                       width: 10,
@@ -535,7 +527,8 @@ class _OrdersTabState extends State<OrdersTab> {
                       child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: (orderData.noFollowup == false)
-                                ?Colors.red:Colors.grey,
+                                ? Colors.red
+                                : Colors.grey,
                           ),
                           onPressed: () {
                             // orderState.toggleOrderActionBtnVisibilityAtIndex =
@@ -563,9 +556,7 @@ class _OrdersTabState extends State<OrdersTab> {
                             // closeOrderDialog(stockName, orderData.orderType,
                             //     quantity, entryPrice, closeOrderReq);
 
-                            if(orderData.noFollowup == false) {
-
-                            }
+                            if (orderData.noFollowup == false) {}
                           },
                           child: Text('Cancel order')),
                     )
