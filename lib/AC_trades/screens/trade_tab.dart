@@ -13,7 +13,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
+import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../global/services/num_formatting.dart';
+import '../../replicate_or_reduce/stateManagement/replicate_or_reduce_provider.dart';
 import '../models/get_all_unsettled_trade_list_response.dart';
 import '../services/trades_rest_api_service.dart';
 
@@ -35,6 +37,9 @@ class _TradesTabState extends State<TradesTab> {
   final _tradeExecutPriceController = TextEditingController();
   final _tradeUnitController = TextEditingController();
   CurrencyConstants? _currencyConstantsProvider;
+
+  late NavigationProvider navigationProvider;
+  late ReplicateOrReduceProvider replicateOrReduceProvider;
 
   TradeMainProvider? _tradeMainProvider;
   ScrollController _scrollController = ScrollController();
@@ -643,13 +648,19 @@ class _TradesTabState extends State<TradesTab> {
                           //         ?.data?[index]
                           //         .stockCurrentPrice);
 
-                          if (tradeData.noFollowup == false) {
-                            Fluttertoast.showToast(
-                                msg: "This feature will unlock soon");
-                          }
+                          // if (tradeData.noFollowup == false) {
+                          //   Fluttertoast.showToast(
+                          //       msg: "This feature will unlock soon");
+                          // }
+
+                          replicateOrReduceProvider.selectedTradeId = tradeData.tradeId.toString();
+
+                          navigationProvider.previousSelectedIndex =
+                              navigationProvider.selectedIndex;
+                          navigationProvider.selectedIndex = 13;
                         },
                         child: Text(
-                          'Replicate',
+                          'Replicate or Reduce',
                         ),
                       ),
                     ),
@@ -667,6 +678,8 @@ class _TradesTabState extends State<TradesTab> {
 
   @override
   Widget build(BuildContext context) {
+    navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
+    replicateOrReduceProvider = Provider.of<ReplicateOrReduceProvider>(context, listen: true);
     return Consumer<TradesProvider>(builder: (_, state, __) {
       return state.isLoading
           ? Center(child: Text("N/A"))
