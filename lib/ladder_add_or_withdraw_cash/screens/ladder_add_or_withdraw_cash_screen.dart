@@ -387,10 +387,15 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
               color: Color(0xFF0099CC),
             ),
           ),
-          onPressed: () {
+          onPressed: () async {
             if (ladderAddOrWithdrawCashProvider.updateCheckbox &&
                 ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
                     "") {
+              if (ladderAddOrWithdrawCashProvider.isWithdraw) {
+                await ladderAddOrWithdrawCashProvider.withdrawCashToLadder();
+              } else {
+                await ladderAddOrWithdrawCashProvider.addCashToLadder();
+              }
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
@@ -428,22 +433,25 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
           children: [
             Expanded(
               flex: 1,
-              child: Text(
-                (ladderAddOrWithdrawCashProvider.isWithdraw)
-                    ? "New Stock to sell"
-                    : "New Stock to Buy",
-              ),
+              child: Text((ladderAddOrWithdrawCashProvider.isWithdraw)
+                  ? "New Stock to sell"
+                  : (ladderAddOrWithdrawCashProvider.initialBuyExecuted)
+                      ? "New Stock to Buy"
+                      : "New Inital Buy Quantity"),
             ),
             Expanded(
               flex: 1,
               child: Align(
                 alignment: Alignment.centerRight,
-                child: Text(ladderAddOrWithdrawCashProvider.newStockToBuy
-                        .abs()
-                        .toStringAsFixed(0)
-                    // "0.0",
-
-                    ),
+                child: (ladderAddOrWithdrawCashProvider.initialBuyExecuted)
+                    ? Text(ladderAddOrWithdrawCashProvider.newStockToBuy
+                            .abs()
+                            .toStringAsFixed(0)
+                        //  "0.0",
+                        )
+                    : Text(
+                        (ladderAddOrWithdrawCashProvider.newInitialBuyQuantity)
+                            .toString()),
               ),
             ),
           ],

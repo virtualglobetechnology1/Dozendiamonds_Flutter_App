@@ -1,5 +1,8 @@
 import 'dart:math';
 
+import 'package:dozen_diamond/ladder_add_or_withdraw_cash/models/addCashRequest.dart';
+import 'package:dozen_diamond/ladder_add_or_withdraw_cash/models/withdrawCashRequest.dart';
+import 'package:dozen_diamond/ladder_add_or_withdraw_cash/services/ladder_add_or_withdraw_cash_service.dart';
 import 'package:flutter/material.dart';
 
 class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
@@ -8,21 +11,41 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
   final GlobalKey<NavigatorState> navigatorKey;
 
   double availableCashInAccount = 1000000;
-  double target = 0.0; //8630.30;
-  double cashAlreadyAllocated = 0.0; //975223.90;
-  double stepSize = 0.0; //113.56;
-  int orderSize = 0; //4;
-  double currentPrice = 0; //4437.44;
-  int currentStockOwn = 0; //156;
-  double cashNeeded = 0.0; //319321.10;
+  double target = 0.0;
+  double cashAlreadyAllocated = 0.0;
+  double stepSize = 0.0;
+  int orderSize = 0;
+  double currentPrice = 0;
+  int currentStockOwn = 0;
+  double cashNeeded = 0.0;
   double extraCashGenerated = 0.0;
 
   String _selectedDuration = "5 mins";
 
   String get selectedDuration => _selectedDuration;
+  double _numberOfStepsAbove = 0.0;
+  double get numberOfStepsAbove => _numberOfStepsAbove;
+  set numberOfStepsAbove(double numberOfStepsAboveBunch) {
+    _numberOfStepsAbove = numberOfStepsAboveBunch;
+    notifyListeners();
+  }
+
+  int _numberOfStepsBelow = 0;
+  int get numberOfStepsBelow => _numberOfStepsBelow;
+  set numberOfStepsBelow(int numberOfStepsBelowBunch) {
+    _numberOfStepsBelow = numberOfStepsBelowBunch;
+    notifyListeners();
+  }
 
   set selectedDuration(String duration) {
     _selectedDuration = duration;
+    notifyListeners();
+  }
+
+  int _ladId = 0;
+  int get ladId => _ladId;
+  set ladId(int value) {
+    _ladId = value;
     notifyListeners();
   }
 
@@ -35,6 +58,33 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
 
   set isWithdraw(bool value) {
     _isWithdraw = value;
+    notifyListeners();
+  }
+
+  bool _initialBuyExecuted = false;
+
+  bool get initialBuyExecuted => _initialBuyExecuted;
+
+  set initialBuyExecuted(bool value) {
+    _initialBuyExecuted = value;
+    notifyListeners();
+  }
+
+  int _initialBuyQuantity = 0;
+
+  int get initialBuyQuantity => _initialBuyQuantity;
+
+  set initialBuyQuantity(int value) {
+    _initialBuyQuantity = value;
+    notifyListeners();
+  }
+
+  int _newInitialBuyQuantity = 0;
+
+  int get newInitialBuyQuantity => _newInitialBuyQuantity;
+
+  set newInitialBuyQuantity(int newInitialBuyQuantityBunch) {
+    _newInitialBuyQuantity = newInitialBuyQuantityBunch;
     notifyListeners();
   }
 
@@ -56,11 +106,11 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  double _newStockToBuy = 0.0;
+  int _newStockToBuy = 0;
 
-  double get newStockToBuy => _newStockToBuy;
+  int get newStockToBuy => _newStockToBuy;
 
-  set newStockToBuy(double value) {
+  set newStockToBuy(int value) {
     _newStockToBuy = value;
     notifyListeners();
   }
@@ -103,19 +153,19 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
 
   void resetValues(BuildContext context) {
     availableCashInAccount = 1000000;
-    target = 0.0; //8630.30;
-    cashAlreadyAllocated = 0.0; //975223.90;
-    stepSize = 0.0; //113.56;
-    orderSize = 0; //4;
-    currentPrice = 0; //4437.44;
-    currentStockOwn = 0; //156;
-    cashNeeded = 0.0; //319321.10;
+    target = 0.0;
+    cashAlreadyAllocated = 0.0;
+    stepSize = 0.0;
+    orderSize = 0;
+    currentPrice = 0;
+    currentStockOwn = 0;
+    cashNeeded = 0.0;
     extraCashGenerated = 0.0;
 
     isWithdraw = false;
     adderAddOrWithdrawCashError = "";
     updateCheckbox = false;
-    newStockToBuy = 0.0;
+    newStockToBuy = 0;
     newCashNeeded = 0.0;
     newExtraCashGeneratedPerTrade = 0.0;
     newOrderSize = 0;
@@ -150,12 +200,25 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
 
       print("old_cash_needed: ${old_cash_needed}");
 
-      Map<String, dynamic> values = await calculateNewValues(Ca, T,
-          quantities_hold, old_number_of_steps, old_cash_needed, current_price);
+      Map<String, dynamic> values = await calculateNewValues(
+          initialBuyExecuted,
+          initialBuyQuantity,
+          Ca,
+          T,
+          quantities_hold,
+          _numberOfStepsAbove,
+          _numberOfStepsBelow,
+          old_cash_needed,
+          current_price);
 
-      print(values);
+      print("here are the values $values");
+      if (initialBuyExecuted) {
+        newStockToBuy = values['final_stocks_to_be_bought'];
+      } else {
+        print("here is the value ${values['initial_buy_quantity']}");
+        newInitialBuyQuantity = values['initial_buy_quantity'];
+      }
 
-      newStockToBuy = values['final_stocks_to_be_bought'];
       newCashNeeded = values['new_cash_needed'];
       newExtraCashGeneratedPerTrade = values['extra_cash_generated_per_trade'];
       newOrderSize = values['order_size'];
@@ -163,102 +226,119 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     }
   }
 
-  Map<String, dynamic> calculateNewValues(Ca, T, quantities_hold,
-      old_number_of_steps, old_cash_needed, current_price) {
-    var newValue = [];
-
-    // Step 2: Calculate X using the formula
-
+  Map<String, dynamic> calculateNewValues(
+      bool ladInitialBuyExecuted,
+      int ladInitialBuyQuantity,
+      Ca,
+      T,
+      stocks_owned,
+      old_number_of_steps,
+      old_number_of_steps_below,
+      old_cash_needed,
+      current_price) {
     double X = (Ca / current_price) *
         (2 * T - 2 * current_price) /
         (2 * T - current_price);
-
-    // Step 3: Iterate over steps
-
-    double new_number_of_steps = old_number_of_steps;
-
-    // for (int i = 1; i <= 5; i++) {
-    //   int k = 0;
-    //   if (i == 1) {
-    //     k = 3;
-    //   } else {
-    //     k = 2;
-    //   }
-    //   for (int j = 0; j < k; j++) {
-    //     if (j == 0) {
-    //       if (old_number_of_steps == 1) {
-    //         new_number_of_steps = old_number_of_steps;
-    //       } else {
-    //         new_number_of_steps = old_number_of_steps - i;
-    //       }
-    //     } else {
-    //       new_number_of_steps = old_number_of_steps + i;
-    //     }
-
-    //     // Calculate new order size (D)
-
-    int D = ((X + quantities_hold) / new_number_of_steps).floor();
-    double new_X = D * new_number_of_steps;
-    double difference_of_x = (X + quantities_hold) - new_X;
-
-    // Store the values in newValue
-
-    newValue.add({
-      'D': D,
-      'new_number_of_steps': new_number_of_steps,
-      'difference_of_x': difference_of_x
-    });
-    //   }
-
-    //   // Compare and remove based on difference of x
-    //   if (newValue[0]['difference_of_x'] > newValue[1]['difference_of_x']) {
-    //     newValue.removeAt(0);
-    //   } else {
-    //     newValue.removeAt(1);
-    //   }
-    // }
-
-    // Now newValue list has only one object
-
-    Map<String, dynamic> final_object = newValue[0];
-
-    // Step 5: Calculate final stocks to be bought
-    double final_stocks_to_be_bought =
-        (final_object['D'] * final_object['new_number_of_steps']).floor() -
-            quantities_hold;
+    print("----------------");
+    print(X);
+    int total_stocks_to_be_sold;
+    print("ladInitialBuyExecuted is $ladInitialBuyExecuted");
+    if (!ladInitialBuyExecuted) {
+      stocks_owned = ladInitialBuyQuantity;
+    } else {
+      print("here is the $stocks_owned and $X");
+    }
+    total_stocks_to_be_sold = (stocks_owned + X).floor();
     print(
-        "final Stocks to be bought is ${final_object} and quantities hold ${final_stocks_to_be_bought}");
-    // Step 6: Calculate new r
-    double r =
-        (final_stocks_to_be_bought + quantities_hold) / (T - current_price);
+        "total stocks to sold $total_stocks_to_be_sold $ladInitialBuyQuantity and $X and $old_number_of_steps");
 
-    // Step 7: Calculate new cash needed
-    double new_cash_needed = (current_price * current_price * r) / 2;
+    int d = isWithdraw
+        ? (total_stocks_to_be_sold / old_number_of_steps).ceil()
+        : (total_stocks_to_be_sold / old_number_of_steps).floor();
+    print(d);
+    double number_of_steps = total_stocks_to_be_sold / d;
+    print(number_of_steps);
+    double step_size = (T - current_price) / number_of_steps;
+    print(step_size);
+    int calculated_number_of_steps_below = (current_price / step_size).floor();
+    print(calculated_number_of_steps_below);
+    double c_used = currentPrice +
+        (currentPrice *
+                (calculated_number_of_steps_below - old_number_of_steps_below) *
+                d) /
+            2;
+    int x_new = X.floor();
+    double c_used_new = c_used;
+    int d_new = d;
+    double step_size_new = step_size;
+    double na_new = number_of_steps;
+    int nb_new = calculated_number_of_steps_below;
+    int new_total_stocks_to_be_sold = total_stocks_to_be_sold;
 
-    // Step 8: Calculate cash to be returned
-    double A = new_cash_needed - old_cash_needed;
+    while (c_used_new <= Ca) {
+      X = x_new.toDouble();
+      print("in the loop for x $X");
+      c_used = c_used_new;
+      print("in the loop for  $c_used");
+      d = d_new;
+      print("in the loop for $d");
+      step_size = step_size_new;
+      print("in the loop for $step_size");
+      number_of_steps = na_new;
+      print("in the loop for $number_of_steps");
+      calculated_number_of_steps_below = nb_new;
+      print("in the loop for $calculated_number_of_steps_below");
+      total_stocks_to_be_sold = new_total_stocks_to_be_sold;
+      print("in the loop for $total_stocks_to_be_sold");
 
-    double B = current_price * final_stocks_to_be_bought;
+      x_new++;
 
-    double cash_to_be_returned = Ca - (A + B);
+      new_total_stocks_to_be_sold = (stocks_owned + x_new).floor();
+      print('new_total_stocks_to_be_sold: $new_total_stocks_to_be_sold');
+      d_new = (new_total_stocks_to_be_sold / old_number_of_steps).floor();
+      print('d_new: $d_new');
+      na_new = new_total_stocks_to_be_sold / d_new;
+      print('na_new: $na_new');
+      step_size_new = (T - current_price) / na_new;
+      print('step_size_new: $step_size_new');
+      nb_new = (current_price / step_size_new).floor();
+      print('nb_new: $nb_new');
+      c_used_new = current_price +
+          (current_price * (nb_new - old_number_of_steps_below) * d_new) / 2;
 
-    //Step 9: Calculate step size
-    double step_size =
-        (T - current_price) / final_object['new_number_of_steps'];
+      print('c_used_new: $c_used_new');
+    }
 
-    // Step 10: Calculate extra cash generated per trade
-    double extra_cash_generated_per_trade =
-        (final_stocks_to_be_bought + quantities_hold) * step_size / 2;
+    double extra_cash_generated_per_trade = d * step_size / 2;
 
-    return {
-      'number_of_steps_above': final_object['new_number_of_steps'],
-      'order_size': final_object['D'],
-      'final_stocks_to_be_bought': final_stocks_to_be_bought,
-      'cash_to_be_returned': cash_to_be_returned,
-      'extra_cash_generated_per_trade': extra_cash_generated_per_trade,
-      'new_cash_needed': new_cash_needed,
-      'new_step_size': step_size,
-    };
+    double new_cash_needed =
+        calculated_number_of_steps_below * current_price / 2 * d;
+
+    double cash_to_be_returned =
+        Ca - (current_price * X + (new_cash_needed - old_cash_needed));
+
+    if (initialBuyExecuted) {
+      return {
+        'number_of_steps_above': number_of_steps,
+        'order_size': d,
+        'final_stocks_to_be_bought': X.floor(),
+        'cash_to_be_returned': cash_to_be_returned,
+        'extra_cash_generated_per_trade': extra_cash_generated_per_trade,
+        'new_cash_needed': new_cash_needed,
+        'new_step_size': step_size,
+      };
+    } else {
+      print("not executed $X and $stocks_owned");
+      return {
+        'number_of_steps_above': number_of_steps,
+        'order_size': d,
+        'initial_buy_quantity': X.floor() + stocks_owned,
+        'cash_to_be_returned': cash_to_be_returned,
+        'extra_cash_generated_per_trade': extra_cash_generated_per_trade,
+        'new_cash_needed': new_cash_needed,
+        'new_step_size': step_size,
+      };
+    }
   }
 
   void validateAddCashToLadderPrice(BuildContext context) {
@@ -271,7 +351,7 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       } else if (double.parse(addOrWithdrawCashTextController.text) <
           minimumCashUserCanAdd(context)) {
         adderAddOrWithdrawCashError =
-            "Your you can't add cash less then ${minimumCashUserCanAdd(context).toStringAsFixed(2)}";
+            "You can't add cash less then ${minimumCashUserCanAdd(context).toStringAsFixed(2)}";
       } else {
         adderAddOrWithdrawCashError = "";
       }
@@ -281,27 +361,9 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
   }
 
   double minimumCashUserCanAdd(BuildContext context) {
-    double p = currentPrice;
-    double t = target;
-    double step_size = stepSize;
-
-    int na; // number of steps above
-    int nb; // number of steps below
-
-    na = ((t - p) / step_size).floor();
-
-    print("number of steps above");
-    // print(p);
-    // print(t);
-    // print(step_size);
-    print(na);
-
-    nb = (p / step_size).floor();
-
-    print("number of steps below");
-    print(nb);
-
-    double minmum_cash_user_can_add = (na * p) + ((nb * p) / 2);
+    double minmum_cash_user_can_add = (2 * target - currentPrice) /
+        (2 * target - 2 * currentPrice) *
+        currentPrice;
 
     print("minmum_cash_user_can_add");
     print(minmum_cash_user_can_add);
@@ -312,9 +374,9 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
   void validateWithdrawCashToLadderPrice(BuildContext context) {
     if (addOrWithdrawCashTextController.text != "") {
       double p = currentPrice;
-      // double r = old Rate of sell
-      int Q = currentStockOwn; //quantities hold before selling
-      double T = target; //target price
+
+      int Q = currentStockOwn;
+      double T = target;
       double S = stepSize;
 
       print("p: ${p}");
@@ -328,25 +390,17 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
 
       print("r: ${r}");
 
-      //   a ->Current account value = ((p2 r)/2 + Qp)
-
       double a = (((p * p) * r) / 2 + Q * p);
 
       print("a = (((p * p) * r) / 2 + Q * p)");
 
       print("a: ${a}");
 
-      // b -> Cash Needed to buy least number of shares for selling  = (T2)/2S
-
       double b = (T * 2) / 2 * S;
 
       print("b = (T * 2) / 2 * S");
 
       print("b: ${b}");
-      // 1 unit at every step till target price
-      //
-      //
-      // Maximum cash user can withdraw = a - b
 
       double maximumCashUserCanWithdraw = a - b;
 
@@ -365,6 +419,36 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
       } else {
         adderAddOrWithdrawCashError = "";
       }
+    }
+  }
+
+  Future<void> addCashToLadder() async {
+    try {
+      await LadderAddOrWithdrawCashService().addCashToLadderService(
+          AddCashRequest(
+              ladId: ladId,
+              newCashAdded: int.tryParse(addOrWithdrawCashTextController.text),
+              stocksToBeBought: newStockToBuy,
+              newCashNeeded: newCashNeeded,
+              time: 5));
+    } catch (e) {
+      print("error in the addCashToLadder function in the provider $e");
+      throw e;
+    }
+  }
+
+  Future<void> withdrawCashToLadder() async {
+    try {
+      await LadderAddOrWithdrawCashService().withdrawCashToLadderService(
+          WithdrawCashRequest(
+              ladId: ladId,
+              newCashWithdraw:
+                  -(int.tryParse(addOrWithdrawCashTextController.text) ?? 0),
+              stocksToBeSold: newStockToBuy,
+              time: 5));
+    } catch (e) {
+      print("error in the addCashToLadder function in the provider $e");
+      throw e;
     }
   }
 }
