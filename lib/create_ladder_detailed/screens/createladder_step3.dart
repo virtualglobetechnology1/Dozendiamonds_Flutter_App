@@ -62,57 +62,63 @@ class _CreateLadder3State extends State<CreateLadder3> {
 
 // Print the result with two decimal places
     print("Result: ${result.toStringAsFixed(2)}");
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Column(
       children: [
-        Expanded(
-          flex: 2,
-          child: Row(
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              flex: 2,
+              child: Row(
                 children: [
-                  Text("Buy Qty", style: TextStyle(fontSize: 16)),
-                  Text("Max Range: ${(result).floor()}",
-                      style: TextStyle(fontSize: 12)),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text("Buy Qty", style: TextStyle(fontSize: 16)),
+                      Text("Max Range: ${(result).floor()}",
+                          style: TextStyle(fontSize: 12)),
+                    ],
+                  ),
+                  SizedBox(
+                    width: 27,
+                    height: 27,
+                    child: InfoIconDisplay().infoIconDisplay(
+                        context,
+                        termsInfoConstant.titleBuyQty,
+                        termsInfoConstant.messageBuyQty),
+                  )
                 ],
               ),
-              SizedBox(
-                width: 27,
-                height: 27,
-                child: InfoIconDisplay().infoIconDisplay(
-                    context,
-                    termsInfoConstant.titleBuyQty,
-                    termsInfoConstant.messageBuyQty),
-              )
-            ],
-          ),
-        ),
-        SizedBox(
-          width: 80,
-          height: 30,
-          child: Row(
-            children: [
-              Expanded(
-                flex: 3,
-                child: TextFormField(
-                  controller: _stateProvider!.initialBuyQtyController,
-                  onChanged: (inputInitialBuyQty) {
-                    _stateProvider!.updateInitialBuyQuantity(
-                      inputInitialBuyQty.replaceAll(',', ''),
-                      _stateProvider!
-                          .initialBuyQtyController.selection.baseOffset,
-                    );
-                  },
-                  focusNode: _initialBuyQtyFocus,
-                  decoration: allocatedAmountFieldDecoration(
-                      null, _themeProvider!.defaultTheme),
-                  keyboardType: TextInputType.number,
-                ),
+            ),
+            SizedBox(
+              width: 80,
+              height: 30,
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: TextFormField(
+                      controller: _stateProvider!.initialBuyQtyController,
+                      onChanged: (inputInitialBuyQty) {
+                        _stateProvider!.updateInitialBuyQuantity(
+                          inputInitialBuyQty.replaceAll(',', ''),
+                          _stateProvider!
+                              .initialBuyQtyController.selection.baseOffset,
+                        );
+                      },
+                      focusNode: _initialBuyQtyFocus,
+                      decoration: allocatedAmountFieldDecoration(
+                          null, _themeProvider!.defaultTheme),
+                      keyboardType: TextInputType.number,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
+
+        buildBuyQtySlider(context),
       ],
     );
   }
@@ -901,6 +907,49 @@ class _CreateLadder3State extends State<CreateLadder3> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget buildBuyQtySlider(BuildContext context) {
+
+    double initialBuyCash = double.tryParse(_stateProvider!
+        .ladderCreationParametersScreen2.initialBuyCash!.text
+        .replaceAll(",", "")) ??
+        0.0;
+    double initialBuyPrice = _stateProvider!.initialBuyPrice;
+
+// Calculate the result without flooring
+    double result = initialBuyCash / initialBuyPrice;
+
+    double min = 1;
+    double max = result.floor().toDouble();
+    double targetPrice = double.parse(_stateProvider!.initialBuyQtyController.text.replaceAll(",",""));
+    return Slider(
+      value: (_stateProvider!
+          .initialBuyQtyController.text == "")?min:(targetPrice > max)
+          ?max:(targetPrice < min)?min:targetPrice,
+      max: max,
+      divisions: int.parse((max-min).toStringAsFixed(0)),
+      min: min,
+      label: _stateProvider!
+          .initialBuyQtyController.text,
+      onChanged: (double value) {
+        _stateProvider!
+            .initialBuyQtyController.value = TextEditingValue(
+          text: value.toString(),
+          selection: TextSelection.fromPosition(
+              TextPosition(
+                  offset: _stateProvider!
+                      .initialBuyQtyController.selection.baseOffset)),
+        );
+
+
+        _stateProvider!.updateInitialBuyQuantity(
+          _stateProvider!.initialBuyQtyController.text.replaceAll(',', ''),
+          _stateProvider!
+              .initialBuyQtyController.selection.baseOffset,
+        );
+      },
     );
   }
 }

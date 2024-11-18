@@ -37,6 +37,7 @@ import '../../manage_brokers/kotak_neo/stateManagement/kotak_neo_broker_provider
 import '../../manage_brokers/stateManagement/manage_brokers_provider.dart';
 import '../../manage_brokers/upstox/stateManagement/upstox_broker_provider.dart';
 import '../../merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
+import '../../replicate_or_reduce/stateManagement/replicate_or_reduce_provider.dart';
 import '../../subscriptions/stateManagement/subscription_provider.dart';
 import '../services/push_notification.dart';
 
@@ -129,6 +130,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: IciciSecurityBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: SubscriptionProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: KotakNeoBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: ReplicateOrReduceProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

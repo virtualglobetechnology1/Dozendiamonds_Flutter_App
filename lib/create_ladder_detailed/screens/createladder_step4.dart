@@ -636,6 +636,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
             ),
           ],
         ),
+
+        buildStepAboveSuggestedSlider(context),
       ],
     );
   }
@@ -718,6 +720,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
             ),
           ],
         ),
+
+        buildStepSizeSuggestedSlider(context),
       ],
     );
   }
@@ -1256,6 +1260,97 @@ class _CreateLadder4State extends State<CreateLadder4> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget buildStepAboveSuggestedSlider(BuildContext context) {
+
+    double min = 1;
+    double max = double.parse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",",""));
+    double stepsAbove = double.parse(_stateProvider!.numberOfStepsAboveController.text.replaceAll(",",""));
+    return Slider(
+      value: (_stateProvider!
+          .numberOfStepsAboveController.text == "")?min:(stepsAbove > max)
+          ?max:(stepsAbove < min)?min:stepsAbove,
+      max: max,
+      divisions: int.parse((max-min).toStringAsFixed(0)),
+      min: min,
+      label: _stateProvider!
+          .numberOfStepsAboveController.text,
+      onChanged: (double value) {
+        _stateProvider!
+            .numberOfStepsAboveController.value = TextEditingValue(
+          text: value.toString(),
+          selection: TextSelection.fromPosition(
+              TextPosition(
+                  offset: _stateProvider!
+                      .numberOfStepsAboveController.selection.baseOffset)),
+        );
+
+
+        _stateProvider!.updateNumberOfStepsAbove(
+          _stateProvider!
+              .numberOfStepsAboveController.text,
+          _stateProvider!
+              .numberOfStepsAboveController.selection.baseOffset,
+        );
+
+        if (_stateProvider!.numberOfStepsAboveController.text != "" &&
+            _stateProvider!.numberOfStepsAboveController.text !=
+                "0") {
+          _stateProvider!.stepSizeController.text = (_stateProvider!
+              .calculateFieldStepSize(double.parse(_stateProvider!
+              .numberOfStepsAboveController.text)))
+              .toStringAsFixed(2);
+        }
+      },
+    );
+  }
+
+
+  Widget buildStepSizeSuggestedSlider(BuildContext context) {
+
+    double min = double.parse((((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0)) / (double.tryParse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",", "")) ?? 0.0)).toStringAsFixed(2));
+    double max = double.parse(((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0)).toStringAsFixed(2));
+    double stepsAbove = (_stateProvider!.stepSizeController.text == "")?min:double.parse(_stateProvider!.stepSizeController.text.replaceAll(",",""));
+    return Slider(
+      value: (_stateProvider!
+          .stepSizeController.text == "")?min:(stepsAbove > max)
+          ?max:(stepsAbove < min)?min:stepsAbove,
+      max: max,
+      divisions: int.parse((max-min).toStringAsFixed(0)),
+      min: min,
+      label: _stateProvider!
+          .stepSizeController.text,
+      onChanged: (double value) {
+        _stateProvider!
+            .stepSizeController.value = TextEditingValue(
+          text: value.toString(),
+          selection: TextSelection.fromPosition(
+              TextPosition(
+                  offset: _stateProvider!
+                      .stepSizeController.selection.baseOffset)),
+        );
+
+
+        List<String> splittedValues =
+        doublValueSplitterBydot(_stateProvider!
+            .stepSizeController.text);
+        _stateProvider!.updateStepSize(
+          splittedValues[0],
+          splittedValues[1],
+          _stateProvider!.stepSizeController.selection.baseOffset,
+        );
+
+        if (_stateProvider!.stepSizeController.text != "" &&
+            _stateProvider!.stepSizeController.text != "0") {
+          _stateProvider!.numberOfStepsAboveController.text =
+              (_stateProvider!.calculateFieldNumberOfStepAbove(
+                  double.parse(
+                      _stateProvider!.stepSizeController.text)))
+                  .toString();
+        }
+      },
     );
   }
 }
