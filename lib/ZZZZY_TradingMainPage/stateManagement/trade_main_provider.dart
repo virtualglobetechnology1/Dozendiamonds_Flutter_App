@@ -118,13 +118,13 @@ class TradeMainProvider extends ChangeNotifier {
   Future<void> switchingTradeMode(int indexValue) async {
     if (indexValue == 0) {
       await SettingRestApiService().switchingTradeMode(
-          SwitchingTradingModeRequest(tradingMode: 'Simulation'));
+          SwitchingTradingModeRequest(tradingMode: "SIMULATION")); //'Simulation'));
     } else if (indexValue == 1) {
       await SettingRestApiService().switchingTradeMode(
-          SwitchingTradingModeRequest(tradingMode: 'PracticeMarket'));
+          SwitchingTradingModeRequest(tradingMode: "PRACTICEMARKET")); //'PracticeMarket'));
     } else {
       await SettingRestApiService().switchingTradeMode(
-          SwitchingTradingModeRequest(tradingMode: 'RealMarket'));
+          SwitchingTradingModeRequest(tradingMode: "REALMARKET")); //'RealMarket'));
     }
     notifyListeners();
   }
