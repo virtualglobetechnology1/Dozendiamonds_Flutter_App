@@ -73,8 +73,7 @@ Widget switchTarding() {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
-                          child: Text(
-                              "Simulation Trading with Simulated Prices",
+                          child: Text("Simulation (Paper trading)",
                               style: TextStyle(fontSize: 16)),
                         ),
                         Switch(
@@ -89,10 +88,8 @@ Widget switchTarding() {
                                 showDialog(
                                   context: context,
                                   builder: (context) {
-                                    return showConfirmationDialog(
-                                        0,
-                                        "Simulation Trading with Simulated Prices",
-                                        context);
+                                    return showConfirmationDialog(0,
+                                        "Simulation (Paper trading)", context);
                                   },
                                 ),
                               }
@@ -102,7 +99,7 @@ Widget switchTarding() {
                                     context: context,
                                     builder: (context) {
                                       return showWarningDialog(
-                                          "Simulation Trading with Simulated Prices",
+                                          "Simulation (Paper trading)",
                                           context);
                                     })
                               },
@@ -120,7 +117,7 @@ Widget switchTarding() {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
-                          child: Text("Simulation Trading with Real Prices",
+                          child: Text("Real time (Paper trading)",
                               style: TextStyle(fontSize: 16)),
                         ),
                         Switch(
@@ -134,10 +131,8 @@ Widget switchTarding() {
                                 showDialog(
                                   context: context,
                                   builder: (context) {
-                                    return showConfirmationDialog(
-                                        1,
-                                        "Simulation Trading with Real Prices",
-                                        context);
+                                    return showConfirmationDialog(1,
+                                        "Real time (Paper trading)", context);
                                   },
                                 ),
                               }
@@ -147,8 +142,7 @@ Widget switchTarding() {
                                     context: context,
                                     builder: (context) {
                                       return showWarningDialog(
-                                          "Simulation Trading with Real Prices",
-                                          context);
+                                          "Real time (Paper trading)", context);
                                     })
                               },
                           },
@@ -162,48 +156,7 @@ Widget switchTarding() {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
-                          child: Text("Paper Trading",
-                              style: TextStyle(fontSize: 16)),
-                        ),
-                        Switch(
-                          value: value.tradingOptions ==
-                                  TradingOptions.tradingWithRealCash
-                              ? true
-                              : false,
-                          onChanged: (value1) => {
-                            Fluttertoast.showToast(
-                                msg: "Paper trading is currently locked")
-                            // if (value1)
-                            //   {
-                            //     showDialog(
-                            //       context: context,
-                            //       builder: (context) {
-                            //         return showConfirmationDialog(
-                            //             0, "Real Time Trading");
-                            //       },
-                            //     ),
-                            //   }
-                            // else
-                            //   {
-                            //     showDialog(
-                            //         context: context,
-                            //         builder: (context) {
-                            //           return showWarningDialog(
-                            //               "Real Time Trading");
-                            //         })
-                            //   },
-                          },
-                          inactiveTrackColor: Colors.grey,
-                          inactiveThumbColor: Colors.white,
-                          activeColor: const Color(0xFF0099CC),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Text("Trading with real cash",
+                          child: Text("Real Trading",
                               style: TextStyle(fontSize: 16)),
                         ),
                         Switch(
