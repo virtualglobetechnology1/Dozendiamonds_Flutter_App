@@ -35,6 +35,10 @@ class ManageBrokersProvider extends ChangeNotifier {
       "broker_image": "lib/manage_brokers/assets/kotak_neo.png",
     },
     {
+      "broker_name" : "SMC",
+      "broker_image": "lib/manage_brokers/assets/smc_logo.png",
+    },
+    {
       "broker_name" : "IIFL",
       "broker_image": "lib/manage_brokers/assets/iifl.png",
     },

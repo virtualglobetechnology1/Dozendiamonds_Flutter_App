@@ -12,6 +12,7 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../create_ladder_easy/widgets/custom_container.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../helper/razorpay_web_helper.dart' if (dart.library.io) '../helper/razorpay_mobile_helper.dart';
+import '../models/subscription_plan_data.dart';
 import '../stateManagement/subscription_provider.dart';
 
 class SubscriptionsListScreen extends StatefulWidget {
@@ -34,12 +35,14 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
 
     if (kIsWeb) {
       setupRazorpayHandlers(
-        onSuccess: (paymentId) {
-          print("Payment successful: $paymentId");
+        onSuccess: (paymentId, orderId, signature) {
+          print("Payment successful: ${paymentId} ${paymentId} ${signature}");
+          subscriptionProvider.verifyPayment(orderId, paymentId, signature);
           // Handle success in your app (e.g., update UI, send to backend)
         },
         onFailure: () {
           print("Payment failed or dismissed by the user");
+          Fluttertoast.showToast(msg: "Payment Failed");
           // Handle failure or cancellation (e.g., show a message)
         },
       );
@@ -53,6 +56,8 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
   }
 
   void openCheckout(String subscriptionId) {
+
+    print("inside openCheckout");
     // var options = {
     //   'key': 'rzp_test_q7aB5O2oetukBz', // Replace with your Razorpay Key ID
     //   'amount': 12000, // Amount in paise
@@ -61,17 +66,36 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     //   'description': 'Access to trading platform',
     //   // 'order_id': '15', // Razorpay generated order ID
     // };
+    // var options = {
+    //   'key': 'rzp_test_q7aB5O2oetukBz',
+    //   'subscription_id': subscriptionId,
+    //   'name': 'Dozen Diamonds',
+    //   'description': 'Pro Plan Subscription',
+    //   // 'prefill': {
+    //   //   'contact': '8888888888',
+    //   //   'email': 'example@domain.com'
+    //   // },
+    //   // 'callback_url': 'https://your-backend.com/payment-callback',
+    // };
+
     var options = {
       'key': 'rzp_test_q7aB5O2oetukBz',
-      'subscription_id': subscriptionId,
-      'name': 'Dozen Diamonds',
-      'description': 'Pro Plan Subscription',
-      // 'prefill': {
-      //   'contact': '8888888888',
-      //   'email': 'example@domain.com'
-      // },
-      // 'callback_url': 'https://your-backend.com/payment-callback',
+      // 'key': 'rzp_live_asEhMW1JKqF44m', // Replace with your Razorpay live key
+      'amount': subscriptionProvider.generateOrderData.amount, // Amount in paise
+      'currency': subscriptionProvider.generateOrderData.currency,
+      'name': 'DozenDiamonds Trading Platform',
+      'description': 'Access to trading platform',
+      'order_id': subscriptionProvider.generateOrderData.id, // Razorpay order ID
+      'prefill': {
+        'name': '',
+        'email': '',
+        'contact': '',
+      },
+      'theme': {'color': '#F37254'},
     };
+
+    print(options);
+
 
     try {
 
@@ -90,7 +114,8 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
   }
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) {
-    print("Payment successful: ${response.paymentId}");
+    print("Payment successful: ${response.paymentId} ${response.paymentId} ${response.signature}");
+    subscriptionProvider.verifyPayment(response.orderId, response.paymentId, response.signature);
     // Handle successful subscription activation here.
   }
 
@@ -155,9 +180,11 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                       //   height: 10,
                       // ),
 
-                      ...subscriptionProvider.subscriptionList
+
+
+                      ...(subscriptionProvider.subscriptionList.isNotEmpty)?subscriptionProvider.subscriptionList
                           .map((subscription) => subscriptionCard(subscription, context))
-                          .toList(),
+                          .toList():[],
 
 
                     ],
@@ -179,7 +206,7 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
     );
   }
 
-  Widget subscriptionCard(Map<String, dynamic> subscription, BuildContext context) {
+  Widget subscriptionCard(SubscriptionPlanData subscription, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 12, right: 12.0, bottom: 0),
       child: CustomContainer(
@@ -197,7 +224,7 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${subscription['subscription_name']}',
+                        '${subscription.subscriptionPlanName ?? "-"}',
                         // "Basic Plan",
                         style: TextStyle(
                             color: Colors.white,
@@ -208,7 +235,7 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                       Container(
                         width: screenWidthRecognizer(context) * 0.6,
                         child: Text(
-                          '${subscription['subscription_description']}',
+                          '${subscription.subscriptionPlanDescription ?? "-"}',
                           // "You will get full app access with paper trading in this plan.",
 
                           style: TextStyle(
@@ -242,7 +269,7 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                         text: '',
                         children: <InlineSpan>[
                           TextSpan(
-                            text: "${currencyConstantsProvider.currency}${subscription['subscription_price']} ",
+                            text: "${currencyConstantsProvider.currency}${subscription.subscriptionPlanAmount} ",
                             style: TextStyle(
                                 fontSize: 25,
                                 color: Colors.white
@@ -273,10 +300,20 @@ class _SubscriptionsListScreenState extends State<SubscriptionsListScreen> {
                     backgroundColor: Color(0xff3b3b3d),
                     onTap: () async {
 
-                      final value = await subscriptionProvider.subscribe(subscription['plan_id']);
+                      // final value = await subscriptionProvider.subscribe(subscription.subscriptionPlanId.toString());
+                      final value = await subscriptionProvider.createOrder(subscription.subscriptionPlanId.toString());
+
+                      print("below is vlaue");
+                      print(value);
                       if(value) {
-                        if(subscriptionProvider.subscribeData.id != null){
-                          openCheckout(subscriptionProvider.subscribeData.id!);
+                        // if(subscriptionProvider.subscribeData.id != null){
+                        //   openCheckout(subscriptionProvider.subscribeData.id!);
+                        // } else {
+                        //   Fluttertoast.showToast(msg: "Something When Wrong");
+                        // }
+
+                        if(subscriptionProvider.generateOrderData.id != null){
+                          openCheckout(subscriptionProvider.generateOrderData.id!);
                         } else {
                           Fluttertoast.showToast(msg: "Something When Wrong");
                         }

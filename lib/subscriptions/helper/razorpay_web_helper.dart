@@ -7,15 +7,17 @@ void openRazorpayCheckoutWeb(Map<String, dynamic> options) {
 }
 
 void setupRazorpayHandlers({
-  required Function(String paymentId) onSuccess,
+  required Function(String paymentId, String orderId, String signature) onSuccess,
   required Function() onFailure,
 }) {
     // Register the success handler
     js.context['paymentSuccessHandler'] = (response) {
       print(response['razorpay_payment_id']);
       final paymentId = response['razorpay_payment_id'];
+      final orderId = response['razorpay_order_id'];
+      final signature = response['razorpay_signature'];
       if (paymentId != null) {
-        onSuccess(paymentId);
+        onSuccess(paymentId, orderId, signature);
       } else {
         print("Error: paymentId not found in response.");
       }
@@ -24,7 +26,8 @@ void setupRazorpayHandlers({
     };
 
     // Register the failure handler
-    js.context['paymentFailureHandler'] = () {
+    js.context['paymentFailureHandler'] = (response) {
+      print(response);
       onFailure();
     };
 

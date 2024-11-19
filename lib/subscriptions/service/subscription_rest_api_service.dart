@@ -7,9 +7,13 @@ import '../../global/constants/api_constants.dart';
 import '../../global/constants/app_modules.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
+import '../models/generate_order_data_response.dart';
 import '../models/subscribe_data_response.dart';
 
 import 'package:http/http.dart' as http;
+
+import '../models/subscription_plan_data_response.dart';
+import '../models/verify_payment_response.dart';
 
 class SubscriptionRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -45,6 +49,81 @@ class SubscriptionRestApiService {
       print(response.body);
       if (httpStatusChecker(response)) {
         return SubscribeDataResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<SubscriptionPlanDataResponse> getSubscriptionPlans() async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await getUserID();
+      var url = Uri.parse("$baseUrl_v2$userId/subscription-plans");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return SubscriptionPlanDataResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<GenerateOrderDataResponse> createOrder(
+      Map<String, dynamic>? requestBody) async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await getUserID();
+      var url = Uri.parse("$baseUrl_v2$userId/create-order");
+      var payload = json.encode(requestBody);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return GenerateOrderDataResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<VerifyPaymentResponse> verifyPayment(
+      Map<String, dynamic>? requestBody) async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await getUserID();
+      var url = Uri.parse("$baseUrl_v2$userId/verify-payment");
+      var payload = json.encode(requestBody);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return VerifyPaymentResponse.fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

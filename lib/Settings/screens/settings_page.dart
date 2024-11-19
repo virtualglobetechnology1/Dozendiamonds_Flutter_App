@@ -17,6 +17,7 @@ import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
 import '../../global/constants/shared_preferences_manager.dart';
 import '../../manage_brokers/screens/broker_list.dart';
 import '../../subscriptions/screens/subscriptions_list_screen.dart';
+import '../../subscriptions/stateManagement/subscription_provider.dart';
 
 class SettingPage extends StatefulWidget {
   const SettingPage({super.key});
@@ -31,6 +32,7 @@ class _SettingPageState extends State<SettingPage> {
   TradeMainProvider? _tradeMainProvider;
   TextStyle checkerFont = TextStyle(fontSize: 16);
   late SettingProvider settingProvider;
+  late SubscriptionProvider subscriptionProvider;
   //
   late CurrencyConstants currencyConstants;
   void initState() {
@@ -345,6 +347,7 @@ class _SettingPageState extends State<SettingPage> {
     double screenWidth = screenWidthRecognizer(context);
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
     settingProvider = Provider.of<SettingProvider>(context, listen: true);
+    subscriptionProvider = Provider.of<SubscriptionProvider>(context, listen: true);
     return Scaffold(
       body: SingleChildScrollView(
         child: SafeArea(
@@ -454,6 +457,7 @@ class _SettingPageState extends State<SettingPage> {
       child: InkWell(
         onTap: () {
 
+          subscriptionProvider.getSubscriptionPlans();
           Navigator.of(context).push(
             MaterialPageRoute(
               builder: (context) => SubscriptionsListScreen(),

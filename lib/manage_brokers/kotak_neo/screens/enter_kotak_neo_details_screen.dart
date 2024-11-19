@@ -435,6 +435,7 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                               ),
                             ),
                             onPressed: () async {
+
                               if(kotakNeoBrokersProvider.kotakNeoClientIdTextController.text == "") {
                                 kotakNeoBrokersProvider.kotakNeoClientIdFieldError = "Please enter Client Id";
                               }
@@ -539,8 +540,22 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
           mainAxisSize: MainAxisSize.min,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: Icon(
+                      Icons.clear,
+                      color: Colors.white
+                    ),
+                  ),
+                ),
+
                 Container(
                   margin: const EdgeInsets.symmetric(
                     vertical: 20,
@@ -553,6 +568,10 @@ class _EnterKotakNeoDetailsScreenState extends State<EnterKotakNeoDetailsScreen>
                       fontWeight: FontWeight.bold,
                     ),
                   ),
+                ),
+
+                SizedBox(
+                    width: 10
                 ),
 
               ],
