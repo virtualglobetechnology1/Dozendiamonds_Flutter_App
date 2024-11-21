@@ -7,6 +7,7 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/constants/custom_colors_light.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/widgets/custom_container.dart';
+import '../5paisa/screens/enter_paach_paisa_details_screen.dart';
 import '../ICICISecurities/screens/enter_icici_security_details_screen.dart';
 import '../IIFL/screens/iifl_enter_client_id_and_secret_key_screen.dart';
 import '../kotak_neo/screens/enter_kotak_neo_details_screen.dart';
@@ -113,6 +114,12 @@ class BrokerList extends StatelessWidget {
             Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (context) => EnterSmcDetailsScreen(),
+              ),
+            );
+          } else if (broker['broker_name'] == "5Paisa") {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => EnterPaachPaisaDetailsScreen(),
               ),
             );
           } else {

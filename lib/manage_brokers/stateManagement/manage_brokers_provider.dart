@@ -39,6 +39,10 @@ class ManageBrokersProvider extends ChangeNotifier {
       "broker_image": "lib/manage_brokers/assets/smc_logo.png",
     },
     {
+      "broker_name" : "5Paisa",
+      "broker_image": "lib/manage_brokers/assets/paach_paisa_logo.png",
+    },
+    {
       "broker_name" : "IIFL",
       "broker_image": "lib/manage_brokers/assets/iifl.png",
     },

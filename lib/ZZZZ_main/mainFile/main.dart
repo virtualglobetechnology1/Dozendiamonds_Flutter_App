@@ -32,6 +32,7 @@ import '../../global/services/stock_price_listener.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
 
+import '../../manage_brokers/5paisa/stateManagement/5paisa_broker_provider.dart';
 import '../../manage_brokers/ICICISecurities/stateManagement/icici_security_provider.dart';
 import '../../manage_brokers/kotak_neo/stateManagement/kotak_neo_broker_provider.dart';
 import '../../manage_brokers/smc/stateManagement/smc_broker_provider.dart';
@@ -132,6 +133,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: SubscriptionProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: KotakNeoBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: SmcBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: PaachPaisaBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: ReplicateOrReduceProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
