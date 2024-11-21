@@ -3,8 +3,8 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 
-const RESOURCES = {"assets/AssetManifest.bin": "a0e52b6509895c01f9cfe43d037b76dd",
-"assets/AssetManifest.json": "35587b1545906d73b53e7ca0012bde17",
+const RESOURCES = {"assets/AssetManifest.bin": "aeb18d1427ffc85491d1ded8cc56ec69",
+"assets/AssetManifest.json": "ea7f564801a5f0b58b4f0ea833963518",
 "assets/FontManifest.json": "1a9524c302eb42a00eb2bf428ce59a0a",
 "assets/fonts/MaterialIcons-Regular.otf": "50c00b5b85b25b1d09270eaa90013d3e",
 "assets/lib/AB_Ladder/assets/AARTIIND.csv": "10cf7a68104b822757c40e47d4d8b259",
@@ -78,6 +78,8 @@ const RESOURCES = {"assets/AssetManifest.bin": "a0e52b6509895c01f9cfe43d037b76dd
 "assets/lib/manage_brokers/assets/icici.png": "02435e9cec5d9f80dab52534d70ff663",
 "assets/lib/manage_brokers/assets/iifl.png": "feb31920f5c1152b2636bfc26c2b5072",
 "assets/lib/manage_brokers/assets/kotak_neo.png": "85c77ca8066c553ff30847db201981e1",
+"assets/lib/manage_brokers/assets/paach_paisa_logo.png": "fec2c38b15f576c728cacf73a298c50e",
+"assets/lib/manage_brokers/assets/smc_logo.png": "2d2288a2a2a370f1cd4a5d7605e51190",
 "assets/lib/manage_brokers/assets/upstox.jpeg": "cfb1389f74d9c3493bd5d9c826f1ddc1",
 "assets/lib/manage_brokers/assets/zerodha.jpeg": "1c05ece9956979d6e4d63750df6a4bd3",
 "assets/lib/Splash_Screen/assets/dozen-unscreen.gif": "0fc358e533c99007575e17694a816b49",
@@ -390,9 +392,9 @@ const RESOURCES = {"assets/AssetManifest.bin": "a0e52b6509895c01f9cfe43d037b76dd
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "2c6ff8bdd2446ca48ef6adb414eea5ee",
-"/": "2c6ff8bdd2446ca48ef6adb414eea5ee",
-"main.dart.js": "26e43209442919f33fc6ee2cb5cf3fb7",
+"index.html": "aa4b5186e7cca024aa38ed8e3d7c8ec2",
+"/": "aa4b5186e7cca024aa38ed8e3d7c8ec2",
+"main.dart.js": "e8af23a2951f84a12afa66d163568c8e",
 "manifest.json": "ed67d5cf9a79e1f569e0a9993a32e5e0",
 "version.json": "e03b1a96483c83d06165649adfc72441"};
 // The application shell files that are downloaded before a service worker can
