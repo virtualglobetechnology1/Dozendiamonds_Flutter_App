@@ -632,7 +632,7 @@ class _LadderTabState extends State<LadderTab> {
                       showDialog(
                         context: context,
                         builder: (context) => mergeLadderAlertDialog(context,
-                            "You should have more then 1 ladders of same stock to merge ladders with initial buy done"),
+                            "You should have more than 1 ladders of same stock to merge ladders with initial buy done"),
                       );
                       // showDialog(
                       //   context: context,
