@@ -9,6 +9,8 @@ import '../../../../global/constants/api_constants.dart';
 import '../../../../global/constants/app_modules.dart';
 import '../../../../global/functions/http_api_helpers.dart';
 import '../../../../global/models/http_api_exception.dart';
+import '../models/paach_paisa_customer_access_token_response.dart';
+import '../models/paach_paisa_customer_request_token_response.dart';
 
 class PaachPaisaRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -26,58 +28,58 @@ class PaachPaisaRestApiService {
     return userId;
   }
 
-// Future<KotakNeoOtpResponse> sendPaachPaisaOtp(
-//     Map<String, dynamic>? requestBody) async {
-//   try {
-//     var accessToken = await _generateToken;
+Future<PaachPaiseCustomerRequestTokenResponse> sendPaachPaisaOtp(
+    Map<String, dynamic>? requestBody) async {
+  try {
+    var accessToken = await _generateToken;
+
+    final userId = await getUserID();
+    var url = Uri.parse("$baseUrl_v2$userId/5paisaCustomerRequestToken");
+    var payload = json.encode(requestBody);
+    var response = await http.post(url, body: payload, headers: {
+      "Content-Type": "application/json",
+      ApiConstant.authorizationHeaderKeyName: accessToken,
+    });
+
+    print("below is paach paisa login response");
+    print(url);
+    print(payload);
+    print(response.body);
+    if (httpStatusChecker(response)) {
+      return PaachPaiseCustomerRequestTokenResponse.fromJson(jsonDecode(response.body));
+    } else {
+      throw HttpApiException(errorCode: 404);
+    }
+  } catch (e) {
+    throw e;
+  }
+}
 //
-//     final userId = await getUserID();
-//     var url = Uri.parse("$baseUrl_v2$userId/kotak-neo/send-otp");
-//     var payload = json.encode(requestBody);
-//     var response = await http.post(url, body: payload, headers: {
-//       "Content-Type": "application/json",
-//       ApiConstant.authorizationHeaderKeyName: accessToken,
-//     });
-//
-//     print("below is kotak neo login response");
-//     print(url);
-//     print(payload);
-//     print(response.body);
-//     if (httpStatusChecker(response)) {
-//       return KotakNeoOtpResponse.fromJson(jsonDecode(response.body));
-//     } else {
-//       throw HttpApiException(errorCode: 404);
-//     }
-//   } catch (e) {
-//     throw e;
-//   }
-// }
-//
-// Future<KotakNeoLoginResponse> doPaachPaisaLogin(
-//     Map<String, dynamic>? requestBody) async {
-//   try {
-//     var accessToken = await _generateToken;
-//
-//     final userId = await getUserID();
-//     var url = Uri.parse("$baseUrl_v2$userId/kotak-neo/login/otp");
-//     var payload = json.encode(requestBody);
-//     var response = await http.post(url, body: payload, headers: {
-//       "Content-Type": "application/json",
-//       ApiConstant.authorizationHeaderKeyName: accessToken,
-//     });
-//
-//     print("below is kotak neo login response");
-//     print(url);
-//     print(payload);
-//     print(response.body);
-//     if (httpStatusChecker(response)) {
-//       return KotakNeoLoginResponse.fromJson(jsonDecode(response.body));
-//     } else {
-//       throw HttpApiException(errorCode: 404);
-//     }
-//   } catch (e) {
-//     throw e;
-//   }
-// }
+Future<PaachPaiseCustomerAccessTokenResponse> doPaachPaisaLogin(
+    Map<String, dynamic>? requestBody) async {
+  try {
+    var accessToken = await _generateToken;
+
+    final userId = await getUserID();
+    var url = Uri.parse("$baseUrl_v2$userId/5paisaCustomerAccessToken");
+    var payload = json.encode(requestBody);
+    var response = await http.post(url, body: payload, headers: {
+      "Content-Type": "application/json",
+      ApiConstant.authorizationHeaderKeyName: accessToken,
+    });
+
+    print("below is kotak neo login response");
+    print(url);
+    print(payload);
+    print(response.body);
+    if (httpStatusChecker(response)) {
+      return PaachPaiseCustomerAccessTokenResponse.fromJson(jsonDecode(response.body));
+    } else {
+      throw HttpApiException(errorCode: 404);
+    }
+  } catch (e) {
+    throw e;
+  }
+}
 
 }

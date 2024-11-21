@@ -685,7 +685,13 @@ class _LadderTabState extends State<LadderTab> {
                     "Adjust step size",
                     style: TextStyle(color: Colors.white, fontSize: 16),
                   ),
-                  onTap: () async {},
+                  onTap: () async {
+                    Navigator.pop(context);
+
+                    navigationProvider.previousSelectedIndex =
+                        navigationProvider.selectedIndex;
+                    navigationProvider.selectedIndex = 15;
+                  },
                 ),
               ),
               Container(
@@ -704,7 +710,13 @@ class _LadderTabState extends State<LadderTab> {
                     "Adjust order size",
                     style: TextStyle(color: Colors.white, fontSize: 16),
                   ),
-                  onTap: () async {},
+                  onTap: () async {
+                    Navigator.pop(context);
+
+                    navigationProvider.previousSelectedIndex =
+                        navigationProvider.selectedIndex;
+                    navigationProvider.selectedIndex = 16;
+                  },
                 ),
               ),
               TextButton(

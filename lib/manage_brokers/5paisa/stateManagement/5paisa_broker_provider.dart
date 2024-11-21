@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../global/models/http_api_exception.dart';
+import '../models/paach_paisa_customer_access_token_response.dart';
+import '../models/paach_paisa_customer_request_token_response.dart';
+import '../services/paach_paisa_rest_api_service.dart';
 
 class PaachPaisaBrokersProvider extends ChangeNotifier {
   PaachPaisaBrokersProvider(this.navigatorKey);
@@ -15,6 +18,7 @@ class PaachPaisaBrokersProvider extends ChangeNotifier {
 
   TextEditingController paachPaisaKeyTextController = TextEditingController(text: "");
   TextEditingController paachPaisaEncryKeyTextController = TextEditingController(text: "");
+  TextEditingController paachPaisaUserIdTextController = TextEditingController(text: "");
 
   String _paachPaisaClientIdFieldError = "";
 
@@ -70,28 +74,37 @@ class PaachPaisaBrokersProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _paachPaisaUserIdFieldError = "";
+
+  String get paachPaisaUserIdFieldError => _paachPaisaUserIdFieldError;
+
+  set paachPaisaUserIdFieldError(String value) {
+    _paachPaisaUserIdFieldError = value;
+    notifyListeners();
+  }
+
   Future<bool> sendPaachPaisaOtp() async {
     try {
 
       Map<String, dynamic> request = {
-        "": paachPaisaClientIdTextController.text,
-        "": paachPaisaApiKeyTextController.text,
-        "": paachPaisaTotpTextController.text,
-        "": paachPaisaPinTextController.text,
+        "Email_ID": paachPaisaClientIdTextController.text,
+        "Key": paachPaisaApiKeyTextController.text,
+        "TOTP": paachPaisaTotpTextController.text,
+        "PIN": paachPaisaPinTextController.text,
       };
 
-      // KotakNeoOtpResponse? res =
-      // await SmcRestApiService().sendSmcOtp(request);
+      PaachPaiseCustomerRequestTokenResponse? res =
+      await PaachPaisaRestApiService().sendPaachPaisaOtp(request);
 
 
 
-      // if(res.message!.toLowerCase() == "success") {
-      //   // otpResponse = res;
-      //   Fluttertoast.showToast(msg: res.message ?? "");
-      //   return true;
-      // } else {
-      //   return false;
-      // }
+      if(res.message!.toLowerCase() == "success") {
+        // otpResponse = res;
+        Fluttertoast.showToast(msg: res.message ?? "");
+        return true;
+      } else {
+        return false;
+      }
 
       return false;
 
@@ -109,21 +122,21 @@ class PaachPaisaBrokersProvider extends ChangeNotifier {
 
       Map<String, dynamic> request = {
         "Key": paachPaisaKeyTextController.text,
-        "EncryKey": paachPaisaEncryKeyTextController.text
-
+        "EncryKey": paachPaisaEncryKeyTextController.text,
+        "UserId": paachPaisaUserIdTextController.text
       };
 
-      // KotakNeoLoginResponse? res =
-      // await SmcRestApiService().doSmcLogin(request);
+      PaachPaiseCustomerAccessTokenResponse? res =
+      await PaachPaisaRestApiService().doPaachPaisaLogin(request);
 
 
 
-      // if(res.message!.toLowerCase() == "success") {
-      //   Fluttertoast.showToast(msg: res.message ?? "");
-      //   return true;
-      // } else {
-      //   return false;
-      // }
+      if(res.message!.toLowerCase() == "success") {
+        Fluttertoast.showToast(msg: res.message ?? "");
+        return true;
+      } else {
+        return false;
+      }
 
       return false;
 

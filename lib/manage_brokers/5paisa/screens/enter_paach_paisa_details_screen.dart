@@ -632,6 +632,72 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                   height: 15,
                 ),
 
+                Padding(
+                  padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+
+                      Text(
+                        "5Paisa User Id",
+                        style: TextStyle(
+                            fontSize: 18
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 5,
+                      ),
+
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          MyTextField(
+                            controller: paachPaisaBrokersProvider.paachPaisaUserIdTextController,
+                            borderRadius: 5,
+                            currencyFormat: false,
+
+                            isFilled: true,
+                            elevation: 0,
+                            isLabelEnabled: false,
+                            borderWidth: 1,
+                            fillColor: Colors.transparent,
+                            contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+
+                            onChanged: (value) {
+
+                            },
+                            borderColor: Colors.white,
+                            labelText: "Enter User Id",
+                            hintText: "Enter User Id",
+                            counterText: "",
+
+                            overrideHintText: true,
+
+                            focusedBorderColor: Colors.white,
+                            isPasswordField: false,
+
+                            isEnabled: true,
+                            // showLeadingWidget: true,
+
+                            validator: (value) {
+
+                            },
+                          ),
+                          (paachPaisaBrokersProvider.paachPaisaUserIdFieldError == "")
+                              ? Container()
+                              : Text(paachPaisaBrokersProvider.paachPaisaUserIdFieldError,
+                              style: TextStyle(color: Colors.red))
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
+                SizedBox(
+                  height: 15,
+                ),
+
                 SizedBox(
                   height: 15,
                 ),
@@ -656,12 +722,17 @@ class _EnterPaachPaisaDetailsScreenState extends State<EnterPaachPaisaDetailsScr
                       paachPaisaBrokersProvider.paachPaisaEncryKeyFieldError = "Please enter Encryption Key";
                     }
 
+                    if(paachPaisaBrokersProvider.paachPaisaUserIdTextController.text == "") {
+                      paachPaisaBrokersProvider.paachPaisaUserIdFieldError = "Please enter User Id";
+                    }
+
                     setState(() {
 
                     });
 
                     if(paachPaisaBrokersProvider.paachPaisaKeyTextController.text != "" &&
-                        paachPaisaBrokersProvider.paachPaisaEncryKeyTextController.text != "") {
+                        paachPaisaBrokersProvider.paachPaisaEncryKeyTextController.text != "" &&
+                        paachPaisaBrokersProvider.paachPaisaUserIdTextController.text != "") {
                       final value = await paachPaisaBrokersProvider.doPaachPaisaLogin();
                       if(value) {
                         navigationProvider.selectedIndex = 12;
