@@ -1,10 +1,449 @@
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+
+import '../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../create_ladder_easy/widgets/my_text_field.dart';
+import '../../global/constants/currency_constants.dart';
+import '../../global/services/num_formatting.dart';
+import '../stateManagment/modifyLadderTargetPriceProvider.dart';
 
 class ModifyLadderTargetPriceScreen extends StatelessWidget {
-  const ModifyLadderTargetPriceScreen({super.key});
+  ModifyLadderTargetPriceScreen({super.key});
+
+  late ModifyLadderTargetPriceProvider modifyLadderTargetPriceProvider;
+  late CurrencyConstants currencyConstantsProvider;
+  late NavigationProvider navigationProvider;
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    modifyLadderTargetPriceProvider =
+        Provider.of<ModifyLadderTargetPriceProvider>(context, listen: true);
+    navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
+    currencyConstantsProvider =
+        Provider.of<CurrencyConstants>(context, listen: true);
+    double screenWidth = screenWidthRecognizer(context);
+    return WillPopScope(
+      onWillPop: () async {
+        navigationProvider.selectedIndex =
+            navigationProvider.previousSelectedIndex;
+        return false;
+      },
+      child: SafeArea(
+        child: Scaffold(
+          body: SingleChildScrollView(
+            child: Stack(
+              children: [
+                Center(
+                  child: Container(
+                    width: screenWidth == 0 ? null : screenWidth,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 8.0, right: 8),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: AppBar().preferredSize.height * 1.5,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                'Modify Ladder Target Price',
+                                style: TextStyle(fontSize: 20),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(
+                            height: 15,
+                          ),
+                          Text(
+                              'Target : 0.0' //${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.target}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                              'Cash Already Allocated : 0.0' //${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.cashAlreadyAllocated)}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                              'Step Size : 0.0' //${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.stepSize.toStringAsFixed(2)}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                              'Order Size : 0.0' //${ladderAddOrWithdrawCashProvider.orderSize}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                              'Current Price : 0.0' //${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.currentPrice)}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                              'Current Stock Owned : 0.0' //${ladderAddOrWithdrawCashProvider.currentStockOwn}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                              'Cash Needed : 0.0' //${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.cashNeeded)}',
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                              'Extra Cash Generated : 0.0' //${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.extraCashGenerated)}',
+                          ),
+                          const SizedBox(
+                            height: 15,
+                          ),
+                          buildLadderTargetPriceField(context),
+
+                          SizedBox(
+                            height: 30,
+                          ),
+                          buildCheckBoxAndSaveLadderButton(context),
+                          buildBottomLabelSection(context),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                CustomHomeAppBarWithProvider(
+                  backButton: true,
+                  widthOfWidget: screenWidth,
+                  backIndex:
+                  1, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  buildLadderTargetPriceField(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          flex: 1,
+          child: Center(
+            child: Text(
+              "Target Price",
+            ),
+          ),
+        ),
+        Expanded(
+          flex: 3,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MyTextField(
+                // controller: ladderAddOrWithdrawCashProvider
+                //     .addOrWithdrawCashTextController,
+                borderRadius: 5,
+                currencyFormat: true,
+                isFilled: true,
+                elevation: 0,
+                isLabelEnabled: false,
+                borderWidth: 1,
+                fillColor: Colors.transparent,
+                contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+                textInputFormatters: <TextInputFormatter>[
+                  FilteringTextInputFormatter.digitsOnly
+                ],
+                // textInputFormatters: [
+                //   CurrencyInputFormatter(), // Apply the custom currency formatter
+                // ],
+                onChanged: (value) {
+
+                },
+                borderColor: Colors.white,
+                labelText: "Enter Target Price",
+                hintText: "Enter Target Price",
+                maxLength: 9,
+                counterText: "",
+                // isLabelEnabled: false,
+                overrideHintText: true,
+                hintTextStyle: const TextStyle(
+                    fontSize: 16,
+                    color: Colors.grey,
+                    fontWeight: FontWeight.w500),
+                focusedBorderColor: Colors.white,
+                isPasswordField: false,
+
+                isEnabled: true,
+                // showLeadingWidget: true,
+                textStyle: const TextStyle(fontSize: 16, color: Colors.white),
+                keyboardType: TextInputType.number,
+
+                validator: (value) {
+                  print("inside of validator");
+                  if (value!.isNotEmpty && value != "") {}
+                  return null;
+                },
+              ),
+              // (ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
+              //     "")
+              //     ? Container()
+              //     : Text(
+              //   ladderAddOrWithdrawCashProvider
+              //       .adderAddOrWithdrawCashError,
+              //   style: const TextStyle(color: Colors.red),
+              // ),
+              SizedBox(
+                height: 5,
+              ),
+
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget buildCheckBoxAndSaveLadderButton(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Row(
+          children: [
+            SizedBox(
+              width: 30,
+              height: 30,
+              child: Checkbox(
+                tristate: true, // Example with tristate
+                value: true, //ladderAddOrWithdrawCashProvider.updateCheckbox,
+                activeColor: Colors.blue,
+                onChanged: (bool? newValue) {
+
+                  // setState(() {
+                  //   value = newValue;
+                  // });
+                },
+              ),
+            ),
+            const SizedBox(
+              width: 10,
+            ),
+            const Text(
+              "Note : Update value by clicking the checkbox!",
+              style: TextStyle(color: Colors.white),
+            )
+          ],
+        ),
+        SizedBox(
+          height: // (ladderAddOrWithdrawCashProvider.updateCheckbox)
+          (true) ? 10 : 0,
+        ),
+        // (ladderAddOrWithdrawCashProvider.updateCheckbox &&
+        //         ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
+        //             "")
+        (true)
+            ? Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            buildCancelAndGoBackButton(context),
+            buildAcceptChangeButton(context),
+          ],
+        )
+            : Container()
+      ],
+    );
+  }
+
+  Widget buildCancelAndGoBackButton(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        ElevatedButton(
+          style: OutlinedButton.styleFrom(
+            backgroundColor: Colors.red, //const Color(0xFF0099CC),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(5),
+            ),
+            side: const BorderSide(
+              color: Colors.red, //Color(0xFF0099CC),
+            ),
+          ),
+          onPressed: () {
+            // ladderAddOrWithdrawCashProvider
+            //     .addOrWithdrawCashTextController.text = "";
+            navigationProvider.selectedIndex = 1;
+          },
+          child: const Text('Cancel & Go back',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white)),
+        ),
+      ],
+    );
+  }
+
+  Widget buildAcceptChangeButton(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        ElevatedButton(
+          style: OutlinedButton.styleFrom(
+            backgroundColor: const Color(0xFF0099CC),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(5),
+            ),
+            side: const BorderSide(
+              color: Color(0xFF0099CC),
+            ),
+          ),
+          onPressed: () async {
+
+          },
+          child: const Text('Accept Changes',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white)),
+        ),
+      ],
+    );
+  }
+
+  Widget buildBottomLabelSection(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            Expanded(
+              flex: 1,
+              child: Text("New Inital Buy Quantity"),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                    "0.0"),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "New Cash Needed",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  // "${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.newCashNeeded)}"
+                  "0.0",
+
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                // "Total Cost Allocated",
+                "New Extra Cash generated per trade",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  // "${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.newExtraCashGeneratedPerTrade)}"
+                  "0.0",
+
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "New Order Size",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child:
+                Text(
+                  // ladderAddOrWithdrawCashProvider.newOrderSize.toString()
+                  "-",
+
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                "New Step Size",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  // ladderAddOrWithdrawCashProvider.newStepSize
+                  // .toStringAsFixed(2)
+                  "-",
+
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 25,
+        ),
+      ],
+    );
   }
 }

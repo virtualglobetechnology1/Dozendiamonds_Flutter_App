@@ -659,7 +659,14 @@ class _LadderTabState extends State<LadderTab> {
                     "Adjust Target",
                     style: TextStyle(color: Colors.white, fontSize: 16),
                   ),
-                  onTap: () async {},
+                  onTap: () async {
+
+                    Navigator.pop(context);
+
+                    navigationProvider.previousSelectedIndex =
+                        navigationProvider.selectedIndex;
+                    navigationProvider.selectedIndex = 14;
+                  },
                 ),
               ),
               Container(

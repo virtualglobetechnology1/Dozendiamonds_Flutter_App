@@ -65,6 +65,7 @@ import 'package:flutter/material.dart';
 
 import '../../create_ladder_easy/create_ladder_easy_main.dart';
 import '../../manage_brokers/screens/broker_setup_successfull.dart';
+import '../../modify_ladder_target_price/screen/modifyTargetPriceScreen.dart';
 import '../../replicate_or_reduce/screens/replicate_or_reduce_screen.dart';
 import './bottom_nav_bar.dart';
 import './nav_drawer.dart';
@@ -127,6 +128,7 @@ class _CommonScreenState extends State<CommonScreen> {
         MergeLadderScreen(),
         BrokerSetupSuccessfull(),
         ReplicateOrReduceScreen(), // 13
+        ModifyLadderTargetPriceScreen() // 14
       ];
 
   @override
