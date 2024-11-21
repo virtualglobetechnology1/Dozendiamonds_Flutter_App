@@ -25,7 +25,7 @@ class LadderAddOrWithdrawCashService {
     try {
       var accessToken = await _generateToken;
       var userId = await _getUserID;
-
+      print("here is the request of the addCash ${jsonEncode(addCashRequest)}");
       var payload = jsonEncode(addCashRequest);
 
       var url = Uri.parse(
