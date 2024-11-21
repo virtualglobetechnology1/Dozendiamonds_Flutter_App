@@ -682,6 +682,8 @@ class _LadderTabState extends State<LadderTab> {
                         ladderData.ladCurrentQuantity;
                     modifyLadderTargetPriceProvider.cashNeeded =
                         ladderData.ladCashNeeded;
+                    modifyLadderTargetPriceProvider.numberOfStepsAbove =
+                        ladderData.ladNumOfStepsAbove;
                     navigationProvider.previousSelectedIndex =
                         navigationProvider.selectedIndex;
                     navigationProvider.selectedIndex = 14;
@@ -706,7 +708,26 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   onTap: () async {
                     Navigator.pop(context);
-
+                    modifyLadderTargetPriceProvider.currentPrice =
+                        stockLadder.currentPrice;
+                    modifyLadderTargetPriceProvider.cashAllocated =
+                        ladderData.ladCashAllocated;
+                    modifyLadderTargetPriceProvider.initialBuyExecuted =
+                        ladderData.ladInitialBuyExecuted;
+                    modifyLadderTargetPriceProvider.initialBuyQuantity =
+                        ladderData.ladInitialBuyQuantity;
+                    modifyLadderTargetPriceProvider.targetPrice =
+                        ladderData.ladTargetPrice;
+                    modifyLadderTargetPriceProvider.stepSize =
+                        ladderData.ladStepSize;
+                    modifyLadderTargetPriceProvider.orderSize =
+                        ladderData.ladDefaultBuySellQuantity;
+                    modifyLadderTargetPriceProvider.quantitiesOwned =
+                        ladderData.ladCurrentQuantity;
+                    modifyLadderTargetPriceProvider.cashNeeded =
+                        ladderData.ladCashNeeded;
+                    modifyLadderTargetPriceProvider.numberOfStepsAbove =
+                        ladderData.ladNumOfStepsAbove;
                     navigationProvider.previousSelectedIndex =
                         navigationProvider.selectedIndex;
                     navigationProvider.selectedIndex = 15;
@@ -731,7 +752,26 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   onTap: () async {
                     Navigator.pop(context);
-
+                    modifyLadderTargetPriceProvider.currentPrice =
+                        stockLadder.currentPrice;
+                    modifyLadderTargetPriceProvider.cashAllocated =
+                        ladderData.ladCashAllocated;
+                    modifyLadderTargetPriceProvider.initialBuyExecuted =
+                        ladderData.ladInitialBuyExecuted;
+                    modifyLadderTargetPriceProvider.initialBuyQuantity =
+                        ladderData.ladInitialBuyQuantity;
+                    modifyLadderTargetPriceProvider.targetPrice =
+                        ladderData.ladTargetPrice;
+                    modifyLadderTargetPriceProvider.stepSize =
+                        ladderData.ladStepSize;
+                    modifyLadderTargetPriceProvider.orderSize =
+                        ladderData.ladDefaultBuySellQuantity;
+                    modifyLadderTargetPriceProvider.quantitiesOwned =
+                        ladderData.ladCurrentQuantity;
+                    modifyLadderTargetPriceProvider.cashNeeded =
+                        ladderData.ladCashNeeded;
+                    modifyLadderTargetPriceProvider.numberOfStepsAbove =
+                        ladderData.ladNumOfStepsAbove;
                     navigationProvider.previousSelectedIndex =
                         navigationProvider.selectedIndex;
                     navigationProvider.selectedIndex = 16;

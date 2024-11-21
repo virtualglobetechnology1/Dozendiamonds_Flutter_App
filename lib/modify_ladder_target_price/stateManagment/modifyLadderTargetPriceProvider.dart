@@ -143,6 +143,45 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool _stepSizeCheckBox = false;
+  bool get stepSizeCheckBox => _stepSizeCheckBox;
+  set stepSizeCheckBox(bool stepSizeCheckBoxBunch) {
+    _stepSizeCheckBox = stepSizeCheckBoxBunch;
+    notifyListeners();
+  }
+
+  double _modifiedStepSize = 0.0;
+  double get modifiedStepSize => _modifiedStepSize;
+  set modifiedStepSize(double modifiedStepSizeBunch) {
+    _modifiedStepSize = modifiedStepSizeBunch;
+    notifyListeners();
+  }
+
+  double _calculatedStepSize = 0.0;
+  double get calculatedStepSize => _calculatedStepSize;
+  set calculatedStepSize(double calculatedStepSizeBunch) {
+    _calculatedStepSize = calculatedStepSizeBunch;
+    notifyListeners();
+  }
+
+  TextEditingController modifiedStepSizeController = TextEditingController();
+
+  bool _orderSizeCheckBox = false;
+  bool get orderSizeCheckBox => _orderSizeCheckBox;
+  set orderSizeCheckBox(bool orderSizeCheckBoxBunch) {
+    _orderSizeCheckBox = orderSizeCheckBoxBunch;
+    notifyListeners();
+  }
+
+  int _modifiedOrderSize = 0;
+  int get modifiedOrderSize => _modifiedOrderSize;
+  set modifiedOrderSize(int modifiedOrderSizeBunch) {
+    _modifiedOrderSize = modifiedOrderSizeBunch;
+    notifyListeners();
+  }
+
+  TextEditingController modifiedOrderSizeController = TextEditingController();
+
   int changeTargetPrice() {
     if (targetPriceCheckBox) {
       targetPriceCheckBox = false;
@@ -183,5 +222,47 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     newCashNeeded = newNumberOfStepsBelow * newOrderSize * currentPrice / 2;
     targetPriceCheckBox = true;
     return 1;
+  }
+
+  int modifyStepSize() {
+    if (stepSizeCheckBox) {
+      newOrderSize = 0;
+      newNumberOfStepsAbove = 0.0;
+      calculatedStepSize = 0.0;
+      newNumberOfStepsBelow = 0;
+      newCashNeeded = 0.0;
+      stepSizeCheckBox = false;
+      return -1;
+    }
+    newOrderSize = (modifiedStepSize * orderSize / stepSize).ceil();
+    newNumberOfStepsAbove = numberOfStepsAbove * orderSize / newOrderSize;
+    calculatedStepSize = (targetPrice - currentPrice) / newNumberOfStepsAbove;
+    newNumberOfStepsBelow = (currentPrice / calculatedStepSize).floor();
+    newCashNeeded = currentPrice / 2 * newOrderSize * newNumberOfStepsBelow;
+    stepSizeCheckBox = true;
+    return 0;
+  }
+
+  int modifyOrderSize() {
+    if (orderSizeCheckBox) {
+      newNumberOfStepsAbove = 0.0;
+      newStepSize = 0.0;
+      newNumberOfStepsBelow = 0;
+      newCashNeeded = 0.0;
+      orderSizeCheckBox = false;
+      return -1;
+    }
+    print("modifiedOrder is $modifiedOrderSize");
+    newNumberOfStepsAbove = numberOfStepsAbove * orderSize / modifiedOrderSize;
+    print("modifiedOrder is $numberOfStepsAbove and $newNumberOfStepsAbove");
+    newStepSize = (targetPrice - currentPrice) / newNumberOfStepsAbove;
+    print("modifiedOrder is $newStepSize  ${(targetPrice - currentPrice)}");
+    newNumberOfStepsBelow = (currentPrice / newStepSize).floor();
+    print("modifiedOrder is $newNumberOfStepsBelow");
+    newCashNeeded =
+        currentPrice / 2 * modifiedOrderSize * newNumberOfStepsBelow;
+    print("modifiedOrder $newCashNeeded");
+    orderSizeCheckBox = true;
+    return 0;
   }
 }
