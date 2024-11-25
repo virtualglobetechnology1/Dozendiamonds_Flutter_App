@@ -53,7 +53,7 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                             children: [
                               Text(
                                 (ladderAddOrWithdrawCashProvider.isWithdraw)
-                                    ? "Extra cash to withdraw from ladder"
+                                    ? "Cash withdraw from ladder"
                                     : 'Add Cash to Ladder',
                                 style: TextStyle(fontSize: 20),
                               ),
@@ -144,7 +144,7 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
           child: Center(
             child: Text(
               (ladderAddOrWithdrawCashProvider.isWithdraw)
-                  ? "Extra cash to withdraw"
+                  ? "Cash Withdraw"
                   : "Add Cash",
             ),
           ),

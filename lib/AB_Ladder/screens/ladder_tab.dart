@@ -471,7 +471,7 @@ class _LadderTabState extends State<LadderTab> {
                     ladderAddOrWithdrawCashProvider.availableCashInAccount =
                         double.parse(fundsProvider.accountCashDetails?.data
                                 ?.accountUnallocatedCash ??
-                            '1000000'); // add this value from api later
+                            '8000'); // add this value from api later
                     ladderAddOrWithdrawCashProvider.target =
                         double.parse(ladderData.ladTargetPrice.toString());
                     ladderAddOrWithdrawCashProvider.cashAlreadyAllocated =
