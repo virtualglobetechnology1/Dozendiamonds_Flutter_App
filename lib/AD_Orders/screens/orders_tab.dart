@@ -4,6 +4,7 @@ import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/widgets/info_alert_dialog.dart';
 import 'package:provider/provider.dart';
+import '../../AB_Ladder/stateManagement/ladder_provider.dart';
 import '../../AD_orders/screens/modify_orders.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -27,6 +28,7 @@ class _OrdersTabState extends State<OrdersTab> {
   GetAllOpenOrderListResponse? getAllStockOrderListResponse;
   OrderProvider? _orderProvider;
   CurrencyConstants? _currencyConstantsProvider;
+  late LadderProvider ladderProvider;
 
   TradeMainProvider? _tradeMainProvider;
   @override
@@ -427,23 +429,35 @@ class _OrdersTabState extends State<OrdersTab> {
                                   : Colors.grey,
                             ),
                             onPressed: () async {
-                              // double currentPrice = double.tryParse(
-                              //         orderData.currentPrice ?? '') ??
-                              //     0.0;
-                              // double entryPrice;
-                              // double stepSize;
+                              double currentPrice = orderData.currentPrice ??
+                                  0.0;
+                              double entryPrice;
+
+                              double stepSize = 0;
+
+                              for(int i=0; i<ladderProvider.stockLadders.length; i++){
+                                for(int j=0; j<ladderProvider.stockLadders[i].ladders.length; j++){
+
+                                  if(orderData.orderLadderId == ladderProvider.stockLadders[i].ladders[j].ladId) {
+                                    stepSize = ladderProvider.stockLadders[i].ladders[j].ladStepSize;
+                                    print("inside ifff");
+                                    print(stepSize);
+                                  }
+
+                                }
+
+                              }
+
 
                               // if (orderData.orderType == 'BUY') {
-                              //   entryPrice = double.tryParse(
-                              //           orderData.orderOpenPrice ?? '') ??
-                              //       0.0;
-                              //   stepSize = double.tryParse(
-                              //           orderData.opoBuyStepSize ?? '') ??
-                              //       0.0;
+                              //   entryPrice = orderData.orderOpenPrice ?? 0.0;
+                              //   // stepSize = double.tryParse(
+                              //   //         orderData.stepSize ?? '') ??
+                              //   //     0.0;
                               //   if (currentPrice < (entryPrice + stepSize) &&
                               //       currentPrice != entryPrice) {
                               //     await orderState.calculatePartialBuySell(
-                              //         "Buy", i - 1);
+                              //         "Buy", i - 1, _currencyConstantsProvider!);
                               //   } else {
                               //     InfoAlertDialog().showInfoAlertDialog(
                               //       context,
@@ -452,16 +466,15 @@ class _OrdersTabState extends State<OrdersTab> {
                               //     );
                               //   }
                               // } else {
-                              //   entryPrice = double.tryParse(
-                              //           orderData.opoSellEntry ?? '') ??
+                              //   entryPrice = orderData.orderOpenPrice ??
                               //       0.0;
-                              //   stepSize = double.tryParse(
-                              //           orderData.opoSellStepSize ?? '') ??
-                              //       0.0;
+                              //   // stepSize = double.tryParse(
+                              //   //         orderData.order ?? '') ??
+                              //   //     0.0;
                               //   if (currentPrice > (entryPrice - stepSize) &&
                               //       currentPrice != entryPrice) {
                               //     await orderState.calculatePartialBuySell(
-                              //         "Sell", i - 1);
+                              //         "Sell", i - 1, _currencyConstantsProvider!);
                               //   } else {
                               //     InfoAlertDialog().showInfoAlertDialog(
                               //       context,
@@ -470,47 +483,56 @@ class _OrdersTabState extends State<OrdersTab> {
                               //     );
                               //   }
                               // }
-                              // if (orderData.orderType == 'BUY') {
-                              //   entryPrice = double.tryParse(
-                              //           orderData.opoBuyEntry ?? '') ??
-                              //       0.0;
-                              //   stepSize = double.tryParse(
-                              //           orderData.opoBuyStepSize ?? '') ??
-                              //       0.0;
-                              //   if (currentPrice < (entryPrice + stepSize) &&
-                              //       currentPrice != entryPrice) {
-                              //     await orderState.calculatePartialBuySell(
-                              //         "Buy",
-                              //         i - 1,
-                              //         _currencyConstantsProvider!);
-                              //   } else {
-                              //     InfoAlertDialog().showInfoAlertDialog(
-                              //       context,
-                              //       "Warning",
-                              //       "Partial Sell at this price is not possible as the current price is higher than the last trade executed price.",
-                              //     );
-                              //   }
-                              // } else {
-                              //   entryPrice = double.tryParse(
-                              //           orderData.opoSellEntry ?? '') ??
-                              //       0.0;
-                              //   stepSize = double.tryParse(
-                              //           orderData.opoSellStepSize ?? '') ??
-                              //       0.0;
-                              //   if (currentPrice > (entryPrice - stepSize) &&
-                              //       currentPrice != entryPrice) {
-                              //     await orderState.calculatePartialBuySell(
-                              //         "Sell",
-                              //         i - 1,
-                              //         _currencyConstantsProvider!);
-                              //   } else {
-                              //     InfoAlertDialog().showInfoAlertDialog(
-                              //       context,
-                              //       "Warning",
-                              //       "Partial Sell at this price is not possible as the current price is lower than the last trade executed price.",
-                              //     );
-                              //   }
-                              // }
+
+                              if (orderData.orderType == 'BUY') {
+                                entryPrice = orderData.orderOpenPrice ??
+                                    0.0;
+                                // stepSize = double.tryParse(
+                                //         orderData.opoBuyStepSize ?? '') ??
+                                //     0.0;
+                                print("below are values for buy");
+                                print(currentPrice);
+                                print(entryPrice);
+                                print(stepSize);
+                                print(entryPrice + stepSize);
+                                if (currentPrice < (entryPrice + stepSize) &&
+                                    currentPrice != entryPrice) {
+                                  await orderState.calculatePartialBuySell(
+                                      "Buy",
+                                      i - 1,
+                                      _currencyConstantsProvider!, stepSize);
+                                } else {
+                                  InfoAlertDialog().showInfoAlertDialog(
+                                    context,
+                                    "Warning",
+                                    "Partial Sell at this price is not possible as the current price is higher than the last trade executed price.",
+                                  );
+                                }
+                              } else {
+                                entryPrice = orderData.orderOpenPrice ??
+                                    0.0;
+                                // stepSize = double.tryParse(
+                                //         orderData.opoSellStepSize ?? '') ??
+                                //     0.0;
+                                print("below are values for sell");
+                                print(currentPrice);
+                                print(entryPrice);
+                                print(stepSize);
+                                print(entryPrice - stepSize);
+                                if (currentPrice > (entryPrice - stepSize) &&
+                                    currentPrice != entryPrice) {
+                                  await orderState.calculatePartialBuySell(
+                                      "Sell",
+                                      i - 1,
+                                      _currencyConstantsProvider!, stepSize);
+                                } else {
+                                  InfoAlertDialog().showInfoAlertDialog(
+                                    context,
+                                    "Warning",
+                                    "Partial Sell at this price is not possible as the current price is lower than the last trade executed price.",
+                                  );
+                                }
+                              }
 
                               if (orderData.noFollowup == false) {}
                             },
@@ -575,6 +597,7 @@ class _OrdersTabState extends State<OrdersTab> {
 
   @override
   Widget build(BuildContext context) {
+    ladderProvider = Provider.of<LadderProvider>(context, listen: true);
     return Consumer<OrderProvider>(builder: (_, state, __) {
       return state.isLoading
           ? Center(child: Text("N/A"))

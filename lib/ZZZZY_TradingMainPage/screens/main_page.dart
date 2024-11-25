@@ -40,6 +40,7 @@ import '../../AD_orders/screens/orders_tab.dart';
 
 import '../../AA_positions/screens/position_tab.dart';
 import '../../AC_trades/screens/trade_tab.dart';
+import '../models/start_stop_smart_api_websocket_response.dart';
 import '../models/start_trading_request.dart';
 import '../services/trade_main_rest_api_service.dart';
 
@@ -570,8 +571,14 @@ class _MainPageState extends State<MainPage>
                         color: Colors.white,
                       ),
                     ),
-                    onPressed: () {
+                    onPressed: () async {
                       _startTrading();
+                      Map<String, dynamic> request = {
+                        "websocket": false,
+                      };
+
+                      StartStopSmartApiWebsocketResponse? res =
+                          await TradeMainRestApiService().startStopSmartApiWebsocket(request);
                     },
                     child: const Text(
                       "Stop Trading",
@@ -594,12 +601,19 @@ class _MainPageState extends State<MainPage>
                                         actTradingStatus: true,
                                       ),
                                     )
-                                        .then((res) {
+                                        .then((res) async {
                                       _tradeMainProvider!
                                           .getTradeMenuButtonsVisibilityStatus();
                                       _tradeMainProvider!
                                           .getActiveLadderTickers(context);
                                       refreshDataAtSimulation();
+
+                                      Map<String, dynamic> request = {
+                                        "websocket": true,
+                                      };
+
+                                      StartStopSmartApiWebsocketResponse? res =
+                                          await TradeMainRestApiService().startStopSmartApiWebsocket(request);
                                     });
                                   },
                                   child: Text("Start Trading",

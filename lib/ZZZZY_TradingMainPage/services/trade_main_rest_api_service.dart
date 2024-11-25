@@ -15,6 +15,7 @@ import '../models/activate_all_ladder_response.dart';
 import '../models/active_ladder_simulation_tickers_response.dart';
 import '../models/activity_csv_response.dart';
 import '../models/get_current_trading_status_response.dart';
+import '../models/start_stop_smart_api_websocket_response.dart';
 import '../models/start_trading_request.dart';
 import '../models/start_trading_response.dart';
 import '../models/toggle_all_ladder_activation_status_request.dart';
@@ -132,6 +133,34 @@ class TradeMainRestApiService {
       });
       if (httpStatusChecker(response)) {
         return StartTradingResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<StartStopSmartApiWebsocketResponse> startStopSmartApiWebsocket(
+      Map<String, dynamic>? requestBody) async {
+
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await _getUserID;
+      var url = Uri.parse("$baseUrl_v2$userId/smart-api/websocket");
+      // var url = Uri.parse("$tempbaseUrl_v2$userId/smcTradeCustomerToken");
+      var payload = json.encode(requestBody);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return StartStopSmartApiWebsocketResponse.fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

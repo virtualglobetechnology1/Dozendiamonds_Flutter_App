@@ -1,8 +1,12 @@
 
+import 'package:dozen_diamond/manage_brokers/smc/models/smc_otp_response.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../../global/models/http_api_exception.dart';
+import '../models/smc_login_response.dart';
+import '../models/smc_secret_key_response.dart';
+import '../services/smc_rest_api_service.dart';
 
 class SmcBrokersProvider extends ChangeNotifier {
   SmcBrokersProvider(this.navigatorKey);
@@ -14,6 +18,8 @@ class SmcBrokersProvider extends ChangeNotifier {
   TextEditingController smcApiKeyTextController = TextEditingController(text: "");
 
   TextEditingController smcOtpTextController = TextEditingController(text: "");
+
+  TextEditingController smcSecretKeyTextController = TextEditingController(text: "");
 
   String _smcClientIdFieldError = "";
 
@@ -51,7 +57,15 @@ class SmcBrokersProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _smcSecretKeyFieldError = "";
 
+
+  String get smcSecretKeyFieldError => _smcSecretKeyFieldError;
+
+  set smcSecretKeyFieldError(String value) {
+    _smcSecretKeyFieldError = value;
+    notifyListeners();
+  }
 
   Future<bool> sendSmcOtp() async {
     try {
@@ -62,18 +76,51 @@ class SmcBrokersProvider extends ChangeNotifier {
         "api_key": smcApiKeyTextController.text,
       };
 
-      // KotakNeoOtpResponse? res =
-      // await SmcRestApiService().sendSmcOtp(request);
+      SmcOtpResponse? res =
+      await SmcRestApiService().sendSmcOtp(request);
 
 
 
-      // if(res.message!.toLowerCase() == "success") {
-      //   // otpResponse = res;
-      //   Fluttertoast.showToast(msg: res.message ?? "");
-      //   return true;
-      // } else {
-      //   return false;
-      // }
+      if(res.message!.toLowerCase() == "success") {
+        // otpResponse = res;
+        Fluttertoast.showToast(msg: res.message ?? "");
+        return true;
+      } else {
+        return false;
+      }
+
+      return false;
+
+    } on HttpApiException catch (err) {
+      print(err.errorSuggestion);
+      print(err.errorTitle);
+      print(err.errorCode);
+      Fluttertoast.showToast(msg: err.errorTitle);
+      return false;
+    }
+  }
+
+  Future<bool> sendSmcSecretKey() async {
+    try {
+
+      Map<String, dynamic> request = {
+        "client_id": smcClientIdTextController.text,
+        "api_key": smcApiKeyTextController.text,
+        "otp": smcOtpTextController.text,
+      };
+
+      SmcSecretKeyResponse? res =
+      await SmcRestApiService().sendSmcSecretKey(request);
+
+
+
+      if(res.message!.toLowerCase() == "success") {
+        // otpResponse = res;
+        Fluttertoast.showToast(msg: res.message ?? "");
+        return true;
+      } else {
+        return false;
+      }
 
       return false;
 
@@ -90,21 +137,20 @@ class SmcBrokersProvider extends ChangeNotifier {
     try {
 
       Map<String, dynamic> request = {
-        // "sub_id": otpResponse.data!.subId!,
+        "secret_key": smcSecretKeyTextController.text,
+        "api_key": smcApiKeyTextController.text,
 
       };
 
-      // KotakNeoLoginResponse? res =
-      // await SmcRestApiService().doSmcLogin(request);
+      SmcLoginResponse? res =
+      await SmcRestApiService().doSmcLogin(request);
 
-
-
-      // if(res.message!.toLowerCase() == "success") {
-      //   Fluttertoast.showToast(msg: res.message ?? "");
-      //   return true;
-      // } else {
-      //   return false;
-      // }
+      if(res.message!.toLowerCase() == "access token generated successfully") {
+        Fluttertoast.showToast(msg: res.message ?? "");
+        return true;
+      } else {
+        return false;
+      }
 
       return false;
 
