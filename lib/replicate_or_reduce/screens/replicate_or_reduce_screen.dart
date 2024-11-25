@@ -384,6 +384,9 @@ class ReplicateOrReduceScreen extends StatelessWidget {
       child: const Text(
         'Replicate',
         textAlign: TextAlign.center,
+          style: TextStyle(
+              color: Colors.white
+          )
       ),
     );
   }
@@ -566,6 +569,9 @@ class ReplicateOrReduceScreen extends StatelessWidget {
       child: const Text(
         'Reduce',
         textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Colors.white
+        )
       ),
     );
   }

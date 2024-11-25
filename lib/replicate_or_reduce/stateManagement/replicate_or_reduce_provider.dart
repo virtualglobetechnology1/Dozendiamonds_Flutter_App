@@ -105,8 +105,8 @@ class ReplicateOrReduceProvider extends ChangeNotifier {
 
       Map<String, dynamic> request = {
         "trade_id": selectedTradeId,
-        "price": reduceUnitsTextEditingController.text,
-        "unit": reduceSellPriceTextEditingController.text,
+        "price": reduceSellPriceTextEditingController.text,
+        "unit": reduceUnitsTextEditingController.text,
       };
 
       ReduceResponse? res =

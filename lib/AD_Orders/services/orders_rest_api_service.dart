@@ -107,7 +107,7 @@ class OrdersRestApiService {
       final userId = await _getUserID;
       var payload = json.encode(partialOrderGenerationRequest.toJson());
       print(payload);
-      var url = Uri.parse("$baseUrl$userId/ladder/openorder/partial-order");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/openorder/partial-order");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,

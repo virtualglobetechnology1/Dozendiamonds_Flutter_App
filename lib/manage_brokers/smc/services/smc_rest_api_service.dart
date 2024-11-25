@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dozen_diamond/manage_brokers/smc/models/smc_secret_key_response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:http/http.dart' as http;
@@ -9,6 +10,8 @@ import '../../../../global/constants/api_constants.dart';
 import '../../../../global/constants/app_modules.dart';
 import '../../../../global/functions/http_api_helpers.dart';
 import '../../../../global/models/http_api_exception.dart';
+import '../models/smc_login_response.dart';
+import '../models/smc_otp_response.dart';
 
 class SmcRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -26,58 +29,91 @@ class SmcRestApiService {
     return userId;
   }
 
-  // Future<KotakNeoOtpResponse> sendSmcOtp(
-  //     Map<String, dynamic>? requestBody) async {
-  //   try {
-  //     var accessToken = await _generateToken;
-  //
-  //     final userId = await getUserID();
-  //     var url = Uri.parse("$baseUrl_v2$userId/kotak-neo/send-otp");
-  //     var payload = json.encode(requestBody);
-  //     var response = await http.post(url, body: payload, headers: {
-  //       "Content-Type": "application/json",
-  //       ApiConstant.authorizationHeaderKeyName: accessToken,
-  //     });
-  //
-  //     print("below is kotak neo login response");
-  //     print(url);
-  //     print(payload);
-  //     print(response.body);
-  //     if (httpStatusChecker(response)) {
-  //       return KotakNeoOtpResponse.fromJson(jsonDecode(response.body));
-  //     } else {
-  //       throw HttpApiException(errorCode: 404);
-  //     }
-  //   } catch (e) {
-  //     throw e;
-  //   }
-  // }
-  //
-  // Future<KotakNeoLoginResponse> doSmcLogin(
-  //     Map<String, dynamic>? requestBody) async {
-  //   try {
-  //     var accessToken = await _generateToken;
-  //
-  //     final userId = await getUserID();
-  //     var url = Uri.parse("$baseUrl_v2$userId/kotak-neo/login/otp");
-  //     var payload = json.encode(requestBody);
-  //     var response = await http.post(url, body: payload, headers: {
-  //       "Content-Type": "application/json",
-  //       ApiConstant.authorizationHeaderKeyName: accessToken,
-  //     });
-  //
-  //     print("below is kotak neo login response");
-  //     print(url);
-  //     print(payload);
-  //     print(response.body);
-  //     if (httpStatusChecker(response)) {
-  //       return KotakNeoLoginResponse.fromJson(jsonDecode(response.body));
-  //     } else {
-  //       throw HttpApiException(errorCode: 404);
-  //     }
-  //   } catch (e) {
-  //     throw e;
-  //   }
-  // }
+  Future<SmcOtpResponse> sendSmcOtp(
+      Map<String, dynamic>? requestBody) async {
+
+    // String tempbaseUrl_v2 = "https://2fw8x25q-3000.inc1.devtunnels.ms/api/v1/user/";
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await getUserID();
+      var url = Uri.parse("$baseUrl_v2$userId/smcTradeCustomerToken");
+      // var url = Uri.parse("$tempbaseUrl_v2$userId/smcTradeCustomerToken");
+      var payload = json.encode(requestBody);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return SmcOtpResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<SmcSecretKeyResponse> sendSmcSecretKey(
+      Map<String, dynamic>? requestBody) async {
+
+    // String tempbaseUrl_v2 = "https://2fw8x25q-3000.inc1.devtunnels.ms/api/v1/user/";
+
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await getUserID();
+      var url = Uri.parse("$baseUrl_v2$userId/smcTradeCustomerverfiyOTP");
+      // var url = Uri.parse("$tempbaseUrl_v2$userId/smcTradeCustomerverfiyOTP");
+      var payload = json.encode(requestBody);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return SmcSecretKeyResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<SmcLoginResponse> doSmcLogin(
+      Map<String, dynamic>? requestBody) async {
+    // String tempbaseUrl_v2 = "https://2fw8x25q-3000.inc1.devtunnels.ms/api/v1/user/";
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await getUserID();
+      var url = Uri.parse("$baseUrl_v2$userId/smcTradeCustomerAccessToken");
+      // var url = Uri.parse("$tempbaseUrl_v2$userId/smcTradeCustomerAccessToken");
+      var payload = json.encode(requestBody);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return SmcLoginResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
 
 }
