@@ -380,6 +380,161 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
     );
   }
 
+  Widget buildSmcSecretKeyPopup(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: Container(
+        padding: const EdgeInsets.only(bottom: 5),
+        width: screenWidth,
+        decoration: BoxDecoration(
+          color: Color(
+              0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: Colors.white54,
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: Icon(
+                        Icons.clear,
+                        color: Colors.white
+                    ),
+                  ),
+                ),
+
+                Container(
+                  margin: const EdgeInsets.symmetric(
+                    vertical: 20,
+                    horizontal: 10,
+                  ),
+                  child: const Text(
+                    "Enter Secret Key",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+
+                SizedBox(
+                    width: 10
+                ),
+
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 30.0, right: 30),
+              child: Column(
+                  mainAxisSize: MainAxisSize.min, children: [
+
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    MyTextField(
+                      controller: smcBrokersProvider.smcSecretKeyTextController,
+                      borderRadius: 5,
+
+                      currencyFormat: false,
+                      isFilled: true,
+                      elevation: 0,
+                      isLabelEnabled: false,
+                      borderWidth: 1,
+                      fillColor: Colors.transparent,
+                      contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+
+                      onChanged: (value) {
+
+                      },
+                      borderColor: Colors.white,
+                      labelText: "Enter Secret key",
+                      hintText: "Enter Secret key",
+                      counterText: "",
+
+                      overrideHintText: true,
+
+                      focusedBorderColor: Colors.white,
+                      isPasswordField: false,
+
+                      isEnabled: true,
+                      // showLeadingWidget: true,
+
+                      validator: (value) {
+
+                      },
+                    ),
+
+                    (smcBrokersProvider.smcSecretKeyFieldError == "")
+                        ? Container()
+                        : Text(smcBrokersProvider.smcSecretKeyFieldError,
+                        style: TextStyle(color: Colors.red))
+                  ],
+                ),
+
+                SizedBox(
+                  height: 15,
+                ),
+
+                ElevatedButton(
+                  style: OutlinedButton.styleFrom(
+                    padding: EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                    side: const BorderSide(
+                      color: Color(0xFF0099CC),
+                    ),
+                  ),
+                  onPressed: () async {
+
+                    if(smcBrokersProvider.smcSecretKeyTextController.text == "") {
+                      smcBrokersProvider.smcSecretKeyFieldError = "Please enter Secret key";
+                    }
+
+                    if(smcBrokersProvider.smcSecretKeyTextController.text != "") {
+                      final value = await smcBrokersProvider.doSmcLogin();
+                      if(value) {
+                        navigationProvider.selectedIndex = 12;
+                        Navigator.of(context).pushAndRemoveUntil(
+                          MaterialPageRoute(
+                            builder: (context) => CommonScreen(),
+                          ),
+                              (Route<dynamic> route) => false,
+                        );
+                      }
+                    }
+
+
+                  },
+                  child: const Text(
+                    'Submit Detail',
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+
+                SizedBox(
+                  height: 10,
+                )
+              ]),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget buildSmcOtpPopup(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
     return Dialog(
@@ -421,7 +576,7 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                     horizontal: 10,
                   ),
                   child: const Text(
-                    "Enter OTP",
+                    "Enter TOTP",
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -445,7 +600,7 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly
                   ],
-                  length: 4,
+                  length: 6,
                   obscureText: false,
                   animationType: AnimationType.fade,
                   pinTheme: PinTheme(
@@ -497,19 +652,22 @@ class _EnterSmcDetailsScreenState extends State<EnterSmcDetailsScreen> {
                   onPressed: () async {
 
                     if(smcBrokersProvider.smcOtpTextController.text == "") {
-                      smcBrokersProvider.smcOtpFieldError = "Please enter Otp";
+                      smcBrokersProvider.smcOtpFieldError = "Please enter TOTP";
                     }
 
                     if(smcBrokersProvider.smcOtpTextController.text != "") {
-                      final value = await smcBrokersProvider.doSmcLogin();
+                      final value = await smcBrokersProvider.sendSmcSecretKey();
                       if(value) {
-                        navigationProvider.selectedIndex = 12;
-                        Navigator.of(context).pushAndRemoveUntil(
-                          MaterialPageRoute(
-                            builder: (context) => CommonScreen(),
-                          ),
-                              (Route<dynamic> route) => false,
+
+                        Navigator.of(context).pop();
+
+                        showDialog(
+                          context: context,
+                          barrierDismissible: false,
+                          builder: (context) => buildSmcSecretKeyPopup(context),
                         );
+                      } else {
+
                       }
                     }
 

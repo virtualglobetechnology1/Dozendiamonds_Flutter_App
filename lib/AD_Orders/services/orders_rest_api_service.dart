@@ -100,14 +100,16 @@ class OrdersRestApiService {
   }
 
   Future<PartialOrderGenerationResponse> partialOrderGeneration(
-      PartialOrderGenerationRequest partialOrderGenerationRequest) async {
+      Map<String, dynamic>? requestBody) async {
     try {
       var accessToken = await _generateToken;
 
       final userId = await _getUserID;
-      var payload = json.encode(partialOrderGenerationRequest.toJson());
+      // var payload = json.encode(partialOrderGenerationRequest.toJson());
+      var payload = json.encode(requestBody);
       print(payload);
-      var url = Uri.parse("$baseUrl_v2$userId/ladder/openorder/partial-order");
+      // var url = Uri.parse("$baseUrl_v2$userId/ladder/openorder/partial-order");
+      var url = Uri.parse("$baseUrl_v2$userId/order/partial-order");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
