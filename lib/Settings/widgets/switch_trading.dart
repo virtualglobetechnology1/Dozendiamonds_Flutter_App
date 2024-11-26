@@ -78,8 +78,8 @@ Widget switchTarding() {
                         ),
                         Switch(
                           value: value.tradingOptions ==
-                                  TradingOptions
-                                      .simulationTradingWithSimulatedPrices
+                              TradingOptions
+                                  .simulationTradingWithSimulatedPrices
                               ? true
                               : false,
                           onChanged: (value1) => {
@@ -122,7 +122,7 @@ Widget switchTarding() {
                         ),
                         Switch(
                           value: value.tradingOptions ==
-                                  TradingOptions.simulationTradingWithRealValues
+                              TradingOptions.simulationTradingWithRealValues
                               ? true
                               : false,
                           onChanged: (value1) => {
@@ -161,9 +161,9 @@ Widget switchTarding() {
                         ),
                         Switch(
                           value:
-                              value.tradingOptions == TradingOptions.paperCash
-                                  ? true
-                                  : false,
+                          value.tradingOptions == TradingOptions.paperCash
+                              ? true
+                              : false,
                           onChanged: (value1) => {
                             Fluttertoast.showToast(
                                 msg: "Real Market trading is currently locked")

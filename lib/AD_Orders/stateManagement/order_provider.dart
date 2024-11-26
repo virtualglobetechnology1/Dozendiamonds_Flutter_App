@@ -3,6 +3,7 @@ import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
 
+import '../../global/widgets/info_alert_dialog.dart';
 import '../models/get_all_open_order_list_response.dart';
 import '../services/orders_rest_api_service.dart';
 
@@ -57,37 +58,37 @@ class OrderProvider extends ChangeNotifier {
   }
 
   Future<void> calculatePartialBuySell(
-      String type, int i, CurrencyConstants currencyConstantsProvider, double stepSize) async {
+      String type, int i, CurrencyConstants currencyConstantsProvider, double stepSize, BuildContext context) async {
     double currentPrice = _orders!.data?[i].currentPrice ?? 0.0;
 
     if (type == "Sell") {
-      await _calculateSell(i, currentPrice, stepSize);
+      await _calculateSell(i, currentPrice, stepSize, context);
     } else {
-      await _calculateBuy(i, currentPrice, stepSize);
+      await _calculateBuy(i, currentPrice, stepSize, context);
     }
 
     await fetchOrders(currencyConstantsProvider);
     notifyListeners();
   }
 
-  Future<void> _calculateSell(int i, double currentPrice, double stepSize) async {
+  Future<void> _calculateSell(int i, double currentPrice, double stepSize, BuildContext context) async {
     int sellQty = _orders!.data?[i].orderUnits ?? 0;
     double sellStepSize = stepSize; //_parseToDouble(_orders!.data?[i].opoSellStepSize);
     double sellEntryPrice = _orders!.data?[i].orderOpenPrice ?? 0.0;
     double lastTradeExecutedPrice = sellEntryPrice - sellStepSize;
     if (currentPrice > lastTradeExecutedPrice) {}
     await _calculateSplitOrder(i, sellEntryPrice, sellQty.abs(), sellStepSize,
-        currentPrice, lastTradeExecutedPrice);
+        currentPrice, lastTradeExecutedPrice, context);
   }
 
-  Future<void> _calculateBuy(int i, double currentPrice, double stepSize) async {
+  Future<void> _calculateBuy(int i, double currentPrice, double stepSize, BuildContext context) async {
     int buyQty = _orders!.data?[i].orderUnits ?? 0;
     double buyStepSize = stepSize; //_parseToDouble(_orders!.data?[i].opoBuyStepSize);
     double buyEntryPrice = _orders!.data?[i].orderOpenPrice ?? 0.0;
     double lastTradeExecutedPrice = buyEntryPrice + buyStepSize;
     if (currentPrice < lastTradeExecutedPrice) {}
     await _calculateSplitOrder(i, buyEntryPrice, buyQty, buyStepSize,
-        currentPrice, lastTradeExecutedPrice);
+        currentPrice, lastTradeExecutedPrice, context);
   }
 
   Future<void> _calculateSplitOrder(
@@ -96,7 +97,8 @@ class OrderProvider extends ChangeNotifier {
       int qty,
       double stepSize,
       double currentPrice,
-      double lastTradeExecutedPrice) async {
+      double lastTradeExecutedPrice,
+      BuildContext context) async {
     bool forSellOrder = (currentPrice > lastTradeExecutedPrice);
     String orderType = forSellOrder ? "Sell" : "Buy"; //"intervention-sell" : "intervention-buy";
     double difference = forSellOrder
@@ -110,24 +112,34 @@ class OrderProvider extends ChangeNotifier {
     int splitOrderUnits1 = ((difference / stepSize) * qty).floor();
     int splitOrderUnits2 = qty - splitOrderUnits1;
 
-    Map<String, dynamic> request = {
-      "order_": orderId,
-      "order_type": orderType.toUpperCase(),
-      "lad_id": _orders!.data![i].orderLadderId,
-      "partial_order": [
-        {
-          "units": splitOrderUnits1,
-          "price": currentPrice
-        },
-        {
-          "units": splitOrderUnits2
-        }
-      ]
-    };
-    await OrdersRestApiService()
-        .partialOrderGeneration(request);
-    // await OrdersRestApiService()
-    //     .partialOrderGeneration(_partialOrderGenerationRequest!);
+    if(splitOrderUnits1 < 1 || splitOrderUnits2 < 1) {
+      InfoAlertDialog().showInfoAlertDialog(
+        context,
+        "Warning",
+        "0 Units are coming for $orderType",
+      );
+    } else {
+
+      Map<String, dynamic> request = {
+        "order_": orderId,
+        "order_type": orderType.toUpperCase(),
+        "lad_id": _orders!.data![i].orderLadderId,
+        "partial_order": [
+          {
+            "units": splitOrderUnits1,
+            "price": currentPrice
+          },
+          {
+            "units": splitOrderUnits2
+          }
+        ]
+      };
+      await OrdersRestApiService()
+          .partialOrderGeneration(request);
+
+    }
+
+
     print(
         "here is your split order units 1 $splitOrderUnits1 and split order units 2 $splitOrderUnits2 ");
   }

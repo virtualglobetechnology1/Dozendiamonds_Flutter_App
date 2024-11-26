@@ -464,7 +464,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                   await orderState.calculatePartialBuySell(
                                       "Buy",
                                       i - 1,
-                                      _currencyConstantsProvider!, stepSize);
+                                      _currencyConstantsProvider!, stepSize, context);
                                 } else {
                                   InfoAlertDialog().showInfoAlertDialog(
                                     context,
@@ -488,7 +488,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                   await orderState.calculatePartialBuySell(
                                       "Sell",
                                       i - 1,
-                                      _currencyConstantsProvider!, stepSize);
+                                      _currencyConstantsProvider!, stepSize, context);
                                 } else {
                                   InfoAlertDialog().showInfoAlertDialog(
                                     context,
