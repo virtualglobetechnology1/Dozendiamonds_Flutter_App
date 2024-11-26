@@ -448,42 +448,6 @@ class _OrdersTabState extends State<OrdersTab> {
 
                               }
 
-
-                              // if (orderData.orderType == 'BUY') {
-                              //   entryPrice = orderData.orderOpenPrice ?? 0.0;
-                              //   // stepSize = double.tryParse(
-                              //   //         orderData.stepSize ?? '') ??
-                              //   //     0.0;
-                              //   if (currentPrice < (entryPrice + stepSize) &&
-                              //       currentPrice != entryPrice) {
-                              //     await orderState.calculatePartialBuySell(
-                              //         "Buy", i - 1, _currencyConstantsProvider!);
-                              //   } else {
-                              //     InfoAlertDialog().showInfoAlertDialog(
-                              //       context,
-                              //       "Warning",
-                              //       "Partial Sell at this price is not possible as the current price is higher than the last trade executed price.",
-                              //     );
-                              //   }
-                              // } else {
-                              //   entryPrice = orderData.orderOpenPrice ??
-                              //       0.0;
-                              //   // stepSize = double.tryParse(
-                              //   //         orderData.order ?? '') ??
-                              //   //     0.0;
-                              //   if (currentPrice > (entryPrice - stepSize) &&
-                              //       currentPrice != entryPrice) {
-                              //     await orderState.calculatePartialBuySell(
-                              //         "Sell", i - 1, _currencyConstantsProvider!);
-                              //   } else {
-                              //     InfoAlertDialog().showInfoAlertDialog(
-                              //       context,
-                              //       "Warning",
-                              //       "Partial Sell at this price is not possible as the current price is lower than the last trade executed price.",
-                              //     );
-                              //   }
-                              // }
-
                               if (orderData.orderType == 'BUY') {
                                 entryPrice = orderData.orderOpenPrice ??
                                     0.0;

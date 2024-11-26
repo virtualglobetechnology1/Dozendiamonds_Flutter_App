@@ -76,7 +76,7 @@ class OrderProvider extends ChangeNotifier {
     double sellEntryPrice = _orders!.data?[i].orderOpenPrice ?? 0.0;
     double lastTradeExecutedPrice = sellEntryPrice - sellStepSize;
     if (currentPrice > lastTradeExecutedPrice) {}
-    await _calculateSplitOrder(i, sellEntryPrice, sellQty, sellStepSize,
+    await _calculateSplitOrder(i, sellEntryPrice, sellQty.abs(), sellStepSize,
         currentPrice, lastTradeExecutedPrice);
   }
 
@@ -98,7 +98,7 @@ class OrderProvider extends ChangeNotifier {
       double currentPrice,
       double lastTradeExecutedPrice) async {
     bool forSellOrder = (currentPrice > lastTradeExecutedPrice);
-    String orderType = forSellOrder ? "intervention-sell" : "intervention-buy";
+    String orderType = forSellOrder ? "Sell" : "Buy"; //"intervention-sell" : "intervention-buy";
     double difference = forSellOrder
         ? currentPrice - lastTradeExecutedPrice
         : lastTradeExecutedPrice - currentPrice;
@@ -110,53 +110,24 @@ class OrderProvider extends ChangeNotifier {
     int splitOrderUnits1 = ((difference / stepSize) * qty).floor();
     int splitOrderUnits2 = qty - splitOrderUnits1;
 
-    List<String> afterOrderCashGain = [
-      (splitOrderUnits1 * currentPrice).toStringAsFixed(2),
-      (splitOrderUnits2 * entryPrice).toStringAsFixed(2)
-    ];
-
-    List<String> orderRemainingCash = [''];
-
-    // List<String> orderRemainingCash = forSellOrder
-    //     ? [
-    //         (double.tryParse(_orders!.data![i].opoSellRemainingCash ?? '0') ??
-    //                 0.0 + (double.tryParse(afterOrderCashGain[0]) ?? 0.0))
-    //             .toStringAsFixed(2),
-    //         (double.tryParse(_orders!.data![i].opoSellRemainingCash ?? '0') ??
-    //                 0.0 + (double.tryParse(afterOrderCashGain[1]) ?? 0.0))
-    //             .toStringAsFixed(2),
-    //       ]
-    //     : [
-    //         (double.tryParse(_orders!.data![i].opoBuyRemainingCash ?? '0') ??
-    //                 0.0 + (double.tryParse(afterOrderCashGain[0]) ?? 0.0))
-    //             .toStringAsFixed(2),
-    //         (double.tryParse(_orders!.data![i].opoBuyRemainingCash ?? '0') ??
-    //                 0.0 + (double.tryParse(afterOrderCashGain[1]) ?? 0.0))
-    //             .toStringAsFixed(2),
-    //       ];
-    _partialOrderGenerationRequest = PartialOrderGenerationRequest(
-        orderId: orderId,
-        ladId: _orders!.data![i].orderLadderId,
-        // securityCode: int.tryParse(_orders!.data![i].securityCode ?? ''),
-        orderType: orderType,
-        orderStockName: forSellOrder
-            ? _orders!.data![i].orderStockName
-            : _orders!.data![i].orderStockName,
-        orderLadderName: forSellOrder
-            ? _orders!.data![i].orderLadName
-            : _orders!.data![i].orderLadName,
-        orderDefQty: forSellOrder
-            ? _orders!.data![i].orderUnits
-            : _orders!.data![i].orderUnits,
-        orderStepSize: forSellOrder
-            ? stepSize.toString() // _orders!.data![i].opoSellStepSize
-            : stepSize.toString(), // _orders!.data![i].opoBuyStepSize,
-        orderUnits: [splitOrderUnits1.toString(), splitOrderUnits2.toString()],
-        orderEntry: [currentPrice.toString(), entryPrice.toString()],
-        orderRemainingCash: orderRemainingCash,
-        afterOrderCashGain: afterOrderCashGain);
+    Map<String, dynamic> request = {
+      "order_": orderId,
+      "order_type": orderType.toUpperCase(),
+      "lad_id": _orders!.data![i].orderLadderId,
+      "partial_order": [
+        {
+          "units": splitOrderUnits1,
+          "price": currentPrice
+        },
+        {
+          "units": splitOrderUnits2
+        }
+      ]
+    };
     await OrdersRestApiService()
-        .partialOrderGeneration(_partialOrderGenerationRequest!);
+        .partialOrderGeneration(request);
+    // await OrdersRestApiService()
+    //     .partialOrderGeneration(_partialOrderGenerationRequest!);
     print(
         "here is your split order units 1 $splitOrderUnits1 and split order units 2 $splitOrderUnits2 ");
   }
