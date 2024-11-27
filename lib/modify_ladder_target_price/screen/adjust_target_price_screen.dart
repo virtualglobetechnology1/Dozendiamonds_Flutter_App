@@ -235,7 +235,7 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
                 value: modifyLadderTargetPriceProvider.targetPriceCheckBox,
                 activeColor: Colors.blue,
                 onChanged: (bool? newValue) {
-                  modifyLadderTargetPriceProvider.changeTargetPrice();
+                  modifyLadderTargetPriceProvider.modifyTargetPrice();
                 },
               ),
             ),
@@ -311,7 +311,12 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
               color: Color(0xFF0099CC),
             ),
           ),
-          onPressed: () async {},
+          onPressed: () async {
+            if (false) {
+            } else {
+              modifyLadderTargetPriceProvider.modifyTargetPriceBusinessLogic();
+            }
+          },
           child: const Text('Accept Changes',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white)),

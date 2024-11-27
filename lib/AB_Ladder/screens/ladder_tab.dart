@@ -663,7 +663,8 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   onTap: () async {
                     Navigator.pop(context);
-
+                    modifyLadderTargetPriceProvider.ladId =
+                        ladderData.ladId ?? 0;
                     modifyLadderTargetPriceProvider.currentPrice =
                         stockLadder.currentPrice;
                     modifyLadderTargetPriceProvider.cashAllocated =
@@ -708,6 +709,8 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   onTap: () async {
                     Navigator.pop(context);
+                    modifyLadderTargetPriceProvider.ladId =
+                        ladderData.ladId ?? 0;
                     modifyLadderTargetPriceProvider.currentPrice =
                         stockLadder.currentPrice;
                     modifyLadderTargetPriceProvider.cashAllocated =
@@ -752,6 +755,8 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   onTap: () async {
                     Navigator.pop(context);
+                    modifyLadderTargetPriceProvider.ladId =
+                        ladderData.ladId ?? 0;
                     modifyLadderTargetPriceProvider.currentPrice =
                         stockLadder.currentPrice;
                     modifyLadderTargetPriceProvider.cashAllocated =

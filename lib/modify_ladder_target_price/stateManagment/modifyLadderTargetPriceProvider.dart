@@ -1,6 +1,17 @@
+import 'package:dozen_diamond/modify_ladder_target_price/model/modifyOrderSizeRequest.dart';
+import 'package:dozen_diamond/modify_ladder_target_price/model/modifyStepSizeRequest.dart';
+import 'package:dozen_diamond/modify_ladder_target_price/model/modifyTargetPriceRequest.dart';
+import 'package:dozen_diamond/modify_ladder_target_price/service/modifyLadderTargetPriceService.dart';
 import 'package:flutter/material.dart';
 
 class ModifyLadderTargetPriceProvider extends ChangeNotifier {
+  int _ladId = 0;
+  int get ladId => _ladId;
+  set ladId(int ladIdBunch) {
+    _ladId = ladIdBunch;
+    notifyListeners();
+  }
+
   bool _targetPriceCheckbox = false;
   bool get targetPriceCheckBox => _targetPriceCheckbox;
   set targetPriceCheckBox(bool targetPriceCheckBoxBunch) {
@@ -182,7 +193,7 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
 
   TextEditingController modifiedOrderSizeController = TextEditingController();
 
-  int changeTargetPrice() {
+  int modifyTargetPrice() {
     if (targetPriceCheckBox) {
       targetPriceCheckBox = false;
       stocksToBuy = 0;
@@ -264,5 +275,49 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     print("modifiedOrder $newCashNeeded");
     orderSizeCheckBox = true;
     return 0;
+  }
+
+  void modifyTargetPriceBusinessLogic() async {
+    ModifyTargetPriceRequest _modifyTargetPriceRequest =
+        ModifyTargetPriceRequest(
+      ladCashNeeded: newCashNeeded,
+      ladDefaultBuySellQuantity: newOrderSize,
+      ladId: ladId,
+      ladNumOfStepsAbove: newNumberOfStepsAbove,
+      ladNumOfStepsBelow: newNumberOfStepsBelow,
+      ladStepSize: newStepSize,
+      ladTargetPrice: modifiedTargetPrice,
+      stockToBeBought:
+          modifiedTargetPrice > targetPrice ? stocksToBuy : stocksToSell,
+    );
+    await ModifyLadderTargetPriceService()
+        .changeTargetPrice(_modifyTargetPriceRequest);
+  }
+
+  void modifyOrderSizeBusinessLogic() async {
+    ModifyOrderSizeRequest _modifyOrderSizeRequest = ModifyOrderSizeRequest(
+      ladCashNeeded: newCashNeeded,
+      ladDefaultBuySellQuantity: modifiedOrderSize,
+      ladId: ladId,
+      ladNumOfStepsAbove: newNumberOfStepsAbove,
+      ladNumOfStepsBelow: newNumberOfStepsBelow,
+      ladStepSize: newStepSize,
+    );
+    var returnVar = await ModifyLadderTargetPriceService()
+        .changeOrderSize(_modifyOrderSizeRequest);
+    print("here is the returned variable $returnVar");
+  }
+
+  void modifyStepSizeBusinessLogic() async {
+    ModifyStepSizeRequest _modifyStepSizeRequest = ModifyStepSizeRequest(
+      ladCashNeeded: newCashNeeded,
+      ladDefaultBuySellQuantity: newOrderSize,
+      ladId: ladId,
+      ladNumOfStepsAbove: newNumberOfStepsAbove,
+      ladNumOfStepsBelow: newNumberOfStepsBelow,
+      ladStepSize: calculatedStepSize,
+    );
+    await ModifyLadderTargetPriceService()
+        .changeStepSize(_modifyStepSizeRequest);
   }
 }

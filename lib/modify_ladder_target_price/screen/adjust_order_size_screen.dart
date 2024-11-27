@@ -139,7 +139,7 @@ class AdjustOrderSizeScreen extends StatelessWidget {
           flex: 1,
           child: Center(
             child: Text(
-              "Step Size",
+              "Order Size",
             ),
           ),
         ),
@@ -313,7 +313,13 @@ class AdjustOrderSizeScreen extends StatelessWidget {
               color: Color(0xFF0099CC),
             ),
           ),
-          onPressed: () async {},
+          onPressed: () async {
+            if(false){
+
+            }else{
+              modifyLadderTargetPriceProvider.modifyOrderSizeBusinessLogic();
+            }
+          },
           child: const Text('Accept Changes',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white)),

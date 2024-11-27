@@ -1,38 +1,99 @@
-// import 'dart:convert';
+import 'dart:convert';
 
-// import 'package:dozen_diamond/authentication/services/authentication_rest_api_service.dart';
-// import 'package:dozen_diamond/create_ladder_detailed/constants/http_api_constant.dart';
-// import 'package:dozen_diamond/global/constants/api_constants.dart';
-// import 'package:dozen_diamond/global/constants/app_modules.dart';
-// import 'package:shared_preferences/shared_preferences.dart';
-// import 'package:http/http.dart' as http;
+import 'package:dozen_diamond/authentication/services/authentication_rest_api_service.dart';
+import 'package:dozen_diamond/create_ladder_detailed/constants/http_api_constant.dart';
+import 'package:dozen_diamond/global/constants/api_constants.dart';
+import 'package:dozen_diamond/global/constants/app_modules.dart';
+import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
+import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/modify_ladder_target_price/model/modifyOrderSizeRequest.dart';
+import 'package:dozen_diamond/modify_ladder_target_price/model/modifyOrderSizeResponse.dart';
+import 'package:dozen_diamond/modify_ladder_target_price/model/modifyStepSizeRequest.dart';
+import 'package:dozen_diamond/modify_ladder_target_price/model/modifyStepSizeResponse.dart';
+import 'package:dozen_diamond/modify_ladder_target_price/model/modifyTargetPriceRequest.dart';
+import 'package:dozen_diamond/modify_ladder_target_price/model/modifyTargetPriceResponse.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
 
-// class ModifyLadderTargetPriceService {
-//   AuthenticationRestApiService authentication = AuthenticationRestApiService();
-//   AppModule appModule = AppModule();
-//   static const baseUrl_v2 = ApiConstant.baseUrl_v2;
-//   static const baseUrl = ApiConstant.baseUrl;
-//   static const baseUrl1 = ApiConstant.baseUrl1;
-//   static const baseUrl2 = ApiConstant.baseUrl2;
+class ModifyLadderTargetPriceService {
+  AuthenticationRestApiService authentication = AuthenticationRestApiService();
+  AppModule appModule = AppModule();
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
+  static const baseUrl = ApiConstant.baseUrl;
+  static const baseUrl1 = ApiConstant.baseUrl1;
+  static const baseUrl2 = ApiConstant.baseUrl2;
 
-//   Future<String> get _generateToken => authentication.generateToken();
-//   Future<int> getUserID() async {
-//     final pref = await SharedPreferences.getInstance();
-//     final userId = pref.getInt("reg_id") ?? 0;
-//     return userId;
-//   }
+  Future<String> get _generateToken => authentication.generateToken();
+  Future<int> getUserID() async {
+    final pref = await SharedPreferences.getInstance();
+    final userId = pref.getInt("reg_id") ?? 0;
+    return userId;
+  }
 
-//   Future<ModifyLadderTargetPriceResponse> changeTargetPrice(
-//       ModifyLadderPriceRequest modifyLadderPriceRequest) async {
-//     try {
-//       var accessToken = await _generateToken;
-//       var userId = await getUserID();
-//       var url = Uri.parse("$baseUrl_v2$userId/modify_target_price");
-//       var payload = jsonEncode(modifyLadderPriceRequest);
-//       var response = await http.post(url, body: payload, headers: {
-//         "Content-Type": "application/json",
-//         HttpApiConstant.authorizationHeaderKeyName: accessToken,
-//       });
-//     } catch (e) {}
-//   }
-// }
+  Future<ModifyTargetPriceResponse> changeTargetPrice(
+      ModifyTargetPriceRequest modifyLadderPriceRequest) async {
+    try {
+      var accessToken = await _generateToken;
+      var userId = await getUserID();
+      var url =
+          Uri.parse("$baseUrl_v2$userId/ladder/update/ladder-target-price");
+      var payload = jsonEncode(modifyLadderPriceRequest);
+      var response = await http.patch(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        HttpApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return ModifyTargetPriceResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      print("error in the changeTargetPrice in service $e");
+      throw e;
+    }
+  }
+
+  Future<ModifyOrderSizeResponse> changeOrderSize(
+      ModifyOrderSizeRequest modifyLadderPriceRequest) async {
+    try {
+      var accessToken = await _generateToken;
+      var userId = await getUserID();
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/update/ladder-orderSize");
+      var payload = jsonEncode(modifyLadderPriceRequest);
+      var response = await http.patch(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        HttpApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return ModifyOrderSizeResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      print("error in the changeTargetPrice in service $e");
+      throw e;
+    }
+  }
+
+  Future<ModifyStepSizeResponse> changeStepSize(
+      ModifyStepSizeRequest modifyLadderPriceRequest) async {
+    try {
+      var accessToken = await _generateToken;
+      var userId = await getUserID();
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/update/ladder-stepSize");
+      var payload = jsonEncode(modifyLadderPriceRequest);
+      var response = await http.patch(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        HttpApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      if (httpStatusChecker(response)) {
+        return ModifyStepSizeResponse().fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      print("error in the changeTargetPrice in service $e");
+      throw e;
+    }
+  }
+}

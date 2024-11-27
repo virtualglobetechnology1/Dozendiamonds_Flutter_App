@@ -67,7 +67,7 @@ import '../../create_ladder_easy/create_ladder_easy_main.dart';
 import '../../manage_brokers/screens/broker_setup_successfull.dart';
 import '../../modify_ladder_target_price/screen/adjust_order_size_screen.dart';
 import '../../modify_ladder_target_price/screen/adjust_step_size_screen.dart';
-import '../../modify_ladder_target_price/screen/modifyTargetPriceScreen.dart';
+import '../../modify_ladder_target_price/screen/adjust_target_price_screen.dart';
 import '../../replicate_or_reduce/screens/replicate_or_reduce_screen.dart';
 import './bottom_nav_bar.dart';
 import './nav_drawer.dart';

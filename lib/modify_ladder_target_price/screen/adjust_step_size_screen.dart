@@ -313,7 +313,12 @@ class AdjustStepSizeScreen extends StatelessWidget {
               color: Color(0xFF0099CC),
             ),
           ),
-          onPressed: () async {},
+          onPressed: () async {
+            if (false) {
+            } else {
+              modifyLadderTargetPriceProvider.modifyStepSizeBusinessLogic();
+            }
+          },
           child: const Text('Accept Changes',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white)),
