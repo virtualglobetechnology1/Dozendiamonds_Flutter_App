@@ -86,45 +86,62 @@ class BrokerList extends StatelessWidget {
       padding: const EdgeInsets.only(left: 8, right: 8.0, bottom: 0),
       child: CustomContainer(
         onTap: () {
-          if (broker['broker_name'] == "Upstox") {
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (context) => UpstoxEnterClientIdAndSecretKey(),
-              ),
-            );
-          } else if (broker['broker_name'] == "IIFL") {
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (context) => IiflEnterClientIdAndSecretKey(),
-              ),
-            );
-          } else if (broker['broker_name'] == "ICICI Securities") {
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (context) => EnterIciciSecurityDetailsScreen(),
-              ),
-            );
-          } else if (broker['broker_name'] == "Kotak Neo") {
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (context) => EnterKotakNeoDetailsScreen(),
-              ),
-            );
-          } else if (broker['broker_name'] == "SMC") {
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (context) => EnterSmcDetailsScreen(),
-              ),
-            );
-          } else if (broker['broker_name'] == "5Paisa") {
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (context) => EnterPaachPaisaDetailsScreen(),
-              ),
-            );
+          if(broker['is_login'] == true) {
+
+            Fluttertoast.showToast(msg: 'Logout successfully');
+
           } else {
-            Fluttertoast.showToast(msg: 'This broker will unlock soon!');
+
+            bool isAnyBrokerLoggedIn = manageBrokersProvider.brokerList.any((broker) => broker['is_login'] == true);
+
+            if (isAnyBrokerLoggedIn) {
+              Fluttertoast.showToast(msg: 'Logout from other broker');
+            } else {
+
+              if (broker['broker_name'] == "Upstox") {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => UpstoxEnterClientIdAndSecretKey(),
+                  ),
+                );
+              } else if (broker['broker_name'] == "IIFL") {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => IiflEnterClientIdAndSecretKey(),
+                  ),
+                );
+              } else if (broker['broker_name'] == "ICICI Securities") {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => EnterIciciSecurityDetailsScreen(),
+                  ),
+                );
+              } else if (broker['broker_name'] == "Kotak Neo") {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => EnterKotakNeoDetailsScreen(),
+                  ),
+                );
+              } else if (broker['broker_name'] == "SMC") {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => EnterSmcDetailsScreen(),
+                  ),
+                );
+              } else if (broker['broker_name'] == "5Paisa") {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => EnterPaachPaisaDetailsScreen(),
+                  ),
+                );
+              } else {
+                Fluttertoast.showToast(msg: 'This broker will unlock soon!');
+              }
+
+            }
+
           }
+
         },
         backgroundColor: Colors.transparent, //Colors.blue[900],
         borderColor: Colors.transparent, //Colors.white,
@@ -167,7 +184,14 @@ class BrokerList extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Icon(
+                  (broker['is_login'])?GestureDetector(
+                    onTap: () {
+                      Fluttertoast.showToast(msg: 'Logout successfully');
+                    },
+                    child: Text(
+                      "Logout"
+                    ),
+                  ):Icon(
                     // Icons.check,
                     Icons.arrow_forward_ios,
                     color: Colors.blue,
