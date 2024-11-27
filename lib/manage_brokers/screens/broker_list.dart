@@ -86,17 +86,17 @@ class BrokerList extends StatelessWidget {
       padding: const EdgeInsets.only(left: 8, right: 8.0, bottom: 0),
       child: CustomContainer(
         onTap: () {
-          if(broker['is_login'] == true) {
+          // if(broker['is_login'] == true) {
+          //
+          //   Fluttertoast.showToast(msg: 'Logout successfully');
+          //
+          // } else {
 
-            Fluttertoast.showToast(msg: 'Logout successfully');
-
-          } else {
-
-            bool isAnyBrokerLoggedIn = manageBrokersProvider.brokerList.any((broker) => broker['is_login'] == true);
-
-            if (isAnyBrokerLoggedIn) {
-              Fluttertoast.showToast(msg: 'Logout from other broker');
-            } else {
+            // bool isAnyBrokerLoggedIn = manageBrokersProvider.brokerList.any((broker) => broker['is_login'] == true);
+            //
+            // if (isAnyBrokerLoggedIn) {
+            //   Fluttertoast.showToast(msg: 'Logout from other broker');
+            // } else {
 
               if (broker['broker_name'] == "Upstox") {
                 Navigator.of(context).push(
@@ -138,9 +138,9 @@ class BrokerList extends StatelessWidget {
                 Fluttertoast.showToast(msg: 'This broker will unlock soon!');
               }
 
-            }
+            // }
 
-          }
+          // }
 
         },
         backgroundColor: Colors.transparent, //Colors.blue[900],
