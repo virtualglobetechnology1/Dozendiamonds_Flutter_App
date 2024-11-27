@@ -466,7 +466,7 @@ class _LadderTabState extends State<LadderTab> {
                         ladderData.ladInitialBuyExecuted == 1 ? true : false;
                     ladderAddOrWithdrawCashProvider.initialBuyQuantity =
                         ladderData.ladInitialBuyQuantity;
-                    ladderAddOrWithdrawCashProvider.resetValues(context);
+                    await ladderAddOrWithdrawCashProvider.resetValues(context);
 
                     ladderAddOrWithdrawCashProvider.availableCashInAccount =
                         double.parse(fundsProvider.accountCashDetails?.data
@@ -521,7 +521,7 @@ class _LadderTabState extends State<LadderTab> {
                   onTap: () async {
                     Navigator.pop(context);
 
-                    ladderAddOrWithdrawCashProvider.resetValues(context);
+                    await ladderAddOrWithdrawCashProvider.resetValues(context);
                     ladderAddOrWithdrawCashProvider.ladId =
                         ladderData.ladId ?? 0;
                     ladderAddOrWithdrawCashProvider.availableCashInAccount =
@@ -803,7 +803,7 @@ class _LadderTabState extends State<LadderTab> {
                     }
                   } else {}
 
-                  // showDialog(
+                  // showDialog(  
                   //   context: context,
                   //   builder: (context) {
                   //     return deleteLadderAlertDialog(

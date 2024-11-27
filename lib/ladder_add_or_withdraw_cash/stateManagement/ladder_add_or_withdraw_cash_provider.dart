@@ -165,7 +165,7 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void resetValues(BuildContext context) {
+  Future<void> resetValues(BuildContext context) async {
     availableCashInAccount = 1000000;
     target = 0.0;
     cashAlreadyAllocated = 0.0;
