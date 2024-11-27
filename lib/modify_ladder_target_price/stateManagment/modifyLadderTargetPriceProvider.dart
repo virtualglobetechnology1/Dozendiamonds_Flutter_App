@@ -277,7 +277,7 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
     return 0;
   }
 
-  void modifyTargetPriceBusinessLogic() async {
+  void modifyTargetPriceBusinessLogic(BuildContext context) async {
     ModifyTargetPriceRequest _modifyTargetPriceRequest =
         ModifyTargetPriceRequest(
       ladCashNeeded: newCashNeeded,
@@ -291,10 +291,10 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
           modifiedTargetPrice > targetPrice ? stocksToBuy : stocksToSell,
     );
     await ModifyLadderTargetPriceService()
-        .changeTargetPrice(_modifyTargetPriceRequest);
+        .changeTargetPrice(_modifyTargetPriceRequest, context);
   }
 
-  void modifyOrderSizeBusinessLogic() async {
+  void modifyOrderSizeBusinessLogic(BuildContext context) async {
     ModifyOrderSizeRequest _modifyOrderSizeRequest = ModifyOrderSizeRequest(
       ladCashNeeded: newCashNeeded,
       ladDefaultBuySellQuantity: modifiedOrderSize,
@@ -304,11 +304,11 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       ladStepSize: newStepSize,
     );
     var returnVar = await ModifyLadderTargetPriceService()
-        .changeOrderSize(_modifyOrderSizeRequest);
+        .changeOrderSize(_modifyOrderSizeRequest, context);
     print("here is the returned variable $returnVar");
   }
 
-  void modifyStepSizeBusinessLogic() async {
+  void modifyStepSizeBusinessLogic(BuildContext context) async {
     ModifyStepSizeRequest _modifyStepSizeRequest = ModifyStepSizeRequest(
       ladCashNeeded: newCashNeeded,
       ladDefaultBuySellQuantity: newOrderSize,
@@ -318,6 +318,6 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
       ladStepSize: calculatedStepSize,
     );
     await ModifyLadderTargetPriceService()
-        .changeStepSize(_modifyStepSizeRequest);
+        .changeStepSize(_modifyStepSizeRequest, context);
   }
 }

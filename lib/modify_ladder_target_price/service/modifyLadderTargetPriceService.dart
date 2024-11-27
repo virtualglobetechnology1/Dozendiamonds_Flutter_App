@@ -12,8 +12,12 @@ import 'package:dozen_diamond/modify_ladder_target_price/model/modifyStepSizeReq
 import 'package:dozen_diamond/modify_ladder_target_price/model/modifyStepSizeResponse.dart';
 import 'package:dozen_diamond/modify_ladder_target_price/model/modifyTargetPriceRequest.dart';
 import 'package:dozen_diamond/modify_ladder_target_price/model/modifyTargetPriceResponse.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+
+import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 
 class ModifyLadderTargetPriceService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -31,7 +35,7 @@ class ModifyLadderTargetPriceService {
   }
 
   Future<ModifyTargetPriceResponse> changeTargetPrice(
-      ModifyTargetPriceRequest modifyLadderPriceRequest) async {
+      ModifyTargetPriceRequest modifyLadderPriceRequest, BuildContext context) async {
     try {
       var accessToken = await _generateToken;
       var userId = await getUserID();
@@ -43,6 +47,16 @@ class ModifyLadderTargetPriceService {
         HttpApiConstant.authorizationHeaderKeyName: accessToken,
       });
       if (httpStatusChecker(response)) {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return showModifyLadderDialog(
+                  "Ladder Target Price Modified successfully",
+                  context);
+            }).whenComplete(() {
+          final navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
+          navigationProvider.selectedIndex = 1;
+        });
         return ModifyTargetPriceResponse().fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
@@ -53,8 +67,9 @@ class ModifyLadderTargetPriceService {
     }
   }
 
+
   Future<ModifyOrderSizeResponse> changeOrderSize(
-      ModifyOrderSizeRequest modifyLadderPriceRequest) async {
+      ModifyOrderSizeRequest modifyLadderPriceRequest, BuildContext context) async {
     try {
       var accessToken = await _generateToken;
       var userId = await getUserID();
@@ -65,6 +80,16 @@ class ModifyLadderTargetPriceService {
         HttpApiConstant.authorizationHeaderKeyName: accessToken,
       });
       if (httpStatusChecker(response)) {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return showModifyLadderDialog(
+                  "Ladder Order Size Modified successfully",
+                  context);
+            }).whenComplete(() {
+          final navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
+          navigationProvider.selectedIndex = 1;
+        });
         return ModifyOrderSizeResponse().fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
@@ -76,7 +101,7 @@ class ModifyLadderTargetPriceService {
   }
 
   Future<ModifyStepSizeResponse> changeStepSize(
-      ModifyStepSizeRequest modifyLadderPriceRequest) async {
+      ModifyStepSizeRequest modifyLadderPriceRequest, BuildContext context) async {
     try {
       var accessToken = await _generateToken;
       var userId = await getUserID();
@@ -87,6 +112,17 @@ class ModifyLadderTargetPriceService {
         HttpApiConstant.authorizationHeaderKeyName: accessToken,
       });
       if (httpStatusChecker(response)) {
+        showDialog(
+            context: context,
+            builder: (context) {
+              return showModifyLadderDialog(
+                  "Ladder Step Size Modified successfully",
+                  context);
+            }).whenComplete(() {
+          final navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
+          navigationProvider.selectedIndex = 1;
+        });
+
         return ModifyStepSizeResponse().fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
@@ -95,5 +131,24 @@ class ModifyLadderTargetPriceService {
       print("error in the changeTargetPrice in service $e");
       throw e;
     }
+  }
+
+  Widget showModifyLadderDialog(String message, BuildContext context) {
+    return AlertDialog(
+      backgroundColor: const Color(0xFF15181F),
+      // title: Text("Info", style: TextStyle(color: Colors.white)),
+      content: Text(
+          "$message", style: TextStyle(color: Colors.white)),
+      actions: [
+        ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              final navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
+              navigationProvider.selectedIndex = 1;
+
+            },
+            child: Text("OK")),
+      ],
+    );
   }
 }

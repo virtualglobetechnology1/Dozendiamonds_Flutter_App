@@ -234,6 +234,9 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
                 tristate: true, // Example with tristate
                 value: modifyLadderTargetPriceProvider.targetPriceCheckBox,
                 activeColor: Colors.blue,
+                side: BorderSide(
+                  color: Colors.white
+                ),
                 onChanged: (bool? newValue) {
                   modifyLadderTargetPriceProvider.modifyTargetPrice();
                 },
@@ -314,7 +317,7 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
           onPressed: () async {
             if (false) {
             } else {
-              modifyLadderTargetPriceProvider.modifyTargetPriceBusinessLogic();
+              modifyLadderTargetPriceProvider.modifyTargetPriceBusinessLogic(context);
             }
           },
           child: const Text('Accept Changes',

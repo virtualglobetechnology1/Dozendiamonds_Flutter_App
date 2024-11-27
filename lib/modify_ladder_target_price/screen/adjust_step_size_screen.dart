@@ -233,6 +233,9 @@ class AdjustStepSizeScreen extends StatelessWidget {
                 value: modifyLadderTargetPriceProvider
                     .stepSizeCheckBox, //ladderAddOrWithdrawCashProvider.updateCheckbox,
                 activeColor: Colors.blue,
+                side: BorderSide(
+                  color: Colors.white
+                ),
                 onChanged: (bool? newValue) {
                   modifyLadderTargetPriceProvider.modifyStepSize();
                   // setState(() {
@@ -316,7 +319,7 @@ class AdjustStepSizeScreen extends StatelessWidget {
           onPressed: () async {
             if (false) {
             } else {
-              modifyLadderTargetPriceProvider.modifyStepSizeBusinessLogic();
+              modifyLadderTargetPriceProvider.modifyStepSizeBusinessLogic(context);
             }
           },
           child: const Text('Accept Changes',
