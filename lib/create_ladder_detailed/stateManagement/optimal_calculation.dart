@@ -88,24 +88,14 @@ class OptimalLadderCalculation {
   Map<String, dynamic> calculateLadderParameter() {
     double numberOfStepsAboveTemp = numberOfStepsAboveValue;
     int initialBuyQtyTemp = initialBuyQuantityValue ?? 0;
-    buySellQuantityValue =
-        (((initialBuyQtyTemp) ?? 0) / numberOfStepsAboveTemp).floor();
+    buySellQuantityValue = initialBuyQtyTemp < numberOfStepsAboveValue
+        ? (((initialBuyQtyTemp) ?? 0) / numberOfStepsAboveTemp).ceil()
+        : (((initialBuyQtyTemp) ?? 0) / numberOfStepsAboveTemp).floor();
     // print(
     //     "here is your buySellQuantity in the calculation ceil $buySellQuantityValue and $numberOfStepsAboveValue and $numberOfStepsAboveTemp ");
     calculations();
     // calculateOptimalParameters();
     // print("the cashNeeded you are serach for 1st $cashNeeded and $cashLeft");
-
-    if (buySellQuantityValue == 0) {
-      buySellQuantityValue =
-          ((initialBuyQtyTemp ?? 0.0) / numberOfStepsAboveTemp).ceil();
-      // print(
-      //     "here is your buySellQuantity in the calculation floor $buySellQuantityValue and $initialBuyQtyTemp and $numberOfStepsAboveTemp ");
-      calculations();
-      // calculateOptimalParameters();
-      // print(
-      //     "the cashNeeded you are serach for 2nd $cashNeeded and $cashLeft and $listOfValues");
-    }
 
     // Compare and assign the best results
     if (listOfValues.length == 2) {

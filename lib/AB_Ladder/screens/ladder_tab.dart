@@ -7,6 +7,7 @@ import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
 import 'package:dozen_diamond/merge_ladder/model/ladder_list_model.dart'
     as merge_ladder;
+import 'package:dozen_diamond/modify_ladder_target_price/stateManagment/modifyLadderTargetPriceProvider.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
@@ -58,6 +59,7 @@ class _LadderTabState extends State<LadderTab> {
   late NavigationProvider navigationProvider;
   late FundsProvider fundsProvider;
   late LadderProvider ladderProvider;
+  late ModifyLadderTargetPriceProvider modifyLadderTargetPriceProvider;
 
   @override
   void initState() {
@@ -469,7 +471,7 @@ class _LadderTabState extends State<LadderTab> {
                     ladderAddOrWithdrawCashProvider.availableCashInAccount =
                         double.parse(fundsProvider.accountCashDetails?.data
                                 ?.accountUnallocatedCash ??
-                            '1000000'); // add this value from api later
+                            '8000'); // add this value from api later
                     ladderAddOrWithdrawCashProvider.target =
                         double.parse(ladderData.ladTargetPrice.toString());
                     ladderAddOrWithdrawCashProvider.cashAlreadyAllocated =
@@ -660,9 +662,29 @@ class _LadderTabState extends State<LadderTab> {
                     style: TextStyle(color: Colors.white, fontSize: 16),
                   ),
                   onTap: () async {
-
                     Navigator.pop(context);
-
+                    modifyLadderTargetPriceProvider.ladId =
+                        ladderData.ladId ?? 0;
+                    modifyLadderTargetPriceProvider.currentPrice =
+                        stockLadder.currentPrice;
+                    modifyLadderTargetPriceProvider.cashAllocated =
+                        ladderData.ladCashAllocated;
+                    modifyLadderTargetPriceProvider.initialBuyExecuted =
+                        ladderData.ladInitialBuyExecuted;
+                    modifyLadderTargetPriceProvider.initialBuyQuantity =
+                        ladderData.ladInitialBuyQuantity;
+                    modifyLadderTargetPriceProvider.targetPrice =
+                        ladderData.ladTargetPrice;
+                    modifyLadderTargetPriceProvider.stepSize =
+                        ladderData.ladStepSize;
+                    modifyLadderTargetPriceProvider.orderSize =
+                        ladderData.ladDefaultBuySellQuantity;
+                    modifyLadderTargetPriceProvider.quantitiesOwned =
+                        ladderData.ladCurrentQuantity;
+                    modifyLadderTargetPriceProvider.cashNeeded =
+                        ladderData.ladCashNeeded;
+                    modifyLadderTargetPriceProvider.numberOfStepsAbove =
+                        ladderData.ladNumOfStepsAbove;
                     navigationProvider.previousSelectedIndex =
                         navigationProvider.selectedIndex;
                     navigationProvider.selectedIndex = 14;
@@ -687,7 +709,28 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   onTap: () async {
                     Navigator.pop(context);
-
+                    modifyLadderTargetPriceProvider.ladId =
+                        ladderData.ladId ?? 0;
+                    modifyLadderTargetPriceProvider.currentPrice =
+                        stockLadder.currentPrice;
+                    modifyLadderTargetPriceProvider.cashAllocated =
+                        ladderData.ladCashAllocated;
+                    modifyLadderTargetPriceProvider.initialBuyExecuted =
+                        ladderData.ladInitialBuyExecuted;
+                    modifyLadderTargetPriceProvider.initialBuyQuantity =
+                        ladderData.ladInitialBuyQuantity;
+                    modifyLadderTargetPriceProvider.targetPrice =
+                        ladderData.ladTargetPrice;
+                    modifyLadderTargetPriceProvider.stepSize =
+                        ladderData.ladStepSize;
+                    modifyLadderTargetPriceProvider.orderSize =
+                        ladderData.ladDefaultBuySellQuantity;
+                    modifyLadderTargetPriceProvider.quantitiesOwned =
+                        ladderData.ladCurrentQuantity;
+                    modifyLadderTargetPriceProvider.cashNeeded =
+                        ladderData.ladCashNeeded;
+                    modifyLadderTargetPriceProvider.numberOfStepsAbove =
+                        ladderData.ladNumOfStepsAbove;
                     navigationProvider.previousSelectedIndex =
                         navigationProvider.selectedIndex;
                     navigationProvider.selectedIndex = 15;
@@ -712,7 +755,28 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   onTap: () async {
                     Navigator.pop(context);
-
+                    modifyLadderTargetPriceProvider.ladId =
+                        ladderData.ladId ?? 0;
+                    modifyLadderTargetPriceProvider.currentPrice =
+                        stockLadder.currentPrice;
+                    modifyLadderTargetPriceProvider.cashAllocated =
+                        ladderData.ladCashAllocated;
+                    modifyLadderTargetPriceProvider.initialBuyExecuted =
+                        ladderData.ladInitialBuyExecuted;
+                    modifyLadderTargetPriceProvider.initialBuyQuantity =
+                        ladderData.ladInitialBuyQuantity;
+                    modifyLadderTargetPriceProvider.targetPrice =
+                        ladderData.ladTargetPrice;
+                    modifyLadderTargetPriceProvider.stepSize =
+                        ladderData.ladStepSize;
+                    modifyLadderTargetPriceProvider.orderSize =
+                        ladderData.ladDefaultBuySellQuantity;
+                    modifyLadderTargetPriceProvider.quantitiesOwned =
+                        ladderData.ladCurrentQuantity;
+                    modifyLadderTargetPriceProvider.cashNeeded =
+                        ladderData.ladCashNeeded;
+                    modifyLadderTargetPriceProvider.numberOfStepsAbove =
+                        ladderData.ladNumOfStepsAbove;
                     navigationProvider.previousSelectedIndex =
                         navigationProvider.selectedIndex;
                     navigationProvider.selectedIndex = 16;
@@ -1591,6 +1655,8 @@ class _LadderTabState extends State<LadderTab> {
     mergeLadderProvider =
         Provider.of<MergeLadderProvider>(context, listen: true);
     ladderProvider = Provider.of<LadderProvider>(context, listen: true);
+    modifyLadderTargetPriceProvider =
+        Provider.of<ModifyLadderTargetPriceProvider>(context, listen: true);
     return Consumer<ThemeProvider>(builder: (context, value, child) {
       return Consumer<LadderProvider>(builder: (_, state, __) {
         return state.isLoading

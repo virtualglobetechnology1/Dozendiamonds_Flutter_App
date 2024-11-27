@@ -61,50 +61,48 @@ class AdjustOrderSizeScreen extends StatelessWidget {
                             height: 15,
                           ),
                           Text(
-                              'Target : 0.0' //${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.target}',
+                            'Target : ${currencyConstantsProvider.currency}${modifyLadderTargetPriceProvider.targetPrice}',
                           ),
                           const SizedBox(
                             height: 5,
                           ),
                           Text(
-                              'Cash Already Allocated : 0.0' //${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.cashAlreadyAllocated)}',
+                            'Cash Already Allocated : ${amountToInrFormat(context, modifyLadderTargetPriceProvider.cashAllocated)}',
                           ),
                           const SizedBox(
                             height: 5,
                           ),
                           Text(
-                              'Step Size : 0.0' //${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.stepSize.toStringAsFixed(2)}',
+                            'Step Size : ${currencyConstantsProvider.currency}${modifyLadderTargetPriceProvider.stepSize.toStringAsFixed(2)}',
                           ),
                           const SizedBox(
                             height: 5,
                           ),
                           Text(
-                              'Order Size : 0.0' //${ladderAddOrWithdrawCashProvider.orderSize}',
+                            'Order Size : ${modifyLadderTargetPriceProvider.orderSize}',
                           ),
                           const SizedBox(
                             height: 5,
                           ),
                           Text(
-                              'Current Price : 0.0' //${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.currentPrice)}',
+                            'Current Price : ${amountToInrFormat(context, modifyLadderTargetPriceProvider.currentPrice)}',
                           ),
                           const SizedBox(
                             height: 5,
                           ),
                           Text(
-                              'Current Stock Owned : 0.0' //${ladderAddOrWithdrawCashProvider.currentStockOwn}',
+                            'Current Stock Owned : ${modifyLadderTargetPriceProvider.quantitiesOwned}',
                           ),
                           const SizedBox(
                             height: 5,
                           ),
                           Text(
-                              'Cash Needed : 0.0' //${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.cashNeeded)}',
+                            'Cash Needed : ${amountToInrFormat(context, modifyLadderTargetPriceProvider.cashNeeded)}',
                           ),
-                          const SizedBox(
-                            height: 5,
-                          ),
-                          Text(
-                              'Extra Cash Generated : 0.0' //${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.extraCashGenerated)}',
-                          ),
+
+                          // Text(
+                          //     'Extra Cash Generated : 0.0' //${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.extraCashGenerated)}',
+                          // ),
                           const SizedBox(
                             height: 15,
                           ),
@@ -124,7 +122,7 @@ class AdjustOrderSizeScreen extends StatelessWidget {
                   backButton: true,
                   widthOfWidget: screenWidth,
                   backIndex:
-                  1, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                      1, //these leadingAction button is not working, I have tired making it work, but it isn't.
                 )
               ],
             ),
@@ -141,7 +139,7 @@ class AdjustOrderSizeScreen extends StatelessWidget {
           flex: 1,
           child: Center(
             child: Text(
-              "Step Size",
+              "Order Size",
             ),
           ),
         ),
@@ -151,8 +149,8 @@ class AdjustOrderSizeScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyTextField(
-                // controller: ladderAddOrWithdrawCashProvider
-                //     .addOrWithdrawCashTextController,
+                controller:
+                    modifyLadderTargetPriceProvider.modifiedOrderSizeController,
                 borderRadius: 5,
                 currencyFormat: true,
                 isFilled: true,
@@ -168,7 +166,15 @@ class AdjustOrderSizeScreen extends StatelessWidget {
                 //   CurrencyInputFormatter(), // Apply the custom currency formatter
                 // ],
                 onChanged: (value) {
-
+                  modifyLadderTargetPriceProvider.orderSizeCheckBox = false;
+                  if (modifyLadderTargetPriceProvider
+                          .modifiedOrderSizeController.text !=
+                      "") {
+                    modifyLadderTargetPriceProvider.modifiedOrderSize =
+                        int.tryParse(modifyLadderTargetPriceProvider
+                                .modifiedOrderSizeController.text) ??
+                            0;
+                  }
                 },
                 borderColor: Colors.white,
                 labelText: "Enter Order Size",
@@ -206,7 +212,6 @@ class AdjustOrderSizeScreen extends StatelessWidget {
               SizedBox(
                 height: 5,
               ),
-
             ],
           ),
         ),
@@ -225,10 +230,11 @@ class AdjustOrderSizeScreen extends StatelessWidget {
               height: 30,
               child: Checkbox(
                 tristate: true, // Example with tristate
-                value: true, //ladderAddOrWithdrawCashProvider.updateCheckbox,
+                value: modifyLadderTargetPriceProvider
+                    .orderSizeCheckBox, //ladderAddOrWithdrawCashProvider.updateCheckbox,
                 activeColor: Colors.blue,
                 onChanged: (bool? newValue) {
-
+                  modifyLadderTargetPriceProvider.modifyOrderSize();
                   // setState(() {
                   //   value = newValue;
                   // });
@@ -246,19 +252,19 @@ class AdjustOrderSizeScreen extends StatelessWidget {
         ),
         SizedBox(
           height: // (ladderAddOrWithdrawCashProvider.updateCheckbox)
-          (true) ? 10 : 0,
+              (true) ? 10 : 0,
         ),
         // (ladderAddOrWithdrawCashProvider.updateCheckbox &&
         //         ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
         //             "")
         (true)
             ? Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            buildCancelAndGoBackButton(context),
-            buildAcceptChangeButton(context),
-          ],
-        )
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  buildCancelAndGoBackButton(context),
+                  buildAcceptChangeButton(context),
+                ],
+              )
             : Container()
       ],
     );
@@ -308,7 +314,11 @@ class AdjustOrderSizeScreen extends StatelessWidget {
             ),
           ),
           onPressed: () async {
+            if(false){
 
+            }else{
+              modifyLadderTargetPriceProvider.modifyOrderSizeBusinessLogic();
+            }
           },
           child: const Text('Accept Changes',
               textAlign: TextAlign.center,
@@ -327,25 +337,6 @@ class AdjustOrderSizeScreen extends StatelessWidget {
         ),
         Row(
           children: [
-            Expanded(
-              flex: 1,
-              child: Text("New Inital Buy Quantity"),
-            ),
-            Expanded(
-              flex: 1,
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: Text(
-                    "0.0"),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(
-          height: 10,
-        ),
-        Row(
-          children: [
             const Expanded(
               flex: 1,
               child: Text(
@@ -357,9 +348,7 @@ class AdjustOrderSizeScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  // "${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.newCashNeeded)}"
-                  "0.0",
-
+                  "${amountToInrFormat(context, modifyLadderTargetPriceProvider.newCashNeeded)}",
                 ),
               ),
             ),
@@ -374,7 +363,7 @@ class AdjustOrderSizeScreen extends StatelessWidget {
               flex: 1,
               child: Text(
                 // "Total Cost Allocated",
-                "New Extra Cash generated per trade",
+                "New Number of Steps Above",
               ),
             ),
             Expanded(
@@ -382,9 +371,7 @@ class AdjustOrderSizeScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  // "${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.newExtraCashGeneratedPerTrade)}"
-                  "0.0",
-
+                  "${(modifyLadderTargetPriceProvider.newNumberOfStepsAbove).toStringAsFixed(2)}",
                 ),
               ),
             ),
@@ -398,18 +385,16 @@ class AdjustOrderSizeScreen extends StatelessWidget {
             const Expanded(
               flex: 1,
               child: Text(
-                "New Order Size",
+                // "Total Cost Allocated",
+                "New Number of Steps Below",
               ),
             ),
             Expanded(
               flex: 1,
               child: Align(
                 alignment: Alignment.centerRight,
-                child:
-                Text(
-                  // ladderAddOrWithdrawCashProvider.newOrderSize.toString()
-                  "-",
-
+                child: Text(
+                  "${(modifyLadderTargetPriceProvider.newNumberOfStepsBelow)}",
                 ),
               ),
             ),
@@ -431,10 +416,8 @@ class AdjustOrderSizeScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  // ladderAddOrWithdrawCashProvider.newStepSize
-                  // .toStringAsFixed(2)
-                  "-",
-
+                  modifyLadderTargetPriceProvider.newStepSize
+                      .toStringAsFixed(2),
                 ),
               ),
             ),

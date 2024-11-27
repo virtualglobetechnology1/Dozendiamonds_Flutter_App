@@ -61,50 +61,50 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
                             height: 15,
                           ),
                           Text(
-                              'Target : 0.0' //${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.target}',
+                            'Target : ${currencyConstantsProvider.currency}${modifyLadderTargetPriceProvider.targetPrice}',
                           ),
                           const SizedBox(
                             height: 5,
                           ),
                           Text(
-                              'Cash Already Allocated : 0.0' //${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.cashAlreadyAllocated)}',
+                            'Cash Already Allocated : ${amountToInrFormat(context, modifyLadderTargetPriceProvider.cashAllocated)}',
                           ),
                           const SizedBox(
                             height: 5,
                           ),
                           Text(
-                              'Step Size : 0.0' //${currencyConstantsProvider.currency}${ladderAddOrWithdrawCashProvider.stepSize.toStringAsFixed(2)}',
+                            'Step Size : ${currencyConstantsProvider.currency}${modifyLadderTargetPriceProvider.stepSize.toStringAsFixed(2)}',
                           ),
                           const SizedBox(
                             height: 5,
                           ),
                           Text(
-                              'Order Size : 0.0' //${ladderAddOrWithdrawCashProvider.orderSize}',
+                            'Order Size : ${modifyLadderTargetPriceProvider.orderSize}',
                           ),
                           const SizedBox(
                             height: 5,
                           ),
                           Text(
-                              'Current Price : 0.0' //${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.currentPrice)}',
+                            'Current Price : ${amountToInrFormat(context, modifyLadderTargetPriceProvider.currentPrice)}',
                           ),
                           const SizedBox(
                             height: 5,
                           ),
                           Text(
-                              'Current Stock Owned : 0.0' //${ladderAddOrWithdrawCashProvider.currentStockOwn}',
+                            'Current Stock Owned : ${modifyLadderTargetPriceProvider.quantitiesOwned}',
                           ),
                           const SizedBox(
                             height: 5,
                           ),
                           Text(
-                              'Cash Needed : 0.0' //${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.cashNeeded)}',
+                            'Cash Needed : ${amountToInrFormat(context, modifyLadderTargetPriceProvider.cashNeeded)}',
                           ),
-                          const SizedBox(
-                            height: 5,
-                          ),
-                          Text(
-                              'Extra Cash Generated : 0.0' //${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.extraCashGenerated)}',
-                          ),
+                          // const SizedBox(
+                          //   height: 5,
+                          // ),
+                          // Text(
+                          //     'Extra Cash Generated : 0.0 ${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.extraCashGenerated)}',
+                          // ),
                           const SizedBox(
                             height: 15,
                           ),
@@ -124,7 +124,7 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
                   backButton: true,
                   widthOfWidget: screenWidth,
                   backIndex:
-                  1, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                      1, //these leadingAction button is not working, I have tired making it work, but it isn't.
                 )
               ],
             ),
@@ -151,8 +151,8 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyTextField(
-                // controller: ladderAddOrWithdrawCashProvider
-                //     .addOrWithdrawCashTextController,
+                controller: modifyLadderTargetPriceProvider
+                    .modifiedTargetPriceController,
                 borderRadius: 5,
                 currencyFormat: true,
                 isFilled: true,
@@ -168,7 +168,15 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
                 //   CurrencyInputFormatter(), // Apply the custom currency formatter
                 // ],
                 onChanged: (value) {
-
+                  modifyLadderTargetPriceProvider.targetPriceCheckBox = false;
+                  if (modifyLadderTargetPriceProvider
+                          .modifiedTargetPriceController.text !=
+                      "") {
+                    modifyLadderTargetPriceProvider.modifiedTargetPrice =
+                        double.tryParse(modifyLadderTargetPriceProvider
+                                .modifiedTargetPriceController.text) ??
+                            0.0;
+                  }
                 },
                 borderColor: Colors.white,
                 labelText: "Enter Target Price",
@@ -206,7 +214,6 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
               SizedBox(
                 height: 5,
               ),
-
             ],
           ),
         ),
@@ -225,13 +232,10 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
               height: 30,
               child: Checkbox(
                 tristate: true, // Example with tristate
-                value: true, //ladderAddOrWithdrawCashProvider.updateCheckbox,
+                value: modifyLadderTargetPriceProvider.targetPriceCheckBox,
                 activeColor: Colors.blue,
                 onChanged: (bool? newValue) {
-
-                  // setState(() {
-                  //   value = newValue;
-                  // });
+                  modifyLadderTargetPriceProvider.modifyTargetPrice();
                 },
               ),
             ),
@@ -246,19 +250,19 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
         ),
         SizedBox(
           height: // (ladderAddOrWithdrawCashProvider.updateCheckbox)
-          (true) ? 10 : 0,
+              (true) ? 10 : 0,
         ),
         // (ladderAddOrWithdrawCashProvider.updateCheckbox &&
         //         ladderAddOrWithdrawCashProvider.adderAddOrWithdrawCashError ==
         //             "")
         (true)
             ? Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            buildCancelAndGoBackButton(context),
-            buildAcceptChangeButton(context),
-          ],
-        )
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  buildCancelAndGoBackButton(context),
+                  buildAcceptChangeButton(context),
+                ],
+              )
             : Container()
       ],
     );
@@ -280,8 +284,8 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
             ),
           ),
           onPressed: () {
-            // ladderAddOrWithdrawCashProvider
-            //     .addOrWithdrawCashTextController.text = "";
+            modifyLadderTargetPriceProvider.modifiedTargetPriceController.text =
+                "";
             navigationProvider.selectedIndex = 1;
           },
           child: const Text('Cancel & Go back',
@@ -308,7 +312,10 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
             ),
           ),
           onPressed: () async {
-
+            if (false) {
+            } else {
+              modifyLadderTargetPriceProvider.modifyTargetPriceBusinessLogic();
+            }
           },
           child: const Text('Accept Changes',
               textAlign: TextAlign.center,
@@ -329,15 +336,22 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
           children: [
             Expanded(
               flex: 1,
-              child: Text("New Inital Buy Quantity"),
+              child: modifyLadderTargetPriceProvider.initialBuyExecuted == 1
+                  ? modifyLadderTargetPriceProvider.modifiedTargetPrice >
+                          modifyLadderTargetPriceProvider.targetPrice
+                      ? Text("Stocks to buy")
+                      : Text("Stocks to sell")
+                  : Text("New Initial Buy Quantity"),
             ),
             Expanded(
               flex: 1,
               child: Align(
-                alignment: Alignment.centerRight,
-                child: Text(
-                    "0.0"),
-              ),
+                  alignment: Alignment.centerRight,
+                  child: modifyLadderTargetPriceProvider.modifiedTargetPrice >
+                          modifyLadderTargetPriceProvider.targetPrice
+                      ? Text(" ${modifyLadderTargetPriceProvider.stocksToBuy}")
+                      : Text(
+                          " ${modifyLadderTargetPriceProvider.stocksToSell}")),
             ),
           ],
         ),
@@ -357,9 +371,7 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  // "${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.newCashNeeded)}"
-                  "0.0",
-
+                  "${amountToInrFormat(context, modifyLadderTargetPriceProvider.newCashNeeded)}",
                 ),
               ),
             ),
@@ -374,7 +386,7 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
               flex: 1,
               child: Text(
                 // "Total Cost Allocated",
-                "New Extra Cash generated per trade",
+                "New Number of Steps Above",
               ),
             ),
             Expanded(
@@ -382,9 +394,30 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  // "${amountToInrFormat(context, ladderAddOrWithdrawCashProvider.newExtraCashGeneratedPerTrade)}"
-                  "0.0",
-
+                  "${(modifyLadderTargetPriceProvider.newNumberOfStepsAbove).toStringAsFixed(2)}",
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: Text(
+                // "Total Cost Allocated",
+                "New Number of Steps Below",
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  "${(modifyLadderTargetPriceProvider.newNumberOfStepsBelow)}",
                 ),
               ),
             ),
@@ -405,11 +438,8 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
               flex: 1,
               child: Align(
                 alignment: Alignment.centerRight,
-                child:
-                Text(
-                  // ladderAddOrWithdrawCashProvider.newOrderSize.toString()
-                  "-",
-
+                child: Text(
+                  modifyLadderTargetPriceProvider.newOrderSize.toString(),
                 ),
               ),
             ),
@@ -431,10 +461,8 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  // ladderAddOrWithdrawCashProvider.newStepSize
-                  // .toStringAsFixed(2)
-                  "-",
-
+                  modifyLadderTargetPriceProvider.newStepSize
+                      .toStringAsFixed(2),
                 ),
               ),
             ),

@@ -500,7 +500,7 @@ class _TradesTabState extends State<TradesTab> {
                                   textAlign: TextAlign.end,
                                   text: TextSpan(
                                       text:
-                                          "${amountToInrFormat(context, (tradeData.currentPrice - tradeData.tradeExecutionPrice) * (tradeData.tradeUnsettledTradeUnits ?? 0) * (tradeData.tradeUnsettledTradeUnits ?? 0))}",
+                                          "${amountToInrFormat(context, (tradeData.currentPrice - tradeData.tradeExecutionPrice) * (tradeData.tradeUnsettledTradeUnits ?? 0))}",
                                       style: TextStyle(
                                         color: determineColorByValue(
                                             tradeData.currentPrice -
@@ -653,7 +653,8 @@ class _TradesTabState extends State<TradesTab> {
                           //       msg: "This feature will unlock soon");
                           // }
 
-                          replicateOrReduceProvider.selectedTradeId = tradeData.tradeId.toString();
+                          replicateOrReduceProvider.selectedTradeId =
+                              tradeData.tradeId.toString();
 
                           navigationProvider.previousSelectedIndex =
                               navigationProvider.selectedIndex;
@@ -679,7 +680,8 @@ class _TradesTabState extends State<TradesTab> {
   @override
   Widget build(BuildContext context) {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
-    replicateOrReduceProvider = Provider.of<ReplicateOrReduceProvider>(context, listen: true);
+    replicateOrReduceProvider =
+        Provider.of<ReplicateOrReduceProvider>(context, listen: true);
     return Consumer<TradesProvider>(builder: (_, state, __) {
       return state.isLoading
           ? Center(child: Text("N/A"))

@@ -1,12 +1,67 @@
+import 'package:dozen_diamond/modify_ladder_target_price/model/modifyOrderSizeRequest.dart';
+import 'package:dozen_diamond/modify_ladder_target_price/model/modifyStepSizeRequest.dart';
+import 'package:dozen_diamond/modify_ladder_target_price/model/modifyTargetPriceRequest.dart';
+import 'package:dozen_diamond/modify_ladder_target_price/service/modifyLadderTargetPriceService.dart';
 import 'package:flutter/material.dart';
 
 class ModifyLadderTargetPriceProvider extends ChangeNotifier {
+  int _ladId = 0;
+  int get ladId => _ladId;
+  set ladId(int ladIdBunch) {
+    _ladId = ladIdBunch;
+    notifyListeners();
+  }
+
+  bool _targetPriceCheckbox = false;
+  bool get targetPriceCheckBox => _targetPriceCheckbox;
+  set targetPriceCheckBox(bool targetPriceCheckBoxBunch) {
+    _targetPriceCheckbox = targetPriceCheckBoxBunch;
+    notifyListeners();
+  }
+
+  int _initialBuyExecuted = 0;
+  int get initialBuyExecuted => _initialBuyExecuted;
+  set initialBuyExecuted(int initialBuyExecutedBunch) {
+    _initialBuyExecuted = initialBuyExecutedBunch;
+    notifyListeners();
+  }
+
+  int _initialBuyQuantity = 0;
+  int get initialBuyQuantity => _initialBuyQuantity;
+  set initialBuyQuantity(int initialBuyQuantityBunch) {
+    _initialBuyQuantity = initialBuyQuantityBunch;
+    notifyListeners();
+  }
+
+  double _cashAllocated = 0.0;
+  double get cashAllocated => _cashAllocated;
+  set cashAllocated(double cashAllocatedBunch) {
+    _cashAllocated = cashAllocatedBunch;
+    notifyListeners();
+  }
+
+  double _cashNeeded = 0.0;
+  double get cashNeeded => _cashNeeded;
+  set cashNeeded(double cashNeededBunch) {
+    _cashNeeded = cashNeededBunch;
+    notifyListeners();
+  }
+
+  double _newCashNeeded = 0.0;
+  double get newCashNeeded => _newCashNeeded;
+  set newCashNeeded(double newCashNeededBunch) {
+    _newCashNeeded = newCashNeededBunch;
+    notifyListeners();
+  }
+
   double _modifiedTargetPrice = 0.0;
   double get modifiedTargetPrice => _modifiedTargetPrice;
   set modifiedTargetPrice(double modifiedTargetPriceBunch) {
     _modifiedTargetPrice = modifiedTargetPriceBunch;
     notifyListeners();
   }
+
+  TextEditingController modifiedTargetPriceController = TextEditingController();
 
   int _quantitiesOwned = 0;
   int get quantitiesOwned => _quantitiesOwned;
@@ -27,5 +82,242 @@ class ModifyLadderTargetPriceProvider extends ChangeNotifier {
   set currentPrice(double currentPriceBunch) {
     _currentPrice = currentPriceBunch;
     notifyListeners();
+  }
+
+  int _stocksToBuy = 0;
+  int get stocksToBuy => _stocksToBuy;
+  set stocksToBuy(int stocksToBuyBunch) {
+    _stocksToBuy = stocksToBuyBunch;
+    notifyListeners();
+  }
+
+  int _stocksToSell = 0;
+  int get stocksToSell => _stocksToSell;
+  set stocksToSell(int stocksToSellBunch) {
+    _stocksToSell = stocksToSellBunch;
+    notifyListeners();
+  }
+
+  double _stepSize = 0.0;
+  double get stepSize => _stepSize;
+  set stepSize(double stepSizeBunch) {
+    _stepSize = stepSizeBunch;
+    notifyListeners();
+  }
+
+  double _newStepSize = 0.0;
+  double get newStepSize => _newStepSize;
+  set newStepSize(double newStepSizeBunch) {
+    _newStepSize = newStepSizeBunch;
+    notifyListeners();
+  }
+
+  int _orderSize = 0;
+  int get orderSize => _orderSize;
+  set orderSize(int orderSizeBunch) {
+    _orderSize = orderSizeBunch;
+    notifyListeners();
+  }
+
+  int _newOrderSize = 0;
+  int get newOrderSize => _newOrderSize;
+  set newOrderSize(int newOrderSizeBunch) {
+    _newOrderSize = newOrderSizeBunch;
+    notifyListeners();
+  }
+
+  double _numberOfStepsAbove = 0.0;
+  double get numberOfStepsAbove => _numberOfStepsAbove;
+  set numberOfStepsAbove(double numberOfStepsAboveBunch) {
+    _numberOfStepsAbove = numberOfStepsAboveBunch;
+    notifyListeners();
+  }
+
+  double _newNumberOfStepsAbove = 0.0;
+  double get newNumberOfStepsAbove => _newNumberOfStepsAbove;
+  set newNumberOfStepsAbove(double newNumberOfStepsAboveBunch) {
+    _newNumberOfStepsAbove = newNumberOfStepsAboveBunch;
+    notifyListeners();
+  }
+
+  int _numberOfStepsBelow = 0;
+  int get numberOfStepsBelow => _numberOfStepsBelow;
+  set numberOfStepsBelow(int numberOfStepsBelowBunch) {
+    _numberOfStepsBelow = numberOfStepsBelowBunch;
+    notifyListeners();
+  }
+
+  int _newNumberOfStepsBelow = 0;
+  int get newNumberOfStepsBelow => _newNumberOfStepsBelow;
+  set newNumberOfStepsBelow(int newNumberOfStepsBelowBunch) {
+    _newNumberOfStepsBelow = newNumberOfStepsBelowBunch;
+    notifyListeners();
+  }
+
+  bool _stepSizeCheckBox = false;
+  bool get stepSizeCheckBox => _stepSizeCheckBox;
+  set stepSizeCheckBox(bool stepSizeCheckBoxBunch) {
+    _stepSizeCheckBox = stepSizeCheckBoxBunch;
+    notifyListeners();
+  }
+
+  double _modifiedStepSize = 0.0;
+  double get modifiedStepSize => _modifiedStepSize;
+  set modifiedStepSize(double modifiedStepSizeBunch) {
+    _modifiedStepSize = modifiedStepSizeBunch;
+    notifyListeners();
+  }
+
+  double _calculatedStepSize = 0.0;
+  double get calculatedStepSize => _calculatedStepSize;
+  set calculatedStepSize(double calculatedStepSizeBunch) {
+    _calculatedStepSize = calculatedStepSizeBunch;
+    notifyListeners();
+  }
+
+  TextEditingController modifiedStepSizeController = TextEditingController();
+
+  bool _orderSizeCheckBox = false;
+  bool get orderSizeCheckBox => _orderSizeCheckBox;
+  set orderSizeCheckBox(bool orderSizeCheckBoxBunch) {
+    _orderSizeCheckBox = orderSizeCheckBoxBunch;
+    notifyListeners();
+  }
+
+  int _modifiedOrderSize = 0;
+  int get modifiedOrderSize => _modifiedOrderSize;
+  set modifiedOrderSize(int modifiedOrderSizeBunch) {
+    _modifiedOrderSize = modifiedOrderSizeBunch;
+    notifyListeners();
+  }
+
+  TextEditingController modifiedOrderSizeController = TextEditingController();
+
+  int modifyTargetPrice() {
+    if (targetPriceCheckBox) {
+      targetPriceCheckBox = false;
+      stocksToBuy = 0;
+      stocksToSell = 0;
+      newOrderSize = 0;
+      newNumberOfStepsAbove = 0.0;
+      newNumberOfStepsBelow = 0;
+      newStepSize = 0.0;
+      newCashNeeded = 0.0;
+      return -1;
+    }
+    if (modifiedTargetPrice > targetPrice) {
+      stocksToBuy = ((quantitiesOwned * currentPrice) *
+              (modifiedTargetPrice - targetPrice) /
+              ((targetPrice - currentPrice) *
+                  (2 * modifiedTargetPrice - currentPrice)))
+          .floor();
+      newOrderSize = ((quantitiesOwned + stocksToBuy) /
+              (modifiedTargetPrice - currentPrice) *
+              stepSize)
+          .ceil();
+      newNumberOfStepsAbove = (quantitiesOwned + stocksToBuy) / newOrderSize;
+    } else if (modifiedTargetPrice < targetPrice) {
+      stocksToSell = ((quantitiesOwned * currentPrice) *
+              (modifiedTargetPrice - targetPrice) /
+              ((targetPrice - currentPrice) *
+                  (2 * modifiedTargetPrice - currentPrice)))
+          .ceil();
+      newOrderSize = ((quantitiesOwned + stocksToBuy) /
+              (modifiedTargetPrice - currentPrice) *
+              stepSize)
+          .floor();
+      newNumberOfStepsAbove = (quantitiesOwned + stocksToSell) / newOrderSize;
+    }
+    newStepSize = (modifiedTargetPrice - currentPrice) / newNumberOfStepsAbove;
+    newNumberOfStepsBelow = (currentPrice / newStepSize).floor();
+    newCashNeeded = newNumberOfStepsBelow * newOrderSize * currentPrice / 2;
+    targetPriceCheckBox = true;
+    return 1;
+  }
+
+  int modifyStepSize() {
+    if (stepSizeCheckBox) {
+      newOrderSize = 0;
+      newNumberOfStepsAbove = 0.0;
+      calculatedStepSize = 0.0;
+      newNumberOfStepsBelow = 0;
+      newCashNeeded = 0.0;
+      stepSizeCheckBox = false;
+      return -1;
+    }
+    newOrderSize = (modifiedStepSize * orderSize / stepSize).ceil();
+    newNumberOfStepsAbove = numberOfStepsAbove * orderSize / newOrderSize;
+    calculatedStepSize = (targetPrice - currentPrice) / newNumberOfStepsAbove;
+    newNumberOfStepsBelow = (currentPrice / calculatedStepSize).floor();
+    newCashNeeded = currentPrice / 2 * newOrderSize * newNumberOfStepsBelow;
+    stepSizeCheckBox = true;
+    return 0;
+  }
+
+  int modifyOrderSize() {
+    if (orderSizeCheckBox) {
+      newNumberOfStepsAbove = 0.0;
+      newStepSize = 0.0;
+      newNumberOfStepsBelow = 0;
+      newCashNeeded = 0.0;
+      orderSizeCheckBox = false;
+      return -1;
+    }
+    print("modifiedOrder is $modifiedOrderSize");
+    newNumberOfStepsAbove = numberOfStepsAbove * orderSize / modifiedOrderSize;
+    print("modifiedOrder is $numberOfStepsAbove and $newNumberOfStepsAbove");
+    newStepSize = (targetPrice - currentPrice) / newNumberOfStepsAbove;
+    print("modifiedOrder is $newStepSize  ${(targetPrice - currentPrice)}");
+    newNumberOfStepsBelow = (currentPrice / newStepSize).floor();
+    print("modifiedOrder is $newNumberOfStepsBelow");
+    newCashNeeded =
+        currentPrice / 2 * modifiedOrderSize * newNumberOfStepsBelow;
+    print("modifiedOrder $newCashNeeded");
+    orderSizeCheckBox = true;
+    return 0;
+  }
+
+  void modifyTargetPriceBusinessLogic() async {
+    ModifyTargetPriceRequest _modifyTargetPriceRequest =
+        ModifyTargetPriceRequest(
+      ladCashNeeded: newCashNeeded,
+      ladDefaultBuySellQuantity: newOrderSize,
+      ladId: ladId,
+      ladNumOfStepsAbove: newNumberOfStepsAbove,
+      ladNumOfStepsBelow: newNumberOfStepsBelow,
+      ladStepSize: newStepSize,
+      ladTargetPrice: modifiedTargetPrice,
+      stockToBeBought:
+          modifiedTargetPrice > targetPrice ? stocksToBuy : stocksToSell,
+    );
+    await ModifyLadderTargetPriceService()
+        .changeTargetPrice(_modifyTargetPriceRequest);
+  }
+
+  void modifyOrderSizeBusinessLogic() async {
+    ModifyOrderSizeRequest _modifyOrderSizeRequest = ModifyOrderSizeRequest(
+      ladCashNeeded: newCashNeeded,
+      ladDefaultBuySellQuantity: modifiedOrderSize,
+      ladId: ladId,
+      ladNumOfStepsAbove: newNumberOfStepsAbove,
+      ladNumOfStepsBelow: newNumberOfStepsBelow,
+      ladStepSize: newStepSize,
+    );
+    var returnVar = await ModifyLadderTargetPriceService()
+        .changeOrderSize(_modifyOrderSizeRequest);
+    print("here is the returned variable $returnVar");
+  }
+
+  void modifyStepSizeBusinessLogic() async {
+    ModifyStepSizeRequest _modifyStepSizeRequest = ModifyStepSizeRequest(
+      ladCashNeeded: newCashNeeded,
+      ladDefaultBuySellQuantity: newOrderSize,
+      ladId: ladId,
+      ladNumOfStepsAbove: newNumberOfStepsAbove,
+      ladNumOfStepsBelow: newNumberOfStepsBelow,
+      ladStepSize: calculatedStepSize,
+    );
+    await ModifyLadderTargetPriceService()
+        .changeStepSize(_modifyStepSizeRequest);
   }
 }

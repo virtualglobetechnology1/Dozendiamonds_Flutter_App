@@ -218,6 +218,13 @@ class _CustomHomeAppBarWithProviderState
         0.0);
     double netAssetValue =
         positionValues + cashForNewLadder + cashNeededForActiveLadder;
+
+// Print each value along with a description
+    print('NAV is here Position Values: $positionValues');
+    print('NAV is here Cash for New Ladder: $cashForNewLadder');
+    print(
+        'NAV is here Cash Needed for Active Ladder: $cashNeededForActiveLadder');
+    print('NAV is here Net Asset Value: $netAssetValue');
     //  + cashNeededForInactiveLadder;
     double accountUnrealizedProfit = positionValues - unsoldStockCost;
     return Row(
