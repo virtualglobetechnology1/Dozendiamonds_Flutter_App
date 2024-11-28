@@ -115,5 +115,6 @@ class MoveToLadderProvider extends ChangeNotifier {
       newNumberofStepsBelow = (currentPrice / newStepSize).floor();
       newCashNeeded = currentPrice / 2 * newNumberofStepsBelow * newOrderSize;
     }
+    // newCashNeeded - cashNeededSum
   }
 }
