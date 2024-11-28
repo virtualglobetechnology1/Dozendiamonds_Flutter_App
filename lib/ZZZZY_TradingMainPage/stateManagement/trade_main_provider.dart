@@ -118,13 +118,16 @@ class TradeMainProvider extends ChangeNotifier {
   Future<void> switchingTradeMode(int indexValue) async {
     if (indexValue == 0) {
       await SettingRestApiService().switchingTradeMode(
-          SwitchingTradingModeRequest(tradingMode: "SIMULATION")); //'Simulation'));
+          // SwitchingTradingModeRequest(tradingMode: "SIMULATION")); //'Simulation'));
+          SwitchingTradingModeRequest(tradingMode: "SIMULATION-PAPER'")); //'Simulation'));
     } else if (indexValue == 1) {
       await SettingRestApiService().switchingTradeMode(
-          SwitchingTradingModeRequest(tradingMode: "PRACTICEMARKET")); //'PracticeMarket'));
+          // SwitchingTradingModeRequest(tradingMode: "PRACTICEMARKET")); //'PracticeMarket'));
+          SwitchingTradingModeRequest(tradingMode: "REALTIME-PAPER")); //'PracticeMarket'));
     } else {
       await SettingRestApiService().switchingTradeMode(
-          SwitchingTradingModeRequest(tradingMode: "REALMARKET")); //'RealMarket'));
+          // SwitchingTradingModeRequest(tradingMode: "REALMARKET")); //'RealMarket'));
+          SwitchingTradingModeRequest(tradingMode: "REAL")); //'RealMarket'));
     }
     notifyListeners();
   }
@@ -241,10 +244,12 @@ class TradeMainProvider extends ChangeNotifier {
         _isAbleToSendCsv = res.data!.isAbleToSendCsv!;
         _singleLadderExist = res.data!.anyLadderExists!;
         if ((res.data!.currentTradingStatus ?? "").toUpperCase() ==
-            "SIMULATION") {
+            "SIMULATION-PAPER") {
+            // "SIMULATION") {
           tradingOptions = TradingOptions.simulationTradingWithSimulatedPrices;
         } else if ((res.data!.currentTradingStatus ?? "").toUpperCase() ==
-            "PRACTICEMARKET") {
+            "REALTIME-PAPER") {
+            // "PRACTICEMARKET") {
           tradingOptions = TradingOptions.simulationTradingWithRealValues;
         } else {
           tradingOptions = TradingOptions.tradingWithRealCash;

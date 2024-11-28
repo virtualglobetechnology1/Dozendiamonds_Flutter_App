@@ -7,6 +7,8 @@ import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
 import 'package:dozen_diamond/merge_ladder/model/ladder_list_model.dart'
     as merge_ladder;
+import 'package:dozen_diamond/move_funds_to_ladder/model/ladder_list_model.dart'
+as move_funds_to_ladder;
 import 'package:dozen_diamond/modify_ladder_target_price/stateManagment/modifyLadderTargetPriceProvider.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -20,6 +22,7 @@ import '../../global/functions/helper.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
+import '../../move_funds_to_ladder/stateManagement/move_funds_to_ladder_provider.dart';
 import '../models/delete_ladder_request.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
 import 'package:flutter/material.dart';
@@ -60,6 +63,7 @@ class _LadderTabState extends State<LadderTab> {
   late FundsProvider fundsProvider;
   late LadderProvider ladderProvider;
   late ModifyLadderTargetPriceProvider modifyLadderTargetPriceProvider;
+  late MoveFundsToLadderProvider moveFundsToLadderProvider;
 
   @override
   void initState() {
@@ -783,6 +787,96 @@ class _LadderTabState extends State<LadderTab> {
                   },
                 ),
               ),
+
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    "Move Funds to Ladder",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {
+                    Navigator.pop(context);
+
+                    if (stockLadder.ladders.length >= 2) {
+
+                      List<Ladder> initialBoughtLadderList = stockLadder.ladders
+                          .where((ladder) => (ladder.ladCurrentQuantity > 0 &&
+                          ladder.ladId != ladderData.ladId))
+                          .toList();
+
+                      if (initialBoughtLadderList.isNotEmpty &&
+                          ladderData.ladCurrentQuantity > 0) {
+                        moveFundsToLadderProvider.availableCashInAccount =
+                            double.parse(fundsProvider.accountCashDetails?.data
+                                ?.accountUnallocatedCash ??
+                                '1000000'); // add this value from api later
+
+                        print("below is move funds to ladder current price");
+
+                        moveFundsToLadderProvider.currentPrice = stockLadder.currentPrice; //4437; // add this value from api later
+
+                        await storeValueInLadderL1ForMoveFundsToLadder(context, ladderData);
+
+                        await storeValueInLadderListForMoveFundsToLadder(
+                            context, initialBoughtLadderList);
+
+                        navigationProvider.previousSelectedIndex =
+                            navigationProvider.selectedIndex;
+                        navigationProvider.selectedIndex = 17;
+                      } else {
+                        showDialog(
+                          context: context,
+                          builder: (context) => mergeLadderAlertDialog(context,
+                              "You can't move funds to ladder who's initial buy does not take place or Ladder reached his target price"),
+                        );
+                      }
+                    } else {
+                      showDialog(
+                        context: context,
+                        builder: (context) => mergeLadderAlertDialog(context,
+                            "You should have more than 1 ladders of same stock to move funds to ladders with initial buy done"),
+                      );
+                    }
+
+                    // modifyLadderTargetPriceProvider.ladId =
+                    //     ladderData.ladId ?? 0;
+                    // modifyLadderTargetPriceProvider.currentPrice =
+                    //     stockLadder.currentPrice;
+                    // modifyLadderTargetPriceProvider.cashAllocated =
+                    //     ladderData.ladCashAllocated;
+                    // modifyLadderTargetPriceProvider.initialBuyExecuted =
+                    //     ladderData.ladInitialBuyExecuted;
+                    // modifyLadderTargetPriceProvider.initialBuyQuantity =
+                    //     ladderData.ladInitialBuyQuantity;
+                    // modifyLadderTargetPriceProvider.targetPrice =
+                    //     ladderData.ladTargetPrice;
+                    // modifyLadderTargetPriceProvider.stepSize =
+                    //     ladderData.ladStepSize;
+                    // modifyLadderTargetPriceProvider.orderSize =
+                    //     ladderData.ladDefaultBuySellQuantity;
+                    // modifyLadderTargetPriceProvider.quantitiesOwned =
+                    //     ladderData.ladCurrentQuantity;
+                    // modifyLadderTargetPriceProvider.cashNeeded =
+                    //     ladderData.ladCashNeeded;
+                    // modifyLadderTargetPriceProvider.numberOfStepsAbove =
+                    //     ladderData.ladNumOfStepsAbove;
+                    // navigationProvider.previousSelectedIndex =
+                    //     navigationProvider.selectedIndex;
+                    // navigationProvider.selectedIndex = 16;
+                  },
+                ),
+              ),
+
               TextButton(
                 onPressed: () async {
                   // deleteLadder(ladderData);
@@ -1646,6 +1740,80 @@ class _LadderTabState extends State<LadderTab> {
     );
   }
 
+  storeValueInLadderL1ForMoveFundsToLadder(BuildContext context, Ladder ladderData) {
+    moveFundsToLadderProvider.selectedLadderL1 = move_funds_to_ladder.Ladder(
+      ladId: ladderData.ladId ?? 0,
+      ladUserId: ladderData.ladUserId ?? 0,
+      ladDefinitionId: ladderData.ladDefinitionId,
+      ladPositionId: ladderData.ladPositionId,
+      ladTicker: ladderData.ladTicker,
+      ladName: ladderData.ladName,
+      ladStatus: (ladderData.ladStatus == FilterOption.active)
+          ? move_funds_to_ladder.FilterOption.active
+          : move_funds_to_ladder.FilterOption.inactive,
+      ladTickerId: ladderData.ladTickerId ?? 0,
+      ladExchange: ladderData.ladExchange,
+      ladTradingMode: ladderData.ladTradingMode,
+      ladCashAllocated: ladderData.ladCashAllocated.toString(),
+      ladCashGain: ladderData.ladCashGain.toString(),
+      ladCashLeft: ladderData.ladCashLeft.toString(),
+      ladLastTradePrice: ladderData.ladLastTradePrice,
+      ladLastTradeOrderPrice: ladderData.ladLastTradeOrderPrice,
+      ladMinimumPrice: ladderData.ladMinimumPrice.toString(),
+      ladExtraCashGenerated: ladderData.ladExtraCashGenerated.toString(),
+      ladExtraCashLeft: ladderData.ladExtraCashLeft.toString(),
+      ladRealizedProfit: ladderData.ladRealizedProfit.toString(),
+      ladInitialBuyQuantity: ladderData.ladInitialBuyQuantity,
+      ladDefaultBuySellQuantity: ladderData.ladDefaultBuySellQuantity,
+      ladTargetPrice: ladderData.ladTargetPrice.toString(),
+      ladNumOfStepsAbove: ladderData.ladNumOfStepsAbove,
+      ladNumOfStepsBelow: ladderData.ladNumOfStepsBelow,
+      ladCashNeeded: ladderData.ladCashNeeded.toString(),
+      ladInitialBuyPrice: ladderData.ladInitialBuyPrice.toString(),
+      ladCurrentQuantity: ladderData.ladCurrentQuantity,
+      ladInitialBuyExecuted: ladderData.ladInitialBuyExecuted,
+    );
+  }
+
+  storeValueInLadderListForMoveFundsToLadder(BuildContext context, List<Ladder> ladderDataList) {
+    moveFundsToLadderProvider.ladderList.clear();
+    for (int i = 0; i < ladderDataList.length; i++) {
+      moveFundsToLadderProvider.ladderList.add(move_funds_to_ladder.Ladder(
+        ladId: ladderDataList[i].ladId ?? 0,
+        ladUserId: ladderDataList[i].ladUserId ?? 0,
+        ladDefinitionId: ladderDataList[i].ladDefinitionId,
+        ladPositionId: ladderDataList[i].ladPositionId,
+        ladTicker: ladderDataList[i].ladTicker,
+        ladName: ladderDataList[i].ladName,
+        ladStatus: (ladderDataList[i].ladStatus == FilterOption.active)
+            ? move_funds_to_ladder.FilterOption.active
+            : move_funds_to_ladder.FilterOption.inactive,
+        ladTickerId: ladderDataList[i].ladTickerId ?? 0,
+        ladExchange: ladderDataList[i].ladExchange,
+        ladTradingMode: ladderDataList[i].ladTradingMode,
+        ladCashAllocated: ladderDataList[i].ladCashAllocated.toString(),
+        ladCashGain: ladderDataList[i].ladCashGain.toString(),
+        ladCashLeft: ladderDataList[i].ladCashLeft.toString(),
+        ladLastTradePrice: ladderDataList[i].ladLastTradePrice,
+        ladLastTradeOrderPrice: ladderDataList[i].ladLastTradeOrderPrice,
+        ladMinimumPrice: ladderDataList[i].ladMinimumPrice.toString(),
+        ladExtraCashGenerated:
+        ladderDataList[i].ladExtraCashGenerated.toString(),
+        ladExtraCashLeft: ladderDataList[i].ladExtraCashLeft.toString(),
+        ladRealizedProfit: ladderDataList[i].ladRealizedProfit.toString(),
+        ladInitialBuyQuantity: ladderDataList[i].ladInitialBuyQuantity,
+        ladDefaultBuySellQuantity: ladderDataList[i].ladDefaultBuySellQuantity,
+        ladTargetPrice: ladderDataList[i].ladTargetPrice.toString(),
+        ladNumOfStepsAbove: ladderDataList[i].ladNumOfStepsAbove,
+        ladNumOfStepsBelow: ladderDataList[i].ladNumOfStepsBelow,
+        ladCashNeeded: ladderDataList[i].ladCashNeeded.toString(),
+        ladInitialBuyPrice: ladderDataList[i].ladInitialBuyPrice.toString(),
+        ladCurrentQuantity: ladderDataList[i].ladCurrentQuantity,
+        ladInitialBuyExecuted: ladderDataList[i].ladInitialBuyExecuted,
+      ));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     fundsProvider = Provider.of<FundsProvider>(context, listen: true);
@@ -1655,6 +1823,7 @@ class _LadderTabState extends State<LadderTab> {
     mergeLadderProvider =
         Provider.of<MergeLadderProvider>(context, listen: true);
     ladderProvider = Provider.of<LadderProvider>(context, listen: true);
+    moveFundsToLadderProvider = Provider.of<MoveFundsToLadderProvider>(context, listen: true);
     modifyLadderTargetPriceProvider =
         Provider.of<ModifyLadderTargetPriceProvider>(context, listen: true);
     return Consumer<ThemeProvider>(builder: (context, value, child) {

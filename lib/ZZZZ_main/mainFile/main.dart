@@ -40,6 +40,7 @@ import '../../manage_brokers/stateManagement/manage_brokers_provider.dart';
 import '../../manage_brokers/upstox/stateManagement/upstox_broker_provider.dart';
 import '../../merge_ladder/stateManagement/dart/merge_ladder_provider.dart';
 import '../../modify_ladder_target_price/stateManagment/modifyLadderTargetPriceProvider.dart';
+import '../../move_funds_to_ladder/stateManagement/move_funds_to_ladder_provider.dart';
 import '../../replicate_or_reduce/stateManagement/replicate_or_reduce_provider.dart';
 import '../../subscriptions/stateManagement/subscription_provider.dart';
 import '../services/push_notification.dart';
@@ -137,6 +138,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: SmcBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: PaachPaisaBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: ReplicateOrReduceProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: MoveFundsToLadderProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
