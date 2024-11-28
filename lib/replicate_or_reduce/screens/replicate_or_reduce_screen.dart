@@ -14,7 +14,6 @@ import '../../global/widgets/text_form_field_input_decoration.dart';
 import '../stateManagement/replicate_or_reduce_provider.dart';
 
 class ReplicateOrReduceScreen extends StatelessWidget {
-
   late NavigationProvider navigationProvider;
   late CurrencyConstants currencyConstantsProvider;
   late ReplicateOrReduceProvider replicateOrReduceProvider;
@@ -53,68 +52,65 @@ class ReplicateOrReduceScreen extends StatelessWidget {
                           SizedBox(
                             height: AppBar().preferredSize.height * 1.5,
                           ),
-
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: [
-                              Expanded(
-                                child: GestureDetector(
-                                  onTap: () {
-                                    replicateOrReduceProvider.selectedReplicateOrReduceOptions = "Replicate";
-                                  },
-                                  child: CustomContainer(
-                                      borderRadius: 8,
-                                    height: 60,
-                                    backgroundColor: (replicateOrReduceProvider.selectedReplicateOrReduceOptions == "Replicate")?Color(0xff23a42e):Colors.black,
-                                    child: Center(
-                                      child: Text(
-                                        "Replicate",
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                            fontSize: 18,
-                                            fontWeight: FontWeight.w500
-                                        )
-                                      ),
-                                    )
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                Expanded(
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      replicateOrReduceProvider
+                                              .selectedReplicateOrReduceOptions =
+                                          "Replicate";
+                                    },
+                                    child: CustomContainer(
+                                        borderRadius: 8,
+                                        height: 60,
+                                        backgroundColor: (replicateOrReduceProvider
+                                                    .selectedReplicateOrReduceOptions ==
+                                                "Replicate")
+                                            ? Color(0xff23a42e)
+                                            : Colors.black,
+                                        child: Center(
+                                          child: Text("Replicate",
+                                              style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 18,
+                                                  fontWeight: FontWeight.w500)),
+                                        )),
                                   ),
                                 ),
-                              ),
-
-                              SizedBox(
-                                width: 30
-                              ),
-
-                              Expanded(
-                                child: GestureDetector(
-                                  onTap: () {
-                                    replicateOrReduceProvider.selectedReplicateOrReduceOptions = "Reduce";                                  },
-                                  child: CustomContainer(
-                                    borderRadius: 8,
-                                    height: 60,
-                                      backgroundColor: (replicateOrReduceProvider.selectedReplicateOrReduceOptions == "Reduce")?Color(0xff23a42e):Colors.black,
-                                      child: Center(
-
-                                        child: Text(
-                                            "Reduce",
-                                            style: TextStyle(
-                                                color: Colors.white,
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.w500
-                                            )
-                                        ),
-                                      )
+                                SizedBox(width: 30),
+                                Expanded(
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      replicateOrReduceProvider
+                                              .selectedReplicateOrReduceOptions =
+                                          "Reduce";
+                                    },
+                                    child: CustomContainer(
+                                        borderRadius: 8,
+                                        height: 60,
+                                        backgroundColor: (replicateOrReduceProvider
+                                                    .selectedReplicateOrReduceOptions ==
+                                                "Reduce")
+                                            ? Color.fromARGB(255, 193, 84, 34)
+                                            : Colors.black,
+                                        child: Center(
+                                          child: Text("Reduce",
+                                              style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 18,
+                                                  fontWeight: FontWeight.w500)),
+                                        )),
                                   ),
-                                ),
-                              )
-                            ]
-                          ),
-
-                          SizedBox(
-                            height: 20
-                          ),
-
-                          (replicateOrReduceProvider.selectedReplicateOrReduceOptions == "Reduce")
-                              ?buildReduceSection(context):buildReplicateSection(context),
+                                )
+                              ]),
+                          SizedBox(height: 20),
+                          (replicateOrReduceProvider
+                                      .selectedReplicateOrReduceOptions ==
+                                  "Reduce")
+                              ? buildReduceSection(context)
+                              : buildReplicateSection(context),
                         ],
                       ),
                     ),
@@ -124,7 +120,7 @@ class ReplicateOrReduceScreen extends StatelessWidget {
                   backButton: true,
                   widthOfWidget: screenWidth,
                   backIndex:
-                  1, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                      1, //these leadingAction button is not working, I have tired making it work, but it isn't.
                 )
               ],
             ),
@@ -137,71 +133,40 @@ class ReplicateOrReduceScreen extends StatelessWidget {
   Widget buildReplicateSection(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 5.0, right: 5),
-      child: Column(
-        children: [
-
-          buildReplicateTradeNoteSection(context),
-
-          SizedBox(
-            height: 20
-          ),
-
-          buildReplicateUnitField(context),
-
-          SizedBox(
-              height: 10
-          ),
-
-          buildReplicateSellPriceField(context),
-
-          SizedBox(
-            height: 30
-          ),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              buildReplicateButton(context),
-            ],
-          ),
-        ]
-      ),
+      child: Column(children: [
+        buildReplicateTradeNoteSection(context),
+        SizedBox(height: 20),
+        buildReplicateUnitField(context),
+        SizedBox(height: 10),
+        buildReplicateSellPriceField(context),
+        SizedBox(height: 30),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            buildReplicateButton(context),
+          ],
+        ),
+      ]),
     );
   }
 
   Widget buildReduceSection(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 5, right: 5.0),
-      child: Column(
+      child: Column(children: [
+        buildReduceTradeNoteSection(context),
+        SizedBox(height: 20),
+        buildReduceUnitField(context),
+        SizedBox(height: 10),
+        buildReduceSellPriceField(context),
+        SizedBox(height: 30),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-
-            buildReduceTradeNoteSection(context),
-
-            SizedBox(
-                height: 20
-            ),
-
-            buildReduceUnitField(context),
-
-            SizedBox(
-                height: 10
-            ),
-
-            buildReduceSellPriceField(context),
-
-            SizedBox(
-                height: 30
-            ),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                buildReduceButton(context),
-              ],
-            ),
-
-          ]
-      ),
+            buildReduceButton(context),
+          ],
+        ),
+      ]),
     );
   }
 
@@ -218,10 +183,8 @@ class ReplicateOrReduceScreen extends StatelessWidget {
                 SizedBox(
                   width: 27,
                   height: 27,
-                  child: InfoIconDisplay().infoIconDisplay(
-                      context,
-                      "Replicate Units",
-                      "Unit that you want to Replicate"),
+                  child: InfoIconDisplay().infoIconDisplay(context,
+                      "Replicate Units", "Unit that you want to Replicate"),
                 )
               ],
             ),
@@ -236,32 +199,29 @@ class ReplicateOrReduceScreen extends StatelessWidget {
                       inputFormatters: <TextInputFormatter>[
                         FilteringTextInputFormatter.digitsOnly
                       ],
-                      controller: replicateOrReduceProvider.replicateUnitsTextEditingController,
-                      onChanged: (inputNumberOfStepsAbove) {
-
-                      },
+                      controller: replicateOrReduceProvider
+                          .replicateUnitsTextEditingController,
+                      onChanged: (inputNumberOfStepsAbove) {},
                       decoration: allocatedAmountFieldDecoration(
-                          null, themeProvider.defaultTheme).copyWith(
-                        // labelText: "0",
-                          hintText: "0",
-                          hintStyle: TextStyle(
-                            color: Colors.white,
-                          )
-                      ),
+                              null, themeProvider.defaultTheme)
+                          .copyWith(
+                              // labelText: "0",
+                              hintText: "0",
+                              hintStyle: TextStyle(
+                                color: Colors.white,
+                              )),
                       keyboardType: TextInputType.number,
                     ),
                   ),
                 ],
               ),
             ),
-
           ],
         ),
-
         (replicateOrReduceProvider.replicateUnitesFieldErrorText == "")
             ? Container()
             : Text(replicateOrReduceProvider.replicateUnitesFieldErrorText,
-            style: TextStyle(color: Colors.red))
+                style: TextStyle(color: Colors.red))
       ],
     );
   }
@@ -279,10 +239,8 @@ class ReplicateOrReduceScreen extends StatelessWidget {
                 SizedBox(
                   width: 27,
                   height: 27,
-                  child: InfoIconDisplay().infoIconDisplay(
-                      context,
-                      "Sell Price",
-                      "Price you want to sell these units"),
+                  child: InfoIconDisplay().infoIconDisplay(context,
+                      "Sell Price", "Price you want to sell these units"),
                 )
               ],
             ),
@@ -297,27 +255,23 @@ class ReplicateOrReduceScreen extends StatelessWidget {
                       inputFormatters: <TextInputFormatter>[
                         FilteringTextInputFormatter.digitsOnly
                       ],
-                      controller: replicateOrReduceProvider.replicateSellPriceTextEditingController,
-                      onTap: () {
-
-                      },
-                      onChanged: (onChangeValue) {
-
-                      },
-
+                      controller: replicateOrReduceProvider
+                          .replicateSellPriceTextEditingController,
+                      onTap: () {},
+                      onChanged: (onChangeValue) {},
                       decoration: allocatedAmountFieldDecoration(
-                          CurrencyIcon(
-                              size: 18,
-                              color: themeProvider.defaultTheme
-                                  ? Colors.black
-                                  : Colors.white),
-                          themeProvider.defaultTheme).copyWith(
-                        // labelText: "0",
-                        hintText: "0",
-                          hintStyle: TextStyle(
-                            color: Colors.white,
-                          )
-                      ),
+                              CurrencyIcon(
+                                  size: 18,
+                                  color: themeProvider.defaultTheme
+                                      ? Colors.black
+                                      : Colors.white),
+                              themeProvider.defaultTheme)
+                          .copyWith(
+                              // labelText: "0",
+                              hintText: "0",
+                              hintStyle: TextStyle(
+                                color: Colors.white,
+                              )),
                       keyboardType: TextInputType.number,
                     ),
                   ),
@@ -326,11 +280,10 @@ class ReplicateOrReduceScreen extends StatelessWidget {
             ),
           ],
         ),
-
         (replicateOrReduceProvider.replicateSellPriceFieldErrorText == "")
             ? Container()
             : Text(replicateOrReduceProvider.replicateSellPriceFieldErrorText,
-            style: TextStyle(color: Colors.red))
+                style: TextStyle(color: Colors.red))
       ],
     );
   }
@@ -339,8 +292,7 @@ class ReplicateOrReduceScreen extends StatelessWidget {
     return ElevatedButton(
       style: OutlinedButton.styleFrom(
         backgroundColor: Colors.blue,
-        padding:
-        const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(5),
         ),
@@ -349,45 +301,49 @@ class ReplicateOrReduceScreen extends StatelessWidget {
         ),
       ),
       onPressed: () {
-
-        if(replicateOrReduceProvider.replicateUnitsTextEditingController.text == "") {
-
-          replicateOrReduceProvider.replicateUnitesFieldErrorText = "Enter Replicate Units";
-
+        if (replicateOrReduceProvider
+                .replicateUnitsTextEditingController.text ==
+            "") {
+          replicateOrReduceProvider.replicateUnitesFieldErrorText =
+              "Enter Replicate Units";
         } else {
           replicateOrReduceProvider.replicateUnitesFieldErrorText = "";
         }
 
-        if(replicateOrReduceProvider.replicateSellPriceTextEditingController.text == "") {
-
-            replicateOrReduceProvider.replicateSellPriceFieldErrorText = "Enter Replicate Sell Price";
-
+        if (replicateOrReduceProvider
+                .replicateSellPriceTextEditingController.text ==
+            "") {
+          replicateOrReduceProvider.replicateSellPriceFieldErrorText =
+              "Enter Replicate Sell Price";
         } else {
           replicateOrReduceProvider.replicateSellPriceFieldErrorText = "";
         }
 
-        if(replicateOrReduceProvider.replicateUnitsTextEditingController.text != "" && replicateOrReduceProvider.replicateSellPriceTextEditingController.text != "") {
-          if(int.parse(replicateOrReduceProvider.replicateUnitsTextEditingController.text) <= 0) {
-            replicateOrReduceProvider.replicateUnitesFieldErrorText = "Replicate Unit can't be 0";
-          } else if(int.parse(replicateOrReduceProvider.replicateSellPriceTextEditingController.text) <= 0) {
-            replicateOrReduceProvider.replicateSellPriceFieldErrorText = "Replicate Sell Price can't be 0";
+        if (replicateOrReduceProvider
+                    .replicateUnitsTextEditingController.text !=
+                "" &&
+            replicateOrReduceProvider
+                    .replicateSellPriceTextEditingController.text !=
+                "") {
+          if (int.parse(replicateOrReduceProvider
+                  .replicateUnitsTextEditingController.text) <=
+              0) {
+            replicateOrReduceProvider.replicateUnitesFieldErrorText =
+                "Replicate Unit can't be 0";
+          } else if (int.parse(replicateOrReduceProvider
+                  .replicateSellPriceTextEditingController.text) <=
+              0) {
+            replicateOrReduceProvider.replicateSellPriceFieldErrorText =
+                "Replicate Sell Price can't be 0";
           } else {
-
             replicateOrReduceProvider.replicateUnitesFieldErrorText = "";
             replicateOrReduceProvider.replicateSellPriceFieldErrorText = "";
             replicateOrReduceProvider.replicateTrade();
           }
-
         }
-
       },
-      child: const Text(
-        'Replicate',
-        textAlign: TextAlign.center,
-          style: TextStyle(
-              color: Colors.white
-          )
-      ),
+      child: const Text('Replicate',
+          textAlign: TextAlign.center, style: TextStyle(color: Colors.white)),
     );
   }
 
@@ -404,10 +360,8 @@ class ReplicateOrReduceScreen extends StatelessWidget {
                 SizedBox(
                   width: 27,
                   height: 27,
-                  child: InfoIconDisplay().infoIconDisplay(
-                      context,
-                      "Reduce Units",
-                      "Unit that you want to Replicate"),
+                  child: InfoIconDisplay().infoIconDisplay(context,
+                      "Reduce Units", "Unit that you want to Replicate"),
                 )
               ],
             ),
@@ -422,32 +376,29 @@ class ReplicateOrReduceScreen extends StatelessWidget {
                       inputFormatters: <TextInputFormatter>[
                         FilteringTextInputFormatter.digitsOnly
                       ],
-                      controller: replicateOrReduceProvider.reduceUnitsTextEditingController,
-                      onChanged: (inputNumberOfStepsAbove) {
-
-                      },
+                      controller: replicateOrReduceProvider
+                          .reduceUnitsTextEditingController,
+                      onChanged: (inputNumberOfStepsAbove) {},
                       decoration: allocatedAmountFieldDecoration(
-                          null, themeProvider.defaultTheme).copyWith(
-                        // labelText: "0",
-                          hintText: "0",
-                          hintStyle: TextStyle(
-                            color: Colors.white,
-                          )
-                      ),
+                              null, themeProvider.defaultTheme)
+                          .copyWith(
+                              // labelText: "0",
+                              hintText: "0",
+                              hintStyle: TextStyle(
+                                color: Colors.white,
+                              )),
                       keyboardType: TextInputType.number,
                     ),
                   ),
                 ],
               ),
             ),
-
           ],
         ),
-
         (replicateOrReduceProvider.reduceUnitesFieldErrorText == "")
             ? Container()
             : Text(replicateOrReduceProvider.reduceUnitesFieldErrorText,
-            style: TextStyle(color: Colors.red))
+                style: TextStyle(color: Colors.red))
       ],
     );
   }
@@ -465,10 +416,8 @@ class ReplicateOrReduceScreen extends StatelessWidget {
                 SizedBox(
                   width: 27,
                   height: 27,
-                  child: InfoIconDisplay().infoIconDisplay(
-                      context,
-                      "Sell Price",
-                      "Price you want to sell these units"),
+                  child: InfoIconDisplay().infoIconDisplay(context,
+                      "Sell Price", "Price you want to sell these units"),
                 )
               ],
             ),
@@ -483,27 +432,23 @@ class ReplicateOrReduceScreen extends StatelessWidget {
                       inputFormatters: <TextInputFormatter>[
                         FilteringTextInputFormatter.digitsOnly
                       ],
-                      controller: replicateOrReduceProvider.reduceSellPriceTextEditingController,
-                      onTap: () {
-
-                      },
-                      onChanged: (onChangeValue) {
-
-                      },
-
+                      controller: replicateOrReduceProvider
+                          .reduceSellPriceTextEditingController,
+                      onTap: () {},
+                      onChanged: (onChangeValue) {},
                       decoration: allocatedAmountFieldDecoration(
-                          CurrencyIcon(
-                              size: 18,
-                              color: themeProvider.defaultTheme
-                                  ? Colors.black
-                                  : Colors.white),
-                          themeProvider.defaultTheme).copyWith(
-                        // labelText: "0",
-                          hintText: "0",
-                          hintStyle: TextStyle(
-                            color: Colors.white,
-                          )
-                      ),
+                              CurrencyIcon(
+                                  size: 18,
+                                  color: themeProvider.defaultTheme
+                                      ? Colors.black
+                                      : Colors.white),
+                              themeProvider.defaultTheme)
+                          .copyWith(
+                              // labelText: "0",
+                              hintText: "0",
+                              hintStyle: TextStyle(
+                                color: Colors.white,
+                              )),
                       keyboardType: TextInputType.number,
                     ),
                   ),
@@ -512,11 +457,10 @@ class ReplicateOrReduceScreen extends StatelessWidget {
             ),
           ],
         ),
-
         (replicateOrReduceProvider.reduceSellPriceFieldErrorText == "")
             ? Container()
             : Text(replicateOrReduceProvider.replicateSellPriceFieldErrorText,
-            style: TextStyle(color: Colors.red))
+                style: TextStyle(color: Colors.red))
       ],
     );
   }
@@ -525,8 +469,7 @@ class ReplicateOrReduceScreen extends StatelessWidget {
     return ElevatedButton(
       style: OutlinedButton.styleFrom(
         backgroundColor: Colors.blue,
-        padding:
-        const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(5),
         ),
@@ -535,65 +478,63 @@ class ReplicateOrReduceScreen extends StatelessWidget {
         ),
       ),
       onPressed: () {
-        if(replicateOrReduceProvider.reduceUnitsTextEditingController.text == "") {
-
-            replicateOrReduceProvider.reduceUnitesFieldErrorText = "Enter Replicate Units";
-
-
+        if (replicateOrReduceProvider.reduceUnitsTextEditingController.text ==
+            "") {
+          replicateOrReduceProvider.reduceUnitesFieldErrorText =
+              "Enter Replicate Units";
         } else {
           replicateOrReduceProvider.reduceUnitesFieldErrorText = "";
         }
 
-        if(replicateOrReduceProvider.reduceSellPriceTextEditingController.text == "") {
-
-            replicateOrReduceProvider.reduceSellPriceFieldErrorText = "Enter Reduce Sell Price";
-
+        if (replicateOrReduceProvider
+                .reduceSellPriceTextEditingController.text ==
+            "") {
+          replicateOrReduceProvider.reduceSellPriceFieldErrorText =
+              "Enter Reduce Sell Price";
         } else {
           replicateOrReduceProvider.reduceSellPriceFieldErrorText = "";
         }
 
-        if(replicateOrReduceProvider.reduceUnitsTextEditingController.text != "" && replicateOrReduceProvider.reduceSellPriceTextEditingController.text != "") {
-
-          if(int.parse(replicateOrReduceProvider.reduceUnitsTextEditingController.text) <= 0) {
-            replicateOrReduceProvider.reduceUnitesFieldErrorText = "Replicate Unit can't be 0";
-          } else if(int.parse(replicateOrReduceProvider.reduceSellPriceTextEditingController.text) <= 0) {
-            replicateOrReduceProvider.reduceSellPriceFieldErrorText = "Reduce Sell Price can't be 0";
+        if (replicateOrReduceProvider.reduceUnitsTextEditingController.text !=
+                "" &&
+            replicateOrReduceProvider
+                    .reduceSellPriceTextEditingController.text !=
+                "") {
+          if (int.parse(replicateOrReduceProvider
+                  .reduceUnitsTextEditingController.text) <=
+              0) {
+            replicateOrReduceProvider.reduceUnitesFieldErrorText =
+                "Replicate Unit can't be 0";
+          } else if (int.parse(replicateOrReduceProvider
+                  .reduceSellPriceTextEditingController.text) <=
+              0) {
+            replicateOrReduceProvider.reduceSellPriceFieldErrorText =
+                "Reduce Sell Price can't be 0";
           } else {
-
             replicateOrReduceProvider.reduceUnitesFieldErrorText = "";
             replicateOrReduceProvider.reduceSellPriceFieldErrorText = "";
             replicateOrReduceProvider.reduceTrade();
           }
         }
       },
-      child: const Text(
-        'Reduce',
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: Colors.white
-        )
-      ),
+      child: const Text('Reduce',
+          textAlign: TextAlign.center, style: TextStyle(color: Colors.white)),
     );
   }
 
   Widget buildReplicateTradeNoteSection(BuildContext context) {
     return CustomContainer(
-      padding: 0,
-      margin: EdgeInsets.zero,
-      paddingEdge: EdgeInsets.zero,
-      backgroundColor: Colors.transparent,
-      borderColor: Colors.white,
-
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Text(
-          "Note: The 'Sell Price' refers to the price at which the stocks, purchased during trade replication, will subsequently be sold.",
-          style: TextStyle(
-            color: Colors.white
-          )
-        ),
-      )
-    );
+        padding: 0,
+        margin: EdgeInsets.zero,
+        paddingEdge: EdgeInsets.zero,
+        backgroundColor: Colors.transparent,
+        borderColor: Colors.white,
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Text(
+              "Note: The 'Sell Price' refers to the price at which the stocks, purchased during trade replication, will subsequently be sold.",
+              style: TextStyle(color: Colors.white)),
+        ));
   }
 
   Widget buildReduceTradeNoteSection(BuildContext context) {
@@ -603,16 +544,11 @@ class ReplicateOrReduceScreen extends StatelessWidget {
         paddingEdge: EdgeInsets.zero,
         backgroundColor: Colors.transparent,
         borderColor: Colors.white,
-
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Text(
               "Note: The 'Sell Price' refers to the price at which the stocks would be sold for reducing trade.",
-              style: TextStyle(
-                  color: Colors.white
-              )
-          ),
-        )
-    );
+              style: TextStyle(color: Colors.white)),
+        ));
   }
 }

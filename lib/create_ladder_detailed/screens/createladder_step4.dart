@@ -636,7 +636,6 @@ class _CreateLadder4State extends State<CreateLadder4> {
             ),
           ],
         ),
-
         buildStepAboveSuggestedSlider(context),
       ],
     );
@@ -720,7 +719,6 @@ class _CreateLadder4State extends State<CreateLadder4> {
             ),
           ],
         ),
-
         buildStepSizeSuggestedSlider(context),
       ],
     );
@@ -1101,6 +1099,11 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                       0)
                                                     stepsizeWarningUi(),
                                                   SizedBox(height: 5),
+                                                  Text(
+                                                      "Warning: Suggested values by user are used to guide the calculated values and may not be accepted exactly by the app",
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.yellow)),
                                                   SizedBox(height: 5),
                                                   SizedBox(height: 5),
                                                 ],
@@ -1264,78 +1267,97 @@ class _CreateLadder4State extends State<CreateLadder4> {
   }
 
   Widget buildStepAboveSuggestedSlider(BuildContext context) {
-
     double min = 1;
-    double max = double.parse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",",""));
-    double stepsAbove = double.parse(_stateProvider!.numberOfStepsAboveController.text.replaceAll(",",""));
+    double max = double.parse(_stateProvider!
+        .ladderCreationParametersScreen3.clpInitialBuyQuantity.text
+        .replaceAll(",", ""));
+    double stepsAbove = double.parse(
+        _stateProvider!.numberOfStepsAboveController.text.replaceAll(",", ""));
     return Slider(
-      value: (_stateProvider!
-          .numberOfStepsAboveController.text == "")?min:(stepsAbove > max)
-          ?max:(stepsAbove < min)?min:stepsAbove,
+      value: (_stateProvider!.numberOfStepsAboveController.text == "")
+          ? min
+          : (stepsAbove > max)
+              ? max
+              : (stepsAbove < min)
+                  ? min
+                  : stepsAbove,
       max: max,
-      divisions: int.parse((max-min).toStringAsFixed(0)),
+      divisions: int.parse((max - min).toStringAsFixed(0)),
       min: min,
-      label: _stateProvider!
-          .numberOfStepsAboveController.text,
+      label: _stateProvider!.numberOfStepsAboveController.text,
       onChanged: (double value) {
-        _stateProvider!
-            .numberOfStepsAboveController.value = TextEditingValue(
+        _stateProvider!.numberOfStepsAboveController.value = TextEditingValue(
           text: value.toString(),
-          selection: TextSelection.fromPosition(
-              TextPosition(
-                  offset: _stateProvider!
-                      .numberOfStepsAboveController.selection.baseOffset)),
+          selection: TextSelection.fromPosition(TextPosition(
+              offset: _stateProvider!
+                  .numberOfStepsAboveController.selection.baseOffset)),
         );
 
-
         _stateProvider!.updateNumberOfStepsAbove(
-          _stateProvider!
-              .numberOfStepsAboveController.text,
-          _stateProvider!
-              .numberOfStepsAboveController.selection.baseOffset,
+          _stateProvider!.numberOfStepsAboveController.text,
+          _stateProvider!.numberOfStepsAboveController.selection.baseOffset,
         );
 
         if (_stateProvider!.numberOfStepsAboveController.text != "" &&
-            _stateProvider!.numberOfStepsAboveController.text !=
-                "0") {
+            _stateProvider!.numberOfStepsAboveController.text != "0") {
           _stateProvider!.stepSizeController.text = (_stateProvider!
-              .calculateFieldStepSize(double.parse(_stateProvider!
-              .numberOfStepsAboveController.text)))
+                  .calculateFieldStepSize(double.parse(
+                      _stateProvider!.numberOfStepsAboveController.text)))
               .toStringAsFixed(2);
         }
       },
     );
   }
 
-
   Widget buildStepSizeSuggestedSlider(BuildContext context) {
-
-    double min = double.parse((((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0)) / (double.tryParse(_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity.text.replaceAll(",", "")) ?? 0.0)).toStringAsFixed(2));
-    double max = double.parse(((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ?? 0.0) - (double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0)).toStringAsFixed(2));
-    double stepsAbove = (_stateProvider!.stepSizeController.text == "")?min:double.parse(_stateProvider!.stepSizeController.text.replaceAll(",",""));
+    double min = double.parse(
+        (((double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpTargetPrice!.text.replaceAll(",", "")) ??
+                        0.0) -
+                    (double.tryParse(_stateProvider!
+                            .ladderCreationParametersScreen1
+                            .clpInitialPurchasePrice!
+                            .text
+                            .replaceAll(",", "")) ??
+                        0.0)) /
+                (double.tryParse(_stateProvider!.ladderCreationParametersScreen3
+                        .clpInitialBuyQuantity.text
+                        .replaceAll(",", "")) ??
+                    0.0))
+            .toStringAsFixed(2));
+    double max = double.parse(((double.tryParse(_stateProvider!
+                    .ladderCreationParametersScreen1.clpTargetPrice!.text
+                    .replaceAll(",", "")) ??
+                0.0) -
+            (double.tryParse(_stateProvider!.ladderCreationParametersScreen1
+                    .clpInitialPurchasePrice!.text
+                    .replaceAll(",", "")) ??
+                0.0))
+        .toStringAsFixed(2));
+    double stepsAbove = (_stateProvider!.stepSizeController.text == "")
+        ? min
+        : double.parse(
+            _stateProvider!.stepSizeController.text.replaceAll(",", ""));
     return Slider(
-      value: (_stateProvider!
-          .stepSizeController.text == "")?min:(stepsAbove > max)
-          ?max:(stepsAbove < min)?min:stepsAbove,
+      value: (_stateProvider!.stepSizeController.text == "")
+          ? min
+          : (stepsAbove > max)
+              ? max
+              : (stepsAbove < min)
+                  ? min
+                  : stepsAbove,
       max: max,
-      divisions: int.parse((max-min).toStringAsFixed(0)),
+      divisions: int.parse((max - min).toStringAsFixed(0)),
       min: min,
-      label: _stateProvider!
-          .stepSizeController.text,
+      label: _stateProvider!.stepSizeController.text,
       onChanged: (double value) {
-        _stateProvider!
-            .stepSizeController.value = TextEditingValue(
+        _stateProvider!.stepSizeController.value = TextEditingValue(
           text: value.toString(),
-          selection: TextSelection.fromPosition(
-              TextPosition(
-                  offset: _stateProvider!
-                      .stepSizeController.selection.baseOffset)),
+          selection: TextSelection.fromPosition(TextPosition(
+              offset: _stateProvider!.stepSizeController.selection.baseOffset)),
         );
 
-
         List<String> splittedValues =
-        doublValueSplitterBydot(_stateProvider!
-            .stepSizeController.text);
+            doublValueSplitterBydot(_stateProvider!.stepSizeController.text);
         _stateProvider!.updateStepSize(
           splittedValues[0],
           splittedValues[1],
@@ -1344,11 +1366,10 @@ class _CreateLadder4State extends State<CreateLadder4> {
 
         if (_stateProvider!.stepSizeController.text != "" &&
             _stateProvider!.stepSizeController.text != "0") {
-          _stateProvider!.numberOfStepsAboveController.text =
-              (_stateProvider!.calculateFieldNumberOfStepAbove(
-                  double.parse(
-                      _stateProvider!.stepSizeController.text)))
-                  .toString();
+          _stateProvider!.numberOfStepsAboveController.text = (_stateProvider!
+                  .calculateFieldNumberOfStepAbove(
+                      double.parse(_stateProvider!.stepSizeController.text)))
+              .toString();
         }
       },
     );
