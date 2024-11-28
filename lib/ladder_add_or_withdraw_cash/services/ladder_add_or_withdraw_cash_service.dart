@@ -28,8 +28,7 @@ class LadderAddOrWithdrawCashService {
       print("here is the request of the addCash ${jsonEncode(addCashRequest)}");
       var payload = jsonEncode(addCashRequest);
 
-      var url = Uri.parse(
-          "http://localhost:3000/api/v1/user/$userId/ladder/add-cash");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/add-cash");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
@@ -49,8 +48,7 @@ class LadderAddOrWithdrawCashService {
 
       var payload = jsonEncode(withdrawCashRequest);
 
-      var url = Uri.parse(
-          "http://localhost:3000/api/v1/user/$userId/ladder/withdraw-cash");
+      var url = Uri.parse("$baseUrl_v2$userId/ladder/withdraw-cash");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
