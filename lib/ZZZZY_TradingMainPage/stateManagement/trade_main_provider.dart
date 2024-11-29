@@ -119,7 +119,7 @@ class TradeMainProvider extends ChangeNotifier {
     if (indexValue == 0) {
       await SettingRestApiService().switchingTradeMode(
           // SwitchingTradingModeRequest(tradingMode: "SIMULATION")); //'Simulation'));
-          SwitchingTradingModeRequest(tradingMode: "SIMULATION-PAPER'")); //'Simulation'));
+          SwitchingTradingModeRequest(tradingMode: "SIMULATION-PAPER")); //'Simulation'));
     } else if (indexValue == 1) {
       await SettingRestApiService().switchingTradeMode(
           // SwitchingTradingModeRequest(tradingMode: "PRACTICEMARKET")); //'PracticeMarket'));
