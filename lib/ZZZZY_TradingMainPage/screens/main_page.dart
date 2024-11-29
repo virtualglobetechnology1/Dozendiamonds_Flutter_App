@@ -167,7 +167,6 @@ class _MainPageState extends State<MainPage>
     setState(() {
       email = pref.getString("reg_user_email") ?? "-";
     });
-
   }
 
   List<Function> tabsButtonVisibility = [];
@@ -578,7 +577,8 @@ class _MainPageState extends State<MainPage>
                       };
 
                       StartStopSmartApiWebsocketResponse? res =
-                          await TradeMainRestApiService().startStopSmartApiWebsocket(request);
+                          await TradeMainRestApiService()
+                              .startStopSmartApiWebsocket(request);
                     },
                     child: const Text(
                       "Stop Trading",
@@ -613,7 +613,9 @@ class _MainPageState extends State<MainPage>
                                       };
 
                                       StartStopSmartApiWebsocketResponse? res =
-                                          await TradeMainRestApiService().startStopSmartApiWebsocket(request);
+                                          await TradeMainRestApiService()
+                                              .startStopSmartApiWebsocket(
+                                                  request);
                                     });
                                   },
                                   child: Text("Start Trading",
@@ -1153,31 +1155,32 @@ class _MainPageState extends State<MainPage>
       Widget downloadCsv = setDownloadCsvDialog();
 
       // if(MediaQuery.of(context).size.width >= 1366) {
-      if(false) {
+      if (false) {
         return buildTradeForDesktop(context);
       } else {
-        return Center(
-          child: Container(
-            width: screenWidth,
-            child: DefaultTabController(
-              length: 5,
-              child: Scaffold(
-                key: _key,
-                drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-                floatingActionButtonLocation:
-                    FloatingActionButtonLocation.miniEndFloat,
-                body: SafeArea(
-                  child: Stack(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 60.0),
+        return DefaultTabController(
+          length: 5,
+          child: Scaffold(
+            key: _key,
+            drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+            floatingActionButtonLocation:
+                FloatingActionButtonLocation.miniEndFloat,
+            body: SafeArea(
+              child: Stack(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 60.0),
+                    child: Center(
+                      child: Container(
+                        width: screenWidth,
                         child: Column(
                           children: [
                             Container(
                               margin: const EdgeInsets.only(
                                   left: 20, right: 20, top: 0, bottom: 0),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   downloadCsv,
                                   if (_tabController.index == 0 &&
@@ -1194,7 +1197,8 @@ class _MainPageState extends State<MainPage>
                               margin: const EdgeInsets.only(
                                   left: 20, right: 10, top: 0, bottom: 0),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   if (_tradeMainProvider!.singleLadderExist &&
                                       !_tradeMainProvider!.simulationVisibility)
@@ -1256,27 +1260,25 @@ class _MainPageState extends State<MainPage>
                           ],
                         ),
                       ),
-                      if (widget.enableBackButton == false &&
-                          widget.enableMenuButton == true)
-                        CustomHomeAppBarWithProvider(
-                          backButton: false,
-                          leadingAction:
-                              _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
-                        ),
-                    ],
+                    ),
                   ),
-                ),
+                  if (widget.enableBackButton == false &&
+                      widget.enableMenuButton == true)
+                    CustomHomeAppBarWithProvider(
+                      backButton: false,
+                      leadingAction:
+                          _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                    ),
+                ],
               ),
             ),
           ),
         );
       }
-
-
     });
   }
 
-  Widget buildTradeForDesktop(BuildContext context){
+  Widget buildTradeForDesktop(BuildContext context) {
     return Stack(
       children: [
         Padding(
@@ -1291,66 +1293,62 @@ class _MainPageState extends State<MainPage>
                   children: [
                     if (_tabController.index == 0 &&
                         tradeMainProvider.singleLadderExist)
-                      Consumer<ThemeProvider>(
-                          builder: (context, value, child) {
-                            return expandCollapseLadderButton(
-                                value.defaultTheme);
-                          }),
+                      Consumer<ThemeProvider>(builder: (context, value, child) {
+                        return expandCollapseLadderButton(value.defaultTheme);
+                      }),
                   ],
                 ),
               ),
-
-              Row(
-                children:[
-                  Expanded(
-                    flex: 4,
-                    child: LadderTab(
-                        initiallyExpanded: tradeMainProvider.expandWidget,
-                        ladderlist: ladderlist1,
-                        ladderDataRequest: getLadderDataRequest,
-                        selectedTicker: selectedTickerSimulation != "Select ticker"
-                            ? selectedTickerSimulation
-                            : null),
-                  ),
-                  Expanded(
-                    flex: 2,
-                    child: TradesTab(
-                        toggleReturnPrice: _toggledOption,
-                        selectedTicker: selectedTickerSimulation != "Select ticker"
-                            ? selectedTickerSimulation
-                            : null),
-                  ),
-                  Expanded(
-                    flex: 3,
-                    child: OrdersTab(
-                        selectedTicker: selectedTickerSimulation != "Select ticker"
-                            ? selectedTickerSimulation
-                            : null),
-                  ),
-                  Expanded(
-                    flex: 2,
-                    child: PositionsTab(
-                        selectedTicker: selectedTickerSimulation != "Select ticker"
-                            ? selectedTickerSimulation
-                            : null),
-                  ),
-
-                  Expanded(
-                    flex: 3,
-                    child: const ActivityTab(),
-                  ),
-                ]
-              ),
+              Row(children: [
+                Expanded(
+                  flex: 4,
+                  child: LadderTab(
+                      initiallyExpanded: tradeMainProvider.expandWidget,
+                      ladderlist: ladderlist1,
+                      ladderDataRequest: getLadderDataRequest,
+                      selectedTicker:
+                          selectedTickerSimulation != "Select ticker"
+                              ? selectedTickerSimulation
+                              : null),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: TradesTab(
+                      toggleReturnPrice: _toggledOption,
+                      selectedTicker:
+                          selectedTickerSimulation != "Select ticker"
+                              ? selectedTickerSimulation
+                              : null),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: OrdersTab(
+                      selectedTicker:
+                          selectedTickerSimulation != "Select ticker"
+                              ? selectedTickerSimulation
+                              : null),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: PositionsTab(
+                      selectedTicker:
+                          selectedTickerSimulation != "Select ticker"
+                              ? selectedTickerSimulation
+                              : null),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: const ActivityTab(),
+                ),
+              ]),
             ],
           ),
         ),
-
-        if (widget.enableBackButton == false &&
-            widget.enableMenuButton == true)
+        if (widget.enableBackButton == false && widget.enableMenuButton == true)
           CustomHomeAppBarWithProvider(
             backButton: false,
             leadingAction:
-            _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                _triggerDrawer, //these leadingAction button is not working, I have tired making it work, but it isn't.
           ),
       ],
     );
