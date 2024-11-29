@@ -26,6 +26,7 @@ import '../../move_funds_to_ladder/stateManagement/move_funds_to_ladder_provider
 import '../models/delete_ladder_request.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
 import 'package:flutter/material.dart';
+import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 
 import '../../global/services/num_formatting.dart';
 import '../services/ladder_rest_api_service.dart';
@@ -60,7 +61,8 @@ class _LadderTabState extends State<LadderTab> {
   late LadderAddOrWithdrawCashProvider ladderAddOrWithdrawCashProvider;
   late MergeLadderProvider mergeLadderProvider;
   late NavigationProvider navigationProvider;
-  late FundsProvider fundsProvider;
+  // late FundsProvider fundsProvider;
+  late CustomHomeAppBarProvider customHomeAppBarProvider;
   late LadderProvider ladderProvider;
   late ModifyLadderTargetPriceProvider modifyLadderTargetPriceProvider;
   late MoveFundsToLadderProvider moveFundsToLadderProvider;
@@ -472,10 +474,20 @@ class _LadderTabState extends State<LadderTab> {
                         ladderData.ladInitialBuyQuantity;
                     await ladderAddOrWithdrawCashProvider.resetValues(context);
 
-                    ladderAddOrWithdrawCashProvider.availableCashInAccount =
-                        double.parse(fundsProvider.accountCashDetails?.data
-                                ?.accountUnallocatedCash ??
-                            '8000'); // add this value from api later
+                    print("below is account unallocated cash of add cash to ladder");
+                    // print(fundsProvider.accountCashDetails?.data?.accountUnallocatedCash);
+
+
+                    ladderAddOrWithdrawCashProvider.availableCashInAccount =customHomeAppBarProvider
+                        .getUserAccountDetails?.data?.accountUnallocatedCash ??
+                        8000; // add this value from api later
+
+                    // ladderAddOrWithdrawCashProvider.availableCashInAccount =
+                    //     double.parse(fundsProvider.accountCashDetails?.data
+                    //             ?.accountUnallocatedCash ??
+                    //         '8000'); // add this value from api later
+
+                    print(ladderAddOrWithdrawCashProvider.availableCashInAccount);
                     ladderAddOrWithdrawCashProvider.target =
                         double.parse(ladderData.ladTargetPrice.toString());
                     ladderAddOrWithdrawCashProvider.cashAlreadyAllocated =
@@ -528,10 +540,16 @@ class _LadderTabState extends State<LadderTab> {
                     await ladderAddOrWithdrawCashProvider.resetValues(context);
                     ladderAddOrWithdrawCashProvider.ladId =
                         ladderData.ladId ?? 0;
-                    ladderAddOrWithdrawCashProvider.availableCashInAccount =
-                        double.parse(fundsProvider.accountCashDetails?.data
-                                ?.accountUnallocatedCash ??
-                            '1000000'); // add this value from api later
+
+                    ladderAddOrWithdrawCashProvider.availableCashInAccount =customHomeAppBarProvider
+                        .getUserAccountDetails?.data?.accountUnallocatedCash ??
+                        1000000;
+
+                    // ladderAddOrWithdrawCashProvider.availableCashInAccount =
+                    //     double.parse(fundsProvider.accountCashDetails?.data
+                    //             ?.accountUnallocatedCash ??
+                    //         '1000000'); // add this value from api later
+
                     ladderAddOrWithdrawCashProvider.target =
                         double.parse(ladderData.ladTargetPrice.toString());
                     ladderAddOrWithdrawCashProvider.cashAlreadyAllocated =
@@ -605,10 +623,15 @@ class _LadderTabState extends State<LadderTab> {
 
                       if (initialBoughtLadderList.isNotEmpty &&
                           ladderData.ladCurrentQuantity > 0) {
-                        mergeLadderProvider.availableCashInAccount =
-                            double.parse(fundsProvider.accountCashDetails?.data
-                                    ?.accountUnallocatedCash ??
-                                '1000000'); // add this value from api later
+
+                        mergeLadderProvider.availableCashInAccount = customHomeAppBarProvider
+                            .getUserAccountDetails?.data?.accountUnallocatedCash ??
+                            1000000;
+
+                        // mergeLadderProvider.availableCashInAccount =
+                        //     double.parse(fundsProvider.accountCashDetails?.data
+                        //             ?.accountUnallocatedCash ??
+                        //         '1000000'); // add this value from api later
 
                         mergeLadderProvider.currentPrice = double.parse(
                             stockLadder.currentPrice.toString() ??
@@ -816,10 +839,15 @@ class _LadderTabState extends State<LadderTab> {
 
                       if (initialBoughtLadderList.isNotEmpty &&
                           ladderData.ladCurrentQuantity > 0) {
-                        moveFundsToLadderProvider.availableCashInAccount =
-                            double.parse(fundsProvider.accountCashDetails?.data
-                                ?.accountUnallocatedCash ??
-                                '1000000'); // add this value from api later
+
+                        moveFundsToLadderProvider.availableCashInAccount = customHomeAppBarProvider
+                            .getUserAccountDetails?.data?.accountUnallocatedCash ??
+                            1000000;
+
+                        // moveFundsToLadderProvider.availableCashInAccount =
+                        //     double.parse(fundsProvider.accountCashDetails?.data
+                        //         ?.accountUnallocatedCash ??
+                        //         '1000000'); // add this value from api later
 
                         print("below is move funds to ladder current price");
 
@@ -1816,7 +1844,8 @@ class _LadderTabState extends State<LadderTab> {
 
   @override
   Widget build(BuildContext context) {
-    fundsProvider = Provider.of<FundsProvider>(context, listen: true);
+    // fundsProvider = Provider.of<FundsProvider>(context, listen: true);
+    customHomeAppBarProvider = Provider.of<CustomHomeAppBarProvider>(context, listen: true);
     ladderAddOrWithdrawCashProvider =
         Provider.of<LadderAddOrWithdrawCashProvider>(context, listen: true);
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
