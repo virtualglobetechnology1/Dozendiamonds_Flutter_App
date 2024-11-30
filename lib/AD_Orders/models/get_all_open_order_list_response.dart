@@ -83,7 +83,7 @@ class Data implements ApiRequestResponse {
   });
   @override
   Data fromJson(Map<String, dynamic> json) {
-    orderLadName = json['order_lad_name'] ?? "001";
+    orderLadName = json['order_ladder_name'] ?? "N/A";
     orderId = json['order_id'];
     orderType = json['order_type'];
     orderStatus = json['order_status'];
@@ -116,6 +116,7 @@ class Data implements ApiRequestResponse {
   @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['order_ladder_name'] = this.orderLadName;
     data['order_id'] = this.orderId;
     data['order_type'] = this.orderType;
     data['order_status'] = this.orderStatus;

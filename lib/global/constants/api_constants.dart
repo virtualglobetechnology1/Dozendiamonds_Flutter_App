@@ -2,8 +2,8 @@ class ApiConstant {
   // https://dduat.virtualglobetechnology.com
   // static const baseUrl = "https://uatdd.virtualglobetechnology.com/user/";
   // static const domain = 'https://uatdd.virtualglobetechnology.com';
-  static const domain = 'http://localhost:3000';
-  // static const domain = 'https://api-app-backup-1.dozendiamonds.com';
+  // static const domain = 'http://localhost:3000';
+  static const domain = 'https://api-app-backup-1.dozendiamonds.com';
   static const api = '/api';
   static const version = '1';
   static const baseUrl_v2 = "$domain/api/v1/user/";
