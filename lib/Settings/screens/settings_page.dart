@@ -386,8 +386,7 @@ class _SettingPageState extends State<SettingPage> {
                                     textAlign: TextAlign.left,
                                     style: TextStyle(
                                       fontSize: 30,
-                                    ),
-                                  ),
+                                      color: Colors.white,))
                                 ],
                               ),
                             ),
@@ -462,7 +461,8 @@ class _SettingPageState extends State<SettingPage> {
                   children: [
                     Icon(
                       Icons.contrast,
-                      size: 20
+                      size: 20,
+                      color: Colors.white,
                     ),
 
                     SizedBox(
@@ -563,7 +563,8 @@ class _SettingPageState extends State<SettingPage> {
                       children: [
                         Icon(
                             Icons.auto_graph,
-                            size: 20
+                            size: 20,
+                          color: Colors.white,
                         ),
 
                         SizedBox(
@@ -635,7 +636,8 @@ class _SettingPageState extends State<SettingPage> {
                   children: [
                     Icon(
                         Icons.map,
-                        size: 20
+                        size: 20,
+                      color: Colors.white,
                     ),
 
                     SizedBox(
@@ -843,7 +845,8 @@ class _SettingPageState extends State<SettingPage> {
                   children: [
                     Icon(
                         Icons.subscriptions,
-                        size: 20
+                        size: 20,
+                      color: Colors.white,
                     ),
                     SizedBox(
                       width: 8,
@@ -897,7 +900,8 @@ class _SettingPageState extends State<SettingPage> {
                   children: [
                     Icon(
                         Icons.manage_accounts,
-                        size: 20
+                        size: 20,
+                      color: Colors.white,
                     ),
                     SizedBox(
                       width: 8,
@@ -949,7 +953,8 @@ class _SettingPageState extends State<SettingPage> {
                   children: [
                     Icon(
                         Icons.contact_page,
-                        size: 20
+                        size: 20,
+                      color: Colors.white,
                     ),
                     SizedBox(
                       width: 8,
