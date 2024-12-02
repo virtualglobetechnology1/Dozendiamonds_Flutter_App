@@ -60,11 +60,12 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
         child: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
           unselectedItemColor: Colors.white60,
-          selectedItemColor: Color.fromARGB(255, 136, 174, 186),
+          selectedItemColor: Color(0xFF0099CC), //Color.fromARGB(255, 136, 174, 186),
           items: [
             BottomNavigationBarItem(
               icon: Icon(Icons.account_balance_wallet_outlined),
               label: 'Add Funds',
+
             ),
             BottomNavigationBarItem(
               icon: Image.asset("lib/global/assets/logos/ladder.png",
@@ -92,9 +93,15 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
               label: 'Analytics',
             ),
           ],
-          currentIndex: navigationProvider.selectedIndex >= 4
-              ? 1
-              : navigationProvider.selectedIndex,
+          currentIndex: (navigationProvider.selectedIndex == 0)
+                ?0
+                :(navigationProvider.selectedIndex == 3)
+                ?1
+                :(navigationProvider.selectedIndex == 1)
+                ?2
+                :(navigationProvider.selectedIndex == 2)
+                ?3
+                :1,
           onTap: (index) {
             // Map the visual index to the actual desired index
             int mappedIndex;

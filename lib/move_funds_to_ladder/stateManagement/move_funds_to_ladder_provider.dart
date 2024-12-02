@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../model/ladder_list_model.dart';
+import '../model/move_funds_to_ladder_request.dart';
+import '../services/move_funds_to_ladder_service.dart';
 
 class MoveFundsToLadderProvider extends ChangeNotifier {
   MoveFundsToLadderProvider(this.navigatorKey);
@@ -288,9 +290,18 @@ class MoveFundsToLadderProvider extends ChangeNotifier {
 
   }
 
+  int _quantities = 0;
+
+  int get quantities => _quantities;
+
+  set quantities(int value) {
+    _quantities = value;
+    notifyListeners();
+  }
+
   Future<bool> moveToLadder() async {
     print("inside moveToLadder");
-    int quantities = (quantitiesLadder1 + quantitiesLadder2);
+    quantities = (quantitiesLadder1 + quantitiesLadder2);
     // double cashNeededCalculated =
     //     (quantities * (currentPrice * currentPrice)) / (2 * (targetPrice - currentPrice));
     double cashNeededSum = cashNeededLadder1 + cashNeededLadder2;
@@ -346,5 +357,31 @@ class MoveFundsToLadderProvider extends ChangeNotifier {
       // return false;
     }
     // newCashNeeded - cashNeededSum
+  }
+
+  Future<bool> moveFundsToLadder() async {
+    try {
+      MoveFundsToLadderRequest moveFundsToLadder;
+      moveFundsToLadder = MoveFundsToLadderRequest(
+          to_lad_id: selectedLadderL1.ladId,
+          from_lad_id: selectedLadderL2.ladId,
+          total_quantity: quantities,
+          sell_units: 0,
+          new_cash_needed: newCashNeeded,
+          new_order_size: newOrderSize,
+          new_step_size: newStepSize,
+          new_number_of_steps_above: newNumberofStepsAbove,
+          new_number_of_steps_below: newNumberofStepsBelow,
+      );
+
+      await MoveFundsToLadderService()
+          .moveFundsToLadder(moveFundsToLadder);
+
+      return true;
+    } catch (e) {
+      print("error in the addCashToLadder function in the provider $e");
+      // throw e;
+      return false;
+    }
   }
 }

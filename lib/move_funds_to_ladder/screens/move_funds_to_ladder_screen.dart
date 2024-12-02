@@ -203,16 +203,30 @@ class MoveFundsToLadderScreen extends StatelessWidget {
                   .trim()) ??
                   0.0;
 
-              showDialog(
-                  context: context,
-                  builder: (context) {
-                    return showMoveFundsToLadderDialog(
-                        "Moved Funds to Ladder successfully",
-                        context);
-                  }).whenComplete(() {
-                final navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
-                navigationProvider.selectedIndex = 1;
+              moveFundsToLadderProvider.moveFundsToLadder().then((value) {
+                if(value) {
+                  showDialog(
+                      context: context,
+                      builder: (context) {
+                        return showMoveFundsToLadderDialog(
+                            "Moved Funds to Ladder successfully",
+                            context);
+                      }).whenComplete(() {
+                    final navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
+                    navigationProvider.selectedIndex = 1;
+                  });
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        "Something went wrong ladder",
+                      ),
+                    ),
+                  );
+                }
               });
+
+
 
             } else {
               ScaffoldMessenger.of(context).showSnackBar(

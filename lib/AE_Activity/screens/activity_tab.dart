@@ -2202,6 +2202,145 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             )
           ],
+
+          if (activity.actType == "Funds Move from Ladder") ...[
+            InkWell(
+              splashColor: Colors.transparent,
+              onTap: () {
+                activity.isExpanded = _activityProvider!.changeExpanded(index-1);
+                print("below is expanded");
+                print(activity.isExpanded!);
+                setState(() {
+
+                });
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisSize: MainAxisSize.max,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: CustomContainer(
+                      margin: EdgeInsets.zero,
+                      padding: 0,
+                      paddingEdge: EdgeInsets.zero,
+                      borderColor: Colors.white,
+                      borderWidth: 0,
+                      borderRadius: 50,
+                      backgroundColor: Colors.white,
+                      height: 15,
+                      width: 15,
+                      child: Center(
+                        child: Text(
+                          // '$sequence',
+                          "$index",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  // Text("$index"),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Container(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 5),
+                          Container(
+                            // width: MediaQuery.of(context).size.width * 0.8,
+                            child: Text(
+                              "${activity.actMessageTitle}".trim(),
+                              style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.normal,
+                                  color: Colors.green
+                              ),
+                            ),
+                          ),
+                          // const SizedBox(height: 5),
+
+                          // Padding(
+                          //   padding: const EdgeInsets.only(left:8.0, right: 8),
+                          //   child: Row(
+                          //
+                          //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          //     children: [
+                          //       Text(
+                          //         "Funds Move from ${activity.actMessageSubtitle!.ladder01} to ${activity.actMessageSubtitle!.ladder02}"
+                          //             .trim(),
+                          //         style: TextStyle(
+                          //             fontSize: 16,
+                          //             fontWeight: FontWeight.normal,
+                          //             color: Colors.yellow[200]
+                          //         ),
+                          //       ),
+                          //     ],
+                          //   ),
+                          // ),
+
+
+                          // (activity.isExpanded!)
+                            (true)?Column(
+                            children: [
+                              const SizedBox(height: 5),
+                              // Container(
+                              //   width: MediaQuery.of(context).size.width * 0.8,
+                              //   child:
+                              //       Provider.of<TradeMainProvider>(context, listen: false)
+                              //                   .tradingOptions ==
+                              //               TradingOptions
+                              //                   .simulationTradingWithSimulatedPrices
+                              //           ? Text(
+                              //               "Simulated Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
+                              //                   .trim(),
+                              //               style: TextStyle(
+                              //                 fontSize: 16,
+                              //                 fontWeight: FontWeight.normal,
+                              //                   color: Colors.yellow[200]
+                              //               ),
+                              //             )
+                              //           : Text(
+                              //               "Current Price: ${activity.actMessageSubtitle?.currentPrice} \nSell Entry: ${activity.actMessageSubtitle?.sellEntry}\nBuy Entry: ${activity.actMessageSubtitle?.buyEntry}"
+                              //                   .trim(),
+                              //               style: TextStyle(
+                              //                 fontSize: 16,
+                              //                 fontWeight: FontWeight.normal,
+                              //                   color: Colors.yellow[200]
+                              //               ),
+                              //             ),
+                              // ),
+                              Container(
+                                // width: MediaQuery.of(context).size.width * 0.8,
+                                child: Text(
+                                  "Ladder Moved at: ${formatUtcToLocal(activity.createdAt)}"
+                                      .trim(),
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.normal,
+                                      color: Colors.indigo[200]
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ):Container(),
+
+
+                          const SizedBox(
+                            height: 5,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            )
+          ],
         ],
       ),
     );
