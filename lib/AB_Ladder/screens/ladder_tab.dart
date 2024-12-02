@@ -1586,6 +1586,7 @@ class _LadderTabState extends State<LadderTab> {
                         context: context,
                         builder: (context) {
                           return ReviewLadderDialog(
+                            inTradePage: true,
                             stockName: (ladderData.ladTicker),
                             tickerId: ladderData.ladTickerId ?? 0,
                             initialyProvidedTargetPrice:

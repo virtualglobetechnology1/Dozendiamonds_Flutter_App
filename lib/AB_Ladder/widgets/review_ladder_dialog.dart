@@ -52,9 +52,11 @@ class ReviewLadderDialog extends StatefulWidget {
   final double actualCashAllocated;
   final double actualInitialBuyCash;
   final double ladTargetPriceMultiplier;
+  final bool inTradePage;
 
   ReviewLadderDialog({
     Key? key,
+    this.inTradePage = false,
     required this.initialyProvidedTargetPrice,
     required this.numberOfStepsAbove,
     required this.numberOfStepsBelow,
@@ -193,8 +195,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
     for (var i = 1; i < _noOfStepsAboveInitialPurchasePrice; i++) {
       print(i);
 
-      if(i == _noOfStepsAboveInitialPurchasePrice-1) {
-
+      if (i == _noOfStepsAboveInitialPurchasePrice - 1) {
         print("below is step size");
         print(_stepSize);
 
@@ -204,19 +205,18 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
 
         // tempSum = double.parse(tempSum.toStringAsFixed(2)) + ((double.parse(widget.numberOfStepsAbove.toStringAsFixed(0)) - double.parse(_noOfStepsAboveInitialPurchasePrice.toStringAsFixed(2))) * double.parse(_stepSize.toStringAsFixed(2)));
-        tempSum = tempSum + ((widget.numberOfStepsAbove - _noOfStepsAboveInitialPurchasePrice) * _stepSize);
+        tempSum = tempSum +
+            ((widget.numberOfStepsAbove - _noOfStepsAboveInitialPurchasePrice) *
+                _stepSize);
 
         // _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
         _ladderLinesValueAboveCP.insert(0, _targetPrice.toDouble());
-
       } else {
-
         // tempSum = tempSum + _stepSize;
         tempSum += _stepSize;
         // tempSum = double.parse(tempSum.toStringAsFixed(2)) + double.parse(_stepSize.toStringAsFixed(2));
         _ladderLinesValueAboveCP.insert(0, tempSum.toDouble());
       }
-
     }
     var tempSum1 = _initialBuyPrice - _stepSize;
     _ladderLinesValueBelowCP.add(tempSum1.toDouble());
@@ -233,20 +233,16 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
 
     _stocksHeldAboveCP.insert(0, tempSum2);
     for (var i = 1; i < _noOfStepsAboveInitialPurchasePrice; i++) {
-
-      if(i == _noOfStepsAboveInitialPurchasePrice-1) {
-
+      if (i == _noOfStepsAboveInitialPurchasePrice - 1) {
         tempSum2 -= _defaultBuySellQty;
         _stocksHeldAboveCP.insert(0, tempSum2);
 
         tempSum2 = tempSum2 - (widget.initialBuyQty + tempSum2);
         _stocksHeldAboveCP.insert(0, tempSum2);
-
       } else {
         tempSum2 -= _defaultBuySellQty;
         _stocksHeldAboveCP.insert(0, tempSum2);
       }
-
     }
     var tempSum3 = _initialBuyQty.toInt() + _defaultBuySellQty;
     _stocksHeldBelowCP.add(tempSum3);
@@ -732,6 +728,33 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           },
           child: const Text(
             'Save Ladder',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget goBackButton() {
+    return Expanded(
+      child: Container(
+        margin: const EdgeInsets.all(5),
+        child: ElevatedButton(
+          style: OutlinedButton.styleFrom(
+            padding: EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+            backgroundColor: Colors.red,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(5),
+            ),
+            side: const BorderSide(
+              color: Colors.white,
+            ),
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          child: const Text(
+            'Go back',
             textAlign: TextAlign.center,
           ),
         ),
@@ -1608,13 +1631,20 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         actions: [
           Column(
             children: [
-              Row(
-                children: [
-                  updateLadderBtn(),
-                  requestReviewBtn(),
-                  saveLadderBtn(),
-                ],
-              ),
+              widget.inTradePage
+                  ? Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        goBackButton(),
+                      ],
+                    )
+                  : Row(
+                      children: [
+                        updateLadderBtn(),
+                        requestReviewBtn(),
+                        saveLadderBtn(),
+                      ],
+                    ),
               if (!widget.newLadder!) deleteLadderBtn()
             ],
           )
