@@ -97,7 +97,7 @@ class _SettingPageState extends State<SettingPage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Ladder Creation Type"),
+                // Text("Ladder Creation Type"),
                 Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.end,
@@ -736,86 +736,76 @@ class _SettingPageState extends State<SettingPage> {
           ),
 
           (settingProvider.isLadderOptionExpanded)
-              ?Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text("Ladder Creation Type"),
-                Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Row(children: [
-                        Text("Easy"),
-                        SizedBox(
-                          width: 30,
-                          height: 30,
-                          child: Checkbox(
-                            tristate: true, // Example with tristate
-                            value:
-                            (settingProvider.selectedLadderCreationType ==
-                                "beginner"),
-                            activeColor: Colors.blue,
-                            fillColor: MaterialStateColor.resolveWith(
-                                    (states) => Colors.blue),
-                            onChanged: (bool? newValue) async {
-                              settingProvider.selectedLadderCreationType =
-                              "beginner";
-                              await SharedPreferenceManager
-                                  .saveLadderCreationType(settingProvider
-                                  .selectedLadderCreationType);
-                            },
-                          ),
+              ?Column(
+                  children: [
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text("Easy",
+                            style: TextStyle(fontSize: 16)),
+
+                        Switch(
+                          value: (settingProvider.selectedLadderCreationType ==
+                        "beginner"),
+                          onChanged: (value1) async {
+                            settingProvider.selectedLadderCreationType =
+                            "beginner";
+                            await SharedPreferenceManager
+                                .saveLadderCreationType(settingProvider
+                                .selectedLadderCreationType);
+                          },
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
                         ),
-                      ]),
-                      Row(children: [
-                        Text("Detailed"),
-                        SizedBox(
-                          width: 30,
-                          height: 30,
-                          child: Checkbox(
-                            tristate: true, // Example with tristate
-                            value:
-                            (settingProvider.selectedLadderCreationType ==
-                                "advance"),
-                            activeColor: Colors.blue,
-                            fillColor: MaterialStateColor.resolveWith(
-                                    (states) => Colors.blue),
-                            onChanged: (bool? newValue) async {
-                              settingProvider.selectedLadderCreationType =
-                              'advance';
-                              await SharedPreferenceManager
-                                  .saveLadderCreationType(settingProvider
-                                  .selectedLadderCreationType);
-                            },
-                          ),
+                      ],
+                    ),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text("Detailed",
+                            style: TextStyle(fontSize: 16)),
+
+                        Switch(
+                          value: (settingProvider.selectedLadderCreationType == "advance"),
+                          onChanged: (value1) async {
+                            settingProvider.selectedLadderCreationType =
+                            'advance';
+                            await SharedPreferenceManager
+                                .saveLadderCreationType(settingProvider
+                                .selectedLadderCreationType);
+                          },
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
                         ),
-                      ]),
-                      Row(children: [
-                        Text("Custom"),
-                        SizedBox(
-                          width: 30,
-                          height: 30,
-                          child: Checkbox(
-                            tristate: true, // Example with tristate
-                            value:
-                            (settingProvider.selectedLadderCreationType ==
-                                "custom"),
-                            activeColor: Colors.blue,
-                            fillColor: MaterialStateColor.resolveWith(
-                                    (states) => Colors.blue),
-                            onChanged: (bool? newValue) async {
-                              settingProvider.selectedLadderCreationType =
-                              'custom';
-                              await SharedPreferenceManager
-                                  .saveLadderCreationType(settingProvider
-                                  .selectedLadderCreationType);
-                            },
-                          ),
+                      ],
+                    ),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text("Custom",
+                            style: TextStyle(fontSize: 16)),
+
+                        Switch(
+                          value: (settingProvider.selectedLadderCreationType == "custom"),
+                          onChanged: (value1) async {
+                            settingProvider.selectedLadderCreationType =
+                            'custom';
+                            await SharedPreferenceManager
+                                .saveLadderCreationType(settingProvider
+                                .selectedLadderCreationType);
+                          },
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
                         ),
-                      ])
-                    ])
-              ])
+                      ],
+                    ),
+                  ])
               :Container(),
 
           SizedBox(
