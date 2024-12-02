@@ -21,6 +21,42 @@ class SettingProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool _isThemeExpanded = true;
+
+  bool get isThemeExpanded => _isThemeExpanded;
+
+  set isThemeExpanded(bool value) {
+    _isThemeExpanded = value;
+    notifyListeners();
+  }
+
+  bool _isTradingOptionsExpanded = true;
+
+  bool get isTradingOptionsExpanded => _isTradingOptionsExpanded;
+
+  set isTradingOptionsExpanded(bool value) {
+    _isTradingOptionsExpanded = value;
+    notifyListeners();
+  }
+
+  bool _isCountryOptionsExpanded = true;
+
+  bool get isCountryOptionsExpanded => _isCountryOptionsExpanded;
+
+  set isCountryOptionsExpanded(bool value) {
+    _isCountryOptionsExpanded = value;
+    notifyListeners();
+  }
+
+  bool _isLadderOptionExpanded = true;
+
+  bool get isLadderOptionExpanded => _isLadderOptionExpanded;
+
+  set isLadderOptionExpanded(bool value) {
+    _isLadderOptionExpanded = value;
+    notifyListeners();
+  }
+
   Future<void> _loadSelectedLadderCreationType() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     _selectedLadderCreationType =

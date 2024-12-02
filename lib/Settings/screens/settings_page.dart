@@ -318,6 +318,8 @@ class _SettingPageState extends State<SettingPage> {
     );
   }
 
+
+
   Widget switchCountry() {
     return Padding(
       padding: const EdgeInsets.only(left: 15.0),
@@ -362,70 +364,63 @@ class _SettingPageState extends State<SettingPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // header(),
-                        Container(
-                          margin: const EdgeInsets.only(
-                              left: 15, top: 20, bottom: 20),
-                          child: const Text(
-                            "Settings",
-                            textAlign: TextAlign.left,
-                            style: TextStyle(
-                              fontSize: 30,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+
+                            Container(
+                              margin: const EdgeInsets.only(
+                                  left: 15, top: 20, bottom: 20),
+                              child: Row(
+                                children: [
+
+                                  Icon(
+                                    Icons.settings,
+                                    size: 30,
+                                  ),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                  const Text(
+                                    "Settings",
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                      fontSize: 30,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
+                          ],
                         ),
-                        displaySettings(themeChanger),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        displaySettings(tradingOptions),
 
-                        // mainContent(),
-                        SizedBox(
-                          height: 30,
-                        ),
-                        switchCountry(),
-                        SizedBox(
-                          height: 30,
-                        ),
-                        ladderOption(),
+                        themeChangeNew(),
 
-                        SizedBox(
-                          height: 10,
-                        ),
+                        tradingOptionNew(),
+
+                        countryOptionNew(),
+
+                        ladderOptionsNew(),
+
+                        // displaySettings(themeChanger),
+                        // SizedBox(
+                        //   height: 20,
+                        // ),
+                        // displaySettings(tradingOptions),
+                        //
+                        // // mainContent(),
+                        // SizedBox(
+                        //   height: 30,
+                        // ),
+                        // switchCountry(),
+                        // SizedBox(
+                        //   height: 30,
+                        // ),
+                        // ladderOption(),
 
                         subscriptionOption(context),
 
-                        SizedBox(
-                          height: 10,
-                        ),
-
-                        Padding(
-                          padding: const EdgeInsets.only(left: 15.0, right: 15),
-                          child: Divider(
-                            height: 10,
-                          ),
-                        ),
-
-                        SizedBox(
-                          height: 10,
-                        ),
-
                         manageBrokersOption(context),
-
-                        SizedBox(
-                          height: 10,
-                        ),
-
-                        Padding(
-                          padding: const EdgeInsets.only(left: 15.0, right: 15),
-                          child: Divider(
-                            height: 10,
-                          ),
-                        ),
-
-                        SizedBox(
-                          height: 10,
-                        ),
 
                         contactCustomerSupportOption(context),
 
@@ -451,91 +446,547 @@ class _SettingPageState extends State<SettingPage> {
     );
   }
 
+  Widget themeChangeNew() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15.0, right: 15, bottom: 15),
+      child: Column(
+        children: [
+          GestureDetector(
+            onTap: () {
+              settingProvider.isThemeExpanded = !settingProvider.isThemeExpanded;
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.contrast,
+                      size: 20
+                    ),
+
+                    SizedBox(
+                      width: 8
+                    ),
+                    Text(
+                      "Theme",
+                      style: TextStyle(fontSize: 17),
+                    ),
+                  ],
+                ),
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 15,
+                  color: (settingProvider.isThemeExpanded)
+                      ?Colors.blue
+                      :Colors.white
+                )
+              ],
+            ),
+          ),
+
+          SizedBox(
+            height: 5,
+          ),
+
+          (settingProvider.isThemeExpanded)?Row(
+            children: [
+              Row(
+                children: [
+                  Consumer<ThemeProvider>(builder: (context, value, child) {
+                    return Radio<ThemeController>(
+                        value: ThemeController.Dark,
+                        groupValue: value.themeController,
+                        onChanged: (value) {
+                          _themeProvider?.themeController = value!;
+
+                          _themeProvider?.defaultTheme = false;
+                        });
+                  }),
+
+                  Text("Default", style: checkerFont),
+
+                ],
+              ),
+
+              SizedBox(
+                width: 10,
+              ),
+
+              Row(
+                children: [
+                  Consumer<ThemeProvider>(builder: (context, value, child) {
+                    return Radio<ThemeController>(
+                        value: ThemeController.Light,
+                        groupValue: value.themeController,
+                        onChanged: (value) {
+                          _themeProvider?.themeController = value!;
+
+                          _themeProvider?.defaultTheme = true;
+                        });
+                  }),
+
+                  Text("Light", style: checkerFont),
+
+                ],
+              ),
+            ],
+          ):Container(),
+
+          SizedBox(
+            height: 5,
+          ),
+
+          Divider(
+            height: 10,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget tradingOptionNew() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15.0, right: 15, bottom: 15),
+      child: Column(
+        children: [
+          GestureDetector(
+            onTap: () {
+              settingProvider.isTradingOptionsExpanded = !settingProvider.isTradingOptionsExpanded;
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                            Icons.auto_graph,
+                            size: 20
+                        ),
+
+                        SizedBox(
+                            width: 8
+                        ),
+
+                        Text(
+                          "Trading Options",
+                          style: TextStyle(fontSize: 17),
+                        ),
+                      ],
+                    ),
+                    IconButton(
+                      onPressed: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => TradingOptionsInfo()));
+                      },
+                      icon: Icon(Icons.info_outline),
+                      iconSize: 20,
+                    )
+                  ],
+                ),
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 15,
+                    color: (settingProvider.isTradingOptionsExpanded)
+                        ?Colors.blue
+                        :Colors.white
+                )
+              ],
+            ),
+          ),
+
+          SizedBox(
+            height: 5,
+          ),
+
+          (settingProvider.isTradingOptionsExpanded)
+              ?switchTarding()
+              :Container(),
+
+          SizedBox(
+            height: 5,
+          ),
+
+          Divider(
+            height: 10,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget countryOptionNew() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15.0, right: 15, bottom: 15),
+      child: Column(
+        children: [
+          GestureDetector(
+            onTap: () {
+              settingProvider.isCountryOptionsExpanded = !settingProvider.isCountryOptionsExpanded;
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                        Icons.map,
+                        size: 20
+                    ),
+
+                    SizedBox(
+                        width: 8
+                    ),
+                    Text(
+                      "Country Options",
+                      style: TextStyle(fontSize: 17),
+                    ),
+                  ],
+                ),
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 15,
+                    color: (settingProvider.isCountryOptionsExpanded)
+                        ?Colors.blue
+                        :Colors.white
+                )
+              ],
+            ),
+          ),
+
+          SizedBox(
+            height: 5,
+          ),
+
+          (settingProvider.isCountryOptionsExpanded)
+              ?Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text("Switch to USA"),
+            Switch(
+              value: currencyConstants.isCountryUsa,
+              onChanged: (value) {
+                currencyConstants.isCountryUsa = value;
+              },
+              inactiveTrackColor: Colors.grey,
+              inactiveThumbColor: Colors.white,
+              activeColor: const Color(0xFF0099CC),
+            )
+          ])
+              :Container(),
+
+          SizedBox(
+            height: 5,
+          ),
+
+          Divider(
+            height: 10,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget ladderOptionsNew() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15.0, right: 15, bottom: 15),
+      child: Column(
+        children: [
+          GestureDetector(
+            onTap: () {
+              settingProvider.isLadderOptionExpanded = !settingProvider.isLadderOptionExpanded;
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Image.asset(
+                        "lib/global/assets/logos/ladder.png",
+                        width: 20,
+                        color: Colors.white),
+                    // Icon(
+                    //     Icons.stairs_outlined,
+                    //     size: 20
+                    // ),
+                    SizedBox(
+                      width: 8,
+                    ),
+                    Text(
+                      "Ladder Options",
+                      style: TextStyle(fontSize: 17),
+                    ),
+                  ],
+                ),
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 15,
+                    color: (settingProvider.isLadderOptionExpanded)
+                        ?Colors.blue
+                        :Colors.white
+                )
+              ],
+            ),
+          ),
+
+          SizedBox(
+            height: 5,
+          ),
+
+          (settingProvider.isLadderOptionExpanded)
+              ?Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("Ladder Creation Type"),
+                Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Row(children: [
+                        Text("Easy"),
+                        SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: Checkbox(
+                            tristate: true, // Example with tristate
+                            value:
+                            (settingProvider.selectedLadderCreationType ==
+                                "beginner"),
+                            activeColor: Colors.blue,
+                            fillColor: MaterialStateColor.resolveWith(
+                                    (states) => Colors.blue),
+                            onChanged: (bool? newValue) async {
+                              settingProvider.selectedLadderCreationType =
+                              "beginner";
+                              await SharedPreferenceManager
+                                  .saveLadderCreationType(settingProvider
+                                  .selectedLadderCreationType);
+                            },
+                          ),
+                        ),
+                      ]),
+                      Row(children: [
+                        Text("Detailed"),
+                        SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: Checkbox(
+                            tristate: true, // Example with tristate
+                            value:
+                            (settingProvider.selectedLadderCreationType ==
+                                "advance"),
+                            activeColor: Colors.blue,
+                            fillColor: MaterialStateColor.resolveWith(
+                                    (states) => Colors.blue),
+                            onChanged: (bool? newValue) async {
+                              settingProvider.selectedLadderCreationType =
+                              'advance';
+                              await SharedPreferenceManager
+                                  .saveLadderCreationType(settingProvider
+                                  .selectedLadderCreationType);
+                            },
+                          ),
+                        ),
+                      ]),
+                      Row(children: [
+                        Text("Custom"),
+                        SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: Checkbox(
+                            tristate: true, // Example with tristate
+                            value:
+                            (settingProvider.selectedLadderCreationType ==
+                                "custom"),
+                            activeColor: Colors.blue,
+                            fillColor: MaterialStateColor.resolveWith(
+                                    (states) => Colors.blue),
+                            onChanged: (bool? newValue) async {
+                              settingProvider.selectedLadderCreationType =
+                              'custom';
+                              await SharedPreferenceManager
+                                  .saveLadderCreationType(settingProvider
+                                  .selectedLadderCreationType);
+                            },
+                          ),
+                        ),
+                      ])
+                    ])
+              ])
+              :Container(),
+
+          SizedBox(
+            height: 5,
+          ),
+
+          Divider(
+            height: 10,
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget subscriptionOption(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(15.0),
-      child: InkWell(
-        onTap: () {
+      padding: const EdgeInsets.only(left: 15.0, right: 15, bottom: 15),
+      child: Column(
+        children: [
+          InkWell(
+            onTap: () {
 
-          subscriptionProvider.getSubscriptionPlans();
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => SubscriptionsListScreen(),
-            ),
-          );
+              subscriptionProvider.getSubscriptionPlans();
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => SubscriptionsListScreen(),
+                ),
+              );
 
-        },
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              "Subscriptions",
-              style: TextStyle(fontSize: 17),
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                        Icons.subscriptions,
+                        size: 20
+                    ),
+                    SizedBox(
+                      width: 8,
+                    ),
+                    Text(
+                      "Subscriptions",
+                      style: TextStyle(fontSize: 17),
+                    ),
+                  ],
+                ),
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 15,
+                    color: Colors.blue
+                )
+              ],
             ),
-            Icon(
-              Icons.arrow_forward_ios,
-              size: 15,
-            )
-          ],
-        ),
+          ),
+
+          SizedBox(
+            height: 10,
+          ),
+
+          Divider(
+            height: 10,
+          ),
+        ],
       ),
     );
   }
 
   Widget manageBrokersOption(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(15.0),
-      child: InkWell(
-        onTap: () {
+      padding: const EdgeInsets.only(left: 15.0, right: 15, bottom: 15),
+      child: Column(
+        children: [
+          InkWell(
+            onTap: () {
 
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => BrokerList(),
-            ),
-          );
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => BrokerList(),
+                ),
+              );
 
-        },
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              "Manage Brokers",
-              style: TextStyle(fontSize: 17),
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                        Icons.manage_accounts,
+                        size: 20
+                    ),
+                    SizedBox(
+                      width: 8,
+                    ),
+                    Text(
+                      "Manage Brokers",
+                      style: TextStyle(fontSize: 17),
+                    ),
+                  ],
+                ),
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 15,
+                    color: Colors.blue
+                )
+              ],
             ),
-            Icon(
-              Icons.arrow_forward_ios,
-              size: 15,
-            )
-          ],
-        ),
+          ),
+
+          SizedBox(
+            height: 10,
+          ),
+
+          Divider(
+            height: 10,
+          ),
+        ],
       ),
     );
   }
 
   Widget contactCustomerSupportOption(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(15.0),
-      child: InkWell(
-        onTap: () {
-          showDialog(
-            barrierDismissible: true,
-            context: context,
-            builder: (context) => contactCustomerSupportDialog(context),
-          );
-        },
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              "Contact Customer Support",
-              style: TextStyle(fontSize: 17),
+      padding: const EdgeInsets.only(left: 15.0, right: 15, bottom: 15),
+      child: Column(
+        children: [
+          InkWell(
+            onTap: () {
+              showDialog(
+                barrierDismissible: true,
+                context: context,
+                builder: (context) => contactCustomerSupportDialog(context),
+              );
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                        Icons.contact_page,
+                        size: 20
+                    ),
+                    SizedBox(
+                      width: 8,
+                    ),
+                    Text(
+                      "Contact Customer Support",
+                      style: TextStyle(fontSize: 17),
+                    ),
+                  ],
+                ),
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 15,
+                    color: Colors.blue
+                )
+              ],
             ),
-            Icon(
-              Icons.arrow_forward_ios,
-              size: 15,
-            )
-          ],
-        ),
+          ),
+
+          SizedBox(
+            height: 10,
+          ),
+
+          Divider(
+            height: 10,
+          ),
+        ],
       ),
     );
   }
