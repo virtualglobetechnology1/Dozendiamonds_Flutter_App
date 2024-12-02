@@ -1451,7 +1451,7 @@ class _LadderTabState extends State<LadderTab> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Realized profit: ",
+                        "Realized profit/ Total Profit:",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
@@ -1461,7 +1461,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${amountToInrFormat(context, ladderData.ladRealizedProfit)}",
+                        "${amountToInrFormat(context, ladderData.ladRealizedProfit)} / ${amountToInrFormat(context, (ladderData.ladCurrentQuantity * stockData.currentPrice) + ladderData.ladCashGain)}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme

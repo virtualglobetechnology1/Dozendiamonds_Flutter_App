@@ -114,19 +114,19 @@ class MoveFundsToLadderScreen extends StatelessWidget {
                           // (moveFundsToLadderProvider.selectedLadderId != "")
                           (true)
                               ? SizedBox(
-                            height: 30,
-                          )
+                                  height: 30,
+                                )
                               : Container(),
                           // (moveFundsToLadderProvider.selectedLadderId.toString() != "")
                           (true)
                               ? Row(
-                            mainAxisAlignment:
-                            MainAxisAlignment.spaceEvenly,
-                            children: [
-                              buildCancelAndGoBackButton(context),
-                              buildAcceptChangeButton(context),
-                            ],
-                          )
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    buildCancelAndGoBackButton(context),
+                                    buildAcceptChangeButton(context),
+                                  ],
+                                )
                               : Container(),
                           SizedBox(
                             height: 20,
@@ -141,7 +141,7 @@ class MoveFundsToLadderScreen extends StatelessWidget {
                   backButton: true,
                   widthOfWidget: screenWidth,
                   backIndex:
-                  1, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                      1, //these leadingAction button is not working, I have tired making it work, but it isn't.
                 )
               ],
             ),
@@ -193,26 +193,27 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             ),
           ),
           onPressed: () {
-            if (moveFundsToLadderProvider.selectedLadderId.toString() != "" && moveFundsToLadderProvider.cashNeededIsGreater == false) {
+            if (moveFundsToLadderProvider.selectedLadderId.toString() != "" &&
+                moveFundsToLadderProvider.cashNeededIsGreater == false) {
               double l1Cash = double.tryParse(moveFundsToLadderProvider
-                  .selectedLadderL1.ladCashAllocated
-                  .trim()) ??
+                      .selectedLadderL1.ladCashAllocated
+                      .trim()) ??
                   0.0;
               double l2Cash = double.tryParse(moveFundsToLadderProvider
-                  .selectedLadderL2.ladCashAllocated
-                  .trim()) ??
+                      .selectedLadderL2.ladCashAllocated
+                      .trim()) ??
                   0.0;
 
               moveFundsToLadderProvider.moveFundsToLadder().then((value) {
-                if(value) {
+                if (value) {
                   showDialog(
                       context: context,
                       builder: (context) {
                         return showMoveFundsToLadderDialog(
-                            "Moved Funds to Ladder successfully",
-                            context);
+                            "Moved Funds to Ladder successfully", context);
                       }).whenComplete(() {
-                    final navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
+                    final navigationProvider =
+                        Provider.of<NavigationProvider>(context, listen: false);
                     navigationProvider.selectedIndex = 1;
                   });
                 } else {
@@ -225,9 +226,6 @@ class MoveFundsToLadderScreen extends StatelessWidget {
                   );
                 }
               });
-
-
-
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
@@ -292,8 +290,8 @@ class MoveFundsToLadderScreen extends StatelessWidget {
       String heading5,
       String heading6,
       {bool currentPriceCell = false,
-        Key? key,
-        bool formatToComma = false}) {
+      Key? key,
+      bool formatToComma = false}) {
     return IntrinsicHeight(
       key: key,
       child: Row(children: [
@@ -429,7 +427,7 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             ),
             child: Text(
               amountToInrFormat(
-                  context, double.parse(ladderData.ladInitialBuyPrice)) ??
+                      context, double.parse(ladderData.ladInitialBuyPrice)) ??
                   "0.0",
               textAlign: TextAlign.center,
             ),
@@ -461,7 +459,7 @@ class MoveFundsToLadderScreen extends StatelessWidget {
             ),
             child: Text(
               amountToInrFormat(
-                  context, double.parse(ladderData.ladCashNeeded)) ??
+                      context, double.parse(ladderData.ladCashNeeded)) ??
                   "0.0",
               textAlign: TextAlign.center,
             ),
@@ -497,7 +495,8 @@ class MoveFundsToLadderScreen extends StatelessWidget {
               child: Checkbox(
                 tristate: true, // Example with tristate
                 value: (moveFundsToLadderProvider.selectedLadderId ==
-                    ladderData.ladId.toString() && moveFundsToLadderProvider.cashNeededIsGreater == false),
+                        ladderData.ladId.toString() &&
+                    moveFundsToLadderProvider.cashNeededIsGreater == false),
                 activeColor: Colors.blue,
                 onChanged: (bool? newValue) async {
                   if (moveFundsToLadderProvider.selectedLadderId !=
@@ -506,17 +505,15 @@ class MoveFundsToLadderScreen extends StatelessWidget {
                         ladderData.ladId.toString();
                     moveFundsToLadderProvider.selectedLadderL2 = ladderData;
 
-                    final value = await moveFundsToLadderProvider.assignValueAndCallMoveToLadder();
+                    final value = await moveFundsToLadderProvider
+                        .assignValueAndCallMoveToLadder();
 
-                    if(value == false) {
+                    if (value == false) {
                       showDialog(
                           context: context,
                           builder: (ctx) => allocateCashDialogbox(context),
                           barrierDismissible: false);
-                    } else {
-
-                    }
-
+                    } else {}
                   } else {
                     moveFundsToLadderProvider.selectedLadderId = "";
                     moveFundsToLadderProvider.cashNeededIsGreater = false;
@@ -534,15 +531,14 @@ class MoveFundsToLadderScreen extends StatelessWidget {
     return AlertDialog(
       backgroundColor: const Color(0xFF15181F),
       // title: Text("Info", style: TextStyle(color: Colors.white)),
-      content: Text(
-          "$message", style: TextStyle(color: Colors.white)),
+      content: Text("$message", style: TextStyle(color: Colors.white)),
       actions: [
         ElevatedButton(
             onPressed: () {
               Navigator.pop(context);
-              final navigationProvider = Provider.of<NavigationProvider>(context, listen: false);
+              final navigationProvider =
+                  Provider.of<NavigationProvider>(context, listen: false);
               navigationProvider.selectedIndex = 1;
-
             },
             child: Text("OK")),
       ],
@@ -568,11 +564,10 @@ class MoveFundsToLadderScreen extends StatelessWidget {
               flex: 1,
               child: Align(
                 alignment: Alignment.centerRight,
-                child: Text(
-                    "${moveFundsToLadderProvider.newOrderSize}"
-                  // "0.0",
+                child: Text("${moveFundsToLadderProvider.newOrderSize}"
+                    // "0.0",
 
-                ),
+                    ),
               ),
             ),
           ],
@@ -594,9 +589,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: Text(
                     "${moveFundsToLadderProvider.newNumberofStepsAbove.toStringAsFixed(2)}"
-                  // "0.0",
+                    // "0.0",
 
-                ),
+                    ),
               ),
             ),
           ],
@@ -619,9 +614,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: Text(
                     "${moveFundsToLadderProvider.newStepSize.toStringAsFixed(2)}"
-                  // "0.0",
+                    // "0.0",
 
-                ),
+                    ),
               ),
             ),
           ],
@@ -643,9 +638,9 @@ class MoveFundsToLadderScreen extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: Text(
                     "${amountToInrFormat(context, moveFundsToLadderProvider.newCashNeeded)}"
-                  // "-",
+                    // "-",
 
-                ),
+                    ),
               ),
             ),
           ],
@@ -667,14 +662,13 @@ class MoveFundsToLadderScreen extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: Text(
                     moveFundsToLadderProvider.newNumberofStepsBelow.toString()
-                  // "-",
+                    // "-",
 
-                ),
+                    ),
               ),
             ),
           ],
         ),
-
         const SizedBox(
           height: 25,
         ),
@@ -728,62 +722,54 @@ class MoveFundsToLadderScreen extends StatelessWidget {
                 ),
               ],
             ),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  margin: EdgeInsets.zero,
-                  color: Colors.transparent,
-                  child: ListTile(
-                    dense: true,
-                    trailing: Icon(
-                      Icons.arrow_forward_ios_rounded,
-                      size: 18,
-                      color: false // value.defaultTheme
-                          ? Colors.black
-                          : Colors.white,
-                    ),
-                    title: Text(
-                      'Add Cash',
-                      style: TextStyle(
-                          color: false // value.defaultTheme
-                              ? Colors.grey
-                              : Colors.white,
-                          fontSize: 16),
-                    ),
-                    onTap: () async {
-
-                    },
+            Column(mainAxisSize: MainAxisSize.min, children: [
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
                   ),
-                ),
-
-                Container(
-                  margin: EdgeInsets.zero,
-                  color: Colors.transparent,
-                  child: ListTile(
-                    dense: true,
-                    trailing: Icon(
-                      Icons.arrow_forward_ios_rounded,
-                      size: 18,
-                      color: false // value.defaultTheme
-                          ? Colors.black
-                          : Colors.white,
-                    ),
-                    title: Text(
-                      'Sell Stocks',
-                      style: TextStyle(
-                          color: false // value.defaultTheme
-                              ? Colors.grey
-                              : Colors.white,
-                          fontSize: 16),
-                    ),
-                    onTap: () async {
-
-                    },
+                  title: Text(
+                    'Add Cash',
+                    style: TextStyle(
+                        color: false // value.defaultTheme
+                            ? Colors.grey
+                            : Colors.white,
+                        fontSize: 16),
                   ),
+                  onTap: () async {},
                 ),
-              ]
-            ),
+              ),
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 18,
+                    color: false // value.defaultTheme
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                  title: Text(
+                    'Sell Stocks',
+                    style: TextStyle(
+                        color: false // value.defaultTheme
+                            ? Colors.grey
+                            : Colors.white,
+                        fontSize: 16),
+                  ),
+                  onTap: () async {},
+                ),
+              ),
+            ]),
           ],
         ),
       ),
