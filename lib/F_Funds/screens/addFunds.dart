@@ -95,8 +95,24 @@ class _AddFundsState extends State<AddFunds> {
   Widget accountDetailsWidget() {
     _customHomeAppBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
+    print(
+        'Unallocated Cash: ${_fundsProvider.accountCashDetails?.data?.accountUnallocatedCash}');
+    print(
+        'Extra Cash Left: ${_fundsProvider.accountCashDetails?.data?.accountExtraCashLeft}');
+    print(
+        'Cash Needed for Active Ladders: ${_fundsProvider.accountCashDetails?.data?.accountCashNeededForActiveLadders}');
+    double parseAndTrim(String? value) {
+      if (value == null || value.isEmpty) return 0.0;
+      return double.tryParse(value.trim()) ?? 0.0;
+    }
 
-    List<List<dynamic>> accountDetailsStrings = [
+    double totalCash = parseAndTrim(
+            _fundsProvider.accountCashDetails?.data?.accountUnallocatedCash) +
+        parseAndTrim(
+            _fundsProvider.accountCashDetails?.data?.accountExtraCashLeft) +
+        parseAndTrim(_fundsProvider
+            .accountCashDetails?.data?.accountCashNeededForActiveLadders);
+    List<List<dynamic>> totalCashItems = [
       [
         "(a)Unallocated Cash",
         amountToInrFormat(
@@ -132,6 +148,8 @@ class _AddFundsState extends State<AddFunds> {
         'showExtraCash',
         "Extra cash left refers to the cash generated from order execution through your ladder strategy. This cash can be utilized for creating new ladders or can be withdrawn. \n Extra cash generated represents the total extra cash generated till now for the account. This value remains unchanged, reflecting the total extra cash generated.",
       ],
+    ];
+    List<List<dynamic>> accountDetailsStrings = [
       [
         "Cash for new ladders(a+c)",
         amountToInrFormat(
@@ -258,6 +276,119 @@ class _AddFundsState extends State<AddFunds> {
                   ),
                 ),
               ],
+              Column(
+                children: [
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8.0, right: 8),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          "Total Cash available",
+                          textAlign: TextAlign.end,
+                          style: TextStyle(fontSize: 18),
+                        ),
+                        Text(
+                          "${amountToInrFormat(context, totalCash)}",
+                          textAlign: TextAlign.end,
+                          style: TextStyle(fontSize: 18),
+                        ),
+                      ],
+                    ),
+                  ),
+                  for (var details in totalCashItems) ...[
+                    Padding(
+                      padding: const EdgeInsets.only(left: 8.0, right: 8),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              SizedBox(
+                                height: 34,
+                                width: 24,
+                                child: Checkbox(
+                                  value: details[2],
+                                  onChanged: (bool? checked) {
+                                    if (checked != null) {
+                                      // setState(() {
+                                      // Update the respective visibility field dynamically
+                                      if (details[3] ==
+                                          'showUnallocatedCashLeftForTrading') {
+                                        _customHomeAppBarProvider
+                                                ?.accountInfoBarFieldVisibility
+                                                .showUnallocatedCashLeftForTrading =
+                                            checked;
+                                      } else if (details[3] ==
+                                          'showCashNeededForActiveLadders') {
+                                        _customHomeAppBarProvider
+                                                ?.accountInfoBarFieldVisibility
+                                                .showCashNeededForActiveLadders =
+                                            checked;
+                                      } else if (details[3] ==
+                                          'showExtraCash') {
+                                        _customHomeAppBarProvider
+                                            ?.accountInfoBarFieldVisibility
+                                            .showExtraCash = checked;
+                                      } else if (details[3] ==
+                                          'showCashForNewLadders') {
+                                        _customHomeAppBarProvider
+                                            ?.accountInfoBarFieldVisibility
+                                            .showCashForNewLadders = checked;
+                                      } else if (details[3] ==
+                                          'showFundsInPlay') {
+                                        _customHomeAppBarProvider
+                                            ?.accountInfoBarFieldVisibility
+                                            .showFundsInPlay = checked;
+                                      }
+                                      _customHomeAppBarProvider!
+                                          .updateAccountInfoBarFieldVisibility(
+                                              _customHomeAppBarProvider!
+                                                  .accountInfoBarFieldVisibility);
+                                      // });
+                                    }
+                                  },
+                                  fillColor: MaterialStateColor.resolveWith(
+                                      (states) => Colors.blue),
+                                ),
+                              ),
+                              SizedBox(width: 5),
+                              Row(
+                                children: [
+                                  Text(details[0], style: fundsPageFontSize),
+                                  SizedBox(
+                                    width: 27,
+                                    height: 27,
+                                    child: InfoIconDisplay().infoIconDisplay(
+                                        context, details[0], details[4]),
+                                  )
+                                ],
+                              ),
+                            ],
+                          ),
+
+                          // Expanded(
+                          //   flex: 2,
+                          //   child:
+                          // ),
+                          Text(
+                            details[1],
+                            textAlign: TextAlign.end,
+                            style: TextStyle(fontSize: 16),
+                          ),
+                          // Expanded(
+                          //   child: ,
+                          // ),
+                          // SizedBox(width: 5),
+                        ],
+                      ),
+                    ),
+                  ]
+                ],
+              ),
             ],
           ),
         ),

@@ -1593,7 +1593,7 @@ class _LadderTabState extends State<LadderTab> {
                             initialPurchasePrice:
                                 ladderData!.ladInitialBuyPrice.toString(),
                             currentStockPrice:
-                                ladderData!.ladLastTradePrice.toString(),
+                                stockData.currentPrice.toString(),
                             allocatedCash: double.parse(
                                 ladderData!.ladCashAllocated.toString()),
                             cashNeeded: ladderData!.ladCashNeeded,
@@ -1622,9 +1622,11 @@ class _LadderTabState extends State<LadderTab> {
                       backgroundColor: (ladderData.noFollowup == false)
                           ? Colors.green
                           : Colors.grey),
-                  child: Text(
-                    "Show ladder",
-                    textAlign: TextAlign.center,
+                  child: FittedBox(
+                    child: Text(
+                      "Show ladder",
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
               ),
@@ -1655,12 +1657,14 @@ class _LadderTabState extends State<LadderTab> {
                       }
                     }
                   },
-                  child: Text(
-                    "Modify",
-                    style: TextStyle(
-                      color: (ladderData.noFollowup == false)
-                          ? Color(0xFF0099CC)
-                          : Colors.grey,
+                  child: FittedBox(
+                    child: Text(
+                      "Modify",
+                      style: TextStyle(
+                        color: (ladderData.noFollowup == false)
+                            ? Color(0xFF0099CC)
+                            : Colors.grey,
+                      ),
                     ),
                   ),
                 ),
@@ -1685,11 +1689,13 @@ class _LadderTabState extends State<LadderTab> {
                               ? Colors.blue
                               : Colors.red
                           : Colors.grey),
-                  child: Text(
-                    ladderData.ladStatus == FilterOption.inactive
-                        ? "Activate Ladder"
-                        : "Deactivate Ladder",
-                    textAlign: TextAlign.center,
+                  child: FittedBox(
+                    child: Text(
+                      ladderData.ladStatus == FilterOption.inactive
+                          ? "Activate Ladder"
+                          : "Deactivate Ladder",
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
               ),
