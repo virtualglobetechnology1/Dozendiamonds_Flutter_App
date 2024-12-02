@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
 
 class AboutPaperCash extends StatelessWidget {
@@ -6,10 +7,11 @@ class AboutPaperCash extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       body: Center(
         child: Container(
-          width: screenWidth == 0 ? null : screenWidth,
+          width: screenWidth,
           margin: EdgeInsets.only(left: 20.0, top: 40),
           child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
