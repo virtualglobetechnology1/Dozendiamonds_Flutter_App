@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 
 import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
 
+import '../../formula_section/screens/formula_screen.dart';
 import '../../global/constants/shared_preferences_manager.dart';
 import '../../manage_brokers/screens/broker_list.dart';
 import '../../subscriptions/screens/subscriptions_list_screen.dart';
@@ -376,7 +377,7 @@ class _SettingPageState extends State<SettingPage> {
 
                                   Icon(
                                     Icons.settings,
-                                    size: 30,
+                                    size: 25,
                                   ),
                                   SizedBox(
                                     width: 10,
@@ -385,7 +386,7 @@ class _SettingPageState extends State<SettingPage> {
                                     "Settings",
                                     textAlign: TextAlign.left,
                                     style: TextStyle(
-                                      fontSize: 30,
+                                      fontSize: 25,
                                       color: Colors.white,))
                                 ],
                               ),
@@ -422,6 +423,8 @@ class _SettingPageState extends State<SettingPage> {
                         manageBrokersOption(context),
 
                         contactCustomerSupportOption(context),
+
+                        formulaSectionOption(context),
 
                         SizedBox(
                           height: 20,
@@ -968,6 +971,59 @@ class _SettingPageState extends State<SettingPage> {
                 Icon(
                   Icons.arrow_forward_ios,
                   size: 15,
+                    color: Colors.blue
+                )
+              ],
+            ),
+          ),
+
+          SizedBox(
+            height: 10,
+          ),
+
+          Divider(
+            height: 10,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget formulaSectionOption(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15.0, right: 15, bottom: 15),
+      child: Column(
+        children: [
+          InkWell(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => FormulaScreen(),
+                ),
+              );
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.equalizer,
+                      size: 20,
+                      color: Colors.white,
+                    ),
+                    SizedBox(
+                      width: 8,
+                    ),
+                    Text(
+                      "Formula",
+                      style: TextStyle(fontSize: 17),
+                    ),
+                  ],
+                ),
+                Icon(
+                    Icons.arrow_forward_ios,
+                    size: 15,
                     color: Colors.blue
                 )
               ],

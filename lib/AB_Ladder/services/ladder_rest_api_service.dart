@@ -106,9 +106,12 @@ class LadderRestApiService {
       if (httpStatusChecker(response)) {
         return CreateLadderResponse().fromJson(jsonDecode(response.body));
       } else {
+        print("here in else");
         throw HttpApiException(errorCode: 404);
       }
     } catch (e) {
+      throw e;
+      throw HttpApiException(errorCode: 404, errorTitle: "Insufficient Cash");
       print("error in the createLadder rest api $e");
     }
   }
