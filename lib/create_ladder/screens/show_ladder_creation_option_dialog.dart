@@ -64,7 +64,7 @@ class _LadderCreationOptionScreenState
           children: [
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                primary: Colors.blue,
+                backgroundColor: Colors.blue,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
               ),
@@ -79,7 +79,7 @@ class _LadderCreationOptionScreenState
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                primary: Colors.green,
+                backgroundColor: Colors.green,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
               ),
@@ -122,7 +122,7 @@ class _LadderCreationOptionScreenState
       children: [
         ElevatedButton(
           style: ElevatedButton.styleFrom(
-            primary: Colors.blue,
+            backgroundColor: Colors.blue,
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
           ),
           onPressed: () {
@@ -160,7 +160,7 @@ class _LadderCreationOptionScreenState
       children: [
         ElevatedButton(
           style: ElevatedButton.styleFrom(
-            primary: Colors.blue,
+            backgroundColor: Colors.blue,
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
           ),
           onPressed: () {
@@ -264,6 +264,22 @@ class _LadderCreationOptionScreenState
               : ladderCreationType == 'beginner'
                   ? beginnerUi(buildContext)
                   : advancedUi(buildContext),
+
+          const SizedBox(height: 20),
+
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
+            ),
+            onPressed: () {
+              // Navigate to Advance Ladder Creation Option
+
+              widget.navigationProvider.selectedIndex = 4;
+              Navigator.pop(buildContext); // Close the current screen
+            },
+            child: const Text('Modify Cash Assign'),
+          ),
         ],
       ),
     );

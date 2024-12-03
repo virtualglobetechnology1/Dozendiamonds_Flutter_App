@@ -1,11 +1,13 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/widgets/nav_drawer.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
+import 'package:dozen_diamond/create_ladder/screens/show_ladder_creation_option_dialog.dart';
 import 'package:dozen_diamond/create_ladder_detailed/constants/terms_info_contant.dart';
 import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_parameter_values.dart';
 import 'package:dozen_diamond/create_ladder_detailed/services/rest_api_service.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/create_ladder_detailed/widgets/info_icon_display.dart';
+import 'package:dozen_diamond/create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
@@ -29,6 +31,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
   CreateLadderProvider? _stateProvider;
   ThemeProvider? _themeProvider;
   late NavigationProvider _navigationProvider;
+  late CreateLadderEasyProvider createLadderEasyProvider;
   late CurrencyConstants currencyConstantsProvider;
   RestApiService restApiService = RestApiService();
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
@@ -415,7 +418,24 @@ class _CreateLadder2State extends State<CreateLadder2> {
 
   Widget backBtn() {
     return ElevatedButton(
-      onPressed: () {
+      onPressed: () async {
+        await _stateProvider!.changeCashAllocated();
+
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => LadderCreationOptionScreen(
+              indexOfLadder: _stateProvider!.index,
+              message: "Choose your ladder creation option",
+              navigationProvider: _navigationProvider,
+              createLadderEasyProvider: createLadderEasyProvider,
+              value: _stateProvider, // Replace with the correct value object
+            ),
+          ),
+        );
+
+
+
         _navigationProvider.selectedIndex = 4;
       },
       child: Text("Back"),
@@ -435,6 +455,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
     currencyConstantsProvider = Provider.of(context);
+    createLadderEasyProvider = Provider.of<CreateLadderEasyProvider>(context, listen: true);
     return Scaffold(
         key: _key,
         drawer: const NavigationDrawerWidget(),
