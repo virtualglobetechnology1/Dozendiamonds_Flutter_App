@@ -56,6 +56,11 @@ class _AddFundsState extends State<AddFunds> {
     fontSize: 14,
     fontWeight: FontWeight.w500,
   );
+  TextStyle totalCashAvailableParametersFontSize = TextStyle(
+    color: Colors.yellow,
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+  );
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
   }
@@ -278,9 +283,6 @@ class _AddFundsState extends State<AddFunds> {
               ],
               Column(
                 children: [
-                  SizedBox(
-                    height: 20,
-                  ),
                   Padding(
                     padding: const EdgeInsets.only(left: 8.0, right: 8),
                     child: Row(
@@ -301,7 +303,7 @@ class _AddFundsState extends State<AddFunds> {
                   ),
                   for (var details in totalCashItems) ...[
                     Padding(
-                      padding: const EdgeInsets.only(left: 8.0, right: 8),
+                      padding: const EdgeInsets.only(left: 20.0, right: 8),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -358,7 +360,9 @@ class _AddFundsState extends State<AddFunds> {
                               SizedBox(width: 5),
                               Row(
                                 children: [
-                                  Text(details[0], style: fundsPageFontSize),
+                                  Text(details[0],
+                                      style:
+                                          totalCashAvailableParametersFontSize),
                                   SizedBox(
                                     width: 27,
                                     height: 27,
