@@ -225,7 +225,22 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
 
   Widget backBtn() {
     return ElevatedButton(
-      onPressed: () {
+      onPressed: () async {
+        await stateProvider.changeCashAllocated();
+
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => LadderCreationOptionScreen(
+              indexOfLadder: stateProvider.index,
+              message: "Choose your ladder creation option",
+              navigationProvider: navigationProvider,
+              createLadderEasyProvider: createLadderEasyProvider,
+              value: stateProvider, // Replace with the correct value object
+            ),
+          ),
+        );
+
         navigationProvider.selectedIndex =
             navigationProvider.previousSelectedIndex;
         navigationProvider.previousSelectedIndex = 3;

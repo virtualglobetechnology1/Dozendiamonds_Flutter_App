@@ -573,6 +573,45 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             child: ElevatedButton(
               onPressed: () async {
 
+                // ----------------------------
+                // double sum = 0;
+                // for (int i = 0;
+                // i < stateProvider!.cashAllocatedControllerList.length;
+                // i++) {
+                //   String textValue =
+                //       stateProvider?.cashAllocatedControllerList[i].text ??
+                //           "0.0";
+                //   print("Text value at index $i: ${textValue.runtimeType}");
+                //
+                //   double parsedValue =
+                //       double.tryParse(textValue.replaceAll(",", "")) ?? 0.0;
+                //
+                //   sum += parsedValue;
+                //   stateProvider?.updateSumOfAssignedCashForLadder = sum;
+                //   print("Parsed value: $parsedValue");
+                //   print(sum);
+                //   print(stateProvider!.accountUnallocatedCash);
+                //   if (sum >
+                //       (stateProvider!.accountUnallocatedCash ?? 0.0)) {
+                //     print("inside if");
+                //     stateProvider!.insufficientCashAllocated = true;
+                //   } else {
+                //     print("inside else");
+                //
+                //     stateProvider!.insufficientCashAllocated = false;
+                //   }
+                // }
+                //
+                // // Check if the sum exceeds the limit
+                // if (stateProvider!.sumOfAssignedCashForLadder! >
+                //     (stateProvider?.accountCashForNewLadders ?? 0.0)) {
+                //   stateProvider!.isLimitExceeding = true;
+                // } else {
+                //   stateProvider!.isLimitExceeding = false;
+                // }
+
+                // -------------------------------------------
+
                 double unallocatedCash = stateProvider!.accountUnallocatedCash ?? 0.0;
                 double assignedCash = stateProvider!.sumOfAssignedCashForLadder ?? 0.0;
 

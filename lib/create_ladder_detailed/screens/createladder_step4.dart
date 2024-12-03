@@ -1273,6 +1273,13 @@ class _CreateLadder4State extends State<CreateLadder4> {
         .replaceAll(",", ""));
     double stepsAbove = double.parse(
         _stateProvider!.numberOfStepsAboveController.text.replaceAll(",", ""));
+
+    print("below are values of buildBuyQtySliderbuildStepAboveSuggestedSlider");
+    print(min);
+    print(max);
+    print(stepsAbove);
+    print(_stateProvider!.numberOfStepsAboveController.text);
+
     return Slider(
       value: (_stateProvider!.numberOfStepsAboveController.text == "")
           ? min
@@ -1281,8 +1288,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
               : (stepsAbove < min)
                   ? min
                   : stepsAbove,
-      max: max,
-      divisions: int.parse((max - min).toStringAsFixed(0)),
+      max: max <= 1 ? 2 : max,
+      divisions: ((max-min) <= 0)?10:int.parse((max - min).toStringAsFixed(0)),
       min: min,
       label: _stateProvider!.numberOfStepsAboveController.text,
       onChanged: (double value) {
@@ -1345,8 +1352,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
               : (stepsAbove < min)
                   ? min
                   : stepsAbove,
-      max: max,
-      divisions: int.parse((max - min).toStringAsFixed(0)),
+      max: max <= 1 ? 2 : max,
+      divisions: ((max-min) <= 0)?1:int.parse((max - min).toStringAsFixed(0)),
       min: min,
       label: _stateProvider!.stepSizeController.text,
       onChanged: (double value) {

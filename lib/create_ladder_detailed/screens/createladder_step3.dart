@@ -924,12 +924,18 @@ class _CreateLadder3State extends State<CreateLadder3> {
     double min = 1;
     double max = result.floor().toDouble();
     double targetPrice = double.parse(_stateProvider!.initialBuyQtyController.text.replaceAll(",",""));
+
+    print("below are values of buildBuyQtySlider");
+    print(min);
+    print(max);
+    print(targetPrice);
+    print(result);
     return Slider(
       value: (_stateProvider!
           .initialBuyQtyController.text == "")?min:(targetPrice > max)
           ?max:(targetPrice < min)?min:targetPrice,
-      max: max,
-      divisions: int.parse((max-min).toStringAsFixed(0)),
+      max: max <= 1 ? 2 : max,
+      divisions: ((max-min) <= 0)?1:int.parse((max-min).toStringAsFixed(0)),
       min: min,
       label: _stateProvider!
           .initialBuyQtyController.text,
