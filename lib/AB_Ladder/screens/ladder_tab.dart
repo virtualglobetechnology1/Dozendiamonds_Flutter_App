@@ -1479,6 +1479,34 @@ class _LadderTabState extends State<LadderTab> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
+                        "Number of steps above/below:",
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: !value.defaultTheme
+                              ? Color.fromARGB(255, 222, 142, 13)
+                              : Color.fromARGB(255, 226, 98, 43),
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                      Text(
+                        "${((ladderData.ladCurrentQuantity == 0 ? ladderData.ladInitialBuyQuantity : ladderData.ladCurrentQuantity) / ladderData.ladDefaultBuySellQuantity).toStringAsFixed(2)}/${(stockData.currentPrice / ladderData.ladStepSize).floor()}",
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: !value.defaultTheme
+                              ? Color.fromARGB(255, 222, 142, 13)
+                              : Color.fromARGB(255, 226, 98, 43),
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  alignment: Alignment.topLeft,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
                         "Ladder number: ",
                         style: TextStyle(
                           fontSize: 16,
@@ -1489,7 +1517,7 @@ class _LadderTabState extends State<LadderTab> {
                         ),
                       ),
                       Text(
-                        "${ladderData.ladId} ",
+                        "${ladderData.ladId}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme
