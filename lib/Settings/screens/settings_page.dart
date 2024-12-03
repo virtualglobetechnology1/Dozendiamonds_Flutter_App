@@ -376,7 +376,7 @@ class _SettingPageState extends State<SettingPage> {
 
                                   Icon(
                                     Icons.settings,
-                                    size: 30,
+                                    size: 25,
                                   ),
                                   SizedBox(
                                     width: 10,
@@ -385,7 +385,7 @@ class _SettingPageState extends State<SettingPage> {
                                     "Settings",
                                     textAlign: TextAlign.left,
                                     style: TextStyle(
-                                      fontSize: 30,
+                                      fontSize: 25,
                                       color: Colors.white,))
                                 ],
                               ),

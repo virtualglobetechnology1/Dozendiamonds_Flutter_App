@@ -346,8 +346,79 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
 
       Fluttertoast.showToast(msg: res!.message!);
     } on HttpApiException catch (err) {
+
       print("error in the createLadder function $err");
+      showDialog(
+        context: context,
+        builder: (context) {
+          return errorDialog(err.errorTitle);
+        },
+      ).then((onValue){
+        if(onValue == 'ladderCreated') {
+          Navigator.of(context).pop("ladderCreated");
+        }
+      });
     }
+  }
+
+  Widget errorDialog(String msg) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                20,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () async {
+                        Navigator.of(context).pop("ladderCreated");
+                      },
+                      child: const Text(
+                        "OK",
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget continueTradingAfterTargetDialog(String msg) {
