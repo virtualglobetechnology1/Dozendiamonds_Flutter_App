@@ -447,26 +447,12 @@ class _TradesTabState extends State<TradesTab> {
                             // bottom: 5,
                           ),
                           child: Text(
-                            'Ticket# : N/A',
+                            'Ticket#: ${tradeData.tradeTickerId}',
                             style: TextStyle(
                                 fontSize: 16, color: Colors.indigo[200]),
                             softWrap: true,
                           ),
                         ),
-                        Container(
-                          margin: const EdgeInsets.only(
-                            left: 0,
-                            // bottom: 5,
-                          ),
-                          child: Text(
-                            // 'Trade exe. time: ${formatUtcToLocal(tradeData.createdAt)}',
-                            "N/A",
-                            style: TextStyle(
-                              fontSize: 16,
-                            ),
-                            softWrap: true,
-                          ),
-                        )
                       ],
                     ),
                   ),
