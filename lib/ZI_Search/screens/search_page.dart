@@ -434,7 +434,7 @@ class _SearchPageState extends State<SearchPage> {
                 icon: Icon(
                   Icons.remove_circle_outline,
                   color: Color.fromARGB(255, 255, 0, 0),
-                  size: 22,
+                  size: 16,
                 ))
           ],
         ),

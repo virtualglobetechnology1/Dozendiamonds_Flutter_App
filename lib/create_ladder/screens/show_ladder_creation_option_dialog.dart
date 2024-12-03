@@ -64,7 +64,8 @@ class _LadderCreationOptionScreenState
           children: [
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue,
+                side: BorderSide(color: Colors.blue),
+                backgroundColor: Colors.transparent,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
               ),
@@ -75,11 +76,15 @@ class _LadderCreationOptionScreenState
                 widget.navigationProvider.selectedIndex = 5;
                 Navigator.pop(buildContext); // Close the current screen
               },
-              child: const Text('Detailed'),
+              child: const Text(
+                'Detailed',
+                style: TextStyle(color: Colors.blue),
+              ),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.green,
+                side: BorderSide(color: Colors.green),
+                backgroundColor: Colors.transparent,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
               ),
@@ -108,7 +113,7 @@ class _LadderCreationOptionScreenState
                     widget.navigationProvider.selectedIndex;
                 widget.navigationProvider.selectedIndex = 8;
               },
-              child: const Text('Easy'),
+              child: const Text('Easy', style: TextStyle(color: Colors.green)),
             ),
           ],
         ),
@@ -122,7 +127,8 @@ class _LadderCreationOptionScreenState
       children: [
         ElevatedButton(
           style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.blue,
+            side: BorderSide(color: Colors.blue),
+            backgroundColor: Colors.transparent,
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
           ),
           onPressed: () {
@@ -148,7 +154,8 @@ class _LadderCreationOptionScreenState
                 widget.navigationProvider.selectedIndex;
             widget.navigationProvider.selectedIndex = 8;
           },
-          child: const Text('Proceed to Easy Ladder Creation'),
+          child: const Text('Proceed to Easy Ladder Creation',
+              style: TextStyle(color: Colors.blue)),
         ),
       ],
     );
@@ -160,7 +167,8 @@ class _LadderCreationOptionScreenState
       children: [
         ElevatedButton(
           style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.blue,
+            side: BorderSide(color: Colors.green),
+            backgroundColor: Colors.transparent,
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
           ),
           onPressed: () {
@@ -170,7 +178,10 @@ class _LadderCreationOptionScreenState
             widget.navigationProvider.selectedIndex = 5;
             Navigator.pop(buildContext); // Close the current screen
           },
-          child: const Text('Proceed to Detailed Ladder Creation'),
+          child: const Text(
+            'Proceed to Detailed Ladder Creation',
+            style: TextStyle(color: Colors.green),
+          ),
         ),
       ],
     );
@@ -269,7 +280,8 @@ class _LadderCreationOptionScreenState
 
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
+              side: BorderSide(style: BorderStyle.solid, color: Colors.red),
+              backgroundColor: Colors.transparent,
               padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
             ),
             onPressed: () {
@@ -278,7 +290,10 @@ class _LadderCreationOptionScreenState
               widget.navigationProvider.selectedIndex = 4;
               Navigator.pop(buildContext); // Close the current screen
             },
-            child: const Text('Modify Cash Assign'),
+            child: const Text(
+              'Modify Cash Assign',
+              style: TextStyle(color: Colors.red),
+            ),
           ),
         ],
       ),
