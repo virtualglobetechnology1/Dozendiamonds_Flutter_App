@@ -26,6 +26,7 @@ import '../../modify_ladder_target_price/screen/adjust_step_size_screen.dart';
 import '../../modify_ladder_target_price/screen/adjust_target_price_screen.dart';
 import '../../move_funds_to_ladder/screens/move_funds_to_ladder_screen.dart';
 import '../../replicate_or_reduce/screens/replicate_or_reduce_screen.dart';
+import '../../watchlist/screens/watchlist_screen.dart';
 import './bottom_nav_bar.dart';
 import './nav_drawer.dart';
 
@@ -90,7 +91,11 @@ class _CommonScreenState extends State<CommonScreen> {
         ModifyLadderTargetPriceScreen(), // 14
         AdjustStepSizeScreen(), // 15
         AdjustOrderSizeScreen(), // 16
-        MoveFundsToLadderScreen() // 17
+        MoveFundsToLadderScreen(), // 17
+        WatchlistScreen(
+          updateIndex: navigationProvider.onItemTapped,
+          isAuthenticationPresent: true,
+        ) // 18
       ];
 
   @override

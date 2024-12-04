@@ -1268,11 +1268,20 @@ class _CreateLadder4State extends State<CreateLadder4> {
 
   Widget buildStepAboveSuggestedSlider(BuildContext context) {
     double min = 1;
-    double max = double.parse(_stateProvider!
-        .ladderCreationParametersScreen3.clpInitialBuyQuantity.text
-        .replaceAll(",", ""));
-    double stepsAbove = double.parse(
-        _stateProvider!.numberOfStepsAboveController.text.replaceAll(",", ""));
+    double max = 2;
+    if(_stateProvider!
+        .ladderCreationParametersScreen3.clpInitialBuyQuantity.text.isNotEmpty) {
+      max = double.parse(_stateProvider!
+          .ladderCreationParametersScreen3.clpInitialBuyQuantity.text
+          .replaceAll(",", ""));
+    }
+
+    double stepsAbove = 1;
+    if(_stateProvider!.numberOfStepsAboveController.text.isNotEmpty) {
+      stepsAbove = double.parse(
+          _stateProvider!.numberOfStepsAboveController.text.replaceAll(",", ""));
+    }
+
 
     print("below are values of buildBuyQtySliderbuildStepAboveSuggestedSlider");
     print(min);

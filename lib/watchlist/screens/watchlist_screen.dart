@@ -1,0 +1,240 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../Settings/stateManagement/theme_provider.dart';
+import '../../ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../global/constants/currency_constants.dart';
+import '../../global/functions/screenWidthRecoginzer.dart';
+import '../../global/widgets/custom_container.dart';
+import '../stateManagement/watchlist_provider.dart';
+
+class WatchlistScreen extends StatefulWidget {
+  final Function updateIndex;
+  final bool isAuthenticationPresent;
+  const WatchlistScreen(
+      {super.key,
+        this.isAuthenticationPresent = false,
+        required this.updateIndex});
+
+  @override
+  State<WatchlistScreen> createState() => _WatchlistScreenState();
+}
+
+class _WatchlistScreenState extends State<WatchlistScreen> {
+  late CustomHomeAppBarProvider customHomeAppBarProvider;
+  late WatchlistProvider watchlistProvider;
+
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
+
+  void _triggerDrawer() {
+    _key.currentState!.openDrawer();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = screenWidthRecognizer(context);
+    CurrencyConstants currencyConstantsProvider = Provider.of(context);
+    customHomeAppBarProvider =
+        Provider.of<CustomHomeAppBarProvider>(context, listen: true);
+    customHomeAppBarProvider.getFieldVisibilityOfAccountInfoBar();
+    watchlistProvider = Provider.of<WatchlistProvider>(context, listen: true);
+    return Scaffold(
+      key: _key,
+      resizeToAvoidBottomInset: false,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 60.0),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+
+                    SizedBox(
+                      height: 10,
+                    ),
+
+                    ListView.builder(
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: 3, //watchlistProvider.watchlist.length,
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        final stock = watchlistProvider.watchlist[index];
+                        return Column(
+                          children: [
+                            Container(
+                              margin: EdgeInsets.symmetric(vertical: 0, horizontal: 4),
+                              padding: EdgeInsets.only(left: 10, right: 10, top: 6, bottom: 6),
+                              // decoration: BoxDecoration(
+                              //   color: Colors.black,
+                              //   borderRadius: BorderRadius.circular(8),
+                              //   boxShadow: [
+                              //     BoxShadow(
+                              //       color: Colors.grey.withOpacity(0.2),
+                              //       blurRadius: 6,
+                              //       spreadRadius: 1,
+                              //       offset: Offset(0, 2),
+                              //     ),
+                              //   ],
+                              // ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  // Stock Icon and Name
+                                  Row(
+                                    children: [
+                                      // Container(
+                                      //   width: 40,
+                                      //   height: 40,
+                                      //   decoration: BoxDecoration(
+                                      //     color: stock['isPositive'] ? Colors.green : Colors.red,
+                                      //     shape: BoxShape.circle,
+                                      //   ),
+                                      //   child: Icon(
+                                      //     stock['isPositive']
+                                      //         ? Icons.arrow_upward
+                                      //         : Icons.arrow_downward,
+                                      //     color: Colors.white,
+                                      //   ),
+                                      // ),
+                                      // SizedBox(width: 12),
+                                      Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            stock['name'],
+                                            style: TextStyle(
+                                              fontSize: 20,
+                                            ),
+                                          ),
+
+                                          SizedBox(
+                                            height: 4,
+                                          ),
+
+                                          Text(
+                                            // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
+                                            '${stock['issuer_name']}',
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              color: Colors.grey[600],
+                                            ),
+                                          ),
+
+                                          SizedBox(
+                                            height: 4,
+                                          ),
+
+                                          Text(
+                                            // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
+                                            '${stock['exchange']}',
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              color: Colors.grey[600],
+                                            ),
+                                          ),
+
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                  // Stock Change and Remove Button
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      Row(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Column(
+                                            crossAxisAlignment: CrossAxisAlignment.end,
+                                            children: [
+                                              Text(
+                                                // '${stock['change'].toStringAsFixed(2).replaceAll("-", "")}%',
+                                                '${stock['price'].toStringAsFixed(2).replaceAll("-", "")}',
+                                                style: TextStyle(
+                                                  color: stock['isPositive'] ? Colors.green : Colors.red,
+                                                  // fontWeight: FontWeight.bold,
+                                                  fontSize: 18
+                                                ),
+                                              ),
+
+                                              SizedBox(
+                                                height: 8,
+                                              ),
+
+                                              Text(
+                                                '${stock['change'].toStringAsFixed(2).replaceAll("-", "")}%',
+                                                // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
+                                                // '${stock['exchange']}',
+                                                style: TextStyle(
+                                                  fontSize: 14,
+                                                  color: Colors.grey[600],
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+
+                                          Icon(
+                                            stock['isPositive']
+                                                ? Icons.arrow_drop_up
+                                                : Icons.arrow_drop_down,
+                                            color: stock['isPositive']
+                                                ? Colors.green : Colors.red,
+                                            size: 25,
+                                          ),
+                                        ],
+                                      ),
+
+
+                                      // SizedBox(height: 4),
+                                      // GestureDetector(
+                                      //   onTap: () {
+                                      //     setState(() {
+                                      //       watchlistProvider.watchlist.removeAt(index);
+                                      //     });
+                                      //   },
+                                      //   child: Icon(Icons.remove_circle_outline,
+                                      //       color: Colors.grey, size: 20),
+                                      // ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                            Padding(
+                              padding: const EdgeInsets.only(left: 8, right: 8.0),
+                              child: Divider(
+                                height: 1,
+                                color: Colors.grey,
+                              ),
+                            )
+                          ],
+                        );
+                      },
+                    ),
+
+                    SizedBox(
+                      height: 20,
+                    ),
+
+                  ],
+                ),
+              ),
+            ),
+            CustomHomeAppBarWithProvider(
+                backButton: false, leadingAction: _triggerDrawer),
+          ],
+        ),
+      ),
+    );
+  }
+}
