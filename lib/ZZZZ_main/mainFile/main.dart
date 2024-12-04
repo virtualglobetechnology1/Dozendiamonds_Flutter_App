@@ -43,6 +43,7 @@ import '../../modify_ladder_target_price/stateManagment/modifyLadderTargetPriceP
 import '../../move_funds_to_ladder/stateManagement/move_funds_to_ladder_provider.dart';
 import '../../replicate_or_reduce/stateManagement/replicate_or_reduce_provider.dart';
 import '../../subscriptions/stateManagement/subscription_provider.dart';
+import '../../watchlist/stateManagement/watchlist_provider.dart';
 import '../services/push_notification.dart';
 
 ThemeManager themeManager = new ThemeManager();
@@ -139,6 +140,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: PaachPaisaBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: ReplicateOrReduceProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: MoveFundsToLadderProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: WatchlistProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

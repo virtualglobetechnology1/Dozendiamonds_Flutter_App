@@ -75,6 +75,13 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                       : Colors.white60),
               label: 'Create ladder',
             ),
+
+            BottomNavigationBarItem(
+              icon: Icon(Icons.list_alt),
+              label: 'Watchlist',
+
+            ),
+
             BottomNavigationBarItem(
               icon: Image.asset("lib/global/assets/icons/suitcase.png",
                   width: 25,
@@ -98,9 +105,11 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                 :(navigationProvider.selectedIndex == 3)
                 ?1
                 :(navigationProvider.selectedIndex == 1)
-                ?2
-                :(navigationProvider.selectedIndex == 2)
                 ?3
+                :(navigationProvider.selectedIndex == 2)
+                ?4
+                :(navigationProvider.selectedIndex == 18)
+                ?2
                 :1,
           onTap: (index) {
             // Map the visual index to the actual desired index
@@ -113,9 +122,12 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                 mappedIndex = 3; // 'Create Ladder' mapped to index 3
                 break;
               case 2:
-                mappedIndex = 1; // 'Trade' mapped to index 1
+                mappedIndex = 18; // 'watchlist' mapped to index 1
                 break;
               case 3:
+                mappedIndex = 1; // 'Trade' mapped to index 2
+                break;
+              case 4:
                 mappedIndex = 2; // 'Analytics' mapped to index 2
                 break;
               default:
