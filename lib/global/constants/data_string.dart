@@ -1,4 +1,5 @@
 class DataStrings {
+  final version = "stable version";
   final appName = "DozenDiamond";
   final downloadFailed = "Download failed";
   final genericError = "Something went wrong. Please try again later.";

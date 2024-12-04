@@ -9,6 +9,7 @@ import 'package:dozen_diamond/create_ladder_detailed/screens/createladderSelectS
 import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step2.dart';
 import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step3.dart';
 import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step4.dart';
+import 'package:dozen_diamond/global/constants/data_string.dart';
 import 'package:dozen_diamond/ladder_add_or_withdraw_cash/screens/ladder_add_or_withdraw_cash_screen.dart';
 import 'package:dozen_diamond/merge_ladder/screens/merge_ladder_screen.dart';
 import 'package:provider/provider.dart';
@@ -147,12 +148,20 @@ class _CommonScreenState extends State<CommonScreen> {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     return Scaffold(
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: pages[navigationProvider.selectedIndex], // Main content
+          Column(
+            children: [
+              Expanded(
+                child: pages[navigationProvider.selectedIndex], // Main content
+              ),
+              const BottomNavigationbar(), // Bottom navigation bar
+            ],
           ),
-          const BottomNavigationbar(), // Bottom navigation bar
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Text("${DataStrings().version}"),
+          ),
         ],
       ),
     );
