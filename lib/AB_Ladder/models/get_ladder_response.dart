@@ -158,7 +158,7 @@ class LadderData implements ApiRequestResponse {
     ladInitialBuyQuantity = json['lad_initial_buy_quantity'];
     ladDefaultBuySellQuantity = json['lad_default_buy_sell_quantity'];
     ladTargetPrice = double.tryParse(json['lad_target_price'] ?? "0.0") ?? 0.0;
-    ladNumOfStepsAbove = json['lad_num_of_steps_above'];
+    ladNumOfStepsAbove = double.tryParse(json['lad_num_of_steps_above'].toString() ?? "0") ?? 0.0;
     ladNumOfStepsBelow = json['lad_num_of_steps_below'];
     ladCashNeeded = double.tryParse(json['lad_cash_needed'] ?? "0.0") ?? 0.0;
     ladInitialBuyPrice =

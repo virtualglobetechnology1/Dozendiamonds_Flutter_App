@@ -189,7 +189,7 @@ class LadderRestApiService {
         }
       }
     } catch (e) {
-      print("Gajar $e");
+      print("error $e");
       if (kDebugMode || kIsWeb) {
         return LadderRestApiServiceDummyData()
             .getLadderDummyData(currencyConstantsProvider);
