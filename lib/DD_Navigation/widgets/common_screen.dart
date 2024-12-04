@@ -1,13 +1,11 @@
 // import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 // import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
-import 'dart:html';
 
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/F_Funds/screens/addFunds.dart';
 import 'package:dozen_diamond/ZH_Analysis/screens/select_analysis_type.dart';
 import 'package:dozen_diamond/ZI_Search/screens/search_page.dart';
 import 'package:dozen_diamond/ZI_Search/screens/stock_by_sector_page.dart';
-import 'package:dozen_diamond/ZZZZZZYY_archive/ZN_stockdetail/screens/all_stock_detail_page.dart';
 import 'package:dozen_diamond/create_ladder_detailed/screens/createladderSelectStock.dart';
 import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step2.dart';
 import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step3.dart';
