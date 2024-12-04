@@ -322,7 +322,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                         color: Colors.yellow[200]),
                                   ),
                                   Text(
-                                    "Ticket# : N/A",
+                                    "Ticket# : ${orderData.orderId}",
                                     style: TextStyle(
                                         fontSize: 16,
                                         color: Colors.yellow[200]),
@@ -429,28 +429,33 @@ class _OrdersTabState extends State<OrdersTab> {
                                   : Colors.grey,
                             ),
                             onPressed: () async {
-                              double currentPrice = orderData.currentPrice ??
-                                  0.0;
+                              double currentPrice =
+                                  orderData.currentPrice ?? 0.0;
                               double entryPrice;
 
                               double stepSize = 0;
 
-                              for(int i=0; i<ladderProvider.stockLadders.length; i++){
-                                for(int j=0; j<ladderProvider.stockLadders[i].ladders.length; j++){
-
-                                  if(orderData.orderLadderId == ladderProvider.stockLadders[i].ladders[j].ladId) {
-                                    stepSize = ladderProvider.stockLadders[i].ladders[j].ladStepSize;
+                              for (int i = 0;
+                                  i < ladderProvider.stockLadders.length;
+                                  i++) {
+                                for (int j = 0;
+                                    j <
+                                        ladderProvider
+                                            .stockLadders[i].ladders.length;
+                                    j++) {
+                                  if (orderData.orderLadderId ==
+                                      ladderProvider
+                                          .stockLadders[i].ladders[j].ladId) {
+                                    stepSize = ladderProvider
+                                        .stockLadders[i].ladders[j].ladStepSize;
                                     print("inside ifff");
                                     print(stepSize);
                                   }
-
                                 }
-
                               }
 
                               if (orderData.orderType == 'BUY') {
-                                entryPrice = orderData.orderOpenPrice ??
-                                    0.0;
+                                entryPrice = orderData.orderOpenPrice ?? 0.0;
                                 // stepSize = double.tryParse(
                                 //         orderData.opoBuyStepSize ?? '') ??
                                 //     0.0;
@@ -464,7 +469,9 @@ class _OrdersTabState extends State<OrdersTab> {
                                   await orderState.calculatePartialBuySell(
                                       "Buy",
                                       i - 1,
-                                      _currencyConstantsProvider!, stepSize, context);
+                                      _currencyConstantsProvider!,
+                                      stepSize,
+                                      context);
                                 } else {
                                   InfoAlertDialog().showInfoAlertDialog(
                                     context,
@@ -473,8 +480,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                   );
                                 }
                               } else {
-                                entryPrice = orderData.orderOpenPrice ??
-                                    0.0;
+                                entryPrice = orderData.orderOpenPrice ?? 0.0;
                                 // stepSize = double.tryParse(
                                 //         orderData.opoSellStepSize ?? '') ??
                                 //     0.0;
@@ -488,7 +494,9 @@ class _OrdersTabState extends State<OrdersTab> {
                                   await orderState.calculatePartialBuySell(
                                       "Sell",
                                       i - 1,
-                                      _currencyConstantsProvider!, stepSize, context);
+                                      _currencyConstantsProvider!,
+                                      stepSize,
+                                      context);
                                 } else {
                                   InfoAlertDialog().showInfoAlertDialog(
                                     context,
