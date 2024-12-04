@@ -6,7 +6,7 @@ const CACHE_NAME = 'flutter-app-cache';
 const RESOURCES = {"assets/AssetManifest.bin": "044884dab090321d01f6372b47e6b832",
 "assets/AssetManifest.json": "df6f88d0272110f3ce699f7d921331dc",
 "assets/FontManifest.json": "1a9524c302eb42a00eb2bf428ce59a0a",
-"assets/fonts/MaterialIcons-Regular.otf": "9ad4680e114098f6fd3b3fe2dfaaffb4",
+"assets/fonts/MaterialIcons-Regular.otf": "1455e6698a97f821a4e541bff5789b44",
 "assets/lib/AB_Ladder/assets/AARTIIND.csv": "10cf7a68104b822757c40e47d4d8b259",
 "assets/lib/AB_Ladder/assets/AMZN.csv": "8668428b2543bf7fa2419e85d3207ac2",
 "assets/lib/AB_Ladder/assets/GOOG.csv": "38fcddfe240b532050d22ccac1832853",
@@ -439,7 +439,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "044884dab090321d01f6372b47e6b832
 "assets/packages/flutter_tex/js/katex/fonts/KaTeX_Typewriter-Regular.woff": "0e0460587676d22eae09accd6dcfebc6",
 "assets/packages/flutter_tex/js/katex/fonts/KaTeX_Typewriter-Regular.woff2": "b8b8393d2e65fcebda5fa99fa3264f41",
 "assets/packages/flutter_tex/js/katex/index.html": "d72365d725f76c51dbcb8931ca70dd68",
-"/": "341ba3159fd2e9372f76caf2014b7d6c",
+"/": "8d482fc271d4c49a28b18d91b8924d71",
 "assets/packages/flutter_tex/js/katex/katex.min.css": "c9f7e21f3011f52c6b9a93b6aeb92edb",
 "assets/packages/flutter_tex/js/katex/katex.min.js": "b1a8a50d76f3bd8d824ac86825b6ae5b",
 "assets/packages/flutter_tex/js/katex/mhchem.min.js": "9b29ccab32b45fb570484fdf14724255",
@@ -593,10 +593,10 @@ const RESOURCES = {"assets/AssetManifest.bin": "044884dab090321d01f6372b47e6b832
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "341ba3159fd2e9372f76caf2014b7d6c",
-"main.dart.js": "6ffc618b2d5ce5ca423183a479ddc415",
+"index.html": "8d482fc271d4c49a28b18d91b8924d71",
+"main.dart.js": "90dcd2988f2343402de925daeb295684",
 "manifest.json": "ed67d5cf9a79e1f569e0a9993a32e5e0",
-"version.json": "d1404e15ed7f3bfaa2ed4af71d48c3f5"};
+"version.json": "ab04401c3e67052d406aef1962b96476"};
 // The application shell files that are downloaded before a service worker can
 // start.
 const CORE = ["main.dart.js",
