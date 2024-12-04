@@ -119,7 +119,7 @@ class _CommonScreenState extends State<CommonScreen> {
         ),
         Padding(
           padding: const EdgeInsets.all(8.0),
-          child: Text("${dataStrings.version}"),
+          child: Text("${dataStrings.version}", style: TextStyle(fontSize: 22)),
         ),
       ]),
     );
