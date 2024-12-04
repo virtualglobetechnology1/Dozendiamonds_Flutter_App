@@ -63,6 +63,7 @@ dependencies:
   flutter_advanced_switch: ^3.0.1
   package_info_plus: ^4.2.0
   csv:
+  flutter_tex:
 
 dev_dependencies:
   flutter_test:
