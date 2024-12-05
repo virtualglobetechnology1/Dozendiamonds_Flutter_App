@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/manage_brokers/angle_one/screens/enter_angle_one_details_screen.dart';
 import 'package:dozen_diamond/manage_brokers/stateManagement/manage_brokers_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -132,6 +133,12 @@ class BrokerList extends StatelessWidget {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => EnterPaachPaisaDetailsScreen(),
+                  ),
+                );
+              }  else if (broker['broker_name'] == "Angle One") {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => EnterAngleOneDetailsScreen(),
                   ),
                 );
               } else {

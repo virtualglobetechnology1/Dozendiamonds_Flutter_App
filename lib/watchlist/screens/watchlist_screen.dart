@@ -8,6 +8,7 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/widgets/custom_container.dart';
+import '../models/watch_list_data_response.dart';
 import '../stateManagement/watchlist_provider.dart';
 
 class WatchlistScreen extends StatefulWidget {
@@ -30,6 +31,12 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    Provider.of<WatchlistProvider>(context, listen: false).fetchWatchList();
   }
 
   @override
@@ -61,166 +68,197 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                         SizedBox(
                           height: 10,
                         ),
-                        ListView.builder(
-                          physics: NeverScrollableScrollPhysics(),
-                          itemCount: 3, //watchlistProvider.watchlist.length,
-                          shrinkWrap: true,
-                          itemBuilder: (context, index) {
-                            final stock = watchlistProvider.watchlist[index];
-                            return Column(
-                              children: [
-                                Container(
-                                  margin: EdgeInsets.symmetric(
-                                      vertical: 0, horizontal: 4),
-                                  padding: EdgeInsets.only(
-                                      left: 10, right: 10, top: 6, bottom: 6),
-                                  // decoration: BoxDecoration(
-                                  //   color: Colors.black,
-                                  //   borderRadius: BorderRadius.circular(8),
-                                  //   boxShadow: [
-                                  //     BoxShadow(
-                                  //       color: Colors.grey.withOpacity(0.2),
-                                  //       blurRadius: 6,
-                                  //       spreadRadius: 1,
-                                  //       offset: Offset(0, 2),
-                                  //     ),
-                                  //   ],
-                                  // ),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      // Stock Icon and Name
-                                      Row(
-                                        children: [
-                                          Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Text(
-                                                stock['name'],
-                                                style: TextStyle(
-                                                  fontSize: 20,
-                                                ),
-                                              ),
-                                              SizedBox(
-                                                height: 4,
-                                              ),
-                                              Text(
-                                                // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
-                                                '${stock['issuer_name']}',
-                                                style: TextStyle(
-                                                  fontSize: 14,
-                                                  color: Colors.grey[600],
-                                                ),
-                                              ),
-                                              SizedBox(
-                                                height: 4,
-                                              ),
-                                              Text(
-                                                // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
-                                                '${stock['exchange']}',
-                                                style: TextStyle(
-                                                  fontSize: 14,
-                                                  color: Colors.grey[600],
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                      // Stock Change and Remove Button
-                                      Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        children: [
-                                          Row(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.end,
-                                                children: [
-                                                  Text(
-                                                    // '${stock['change'].toStringAsFixed(2).replaceAll("-", "")}%',
-                                                    '${stock['price'].toStringAsFixed(2).replaceAll("-", "")}',
-                                                    style: TextStyle(
-                                                        color:
-                                                            stock['isPositive']
-                                                                ? Colors.green
-                                                                : Colors.red,
-                                                        // fontWeight: FontWeight.bold,
-                                                        fontSize: 18),
-                                                  ),
-                                                  SizedBox(
-                                                    height: 8,
-                                                  ),
-                                                  Text(
-                                                    '${stock['change'].toStringAsFixed(2).replaceAll("-", "")}%',
-                                                    // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
-                                                    // '${stock['exchange']}',
-                                                    style: TextStyle(
-                                                      fontSize: 14,
-                                                      color: Colors.grey[600],
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              Icon(
-                                                stock['isPositive']
-                                                    ? Icons.arrow_drop_up
-                                                    : Icons.arrow_drop_down,
-                                                color: stock['isPositive']
-                                                    ? Colors.green
-                                                    : Colors.red,
-                                                size: 25,
-                                              ),
-                                              SizedBox(height: 4),
-                                              Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                mainAxisSize: MainAxisSize.max,
-                                                children: [
-                                                  GestureDetector(
-                                                    onTap: () {
-                                                      setState(() {
-                                                        watchlistProvider
-                                                            .watchlist
-                                                            .removeAt(index);
-                                                      });
-                                                    },
-                                                    child: Icon(
-                                                        Icons
-                                                            .remove_circle_outline,
-                                                        color: Colors.grey,
-                                                        size: 20),
-                                                  ),
-                                                ],
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
+                        (watchlistProvider.watchList.isEmpty)
+                            ? Center(
+                                child: Text(
+                                  "No Stock to Show",
                                 ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      left: 8, right: 8.0),
-                                  child: Divider(
-                                    height: 1,
-                                    color: Colors.grey,
-                                  ),
-                                )
-                              ],
-                            );
-                          },
-                        ),
+                              )
+                            : ListView.builder(
+                                physics: NeverScrollableScrollPhysics(),
+                                itemCount: watchlistProvider.watchList.length,
+                                shrinkWrap: true,
+                                itemBuilder: (context, index) {
+                                  WatchlistData stock =
+                                      watchlistProvider.watchList[index];
+                                  return Column(
+                                    children: [
+                                      Container(
+                                        margin: EdgeInsets.symmetric(
+                                            vertical: 0, horizontal: 4),
+                                        padding: EdgeInsets.only(
+                                            left: 10,
+                                            right: 10,
+                                            top: 6,
+                                            bottom: 6),
+                                        // decoration: BoxDecoration(
+                                        //   color: Colors.black,
+                                        //   borderRadius: BorderRadius.circular(8),
+                                        //   boxShadow: [
+                                        //     BoxShadow(
+                                        //       color: Colors.grey.withOpacity(0.2),
+                                        //       blurRadius: 6,
+                                        //       spreadRadius: 1,
+                                        //       offset: Offset(0, 2),
+                                        //     ),
+                                        //   ],
+                                        // ),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            // Stock Icon and Name
+                                            Row(
+                                              children: [
+                                                Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    Text(
+                                                      stock.wlTicker ?? "",
+                                                      style: TextStyle(
+                                                        fontSize: 20,
+                                                      ),
+                                                    ),
+                                                    SizedBox(
+                                                      height: 4,
+                                                    ),
+                                                    Text(
+                                                      // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
+                                                      '${stock.issuerName ?? ""}',
+                                                      style: TextStyle(
+                                                        fontSize: 14,
+                                                        color: Colors.grey[600],
+                                                      ),
+                                                    ),
+                                                    SizedBox(
+                                                      height: 4,
+                                                    ),
+                                                    Text(
+                                                      // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
+                                                      '${stock.wlExchange ?? '-'}',
+                                                      style: TextStyle(
+                                                        fontSize: 14,
+                                                        color: Colors.grey[600],
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                            // Stock Change and Remove Button
+                                            Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.start,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.end,
+                                              children: [
+                                                Row(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .end,
+                                                      children: [
+                                                        Text(
+                                                          // '${stock['change'].toStringAsFixed(2).replaceAll("-", "")}%',
+                                                          '${stock.wlLtpProvidedByBroker!.replaceAll("-", "")}',
+                                                          style: TextStyle(
+                                                              color: stock
+                                                                      .isPositive!
+                                                                  ? Colors.green
+                                                                  : Colors.red,
+                                                              // fontWeight: FontWeight.bold,
+                                                              fontSize: 18),
+                                                        ),
+                                                        SizedBox(
+                                                          height: 8,
+                                                        ),
+                                                        Text(
+                                                          (stock.change == null)
+                                                              ? ""
+                                                              : '${stock.change!.replaceAll("-", "")}%',
+                                                          // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
+                                                          // '${stock['exchange']}',
+                                                          style: TextStyle(
+                                                            fontSize: 14,
+                                                            color: Colors
+                                                                .grey[600],
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    Icon(
+                                                      stock.isPositive!
+                                                          ? Icons.arrow_drop_up
+                                                          : Icons
+                                                              .arrow_drop_down,
+                                                      color: stock.isPositive!
+                                                          ? Colors.green
+                                                          : Colors.red,
+                                                      size: 25,
+                                                    ),
+                                                    SizedBox(height: 4),
+                                                    Column(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .center,
+                                                      mainAxisSize:
+                                                          MainAxisSize.max,
+                                                      children: [
+                                                        GestureDetector(
+                                                          onTap: () {
+                                                            setState(() {
+                                                              watchlistProvider
+                                                                  .removeWatchList(
+                                                                      stock
+                                                                          .wlId!
+                                                                          .toString(),
+                                                                      stock
+                                                                          .wlTickerId!
+                                                                          .toString())
+                                                                  .then(
+                                                                      (onValue) {
+                                                                watchlistProvider
+                                                                    .watchList
+                                                                    .removeAt(
+                                                                        index);
+                                                              });
+                                                            });
+                                                          },
+                                                          child: Icon(
+                                                              Icons
+                                                                  .remove_circle_outline,
+                                                              color:
+                                                                  Colors.grey,
+                                                              size: 20),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                            left: 8, right: 8.0),
+                                        child: Divider(
+                                          height: 1,
+                                          color: Colors.grey,
+                                        ),
+                                      )
+                                    ],
+                                  );
+                                },
+                              ),
                         SizedBox(
                           height: 20,
                         ),

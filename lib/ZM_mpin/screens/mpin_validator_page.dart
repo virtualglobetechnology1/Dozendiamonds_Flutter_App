@@ -2,6 +2,7 @@ import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/global/constants/data_string.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
+import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
@@ -46,12 +47,14 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
   bool _isObscure = true;
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
+  late WebSocketServiceProvider webSocketServiceProvider;
 
   ApiStateProvider? _apiStateProvider;
   @override
   void initState() {
     super.initState();
     _apiStateProvider = Provider.of(context, listen: false);
+    webSocketServiceProvider = Provider.of(context, listen: false);
     // _tradeMainProvider = Provider.of(context, listen: false);
     // _ladderProvider = Provider.of(context, listen: false);
     // _orderProvider = Provider.of(context, listen: false);
@@ -62,6 +65,10 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
     // _customHomeAppBarProvider = Provider.of(context, listen: false);
     // _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
     // _customHomeAppBarProvider!.getFieldVisibilityOfAccountInfoBar();
+    if (webSocketServiceProvider.status == "Disconnected") {
+      webSocketServiceProvider.connect("ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717");
+    }
+
     socketManager.initializeSocket().then((value) {
       Provider.of<StockPriceListener>(context, listen: false)
           .updateSocketConnection = socketManager.socket;
