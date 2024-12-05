@@ -180,19 +180,30 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                     : Colors.red,
                                                 size: 25,
                                               ),
+                                              SizedBox(height: 4),
+                                              Column(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                mainAxisSize: MainAxisSize.max,
+                                                children: [
+                                                  GestureDetector(
+                                                    onTap: () {
+                                                      setState(() {
+                                                        watchlistProvider
+                                                            .watchlist
+                                                            .removeAt(index);
+                                                      });
+                                                    },
+                                                    child: Icon(
+                                                        Icons
+                                                            .remove_circle_outline,
+                                                        color: Colors.grey,
+                                                        size: 20),
+                                                  ),
+                                                ],
+                                              ),
                                             ],
                                           ),
-
-                                          // SizedBox(height: 4),
-                                          // GestureDetector(
-                                          //   onTap: () {
-                                          //     setState(() {
-                                          //       watchlistProvider.watchlist.removeAt(index);
-                                          //     });
-                                          //   },
-                                          //   child: Icon(Icons.remove_circle_outline,
-                                          //       color: Colors.grey, size: 20),
-                                          // ),
                                         ],
                                       ),
                                     ],

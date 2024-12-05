@@ -743,6 +743,29 @@ class _SearchPageState extends State<SearchPage> {
             margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
             height: 27,
             alignment: Alignment.centerLeft,
+            child: OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                side: const BorderSide(
+                  color: Color(0xFF0099CC),
+                ),
+              ),
+              onPressed: () async {
+
+              },
+              child: const Text(
+                "Add to Watchlist",
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+          ),
+
+          Container(
+            margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+            height: 27,
+            alignment: Alignment.centerLeft,
             child: ElevatedButton(
                 onPressed: () async {
                   if (!searchProvider.isBtnClicked) {
