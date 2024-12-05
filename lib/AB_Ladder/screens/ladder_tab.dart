@@ -94,7 +94,8 @@ class _LadderTabState extends State<LadderTab> {
   }
 
   void toggleLadderActivation(Ladder ladderInfo, bool isInActive,
-      {FilterOption filterOption = FilterOption.both}) async {
+      {FilterOption filterOption = FilterOption.both,
+      int indexOfStockFilterChange = -1}) async {
     try {
       await LadderRestApiService()
           .toggleLadderActivationStatus(ToggleLadderActivationStatusRequest(
@@ -106,7 +107,8 @@ class _LadderTabState extends State<LadderTab> {
       if (isInActive) Navigator.pop(context);
 
       await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!,
-          filterOption: filterOption);
+          filterOption: filterOption,
+          indexOfStockFilterChange: indexOfStockFilterChange);
       await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
       await _customHomeAppBarProvider!.fetchUserAccountDetails();
     } on HttpApiException catch (err) {
@@ -115,8 +117,8 @@ class _LadderTabState extends State<LadderTab> {
     }
   }
 
-  void toggleLadderStatus(FilterOption stockFilterOption, Ladder ladderInfo,
-      FilterOption ladderStatus, bool isInActive) async {
+  void toggleLadderStatus(int indexOfStock, FilterOption stockFilterOption,
+      Ladder ladderInfo, FilterOption ladderStatus, bool isInActive) async {
     if (ladderStatus == FilterOption.inactive) {
       modifyBtnClick = false;
       showDialog(
@@ -191,7 +193,8 @@ class _LadderTabState extends State<LadderTab> {
                           TextButton(
                             onPressed: () async {
                               toggleLadderActivation(ladderInfo, isInActive,
-                                  filterOption: stockFilterOption);
+                                  filterOption: stockFilterOption,
+                                  indexOfStockFilterChange: indexOfStock);
                             },
                             child: const Text(
                               "Ok",
@@ -213,7 +216,8 @@ class _LadderTabState extends State<LadderTab> {
       String dialogMessage = "Are you sure you want to deactivate the ladder ?";
       showCustomAlertDialogFromHelper(context, dialogMessage, () async {
         toggleLadderActivation(ladderInfo, false,
-            filterOption: stockFilterOption);
+            filterOption: stockFilterOption,
+            indexOfStockFilterChange: indexOfStock);
       });
     }
   }
@@ -1712,6 +1716,7 @@ class _LadderTabState extends State<LadderTab> {
                       if (!modifyBtnClick) {
                         modifyBtnClick = true;
                         toggleLadderStatus(
+                            stockIndex,
                             stockLadder.selectedFilter,
                             ladderData,
                             ladderData.ladStatus,

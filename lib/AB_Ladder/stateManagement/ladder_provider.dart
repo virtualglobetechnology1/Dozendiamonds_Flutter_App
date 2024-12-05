@@ -124,13 +124,15 @@ class LadderProvider extends ChangeNotifier {
   }
 
   Future<bool> fetchAllLadder(CurrencyConstants currencyConstantsProvider,
-      {FilterOption filterOption = FilterOption.both}) async {
+      {int indexOfStockFilterChange = -1,
+      FilterOption filterOption = FilterOption.both}) async {
     try {
       GetLadderResponse? res =
           await LadderRestApiService().getLadder(currencyConstantsProvider);
       if (res?.status == true && res?.data != null) {
         initializeExpansionTileControllers = res!.data!.length;
         _isLoading = false;
+        int iteration = 0;
         List<LadderListModel> stockLadders = [];
         for (var i in res.data!) {
           List<Ladder> ladders = [];
@@ -173,11 +175,28 @@ class LadderProvider extends ChangeNotifier {
                   noFollowup: j.noFollowup!));
               print("test 1");
             }
-            stockLadders.add(LadderListModel(
-                selectedFilter: filterOption,
-                ladders: ladders,
-                stockName: i.stockName,
-                currentPrice: i.currentPrice));
+            if (iteration == indexOfStockFilterChange) {
+              stockLadders.add(LadderListModel(
+                  selectedFilter: filterOption,
+                  ladders: ladders,
+                  stockName: i.stockName,
+                  currentPrice: i.currentPrice));
+            } else {
+              print("heello there ${_stockLadders.length}");
+              if (_stockLadders.length > iteration) {
+                stockLadders.add(LadderListModel(
+                    selectedFilter: _stockLadders[iteration].selectedFilter,
+                    ladders: ladders,
+                    stockName: i.stockName,
+                    currentPrice: i.currentPrice));
+              } else {
+                stockLadders.add(LadderListModel(
+                    ladders: ladders,
+                    stockName: i.stockName,
+                    currentPrice: i.currentPrice));
+              }
+            }
+            iteration++;
           }
         }
         _stockLadders = stockLadders;
