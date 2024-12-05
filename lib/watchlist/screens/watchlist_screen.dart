@@ -167,7 +167,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                       children: [
                                                         Text(
                                                           // '${stock['change'].toStringAsFixed(2).replaceAll("-", "")}%',
-                                                          '${stock.wlLtpProvidedByBroker!.replaceAll("-", "")}',
+                                                          (stock.wlLtpProvidedByBroker == null)?"":'${stock.wlLtpProvidedByBroker!.replaceAll("-", "")}',
                                                           style: TextStyle(
                                                               color: stock
                                                                       .isPositive!
