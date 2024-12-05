@@ -447,7 +447,7 @@ class _TradesTabState extends State<TradesTab> {
                             // bottom: 5,
                           ),
                           child: Text(
-                            'Ticket#: ${tradeData.tradeTickerId}',
+                            'Ticket#: ${tradeData.tradeOrderTicketNumber}',
                             style: TextStyle(
                                 fontSize: 16, color: Colors.indigo[200]),
                             softWrap: true,

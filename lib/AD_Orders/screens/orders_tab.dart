@@ -304,7 +304,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                         color: Colors.yellow[200]),
                                   ),
                                   Text(
-                                    "Ticket# : N/A",
+                                    "Ticket# :  ${orderData.orderId}",
                                     style: TextStyle(
                                         fontSize: 16,
                                         color: Colors.yellow[200]),

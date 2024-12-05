@@ -89,7 +89,7 @@ class Data implements ApiRequestResponse {
   });
   @override
   Data fromJson(Map<String, dynamic> json) {
-    tradeOrderTicketNumber = json['trade_order_ticket_number'] ?? "0";
+    tradeOrderTicketNumber = json['trade_order_ticket_number'] ?? "N/A";
     tradeId = json['trade_id'];
     prevTradeId = json['prev_trade_id'];
     nextTradeId = json['next_trade_id'];
