@@ -123,8 +123,8 @@ class LadderProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> fetchAllLadder(
-      CurrencyConstants currencyConstantsProvider) async {
+  Future<bool> fetchAllLadder(CurrencyConstants currencyConstantsProvider,
+      {FilterOption filterOption = FilterOption.both}) async {
     try {
       GetLadderResponse? res =
           await LadderRestApiService().getLadder(currencyConstantsProvider);
@@ -174,6 +174,7 @@ class LadderProvider extends ChangeNotifier {
               print("test 1");
             }
             stockLadders.add(LadderListModel(
+                selectedFilter: filterOption,
                 ladders: ladders,
                 stockName: i.stockName,
                 currentPrice: i.currentPrice));
