@@ -10,6 +10,7 @@ import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../global/constants/custom_colors_light.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
+import '../../watchlist/stateManagement/watchlist_provider.dart';
 import '../stateManagement/search_provider.dart';
 
 class SearchPage extends StatefulWidget {
@@ -29,6 +30,7 @@ class _SearchPageState extends State<SearchPage> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   late SearchProvider searchProvider;
   late NavigationProvider _navigationProvider;
+  late WatchlistProvider watchlistProvider;
   CurrencyConstants? _currencyConstantsProvider;
 
   void _triggerDrawer() {
@@ -71,6 +73,7 @@ class _SearchPageState extends State<SearchPage> {
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
     searchProvider = Provider.of<SearchProvider>(context, listen: true);
+    watchlistProvider = Provider.of<WatchlistProvider>(context, listen: true);
     _navigationProvider =
         Provider.of<NavigationProvider>(context, listen: true);
     return Scaffold(
@@ -753,6 +756,8 @@ class _SearchPageState extends State<SearchPage> {
                 ),
               ),
               onPressed: () async {
+
+                watchlistProvider.addToWatchlist(searchProvider.selectedStockList.data!);
 
               },
               child: const Text(

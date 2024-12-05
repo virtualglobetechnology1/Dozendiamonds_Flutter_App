@@ -15,6 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -35,6 +37,7 @@ class _SplashScreenState extends State<SplashScreen> {
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
   CurrencyConstants? _currencyConstantsProvider;
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
+  late WebSocketServiceProvider webSocketServiceProvider;
 
   void initState() {
     super.initState();
@@ -48,10 +51,15 @@ class _SplashScreenState extends State<SplashScreen> {
     _customHomeAppBarProvider = Provider.of(context, listen: false);
     _tradeMainProvider = Provider.of(context, listen: false);
     _currencyConstantsProvider = Provider.of(context, listen: false);
+    webSocketServiceProvider = Provider.of(context, listen: false);
     socketManager.initializeSocket().then((value) {
       Provider.of<StockPriceListener>(context, listen: false)
           .updateSocketConnection = socketManager.socket;
     });
+
+    if (webSocketServiceProvider.status == "Disconnected") {
+      webSocketServiceProvider.connect("ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717");
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _customHomeAppBarProvider!.callInitialApi();
       _customHomeAppBarProvider!.getUserAccountDetails;

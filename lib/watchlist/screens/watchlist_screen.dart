@@ -8,6 +8,7 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/widgets/custom_container.dart';
+import '../models/watch_list_data_response.dart';
 import '../stateManagement/watchlist_provider.dart';
 
 class WatchlistScreen extends StatefulWidget {
@@ -30,6 +31,13 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    Provider.of<WatchlistProvider>(context, listen: false).fetchWatchList();
+
   }
 
   @override
@@ -61,12 +69,16 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                         SizedBox(
                           height: 10,
                         ),
-                        ListView.builder(
+                        (watchlistProvider.watchList.isEmpty)?Center(
+                          child: Text(
+                            "No Stock to Show",
+                          ),
+                        ):ListView.builder(
                           physics: NeverScrollableScrollPhysics(),
-                          itemCount: 3, //watchlistProvider.watchlist.length,
+                          itemCount: watchlistProvider.watchList.length,
                           shrinkWrap: true,
                           itemBuilder: (context, index) {
-                            final stock = watchlistProvider.watchlist[index];
+                            WatchlistData stock = watchlistProvider.watchList[index];
                             return Column(
                               children: [
                                 Container(
@@ -100,7 +112,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                             MainAxisAlignment.spaceBetween,
                                             children: [
                                               Text(
-                                                stock['name'],
+                                                stock.wlTicker ?? "",
                                                 style: TextStyle(
                                                   fontSize: 20,
                                                 ),
@@ -110,7 +122,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                               ),
                                               Text(
                                                 // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
-                                                '${stock['issuer_name']}',
+                                                '${stock.issuerName ?? ""}',
                                                 style: TextStyle(
                                                   fontSize: 14,
                                                   color: Colors.grey[600],
@@ -121,7 +133,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                               ),
                                               Text(
                                                 // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
-                                                '${stock['exchange']}',
+                                                '${stock.wlExchange ?? '-'}',
                                                 style: TextStyle(
                                                   fontSize: 14,
                                                   color: Colors.grey[600],
@@ -148,10 +160,10 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                 children: [
                                                   Text(
                                                     // '${stock['change'].toStringAsFixed(2).replaceAll("-", "")}%',
-                                                    '${stock['price'].toStringAsFixed(2).replaceAll("-", "")}',
+                                                    '${stock.wlLtpProvidedByBroker!.replaceAll("-", "")}',
                                                     style: TextStyle(
                                                         color:
-                                                        stock['isPositive']
+                                                        stock.isPositive!
                                                             ? Colors.green
                                                             : Colors.red,
                                                         // fontWeight: FontWeight.bold,
@@ -161,7 +173,9 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                     height: 8,
                                                   ),
                                                   Text(
-                                                    '${stock['change'].toStringAsFixed(2).replaceAll("-", "")}%',
+                                                    (stock.change == null)
+                                                        ?""
+                                                        :'${stock.change!.replaceAll("-", "")}%',
                                                     // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
                                                     // '${stock['exchange']}',
                                                     style: TextStyle(
@@ -172,10 +186,10 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                 ],
                                               ),
                                               Icon(
-                                                stock['isPositive']
+                                                stock.isPositive!
                                                     ? Icons.arrow_drop_up
                                                     : Icons.arrow_drop_down,
-                                                color: stock['isPositive']
+                                                color: stock.isPositive!
                                                     ? Colors.green
                                                     : Colors.red,
                                                 size: 25,
@@ -189,7 +203,10 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                   GestureDetector(
                                                     onTap: () {
                                                       setState(() {
-                                                        watchlistProvider.watchlist.removeAt(index);
+
+                                                        watchlistProvider.removeWatchList(stock.wlId!.toString(), stock.wlTickerId!.toString()).then((onValue) {
+                                                          watchlistProvider.watchList.removeAt(index);
+                                                        });
                                                       });
                                                     },
                                                     child: Icon(Icons.remove_circle_outline,
