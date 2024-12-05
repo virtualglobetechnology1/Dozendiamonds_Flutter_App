@@ -32,6 +32,7 @@ class GetAllUnsettledTradeListResponse implements ApiRequestResponse {
 }
 
 class Data implements ApiRequestResponse {
+  String? tradeOrderTicketNumber;
   int? tradeId;
   int? prevTradeId;
   int? nextTradeId;
@@ -59,6 +60,7 @@ class Data implements ApiRequestResponse {
   bool? noFollowup = false;
 
   Data({
+    this.tradeOrderTicketNumber,
     this.tradeId,
     this.prevTradeId,
     this.nextTradeId,
@@ -87,6 +89,7 @@ class Data implements ApiRequestResponse {
   });
   @override
   Data fromJson(Map<String, dynamic> json) {
+    tradeOrderTicketNumber = json['trade_order_ticket_number'] ?? "0";
     tradeId = json['trade_id'];
     prevTradeId = json['prev_trade_id'];
     nextTradeId = json['next_trade_id'];
@@ -122,6 +125,7 @@ class Data implements ApiRequestResponse {
   @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['trade_order_ticket_number'] = this.tradeOrderTicketNumber;
     data['trade_id'] = this.tradeId;
     data['prev_trade_id'] = this.prevTradeId;
     data['next_trade_id'] = this.nextTradeId;
