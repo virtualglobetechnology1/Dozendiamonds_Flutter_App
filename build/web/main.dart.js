@@ -733,8 +733,8 @@ n=A.aer(o)
 o=new A.afe(A.aes(r),A.aer(o),c,A.a([],t.vj),A.fC())
 k=new A.nh(a,m,o,l,q,n,k,c,b)
 A.Q(m.style,"position","absolute")
-k.z=B.h.bA(s)-1
-k.Q=B.h.bA(p)-1
+k.z=B.h.bF(s)-1
+k.Q=B.h.bF(p)-1
 k.ZD()
 o.z=m
 k.Ya()
@@ -1535,7 +1535,7 @@ a6=Math.min((a3-p)/a8,(Math.max(a5,a1)-n)/a9)
 if(a6<1e-9||a6===1)return 1
 if(a6>1){a6=Math.min(4,B.h.dc(a6/2)*2)
 s=a8*a9
-if(s*a6*a6>4194304&&a6>2)a6=3355443.2/s}else a6=Math.max(2/B.h.bA(2/a6),0.0001)
+if(s*a6*a6>4194304&&a6>2)a6=3355443.2/s}else a6=Math.max(2/B.h.bF(2/a6),0.0001)
 return a6},
 Cp(a){var s,r=a.a,q=r.x,p=q!=null?0+q.b*2:0
 r=r.c
@@ -5250,7 +5250,7 @@ b34(a){if(a.indexOf("$",0)>=0)return a.replace(/\$/g,"$$$$")
 return a},
 bth(a,b,c,d){var s=b.JF(a,d)
 if(s==null)return a
-return A.b3t(a,s.b.index,s.gbF(s),c)},
+return A.b3t(a,s.b.index,s.gbE(s),c)},
 b3m(a){if(/[[\]{}()*+?.\\^$|]/.test(a))return a.replace(/[[\]{}()*+?.\\^$|]/g,"\\$&")
 return a},
 bg(a,b,c){var s
@@ -5261,7 +5261,7 @@ return a.replace(s,A.b34(c))}return A.btf(a,b,c)},
 btf(a,b,c){var s,r,q,p
 for(s=J.b_O(b,a),s=s.gaq(s),r=0,q="";s.A();){p=s.gL(s)
 q=q+a.substring(r,p.gc7(p))+c
-r=p.gbF(p)}s=q+a.substring(r)
+r=p.gbE(p)}s=q+a.substring(r)
 return s.charCodeAt(0)==0?s:s},
 btg(a,b,c){var s,r,q
 if(b===""){if(a==="")return c
@@ -5288,7 +5288,7 @@ r=J.bfg(b,a,d)
 q=r.gaq(r)
 if(!q.A())return a
 p=q.gL(q)
-return B.e.iy(a,p.gc7(p),p.gbF(p),c)},
+return B.e.iy(a,p.gc7(p),p.gbE(p),c)},
 b3t(a,b,c,d){return a.substring(0,b)+d+a.substring(c)},
 wd:function wd(a,b){this.a=a
 this.b=b},
@@ -7260,7 +7260,7 @@ rl(a,b,c,d){var s,r,q,p,o,n="0123456789ABCDEF"
 if(c===B.av){s=$.bdJ().b
 s=s.test(b)}else s=!1
 if(s)return b
-r=c.bC(b)
+r=c.bB(b)
 for(s=J.N(r),q=0,p="";q<s.gt(r);++q){o=s.h(r,q)
 if(o<128&&(a[B.l.fd(o,4)]&1<<(o&15))!==0)p+=A.d5(o)
 else p=d&&o===32?p+"+":p+"%"+n[B.l.fd(o,4)&15]+n[o&15]}return p.charCodeAt(0)==0?p:p},
@@ -8299,7 +8299,7 @@ if(s==null)return
 s.gaIU()},
 b8A(){return new A.azU(0,A.a([],t._x))},
 bo7(a){if(a==null||a.a===0)return"{}"
-return B.p.bC(a)},
+return B.p.bB(a)},
 qH:function qH(a){this.b=a},
 azU:function azU(a,b){this.c=a
 this.d=b},
@@ -13257,7 +13257,7 @@ this.b=b},
 Ge:function Ge(a,b){this.a=a
 this.$ti=b},
 a5h:function a5h(){},
-brl(a,b){var s,r,q,p,o,n,m,l=$.az().bE()
+brl(a,b){var s,r,q,p,o,n,m,l=$.az().bD()
 for(s=a.a06(),s=s.gaq(s),r=b.a;s.A();){q=s.gL(s)
 q.gt(q)
 for(p=0,o=!0;p<q.gt(q);){n=b.b
@@ -21250,7 +21250,7 @@ continue}}if(p!=null)k.push(p.by(0,c))
 if(o)k.push(q.by(0,s))}return new A.kB(k)},
 b3h(a,b,c,d,e,f){var s,r,q,p,o=$.az(),n=o.aN()
 n.sda(0)
-s=o.bE()
+s=o.bD()
 switch(f.c.a){case 1:n.sX(0,f.a)
 s.kQ(0)
 o=b.a
@@ -21590,9 +21590,9 @@ a4.kX(r,q,0)
 h.shj(i.a0A(b3,a1,a2,s,b0))
 a6.co(b7,h)}if(b)a6.c1(0)},
 bpb(a,b,c){var s,r,q,p,o,n,m=b.c,l=b.a,k=m-l,j=b.d,i=b.b,h=j-i,g=c!==B.mg
-if(!g||c===B.rj){s=B.h.bA((a.a-l)/k)
+if(!g||c===B.rj){s=B.h.bF((a.a-l)/k)
 r=B.h.dc((a.c-m)/k)}else{s=0
-r=0}if(!g||c===B.rk){q=B.h.bA((a.b-i)/h)
+r=0}if(!g||c===B.rk){q=B.h.bF((a.b-i)/h)
 p=B.h.dc((a.d-j)/h)}else{q=0
 p=0}m=A.a([],t.AO)
 for(o=s;o<=r;++o)for(l=o*k,n=q;n<=p;++n)m.push(b.dg(new A.v(l,n*h)))
@@ -31831,7 +31831,7 @@ _.$ti=d},
 VW:function VW(a){this.a=a},
 boQ(){return B.aH},
 bqr(a,b){if(b===0){$.aYv=0
-return}for(;B.l.ak(b,10)===0;){b=B.h.bA(b/10);--a}$.aYv=b},
+return}for(;B.l.ak(b,10)===0;){b=B.h.bF(b/10);--a}$.aYv=b},
 bob(){if($.er===1&&$.eQ===0)return B.aJ
 return B.aH},
 bo2(){if($.e8===1)return B.aJ
@@ -32751,7 +32751,7 @@ b5S(a){var s,r="type",q=A.e(a.h(0,r))
 if(5===a.h(0,r)||6===a.h(0,r))q+=A.e(a.h(0,"attachments"))+"-"
 if(a.h(0,"nsp")!=null&&"/"!==a.h(0,"nsp"))q=B.e.a3(q,J.wz(a.h(0,"nsp"),","))
 if(a.h(0,"id")!=null)q+=A.e(a.h(0,"id"))
-if(a.h(0,"data")!=null)q+=B.p.bC(a.h(0,"data"))
+if(a.h(0,"data")!=null)q+=B.p.bB(a.h(0,"data"))
 s=$.b3E()
 if(500>=s.gOO(s).b)s.bx(B.R,"encoded "+a.k(0)+" as "+q,null,null)
 return q},
@@ -32833,14 +32833,14 @@ bmY(a,b){var s=new A.aKO(a).$0()
 return new A.hZ(s,!0,null)},
 bn_(a){var s,r,q,p,o,n,m=a.gbh(a)
 if(!B.e.u(m,"\r\n"))return a
-s=a.gbF(a)
+s=a.gbE(a)
 r=s.gcI(s)
 for(s=m.length-1,q=0;q<s;++q)if(B.e.au(m,q)===13&&B.e.au(m,q+1)===10)--r
 s=a.gc7(a)
 p=a.gdO()
-o=a.gbF(a)
+o=a.gbE(a)
 o=o.gel(o)
-p=A.a__(r,a.gbF(a).gf0(),o,p)
+p=A.a__(r,a.gbE(a).gf0(),o,p)
 o=A.bg(m,"\r\n","\n")
 n=a.gbv(a)
 return A.axD(s,p,o,A.bg(n,"\r\n","\n"))},
@@ -32850,34 +32850,34 @@ if(B.e.kt(a.gbh(a),"\n\n"))return a
 s=B.e.a_(a.gbv(a),0,a.gbv(a).length-1)
 r=a.gbh(a)
 q=a.gc7(a)
-p=a.gbF(a)
+p=a.gbE(a)
 if(B.e.kt(a.gbh(a),"\n")){o=A.aZ5(a.gbv(a),a.gbh(a),a.gc7(a).gf0())
 o.toString
 o=o+a.gc7(a).gf0()+a.gt(a)===a.gbv(a).length}else o=!1
 if(o){r=B.e.a_(a.gbh(a),0,a.gbh(a).length-1)
 if(r.length===0)p=q
-else{o=a.gbF(a)
+else{o=a.gbE(a)
 o=o.gcI(o)
 n=a.gdO()
-m=a.gbF(a)
+m=a.gbE(a)
 m=m.gel(m)
 p=A.a__(o-1,A.b9b(s),m-1,n)
 o=a.gc7(a)
 o=o.gcI(o)
-n=a.gbF(a)
+n=a.gbE(a)
 q=o===n.gcI(n)?p:a.gc7(a)}}return A.axD(q,p,r,s)},
 bmZ(a){var s,r,q,p,o
-if(a.gbF(a).gf0()!==0)return a
-s=a.gbF(a)
+if(a.gbE(a).gf0()!==0)return a
+s=a.gbE(a)
 s=s.gel(s)
 r=a.gc7(a)
 if(s===r.gel(r))return a
 q=B.e.a_(a.gbh(a),0,a.gbh(a).length-1)
 s=a.gc7(a)
-r=a.gbF(a)
+r=a.gbE(a)
 r=r.gcI(r)
 p=a.gdO()
-o=a.gbF(a)
+o=a.gbE(a)
 o=o.gel(o)
 p=A.a__(r-1,q.length-B.e.qb(q,"\n")-1,o-1,p)
 return A.axD(s,p,q,B.e.kt(a.gbv(a),"\n")?B.e.a_(a.gbv(a),0,a.gbv(a).length-1):a.gbv(a))},
@@ -33089,28 +33089,24 @@ p=n.h(0,1)
 if(p==null)p=""
 o=n.h(0,l-1)
 return new A.ajN(m,r,q,p,o==null?"":o,n)},
-brz(a,b,c,d,e){var s,r,q,p,o,n,m,l,k,j,i
+brz(a,b,c,d,e){var s,r,q,p,o,n,m,l
 A.m("inside determineHorizontalLadderSteps")
 A.m(a.length)
 A.m(b.length)
 s=A.a([],t.C)
-for(r=a.length,q=0,p=0;o=a.length,p<o;a.length===r||(0,A.a7)(a),++p){n=a[p]
-if(n<=c&&n>=d)if(o>100)if(q===B.h.bA(o/100)){s.push(n)
-q=0}else ++q
-else s.push(n)}for(r=b.length,m=0,p=0;o=b.length,p<o;b.length===r||(0,A.a7)(b),++p){n=b[p]
-if(n>=d&&n<=c)if(o>100)if(m===B.h.bA(a.length/100)){s.push(n)
-m=0}else ++m
-else s.push(n)}A.m("i am checking below")
+for(r=a.length,q=0;q<a.length;a.length===r||(0,A.a7)(a),++q){p=a[q]
+if(p<=c&&p>=d)s.push(p)}for(r=b.length,q=0;q<b.length;b.length===r||(0,A.a7)(b),++q){p=b[q]
+if(p>=d&&p<=c)s.push(p)}A.m("i am checking below")
 A.m(b)
 A.m(d)
 A.m(c)
-l=B.b.gR(s)
-k=B.b.ga8(s)
+o=B.b.gR(s)
+n=B.b.ga8(s)
 r=e/2
-j=l+r
-if(j<c)j=c
-i=k-r
-return new A.anZ(s,j,i>d?d:i)},
+m=o+r
+if(m<c)m=c
+l=n-r
+return new A.anZ(s,m,l>d?d:l)},
 J1(a){var s=0,r=A.t(t.H)
 var $async$J1=A.u(function(b,c){if(b===1)return A.p(c,r)
 while(true)switch(s){case 0:s=2
@@ -33584,7 +33580,7 @@ return s},
 aYW(a,b,c){var s,r
 if(a===1)return b
 if(a===2)return b+31
-s=B.h.bA(30.6*a-91.4)
+s=B.h.bF(30.6*a-91.4)
 r=c?1:0
 return s+b+59+r},
 bb9(){var s,r,q,p,o=null
@@ -34097,7 +34093,7 @@ m=n.a
 k=n.b
 h.rect(m,k,n.c-m,n.d-k)
 h.clip()}else{n=p.b
-if(n!=null){j=$.az().bE()
+if(n!=null){j=$.az().bD()
 j.eo(n)
 i.rU(h,q.a(j))
 h.clip()}else{n=p.c
@@ -34130,7 +34126,7 @@ s=b.a
 r=b.b
 a.rect(s,r,b.c-s,b.d-r)
 A.ahD(a,null)},
-agG(a,b){var s=$.az().bE()
+agG(a,b){var s=$.az().bD()
 s.eo(b)
 this.rU(a,t.Ci.a(s))
 A.ahD(a,null)},
@@ -36017,7 +36013,7 @@ return A.r($async$lC,r)},
 a0A(a,b,c,d,e){var s=new A.RV(b,c,d,e,t.XY.a(a))
 s.hP(null,t.e)
 return s},
-bE(){var s=new A.t3(B.db)
+bD(){var s=new A.t3(B.db)
 s.hP(null,t.e)
 return s},
 MZ(a){var s,r,q
@@ -36931,8 +36927,8 @@ $iae4:1}
 A.nh.prototype={
 smp(a,b){var s,r,q=this
 q.a=b
-s=B.h.bA(b.a)-1
-r=B.h.bA(q.a.b)-1
+s=B.h.bF(b.a)-1
+r=B.h.bF(q.a.b)-1
 if(q.z!==s||q.Q!==r){q.z=s
 q.Q=r
 q.ZD()}},
@@ -37500,7 +37496,7 @@ p=a.a
 o=a.b
 n.a.oy(p-q,o-q,p+q,o+q,r)
 n.c.push(r)},
-pL(a,b,c,d,e){var s,r=$.az().bE()
+pL(a,b,c,d,e){var s,r=$.az().bD()
 if(c<=-6.283185307179586){r.pm(0,a,b,-3.141592653589793,!0)
 b-=3.141592653589793
 r.pm(0,a,b,-3.141592653589793,!1)
@@ -38669,7 +38665,7 @@ aAO(a,b,c){var s,r,q,p,o,n,m,l,k,j,i,h=this
 if(a<0)a=0
 s=h.e
 if(b>s)b=s
-r=$.az().bE()
+r=$.az().bD()
 if(a>b||h.c.length===0)return r
 q=h.XW(a)
 p=h.XW(b)
@@ -39484,7 +39480,7 @@ a3.e=a3.d.c=!0
 a=A.Cp(b2)
 b2.b=!0
 a0=new A.Xa(b0,b1,b2.a)
-q=$.az().bE()
+q=$.az().bD()
 q.so1(B.dX)
 q.eo(b0)
 q.eo(b1)
@@ -39847,7 +39843,7 @@ case 1:return A.q(q,r)}})
 return A.r($async$lC,r)},
 a0A(a,b,c,d,e){t.gc.a(a)
 return new A.EE(b,c,new Float32Array(A.kI(d)),a)},
-bE(){return A.b1T()},
+bD(){return A.b1T()},
 MZ(a){return A.b8k(t.Ci.a(a))},
 a00(a,b,c){throw A.f(A.dL("combinePaths not implemented in HTML renderer."))},
 a0K(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1){return A.b5V(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,q,r,s,a0,a1)},
@@ -43130,7 +43126,7 @@ A.a0b.prototype={}
 A.kk.prototype={
 k(a){return A.O(this).k(0)+"("+this.a+", "+A.e(this.b)+")"}}
 A.an9.prototype={
-dq(a){return A.uw(B.eI.ee(B.p.bC(a)).buffer,0,null)},
+dq(a){return A.uw(B.eI.ee(B.p.bB(a)).buffer,0,null)},
 il(a){if(a==null)return a
 return B.p.Z(0,B.fC.ee(A.ew(a.buffer,0,null)))}}
 A.anb.prototype={
@@ -43381,7 +43377,7 @@ a=f==null?a8:f.gX(f)
 if(a!=null){f=A.fO(a)
 f.toString
 g.setProperty("background-color",f,"")}a0=h.at
-if(a0!=null){f=B.h.bA(a0)
+if(a0!=null){f=B.h.bF(a0)
 g.setProperty("font-size",""+f+"px","")}f=h.f
 if(f!=null){f=A.bbl(f)
 f.toString
@@ -43457,10 +43453,10 @@ $1(a){return a.a},
 $S:632}
 A.uD.prototype={
 gbq(a){return this.a},
-gbF(a){return this.c}}
+gbE(a){return this.c}}
 A.zg.prototype={$iuD:1,
 gbq(a){return this.f},
-gbF(a){return this.w}}
+gbE(a){return this.w}}
 A.Ah.prototype={
 PV(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b=this,a=b.a
 if(a==null){s=b.gJ2(b)
@@ -43705,7 +43701,7 @@ n=q.d
 if(n==null)n=r.c.a(n)
 for(e=c.c,d=d.c,r=r.c,m=0;!0;m=k){c=p.b
 l=o.b
-k=Math.min(c,Math.min(l,n.gbF(n)))
+k=Math.min(c,Math.min(l,n.gbE(n)))
 j=c-k
 i=j===0?p.c:B.Y
 h=k-m
@@ -43716,7 +43712,7 @@ g=!0}else g=!1
 else g=!1
 if(l===k)if(s.A()){o=s.d
 if(o==null)o=d.a(o)
-g=!0}if(n.gbF(n)===k)if(q.A()){n=q.d
+g=!0}if(n.gbE(n)===k)if(q.A()){n=q.d
 if(n==null)n=r.a(n)
 g=!0}if(!g)break}return f}}
 A.aFN.prototype={
@@ -44422,7 +44418,7 @@ s=p.at
 r=p.ga1p()
 q=""+"normal "
 o=(o!=null?q+A.e(A.bbl(o)):q+"normal")+" "
-o=s!=null?o+B.h.bA(s):o+"14"
+o=s!=null?o+B.h.bF(s):o+"14"
 r=o+"px "+A.e(A.aYJ(r))
 r=p.dx=r.charCodeAt(0)==0?r:r
 o=r}return o},
@@ -44479,7 +44475,7 @@ q=j.a
 p=q.a
 o=r.a
 n=o.style
-A.Q(n,"font-size",""+B.h.bA(q.b)+"px")
+A.Q(n,"font-size",""+B.h.bF(q.b)+"px")
 m=A.aYJ(p)
 m.toString
 A.Q(n,"font-family",m)
@@ -46024,7 +46020,7 @@ return a===s?s:s+1}}else if(a>=-2147483648)return a|0
 r=Math.ceil(a)
 if(isFinite(r))return r
 throw A.f(A.ax(""+a+".ceil()"))},
-bA(a){var s,r
+bF(a){var s,r
 if(a>=0){if(a<=2147483647)return a|0}else if(a>=-2147483648){s=a|0
 return a===s?s:s-1}r=Math.floor(a)
 if(isFinite(r))return r
@@ -46773,7 +46769,7 @@ m=new A.am(t.Hf)
 for(l=0;l<q;++l)m.i(0,new A.vA(r.h(s,l)),o.h(p,n+l))
 return new A.t7(m,t.qO)}}
 A.ase.prototype={
-$0(){return B.h.bA(1000*this.a.now())},
+$0(){return B.h.bF(1000*this.a.now())},
 $S:87}
 A.asd.prototype={
 $2(a,b){var s=this.a
@@ -47069,7 +47065,7 @@ return this.aiW(b,c)},
 $iY6:1}
 A.BG.prototype={
 gc7(a){return this.b.index},
-gbF(a){var s=this.b
+gbE(a){var s=this.b
 return s.index+s[0].length},
 h(a,b){return this.b[b]},
 $ium:1,
@@ -47086,7 +47082,7 @@ r=m.length
 if(s<=r){q=n.a
 p=q.JF(m,s)
 if(p!=null){n.d=p
-o=p.gbF(p)
+o=p.gbE(p)
 if(p.b.index===o){if(q.b.unicode){s=n.c
 q=s+1
 if(q<r){s=B.e.aE(m,s)
@@ -47096,7 +47092,7 @@ o=(s?o+1:o)+1}n.c=o
 return!0}}n.b=n.d=null
 return!1}}
 A.Ag.prototype={
-gbF(a){return this.a+this.c.length},
+gbE(a){return this.a+this.c.length},
 h(a,b){if(b!==0)A.ae(A.asn(b,null))
 return this.c},
 $ium:1,
@@ -49187,7 +49183,7 @@ return s}catch(r){}return null},
 $S:96}
 A.QD.prototype={
 gb1(a){return"us-ascii"},
-bC(a){return B.p2.ee(a)},
+bB(a){return B.p2.ee(a)},
 Z(a,b){var s=B.Ge.ee(b)
 return s},
 gpO(){return B.p2}}
@@ -49291,7 +49287,7 @@ B.aV.em(p,o,o+n.gt(b),b)
 q.c=q.c+n.gt(b)},
 d9(a){this.a.$1(B.aV.d1(this.b,0,this.c))}}
 A.Sl.prototype={
-bC(a){return this.gpO().ee(a)}}
+bB(a){return this.gpO().ee(a)}}
 A.Sr.prototype={}
 A.to.prototype={}
 A.FL.prototype={
@@ -49305,7 +49301,7 @@ return s},
 Z(a,b){return this.aJ(a,b,null)},
 fh(a,b){var s=A.bn5(a,this.gpO().b,null)
 return s},
-bC(a){return this.fh(a,null)},
+bB(a){return this.fh(a,null)},
 gpO(){return B.PC},
 gazv(){return B.PB}}
 A.anr.prototype={
@@ -49424,7 +49420,7 @@ gX1(){var s=this.c.a
 return s.charCodeAt(0)==0?s:s}}
 A.VD.prototype={
 gb1(a){return"iso-8859-1"},
-bC(a){return B.ro.ee(a)},
+bB(a){return B.ro.ee(a)},
 Z(a,b){var s=B.PK.ee(b)
 return s},
 gpO(){return B.ro}}
@@ -52462,7 +52458,7 @@ A.FO.prototype={
 J(){return"KeyEventType."+this.b}}
 A.iU.prototype={
 aoP(){var s=this.d
-return"0x"+B.l.jc(s,16)+new A.ans(B.h.bA(s/4294967296)).$0()},
+return"0x"+B.l.jc(s,16)+new A.ans(B.h.bF(s/4294967296)).$0()},
 aiR(){var s=this.e
 if(s==null)return"<none>"
 switch(s){case"\n":return'"\\n"'
@@ -53305,7 +53301,7 @@ Hl(a){return this.a6y(a)},
 a6y(a){var s=0,r=A.t(t.co),q,p
 var $async$Hl=A.u(function(b,c){if(b===1)return A.p(c,r)
 while(true)switch(s){case 0:p=a.b
-q=new A.Fe().bB(B.p.aJ(0,(p==null?"$":p)==="\u20b9"?'                    {\n                      "status": true,\n                      "message": "Open positions fetched successfully",\n                      "success": {\n                        "description": "All open positions are fetched successfully",\n                        "suggestion": "Review and monitor open positions"\n                      },\n                      "data": [\n                        {\n                          "pos_id": 101,\n                          "pos_total_buy_qty": 100,\n                          "pos_stock_name": "TCS",\n                          "pos_lad_name": "Ladder 1",\n                          "user_id": 12345,\n                          "pos_status": "active",\n                          "lad_id": 2001,\n                          "createdAt": "2024-09-15T12:34:56.789Z",\n                          "updatedAt": "2024-09-16T14:45:23.123Z",\n                          "pos_ttl_p_l": "500.00",\n                           "pos_unrealized_profit": "11338.83",\n                          "pos_realized_profit": "11338.83",\n                          "total_return": "5%",\n                              "pos_average_purchase_price": "429.78",\n                          "average_purchase_cost": "10.00",\n                           "cash_spent": "229073.88",\n                          "cash_allocated": "327463.7",\n                          "current_price": "4551.00",\n                          "total_cost": "1000.00"\n                        }\n                      ]\n                    }\n                ':' {\n                      "status": true,\n                      "message": "Open positions fetched successfully",\n                      "success": {\n                        "description": "All open positions are fetched successfully",\n                        "suggestion": "Review and monitor open positions"\n                      },\n                      "data": [\n                        {\n                          "pos_id": 101,\n                          "pos_total_buy_qty": 533,\n                          "pos_stock_name": "Microsoft Corp",\n                          "pos_lad_name": "Ladder 1",\n                          "user_id": 12345,\n                          "pos_status": "active",\n                          "lad_id": 2001,\n                          "createdAt": "2024-09-15T12:34:56.789Z",\n                          "updatedAt": "2024-09-16T14:45:23.123Z",\n                          "pos_ttl_p_l": "0.0",\n                          "pos_unrealized_profit": "-11338.83",\n                          "pos_realized_profit": "0.0",\n                          "pos_average_purchase_price": "429.78",\n                             "cash_spent": "229073.88",\n                          "cash_allocated": "327463.7",\n                          "current_price": "408.51",\n                          "total_return": "5",\n                          "average_purchase_cost": "10.00",\n                          "total_cost": "1000.00"\n                        },\n                        {\n                          "pos_id": 102,\n                          "pos_total_buy_qty": 50,\n                          "pos_stock_name": "Alphabet Inc",\n                          "pos_lad_name": "Ladder 2",\n                          "user_id": 12346,\n                          "pos_status": "pending",\n                          "lad_id": 2002,\n                          "createdAt": "2024-09-14T10:22:33.456Z",\n                          "updatedAt": "2024-09-15T11:33:45.789Z",\n                          "pos_ttl_p_l": "250.00",\n                           "cash_spent": "429.78",\n                          "cash_allocated": "429.78",\n                           "pos_unrealized_profit": "11338.83",\n                               "pos_average_purchase_price": "429.78",\n                          "pos_realized_profit": "11338.83",\n                          "total_return": "2.5%",\n                          "average_purchase_cost": "20.00",\n                          "current_price": "163.67",\n                          "total_cost": "500.00"\n                        },\n                        {\n                          "pos_id": 102,\n                          "pos_total_buy_qty": 50,\n                          "pos_stock_name": "Amazon.com Inc",\n                          "pos_lad_name": "Ladder 2",\n                          "user_id": 12346,\n                          "pos_status": "pending",\n                          "lad_id": 2002,\n                          "createdAt": "2024-09-14T10:22:33.456Z",\n                          "updatedAt": "2024-09-15T11:33:45.789Z",\n                              "pos_average_purchase_price": "429.78",\n                          "pos_ttl_p_l": "250.00",\n                           "cash_spent": "429.78",\n                          "cash_allocated": "429.78",\n                           "pos_unrealized_profit": "11338.83",\n                          "pos_realized_profit": "11338.83",\n                          "total_return": "2.5%",\n                          "average_purchase_cost": "20.00",\n                          "current_price": "189.90.00",\n                          "total_cost": "500.00"\n                        }\n                      ]\n                    }\n                ',null))
+q=new A.Fe().bA(B.p.aJ(0,(p==null?"$":p)==="\u20b9"?'                    {\n                      "status": true,\n                      "message": "Open positions fetched successfully",\n                      "success": {\n                        "description": "All open positions are fetched successfully",\n                        "suggestion": "Review and monitor open positions"\n                      },\n                      "data": [\n                        {\n                          "pos_id": 101,\n                          "pos_total_buy_qty": 100,\n                          "pos_stock_name": "TCS",\n                          "pos_lad_name": "Ladder 1",\n                          "user_id": 12345,\n                          "pos_status": "active",\n                          "lad_id": 2001,\n                          "createdAt": "2024-09-15T12:34:56.789Z",\n                          "updatedAt": "2024-09-16T14:45:23.123Z",\n                          "pos_ttl_p_l": "500.00",\n                           "pos_unrealized_profit": "11338.83",\n                          "pos_realized_profit": "11338.83",\n                          "total_return": "5%",\n                              "pos_average_purchase_price": "429.78",\n                          "average_purchase_cost": "10.00",\n                           "cash_spent": "229073.88",\n                          "cash_allocated": "327463.7",\n                          "current_price": "4551.00",\n                          "total_cost": "1000.00"\n                        }\n                      ]\n                    }\n                ':' {\n                      "status": true,\n                      "message": "Open positions fetched successfully",\n                      "success": {\n                        "description": "All open positions are fetched successfully",\n                        "suggestion": "Review and monitor open positions"\n                      },\n                      "data": [\n                        {\n                          "pos_id": 101,\n                          "pos_total_buy_qty": 533,\n                          "pos_stock_name": "Microsoft Corp",\n                          "pos_lad_name": "Ladder 1",\n                          "user_id": 12345,\n                          "pos_status": "active",\n                          "lad_id": 2001,\n                          "createdAt": "2024-09-15T12:34:56.789Z",\n                          "updatedAt": "2024-09-16T14:45:23.123Z",\n                          "pos_ttl_p_l": "0.0",\n                          "pos_unrealized_profit": "-11338.83",\n                          "pos_realized_profit": "0.0",\n                          "pos_average_purchase_price": "429.78",\n                             "cash_spent": "229073.88",\n                          "cash_allocated": "327463.7",\n                          "current_price": "408.51",\n                          "total_return": "5",\n                          "average_purchase_cost": "10.00",\n                          "total_cost": "1000.00"\n                        },\n                        {\n                          "pos_id": 102,\n                          "pos_total_buy_qty": 50,\n                          "pos_stock_name": "Alphabet Inc",\n                          "pos_lad_name": "Ladder 2",\n                          "user_id": 12346,\n                          "pos_status": "pending",\n                          "lad_id": 2002,\n                          "createdAt": "2024-09-14T10:22:33.456Z",\n                          "updatedAt": "2024-09-15T11:33:45.789Z",\n                          "pos_ttl_p_l": "250.00",\n                           "cash_spent": "429.78",\n                          "cash_allocated": "429.78",\n                           "pos_unrealized_profit": "11338.83",\n                               "pos_average_purchase_price": "429.78",\n                          "pos_realized_profit": "11338.83",\n                          "total_return": "2.5%",\n                          "average_purchase_cost": "20.00",\n                          "current_price": "163.67",\n                          "total_cost": "500.00"\n                        },\n                        {\n                          "pos_id": 102,\n                          "pos_total_buy_qty": 50,\n                          "pos_stock_name": "Amazon.com Inc",\n                          "pos_lad_name": "Ladder 2",\n                          "user_id": 12346,\n                          "pos_status": "pending",\n                          "lad_id": 2002,\n                          "createdAt": "2024-09-14T10:22:33.456Z",\n                          "updatedAt": "2024-09-15T11:33:45.789Z",\n                              "pos_average_purchase_price": "429.78",\n                          "pos_ttl_p_l": "250.00",\n                           "cash_spent": "429.78",\n                          "cash_allocated": "429.78",\n                           "pos_unrealized_profit": "11338.83",\n                          "pos_realized_profit": "11338.83",\n                          "total_return": "2.5%",\n                          "average_purchase_cost": "20.00",\n                          "current_price": "189.90.00",\n                          "total_cost": "500.00"\n                        }\n                      ]\n                    }\n                ',null))
 s=1
 break
 case 1:return A.q(q,r)}})
@@ -53329,7 +53325,7 @@ s.i(0,"description",this.a)
 s.i(0,"suggestion",this.b)
 return s}}
 A.Fe.prototype={
-bB(a){var s=this,r=J.N(a)
+bA(a){var s=this,r=J.N(a)
 s.a=r.h(a,"status")
 s.b=r.h(a,"message")
 if(r.h(a,"data")!=null){s.c=A.a([],t.PD)
@@ -53647,7 +53643,7 @@ return A.k(A.fP(k,A.V(["Content-Type","application/json","Authorization",m],i,i)
 case 9:j=c
 A.bo(j)
 i=j
-i=new A.Fe().bB(B.p.aJ(0,A.aH(A.aG(i.e).c.a.h(0,"charset")).Z(0,i.w),null))
+i=new A.Fe().bA(B.p.aJ(0,A.aH(A.aG(i.e).c.a.h(0,"charset")).Z(0,i.w),null))
 q=i
 s=1
 break
@@ -53678,7 +53674,7 @@ case 7:m=a1
 s=8
 return A.k(g.al(),$async$tK)
 case 8:l=a1
-k=B.p.bC(a.D())
+k=B.p.bB(a.D())
 j=A.b3(u.r+A.e(l)+"/position/close")
 g=t.N
 s=9
@@ -53907,7 +53903,7 @@ m=p.azh(A.boh(A.a([o],t._m),!0,null,",",'"','"',"\r\n",!0,!0).ayn(o,n))
 A.m("in side loadDummyHistoricalData")
 A.m(m)
 l=A.V(["status",!0,"message","Success","data",m,"totalCount",m.length],t.N,n)
-k=A.b8g().bB(l)
+k=A.b8g().bA(l)
 A.m(k)
 q=k
 s=1
@@ -53924,7 +53920,7 @@ var $async$Hg=A.u(function(b,c){if(b===1)return A.p(c,r)
 while(true)switch(s){case 0:p=a.b
 A.m("here is the currency "+(p==null?"$":p))
 p=a.b
-q=new A.Fg().bB(B.p.aJ(0,(p==null?"$":p)==="\u20b9"?'{\n                              "status":true,\n                              "message":"Ladder fetched successfully",\n                              "data":[\n                                {\n                                  "stock_name":"WIPRO",\n                                  "current_price":"550.65",\n                                  "ladder_data":[\n                                    {\n                                      "lad_id":78,\n                                      "lad_user_id":721,\n                                      "lad_definition_id":101,\n                                      "lad_position_id":null,\n                                      "lad_ticker":"WIPRO",\n                                      "lad_name":"001",\n                                      "lad_status":"INACTIVE",\n                                      "lad_ticker_id":4036,\n                                      "lad_exchange":"BSE",\n                                      "lad_trading_mode":"SIMULATION",\n                                      "lad_cash_allocated":"327086.10",\n                                      "lad_cash_gain":"0.00",\n                                      "lad_cash_left":"327086.10",\n                                      "lad_last_trade_price":null,\n                                      "lad_last_trade_order_price":null,\n                                      "lad_minimum_price":"0.00",\n                                      "lad_extra_cash_generated":"0.00",\n                                      "lad_extra_cash_left":"0.00",\n                                      "lad_realized_profit":"0.00",\n                                      "lad_initial_buy_quantity":396,\n                                      "lad_default_buy_sell_quantity":11,\n                                      "lad_target_price":"1101.30",\n                                      "lad_num_of_steps_above":36,\n                                      "lad_num_of_steps_below":35,\n                                      "lad_cash_needed":"109028.70",\n                                      "lad_initial_buy_price":"550.65",\n                                      "lad_current_quantity":0,\n                                      "lad_initial_buy_executed":0,\n                                      "lad_recent_trade_id":null\n                                    }\n                                  ]\n                                },\n                                {\n                                  "stock_name":"TCS",\n                                  "current_price":"4517.85",\n                                  "ladder_data":[\n                                    {\n                                      "lad_id":79,\n                                      "lad_user_id":721,\n                                      "lad_definition_id":102,\n                                      "lad_position_id":null,\n                                      "lad_ticker":"TCS",\n                                      "lad_name":"001",\n                                      "lad_status":"INACTIVE",\n                                      "lad_ticker_id":3637,\n                                      "lad_exchange":"BSE",\n                                      "lad_trading_mode":"SIMULATION",\n                                      "lad_cash_allocated":"325285.20",\n                                      "lad_cash_gain":"0.00",\n                                      "lad_cash_left":"325285.20",\n                                      "lad_last_trade_price":null,\n                                      "lad_last_trade_order_price":null,\n                                      "lad_minimum_price":"0.00",\n                                      "lad_extra_cash_generated":"0.00",\n                                      "lad_extra_cash_left":"0.00",\n                                      "lad_realized_profit":"0.00",\n                                      "lad_initial_buy_quantity":48,\n                                      "lad_default_buy_sell_quantity":2,\n                                      "lad_target_price":"9035.70",\n                                      "lad_num_of_steps_above":24,\n                                      "lad_num_of_steps_below":24,\n                                      "lad_cash_needed":"108428.40",\n                                      "lad_initial_buy_price":"4517.85",\n                                      "lad_current_quantity":0,\n                                      "lad_initial_buy_executed":0,\n                                      "lad_recent_trade_id":null\n                                    }\n                                  ]\n                                },\n                                {\n                                  "stock_name":"AARTIIND",\n                                  "current_price":"568.95",\n                                  "ladder_data":[\n                                    {\n                                      "lad_id":80,\n                                      "lad_user_id":721,\n                                      "lad_definition_id":103,\n                                      "lad_position_id":null,\n                                      "lad_ticker":"AARTIIND",\n                                      "lad_name":"001",\n                                      "lad_status":"INACTIVE",\n                                      "lad_ticker_id":53,\n                                      "lad_exchange":"BSE",\n                                      "lad_trading_mode":"SIMULATION",\n                                      "lad_cash_allocated":"332835.75",\n                                      "lad_cash_gain":"0.00",\n                                      "lad_cash_left":"332835.75",\n                                      "lad_last_trade_price":null,\n                                      "lad_last_trade_order_price":null,\n                                      "lad_minimum_price":"0.00",\n                                      "lad_extra_cash_generated":"0.00",\n                                      "lad_extra_cash_left":"0.00",\n                                      "lad_realized_profit":"0.00",\n                                      "lad_initial_buy_quantity":390,\n                                      "lad_default_buy_sell_quantity":10,\n                                      "lad_target_price":"1137.90",\n                                      "lad_num_of_steps_above":39,\n                                      "lad_num_of_steps_below":38,\n                                      "lad_cash_needed":"110945.25",\n                                      "lad_initial_buy_price":"568.95",\n                                      "lad_current_quantity":0,\n                                      "lad_initial_buy_executed":0,\n                                      "lad_recent_trade_id":null\n                                    }\n                                  ]\n                                }\n                              ]\n                            }':'{\n                              "status":true,\n                              "message":"Ladder fetched successfully",\n                              "data":[\n                                {\n                                  "stock_name":"Microsoft Corp",\n                                  "current_price":"430.59",\n                                  "ladder_data":[\n                                    {\n                                      "lad_id":78,\n                                      "lad_user_id":721,\n                                      "lad_definition_id":101,\n                                      "lad_position_id":null,\n                                      "lad_ticker":"MSFT",\n                                      "lad_name":"001",\n                                      "lad_status":"INACTIVE",\n                                      "lad_ticker_id":4036,\n                                      "lad_exchange":"NASDAQ",\n                                      "lad_trading_mode":"SIMULATION",\n                                      "lad_cash_allocated":"327463.695",\n                                      "lad_cash_gain":"-229073.88",\n                                      "lad_cash_left":"327086.10",\n                                      "lad_last_trade_price":null,\n                                      "lad_last_trade_order_price":null,\n                                      "lad_minimum_price":"0.00",\n                                      "lad_extra_cash_generated":"143.53",\n                                      "lad_extra_cash_left":"143.53",\n                                      "lad_realized_profit":"0.00",\n                                      "lad_initial_buy_quantity":507,\n                                      "lad_default_buy_sell_quantity":13,\n                                      "lad_target_price":"861.18",\n                                      "lad_num_of_steps_above":39,\n                                      "lad_num_of_steps_below":39,\n                                      "lad_cash_needed":"109154.565",\n                                      "lad_initial_buy_price":"430.59",\n                                      "lad_current_quantity":533,\n                                      "lad_initial_buy_executed":0,\n                                      "lad_recent_trade_id":null\n                                    }\n                                  ]\n                                },\n                                {\n                                  "stock_name":"Alphabet Inc",\n                                  "current_price":"163.67",\n                                  "ladder_data":[\n                                    {\n                                      "lad_id":79,\n                                      "lad_user_id":721,\n                                      "lad_definition_id":102,\n                                      "lad_position_id":null,\n                                      "lad_ticker":"GOOG",\n                                      "lad_name":"001",\n                                      "lad_status":"INACTIVE",\n                                      "lad_ticker_id":3637,\n                                      "lad_exchange":"NASDAQ",\n                                      "lad_trading_mode":"SIMULATION",\n                                      "lad_cash_allocated":"333527.22",\n                                      "lad_cash_gain":"-227906.6123",\n                                      "lad_cash_left":"105620.6077",\n                                      "lad_last_trade_price":null,\n                                      "lad_last_trade_order_price":null,\n                                      "lad_minimum_price":"0.00",\n                                      "lad_extra_cash_generated":"73.09384615",\n                                      "lad_extra_cash_left":"73.09384615",\n                                      "lad_realized_profit":"0.00",\n                                      "lad_initial_buy_quantity":1404,\n                                      "lad_default_buy_sell_quantity":36,\n                                      "lad_target_price":"316.74",\n                                      "lad_num_of_steps_above":39,\n                                      "lad_num_of_steps_below":39,\n                                      "lad_cash_needed":"105547.5138",\n                                      "lad_initial_buy_price":"158.37",\n                                      "lad_current_quantity":1440,\n                                      "lad_initial_buy_executed":0,\n                                      "lad_recent_trade_id":null\n                                    }\n                                  ]\n                                },\n                                {\n                                  "stock_name":"Amazon.com Inc",\n                                  "current_price":"189.90",\n                                  "ladder_data":[\n                                    {\n                                      "lad_id":80,\n                                      "lad_user_id":721,\n                                      "lad_definition_id":103,\n                                      "lad_position_id":null,\n                                      "lad_ticker":"AMZN",\n                                      "lad_name":"001",\n                                      "lad_status":"INACTIVE",\n                                      "lad_ticker_id":53,\n                                      "lad_exchange":"NASDAQ",\n                                      "lad_trading_mode":"SIMULATION",\n                                      "lad_cash_allocated":"335682",\n                                      "lad_cash_gain":"-223788",\n                                      "lad_cash_left":"111894",\n                                      "lad_last_trade_price":null,\n                                      "lad_last_trade_order_price":null,\n                                      "lad_minimum_price":"0.00",\n                                      "lad_extra_cash_generated":"0.00",\n                                      "lad_extra_cash_left":"0.00",\n                                      "lad_realized_profit":"0.00",\n                                      "lad_initial_buy_quantity":1200,\n                                      "lad_default_buy_sell_quantity":30,\n                                      "lad_target_price":"372.98",\n                                      "lad_num_of_steps_above":40,\n                                      "lad_num_of_steps_below":40,\n                                      "lad_cash_needed":"111894",\n                                      "lad_initial_buy_price":"186.49",\n                                      "lad_current_quantity":1200,\n                                      "lad_initial_buy_executed":0,\n                                      "lad_recent_trade_id":null\n                                    }\n                                  ]\n                                }\n                              ]\n                            }',null))
+q=new A.Fg().bA(B.p.aJ(0,(p==null?"$":p)==="\u20b9"?'{\n                              "status":true,\n                              "message":"Ladder fetched successfully",\n                              "data":[\n                                {\n                                  "stock_name":"WIPRO",\n                                  "current_price":"550.65",\n                                  "ladder_data":[\n                                    {\n                                      "lad_id":78,\n                                      "lad_user_id":721,\n                                      "lad_definition_id":101,\n                                      "lad_position_id":null,\n                                      "lad_ticker":"WIPRO",\n                                      "lad_name":"001",\n                                      "lad_status":"INACTIVE",\n                                      "lad_ticker_id":4036,\n                                      "lad_exchange":"BSE",\n                                      "lad_trading_mode":"SIMULATION",\n                                      "lad_cash_allocated":"327086.10",\n                                      "lad_cash_gain":"0.00",\n                                      "lad_cash_left":"327086.10",\n                                      "lad_last_trade_price":null,\n                                      "lad_last_trade_order_price":null,\n                                      "lad_minimum_price":"0.00",\n                                      "lad_extra_cash_generated":"0.00",\n                                      "lad_extra_cash_left":"0.00",\n                                      "lad_realized_profit":"0.00",\n                                      "lad_initial_buy_quantity":396,\n                                      "lad_default_buy_sell_quantity":11,\n                                      "lad_target_price":"1101.30",\n                                      "lad_num_of_steps_above":36,\n                                      "lad_num_of_steps_below":35,\n                                      "lad_cash_needed":"109028.70",\n                                      "lad_initial_buy_price":"550.65",\n                                      "lad_current_quantity":0,\n                                      "lad_initial_buy_executed":0,\n                                      "lad_recent_trade_id":null\n                                    }\n                                  ]\n                                },\n                                {\n                                  "stock_name":"TCS",\n                                  "current_price":"4517.85",\n                                  "ladder_data":[\n                                    {\n                                      "lad_id":79,\n                                      "lad_user_id":721,\n                                      "lad_definition_id":102,\n                                      "lad_position_id":null,\n                                      "lad_ticker":"TCS",\n                                      "lad_name":"001",\n                                      "lad_status":"INACTIVE",\n                                      "lad_ticker_id":3637,\n                                      "lad_exchange":"BSE",\n                                      "lad_trading_mode":"SIMULATION",\n                                      "lad_cash_allocated":"325285.20",\n                                      "lad_cash_gain":"0.00",\n                                      "lad_cash_left":"325285.20",\n                                      "lad_last_trade_price":null,\n                                      "lad_last_trade_order_price":null,\n                                      "lad_minimum_price":"0.00",\n                                      "lad_extra_cash_generated":"0.00",\n                                      "lad_extra_cash_left":"0.00",\n                                      "lad_realized_profit":"0.00",\n                                      "lad_initial_buy_quantity":48,\n                                      "lad_default_buy_sell_quantity":2,\n                                      "lad_target_price":"9035.70",\n                                      "lad_num_of_steps_above":24,\n                                      "lad_num_of_steps_below":24,\n                                      "lad_cash_needed":"108428.40",\n                                      "lad_initial_buy_price":"4517.85",\n                                      "lad_current_quantity":0,\n                                      "lad_initial_buy_executed":0,\n                                      "lad_recent_trade_id":null\n                                    }\n                                  ]\n                                },\n                                {\n                                  "stock_name":"AARTIIND",\n                                  "current_price":"568.95",\n                                  "ladder_data":[\n                                    {\n                                      "lad_id":80,\n                                      "lad_user_id":721,\n                                      "lad_definition_id":103,\n                                      "lad_position_id":null,\n                                      "lad_ticker":"AARTIIND",\n                                      "lad_name":"001",\n                                      "lad_status":"INACTIVE",\n                                      "lad_ticker_id":53,\n                                      "lad_exchange":"BSE",\n                                      "lad_trading_mode":"SIMULATION",\n                                      "lad_cash_allocated":"332835.75",\n                                      "lad_cash_gain":"0.00",\n                                      "lad_cash_left":"332835.75",\n                                      "lad_last_trade_price":null,\n                                      "lad_last_trade_order_price":null,\n                                      "lad_minimum_price":"0.00",\n                                      "lad_extra_cash_generated":"0.00",\n                                      "lad_extra_cash_left":"0.00",\n                                      "lad_realized_profit":"0.00",\n                                      "lad_initial_buy_quantity":390,\n                                      "lad_default_buy_sell_quantity":10,\n                                      "lad_target_price":"1137.90",\n                                      "lad_num_of_steps_above":39,\n                                      "lad_num_of_steps_below":38,\n                                      "lad_cash_needed":"110945.25",\n                                      "lad_initial_buy_price":"568.95",\n                                      "lad_current_quantity":0,\n                                      "lad_initial_buy_executed":0,\n                                      "lad_recent_trade_id":null\n                                    }\n                                  ]\n                                }\n                              ]\n                            }':'{\n                              "status":true,\n                              "message":"Ladder fetched successfully",\n                              "data":[\n                                {\n                                  "stock_name":"Microsoft Corp",\n                                  "current_price":"430.59",\n                                  "ladder_data":[\n                                    {\n                                      "lad_id":78,\n                                      "lad_user_id":721,\n                                      "lad_definition_id":101,\n                                      "lad_position_id":null,\n                                      "lad_ticker":"MSFT",\n                                      "lad_name":"001",\n                                      "lad_status":"INACTIVE",\n                                      "lad_ticker_id":4036,\n                                      "lad_exchange":"NASDAQ",\n                                      "lad_trading_mode":"SIMULATION",\n                                      "lad_cash_allocated":"327463.695",\n                                      "lad_cash_gain":"-229073.88",\n                                      "lad_cash_left":"327086.10",\n                                      "lad_last_trade_price":null,\n                                      "lad_last_trade_order_price":null,\n                                      "lad_minimum_price":"0.00",\n                                      "lad_extra_cash_generated":"143.53",\n                                      "lad_extra_cash_left":"143.53",\n                                      "lad_realized_profit":"0.00",\n                                      "lad_initial_buy_quantity":507,\n                                      "lad_default_buy_sell_quantity":13,\n                                      "lad_target_price":"861.18",\n                                      "lad_num_of_steps_above":39,\n                                      "lad_num_of_steps_below":39,\n                                      "lad_cash_needed":"109154.565",\n                                      "lad_initial_buy_price":"430.59",\n                                      "lad_current_quantity":533,\n                                      "lad_initial_buy_executed":0,\n                                      "lad_recent_trade_id":null\n                                    }\n                                  ]\n                                },\n                                {\n                                  "stock_name":"Alphabet Inc",\n                                  "current_price":"163.67",\n                                  "ladder_data":[\n                                    {\n                                      "lad_id":79,\n                                      "lad_user_id":721,\n                                      "lad_definition_id":102,\n                                      "lad_position_id":null,\n                                      "lad_ticker":"GOOG",\n                                      "lad_name":"001",\n                                      "lad_status":"INACTIVE",\n                                      "lad_ticker_id":3637,\n                                      "lad_exchange":"NASDAQ",\n                                      "lad_trading_mode":"SIMULATION",\n                                      "lad_cash_allocated":"333527.22",\n                                      "lad_cash_gain":"-227906.6123",\n                                      "lad_cash_left":"105620.6077",\n                                      "lad_last_trade_price":null,\n                                      "lad_last_trade_order_price":null,\n                                      "lad_minimum_price":"0.00",\n                                      "lad_extra_cash_generated":"73.09384615",\n                                      "lad_extra_cash_left":"73.09384615",\n                                      "lad_realized_profit":"0.00",\n                                      "lad_initial_buy_quantity":1404,\n                                      "lad_default_buy_sell_quantity":36,\n                                      "lad_target_price":"316.74",\n                                      "lad_num_of_steps_above":39,\n                                      "lad_num_of_steps_below":39,\n                                      "lad_cash_needed":"105547.5138",\n                                      "lad_initial_buy_price":"158.37",\n                                      "lad_current_quantity":1440,\n                                      "lad_initial_buy_executed":0,\n                                      "lad_recent_trade_id":null\n                                    }\n                                  ]\n                                },\n                                {\n                                  "stock_name":"Amazon.com Inc",\n                                  "current_price":"189.90",\n                                  "ladder_data":[\n                                    {\n                                      "lad_id":80,\n                                      "lad_user_id":721,\n                                      "lad_definition_id":103,\n                                      "lad_position_id":null,\n                                      "lad_ticker":"AMZN",\n                                      "lad_name":"001",\n                                      "lad_status":"INACTIVE",\n                                      "lad_ticker_id":53,\n                                      "lad_exchange":"NASDAQ",\n                                      "lad_trading_mode":"SIMULATION",\n                                      "lad_cash_allocated":"335682",\n                                      "lad_cash_gain":"-223788",\n                                      "lad_cash_left":"111894",\n                                      "lad_last_trade_price":null,\n                                      "lad_last_trade_order_price":null,\n                                      "lad_minimum_price":"0.00",\n                                      "lad_extra_cash_generated":"0.00",\n                                      "lad_extra_cash_left":"0.00",\n                                      "lad_realized_profit":"0.00",\n                                      "lad_initial_buy_quantity":1200,\n                                      "lad_default_buy_sell_quantity":30,\n                                      "lad_target_price":"372.98",\n                                      "lad_num_of_steps_above":40,\n                                      "lad_num_of_steps_below":40,\n                                      "lad_cash_needed":"111894",\n                                      "lad_initial_buy_price":"186.49",\n                                      "lad_current_quantity":1200,\n                                      "lad_initial_buy_executed":0,\n                                      "lad_recent_trade_id":null\n                                    }\n                                  ]\n                                }\n                              ]\n                            }',null))
 s=1
 break
 case 1:return A.q(q,r)}})
@@ -53955,7 +53951,7 @@ s.i(0,"message",this.b)
 return s}}
 A.ajN.prototype={}
 A.Fg.prototype={
-bB(a){var s=this,r=J.N(a)
+bA(a){var s=this,r=J.N(a)
 s.a=r.h(a,"status")
 s.b=r.h(a,"message")
 if(r.h(a,"data")!=null){s.c=A.a([],t.v7)
@@ -53969,13 +53965,13 @@ q.i(0,"data",A.an(new A.a1(s,new A.al9(),r),!0,r.j("aD.E")))}return q}}
 A.al8.prototype={
 $1(a){var s=this.a.c
 s.toString
-s.push(new A.xF().bB(a))},
+s.push(new A.xF().bA(a))},
 $S:2}
 A.al9.prototype={
 $1(a){return a.D()},
 $S:662}
 A.xF.prototype={
-bB(a){var s,r=this,q="ladder_data",p=J.N(a)
+bA(a){var s,r=this,q="ladder_data",p=J.N(a)
 r.a=p.h(a,"stock_name")
 s=p.h(a,"current_price")
 s=A.ap(s==null?"0.0":s)
@@ -54099,7 +54095,7 @@ s.i(0,"monthframe",this.b)
 s.i(0,"exchange",this.c)
 return s}}
 A.Js.prototype={
-bB(a){var s,r,q,p=this,o=J.N(a)
+bA(a){var s,r,q,p=this,o=J.N(a)
 p.a=o.h(a,"status")
 p.b=o.h(a,"message")
 if(o.h(a,"Success")!=null){s=new A.ayt()
@@ -54147,7 +54143,7 @@ r.i(0,"Close",s.c)
 r.i(0,"Time",s.d)
 return r}}
 A.AC.prototype={
-bB(a){var s=J.N(a)
+bA(a){var s=J.N(a)
 this.a=s.h(a,"status")
 this.b=s.h(a,"message")
 return this},
@@ -54168,7 +54164,7 @@ s=8
 return A.k(g.al(),$async$tU)
 case 8:l=a0
 k=A.b3(u.r+A.e(l)+"/ladder/create")
-j=B.p.bC(a.D())
+j=B.p.bB(a.D())
 A.m("below is create ladder api")
 A.m(k)
 A.m(j)
@@ -54224,7 +54220,7 @@ h=j
 A.m("getLadder here is the response of rest api function "+A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w))
 A.bo(j)
 h=j
-h=new A.Fg().bB(B.p.aJ(0,A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w),null))
+h=new A.Fg().bA(B.p.aJ(0,A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w),null))
 q=h
 s=1
 break
@@ -54258,7 +54254,7 @@ s=8
 return A.k(g.al(),$async$ox)
 case 8:l=c
 k=A.b3(u.r+A.e(l)+"/past-data")
-j=B.p.bC(a.D())
+j=B.p.bB(a.D())
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$ox)
@@ -54270,7 +54266,7 @@ g=i
 A.m(A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w))
 A.bo(i)
 g=i
-g=A.b8g().bB(B.p.aJ(0,A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w),null))
+g=A.b8g().bA(B.p.aJ(0,A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w),null))
 q=g
 s=1
 break
@@ -55761,7 +55757,7 @@ s=8
 return A.k(g.al(),$async$kn)
 case 8:l=c
 k=A.b3(u.r+A.e(l)+"/ladder/delete")
-j=B.p.bC(a.D())
+j=B.p.bB(a.D())
 g=t.N
 s=9
 return A.k(A.b_m(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$kn)
@@ -55842,7 +55838,7 @@ s=8
 return A.k(g.al(),$async$ve)
 case 8:l=a0
 k=A.b3(u.r+A.e(l)+"/ladder-implementation/update-status")
-j=B.p.bC(a.D())
+j=B.p.bB(a.D())
 g=t.N
 s=9
 return A.k(A.ws(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$ve)
@@ -56202,7 +56198,7 @@ Hv(a){return this.a6X(a)},
 a6X(a){var s=0,r=A.t(t.eX),q,p,o
 var $async$Hv=A.u(function(b,c){if(b===1)return A.p(c,r)
 while(true)switch(s){case 0:p=a.b
-o=new A.Ff().bB(B.p.aJ(0,(p==null?"$":p)==="\u20b9"?'{\n                      "status": true,\n                      "message": "Success",\n                      "data": [\n                        {\n                          "trade_id": 12345,\n                          "trade_unit": 10,\n                          "trade_stock_name": "TCS",\n                          "trade_ladder_name": "Ladder 1",\n                          "user_id": 67890,\n                          "trade_exe_price": "100.50",\n                          "trade_type": "BUY",\n                          "trade_delete": 0,\n                          "trade_status": 1,\n                          "price_change": "1.25",\n                          "trade_ticket_num": "TICKET123",\n                          "is_replicated_trade": false,\n                          "lad_id": 234,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-13T12:34:56.789Z",\n                          "stock_current_price": "102.75",\n                          "trade_buy_cost": "1010.50"\n                        }\n                      ]\n                    }\n                ':'{\n                      "status": true,\n                      "message": "Success",\n                      "data": [\n                        {\n                          "trade_id": 12345,\n                          "trade_unit": 507,\n                          "trade_stock_name": "Microsoft Corp",\n                          "trade_ladder_name": "Ladder 001",\n                          "user_id": 67890,\n                          "trade_exe_price": "430.59",\n                          "trade_type": "BUY",\n                          "trade_delete": 0,\n                          "trade_status": 1,\n                          "price_change": "-22.1",\n                          "trade_ticket_num": "454ds54dsa53",\n                          "is_replicated_trade": false,\n                          "lad_id": 234,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-13T12:34:56.789Z",\n                          "stock_current_price": "408.51",\n                          "trade_buy_cost": "218309.13"\n                        },\n                         {\n                          "trade_id": 12345,\n                          "trade_unit": 13,\n                          "trade_stock_name": "Microsoft Corp",\n                          "trade_ladder_name": "Ladder 001",\n                          "user_id": 67890,\n                          "trade_exe_price": "419.55",\n                          "trade_type": "BUY",\n                          "trade_delete": 0,\n                          "trade_status": 1,\n                          "price_change": "-11.04",\n                          "trade_ticket_num": "454ds54dsa53",\n                          "is_replicated_trade": false,\n                          "lad_id": 234,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:44:56.789Z",\n                          "updatedAt": "2024-09-13T12:44:56.789Z",\n                          "stock_current_price": "408.51",\n                          "trade_buy_cost": "5454.14"\n                        },\n                         {\n                          "trade_id": 12345,\n                          "trade_unit": 13,\n                          "trade_stock_name": "Alphabet Inc",\n                          "trade_ladder_name": "Ladder 001",\n                          "user_id": 67890,\n                          "trade_exe_price": "408.51",\n                          "trade_type": "BUY",\n                          "trade_delete": 0,\n                          "trade_status": 1,\n                          "price_change": "0",\n                          "trade_ticket_num": "454ds54dsa53",\n                          "is_replicated_trade": false,\n                          "lad_id": 234,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:54:56.789Z",\n                          "updatedAt": "2024-09-13T12:54:56.789Z",\n                          "stock_current_price": "163.67",\n                          "trade_buy_cost": "5310.61"\n                        }, \n                        {\n                          "trade_id": 12345,\n                          "trade_unit": 507,\n                          "trade_stock_name": "Amazon.com Inc",\n                          "trade_ladder_name": "Ladder 001",\n                          "user_id": 67890,\n                          "trade_exe_price": "408.51",\n                          "trade_type": "BUY",\n                          "trade_delete": 0,\n                          "trade_status": 1,\n                          "price_change": "-22.1",\n                          "trade_ticket_num": "454ds54dsa53",\n                          "is_replicated_trade": false,\n                          "lad_id": 234,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-13T12:34:56.789Z",\n                          "stock_current_price": "189.90",\n                          "trade_buy_cost": "218309.13"\n                        }\n                      ]\n                    }\n                ',null))
+o=new A.Ff().bA(B.p.aJ(0,(p==null?"$":p)==="\u20b9"?'{\n                      "status": true,\n                      "message": "Success",\n                      "data": [\n                        {\n                          "trade_id": 12345,\n                          "trade_unit": 10,\n                          "trade_stock_name": "TCS",\n                          "trade_ladder_name": "Ladder 1",\n                          "user_id": 67890,\n                          "trade_exe_price": "100.50",\n                          "trade_type": "BUY",\n                          "trade_delete": 0,\n                          "trade_status": 1,\n                          "price_change": "1.25",\n                          "trade_ticket_num": "TICKET123",\n                          "is_replicated_trade": false,\n                          "lad_id": 234,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-13T12:34:56.789Z",\n                          "stock_current_price": "102.75",\n                          "trade_buy_cost": "1010.50"\n                        }\n                      ]\n                    }\n                ':'{\n                      "status": true,\n                      "message": "Success",\n                      "data": [\n                        {\n                          "trade_id": 12345,\n                          "trade_unit": 507,\n                          "trade_stock_name": "Microsoft Corp",\n                          "trade_ladder_name": "Ladder 001",\n                          "user_id": 67890,\n                          "trade_exe_price": "430.59",\n                          "trade_type": "BUY",\n                          "trade_delete": 0,\n                          "trade_status": 1,\n                          "price_change": "-22.1",\n                          "trade_ticket_num": "454ds54dsa53",\n                          "is_replicated_trade": false,\n                          "lad_id": 234,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-13T12:34:56.789Z",\n                          "stock_current_price": "408.51",\n                          "trade_buy_cost": "218309.13"\n                        },\n                         {\n                          "trade_id": 12345,\n                          "trade_unit": 13,\n                          "trade_stock_name": "Microsoft Corp",\n                          "trade_ladder_name": "Ladder 001",\n                          "user_id": 67890,\n                          "trade_exe_price": "419.55",\n                          "trade_type": "BUY",\n                          "trade_delete": 0,\n                          "trade_status": 1,\n                          "price_change": "-11.04",\n                          "trade_ticket_num": "454ds54dsa53",\n                          "is_replicated_trade": false,\n                          "lad_id": 234,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:44:56.789Z",\n                          "updatedAt": "2024-09-13T12:44:56.789Z",\n                          "stock_current_price": "408.51",\n                          "trade_buy_cost": "5454.14"\n                        },\n                         {\n                          "trade_id": 12345,\n                          "trade_unit": 13,\n                          "trade_stock_name": "Alphabet Inc",\n                          "trade_ladder_name": "Ladder 001",\n                          "user_id": 67890,\n                          "trade_exe_price": "408.51",\n                          "trade_type": "BUY",\n                          "trade_delete": 0,\n                          "trade_status": 1,\n                          "price_change": "0",\n                          "trade_ticket_num": "454ds54dsa53",\n                          "is_replicated_trade": false,\n                          "lad_id": 234,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:54:56.789Z",\n                          "updatedAt": "2024-09-13T12:54:56.789Z",\n                          "stock_current_price": "163.67",\n                          "trade_buy_cost": "5310.61"\n                        }, \n                        {\n                          "trade_id": 12345,\n                          "trade_unit": 507,\n                          "trade_stock_name": "Amazon.com Inc",\n                          "trade_ladder_name": "Ladder 001",\n                          "user_id": 67890,\n                          "trade_exe_price": "408.51",\n                          "trade_type": "BUY",\n                          "trade_delete": 0,\n                          "trade_status": 1,\n                          "price_change": "-22.1",\n                          "trade_ticket_num": "454ds54dsa53",\n                          "is_replicated_trade": false,\n                          "lad_id": 234,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-13T12:34:56.789Z",\n                          "stock_current_price": "189.90",\n                          "trade_buy_cost": "218309.13"\n                        }\n                      ]\n                    }\n                ',null))
 A.m("value "+o.D().k(0))
 q=o
 s=1
@@ -56210,7 +56206,7 @@ break
 case 1:return A.q(q,r)}})
 return A.r($async$Hv,r)}}
 A.Ff.prototype={
-bB(a){var s=this,r=J.N(a)
+bA(a){var s=this,r=J.N(a)
 s.a=r.h(a,"status")
 s.b=r.h(a,"message")
 if(r.h(a,"data")!=null){s.c=A.a([],t.iU)
@@ -56434,7 +56430,7 @@ return A.k(A.fP(k,A.V(["Content-Type","application/json","Authorization",m],h,h)
 case 9:j=c
 A.bo(j)
 h=j
-h=new A.Ff().bB(B.p.aJ(0,A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w),null))
+h=new A.Ff().bA(B.p.aJ(0,A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w),null))
 q=h
 s=1
 break
@@ -56577,7 +56573,7 @@ Hk(a){return this.a6x(a)},
 a6x(a){var s=0,r=A.t(t.Zy),q,p,o
 var $async$Hk=A.u(function(b,c){if(b===1)return A.p(c,r)
 while(true)switch(s){case 0:p=a.b
-o=new A.Fd().bB(B.p.aJ(0,(p==null?"$":p)==="\u20b9"?'{\n                      "status": true,\n                      "message": "Open orders fetched successfully",\n                      "success": {\n                        "description": "All open orders are fetched successfully",\n                        "suggestion": "Check orders periodically"\n                      },\n                      "data": [\n                        {\n                          "opo_buy_id": 123,\n                          "opo_buy_unit": 50,\n                          "opo_buy_stock_name": "TCS",\n                          "opo_buy_ladder_name": "Ladder 1",\n                          "user_id": 456,\n                          "opo_buy_entry": "4424.58",\n                          "opo_cash_gain_after_order": "100.00",\n                          "opo_buy_remaining_cash": "2000.00",\n                          "opo_buy_step_size": "126.42",\n                          "opo_buy_ticket_num": "TICKET789",\n                          "opo_def_buy_qty": 4,\n                          "is_replicated_opo": false,\n                          "is_deleted": 0,\n                          "lad_id": 789,\n                          "order_id": null,\n                          "status": "pending",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-14T13:45:23.123Z",\n                          "order_type": "BUY",\n                          "time": 1694706896789,\n                          "current_price": "510.00",\n                          "opo_sell_id": 321,\n                          "opo_sell_unit": 20,\n                          "opo_sell_stock_name": "TCS",\n                          "opo_sell_lad_name": "Ladder 2",\n                          "opo_sell_entry": "400.00",\n                          "opo_sell_remaining_cash": "4677.42",\n                          "opo_sell_step_size": "1",\n                          "opo_sell_ticket_num": "TICKET123",\n                          "opo_def_sell_qty": 3\n                        },\n                        {\n                          "opo_buy_id": 123,\n                          "opo_buy_unit": 50,\n                          "opo_buy_stock_name": "TCS",\n                          "opo_buy_ladder_name": "Ladder 1",\n                          "user_id": 456,\n                          "opo_buy_entry": "500.00",\n                          "opo_cash_gain_after_order": "100.00",\n                          "opo_buy_remaining_cash": "2000.00",\n                          "opo_buy_step_size": "126.42",\n                          "opo_buy_ticket_num": "TICKET789",\n                          "opo_def_buy_qty": 5,\n                          "is_replicated_opo": false,\n                          "is_deleted": 0,\n                          "lad_id": 789,\n                          "order_id": null,\n                          "status": "pending",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-14T13:45:23.123Z",\n                          "order_type": "SELL",\n                          "time": 1694706896789,\n                          "current_price": "510.00",\n                         "opo_sell_id": 321,\n                          "opo_sell_unit": 20,\n                          "opo_sell_stock_name": "TCS",\n                          "opo_sell_lad_name": "Ladder 2",\n                          "opo_sell_entry": "400.00",\n                          "opo_sell_remaining_cash": "4677.42",\n                          "opo_sell_step_size": "1",\n                          "opo_sell_ticket_num": "TICKET123",\n                          "opo_def_sell_qty": 3   \n                        }\n                       \n                      ]\n                    }\n                ':'{\n                      "status": true,\n                      "message": "Open orders fetched successfully",\n                      "success": {\n                        "description": "All open orders are fetched successfully",\n                        "suggestion": "Check orders periodically"\n                      },\n                      "data": [\n                        {\n                          "opo_buy_id": 123,\n                          "opo_buy_unit": 13,\n                          "opo_buy_stock_name": "Microsoft Corp",\n                          "opo_buy_ladder_name": "Ladder 001",\n                          "user_id": 456,\n                          "opo_buy_entry": "397.47",\n                          "opo_cash_gain_after_order": "100.00",\n                          "opo_buy_remaining_cash": "2000.00",\n                          "opo_buy_step_size": "1",\n                          "opo_buy_ticket_num": "TICKET789",\n                          "opo_def_buy_qty": 5,\n                          "is_replicated_opo": false,\n                          "is_deleted": 0,\n                          "lad_id": 789,\n                          "order_id": null,\n                          "status": "pending",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-14T13:45:23.123Z",\n                          "order_type": "BUY",\n                          "time": 1694706896789,\n                          "current_price": "408.51",\n                          "opo_sell_id": 321,\n                          "opo_sell_unit": 20,\n                          "opo_sell_stock_name": "XYZ Ltd",\n                          "opo_sell_lad_name": "Ladder 2",\n                          "opo_sell_entry": "400.00",\n                          "opo_sell_remaining_cash": "1500.00",\n                          "opo_sell_step_size": "1",\n                          "opo_sell_ticket_num": "TICKET123",\n                          "opo_def_sell_qty": 3\n                        },\n                        {\n                          "opo_buy_id": 123,\n                          "opo_buy_unit": 50,\n                          "opo_buy_stock_name": "Microsoft Corp",\n                          "opo_buy_ladder_name": "Ladder 001",\n                          "user_id": 456,\n                          "opo_buy_entry": "500.00",\n                          "opo_cash_gain_after_order": "100.00",\n                          "opo_buy_remaining_cash": "2000.00",\n                          "opo_buy_step_size": "1",\n                          "opo_buy_ticket_num": "TICKET789",\n                          "opo_def_buy_qty": 5,\n                          "is_replicated_opo": false,\n                          "is_deleted": 0,\n                          "lad_id": 789,\n                          "order_id": null,\n                          "status": "pending",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-14T13:45:23.123Z",\n                          "order_type": "BUY",\n                          "time": 1694706896789,\n                          "current_price": "408.51",\n                          "opo_sell_id": 321,\n                          "opo_sell_unit": 20,\n                          "opo_sell_stock_name": "Microsoft Corp",\n                          "opo_sell_lad_name": "Ladder 2",\n                          "opo_sell_entry": "400.00",\n                          "opo_sell_remaining_cash": "1500.00",\n                          "opo_sell_step_size": "1",\n                          "opo_sell_ticket_num": "TICKET123",\n                          "opo_def_sell_qty": 3\n                        },\n                        {\n                          "opo_buy_id": 123,\n                          "opo_buy_unit": 50,\n                          "opo_buy_stock_name": "Amazon.com Inc",\n                          "opo_buy_ladder_name": "Ladder 1",\n                          "user_id": 456,\n                          "opo_buy_entry": "500.00",\n                          "opo_cash_gain_after_order": "100.00",\n                          "opo_buy_remaining_cash": "2000.00",\n                          "opo_buy_step_size": "1",\n                          "opo_buy_ticket_num": "TICKET789",\n                          "opo_def_buy_qty": 5,\n                          "is_replicated_opo": false,\n                          "is_deleted": 0,\n                          "lad_id": 789,\n                          "order_id": null,\n                          "status": "pending",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-14T13:45:23.123Z",\n                          "order_type": "BUY",\n                          "time": 1694706896789,\n                          "current_price": "189.90",\n                          "opo_sell_id": 321,\n                          "opo_sell_unit": 20,\n                          "opo_sell_stock_name": "Amazon.com Inc",\n                          "opo_sell_lad_name": "Ladder 2",\n                          "opo_sell_entry": "400.00",\n                          "opo_sell_remaining_cash": "1500.00",\n                          "opo_sell_step_size": "1",\n                          "opo_sell_ticket_num": "TICKET123",\n                          "opo_def_sell_qty": 3\n                        },\n                        {\n                          "opo_buy_id": 124,\n                          "opo_buy_unit": 75,\n                          "opo_buy_stock_name": "Amazon.com Inc",\n                          "opo_buy_ladder_name": "Ladder 3",\n                          "user_id": 457,\n                          "opo_buy_entry": "700.00",\n                          "opo_cash_gain_after_order": "150.00",\n                          "opo_buy_remaining_cash": "3500.00",\n                          "opo_buy_step_size": "2",\n                          "opo_buy_ticket_num": "TICKET456",\n                          "opo_def_buy_qty": 10,\n                          "is_replicated_opo": true,\n                          "is_deleted": 1,\n                          "lad_id": 790,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC456",\n                          "createdAt": "2024-09-12T10:22:33.456Z",\n                          "updatedAt": "2024-09-13T11:55:12.789Z",\n                          "order_type": "SELL",\n                          "time": 1694701234567,\n                          "current_price": "189.90",\n                          "opo_sell_id": 322,\n                          "opo_sell_unit": 35,\n                          "opo_sell_stock_name": "Amazon.com Inc",\n                          "opo_sell_lad_name": "Ladder 4",\n                          "opo_sell_entry": "650.00",\n                          "opo_sell_remaining_cash": "3000.00",\n                          "opo_sell_step_size": "2",\n                          "opo_sell_ticket_num": "TICKET789",\n                          "opo_def_sell_qty": 7\n                        },\n                        {\n                          "opo_buy_id": 124,\n                          "opo_buy_unit": 75,\n                          "opo_buy_stock_name": "Alphabet Inc",\n                          "opo_buy_ladder_name": "Ladder 3",\n                          "user_id": 457,\n                          "opo_buy_entry": "700.00",\n                          "opo_cash_gain_after_order": "150.00",\n                          "opo_buy_remaining_cash": "3500.00",\n                          "opo_buy_step_size": "2",\n                          "opo_buy_ticket_num": "TICKET456",\n                          "opo_def_buy_qty": 10,\n                          "is_replicated_opo": true,\n                          "is_deleted": 1,\n                          "lad_id": 790,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC456",\n                          "createdAt": "2024-09-12T10:22:33.456Z",\n                          "updatedAt": "2024-09-13T11:55:12.789Z",\n                          "order_type": "SELL",\n                          "time": 1694701234567,\n                          "current_price": "163.67",\n                          "opo_sell_id": 322,\n                          "opo_sell_unit": 35,\n                          "opo_sell_stock_name": "Alphabet Inc",\n                          "opo_sell_lad_name": "Ladder 4",\n                          "opo_sell_entry": "650.00",\n                          "opo_sell_remaining_cash": "3000.00",\n                          "opo_sell_step_size": "2",\n                          "opo_sell_ticket_num": "TICKET789",\n                          "opo_def_sell_qty": 7\n                        },\n                        {\n                          "opo_buy_id": 124,\n                          "opo_buy_unit": 75,\n                          "opo_buy_stock_name": "Alphabet Inc",\n                          "opo_buy_ladder_name": "Ladder 3",\n                          "user_id": 457,\n                          "opo_buy_entry": "700.00",\n                          "opo_cash_gain_after_order": "150.00",\n                          "opo_buy_remaining_cash": "3500.00",\n                          "opo_buy_step_size": "2",\n                          "opo_buy_ticket_num": "TICKET456",\n                          "opo_def_buy_qty": 10,\n                          "is_replicated_opo": true,\n                          "is_deleted": 1,\n                          "lad_id": 790,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC456",\n                          "createdAt": "2024-09-12T10:22:33.456Z",\n                          "updatedAt": "2024-09-13T11:55:12.789Z",\n                          "order_type": "SELL",\n                          "time": 1694701234567,\n                          "current_price": "163.67",\n                          "opo_sell_id": 322,\n                          "opo_sell_unit": 35,\n                          "opo_sell_stock_name": "Alphabet Inc",\n                          "opo_sell_lad_name": "Ladder 4",\n                          "opo_sell_entry": "650.00",\n                          "opo_sell_remaining_cash": "3000.00",\n                          "opo_sell_step_size": "2",\n                          "opo_sell_ticket_num": "TICKET789",\n                          "opo_def_sell_qty": 7\n                        }\n                      ]\n                    }\n                ',null))
+o=new A.Fd().bA(B.p.aJ(0,(p==null?"$":p)==="\u20b9"?'{\n                      "status": true,\n                      "message": "Open orders fetched successfully",\n                      "success": {\n                        "description": "All open orders are fetched successfully",\n                        "suggestion": "Check orders periodically"\n                      },\n                      "data": [\n                        {\n                          "opo_buy_id": 123,\n                          "opo_buy_unit": 50,\n                          "opo_buy_stock_name": "TCS",\n                          "opo_buy_ladder_name": "Ladder 1",\n                          "user_id": 456,\n                          "opo_buy_entry": "4424.58",\n                          "opo_cash_gain_after_order": "100.00",\n                          "opo_buy_remaining_cash": "2000.00",\n                          "opo_buy_step_size": "126.42",\n                          "opo_buy_ticket_num": "TICKET789",\n                          "opo_def_buy_qty": 4,\n                          "is_replicated_opo": false,\n                          "is_deleted": 0,\n                          "lad_id": 789,\n                          "order_id": null,\n                          "status": "pending",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-14T13:45:23.123Z",\n                          "order_type": "BUY",\n                          "time": 1694706896789,\n                          "current_price": "510.00",\n                          "opo_sell_id": 321,\n                          "opo_sell_unit": 20,\n                          "opo_sell_stock_name": "TCS",\n                          "opo_sell_lad_name": "Ladder 2",\n                          "opo_sell_entry": "400.00",\n                          "opo_sell_remaining_cash": "4677.42",\n                          "opo_sell_step_size": "1",\n                          "opo_sell_ticket_num": "TICKET123",\n                          "opo_def_sell_qty": 3\n                        },\n                        {\n                          "opo_buy_id": 123,\n                          "opo_buy_unit": 50,\n                          "opo_buy_stock_name": "TCS",\n                          "opo_buy_ladder_name": "Ladder 1",\n                          "user_id": 456,\n                          "opo_buy_entry": "500.00",\n                          "opo_cash_gain_after_order": "100.00",\n                          "opo_buy_remaining_cash": "2000.00",\n                          "opo_buy_step_size": "126.42",\n                          "opo_buy_ticket_num": "TICKET789",\n                          "opo_def_buy_qty": 5,\n                          "is_replicated_opo": false,\n                          "is_deleted": 0,\n                          "lad_id": 789,\n                          "order_id": null,\n                          "status": "pending",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-14T13:45:23.123Z",\n                          "order_type": "SELL",\n                          "time": 1694706896789,\n                          "current_price": "510.00",\n                         "opo_sell_id": 321,\n                          "opo_sell_unit": 20,\n                          "opo_sell_stock_name": "TCS",\n                          "opo_sell_lad_name": "Ladder 2",\n                          "opo_sell_entry": "400.00",\n                          "opo_sell_remaining_cash": "4677.42",\n                          "opo_sell_step_size": "1",\n                          "opo_sell_ticket_num": "TICKET123",\n                          "opo_def_sell_qty": 3   \n                        }\n                       \n                      ]\n                    }\n                ':'{\n                      "status": true,\n                      "message": "Open orders fetched successfully",\n                      "success": {\n                        "description": "All open orders are fetched successfully",\n                        "suggestion": "Check orders periodically"\n                      },\n                      "data": [\n                        {\n                          "opo_buy_id": 123,\n                          "opo_buy_unit": 13,\n                          "opo_buy_stock_name": "Microsoft Corp",\n                          "opo_buy_ladder_name": "Ladder 001",\n                          "user_id": 456,\n                          "opo_buy_entry": "397.47",\n                          "opo_cash_gain_after_order": "100.00",\n                          "opo_buy_remaining_cash": "2000.00",\n                          "opo_buy_step_size": "1",\n                          "opo_buy_ticket_num": "TICKET789",\n                          "opo_def_buy_qty": 5,\n                          "is_replicated_opo": false,\n                          "is_deleted": 0,\n                          "lad_id": 789,\n                          "order_id": null,\n                          "status": "pending",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-14T13:45:23.123Z",\n                          "order_type": "BUY",\n                          "time": 1694706896789,\n                          "current_price": "408.51",\n                          "opo_sell_id": 321,\n                          "opo_sell_unit": 20,\n                          "opo_sell_stock_name": "XYZ Ltd",\n                          "opo_sell_lad_name": "Ladder 2",\n                          "opo_sell_entry": "400.00",\n                          "opo_sell_remaining_cash": "1500.00",\n                          "opo_sell_step_size": "1",\n                          "opo_sell_ticket_num": "TICKET123",\n                          "opo_def_sell_qty": 3\n                        },\n                        {\n                          "opo_buy_id": 123,\n                          "opo_buy_unit": 50,\n                          "opo_buy_stock_name": "Microsoft Corp",\n                          "opo_buy_ladder_name": "Ladder 001",\n                          "user_id": 456,\n                          "opo_buy_entry": "500.00",\n                          "opo_cash_gain_after_order": "100.00",\n                          "opo_buy_remaining_cash": "2000.00",\n                          "opo_buy_step_size": "1",\n                          "opo_buy_ticket_num": "TICKET789",\n                          "opo_def_buy_qty": 5,\n                          "is_replicated_opo": false,\n                          "is_deleted": 0,\n                          "lad_id": 789,\n                          "order_id": null,\n                          "status": "pending",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-14T13:45:23.123Z",\n                          "order_type": "BUY",\n                          "time": 1694706896789,\n                          "current_price": "408.51",\n                          "opo_sell_id": 321,\n                          "opo_sell_unit": 20,\n                          "opo_sell_stock_name": "Microsoft Corp",\n                          "opo_sell_lad_name": "Ladder 2",\n                          "opo_sell_entry": "400.00",\n                          "opo_sell_remaining_cash": "1500.00",\n                          "opo_sell_step_size": "1",\n                          "opo_sell_ticket_num": "TICKET123",\n                          "opo_def_sell_qty": 3\n                        },\n                        {\n                          "opo_buy_id": 123,\n                          "opo_buy_unit": 50,\n                          "opo_buy_stock_name": "Amazon.com Inc",\n                          "opo_buy_ladder_name": "Ladder 1",\n                          "user_id": 456,\n                          "opo_buy_entry": "500.00",\n                          "opo_cash_gain_after_order": "100.00",\n                          "opo_buy_remaining_cash": "2000.00",\n                          "opo_buy_step_size": "1",\n                          "opo_buy_ticket_num": "TICKET789",\n                          "opo_def_buy_qty": 5,\n                          "is_replicated_opo": false,\n                          "is_deleted": 0,\n                          "lad_id": 789,\n                          "order_id": null,\n                          "status": "pending",\n                          "security_code": "SEC123",\n                          "createdAt": "2024-09-13T12:34:56.789Z",\n                          "updatedAt": "2024-09-14T13:45:23.123Z",\n                          "order_type": "BUY",\n                          "time": 1694706896789,\n                          "current_price": "189.90",\n                          "opo_sell_id": 321,\n                          "opo_sell_unit": 20,\n                          "opo_sell_stock_name": "Amazon.com Inc",\n                          "opo_sell_lad_name": "Ladder 2",\n                          "opo_sell_entry": "400.00",\n                          "opo_sell_remaining_cash": "1500.00",\n                          "opo_sell_step_size": "1",\n                          "opo_sell_ticket_num": "TICKET123",\n                          "opo_def_sell_qty": 3\n                        },\n                        {\n                          "opo_buy_id": 124,\n                          "opo_buy_unit": 75,\n                          "opo_buy_stock_name": "Amazon.com Inc",\n                          "opo_buy_ladder_name": "Ladder 3",\n                          "user_id": 457,\n                          "opo_buy_entry": "700.00",\n                          "opo_cash_gain_after_order": "150.00",\n                          "opo_buy_remaining_cash": "3500.00",\n                          "opo_buy_step_size": "2",\n                          "opo_buy_ticket_num": "TICKET456",\n                          "opo_def_buy_qty": 10,\n                          "is_replicated_opo": true,\n                          "is_deleted": 1,\n                          "lad_id": 790,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC456",\n                          "createdAt": "2024-09-12T10:22:33.456Z",\n                          "updatedAt": "2024-09-13T11:55:12.789Z",\n                          "order_type": "SELL",\n                          "time": 1694701234567,\n                          "current_price": "189.90",\n                          "opo_sell_id": 322,\n                          "opo_sell_unit": 35,\n                          "opo_sell_stock_name": "Amazon.com Inc",\n                          "opo_sell_lad_name": "Ladder 4",\n                          "opo_sell_entry": "650.00",\n                          "opo_sell_remaining_cash": "3000.00",\n                          "opo_sell_step_size": "2",\n                          "opo_sell_ticket_num": "TICKET789",\n                          "opo_def_sell_qty": 7\n                        },\n                        {\n                          "opo_buy_id": 124,\n                          "opo_buy_unit": 75,\n                          "opo_buy_stock_name": "Alphabet Inc",\n                          "opo_buy_ladder_name": "Ladder 3",\n                          "user_id": 457,\n                          "opo_buy_entry": "700.00",\n                          "opo_cash_gain_after_order": "150.00",\n                          "opo_buy_remaining_cash": "3500.00",\n                          "opo_buy_step_size": "2",\n                          "opo_buy_ticket_num": "TICKET456",\n                          "opo_def_buy_qty": 10,\n                          "is_replicated_opo": true,\n                          "is_deleted": 1,\n                          "lad_id": 790,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC456",\n                          "createdAt": "2024-09-12T10:22:33.456Z",\n                          "updatedAt": "2024-09-13T11:55:12.789Z",\n                          "order_type": "SELL",\n                          "time": 1694701234567,\n                          "current_price": "163.67",\n                          "opo_sell_id": 322,\n                          "opo_sell_unit": 35,\n                          "opo_sell_stock_name": "Alphabet Inc",\n                          "opo_sell_lad_name": "Ladder 4",\n                          "opo_sell_entry": "650.00",\n                          "opo_sell_remaining_cash": "3000.00",\n                          "opo_sell_step_size": "2",\n                          "opo_sell_ticket_num": "TICKET789",\n                          "opo_def_sell_qty": 7\n                        },\n                        {\n                          "opo_buy_id": 124,\n                          "opo_buy_unit": 75,\n                          "opo_buy_stock_name": "Alphabet Inc",\n                          "opo_buy_ladder_name": "Ladder 3",\n                          "user_id": 457,\n                          "opo_buy_entry": "700.00",\n                          "opo_cash_gain_after_order": "150.00",\n                          "opo_buy_remaining_cash": "3500.00",\n                          "opo_buy_step_size": "2",\n                          "opo_buy_ticket_num": "TICKET456",\n                          "opo_def_buy_qty": 10,\n                          "is_replicated_opo": true,\n                          "is_deleted": 1,\n                          "lad_id": 790,\n                          "order_id": null,\n                          "status": "completed",\n                          "security_code": "SEC456",\n                          "createdAt": "2024-09-12T10:22:33.456Z",\n                          "updatedAt": "2024-09-13T11:55:12.789Z",\n                          "order_type": "SELL",\n                          "time": 1694701234567,\n                          "current_price": "163.67",\n                          "opo_sell_id": 322,\n                          "opo_sell_unit": 35,\n                          "opo_sell_stock_name": "Alphabet Inc",\n                          "opo_sell_lad_name": "Ladder 4",\n                          "opo_sell_entry": "650.00",\n                          "opo_sell_remaining_cash": "3000.00",\n                          "opo_sell_step_size": "2",\n                          "opo_sell_ticket_num": "TICKET789",\n                          "opo_def_sell_qty": 7\n                        }\n                      ]\n                    }\n                ',null))
 A.m("value "+o.D().k(0))
 q=o
 s=1
@@ -56585,7 +56581,7 @@ break
 case 1:return A.q(q,r)}})
 return A.r($async$Hk,r)}}
 A.Fd.prototype={
-bB(a){var s=this,r=J.N(a)
+bA(a){var s=this,r=J.N(a)
 s.a=r.h(a,"status")
 s.b=r.h(a,"message")
 if(r.h(a,"data")!=null){s.c=A.a([],t.In)
@@ -56693,7 +56689,7 @@ return A.k(A.fP(k,A.V(["Content-Type","application/json","Authorization",m],i,i)
 case 9:j=c
 A.bo(j)
 i=j
-i=new A.Fd().bB(B.p.aJ(0,A.aH(A.aG(i.e).c.a.h(0,"charset")).Z(0,i.w),null))
+i=new A.Fd().bA(B.p.aJ(0,A.aH(A.aG(i.e).c.a.h(0,"charset")).Z(0,i.w),null))
 q=i
 s=1
 break
@@ -56724,7 +56720,7 @@ case 7:m=a0
 s=8
 return A.k(g.al(),$async$uQ)
 case 8:l=a0
-k=B.p.bC(a)
+k=B.p.bB(a)
 A.m(k)
 j=A.b3(u.r+A.e(l)+"/order/partial-order")
 g=t.N
@@ -56850,7 +56846,7 @@ k=m?e-f:f-e
 j=q.a
 if(m){j=j.c[a].b
 p=j==null?0:j}else{j=j.c[a].b
-p=j==null?0:j}o=B.h.bA(k/d*c)
+p=j==null?0:j}o=B.h.bF(k/d*c)
 n=c-o
 s=o<1||n<1?2:4
 break
@@ -57127,7 +57123,7 @@ A.aPM.prototype={
 $0(){A.aj(this.a,!1).aZ(0,null)},
 $S:0}
 A.UP.prototype={
-bB(a){var s=this,r=J.N(a)
+bA(a){var s=this,r=J.N(a)
 if(r.h(a,"data")!=null){s.a=A.a([],t.wU)
 J.de(r.h(a,"data"),new A.alb(s))}s.b=r.h(a,"status")
 s.c=r.h(a,"message")
@@ -57590,7 +57586,7 @@ h=j
 A.m(A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w))
 A.bo(j)
 h=j
-h=new A.UP().bB(B.p.aJ(0,A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w),null))
+h=new A.UP().bA(B.p.aJ(0,A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w),null))
 q=h
 s=1
 break
@@ -57752,7 +57748,7 @@ B(a){var s,r=this,q=null
 r.f=A.a0(a,!0,t.r)
 r.a.toString
 s=t.p
-return A.ck(q,q,new A.by(B.O,q,B.M,B.D,A.a([A.B(A.a([A.a4(r.gaFL()[r.f.a],1),B.GN],s),B.i,B.k,B.f),new A.ac(B.dr,A.d("stable version",q,q,q,q,q,q,q,q),q)],s),q),new A.uy(q),!1,q,q,q)}}
+return A.ck(q,q,new A.by(B.O,q,B.M,B.D,A.a([A.B(A.a([A.a4(r.gaFL()[r.f.a],1),B.GN],s),B.i,B.k,B.f),new A.ac(B.dr,A.d("stable version",q,q,q,q,q,A.n(q,q,q,q,q,q,q,q,q,q,q,24,q,q,q,q,q,!0,q,q,q,q,q,q,q,q),q,q),q)],s),q),new A.uy(q),!1,q,q,q)}}
 A.uy.prototype={
 O(){return new A.a5P(B.n)}}
 A.a5P.prototype={
@@ -58456,7 +58452,7 @@ s=8
 return A.k(f.al(),$async$tb)
 case 8:l=a2
 k=A.b3(u.r+A.e(l)+"/account/addfunds")
-j=B.p.bC(a0)
+j=B.p.bB(a0)
 f=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],f,f)),$async$tb)
@@ -58650,7 +58646,7 @@ s=8
 return A.k(g.al(),$async$hN)
 case 8:l=a1
 k=A.b3(u.r+A.e(l)+"/settings/switch-trading-mode")
-j=B.p.bC(a.D())
+j=B.p.bB(a.D())
 g=t.N
 s=9
 return A.k(A.bt2(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$hN)
@@ -58697,7 +58693,7 @@ s=8
 return A.k(g.al(),$async$vd)
 case 8:l=a0
 k=A.b3(u.r+A.e(l)+"/toggle-country")
-j=B.p.bC(a.D())
+j=B.p.bB(a.D())
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$vd)
@@ -58739,7 +58735,7 @@ s=8
 return A.k(h.al(),$async$rs)
 case 8:l=c
 k=A.b3(u.r+A.e(l)+"/contact-support")
-j=B.p.bC(a)
+j=B.p.bB(a)
 A.m("below is contact support api data")
 A.m(k)
 A.m(j)
@@ -58993,7 +58989,7 @@ for(s=this.dx,r=s.length,q=this.db,p=q.length,o=0,n=0;n<r;++n)for(m=0;m<p;++m){l
 k=l.a
 j=q[m]
 if(k==j.d)o+=l.d*j.b}return o},
-bB(a){var s,r=this,q="0.0",p="position_value_required_parameters",o="currentPrices",n=J.N(a)
+bA(a){var s,r=this,q="0.0",p="position_value_required_parameters",o="currentPrices",n=J.N(a)
 r.a=n.h(a,"account_id")
 s=n.h(a,"account_realized_profit")
 s=A.ap(s==null?q:s)
@@ -59139,7 +59135,7 @@ g=B.p.aJ(0,A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w),null)
 f=J.N(g)
 h.a=f.h(g,"status")
 h.b=f.h(g,"message")
-h.c=f.h(g,"data")!=null?new A.agE(B.Rn,B.Ro).bB(f.h(g,"data")):null
+h.c=f.h(g,"data")!=null?new A.agE(B.Rn,B.Ro).bA(f.h(g,"data")):null
 q=h
 s=1
 break
@@ -59452,7 +59448,7 @@ s=7
 return A.k(n.a.aY(),$async$Ai)
 case 7:m=c
 l=A.b3("https://api-app-backup-1.dozendiamonds.com/user//resendotp")
-k=B.p.bC(a.D())
+k=B.p.bB(a.D())
 h=t.N
 s=8
 return A.k(A.cv(l,k,A.V(["Content-Type","application/json","Authorization",m],h,h)),$async$Ai)
@@ -59661,13 +59657,13 @@ n=B.p
 s=4
 return A.k($.fS().hA(p),$async$A8)
 case 4:o=n.aJ(0,b,null)
-q=A.b8D().bB(o)
+q=A.b8D().bA(o)
 s=1
 break
 case 1:return A.q(q,r)}})
 return A.r($async$A8,r)}}
 A.vM.prototype={
-bB(a){var s,r,q,p=this,o=J.N(a)
+bA(a){var s,r,q,p=this,o=J.N(a)
 p.a=o.h(a,"status")
 p.b=o.h(a,"message")
 if(o.h(a,"success")!=null){s=new A.ayf()
@@ -59942,7 +59938,7 @@ A.m("response body is here "+A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w))
 A.bo(j)
 h=j
 i=B.p.Z(0,A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w))
-h=A.b8D().bB(i)
+h=A.b8D().bA(i)
 q=h
 s=1
 break
@@ -59975,7 +59971,7 @@ o=new A.wH()
 n=B.p
 s=4
 return A.k($.fS().hA(p),$async$xm)
-case 4:q=o.bB(n.aJ(0,b,null))
+case 4:q=o.bA(n.aJ(0,b,null))
 s=1
 break
 case 1:return A.q(q,r)}})
@@ -59996,7 +59992,7 @@ s.i(0,"stock_name",this.a)
 s.i(0,"month",this.b)
 return s}}
 A.wH.prototype={
-bB(a){var s,r,q=this,p=J.N(a)
+bA(a){var s,r,q=this,p=J.N(a)
 q.a=p.h(a,"status")
 if(p.h(a,"data")!=null){q.d=A.a([],t.Wb)
 J.de(p.h(a,"data"),new A.acW(q))}q.b=p.h(a,"message")
@@ -60226,7 +60222,7 @@ case 9:i=c
 A.bo(i)
 g=i
 h=B.p.aJ(0,A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w),null)
-g=new A.wH().bB(h)
+g=new A.wH().bA(h)
 q=g
 s=1
 break
@@ -60324,7 +60320,7 @@ o=new A.xh()
 n=B.p
 s=4
 return A.k($.fS().hA(p),$async$zO)
-case 4:q=o.bB(n.aJ(0,b,null))
+case 4:q=o.bA(n.aJ(0,b,null))
 s=1
 break
 case 1:return A.q(q,r)}})
@@ -60376,7 +60372,7 @@ s.i(0,"extra_cash",this.b)
 s.i(0,"type",this.c)
 return s}}
 A.xh.prototype={
-bB(a){var s=this,r=J.N(a)
+bA(a){var s=this,r=J.N(a)
 s.a=r.h(a,"status")
 s.b=r.h(a,"message")
 if(r.h(a,"data")!=null){s.c=A.a([],t._y)
@@ -60919,7 +60915,7 @@ case 7:m=c
 s=8
 return A.k(g.al(),$async$uU)
 case 8:l=c
-k=B.p.bC(a.D())
+k=B.p.bB(a.D())
 j=A.b3(u.C+A.e(l)+"/stock/analytics/price-vs-value-vs-units")
 A.m(k)
 g=t.N
@@ -60931,7 +60927,7 @@ A.m(A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w))
 A.bo(i)
 g=i
 h=B.p.Z(0,A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w))
-g=new A.xh().bB(h)
+g=new A.xh().bA(h)
 q=g
 s=1
 break
@@ -61034,7 +61030,7 @@ n=B.p
 s=4
 return A.k($.fS().hA(p),$async$xz)
 case 4:o=n.aJ(0,b,null)
-q=A.b4M().bB(o)
+q=A.b4M().bA(o)
 s=1
 break
 case 1:return A.q(q,r)}})
@@ -61046,7 +61042,7 @@ s.i(0,"startDate",this.b)
 s.i(0,"endDate",this.c)
 return s}}
 A.CQ.prototype={
-bB(a){var s,r,q,p=this,o=J.N(a)
+bA(a){var s,r,q,p=this,o=J.N(a)
 p.a=o.h(a,"status")
 p.b=o.h(a,"message")
 if(o.h(a,"success")!=null){s=new A.aye()
@@ -61311,7 +61307,7 @@ case 7:m=c
 s=8
 return A.k(g.al(),$async$tj)
 case 8:l=c
-k=B.p.bC(a.D())
+k=B.p.bB(a.D())
 j=A.b3(u.r+A.e(l)+"/analytics/profitVsPrice")
 g=t.N
 s=9
@@ -61322,7 +61318,7 @@ A.m(A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w)+" here is the response hello "+A
 A.bo(i)
 g=i
 h=B.p.Z(0,A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w))
-g=A.b4M().bB(h)
+g=A.b4M().bA(h)
 q=g
 s=1
 break
@@ -61428,7 +61424,7 @@ n=B.p
 s=4
 return A.k($.fS().hA(p),$async$vU)
 case 4:o=n.aJ(0,b,null)
-q=A.b7S().bB(o)
+q=A.b7S().bA(o)
 s=1
 break
 case 1:return A.q(q,r)}})
@@ -61447,7 +61443,7 @@ D(){var s=A.H(t.N,t.z)
 s.i(0,"stock_name",this.a)
 return s}}
 A.vk.prototype={
-bB(a){var s=this,r=J.N(a)
+bA(a){var s=this,r=J.N(a)
 if(r.h(a,"data")!=null){s.a=A.a([],t.mw)
 J.de(r.h(a,"data"),new A.awe(s))}s.b=r.h(a,"total_profit")
 s.c=r.h(a,"msg")
@@ -61713,7 +61709,7 @@ case 9:i=d
 A.bo(i)
 g=i
 h=B.p.aJ(0,A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w),null)
-g=A.b7S().bB(h)
+g=A.b7S().bA(h)
 q=g
 s=1
 break
@@ -61744,7 +61740,7 @@ case 7:m=a0
 s=8
 return A.k(g.al(),$async$r2)
 case 8:l=a0
-k=B.p.bC(a.D())
+k=B.p.bB(a.D())
 j=A.b3(u.C+A.e(l)+"/stock/analytic-table/settled-trade/downloadCSV?sort=closest")
 g=t.N
 s=9
@@ -61810,7 +61806,7 @@ n=B.p
 s=4
 return A.k($.fS().hA(p),$async$vV)
 case 4:o=n.aJ(0,b,null)
-q=A.b7T().bB(o)
+q=A.b7T().bA(o)
 s=1
 break
 case 1:return A.q(q,r)}})
@@ -61829,7 +61825,7 @@ D(){var s=A.H(t.N,t.z)
 s.i(0,"stock_name",this.a)
 return s}}
 A.vm.prototype={
-bB(a){var s=this,r=J.N(a)
+bA(a){var s=this,r=J.N(a)
 if(r.h(a,"data")!=null){s.a=A.a([],t.pF)
 J.de(r.h(a,"data"),new A.awi(s))}s.b=r.h(a,"total_profit")
 s.c=r.h(a,"msg")
@@ -62094,7 +62090,7 @@ case 9:i=d
 A.bo(i)
 g=i
 h=B.p.aJ(0,A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w),null)
-g=A.b7T().bB(h)
+g=A.b7T().bA(h)
 q=g
 s=1
 break
@@ -62125,7 +62121,7 @@ case 7:m=a0
 s=8
 return A.k(g.al(),$async$r4)
 case 8:l=a0
-k=B.p.bC(a.D())
+k=B.p.bB(a.D())
 j=A.b3(u.C+A.e(l)+"/stock/analytic-table/settled-trade/downloadCSV?sort=recent")
 g=t.N
 s=9
@@ -62191,7 +62187,7 @@ n=B.p
 s=4
 return A.k($.fS().hA(p),$async$xx)
 case 4:o=n.aJ(0,b,null)
-q=A.b4L().bB(o)
+q=A.b4L().bA(o)
 s=1
 break
 case 1:return A.q(q,r)}})
@@ -62212,7 +62208,7 @@ s.i(0,"stock_name",this.a)
 s.i(0,"month",this.b)
 return s}}
 A.Qn.prototype={
-bB(a){var s,r,q,p=this,o=J.N(a)
+bA(a){var s,r,q,p=this,o=J.N(a)
 p.a=o.h(a,"status")
 p.b=o.h(a,"message")
 if(o.h(a,"success")!=null){s=new A.ayx()
@@ -62528,7 +62524,7 @@ case 7:m=c
 s=8
 return A.k(h.al(),$async$th)
 case 8:l=c
-k=B.p.bC(a.D())
+k=B.p.bB(a.D())
 j=A.b3(u.C+A.e(l)+"/stock/analytic-table/allTradeList")
 h=t.N
 s=9
@@ -62536,7 +62532,7 @@ return A.k(A.cv(j,k,A.V(["Content-Type","application/json","Authorization",m],h,
 case 9:i=c
 A.bo(i)
 h=i
-h=A.b4L().bB(B.p.aJ(0,A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w),null))
+h=A.b4L().bA(B.p.aJ(0,A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w),null))
 q=h
 s=1
 break
@@ -62635,7 +62631,7 @@ n=B.p
 s=4
 return A.k($.fS().hA(p),$async$xA)
 case 4:o=n.aJ(0,b,null)
-q=A.b4N().bB(o)
+q=A.b4N().bA(o)
 s=1
 break
 case 1:return A.q(q,r)}})
@@ -62645,7 +62641,7 @@ D(){var s=A.H(t.N,t.z)
 s.i(0,"stock_name",this.a)
 return s}}
 A.rN.prototype={
-bB(a){var s=this,r=J.N(a)
+bA(a){var s=this,r=J.N(a)
 if(r.h(a,"data")!=null){s.a=A.a([],t.gP)
 J.de(r.h(a,"data"),new A.adn(s))}s.b=r.h(a,"settled_buy_profit")
 s.c=r.h(a,"unsettled_cash")
@@ -62937,7 +62933,7 @@ case 9:i=d
 A.bo(i)
 g=i
 h=B.p.aJ(0,A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w),null)
-g=A.b4N().bB(h)
+g=A.b4N().bA(h)
 q=g
 s=1
 break
@@ -62968,7 +62964,7 @@ case 7:m=a0
 s=8
 return A.k(g.al(),$async$vg)
 case 8:l=a0
-k=B.p.bC(a.D())
+k=B.p.bB(a.D())
 j=A.b3(u.C+A.e(l)+"/stock/analytic/unsettled-buy/downloadCSV?sort=closest")
 g=t.N
 s=9
@@ -63034,7 +63030,7 @@ n=B.p
 s=4
 return A.k($.fS().hA(p),$async$xB)
 case 4:o=n.aJ(0,b,null)
-q=A.b4O().bB(o)
+q=A.b4O().bA(o)
 s=1
 break
 case 1:return A.q(q,r)}})
@@ -63044,7 +63040,7 @@ D(){var s=A.H(t.N,t.z)
 s.i(0,"stock_name",this.a)
 return s}}
 A.rO.prototype={
-bB(a){var s=this,r=J.N(a)
+bA(a){var s=this,r=J.N(a)
 if(r.h(a,"data")!=null){s.a=A.a([],t.Xb)
 J.de(r.h(a,"data"),new A.adq(s))}s.b=r.h(a,"settled_buy_profit")
 s.c=r.h(a,"unsettled_cash")
@@ -63334,7 +63330,7 @@ case 9:i=d
 A.bo(i)
 g=i
 h=B.p.aJ(0,A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w),null)
-g=A.b4O().bB(h)
+g=A.b4O().bA(h)
 q=g
 s=1
 break
@@ -63365,7 +63361,7 @@ case 7:m=a0
 s=8
 return A.k(g.al(),$async$vh)
 case 8:l=a0
-k=B.p.bC(a.D())
+k=B.p.bB(a.D())
 j=A.b3(u.C+A.e(l)+"/stock/analytic-table/unsettled-buy/downloadCSV")
 g=t.N
 s=9
@@ -63443,7 +63439,7 @@ s.i(0,"message",this.b)
 return s}}
 A.ald.prototype={}
 A.UQ.prototype={
-bB(a){var s=this,r=J.N(a)
+bA(a){var s=this,r=J.N(a)
 if(r.h(a,"data")!=null){s.a=A.a([],t.cb)
 J.de(r.h(a,"data"),new A.ale(s))}s.b=r.h(a,"msg")
 s.c=r.h(a,"status")
@@ -63468,7 +63464,7 @@ A.alf.prototype={
 $1(a){return a.D()},
 $S:732}
 A.Z8.prototype={
-bB(a){var s=this,r=J.N(a)
+bA(a){var s=this,r=J.N(a)
 s.a=r.h(a,"status")
 s.b=r.h(a,"message")
 if(r.h(a,"data")!=null){s.c=A.a([],t.SL)
@@ -64092,7 +64088,7 @@ return A.k(f.al(),$async$td)
 case 8:l=a1
 k=A.b3(u.r+A.e(l)+"/selected-stock/add")
 f=t.N
-j=B.p.bC(A.V(["tickerId",a.a],f,t.S))
+j=B.p.bB(A.V(["tickerId",a.a],f,t.S))
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],f,f)),$async$td)
 case 9:i=a1
@@ -64173,7 +64169,7 @@ return A.k(f.al(),$async$tZ)
 case 8:l=a1
 k=A.b3(u.r+A.e(l)+"/selected-stock/remove")
 f=t.N
-j=B.p.bC(A.V(["tickerId",a.b,"forceDelete",a.c],f,t.X))
+j=B.p.bB(A.V(["tickerId",a.b,"forceDelete",a.c],f,t.X))
 s=9
 return A.k(A.b_m(k,j,A.V(["Content-Type","application/json","Authorization",m],f,f)),$async$tZ)
 case 9:i=a1
@@ -64228,7 +64224,7 @@ f=j
 A.m(A.aH(A.aG(f.e).c.a.h(0,"charset")).Z(0,f.w))
 A.bo(j)
 h=j
-h=new A.UQ().bB(B.p.aJ(0,A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w),null))
+h=new A.UQ().bA(B.p.aJ(0,A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w),null))
 q=h
 s=1
 break
@@ -64262,7 +64258,7 @@ i=k
 A.m(A.aH(A.aG(i.e).c.a.h(0,"charset")).Z(0,i.w))
 A.bo(k)
 i=k
-i=new A.Z8().bB(B.p.aJ(0,A.aH(A.aG(i.e).c.a.h(0,"charset")).Z(0,i.w),null))
+i=new A.Z8().bA(B.p.aJ(0,A.aH(A.aG(i.e).c.a.h(0,"charset")).Z(0,i.w),null))
 q=i
 s=1
 break
@@ -64926,7 +64922,7 @@ case 10:l=A.b3("https://api-app-backup-1.dozendiamonds.com/user/register/")
 k=a.D()
 g=t.N
 s=11
-return A.k(A.cv(l,B.p.bC(k),A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$vI)
+return A.k(A.cv(l,B.p.bB(k),A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$vI)
 case 11:j=a1
 A.bo(j)
 g=j
@@ -65141,7 +65137,7 @@ p.w=A.a0(a,!0,t.tC)
 s=A.c6(a)
 r=A.aB(A.o(A.nn(A.au(7),A.ev(u.s,o,new A.aP4(),B.fP,o,o),B.bI),150,150),o,o)
 q=t.p
-return new A.by(B.O,o,B.M,B.D,A.a([A.aB(A.j(o,new A.by(B.O,o,B.M,B.D,A.a([B.l6,A.ck(o,B.q,A.aB(A.cb(A.j(o,A.B(A.a([r,B.c1,A.y(A.a([B.ajd,A.ci(!1,o,!0,A.b0(p.r?B.eh:B.ei,B.j,o,o),o,!0,o,o,o,o,o,o,o,o,o,o,new A.aP5(p),o,o,o,o)],q),B.i,B.z,B.f),B.c1,A.HB(B.b8,B.e2,a,new A.aP6(),p.f,p.e,A.a([$.hl()],t.V),6,p.r,"*",new A.aP7(),new A.aP8(p),A.HC(B.B,B.B,A.au(5),B.j,B.j,o,o,B.j,B.j,B.j,B.j,B.fi)),B.I,A.y(A.a([A.eL(B.aiK,new A.aP9(p),A.ca(o,o,o,o,o,o,o,o,o,o,o,o,o,o,new A.aT(A.au(5),B.t),B.aD,o,o,o,o)),A.dq(!1,B.aiM,B.c,o,o,o,o,o,new A.aPa(p),o,o)],q),B.i,B.be,B.f),B.I],q),B.u,B.F,B.E),B.c,o,o,o,o,o,o,o,B.aL,o,o,1/0),o,B.H,o,o,B.J),o,o),o,!1,o,o,o)],q),o),B.c,o,o,o,o,o,o,o,o,o,o,s),o,o),new A.ac(B.dr,A.d("stable version",o,o,o,o,o,o,o,o),o)],q),o)}}
+return new A.by(B.O,o,B.M,B.D,A.a([A.aB(A.j(o,new A.by(B.O,o,B.M,B.D,A.a([B.l6,A.ck(o,B.q,A.aB(A.cb(A.j(o,A.B(A.a([r,B.c1,A.y(A.a([B.ajd,A.ci(!1,o,!0,A.b0(p.r?B.eh:B.ei,B.j,o,o),o,!0,o,o,o,o,o,o,o,o,o,o,new A.aP5(p),o,o,o,o)],q),B.i,B.z,B.f),B.c1,A.HB(B.b8,B.e2,a,new A.aP6(),p.f,p.e,A.a([$.hl()],t.V),6,p.r,"*",new A.aP7(),new A.aP8(p),A.HC(B.B,B.B,A.au(5),B.j,B.j,o,o,B.j,B.j,B.j,B.j,B.fi)),B.I,A.y(A.a([A.eL(B.aiK,new A.aP9(p),A.ca(o,o,o,o,o,o,o,o,o,o,o,o,o,o,new A.aT(A.au(5),B.t),B.aD,o,o,o,o)),A.dq(!1,B.aiM,B.c,o,o,o,o,o,new A.aPa(p),o,o)],q),B.i,B.be,B.f),B.I],q),B.u,B.F,B.E),B.c,o,o,o,o,o,o,o,B.aL,o,o,1/0),o,B.H,o,o,B.J),o,o),o,!1,o,o,o)],q),o),B.c,o,o,o,o,o,o,o,o,o,o,s),o,o),new A.ac(B.dr,A.d("stable version",o,o,o,o,o,A.n(o,o,o,o,o,o,o,o,o,o,o,24,o,o,o,o,o,!0,o,o,o,o,o,o,o,o),o,o),o)],q),o)}}
 A.aPb.prototype={
 $1(a){var s=this.a,r=s.c
 r.toString
@@ -65264,7 +65260,7 @@ return A.k(n.a.aY(),$async$vt)
 case 7:m=a1
 l=A.b3("https://api-app-backup-1.dozendiamonds.com/user/generateMpin/")
 g=t.N
-k=B.p.bC(A.V(["userId",a.c,"mPinNo",a.a,"confirmMpinNo",a.b],g,g))
+k=B.p.bB(A.V(["userId",a.c,"mPinNo",a.a,"confirmMpinNo",a.b],g,g))
 s=8
 return A.k(A.cv(l,k,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$vt)
 case 8:j=a1
@@ -65309,7 +65305,7 @@ return A.k(n.a.aY(),$async$vL)
 case 7:m=a1
 l=A.b3("https://api-app-backup-1.dozendiamonds.com/user/validateMpin/")
 g=t.N
-k=B.p.bC(A.V(["userId",a.b,"mPinNo",a.a],g,g))
+k=B.p.bB(A.V(["userId",a.b,"mPinNo",a.a],g,g))
 s=8
 return A.k(A.cv(l,k,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$vL)
 case 8:j=a1
@@ -65376,7 +65372,7 @@ s=8
 return A.k(g.al(),$async$ra)
 case 8:l=a1
 k=A.b3(u.r+A.e(l)+"/simulate-stock/price")
-j=B.p.bC(a.D())
+j=B.p.bB(a.D())
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$ra)
@@ -65413,7 +65409,7 @@ case 6:case 1:return A.q(q,r)
 case 2:return A.p(o,r)}})
 return A.r($async$ra,r)}}
 A.Qf.prototype={
-bB(a){var s=this,r=J.N(a)
+bA(a){var s=this,r=J.N(a)
 s.a=r.h(a,"status")
 s.b=r.h(a,"message")
 if(r.h(a,"data")!=null){s.c=A.a([],t.bJ)
@@ -66134,7 +66130,7 @@ case 9:j=b
 A.bo(j)
 g=j
 i=B.p.aJ(0,A.aH(A.aG(g.e).c.a.h(0,"charset")).Z(0,g.w),null)
-g=new A.Qf().bB(i)
+g=new A.Qf().bA(i)
 q=g
 s=1
 break
@@ -66209,7 +66205,7 @@ case 7:m=a0
 s=8
 return A.k(g.al(),$async$oJ)
 case 8:l=a0
-k=B.p.bC(a.D())
+k=B.p.bB(a.D())
 j=A.b3(u.r+A.e(l)+"/ladder/start-stop-trading")
 g=t.N
 s=9
@@ -66251,7 +66247,7 @@ s=8
 return A.k(g.al(),$async$oI)
 case 8:l=a0
 k=A.b3(u.r+A.e(l)+"/smart-api/websocket")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$oI)
@@ -66299,11 +66295,11 @@ k=A.b3(u.r+A.e(l)+"/ladder-implementation/update-status/all-ladders")
 h=t.N
 h=A.V(["content-type","application/json","Authorization",m],h,h)
 s=9
-return A.k(A.ws(k,B.p.bC(a.D()),h),$async$tf)
+return A.k(A.ws(k,B.p.bB(a.D()),h),$async$tf)
 case 9:j=c
 A.bo(j)
 h=j
-h=new A.AC().bB(B.p.aJ(0,A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w),null))
+h=new A.AC().bA(B.p.aJ(0,A.aH(A.aG(h.e).c.a.h(0,"charset")).Z(0,h.w),null))
 q=h
 s=1
 break
@@ -66600,7 +66596,7 @@ s=p}while(true)switch(s){case 0:p=4
 n=""
 m=A.b3("https://api-app-backup-1.dozendiamonds.com/user/generateToken/")
 h=t.N
-l=B.p.bC(A.V(["clientID","DOZEN_DIAMONDS_CLIENT_ID","secretKey",u.h],h,h))
+l=B.p.bB(A.V(["clientID","DOZEN_DIAMONDS_CLIENT_ID","secretKey",u.h],h,h))
 s=7
 return A.k(A.cv(m,l,A.V(["Content-Type","application/json"],h,h)),$async$aY)
 case 7:k=b
@@ -66765,7 +66761,7 @@ s=this.c
 if(s!=null)r.i(0,"data",s.D())
 return r}}
 A.Ea.prototype={
-bB(a){var s=this,r="ladder_creation_ticker_list",q=J.N(a)
+bA(a){var s=this,r="ladder_creation_ticker_list",q=J.N(a)
 if(q.h(a,r)!=null){s.a=A.a([],t.CN)
 J.de(q.h(a,r),new A.agK(s))}s.b=q.h(a,"account_cash_for_new_ladders")
 s.c=q.h(a,"account_unallocated_cash")
@@ -66782,13 +66778,13 @@ return q}}
 A.agK.prototype={
 $1(a){var s=null,r=this.a.a
 r.toString
-r.push(new A.kf(s,s,s,s,s,s,s,s).bB(a))},
+r.push(new A.kf(s,s,s,s,s,s,s,s).bA(a))},
 $S:2}
 A.agM.prototype={
 $1(a){return a.D()},
 $S:284}
 A.kf.prototype={
-bB(a){var s=this,r="ladder_details",q=J.N(a)
+bA(a){var s=this,r="ladder_details",q=J.N(a)
 s.a=q.h(a,"ss_id")
 s.b=q.h(a,"ss_reg_id")
 s.c=q.h(a,"ss_ticker_id")
@@ -67443,7 +67439,7 @@ if(s==null)s=0
 r=s/o.e.gcH()
 A.m("Result: "+B.h.U(r,2))
 m=t.p
-q=A.B(A.a([A.d("Buy Qty",n,n,n,n,n,A.n(n,n,n,n,n,n,n,n,n,n,n,16,n,n,n,n,n,!0,n,n,n,n,n,n,n,n),n,n),A.d("Max Range: "+B.h.bA(r),n,n,n,n,n,A.n(n,n,n,n,n,n,n,n,n,n,n,12,n,n,n,n,n,!0,n,n,n,n,n,n,n,n),n,n)],m),B.u,B.k,B.f)
+q=A.B(A.a([A.d("Buy Qty",n,n,n,n,n,A.n(n,n,n,n,n,n,n,n,n,n,n,16,n,n,n,n,n,!0,n,n,n,n,n,n,n,n),n,n),A.d("Max Range: "+B.h.bF(r),n,n,n,n,n,A.n(n,n,n,n,n,n,n,n,n,n,n,12,n,n,n,n,n,!0,n,n,n,n,n,n,n,n),n,n)],m),B.u,B.k,B.f)
 p=o.c
 p.toString
 p=A.a4(A.y(A.a([q,A.o(new A.fy().eG(p,"About Buy Quantity","Buy Quantity is quantity of units that are bought at the beginning of the trade."),27,27)],m),B.i,B.k,B.f),2)
@@ -67467,7 +67463,7 @@ awP(a){var s,r,q,p,o,n=this,m=n.e
 m=m.e[m.w].e.a.a
 s=A.ap(A.bg(m,",",""))
 if(s==null)s=0
-r=B.h.bA(s/n.e.gcH())
+r=B.h.bF(s/n.e.gcH())
 m=n.e
 m=m.e[m.w].f.a.a
 q=A.ag(A.bg(m,",",""))
@@ -67482,7 +67478,7 @@ A.aGd.prototype={
 $0(){var s,r,q=this.a
 if(!q.y.gcr()){q=q.e
 if(q.p1.length>0){s=q.e[q.w].f
-r=B.h.bA(q.gnz()/q.gcH()*(q.gOI(q)/q.gOJ(q)))
+r=B.h.bF(q.gnz()/q.gcH()*(q.gOI(q)/q.gOJ(q)))
 s.sbh(0,A.em("##,##,##,###").b4(r))
 q.Bn()
 q.p1=""
@@ -68120,7 +68116,7 @@ s=8
 return A.k(n.al(),$async$qK)
 case 8:l=a3
 k=A.b3(u.C+A.e(l)+"/get-ladder-details")
-j=B.p.bC(a1.D())
+j=B.p.bB(a1.D())
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$qK)
@@ -68191,7 +68187,7 @@ e=B.p.aJ(0,A.aH(A.aG(e.e).c.a.h(0,"charset")).Z(0,e.w),null)
 c=J.N(e)
 d.a=c.h(e,"status")
 d.b=c.h(e,"message")
-d.c=c.h(e,"data")!=null?new A.Ea(null,null,null,null,null).bB(c.h(e,"data")):null
+d.c=c.h(e,"data")!=null?new A.Ea(null,null,null,null,null).bA(c.h(e,"data")):null
 i=d
 for(h=0;h<i.c.a.length;++h){g=i.c.a
 e=g
@@ -68292,7 +68288,7 @@ B.b.d7(p,b,B.b.e4(p,a))
 o.n()},
 a5i(a,b){var s,r,q,p=this,o=A.dS(a,null)
 if(o==null)o=0
-if(o>B.h.bA(p.ga1A()/p.gcH())){p.p1="Entered Initial buy qty exceeding recommended initial buy qty, Either increase cash allocation or initial buy cash"
+if(o>B.h.bF(p.ga1A()/p.gcH())){p.p1="Entered Initial buy qty exceeding recommended initial buy qty, Either increase cash allocation or initial buy cash"
 p.n()}else{p.p1=""
 p.n()}p.a5g(b,a,B.ada)
 p.IP(!0)
@@ -68462,10 +68458,10 @@ Tc(a){var s,r,q,p=this,o="##,##,##,###"
 if(a){s=A.ap(p.f[p.w].r.a.a)
 if(s==null)s=0
 r=p.f[p.w].a
-q=B.h.bA(s*p.glL())
+q=B.h.bF(s*p.glL())
 r.sbh(0,A.em(o).b4(q))
 A.m("here is the defBuySellQty "+A.e(s)+" and "+A.e(p.glL()))}else{if(p.gfK()>0&&p.gfK()>p.gcH()){r=p.e[p.w].f
-q=B.h.bA(p.gnz()/p.gcH()*(p.gOI(p)/p.gOJ(p)))
+q=B.h.bF(p.gnz()/p.gcH()*(p.gOI(p)/p.gOJ(p)))
 r.sbh(0,A.em(o).b4(q))}s=0}A.m("virtual "+A.e(s)+" and "+A.e(p.glL())+" calculated initialBuyQty "+p.e[p.w].f.a.a)},
 Tb(){return this.Tc(!1)},
 IP(a){var s,r,q=this,p=a?40:q.glL(),o=q.gq6(),n=B.h.dc(o/p)
@@ -68486,7 +68482,7 @@ Te(){var s=this,r=Math.floor((s.gfK()-s.gcH())/(s.gq6()/s.gpq())*100)
 s.f[s.w].d.sbh(0,A.jg(r/100,2,!1))
 A.m("calculated stepSize "+s.f[s.w].d.a.a)
 s.Td()},
-Td(){var s=this,r=B.h.bA(s.gcH()/s.goK())
+Td(){var s=this,r=B.h.bF(s.gcH()/s.goK())
 s.f[s.w].f=r
 A.m(" calculated numberOfStepsBelow "+A.e(s.gcH())+" and "+A.e(s.gfK())+" and "+A.e(s.goK())+" and "+A.e(s.glL())+" and "+A.e(s.f[s.w].f))},
 aw2(a){var s=this,r=A.a9(a),q=r.j("fX<1,u8>")
@@ -68531,7 +68527,7 @@ j=(m-2)/(m-1)*l
 A.bS("Initial Buy Cash for Index "+n+": "+A.e(j))
 m=q.d[q.w].f.a.a
 m=A.ap(A.bg(m,",",""))
-i=B.h.bA(j/(m==null?0:m))
+i=B.h.bF(j/(m==null?0:m))
 A.bS("Initial Buy Quantity for Index "+n+": "+i)
 m=q.d[q.w].f.a.a
 m=A.ap(A.bg(m,",",""))
@@ -68638,12 +68634,12 @@ c2=A.h0(2,"en_IN","").b4(d)
 c5=$.b9()
 b5.push(new A.fJ(new A.c0(c2,B.aR,B.V),c5))
 c=(2*e-2)/(2*e-1)*d
-b=B.h.bA(c/h)
+b=B.h.bF(c/h)
 a=b*h
 a0=(f-h)/j
 A.bS("here is the stepsize "+A.e(a0))
 a0=Math.floor(a0*100)/100
-a1=B.h.bA(h/a0)
+a1=B.h.bF(h/a0)
 a2=B.h.dc(b/j)
 a3=a2*a1*(h/i)
 a4=d-b*h
@@ -68720,7 +68716,7 @@ A.aqV.prototype={
 DP(){var s,r,q,p,o,n,m,l,k,j,i=this,h="finalCashAllocation",g=i.e,f=i.b
 if(f==null)f=0
 if(f<g)s=B.h.dc(f/g)
-else s=B.h.bA(f/g)
+else s=B.h.bF(f/g)
 i.a=s
 r=i.b
 s=A.ap(B.h.U((r==null?0:r)/s,2))
@@ -68730,7 +68726,7 @@ r=i.c
 s=A.ap(B.h.U((i.f-r)/s,2))
 if(s==null)s=0
 i.d=s
-s=i.at=B.h.bA(r/s)
+s=i.at=B.h.bF(r/s)
 q=i.r=r/2
 p=i.a
 o=i.w=s*p*q
@@ -70161,21 +70157,21 @@ A.m(a9)
 A.m("ladInitialBuyExecuted is "+b0)
 if(!b0){A.m("ladInitialBuyQuantity is here stated "+b1)
 b4=b1}else A.m("here is the "+b4+" and "+A.e(a9))
-s=B.h.bA(b4+a9)
+s=B.h.bF(b4+a9)
 A.m("total stocks to sold "+s+" "+b1+" and "+A.e(a9)+" and "+A.e(b5))
 a8=s/b5
-r=a4.ay?B.h.dc(a8):B.h.bA(a8)
+r=a4.ay?B.h.dc(a8):B.h.bF(a8)
 A.m(r)
 q=s/r
 A.m(q)
 a8=b3-b8
 p=a8/q
 A.m(p)
-o=B.h.bA(b8/p)
+o=B.h.bF(b8/p)
 A.m(o)
 n=b8/2
 m=a9*b8+n*(b6*a4.f)
-l=B.h.bA(a9)
+l=B.h.bF(a9)
 A.m("here is your ca "+b2)
 for(k=s,j=o,i=q,h=p,g=r,f=m;f<=b2;m=f,f=a0,o=j,j=a,p=h,h=b,q=i,i=c,r=g,g=d,a9=l,l=e){A.bS("in the loop for x "+l)
 A.bS("in the loop for  c_used "+A.e(f))
@@ -70186,15 +70182,15 @@ A.bS("in the loop for calculatedNumberOfStepsBelow "+j)
 A.bS("in the loop for totalStocksToBeSold "+k)
 e=l+1
 A.bS("here is the x_new "+e)
-k=B.l.bA(b4+e)
+k=B.l.bF(b4+e)
 A.bS("new_total_stocks_to_be_sold: "+k)
-d=B.h.bA(k/i)
+d=B.h.bF(k/i)
 A.bS("d_new: "+d)
 c=k/d
 A.bS("na_new: "+A.e(c))
 b=a8/c
 A.bS("step_size_new: "+A.e(b))
-a=B.h.bA(b8/b)
+a=B.h.bF(b8/b)
 A.bS("nb_new: "+a)
 a0=e*b8+n*(a*d-b6*a4.f)
 A.bS("c_used_new: "+A.e(a0))}a1=r*p/2
@@ -70202,9 +70198,9 @@ a2=o*b8/2*r
 a3=b2-(b8*a9+(a2-b7))
 a8=t.N
 n=t.z
-if(a4.ch)return A.V(["cash_used",m,a5,q,"order_size",r,"final_stocks_to_be_bought",B.h.bA(a9),a6,a3,a7,a1,"new_cash_needed",a2,"new_step_size",p],a8,n)
+if(a4.ch)return A.V(["cash_used",m,a5,q,"order_size",r,"final_stocks_to_be_bought",B.h.bF(a9),a6,a3,a7,a1,"new_cash_needed",a2,"new_step_size",p],a8,n)
 else{A.m("not executed "+A.e(a9)+" and "+b4)
-return A.V(["cash_used",m,a5,q,"order_size",r,"initial_buy_quantity",B.h.bA(a9)+b4,a6,a3,a7,a1,"new_cash_needed",a2,"new_step_size",p],a8,n)}},
+return A.V(["cash_used",m,a5,q,"order_size",r,"initial_buy_quantity",B.h.bF(a9)+b4,a6,a3,a7,a1,"new_cash_needed",a2,"new_step_size",p],a8,n)}},
 Dq(){var s=0,r=A.t(t.H),q=1,p,o=this,n,m,l,k,j,i,h,g,f,e
 var $async$Dq=A.u(function(a,b){if(a===1){p=b
 s=q}while(true)switch(s){case 0:q=3
@@ -70453,7 +70449,7 @@ o=n.a.c?"Continue":"LOGIN"
 o=A.a([new A.cp(1,B.a1,new A.VY(0.3,o,new A.aN6(n),m),m)],r)
 if(!n.a.c)B.b.M(o,A.a([B.nZ,new A.cp(1,B.a1,new A.Zq(0.3,"SIGNUP",m),m)],r))
 q.push(A.j(m,A.B(A.a([p,A.j(m,A.B(A.a([A.y(o,B.i,B.F,B.f)],r),B.i,B.be,B.f),B.c,m,m,m,m,m,m,B.N6,m,m,m,m),A.o(m,50,m),B.aiV,B.I],r),B.i,B.k,B.f),B.c,m,m,m,m,m,m,m,B.Ns,m,m,m))
-return new A.hD(new A.by(B.O,m,B.M,B.D,A.a([A.aB(A.j(m,new A.by(B.O,m,B.M,B.D,A.a([B.l6,A.ck(s,B.q,A.B(A.a([A.a4(A.aB(A.cb(A.B(q,B.i,B.F,B.E),m,B.H,m,m,B.J),m,m),1)],r),B.i,B.k,B.f),m,!1,m,m,m)],r),m),B.c,m,m,m,m,m,m,m,m,m,m,l),m,m),new A.ac(B.dr,A.d("stable version",m,m,m,m,m,m,m,m),m)],r),m),new A.aN7(n),m)}}
+return new A.hD(new A.by(B.O,m,B.M,B.D,A.a([A.aB(A.j(m,new A.by(B.O,m,B.M,B.D,A.a([B.l6,A.ck(s,B.q,A.B(A.a([A.a4(A.aB(A.cb(A.B(q,B.i,B.F,B.E),m,B.H,m,m,B.J),m,m),1)],r),B.i,B.k,B.f),m,!1,m,m,m)],r),m),B.c,m,m,m,m,m,m,m,m,m,m,l),m,m),new A.ac(B.dr,A.d("stable version",m,m,m,m,m,A.n(m,m,m,m,m,m,m,m,m,m,m,24,m,m,m,m,m,!0,m,m,m,m,m,m,m,m),m,m),m)],r),m),new A.aN7(n),m)}}
 A.aN8.prototype={
 $1(a){return this.a5M(a)},
 a5M(a){var s=0,r=A.t(t.P),q=this,p,o
@@ -70597,7 +70593,7 @@ s=7
 return A.k(n.a.aY(),$async$yK)
 case 7:m=a0
 l=A.b3("https://api-app-backup-1.dozendiamonds.com/user/forgetpassword")
-k=B.p.bC(a.D())
+k=B.p.bB(a.D())
 h=t.N
 s=8
 return A.k(A.cv(l,k,A.V(["Content-Type","application/json","Authorization",m],h,h)),$async$yK)
@@ -70641,7 +70637,7 @@ s=7
 return A.k(n.a.aY(),$async$zX)
 case 7:m=a0
 l=A.b3("https://api-app-backup-1.dozendiamonds.com/user//resetpassword/"+a.c)
-k=B.p.bC(a.D())
+k=B.p.bB(a.D())
 h=t.N
 s=8
 return A.k(A.ws(l,k,A.V(["Content-Type","application/json","Authorization",m],h,h)),$async$zX)
@@ -70687,7 +70683,7 @@ case 7:m=a3
 A.m("here is the accesstoken "+A.e(m))
 l=A.b3("https://api-app-backup-1.dozendiamonds.com/user/login/")
 g=t.N
-k=B.p.bC(A.V(["useremail",a1.a,"password",a1.b],g,g))
+k=B.p.bB(A.V(["useremail",a1.a,"password",a1.b],g,g))
 s=8
 return A.k(A.cv(l,k,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$vF)
 case 8:j=a3
@@ -71123,7 +71119,7 @@ s=8
 return A.k(n.al(),$async$qY)
 case 8:l=a1
 k=A.b3(u.r+A.e(l)+"/5paisaCustomerRequestToken")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$qY)
@@ -71172,7 +71168,7 @@ s=8
 return A.k(n.al(),$async$u7)
 case 8:l=a1
 k=A.b3(u.r+A.e(l)+"/5paisaCustomerAccessToken")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$u7)
@@ -71383,7 +71379,7 @@ s=8
 return A.k(n.al(),$async$u4)
 case 8:l=a0
 k=A.b3(u.r+A.e(l)+"/icici-breeze/login")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$u4)
@@ -71556,7 +71552,7 @@ s=8
 return A.k(n.al(),$async$u5)
 case 8:l=a0
 k=A.b3(u.r+A.e(l)+"/iifl/login")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$u5)
@@ -71833,7 +71829,7 @@ s=8
 return A.k(n.al(),$async$qX)
 case 8:l=a1
 k=A.b3(u.r+A.e(l)+"/kotak-neo/send-otp")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$qX)
@@ -71889,7 +71885,7 @@ s=8
 return A.k(n.al(),$async$u6)
 case 8:l=a1
 k=A.b3(u.r+A.e(l)+"/kotak-neo/login/otp")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$u6)
@@ -72293,7 +72289,7 @@ s=8
 return A.k(n.al(),$async$qZ)
 case 8:l=a0
 k=A.b3(u.r+A.e(l)+"/smcTradeCustomerToken")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$qZ)
@@ -72337,7 +72333,7 @@ s=8
 return A.k(n.al(),$async$r_)
 case 8:l=a0
 k=A.b3(u.r+A.e(l)+"/smcTradeCustomerverfiyOTP")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$r_)
@@ -72382,7 +72378,7 @@ s=8
 return A.k(n.al(),$async$u8)
 case 8:l=a0
 k=A.b3(u.r+A.e(l)+"/smcTradeCustomerAccessToken")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$u8)
@@ -72631,7 +72627,7 @@ s=8
 return A.k(n.al(),$async$u9)
 case 8:l=a0
 k=A.b3(u.r+A.e(l)+"/upstox/login")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$u9)
@@ -72825,7 +72821,7 @@ e=A.a([e.e.b,e.f.b],t.t)
 q=f.e
 p=q.e
 o=q.ch
-q=B.h.bA(q.c/q.ax)
+q=B.h.bF(q.c/q.ax)
 f=f.e
 n=f.ax
 m=f.y
@@ -72926,7 +72922,7 @@ s=7
 return A.k(o.al(),$async$qU)
 case 7:m=d
 l=A.b3(u.r+A.e(m)+"/ladder/merge")
-k=B.p.bC(a)
+k=B.p.bB(a)
 h=t.N
 s=8
 return A.k(A.cv(l,k,A.V(["Content-Type","application/json","Authorization",n],h,h)),$async$qU)
@@ -72968,7 +72964,7 @@ axt(){var s,r,q,p,o,n,m,l=this
 A.m("inside calculateOptimalNaAndDefaultQuantity3")
 A.m(l.Q)
 for(s=1/0,r=0,q=-10;q<=10;++q){p=40+q
-o=B.h.bA(l.Q/p)
+o=B.h.bF(l.Q/p)
 n=Math.floor(l.Q-o*p)
 if(n<s){r=o
 s=n}}l.at=r
@@ -73047,7 +73043,7 @@ return new A.hD(A.cF(!0,A.ck(g,g,A.cb(new A.by(B.O,g,B.M,B.D,A.a([A.aB(A.j(g,new
 ax1(a){var s,r=null,q="Enter Order Size",p=A.a4(A.aB(A.d("Order Size",r,r,r,r,r,r,r,r),r,r),1),o=this.c
 o===$&&A.b()
 s=t.p
-return A.y(A.a([p,A.a4(A.B(A.a([A.yX(B.j,5,1,B.aa,o.k1,"",!0,0,B.q,B.j,q,B.kt,!0,!0,!1,!1,B.b4,q,9,new A.ad5(this),!0,A.a([$.hl()],t.V),B.dh,r,r,new A.ad6()),A.o(r,5,r)],s),B.u,B.k,B.f),3)],s),B.i,B.k,B.f)},
+return A.y(A.a([p,A.a4(A.B(A.a([A.yX(B.j,5,1,B.aa,o.k1,"",!1,0,B.q,B.j,q,B.kt,!0,!0,!1,!1,B.b4,q,9,new A.ad5(this),!0,A.a([$.hl()],t.V),B.dh,r,r,new A.ad6()),A.o(r,5,r)],s),B.u,B.k,B.f),3)],s),B.i,B.k,B.f)},
 mq(a){var s,r=this,q=r.c
 q===$&&A.b()
 s=t.p
@@ -73465,7 +73461,7 @@ return-1}s=o.w
 r=o.z
 if(s>r){q=o.y
 p=o.Q
-o.as=B.h.bA(q*p*(s-r)/((r-p)*(2*s-p)))
+o.as=B.h.bF(q*p*(s-r)/((r-p)*(2*s-p)))
 o.n()
 o.CW=B.h.dc((o.y+o.as)/(o.w-o.Q)*o.ax)
 o.n()
@@ -73474,12 +73470,12 @@ o.n()}else if(s<r){q=o.y
 p=o.Q
 o.at=B.h.dc(q*p*(s-r)/((r-p)*(2*s-p)))
 o.n()
-o.CW=B.h.bA((o.y+o.as)/(o.w-o.Q)*o.ax)
+o.CW=B.h.bF((o.y+o.as)/(o.w-o.Q)*o.ax)
 o.n()
 o.cy=(o.y+o.at)/o.CW
 o.n()}o.ay=(o.w-o.Q)/o.cy
 o.n()
-o.dx=B.h.bA(o.Q/o.ay)
+o.dx=B.h.bF(o.Q/o.ay)
 o.n()
 o.r=o.dx*o.CW*o.Q/2
 o.n()
@@ -73505,7 +73501,7 @@ s.cy=s.cx*s.ch/s.CW
 s.n()
 s.fx=(s.z-s.Q)/s.cy
 s.n()
-s.dx=B.h.bA(s.Q/s.fx)
+s.dx=B.h.bF(s.Q/s.fx)
 s.n()
 s.r=s.Q/2*s.CW*s.dx
 s.n()
@@ -73530,7 +73526,7 @@ A.m(r+A.e(s.cx)+" and "+A.e(s.cy))
 s.ay=(s.z-s.Q)/s.cy
 s.n()
 A.m(r+A.e(s.ay)+"  "+A.e(s.z-s.Q))
-s.dx=B.h.bA(s.Q/s.ay)
+s.dx=B.h.bF(s.Q/s.ay)
 s.n()
 A.m(r+s.dx)
 s.r=s.Q/2*s.id*s.dx
@@ -73774,7 +73770,7 @@ A.m("cashNeededLadder1 = "+A.e(p.y))
 A.m("cashNeededLadder2 = "+A.e(p.z))
 A.m("cashNeededSum = "+A.e(m))
 A.m("inside if")
-p.ay=B.h.bA(n/(p.x-p.ax)*p.Q)
+p.ay=B.h.bF(n/(p.x-p.ax)*p.Q)
 p.n()
 A.m("newOrderSize = "+p.ay)
 p.CW=n/p.ay
@@ -73783,7 +73779,7 @@ A.m("newNumberofStepsAbove = "+A.e(p.CW))
 p.ch=(p.x-p.ax)/p.CW
 p.n()
 A.m("newStepSize = "+A.e(p.ch))
-p.cx=B.h.bA(p.ax/p.ch)
+p.cx=B.h.bF(p.ax/p.ch)
 p.n()
 A.m("newNumberofStepsBelow = "+p.cx)
 p.cy=p.ax/2*p.cx*p.ay
@@ -73990,7 +73986,7 @@ s=8
 return A.k(n.al(),$async$v0)
 case 8:l=a1
 k=A.b3(u.r+A.e(l)+"/trade/replicate")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$v0)
@@ -74041,7 +74037,7 @@ s=8
 return A.k(n.al(),$async$uY)
 case 8:l=a1
 k=A.b3(u.r+A.e(l)+"/trade/reduce")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$uY)
@@ -74562,7 +74558,7 @@ s=8
 return A.k(n.al(),$async$kl)
 case 8:l=a1
 k=A.b3(u.r+A.e(l)+"/create-order")
-j=B.p.bC(a)
+j=B.p.bB(a)
 g=t.N
 s=9
 return A.k(A.cv(k,j,A.V(["Content-Type","application/json","Authorization",m],g,g)),$async$kl)
@@ -75057,7 +75053,7 @@ default:m=null}l=b.$2(i,m)
 o+=k.V7(l)
 p=Math.max(p,A.fN(k.ajH(l)))
 i=n.ag$}return new A.aMp(j<1/0?j:o,p)},
-bD(){var s,r,q,p,o,n,m,l=this,k=t.k.a(A.I.prototype.ga5.call(l)),j=l.TW(k,A.p9()),i=j.a,h=j.b
+bC(){var s,r,q,p,o,n,m,l=this,k=t.k.a(A.I.prototype.ga5.call(l)),j=l.TW(k,A.p9()),i=j.a,h=j.b
 switch(l.q.a){case 0:l.k3=k.b9(new A.R(i,h))
 break
 case 1:l.k3=k.b9(new A.R(h,i))
@@ -75260,7 +75256,7 @@ q=s.bJ=A.aoz(r,s.ai,r)
 q.p3=new A.asZ(s)
 q.p4=new A.at_(s)
 q.RG=new A.at0(s)},
-bD(){var s=t.k.a(A.I.prototype.ga5.call(this))
+bC(){var s=t.k.a(A.I.prototype.ga5.call(this))
 this.k3=new A.R(s.b,s.d)},
 cv(a){return new A.R(a.b,a.d)},
 iX(a){return!0},
@@ -75486,7 +75482,7 @@ return new A.R(s,s)},
 gbZ(){var s=this
 return[s.a,s.b,s.c,s.d]}}
 A.Uf.prototype={
-Ey(a,b,c){var s,r,q,p,o=$.az(),n=o.bE(),m=c.a,l=c.b
+Ey(a,b,c){var s,r,q,p,o=$.az(),n=o.bD(),m=c.a,l=c.b
 n.e3(0,m,l)
 s=this.b
 r=-s
@@ -75710,7 +75706,7 @@ b.Ey(p,f,new A.v(d,c))}}},
 Qz(a,b,c,d,e){var s=this.a61(a,b,c,d,e)
 return s},
 Qy(a,b,c,d){return this.Qz(a,b,c,d,null)},
-a61(a,b,a0,a1,a2){var s,r,q,p,o,n,m,l,k,j,i=this,h=a2==null,g=h?$.az().bE():a2,f=J.N(a0),e=f.gt(a0),d=i.ec(f.h(a0,0).a,a,a1),c=i.eW(f.h(a0,0).b,a,a1)
+a61(a,b,a0,a1,a2){var s,r,q,p,o,n,m,l,k,j,i=this,h=a2==null,g=h?$.az().bD():a2,f=J.N(a0),e=f.gt(a0),d=i.ec(f.h(a0,0).a,a,a1),c=i.eW(f.h(a0,0).b,a,a1)
 if(h)g.e3(0,d,c)
 else g.ck(0,d,c)
 for(s=B.r,r=1;r<e;r=n,s=j){h=i.ec(f.h(a0,r).a,a,a1)
@@ -75975,7 +75971,7 @@ o.ja(0,a*0.017453292519943295)
 o.aV(0,-s-r,-q-p)
 b.$0()
 o.c1(0)},
-yp(a,b,c,d){var s=$.az().bE()
+yp(a,b,c,d){var s=$.az().bD()
 s.e3(0,a.a,a.b)
 s.ck(0,b.a,b.b)
 this.a.cC(A.b0t(s,d),c)}}
@@ -76471,7 +76467,7 @@ return s==null?A.D(r).j("aU.T").a(s):s}if(b===1){s=r.b
 return s==null?A.D(r).j("aU.T").a(s):s}return r.ew(b)},
 k(a){return"Animatable("+A.e(this.a)+" \u2192 "+A.e(this.b)+")"},
 sMx(a){return this.a=a},
-sbF(a,b){return this.b=b}}
+sbE(a,b){return this.b=b}}
 A.Iu.prototype={
 ew(a){return this.c.ew(1-a)}}
 A.eS.prototype={
@@ -76785,7 +76781,7 @@ r=p+(p>0&&s>0?this.aC:0)+s
 if(isFinite(r))return r
 return 0},
 cv(a){return this.X4(a,A.p8()).a},
-bD(){var s,r=this,q=r.X4(t.k.a(A.I.prototype.ga5.call(r)),A.p9())
+bC(){var s,r=this,q=r.X4(t.k.a(A.I.prototype.ga5.call(r)),A.p9())
 r.k3=q.a
 s=r.K.e
 s.toString
@@ -77037,7 +77033,7 @@ q=p.cw$
 s=o+r+q.ah(B.az,1/0,q.gbt())<=a}else s=!1
 return s},
 cv(a){return this.X3(a,!0)},
-bD(){this.k3=this.aqG(t.k.a(A.I.prototype.ga5.call(this)))},
+bC(){this.k3=this.aqG(t.k.a(A.I.prototype.ga5.call(this)))},
 X3(a,b){var s,r,q,p,o,n,m,l,k,j,i=this,h=b?A.p8():A.p9(),g=i.q
 g.toString
 g=i.C_(g)
@@ -77083,25 +77079,25 @@ p=new A.M(r,q,r+j.K,q+Math.max(s.b,j.cw$.k3.b))}else p=B.a8
 s=j.gar8()
 r=A.a9(s).j("a1<1,M>")
 o=A.an(new A.a1(s,new A.aRe(b),r),!0,r.j("aD.E"))
-n=$.az().bE()
+n=$.az().bD()
 n.so1(B.dX)
 r=j.k3
 n.eQ(new A.M(0,0,0+r.a,0+r.b))
 n.eQ(p)
 for(m=0;s=o.length,m<s;++m)n.eQ(o[m])
 a.cC(n,j.ai)
-l=$.az().bE()
+l=$.az().bD()
 for(m=0;m<s;++m)l.eQ(o[m])
 a.cC(l,j.aC)
-k=$.az().bE()
+k=$.az().bD()
 k.eQ(p)
 a.cC(k,j.ao)},
-aii(a2,a3){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b=this,a=new A.v(0,b.K),a0=$.az(),a1=a0.bE()
+aii(a2,a3){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b=this,a=new A.v(0,b.K),a0=$.az(),a1=a0.bD()
 a1.so1(B.dX)
 s=b.k3
 a1.eQ(new A.M(0,0,0+s.a,0+s.b))
-r=a0.bE()
-q=a0.bE()
+r=a0.bD()
+q=a0.bD()
 p=b.W$
 for(a0=A.D(b).j("av.1"),s=t.oX,o=a3,n=null;p!=null;n=p,p=c){m=p.e
 m.toString
@@ -77343,7 +77339,7 @@ q=r.x
 q===$&&A.b()
 q=A.af(800,0,q)
 q.toString
-q=A.cS(0,0,Math.min(B.h.bA(q),300),0,0)
+q=A.cS(0,0,Math.min(B.h.bF(q),300),0,0)
 r.z=B.bk
 r.jm(1,B.q6,q)}else{o.b.bb(0)
 r=o.a
@@ -77352,7 +77348,7 @@ if(q!=null&&q.a!=null){q=r.x
 q===$&&A.b()
 q=A.af(0,800,q)
 q.toString
-q=A.cS(0,0,B.h.bA(q),0,0)
+q=A.cS(0,0,B.h.bF(q),0,0)
 r.z=B.kK
 r.jm(0,B.q6,q)}}q=r.r
 if(q!=null&&q.a!=null){p=A.bQ("animationStatusCallback")
@@ -77503,7 +77499,7 @@ aA(a,b){var s,r,q,p=$.az(),o=p.aN()
 o.sX(0,this.b)
 s=A.jE(B.a9R,6)
 r=A.qt(B.a9S,new A.v(7,b.b))
-q=p.bE()
+q=p.bD()
 q.ph(s)
 q.eQ(r)
 a.cC(q,o)},
@@ -77549,7 +77545,7 @@ this.a2()},
 sOz(a){if(this.a0===a)return
 this.a0=a
 this.a2()},
-bD(){var s,r,q=this
+bC(){var s,r,q=this
 if(q.C$==null)return
 s=t.k.a(A.I.prototype.ga5.call(q))
 r=q.C$
@@ -77580,7 +77576,7 @@ p=p.e
 p.toString
 s.a(p)
 s=$.az()
-m=s.bE()
+m=s.bD()
 l=e.C$.k3
 m.eo(A.lf(new A.M(0,7,0+l.a,7+(l.b-14)),B.fl))
 k=e.hI(e.v)
@@ -77591,7 +77587,7 @@ i=j+(k.a-(p+j))
 p=e.a0
 h=p?l.b-7:7
 g=p?l.b:0
-f=s.bE()
+f=s.bD()
 f.e3(0,i,g)
 f.ck(0,i-7,h)
 f.ck(0,i+7,h)
@@ -77759,7 +77755,7 @@ this.a2()},
 sazV(a){if(a===this.P)return
 this.P=a
 this.a2()},
-bD(){var s,r,q,p,o,n,m,l,k=this,j={}
+bC(){var s,r,q,p,o,n,m,l,k=this,j={}
 if(k.W$==null){j=t.k.a(A.I.prototype.ga5.call(k))
 k.k3=new A.R(A.X(0,j.a,j.b),A.X(0,j.c,j.d))
 return}s=k.ai
@@ -80265,7 +80261,7 @@ b.sbV(s.w)}}
 A.a79.prototype={
 cv(a){var s=a.a0j(1/0)
 return a.b9(this.C$.hi(s))},
-bD(){var s,r=this,q=t.k,p=q.a(A.I.prototype.ga5.call(r)).a0j(1/0)
+bC(){var s,r=this,q=t.k,p=q.a(A.I.prototype.ga5.call(r)).a0j(1/0)
 r.C$.cb(p,!0)
 q=q.a(A.I.prototype.ga5.call(r))
 s=r.C$.k3
@@ -80352,7 +80348,7 @@ if(s.c)s.mi()
 return s.f},
 sMx(a){if(!J.i(a,this.a)){this.a=a
 this.c=!0}},
-sbF(a,b){if(!J.i(b,this.b)){this.b=b
+sbE(a,b){if(!J.i(b,this.b)){this.b=b
 this.c=!0}},
 ew(a){var s,r,q,p,o=this
 if(o.c)o.mi()
@@ -80416,7 +80412,7 @@ s===$&&A.b()
 return s},
 sMx(a){if(!J.i(a,this.a)){this.a=a
 this.e=!0}},
-sbF(a,b){if(!J.i(b,this.b)){this.b=b
+sbE(a,b){if(!J.i(b,this.b)){this.b=b
 this.e=!0}},
 ew(a){var s,r,q=this
 if(q.e)q.mi()
@@ -80934,7 +80930,7 @@ q=s.a
 r=this.v
 return a.b9(new A.R(Math.max(q,r.a),Math.max(s.b,r.b)))}return B.L},
 cv(a){return this.T8(a,A.p8())},
-bD(){var s,r,q=this,p=q.T8(t.k.a(A.I.prototype.ga5.call(q)),A.p9())
+bC(){var s,r,q=this,p=q.T8(t.k.a(A.I.prototype.ga5.call(q)),A.p9())
 q.k3=p
 s=q.C$
 if(s!=null){r=s.e
@@ -81247,7 +81243,7 @@ q=s.a
 r=this.v
 return a.b9(new A.R(Math.max(q,r.a),Math.max(s.b,r.b)))}return B.L},
 cv(a){return this.T9(a,A.p8())},
-bD(){var s,r,q=this,p=q.T9(t.k.a(A.I.prototype.ga5.call(q)),A.p9())
+bC(){var s,r,q=this,p=q.T9(t.k.a(A.I.prototype.ga5.call(q)),A.p9())
 q.k3=p
 s=q.C$
 if(s!=null){r=s.e
@@ -82089,7 +82085,7 @@ r=A.S(s,r,a*4)
 r.toString}return r},
 Jt(a,b,c,d,e){if(e)a.cC(this.fr.jd(b),c)
 if(d!=null)this.fr.nD(d).aA(a,b)},
-Ju(a,b,c,d){var s,r=$.az().bE(),q=b.a,p=b.b,o=q+2.6999999999999997,n=p+8.1
+Ju(a,b,c,d){var s,r=$.az().bD(),q=b.a,p=b.b,o=q+2.6999999999999997,n=p+8.1
 if(c<0.5){s=A.ko(B.aa1,B.zS,c*2)
 s.toString
 r.e3(0,o,n)
@@ -83323,7 +83319,7 @@ s.sbr(null)
 return s},
 aS(a,b){b.v=this.e}}
 A.a7i.prototype={
-bD(){this.w7()
+bC(){this.w7()
 var s=this.k3
 s.toString
 this.v.$1(s)}}
@@ -83698,7 +83694,7 @@ be(a){return 0},
 cv(a){var s,r=this.C$,q=a.a,p=a.b,o=a.c,n=a.d
 if(r!=null){s=r.hi(B.e5)
 return new A.R(Math.max(q,Math.min(p,s.a)),Math.max(o,Math.min(n,s.b)))}else return new A.R(A.X(1/0,q,p),A.X(1/0,o,n))},
-bD(){var s=this,r=t.k.a(A.I.prototype.ga5.call(s)),q=s.C$,p=r.a,o=r.b,n=r.c,m=r.d
+bC(){var s=this,r=t.k.a(A.I.prototype.ga5.call(s)),q=s.C$,p=r.a,o=r.b,n=r.c,m=r.d
 if(q!=null){q.cb(B.e5,!0)
 q=s.C$.k3
 s.k3=new A.R(Math.max(p,Math.min(o,q.a)),Math.max(n,Math.min(m,q.b)))
@@ -84076,7 +84072,7 @@ o.cx=new A.bq(r.a(n),new A.pX(l>>>24&255,0),t.gD.j("bq<b1.T>"))
 e.Ds(o)
 return o}}
 A.FA.prototype={
-E_(a){var s=B.h.bA(this.as/1),r=this.CW
+E_(a){var s=B.h.bF(this.as/1),r=this.CW
 r===$&&A.b()
 r.e=A.cS(0,0,s,0,0)
 r.bL(0)
@@ -84536,11 +84532,11 @@ N_(a){return B.cB},
 gq9(){return!1},
 gjH(){return B.v},
 by(a,b){return B.cB},
-ez(a,b){var s=$.az().bE()
+ez(a,b){var s=$.az().bD()
 s.eQ(a)
 return s},
 jW(a){return this.ez(a,null)},
-dz(a,b){var s=$.az().bE()
+dz(a,b){var s=$.az().bD()
 s.eQ(a)
 return s},
 jd(a){return this.dz(a,null)},
@@ -84554,11 +84550,11 @@ N_(a){var s=a==null?this.a:a
 return new A.ly(this.b,s)},
 gjH(){return new A.A(0,0,0,this.a.b)},
 by(a,b){return new A.ly(B.iA,this.a.by(0,b))},
-ez(a,b){var s=$.az().bE(),r=a.a,q=a.b
+ez(a,b){var s=$.az().bD(),r=a.a,q=a.b
 s.eQ(new A.M(r,q,r+(a.c-r),q+Math.max(0,a.d-q-this.a.b)))
 return s},
 jW(a){return this.ez(a,null)},
-dz(a,b){var s=$.az().bE()
+dz(a,b){var s=$.az().bD()
 s.eo(this.b.df(a))
 return s},
 jd(a){return this.dz(a,null)},
@@ -84603,11 +84599,11 @@ if(a instanceof A.cU){s=A.lQ(this.c,a.c,b)
 s.toString
 r=A.bp(this.a,a.a,b)
 return new A.cU(a.b,s,r)}return this.Bb(a,b)},
-ez(a,b){var s=$.az().bE()
+ez(a,b){var s=$.az().bD()
 s.eo(this.c.df(a).du(-this.a.b))
 return s},
 jW(a){return this.ez(a,null)},
-dz(a,b){var s=$.az().bE()
+dz(a,b){var s=$.az().bD()
 s.eo(this.c.df(a))
 return s},
 jd(a){return this.dz(a,null)},
@@ -84625,7 +84621,7 @@ n=g.Q
 m=n*2
 l=r-m
 k=g.z
-j=$.az().bE()
+j=$.az().bD()
 if(!new A.bd(d,c).l(0,B.U))j.pg(new A.M(f,e,f+d*2,e+c*2),3.141592653589793,Math.acos(A.X(1-a6/d,0,1)))
 else j.e3(0,f-this.a.b/2,e)
 if(a6>d)j.ck(0,f+a6,e)
@@ -85082,7 +85078,7 @@ r.push(o)}else k.push(o)}}if(q!=null)j.b.push(q)
 if(r!=null)j.b.push(r)
 return new A.x5(k,j.b)},
 h2(a){a.id=this.gagw()},
-bD(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0,d1,d2,d3,d4,d5,d6,d7,d8,d9,e0,e1,e2,e3,e4,e5,e6,e7,e8=this,e9=null,f0=t.k,f1=f0.a(A.I.prototype.ga5.call(e8))
+bC(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0,d1,d2,d3,d4,d5,d6,d7,d8,d9,e0,e1,e2,e3,e4,e5,e6,e7,e8=this,e9=null,f0=t.k,f1=f0.a(A.I.prototype.ga5.call(e8))
 e8.bw=null
 s=A.H(t.aA,t.i)
 r=f1.b
@@ -86195,7 +86191,7 @@ s=s.h(0,B.ce).n2(a)
 s.toString
 return r+s},
 cv(a){return B.L},
-bD(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2=this,a3=null,a4=t.k.a(A.I.prototype.ga5.call(a2)),a5=a2.eE$,a6=a5.h(0,B.cA)!=null,a7=a5.h(0,B.cf)==null,a8=!a7,a9=a5.h(0,B.dk)!=null,b0=a2.K,b1=new A.v(b0.a,b0.b).aF(0,4)
+bC(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2=this,a3=null,a4=t.k.a(A.I.prototype.ga5.call(a2)),a5=a2.eE$,a6=a5.h(0,B.cA)!=null,a7=a5.h(0,B.cf)==null,a8=!a7,a9=a5.h(0,B.dk)!=null,b0=a2.K,b1=new A.v(b0.a,b0.b).aF(0,4)
 b0=a2.q?48:56
 s=a4.b
 r=new A.aQ(0,s,0,a4.d)
@@ -88935,7 +88931,7 @@ a3.toString
 b=new A.aU(10,10,l).a7(0,p.gm(p))
 a=new A.aU(1,6,l).a7(0,a4.gm(a4))
 a4=$.az()
-a0=a4.bE()
+a0=a4.bD()
 l=2*b
 a0.pg(A.b1D(n,l,l),0,6.283185307179586)
 g.kq(a0,B.o,a,!0)
@@ -89251,7 +89247,7 @@ q=-s/2+r
 o=-8-p
 n=o+p
 m=$.az()
-l=m.bE()
+l=m.bD()
 l.ck(0,-8,-8)
 l.ck(0,8,-8)
 l.d9(0)
@@ -90131,9 +90127,9 @@ pC(a){return new A.aa8(this,this.a,a)},
 BW(a,b){var s=this.c.T(b).y9(a),r=s.a,q=this.b.b,p=s.d-q
 return new A.M(r,p,r+(s.c-r),p+q)},
 As(a,b){var s,r=this.a
-if(r!=null){s=$.az().bE()
+if(r!=null){s=$.az().bD()
 s.eo(r.df(this.BW(a,b)))
-return s}r=$.az().bE()
+return s}r=$.az().bD()
 r.eQ(this.BW(a,b))
 return r}}
 A.aa8.prototype={
@@ -90201,7 +90197,7 @@ r.toString
 return r},
 $S:18}
 A.a90.prototype={
-bD(){var s,r,q,p,o=this
+bC(){var s,r,q,p,o=this
 o.ab7()
 s=o.W$
 r=A.a([],t.C)
@@ -90259,7 +90255,7 @@ r=s.d
 s=s.gdA(s).x
 s===$&&A.b()
 q=r>s
-p=q?B.h.bA(s):B.h.dc(s)
+p=q?B.h.bF(s):B.h.dc(s)
 o=B.l.h1(p,0,g.x.length-2)
 p=q?o+1:o-1
 n=B.h.h1(p,0,g.x.length-2)
@@ -91313,7 +91309,7 @@ n.sX(0,this.b)
 s=b.a/2
 r=A.jE(new A.v(s,s),s)
 q=0+s
-p=o.bE()
+p=o.bD()
 p.ph(r)
 p.eQ(new A.M(0,0,q,q))
 a.cC(p,n)},
@@ -91374,7 +91370,7 @@ this.a2()},
 sbV(a){if(a===this.aG)return
 this.aG=a
 this.a2()},
-bD(){var s,r,q=this,p=q.C$
+bC(){var s,r,q=this,p=q.C$
 p.toString
 s=t.k
 r=s.a(A.I.prototype.ga5.call(q))
@@ -91458,7 +91454,7 @@ n.b=new A.R(r.a,s)}else{r.a=new A.v(n.c,0)
 r=n.b
 n.b=new A.R(r.a+s.k3.a,r.b)}}else r.e=!1
 o.k3=n.b},
-bD(){var s,r=this
+bC(){var s,r=this
 r.q=-1
 if(r.W$==null){s=t.k.a(A.I.prototype.ga5.call(r))
 r.k3=new A.R(A.X(0,s.a,s.b),A.X(0,s.c,s.d))
@@ -92799,11 +92795,11 @@ J(){return"BoxShape."+this.b}}
 A.R9.prototype={
 jv(a,b,c){return null},
 H(a,b){return this.jv(a,b,!1)},
-ez(a,b){var s=$.az().bE()
+ez(a,b){var s=$.az().bD()
 s.eQ(this.gjH().T(b).y9(a))
 return s},
 jW(a){return this.ez(a,null)},
-dz(a,b){var s=$.az().bE()
+dz(a,b){var s=$.az().bD()
 s.eQ(a)
 return s},
 jd(a){return this.dz(a,null)},
@@ -92942,13 +92938,13 @@ s=s==null?null:s.gjH()
 return s==null?B.v:s},
 As(a,b){var s,r,q
 switch(this.w.a){case 1:s=A.jE(a.gb8(),a.ghk()/2)
-r=$.az().bE()
+r=$.az().bD()
 r.ph(s)
 return r
 case 0:r=this.d
-if(r!=null){q=$.az().bE()
+if(r!=null){q=$.az().bD()
 q.eo(r.T(b).df(a))
-return q}r=$.az().bE()
+return q}r=$.az().bD()
 r.eQ(a)
 return r}},
 by(a,b){var s=this,r=null,q=A.S(r,s.a,b),p=A.b58(r,s.c,b),o=A.lP(r,s.d,b),n=A.b09(r,s.e,b),m=s.f
@@ -93007,11 +93003,11 @@ if(n==null)return
 if(p.e==null){s=p.a
 s.toString
 p.e=new A.Ef(n,s)}switch(o.w.a){case 1:r=A.jE(b.gb8(),b.ghk()/2)
-q=$.az().bE()
+q=$.az().bD()
 q.ph(r)
 break
 case 0:o=o.d
-if(o!=null){q=$.az().bE()
+if(o!=null){q=$.az().bD()
 q.eo(o.T(c.d).df(b))}else q=null
 break
 default:q=null}p.e.zH(a,b,q,c)},
@@ -93068,11 +93064,11 @@ if(a instanceof A.ft){s=A.bp(this.a,a.a,b)
 r=A.af(this.b,a.b,b)
 r.toString
 return new A.ft(A.X(r,0,1),s)}return this.rp(a,b)},
-ez(a,b){var s=$.az().bE()
+ez(a,b){var s=$.az().bD()
 s.ph(this.Bh(a).du(-this.a.geY()))
 return s},
 jW(a){return this.ez(a,null)},
-dz(a,b){var s=$.az().bE()
+dz(a,b){var s=$.az().bD()
 s.ph(this.Bh(a))
 return s},
 jd(a){return this.dz(a,null)},
@@ -93954,11 +93950,11 @@ return new A.aT(r,s)}if(a instanceof A.ft){s=A.bp(q.a,a.a,b)
 return new A.i_(q.b,b,a.b,s)}return q.rp(a,b)},
 nD(a){var s=a==null?this.a:a
 return new A.aT(this.b,s)},
-ez(a,b){var s=this.b.T(b).df(a).du(-this.a.geY()),r=$.az().bE()
+ez(a,b){var s=this.b.T(b).df(a).du(-this.a.geY()),r=$.az().bD()
 r.eo(s)
 return r},
 jW(a){return this.ez(a,null)},
-dz(a,b){var s=$.az().bE()
+dz(a,b){var s=$.az().bD()
 s.eo(this.b.T(b).df(a))
 return s},
 jd(a){return this.dz(a,null)},
@@ -94038,11 +94034,11 @@ q=this.a
 q=A.af(q.b,0,q.d)
 q.toString
 r=s.du(-q)
-q=$.az().bE()
+q=$.az().bD()
 q.eo(r)
 return q},
 jW(a){return this.ez(a,null)},
-dz(a,b){var s=$.az().bE(),r=this.Bg(a,b)
+dz(a,b){var s=$.az().bD(),r=this.Bg(a,b)
 r.toString
 s.eo(r.df(this.wZ(a)))
 return s},
@@ -94179,11 +94175,11 @@ return new A.i2(b,a.b,s)}if(a instanceof A.aT){s=A.bp(r.a,a.a,b)
 return new A.i3(a.b,b,s)}return r.rp(a,b)},
 nD(a){return new A.is(a==null?this.a:a)},
 ez(a,b){var s=a.ghk()/2,r=A.lf(a,new A.bd(s,s)).du(-this.a.geY())
-s=$.az().bE()
+s=$.az().bD()
 s.eo(r)
 return s},
 jW(a){return this.ez(a,null)},
-dz(a,b){var s=a.ghk()/2,r=$.az().bE()
+dz(a,b){var s=a.ghk()/2,r=$.az().bD()
 r.eo(A.lf(a,new A.bd(s,s)))
 return r},
 jd(a){return this.dz(a,null)},
@@ -94246,11 +94242,11 @@ o.toString
 return o}else{o=A.lQ(p,A.R6(new A.bd(o*s/2,r/2)),q)
 o.toString
 return o}}return p},
-ez(a,b){var s=$.az().bE()
+ez(a,b){var s=$.az().bD()
 s.eo(this.mk(a).df(this.CP(a)).du(-this.a.geY()))
 return s},
 jW(a){return this.ez(a,null)},
-dz(a,b){var s=$.az().bE()
+dz(a,b){var s=$.az().bD()
 s.eo(this.mk(a).df(this.CP(a)))
 return s},
 jd(a){return this.dz(a,null)},
@@ -94299,11 +94295,11 @@ ez(a,b){var s,r=this.mk(a).T(b).df(a),q=this.a
 q=A.af(q.b,0,q.d)
 q.toString
 s=r.du(-q)
-q=$.az().bE()
+q=$.az().bD()
 q.eo(s)
 return q},
 jW(a){return this.ez(a,null)},
-dz(a,b){var s=$.az().bE()
+dz(a,b){var s=$.az().bD()
 s.eo(this.mk(a).T(b).df(a))
 return s},
 jd(a){return this.dz(a,null)},
@@ -94932,7 +94928,7 @@ am(a){var s=this.cV
 s===$&&A.b()
 s.f4(0)
 this.Sv(0)},
-bD(){var s,r,q,p,o=this,n=o.cV
+bC(){var s,r,q,p,o=this,n=o.cV
 n===$&&A.b()
 s=n.x
 s===$&&A.b()
@@ -95243,7 +95239,7 @@ if(s){s=r.k4
 if(s!=null)s.Y(0)}r.aba(a,b)},
 h9(a){return this.cb(a,!1)},
 zI(){this.k3=this.cv(t.k.a(A.I.prototype.ga5.call(this)))},
-bD(){},
+bC(){},
 cj(a,b){var s=this
 if(s.k3.u(0,b))if(s.cW(a,b)||s.iX(b)){a.H(0,new A.wX(b,s))
 return!0}return!1},
@@ -95357,7 +95353,7 @@ bs(a){var s=A.jY(1/0,a),r=s.b9(new A.R(A.X(1/0,s.a,s.b),A.X(1/0,s.c,s.d))).b
 if(isFinite(r))return r
 return 0},
 cv(a){return a.b9(new A.R(A.X(1/0,a.a,a.b),A.X(1/0,a.c,a.d)))},
-bD(){var s=this,r=t.k.a(A.I.prototype.ga5.call(s))
+bC(){var s=this,r=t.k.a(A.I.prototype.ga5.call(s))
 r=r.b9(new A.R(A.X(1/0,r.a,r.b),A.X(1/0,r.c,r.d)))
 s.k3=r
 s.q.agf(r,s.W$)},
@@ -95440,7 +95436,7 @@ iX(a){var s=this.v
 if(s!=null){s=s.yY(a)
 s=s!==!1}else s=!1
 return s},
-bD(){this.w7()
+bC(){this.w7()
 this.bo()},
 xP(a){return a.b9(this.aG)},
 WY(a,b,c){var s
@@ -96170,7 +96166,7 @@ else{o=s.gc3(s)
 s=s.a
 Math.ceil(s.gce(s))
 p=A.X(o+(1+n.aG),r,q)}return new A.R(p,A.X(n.Cr(q),a.c,a.d))},
-bD(){var s,r,q,p,o,n,m,l=this,k=t.k.a(A.I.prototype.ga5.call(l)),j=l.aoy(k)
+bC(){var s,r,q,p,o,n,m,l=this,k=t.k.a(A.I.prototype.ga5.call(l)),j=l.aoy(k)
 l.aAX=j
 s=l.aO
 s.m7(j)
@@ -96621,7 +96617,7 @@ f+=e
 n=Math.max(n,A.fN(c.BC(i)))}l=a1.e
 l.toString
 a1=s.a(l).ag$}}return new A.aMq(a0&&c.P===B.f?a:m,n,m)},
-bD(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a=this,a0=t.k.a(A.I.prototype.ga5.call(a)),a1=a.UN(a0,A.p9()),a2=a1.a,a3=a1.b
+bC(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a=this,a0=t.k.a(A.I.prototype.ga5.call(a)),a1=a.UN(a0,A.p9()),a2=a1.a,a3=a1.b
 if(a.ai===B.lx){s=a.W$
 for(r=t.US,q=0,p=0,o=0;s!=null;){n=a.bc
 n.toString
@@ -96822,7 +96818,7 @@ return this.t0(A.jY(1/0,a)).b},
 bs(a){return this.t0(A.jY(1/0,a)).b},
 iX(a){return!0},
 cv(a){return this.t0(a)},
-bD(){this.k3=this.t0(t.k.a(A.I.prototype.ga5.call(this)))},
+bC(){this.k3=this.t0(t.k.a(A.I.prototype.ga5.call(this)))},
 ap(a){this.dG(a)},
 am(a){this.dk(0)},
 aA(a,b){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d=this
@@ -97518,7 +97514,7 @@ r=s==null?null:s.Q
 if(r!=q.Q){q.Q=r
 q.bi(A.bbS())}},
 aoz(){var s,r,q,p=this
-try{p.bD()
+try{p.bC()
 p.bo()}catch(q){s=A.W(q)
 r=A.bz(q)
 p.Cy("performLayout",s,r)}p.z=!1
@@ -97536,7 +97532,7 @@ if(n!=null&&o!==n)l.bi(A.bbR())
 l.Q=o
 if(l.gjh())try{l.zI()}catch(m){s=A.W(m)
 r=A.bz(m)
-l.Cy("performResize",s,r)}try{l.bD()
+l.Cy("performResize",s,r)}try{l.bC()
 l.bo()}catch(m){q=A.W(m)
 p=A.bz(m)
 l.Cy("performLayout",q,p)}l.z=!1
@@ -98350,7 +98346,7 @@ q.C4(a.b,a.a)
 r=s.gc3(s)
 s=s.a
 return a.b9(new A.R(r,Math.ceil(s.gce(s))))},
-bD(){var s,r,q,p,o,n,m,l,k,j,i=this,h=null,g=t.k.a(A.I.prototype.ga5.call(i))
+bC(){var s,r,q,p,o,n,m,l,k,j,i=this,h=null,g=t.k.a(A.I.prototype.ga5.call(i))
 i.ei=i.aqq(g)
 i.nj(g)
 i.aqr()
@@ -98870,7 +98866,7 @@ return 0},
 cv(a){var s=this.C$
 if(s!=null)return s.hi(a)
 return this.xP(a)},
-bD(){var s=this,r=s.C$,q=t.k
+bC(){var s=this,r=s.C$,q=t.k
 if(r!=null){r.cb(q.a(A.I.prototype.ga5.call(s)),!0)
 r=s.C$.k3
 r.toString
@@ -98922,7 +98918,7 @@ r=this.v
 q=r.c
 if(!(q>=1/0))return A.X(s,q,r.d)
 return s},
-bD(){var s=this,r=t.k.a(A.I.prototype.ga5.call(s)),q=s.C$,p=s.v
+bC(){var s=this,r=t.k.a(A.I.prototype.ga5.call(s)),q=s.C$,p=s.v
 if(q!=null){q.cb(p.pP(r),!0)
 q=s.C$.k3
 q.toString
@@ -98946,7 +98942,7 @@ ng(a,b){var s=this.C$
 if(s!=null)return a.b9(b.$2(s,this.Wj(a)))
 return this.Wj(a).b9(B.L)},
 cv(a){return this.ng(a,A.p8())},
-bD(){this.k3=this.ng(t.k.a(A.I.prototype.ga5.call(this)),A.p9())}}
+bC(){this.k3=this.ng(t.k.a(A.I.prototype.ga5.call(this)),A.p9())}}
 A.Ib.prototype={
 sa92(a){return},
 sa91(a){return},
@@ -98970,7 +98966,7 @@ s=this.C$
 s.toString
 return b.$2(s,a)}else return new A.R(A.X(0,a.a,a.b),A.X(0,a.c,a.d))},
 cv(a){return this.ng(a,A.p8())},
-bD(){this.k3=this.ng(t.k.a(A.I.prototype.ga5.call(this)),A.p9())}}
+bC(){this.k3=this.ng(t.k.a(A.I.prototype.ga5.call(this)),A.p9())}}
 A.Ia.prototype={
 bm(a){var s=this.C$
 if(s==null)return 0
@@ -98989,7 +98985,7 @@ s=this.C$
 s.toString
 return b.$2(s,a)}else return new A.R(A.X(0,a.a,a.b),A.X(0,a.c,a.d))},
 cv(a){return this.ng(a,A.p8())},
-bD(){this.k3=this.ng(t.k.a(A.I.prototype.ga5.call(this)),A.p9())}}
+bC(){this.k3=this.ng(t.k.a(A.I.prototype.ga5.call(this)),A.p9())}}
 A.Ys.prototype={
 gmn(){return this.C$!=null&&this.v>0},
 gfp(){return this.C$!=null&&this.v>0},
@@ -99099,7 +99095,7 @@ this.aD()
 this.bo()},
 siM(a){if(a!==this.aG){this.aG=a
 this.aD()}},
-bD(){var s,r=this,q=r.k3
+bC(){var s,r=this,q=r.k3
 q=q!=null?q:null
 r.w7()
 s=r.k3
@@ -99159,7 +99155,7 @@ r=q.a0
 s.saU(0,a.a4a(p,b,new A.M(r.a,r.b,r.c,r.d),r,A.hw.prototype.gfJ.call(q),q.aG,t.eG.a(s.a)))}else{a.dM(p,b)
 s.saU(0,null)}}else q.ch.saU(0,null)}}
 A.Ye.prototype={
-gwr(){var s=$.az().bE(),r=this.k3
+gwr(){var s=$.az().bD(),r=this.k3
 s.eQ(new A.M(0,0,0+r.a,0+r.b))
 return s},
 cj(a,b){var s=this
@@ -99212,7 +99208,7 @@ if(i.C$==null){i.ch.saU(0,null)
 return}i.lc()
 s=i.a0.dg(b)
 r=$.az()
-q=r.bE()
+q=r.bD()
 q.eo(s)
 p=a.gca(a)
 if(i.cG!==0&&!0){p.co(new A.M(s.a,s.b,s.c,s.d).du(20),$.b4d())
@@ -99240,7 +99236,7 @@ r.sX(0,this.a.er)
 s.lo(r)}this.a.iF(a,b)},
 $S:15}
 A.Yu.prototype={
-gwr(){var s=$.az().bE(),r=this.k3
+gwr(){var s=$.az().bD(),r=this.k3
 s.eQ(new A.M(0,0,0+r.a,0+r.b))
 return s},
 cj(a,b){var s=this
@@ -99399,7 +99395,7 @@ cv(a){var s,r=this.C$
 if(r!=null){s=r.hi(B.e5)
 switch(this.a0.a){case 6:return a.b9(new A.aQ(0,a.b,0,a.d).xQ(s))
 case 1:case 2:case 0:case 4:case 3:case 5:return a.xQ(s)}}else return new A.R(A.X(0,a.a,a.b),A.X(0,a.c,a.d))},
-bD(){var s,r,q,p=this,o=p.C$
+bC(){var s,r,q,p=this,o=p.C$
 if(o!=null){o.cb(B.e5,!0)
 switch(p.a0.a){case 6:o=t.k
 s=o.a(A.I.prototype.ga5.call(p))
@@ -99580,7 +99576,7 @@ gjh(){return this.v},
 cv(a){if(this.v)return new A.R(A.X(0,a.a,a.b),A.X(0,a.c,a.d))
 return this.abh(a)},
 zI(){this.ab6()},
-bD(){var s,r=this
+bC(){var s,r=this
 if(r.v){s=r.C$
 if(s!=null)s.h9(t.k.a(A.I.prototype.ga5.call(r)))}else r.w7()},
 cj(a,b){return!this.v&&this.l_(a,b)},
@@ -99808,7 +99804,7 @@ r=s.a0
 if(r!=null)b.d=r
 s.aD()},
 gmn(){return!0},
-bD(){var s,r=this
+bC(){var s,r=this
 r.w7()
 s=r.k3
 s.toString
@@ -99917,7 +99913,7 @@ cv(a){var s,r=this.C$
 if(r==null)return new A.R(A.X(0,a.a,a.b),A.X(0,a.c,a.d))
 s=r.hi((this.q&1)===1?a.ga1R():a)
 return(this.q&1)===1?new A.R(s.b,s.a):s},
-bD(){var s,r,q=this
+bC(){var s,r,q=this
 q.K=null
 s=q.C$
 if(s!=null){r=t.k
@@ -100103,7 +100099,7 @@ r=a.nH(s)
 q=p.C$.hi(r)
 s=p.v
 return a.b9(new A.R(s.a+q.a+s.c,s.b+q.b+s.d))},
-bD(){var s,r,q,p,o,n,m=this,l=t.k.a(A.I.prototype.ga5.call(m))
+bC(){var s,r,q,p,o,n,m=this,l=t.k.a(A.I.prototype.ga5.call(m))
 m.nq()
 if(m.C$==null){s=m.v
 m.k3=l.b9(new A.R(s.a+s.c,s.b+s.d))
@@ -100165,7 +100161,7 @@ if(r==null)r=1
 r=s.b*r}else r=1/0
 return a.b9(new A.R(n,r))}n=p?0:1/0
 return a.b9(new A.R(n,o?0:1/0))},
-bD(){var s,r,q=this,p=t.k.a(A.I.prototype.ga5.call(q)),o=q.cV!=null||p.b===1/0,n=q.dS!=null||p.d===1/0,m=q.C$
+bC(){var s,r,q=this,p=t.k.a(A.I.prototype.ga5.call(q)),o=q.cV!=null||p.b===1/0,n=q.dS!=null||p.d===1/0,m=q.C$
 if(m!=null){m.cb(new A.aQ(0,p.b,0,p.d),!0)
 if(o){m=q.C$.k3.a
 s=q.cV
@@ -100191,7 +100187,7 @@ this.dr=b
 this.a2()},
 gjh(){return!0},
 cv(a){return new A.R(A.X(1/0,a.a,a.b),A.X(1/0,a.c,a.d))},
-bD(){var s,r,q,p,o=this,n=o.C$
+bC(){var s,r,q,p,o=this,n=o.C$
 if(n!=null){t.k.a(A.I.prototype.ga5.call(o))
 s=o.cV
 r=o.dS
@@ -100224,7 +100220,7 @@ bs(a){var s=A.jY(1/0,a),r=s.b9(this.v.jZ(s)).b
 if(isFinite(r))return r
 return 0},
 cv(a){return a.b9(this.v.jZ(a))},
-bD(){var s,r,q,p,o,n,m=this,l=t.k,k=l.a(A.I.prototype.ga5.call(m))
+bC(){var s,r,q,p,o,n,m=this,l=t.k,k=l.a(A.I.prototype.ga5.call(m))
 m.k3=k.b9(m.v.jZ(k))
 if(m.C$!=null){s=m.v.qI(l.a(A.I.prototype.ga5.call(m)))
 l=m.C$
@@ -100351,7 +100347,7 @@ a6u(a,b){var s,r
 if(b>0){s=a/b
 r=B.h.b2(s)
 if(Math.abs(s*b-r*b)<1e-10)return r
-return B.h.bA(s)}return 0},
+return B.h.bF(s)}return 0},
 QI(a,b){var s,r
 if(b>0){s=a/b-1
 r=B.h.b2(s)
@@ -100377,7 +100373,7 @@ if(!s)break;++o
 s=r.e
 s.toString
 r=q.a(s).cQ$}return o},
-bD(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5=this,a6=null,a7=t.u.a(A.I.prototype.ga5.call(a5)),a8=a5.b6
+bC(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5=this,a6=null,a7=t.u.a(A.I.prototype.ga5.call(a5)),a8=a5.b6
 a8.R8=!1
 s=a5.gaDB()
 r=a7.d
@@ -100486,7 +100482,7 @@ s.toString
 s=t.h5.a(s).w
 s.toString
 return s},
-bD(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6=this,a7=null,a8=t.u.a(A.I.prototype.ga5.call(a6)),a9=a6.b6
+bC(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6=this,a7=null,a8=t.u.a(A.I.prototype.ga5.call(a6)),a9=a6.b6
 a9.R8=!1
 s=a8.d
 r=s+a8.z
@@ -100584,7 +100580,7 @@ a6.id=A.ku(a5,a3>a4||s>0||a8.f!==0,a7,a7,a3,a4,0,a3,a7)
 if(a3===f)a9.R8=!0
 a9.pG()}}
 A.YD.prototype={
-bD(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3=this,a4=null,a5={},a6=t.u.a(A.I.prototype.ga5.call(a3)),a7=a3.b6
+bC(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3=this,a4=null,a5={},a6=t.u.a(A.I.prototype.ga5.call(a3)),a7=a3.b6
 a7.R8=!1
 s=a6.d
 r=s+a6.z
@@ -100979,7 +100975,7 @@ gazg(){switch(A.bZ(t.u.a(A.I.prototype.ga5.call(this)).a).a){case 0:var s=this.g
 return s.gcm(s)+s.gct(s)
 case 1:return this.geb().gdK()}},
 e_(a){if(!(a.e instanceof A.qK))a.e=new A.qK(B.r)},
-bD(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0=this,a1=null,a2=t.u,a3=a2.a(A.I.prototype.ga5.call(a0)),a4=a0.gMw()
+bC(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0=this,a1=null,a2=t.u,a3=a2.a(A.I.prototype.ga5.call(a0)),a4=a0.gMw()
 a0.gawd()
 s=a0.geb()
 s.toString
@@ -101072,7 +101068,7 @@ if(s.dE===a)return
 s.dE=a
 s.aO=null
 s.a2()},
-bD(){this.atw()
+bC(){this.atw()
 this.Sn()}}
 A.a7o.prototype={
 ap(a){var s
@@ -101163,7 +101159,7 @@ if(!r.gFo()){f=b.$2(j,k)
 h=Math.max(h,f.a)
 i=Math.max(i,f.b)
 g=!0}j=r.ag$}return g?new A.R(h,i):new A.R(A.X(1/0,m,a.b),A.X(1/0,l,a.d))},
-bD(){var s,r,q,p,o,n,m,l=this,k=t.k.a(A.I.prototype.ga5.call(l))
+bC(){var s,r,q,p,o,n,m,l=this,k=t.k.a(A.I.prototype.ga5.call(l))
 l.q=!1
 l.k3=l.Yo(k,A.p9())
 s=l.W$
@@ -101417,7 +101413,7 @@ switch(l.a){case 3:return B.L
 case 0:case 1:case 2:n=Math.max(n,k.hi(A.i7(null,s[m])).b)
 break
 case 4:break}}}p+=n}return a.b9(new A.R(r,p))},
-bD(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1=this,a2=t.k.a(A.I.prototype.ga5.call(a1)),a3=a1.P,a4=a1.K
+bC(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1=this,a2=t.k.a(A.I.prototype.ga5.call(a1)),a3=a1.P,a4=a1.K
 if(a3*a4===0){a1.dT=0
 a1.k3=a2.b9(B.L)
 return}s=a1.J8(a2)
@@ -101529,7 +101525,7 @@ return!0},
 a3P(a,b,c,d){var s,r,q,p,o=this,n=J.N(c)
 if(n.gcD(c)||J.jh(d)){s=$.az()
 s.aN()
-s.bE()
+s.bD()
 if(n.gcD(c))switch(0){case 0:break}if(J.jh(d))switch(0){case 0:break}}n=!o.gqa()||B.aS.l(0,B.aS)
 s=o.a
 if(n)A.b3h(a,b,o.c,o.d,o.b,s)
@@ -101577,7 +101573,7 @@ s=A.b8E(r)
 s.ap(this)
 return s},
 zI(){},
-bD(){var s,r=this.k1.a
+bC(){var s,r=this.k1.a
 this.id=r
 s=this.C$
 if(s!=null)s.h9(A.Du(r))},
@@ -101867,7 +101863,7 @@ this.d0=a
 this.a2()},
 gjh(){return!0},
 cv(a){return new A.R(A.X(1/0,a.a,a.b),A.X(1/0,a.c,a.d))},
-bD(){var s,r,q,p,o,n,m,l,k,j=this
+bC(){var s,r,q,p,o,n,m,l,k,j=this
 switch(A.bZ(j.q).a){case 1:j.P.nv(j.k3.b)
 break
 case 0:j.P.nv(j.k3.a)
@@ -102012,7 +102008,7 @@ q.toString
 s=r.a(q).cQ$}return o}}
 A.Yz.prototype={
 e_(a){if(!(a.e instanceof A.on))a.e=new A.on(null,null)},
-bD(){var s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=t.k.a(A.I.prototype.ga5.call(g))
+bC(){var s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=t.k.a(A.I.prototype.ga5.call(g))
 if(g.W$==null){switch(A.bZ(g.q).a){case 1:g.k3=new A.R(f.b,f.c)
 break
 case 0:g.k3=new A.R(f.a,f.d)
@@ -102240,7 +102236,7 @@ q=p.a(g).ag$}n+=l
 o=Math.max(o,m)
 switch(f.q.a){case 0:return a.b9(new A.R(o,n))
 case 1:return a.b9(new A.R(n,o))}},
-bD(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3=this,b4=t.k.a(A.I.prototype.ga5.call(b3))
+bC(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3=this,b4=t.k.a(A.I.prototype.ga5.call(b3))
 b3.C=!1
 s=b3.W$
 if(s==null){b3.k3=new A.R(A.X(0,b4.a,b4.b),A.X(0,b4.c,b4.d))
@@ -103635,7 +103631,7 @@ dq(a){if(a==null)return null
 return A.uw(B.eI.ee(a).buffer,0,null)}}
 A.ana.prototype={
 dq(a){if(a==null)return null
-return B.le.dq(B.p.bC(a))},
+return B.le.dq(B.p.bB(a))},
 il(a){var s
 if(a==null)return a
 s=B.le.il(a)
@@ -104461,10 +104457,10 @@ r=new A.aVG(b,new A.dl(""),g,s)
 s=b.a
 q=J.b_O(i.a,s)
 for(g=q.gaq(q),p=i.b,o=!p,n=h;g.A();n=m){m=g.gL(g)
-l=n==null?h:n.gbF(n)
+l=n==null?h:n.gbE(n)
 if(l==null)l=0
 i.KV(p,l,m.gc7(m),r)
-i.KV(o,m.gc7(m),m.gbF(m),r)}g=n==null?h:n.gbF(n)
+i.KV(o,m.gc7(m),m.gbE(m),r)}g=n==null?h:n.gbE(n)
 if(g==null)g=0
 i.KV(p,g,s.length,r)
 s=r.e=!0
@@ -106929,7 +106925,7 @@ if(!this.gYm()||J.wB(this.db.b).a.b<a)return null
 s=this.db.b
 r=J.N(s)
 q=r.gt(s)-1
-for(p=0;p<=q;){o=B.h.bA((p+q)/2)
+for(p=0;p<=q;){o=B.h.bF((p+q)/2)
 n=r.h(s,o).a.a
 if(a<=r.h(s,o).a.b&&a>=n)return r.h(s,o)
 else if(a<=n)q=o-1
@@ -110960,7 +110956,7 @@ avg(a,b){var s
 if(a==null)return
 s=this.geZ()
 a.sMx(a.a7(0,s.gm(s)))
-a.sbF(0,b)},
+a.sbE(0,b)},
 TY(){var s={}
 s.a=!1
 this.ly(new A.amI(s,this))
@@ -110980,7 +110976,7 @@ $3(a,b,c){var s
 if(b!=null){if(a==null)a=c.$1(b)
 s=a.b
 if(!J.i(b,s==null?a.a:s))this.a.a=!0
-else if(a.b==null)a.sbF(0,a.a)}else a=null
+else if(a.b==null)a.sbE(0,a.a)}else a=null
 return a},
 $S:238}
 A.wL.prototype={
@@ -111327,7 +111323,7 @@ bd(a){return 0},
 be(a){return 0},
 bs(a){return 0},
 cv(a){return B.L},
-bD(){var s=this,r=t.k,q=r.a(A.I.prototype.ga5.call(s))
+bC(){var s=this,r=t.k,q=r.a(A.I.prototype.ga5.call(s))
 if(s.EQ$||!r.a(A.I.prototype.ga5.call(s)).l(0,s.a1I$)){s.a1I$=r.a(A.I.prototype.ga5.call(s))
 s.EQ$=!1
 r=s.NX$
@@ -111524,7 +111520,7 @@ n=p.d
 m=p.b
 r=Math.max(r,o+n+Math.max(Math.abs(m.b),Math.abs(m.a)))}return A.afF(A.xG(A.awK(null,this.d),l,B.e9),B.D,new A.a3r(r,l.e,null))}}
 A.a3r.prototype={
-H6(a){var s,r=$.az().bE(),q=new A.M(0,0,0+a.a,0+a.b)
+H6(a){var s,r=$.az().bD(),q=new A.M(0,0,0+a.a,0+a.b)
 r.so1(B.dX)
 s=this.c
 r.Du(0,s.jd(q.du(this.b)),B.r)
@@ -112641,7 +112637,7 @@ l.toString
 i=q.a(l).ag$}k=p+j.q*(j.bR$-1)
 if(k>s)return a.b9(new A.R(s,n-j.P))
 else return a.b9(new A.R(j.K==null?k:s,o))},
-bD(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1=this,a2={},a3=a2.a=a1.W$
+bC(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1=this,a2={},a3=a2.a=a1.W$
 if(a3==null){s=t.k.a(A.I.prototype.ga5.call(a1))
 a1.k3=new A.R(A.X(0,s.a,s.b),A.X(0,s.c,s.d))
 return}s=t.k
@@ -112905,7 +112901,7 @@ j3(a,b,c){this.S4(a,b,c)}}
 A.C3.prototype={
 e_(a){if(!(a.e instanceof A.f9))a.e=new A.f9(null,null,B.r)},
 gjh(){return!0},
-bD(){var s,r,q,p,o,n,m,l=this,k=l.IX(),j=new A.fm(k.a(),k.$ti.j("fm<1>"))
+bC(){var s,r,q,p,o,n,m,l=this,k=l.IX(),j=new A.fm(k.a(),k.$ti.j("fm<1>"))
 k=t.k.a(A.I.prototype.ga5.call(l))
 s=A.Du(new A.R(A.X(1/0,k.a,k.b),A.X(1/0,k.c,k.d)))
 k=l.q
@@ -118160,7 +118156,7 @@ return 0},
 cv(a){var s=this.C$
 if(s==null)return new A.R(A.X(0,a.a,a.b),A.X(0,a.c,a.d))
 return a.b9(s.hi(this.V5(a)))},
-bD(){var s=this,r=t.k.a(A.I.prototype.ga5.call(s)),q=s.C$
+bC(){var s=this,r=t.k.a(A.I.prototype.ga5.call(s)),q=s.C$
 if(q==null)s.k3=new A.R(A.X(0,r.a,r.b),A.X(0,r.c,r.d))
 else{q.cb(s.V5(r),!0)
 q=s.C$.k3
@@ -118464,7 +118460,7 @@ switch(A.bZ(s.a(A.I.prototype.ga5.call(q)).a).a){case 0:q.dE=new A.A(r,0,r,0)
 break
 case 1:q.dE=new A.A(0,r,0,r)
 break}return},
-bD(){this.atv()
+bC(){this.atv()
 this.Sn()}}
 A.lo.prototype={
 cn(a){var s=A.D(this),r=t.F
@@ -119241,7 +119237,7 @@ p=A.cY(n.bY(0,null),q.a).b-n.aO.gdX()/2
 o.as=p-o.Q
 r.r6(o.nd(n.fO(new A.v(s.a,p)),s,n))},
 V2(a,b){var s=a-b,r=s<0?-1:1,q=this.b.aO
-return b+r*B.h.bA(Math.abs(s)/q.gdX())*q.gdX()},
+return b+r*B.h.bF(Math.abs(s)/q.gdX())*q.gdX()},
 an4(a){var s,r,q,p,o,n=this,m=n.b
 if(m.b==null)return
 s=a.d
@@ -120990,7 +120986,7 @@ s=q.goQ().c.a.h(0,"charset")
 s.toString
 r=A.b5T(s)
 return r==null?A.ae(A.cD('Unsupported encoding "'+s+'".',null,null)):r},
-sawK(a,b){var s,r,q=this,p=q.gNG(q).bC(b)
+sawK(a,b){var s,r,q=this,p=q.gNG(q).bB(b)
 q.agq()
 q.y=A.bcg(p)
 s=q.goQ()
@@ -121040,11 +121036,11 @@ o=A.H(p,p)
 while(!0){p=i.d=B.e.qh(";",j,i.c)
 n=i.e=i.c
 m=p!=null
-p=m?i.e=i.c=p.gbF(p):n
+p=m?i.e=i.c=p.gbE(p):n
 if(!m)break
 p=i.d=h.qh(0,j,p)
 i.e=i.c
-if(p!=null)i.e=i.c=p.gbF(p)
+if(p!=null)i.e=i.c=p.gbE(p)
 i.yx(s)
 if(i.c!==i.e)i.d=null
 p=i.d.h(0,0)
@@ -121053,7 +121049,7 @@ i.yx("=")
 n=i.d=s.qh(0,j,i.c)
 l=i.e=i.c
 m=n!=null
-if(m){n=i.e=i.c=n.gbF(n)
+if(m){n=i.e=i.c=n.gbE(n)
 l=n}else n=l
 if(m){if(n!==l)i.d=null
 n=i.d.h(0,0)
@@ -121061,7 +121057,7 @@ n.toString
 k=n}else k=A.brF(i)
 n=i.d=h.qh(0,j,i.c)
 i.e=i.c
-if(n!=null)i.e=i.c=n.gbF(n)
+if(n!=null)i.e=i.c=n.gbE(n)
 o.i(0,p,k)}i.aAM()
 return A.ap8(r,q,o)},
 $S:731}
@@ -121460,7 +121456,7 @@ $.bpY=r
 $.er=B.h.b2(o)
 $.eQ=r
 l=A.eP(Math.pow(10,r))
-s=B.l.ak(B.h.bA(o*l),l)
+s=B.l.ak(B.h.bF(o*l),l)
 $.p1=s
 A.bqr($.eQ,s)
 k=h.c.$0()
@@ -121587,7 +121583,7 @@ return q.charCodeAt(0)==0?q:q},
 ajw(a){var s,r,q,p=this
 if(a===0){p.JT(a)
 p.UQ(0)
-return}s=B.h.bA(Math.log(a)/$.b42())
+return}s=B.h.bF(Math.log(a)/$.b42())
 r=a/Math.pow(10,s)
 q=p.z
 if(q>1&&q>p.Q)for(;B.l.ak(s,q)!==0;){r*=10;--s}else{q=p.Q
@@ -121605,7 +121601,7 @@ if(s.k4===0)q.a+=B.e.ea(p,r,"0")
 else s.atx(r,p)},
 wA(a){var s
 if(B.h.gkF(a)&&!B.h.gkF(Math.abs(a)))throw A.f(A.cc("Internal error: expected positive number, got "+A.e(a),null))
-s=B.h.bA(a)
+s=B.h.bF(a)
 return s},
 as_(a){if(a==1/0||a==-1/0)return $.b_u()
 else return B.h.b2(a)},
@@ -122781,7 +122777,7 @@ a8b(a,b,c){var s=0,r=A.t(t.y),q,p
 var $async$oE=A.u(function(d,e){if(d===1)return A.p(e,r)
 while(true)switch(s){case 0:p=window.localStorage
 p.toString
-p.setItem(b,B.p.bC(c))
+p.setItem(b,B.p.bB(c))
 q=!0
 s=1
 break
@@ -123663,7 +123659,7 @@ o=q.ch
 if(o!=null)o.d9(0)},
 uN(a){var s,r,q
 $.iH().bx(B.R,"writing packet "+a.k(0),null,null)
-s=this.CW.bC(a)
+s=this.CW.bB(a)
 for(r=0;r<s.length;++r){q=this.ch
 q.toString
 q.Rc(null,s[r],a.h(0,"options"),"message")}},
@@ -123703,8 +123699,8 @@ o=Math.min(q*Math.pow(p,r),1e100)
 r=s.d
 r===$&&A.b()
 if(r>0){n=B.IA.aEF()
-m=B.h.bA(n*s.d*o)
-o=(B.h.bA(n*10)&1)===0?o-m:o+m}l=s.b
+m=B.h.bF(n*s.d*o)
+o=(B.h.bF(n*10)&1)===0?o-m:o+m}l=s.b
 o=Math.min(o,l)
 l=o<=0?l:o
 $.iH().bx(B.R,"will wait %dms before reconnect attempt",l,null)
@@ -123902,7 +123898,7 @@ A.aep.prototype={
 $2(a,b){J.fr(this.a,a,A.b07(b,this.b))},
 $S:104}
 A.aiR.prototype={
-bC(a){var s,r,q="type",p=$.b3E()
+bB(a){var s,r,q="type",p=$.b3E()
 if(500>=p.gOO(p).b)p.bx(B.R,"encoding packet "+a.k(0),null,null)
 if(2===a.h(0,q)||3===a.h(0,q))if(A.acf(a,!1)){a.i(0,q,J.i(a.h(0,q),2)?5:6)
 s=[]
@@ -124035,7 +124031,7 @@ A.LJ.prototype={
 gdO(){return this.a.a},
 gt(a){return this.c-this.b},
 gc7(a){return A.b0L(this.a,this.b)},
-gbF(a){return A.b0L(this.a,this.c)},
+gbE(a){return A.b0L(this.a,this.c)},
 gbh(a){return A.lt(B.nq.d1(this.a.c,this.b,this.c),0,null)},
 gbv(a){var s=this,r=s.a,q=s.c,p=r.vD(q)
 if(r.H7(q)===0&&p!==0){if(q-s.b===0)return p===r.b.length-1?"":A.lt(B.nq.d1(r.c,r.kU(p),r.kU(p+1)),0,null)}else q=p===r.b.length-1?r.c.length:r.kU(p+1)
@@ -124068,7 +124064,7 @@ if(g==null)g=k.a(g)
 f=g.a
 e=f.gc7(f)
 e=e.gel(e)
-d=f.gbF(f)
+d=f.gbE(f)
 if(e!==d.gel(d)){e=f.gc7(f)
 f=e.gel(e)===i&&a1.aop(B.e.a_(h,0,f.gc7(f).gf0()))}else f=!1
 if(f){c=B.b.fH(r,a2)
@@ -124083,8 +124079,8 @@ k=a!=null
 if(k){j=a.a
 g=j.gc7(j)
 g=g.gel(g)===i?j.gc7(j).gf0():0
-f=j.gbF(j)
-a1.avy(h,g,f.gel(f)===i?j.gbF(j).gf0():h.length,p)}else a1.Dk(h)
+f=j.gbE(j)
+a1.avy(h,g,f.gel(f)===i?j.gbE(j).gf0():h.length,p)}else a1.Dk(h)
 q.a+="\n"
 if(k)a1.avz(n,a,r)
 for(k=l.length,a0=0;a0<k;++a0){l[a0].toString
@@ -124109,7 +124105,7 @@ else{i=l.a
 i=i.gc7(i)
 j=i.gel(i)}if(k)h=null
 else{i=l.a
-i=i.gbF(i)
+i=i.gbE(i)
 h=i.gel(i)}if(s&&l===c){g.jp(new A.alP(g,j,a),r)
 n=!0}else if(n)g.jp(new A.alQ(g,l),r)
 else if(k)if(f.a)g.jp(new A.alR(g),f.b)
@@ -124122,7 +124118,7 @@ s.jp(new A.alJ(s,a,b,c),d)
 s.Dk(B.e.a_(a,c,a.length))},
 avz(a,b,c){var s,r,q=this,p=q.b,o=b.a,n=o.gc7(o)
 n=n.gel(n)
-s=o.gbF(o)
+s=o.gbE(o)
 if(n===s.gel(s)){q.M4()
 o=q.r
 o.a+=" "
@@ -124137,8 +124133,8 @@ o=q.r
 o.a+=" "
 q.Dh(a,c,b)
 q.jp(new A.alL(q,a,b),p)
-o.a+="\n"}else{n=o.gbF(o)
-if(n.gel(n)===s){r=o.gbF(o).gf0()===a.a.length
+o.a+="\n"}else{n=o.gbE(o)
+if(n.gel(n)===s){r=o.gbE(o).gf0()===a.a.length
 if(r&&!0){A.bc6(c,b)
 return}q.M4()
 q.r.a+=" "
@@ -124188,7 +124184,7 @@ $S:757}
 A.alB.prototype={
 $1(a){var s=a.a,r=s.gc7(s)
 r=r.gel(r)
-s=s.gbF(s)
+s=s.gbE(s)
 return r!==s.gel(s)},
 $S:145}
 A.alD.prototype={
@@ -124226,7 +124222,7 @@ B.b.M(j.d,i)}return d},
 $S:762}
 A.alE.prototype={
 $1(a){var s=a.a
-s=s.gbF(s)
+s=s.gbE(s)
 return s.gel(s)<this.a.b},
 $S:145}
 A.alV.prototype={
@@ -124257,7 +124253,7 @@ if(q.d===r){s=q.b
 s.jp(new A.alN(p,s),p.b)
 p.a=!0
 if(p.b==null)p.b=s.b}else{if(q.r===r){r=q.f.a
-s=r.gbF(r).gf0()===s.a.length}else s=!1
+s=r.gbE(r).gf0()===s.a.length}else s=!1
 r=q.b
 if(s)r.r.a+="\u2514"
 else r.jp(new A.alO(r,o),p.b)}}},
@@ -124274,7 +124270,7 @@ $0(){var s=this
 return s.a.Dk(B.e.a_(s.b,s.c,s.d))},
 $S:0}
 A.alK.prototype={
-$0(){var s,r,q=this.a,p=q.r,o=p.a,n=this.c.a,m=n.gc7(n).gf0(),l=n.gbF(n).gf0()
+$0(){var s,r,q=this.a,p=q.r,o=p.a,n=this.c.a,m=n.gc7(n).gf0(),l=n.gbE(n).gf0()
 n=this.b.a
 s=q.Jf(B.e.a_(n,0,m))
 r=q.Jf(B.e.a_(n,m,l))
@@ -124291,7 +124287,7 @@ A.alM.prototype={
 $0(){var s,r=this,q=r.a,p=q.r,o=p.a
 if(r.b)p.a+=B.e.aF("\u2500",3)
 else{s=r.d.a
-q.a_3(r.c,Math.max(s.gbF(s).gf0()-1,0),!1)}return p.a.length-o.length},
+q.a_3(r.c,Math.max(s.gbE(s).gf0()-1,0),!1)}return p.a.length-o.length},
 $S:87}
 A.alT.prototype={
 $0(){var s=this.b,r=s.r,q=this.a.a
@@ -124304,14 +124300,14 @@ A.hZ.prototype={
 k(a){var s,r,q=this.a,p=q.gc7(q)
 p=p.gel(p)
 s=q.gc7(q).gf0()
-r=q.gbF(q)
-q=""+"primary "+(""+p+":"+s+"-"+r.gel(r)+":"+q.gbF(q).gf0())
+r=q.gbE(q)
+q=""+"primary "+(""+p+":"+s+"-"+r.gel(r)+":"+q.gbE(q).gf0())
 return q.charCodeAt(0)==0?q:q}}
 A.aKO.prototype={
 $0(){var s,r,q,p,o=this.a
 if(!(t.D_.b(o)&&A.aZ5(o.gbv(o),o.gbh(o),o.gc7(o).gf0())!=null)){s=o.gc7(o)
 s=A.a__(s.gcI(s),0,0,o.gdO())
-r=o.gbF(o)
+r=o.gbE(o)
 r=r.gcI(r)
 q=o.gdO()
 p=A.brb(o.gbh(o),10)
@@ -124361,7 +124357,7 @@ else if(r.gcI(r)<q.gcI(q))throw A.f(A.cc("End "+r.k(0)+" must come after start "
 else{s=this.c
 if(s.length!==q.Nw(r))throw A.f(A.cc('Text "'+s+'" must be '+q.Nw(r)+" characters long.",null))}},
 gc7(a){return this.a},
-gbF(a){return this.b},
+gbE(a){return this.b},
 gbh(a){return this.c}}
 A.a_2.prototype={
 gzu(a){return this.a},
@@ -124382,22 +124378,22 @@ $ijp:1,
 gHW(a){return this.c}}
 A.Jk.prototype={
 gdO(){return this.gc7(this).gdO()},
-gt(a){var s,r=this,q=r.gbF(r)
+gt(a){var s,r=this,q=r.gbE(r)
 q=q.gcI(q)
 s=r.gc7(r)
 return q-s.gcI(s)},
 aw(a,b){var s=this,r=s.gc7(s).aw(0,b.gc7(b))
-return r===0?s.gbF(s).aw(0,b.gbF(b)):r},
+return r===0?s.gbE(s).aw(0,b.gbE(b)):r},
 aCE(a,b){var s=this
 if(!t.D_.b(s)&&s.gt(s)===0)return""
 return A.biM(s,b).aCD(0)},
 l(a,b){var s=this
 if(b==null)return!1
-return t.wq.b(b)&&s.gc7(s).l(0,b.gc7(b))&&s.gbF(s).l(0,b.gbF(b))},
+return t.wq.b(b)&&s.gc7(s).l(0,b.gc7(b))&&s.gbE(s).l(0,b.gbE(b))},
 gE(a){var s=this
-return A.ah(s.gc7(s),s.gbF(s),B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a)},
+return A.ah(s.gc7(s),s.gbE(s),B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a)},
 k(a){var s=this
-return"<"+A.O(s).k(0)+": from "+s.gc7(s).k(0)+" to "+s.gbF(s).k(0)+' "'+s.gbh(s)+'">'},
+return"<"+A.O(s).k(0)+": from "+s.gc7(s).k(0)+" to "+s.gbE(s).k(0)+' "'+s.gbh(s)+'">'},
 $id0:1,
 $imB:1}
 A.or.prototype={
@@ -124411,7 +124407,7 @@ return s.d},
 Hx(a){var s,r=this,q=r.d=J.bfB(a,r.b,r.c)
 r.e=r.c
 s=q!=null
-if(s)r.e=r.c=q.gbF(q)
+if(s)r.e=r.c=q.gbE(q)
 return s},
 a1B(a,b){var s
 if(this.Hx(a))return
@@ -125356,7 +125352,7 @@ s=A.N8.prototype
 s.acD=s.ap
 s.acE=s.am
 s=A.uW.prototype
-s.ab7=s.bD
+s.ab7=s.bC
 s=A.N9.prototype
 s.acF=s.p
 s=A.fz.prototype
@@ -125406,7 +125402,7 @@ s.Ip=s.bd
 s.Iq=s.be
 s.Io=s.bs
 s.abh=s.cv
-s.w7=s.bD
+s.w7=s.bC
 s.w6=s.cW
 s.abg=s.e9
 s.iF=s.aA
@@ -125431,7 +125427,7 @@ s=A.Nm.prototype
 s.acJ=s.ap
 s.acK=s.am
 s=A.Ii.prototype
-s.Sn=s.bD
+s.Sn=s.bC
 s=A.kG.prototype
 s.acM=s.ap
 s.acN=s.am
