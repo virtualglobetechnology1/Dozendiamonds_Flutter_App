@@ -105,6 +105,7 @@ class ActMessageSubtitle implements ApiRequestResponse {
   double? ladAmount;
   String? ladder01 = "";
   String? ladder02 = "";
+  String? ladderName = "";
 
   ActMessageSubtitle(
       {this.tradeExePrice,
@@ -127,7 +128,9 @@ class ActMessageSubtitle implements ApiRequestResponse {
       this.initialPurchasePrice,
       this.ladAmount,
       this.ladder01,
-      this.ladder02});
+      this.ladder02,
+      this.ladderName,
+      });
 
   @override
   ActMessageSubtitle fromJson(Map<String, dynamic> json) {
@@ -153,6 +156,7 @@ class ActMessageSubtitle implements ApiRequestResponse {
     ladAmount = double.tryParse(json['lad_amount'].toString()) ?? 0.0;
     ladder01 = json['ladder_01'].toString();
     ladder02 = json['ladder_02'].toString();
+    ladderName = json['ladderName'].toString();
     return this;
   }
 
@@ -180,6 +184,7 @@ class ActMessageSubtitle implements ApiRequestResponse {
     data['lad_amount'] = ladAmount;
     data['ladder_01'] = ladder01;
     data['ladder_02'] = ladder02;
+    data['ladderName'] = ladderName;
     return data;
   }
 }

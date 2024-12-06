@@ -65,9 +65,9 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
     // _customHomeAppBarProvider = Provider.of(context, listen: false);
     // _tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
     // _customHomeAppBarProvider!.getFieldVisibilityOfAccountInfoBar();
-    if (webSocketServiceProvider.status == "Disconnected") {
-      webSocketServiceProvider.connect("ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717");
-    }
+    // if (webSocketServiceProvider.status == "Disconnected") {
+    //   webSocketServiceProvider.connect("ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717");
+    // }
 
     socketManager.initializeSocket().then((value) {
       Provider.of<StockPriceListener>(context, listen: false)

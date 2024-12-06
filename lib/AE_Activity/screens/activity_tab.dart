@@ -2341,6 +2341,105 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             )
           ],
+
+          if (activity.actType == "Make cash empty") ...[
+            InkWell(
+              splashColor: Colors.transparent,
+              onTap: () {
+                activity.isExpanded = _activityProvider!.changeExpanded(index-1);
+                print("below is expanded");
+                print(activity.isExpanded!);
+                setState(() {
+
+                });
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  // Text("$index"),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: CustomContainer(
+                      margin: EdgeInsets.zero,
+                      padding: 0,
+                      paddingEdge: EdgeInsets.zero,
+                      borderColor: Colors.white,
+                      borderWidth: 0,
+                      borderRadius: 50,
+                      backgroundColor: Colors.white,
+                      height: 15,
+                      width: 15,
+                      child: Center(
+                        child: Text(
+                          // '$sequence',
+                          "$index",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  // Text("$index"),
+                  const SizedBox(width: 10),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          " ${activity.actMessageTitle?.trim()}".trim(),
+                          style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.green
+                          ),
+                        ),
+                      ),
+                      Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Ladder Number: ${activity.actMessageSubtitle?.ladderName}"
+                                  .trim(),
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.normal,
+                                color: Colors.yellow[200],
+                              ),
+                            ),
+
+
+                          ],
+                        ),
+                      ),
+                      (activity.isExpanded!)?Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Created at: $formattedDateTime".trim(),
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.indigo[200]
+                          ),
+                        ),
+                      ):Container(),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            )
+          ],
         ],
       ),
     );

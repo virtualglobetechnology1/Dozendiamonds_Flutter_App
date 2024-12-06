@@ -38,6 +38,8 @@ class WatchlistData {
   String? issuerName;
   String? change;
   bool? isPositive = true;
+  String? wlSimulatedPrice;
+  String? tradingMode;
 
   WatchlistData(
       {this.wlTickerId,
@@ -50,6 +52,8 @@ class WatchlistData {
         this.issuerName,
         this.change,
         this.isPositive = true,
+        this.wlSimulatedPrice,
+        this.tradingMode,
       });
 
   WatchlistData.fromJson(Map<String, dynamic> json) {
@@ -63,6 +67,8 @@ class WatchlistData {
     issuerName = json['issuer_name'];
     change = json['change'];
     isPositive = json['is_positive'] ?? true;
+    wlSimulatedPrice = json['wl_simulated_price'];
+    tradingMode = json['tradingMode'];
   }
 
   Map<String, dynamic> toJson() {
@@ -77,6 +83,8 @@ class WatchlistData {
     data['issuer_name'] = this.issuerName;
     data['change'] = this.change;
     data['is_positive'] = this.isPositive;
+    data['wl_simulated_price'] = this.wlSimulatedPrice;
+    data['tradingMode'] = this.tradingMode;
     return data;
   }
 }
