@@ -143,6 +143,10 @@ class ReplicateOrReduceScreen extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            goBackButton(context),
+            SizedBox(
+              width: 40,
+            ),
             buildReplicateButton(context),
           ],
         ),
@@ -163,11 +167,26 @@ class ReplicateOrReduceScreen extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            goBackButton(context),
+            SizedBox(
+              width: 40,
+            ),
             buildReduceButton(context),
           ],
         ),
       ]),
     );
+  }
+
+  Widget goBackButton(BuildContext context) {
+    return ElevatedButton(
+        onPressed: () {
+          navigationProvider.selectedIndex = 1;
+        },
+        child: Text("Go back"),
+        style: ButtonStyle(
+          backgroundColor: MaterialStateProperty.all(Colors.red),
+        ));
   }
 
   Widget buildReplicateUnitField(BuildContext context) {
