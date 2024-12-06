@@ -1021,13 +1021,16 @@ class _LadderTabState extends State<LadderTab> {
                                 CashEmptyLadderRequest(ladId: ladderData.ladId),
                                 context);
 
-                            Navigator.pop(context);
+
                           },
                           child: Text("Proceed",
                               style: TextStyle(color: Colors.red))),
                       TextButton(
                           onPressed: () {
+
+
                             Navigator.pop(context);
+
                           },
                           child: Text("Cancel")),
                     ],

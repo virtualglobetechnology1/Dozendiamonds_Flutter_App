@@ -44,7 +44,9 @@ class EmptyLadderService {
             builder: (context) {
               return showModifyLadderDialog(
                   "Successfully emptied the cash from the ladder", context);
-            });
+            }).then((value) {
+          Navigator.pop(context);
+        });
         print("here in the code");
 
         return CashEmptyLadderResponse().fromJson(jsonDecode(response.body));
