@@ -49,7 +49,8 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
     customHomeAppBarProvider.getFieldVisibilityOfAccountInfoBar();
     watchlistProvider = Provider.of<WatchlistProvider>(context, listen: true);
-    webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(context, listen: true);
+    webSocketServiceProvider =
+        Provider.of<WebSocketServiceProvider>(context, listen: true);
     return Scaffold(
       key: _key,
       resizeToAvoidBottomInset: false,
@@ -155,7 +156,6 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
 
                         // remove above code
 
-
                         (watchlistProvider.watchList.isEmpty)
                             ? Center(
                                 child: Text(
@@ -255,11 +255,16 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                       children: [
                                                         Text(
                                                           // '${stock['change'].toStringAsFixed(2).replaceAll("-", "")}%',
-                                                          (stock.tradingMode == "SIMULATION-PAPER")?(stock.wlSimulatedPrice == null)
-                                                              ?""
-                                                              :'${stock.wlSimulatedPrice!.replaceAll("-", "")}':(stock.wlLtpProvidedByBroker == null)
-                                                              ?""
-                                                              :'${stock.wlLtpProvidedByBroker!.replaceAll("-", "")}',
+                                                          (stock.tradingMode ==
+                                                                  "SIMULATION-PAPER")
+                                                              ? (stock.wlSimulatedPrice ==
+                                                                      null)
+                                                                  ? ""
+                                                                  : '${stock.wlSimulatedPrice!.replaceAll("-", "")}'
+                                                              : (stock.wlLtpProvidedByBroker ==
+                                                                      null)
+                                                                  ? ""
+                                                                  : '${stock.wlLtpProvidedByBroker!.replaceAll("-", "")}',
                                                           style: TextStyle(
                                                               color: stock
                                                                       .isPositive!
