@@ -5,6 +5,7 @@ import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
 import 'package:dozen_diamond/AD_Orders/stateManagement/order_provider.dart';
 import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
+import 'package:dozen_diamond/Empty_ladder/stateManagement/emptyLadderProvider.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/setting_provider.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
@@ -132,19 +133,29 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: SettingProvider()),
         ChangeNotifierProvider.value(value: ModifyLadderTargetPriceProvider()),
         ChangeNotifierProvider.value(value: MergeLadderProvider(navigatorKey)),
-        ChangeNotifierProvider.value(value: ManageBrokersProvider(navigatorKey)),
-        ChangeNotifierProvider.value(value: UpstoxBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(
+            value: ManageBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(
+            value: UpstoxBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: IIFLBrokersProvider(navigatorKey)),
-        ChangeNotifierProvider.value(value: IciciSecurityBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(
+            value: IciciSecurityBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: SubscriptionProvider(navigatorKey)),
-        ChangeNotifierProvider.value(value: KotakNeoBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(
+            value: KotakNeoBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: SmcBrokersProvider(navigatorKey)),
-        ChangeNotifierProvider.value(value: PaachPaisaBrokersProvider(navigatorKey)),
-        ChangeNotifierProvider.value(value: ReplicateOrReduceProvider(navigatorKey)),
-        ChangeNotifierProvider.value(value: MoveFundsToLadderProvider(navigatorKey)),
+        ChangeNotifierProvider.value(
+            value: PaachPaisaBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(
+            value: ReplicateOrReduceProvider(navigatorKey)),
+        ChangeNotifierProvider.value(
+            value: MoveFundsToLadderProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: WatchlistProvider(navigatorKey)),
-        ChangeNotifierProvider.value(value: WebSocketServiceProvider(navigatorKey)),
-        ChangeNotifierProvider.value(value: AngleOneBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(
+            value: WebSocketServiceProvider(navigatorKey)),
+        ChangeNotifierProvider.value(
+            value: AngleOneBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: EmptyLadderProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

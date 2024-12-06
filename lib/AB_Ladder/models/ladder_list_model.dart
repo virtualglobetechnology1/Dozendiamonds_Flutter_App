@@ -1,4 +1,4 @@
-enum FilterOption { both, active, inactive }
+enum FilterOption { all, active, inactive, cashEmpty }
 
 class LadderListModel {
   String? stockName;
@@ -8,7 +8,7 @@ class LadderListModel {
   LadderListModel({
     this.currentPrice = 0.0,
     this.stockName = "",
-    this.selectedFilter = FilterOption.both,
+    this.selectedFilter = FilterOption.all,
     required this.ladders,
   });
 }

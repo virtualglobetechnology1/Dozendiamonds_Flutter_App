@@ -108,7 +108,7 @@ class LadderProvider extends ChangeNotifier {
           notifyListeners();
           break;
         }
-      case FilterOption.both:
+      case FilterOption.all:
         {
           _stockLadders[index].selectedFilter = FilterOption.active;
           notifyListeners();
@@ -116,7 +116,13 @@ class LadderProvider extends ChangeNotifier {
         }
       case FilterOption.inactive:
         {
-          _stockLadders[index].selectedFilter = FilterOption.both;
+          _stockLadders[index].selectedFilter = FilterOption.cashEmpty;
+          notifyListeners();
+          break;
+        }
+      case FilterOption.cashEmpty:
+        {
+          _stockLadders[index].selectedFilter = FilterOption.all;
           notifyListeners();
           break;
         }
@@ -125,7 +131,7 @@ class LadderProvider extends ChangeNotifier {
 
   Future<bool> fetchAllLadder(CurrencyConstants currencyConstantsProvider,
       {int indexOfStockFilterChange = -1,
-      FilterOption filterOption = FilterOption.both}) async {
+      FilterOption filterOption = FilterOption.all}) async {
     try {
       GetLadderResponse? res =
           await LadderRestApiService().getLadder(currencyConstantsProvider);
@@ -161,7 +167,9 @@ class LadderProvider extends ChangeNotifier {
                   ladRealizedProfit: j.ladRealizedProfit,
                   ladStatus: j.ladStatus!.toUpperCase() == "INACTIVE"
                       ? FilterOption.inactive
-                      : FilterOption.active,
+                      : j.ladStatus!.toUpperCase() == "ACTIVE"
+                          ? FilterOption.active
+                          : FilterOption.cashEmpty,
                   ladTargetPrice: j.ladTargetPrice,
                   ladTicker: j.ladTicker ?? "",
                   ladTickerId: j.ladTickerId!,

@@ -1,6 +1,9 @@
 import 'package:dozen_diamond/AB_Ladder/models/ladder_list_model.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AB_Ladder/widgets/review_ladder_dialog.dart';
+import 'package:dozen_diamond/Empty_ladder/models/cashEmptyLadderRequest.dart';
+import 'package:dozen_diamond/Empty_ladder/services/emptyLadderService.dart';
+import 'package:dozen_diamond/Empty_ladder/stateManagement/emptyLadderProvider.dart';
 import 'package:dozen_diamond/F_Funds/stateManagement/funds_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
@@ -60,6 +63,7 @@ class _LadderTabState extends State<LadderTab> {
   bool reinvestExtraCash = false;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
   late LadderAddOrWithdrawCashProvider ladderAddOrWithdrawCashProvider;
+  late EmptyLadderProvider emptyLadderProvider;
   late MergeLadderProvider mergeLadderProvider;
   late NavigationProvider navigationProvider;
   // late FundsProvider fundsProvider;
@@ -94,7 +98,7 @@ class _LadderTabState extends State<LadderTab> {
   }
 
   void toggleLadderActivation(Ladder ladderInfo, bool isInActive,
-      {FilterOption filterOption = FilterOption.both,
+      {FilterOption filterOption = FilterOption.all,
       int indexOfStockFilterChange = -1}) async {
     try {
       await LadderRestApiService()
@@ -916,6 +920,23 @@ class _LadderTabState extends State<LadderTab> {
                   },
                 ),
               ),
+              Container(
+                margin: EdgeInsets.zero,
+                color: Colors.transparent,
+                child: ListTile(
+                  dense: true,
+                  title: Text(
+                    ladderData.ladStatus != FilterOption.cashEmpty
+                        ? "Make Ladder Cash Empty"
+                        : "Put Cash in empty ladder",
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                  onTap: () async {
+                    emptyLadderProvider.ladStatus = ladderData.ladStatus;
+                    emptyLadderDialog(context, ladderData);
+                  },
+                ),
+              ),
               TextButton(
                 onPressed: () async {
                   // deleteLadder(ladderData);
@@ -961,6 +982,55 @@ class _LadderTabState extends State<LadderTab> {
         ),
       ),
     );
+  }
+
+  Future<void> emptyLadderDialog(BuildContext context, Ladder ladderData) {
+    return showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: ladderData.ladStatus != FilterOption.cashEmpty
+                ? Text("Make Ladder Cash Empty")
+                : Text("Put Cash in empty Ladder"),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                    "Making the ladder cash empty will deallocated the funds from the ladder and the ladder will deactive"),
+                Padding(
+                  padding:
+                      const EdgeInsets.only(top: 10, left: 20.0, right: 20.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      TextButton(
+                          onPressed: () {
+                            EmptyLadderService().cashEmptyLadder(
+                                CashEmptyLadderRequest(ladId: ladderData.ladId),
+                                context);
+                          },
+                          child: Text("Proceed",
+                              style: TextStyle(color: Colors.red))),
+                      TextButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                          child: Text("Cancel")),
+                    ],
+                  ),
+                )
+              ],
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(7),
+              side: const BorderSide(
+                color: Colors.white,
+                width: 1,
+              ),
+            ),
+          );
+        });
   }
 
   Future<void> deleteLadderDialog(Ladder ladderData) {
@@ -1349,7 +1419,9 @@ class _LadderTabState extends State<LadderTab> {
                           Text(
                             ladderData.ladStatus == FilterOption.active
                                 ? "(Active)"
-                                : "(Inactive)",
+                                : ladderData.ladStatus == FilterOption.inactive
+                                    ? "(Inactive)"
+                                    : "(Cash Empty)",
                             style: TextStyle(
                               color: stockData.selectedFilter ==
                                       FilterOption.active
@@ -1357,7 +1429,10 @@ class _LadderTabState extends State<LadderTab> {
                                   : stockData.selectedFilter ==
                                           FilterOption.inactive
                                       ? Colors.blue
-                                      : Colors.green,
+                                      : stockData.selectedFilter ==
+                                              FilterOption.all
+                                          ? Colors.green
+                                          : Colors.purple,
                               fontSize: 16,
                             ),
                           ),
@@ -1807,30 +1882,39 @@ class _LadderTabState extends State<LadderTab> {
                       decoration: BoxDecoration(
                           border: Border.all(
                             color: stockLadderData.selectedFilter ==
-                                    FilterOption.both
+                                    FilterOption.all
                                 ? Colors.green
                                 : stockLadderData.selectedFilter ==
                                         FilterOption.active
                                     ? Colors.orange
-                                    : Colors.blue,
+                                    : stockLadderData.selectedFilter ==
+                                            FilterOption.inactive
+                                        ? Colors.blue
+                                        : Colors.purple,
                           ),
                           borderRadius:
                               const BorderRadius.all(Radius.circular(20))),
                       child: Text(
-                        stockLadderData.selectedFilter == FilterOption.both
-                            ? "Both"
+                        stockLadderData.selectedFilter == FilterOption.all
+                            ? "All"
                             : stockLadderData.selectedFilter ==
                                     FilterOption.active
                                 ? "Active"
-                                : "Inactive",
+                                : stockLadderData.selectedFilter ==
+                                        FilterOption.inactive
+                                    ? "Inactive"
+                                    : "Cash Empty",
                         style: TextStyle(
-                          color: stockLadderData.selectedFilter ==
-                                  FilterOption.both
-                              ? Colors.green
-                              : stockLadderData.selectedFilter ==
-                                      FilterOption.active
-                                  ? Colors.orange
-                                  : Colors.blue,
+                          color:
+                              stockLadderData.selectedFilter == FilterOption.all
+                                  ? Colors.green
+                                  : stockLadderData.selectedFilter ==
+                                          FilterOption.active
+                                      ? Colors.orange
+                                      : stockLadderData.selectedFilter ==
+                                              FilterOption.inactive
+                                          ? Colors.blue
+                                          : Colors.purple,
                         ),
                       ),
                     ),
@@ -1852,7 +1936,7 @@ class _LadderTabState extends State<LadderTab> {
               child: Column(
                 children: [
                   for (var i = 0; i < stockLadderData.ladders.length; i++)
-                    if (stockLadderData.selectedFilter == FilterOption.both ||
+                    if (stockLadderData.selectedFilter == FilterOption.all ||
                         stockLadderData.selectedFilter ==
                             stockLadderData.ladders[i].ladStatus)
                       ladderUi(
@@ -1949,6 +2033,8 @@ class _LadderTabState extends State<LadderTab> {
   @override
   Widget build(BuildContext context) {
     // fundsProvider = Provider.of<FundsProvider>(context, listen: true);
+    emptyLadderProvider =
+        Provider.of<EmptyLadderProvider>(context, listen: true);
     customHomeAppBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
     ladderAddOrWithdrawCashProvider =
