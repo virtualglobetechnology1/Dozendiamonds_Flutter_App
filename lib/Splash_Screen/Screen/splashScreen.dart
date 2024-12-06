@@ -57,9 +57,9 @@ class _SplashScreenState extends State<SplashScreen> {
           .updateSocketConnection = socketManager.socket;
     });
 
-    if (webSocketServiceProvider.status == "Disconnected") {
-      webSocketServiceProvider.connect("ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717");
-    }
+    // if (webSocketServiceProvider.status == "Disconnected") {
+    //   webSocketServiceProvider.connect("ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717");
+    // }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _customHomeAppBarProvider!.callInitialApi();
       _customHomeAppBarProvider!.getUserAccountDetails;
