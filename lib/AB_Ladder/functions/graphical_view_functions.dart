@@ -44,43 +44,39 @@ LadderStepsForPlot determineHorizontalLadderSteps(
     double maxHistoricalValue,
     double minHistoricalValue,
     double stepSize) {
-
-  print("inside determineHorizontalLadderSteps");
-  print(stepsAboveInitialBuy.length);
-  print(stepsBelowInitialBuy.length);
+  print(
+      "inside determineHorizontalLadderSteps ${maxHistoricalValue} and ${minHistoricalValue}");
+  print("here is the stepsAboveInitialBuy ${stepsAboveInitialBuy[0]}");
+  print("here is the stepsBelowInitialBuy ${stepsBelowInitialBuy.length}");
   List<double> ladderStepsToBeIncluded = [];
 
-  int skipperA = 0;
-  int skipperB = 0;
   for (var i in stepsAboveInitialBuy) {
     if (i <= maxHistoricalValue && i >= minHistoricalValue) {
-      if(stepsAboveInitialBuy.length > 100) {
-
-        if(skipperA == (stepsAboveInitialBuy.length / 100).floor()) {
-          skipperA = 0;
-          ladderStepsToBeIncluded.add(i);
-        } else {
-          skipperA++;
-        }
-
+      if (stepsAboveInitialBuy.length > 100) {
+        // if (skipperA == (stepsAboveInitialBuy.length / 100).floor()) {
+        //   skipperA = 0;
+        ladderStepsToBeIncluded.add(i);
+        // } else {
+        //   skipperA++;
+        // }
       } else {
         ladderStepsToBeIncluded.add(i);
       }
-
     }
   }
   for (var i in stepsBelowInitialBuy) {
     if (i >= minHistoricalValue && i <= maxHistoricalValue) {
-      if(stepsBelowInitialBuy.length > 100) {
-
-        if(skipperB == (stepsAboveInitialBuy.length / 100).floor()) {
-          skipperB = 0;
-          ladderStepsToBeIncluded.add(i);
-        } else {
-          skipperB++;
-        }
-
+      print("the length of stepsBelow is ${stepsBelowInitialBuy.length}");
+      if (stepsBelowInitialBuy.length > 100) {
+        // if (skipperB == (stepsAboveInitialBuy.length / 100).floor()) {
+        //   skipperB = 0;
+        //   print("here is the stepsAboveInitialBuy  w- in if ${i}");
+        ladderStepsToBeIncluded.add(i);
+        // } else {
+        //   skipperB++;
+        // }
       } else {
+        print("here is the stepsAboveInitialBuy  w- in else ${i}");
         ladderStepsToBeIncluded.add(i);
       }
       // ladderStepsToBeIncluded.add(i);
