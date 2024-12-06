@@ -498,7 +498,10 @@ class _LoginPageState extends State<LoginPage> {
           ),
           Padding(
             padding: const EdgeInsets.all(8.0),
-            child: Text("${DataStrings().version}"),
+            child: Text(
+              "${DataStrings().version}",
+              style: TextStyle(fontSize: 24),
+            ),
           ),
         ],
       ),

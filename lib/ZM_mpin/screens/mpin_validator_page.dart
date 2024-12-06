@@ -324,7 +324,10 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
         ),
         Padding(
           padding: const EdgeInsets.all(8.0),
-          child: Text("${DataStrings().version}"),
+          child: Text(
+            "${DataStrings().version}",
+            style: TextStyle(fontSize: 24),
+          ),
         )
       ],
     );
