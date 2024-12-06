@@ -333,6 +333,10 @@ class _CustomHomeAppBarWithProviderState
                   customHomeAppBarProvider.getUserAccountDetails?.data
                       ?.accountInactiveLaddersCount),
               _unitsFieldWidget(
+                  "Cash Empty ladders",
+                  customHomeAppBarProvider.getUserAccountDetails?.data
+                      ?.accountSelectedTickersCount),
+              _unitsFieldWidget(
                   "Trades",
                   customHomeAppBarProvider.getUserAccountDetails?.data
                       ?.accountUnsettledTradesCount),

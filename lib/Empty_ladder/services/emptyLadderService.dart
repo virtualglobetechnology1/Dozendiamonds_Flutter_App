@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/Empty_ladder/models/cashEmptyLadderRequest.dart';
 import 'package:dozen_diamond/Empty_ladder/models/cashEmptyLadderResponse.dart';
@@ -7,6 +8,7 @@ import 'package:dozen_diamond/authentication/services/authentication_rest_api_se
 import 'package:dozen_diamond/create_ladder_detailed/constants/http_api_constant.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 import 'package:dozen_diamond/global/constants/app_modules.dart';
+import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/functions/http_api_helpers.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
@@ -42,11 +44,9 @@ class EmptyLadderService {
             builder: (context) {
               return showModifyLadderDialog(
                   "Successfully emptied the cash from the ladder", context);
-            }).whenComplete(() {
-          final navigationProvider =
-              Provider.of<NavigationProvider>(context, listen: false);
-          navigationProvider.selectedIndex = 1;
-        });
+            });
+        print("here in the code");
+
         return CashEmptyLadderResponse().fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
@@ -63,7 +63,12 @@ class EmptyLadderService {
       content: Text("$message", style: TextStyle(color: Colors.white)),
       actions: [
         ElevatedButton(
-            onPressed: () {
+            onPressed: () async {
+              final currencyConstantsProvider =
+                  Provider.of<CurrencyConstants>(context, listen: false);
+              final ladderProvider =
+                  Provider.of<LadderProvider>(context, listen: false);
+              await ladderProvider!.fetchAllLadder(currencyConstantsProvider!);
               Navigator.pop(context);
               final navigationProvider =
                   Provider.of<NavigationProvider>(context, listen: false);

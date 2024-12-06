@@ -933,7 +933,12 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   onTap: () async {
                     emptyLadderProvider.ladStatus = ladderData.ladStatus;
-                    emptyLadderDialog(context, ladderData);
+                    ladderData.ladStatus != FilterOption.cashEmpty
+                        ? await emptyLadderDialog(context, ladderData)
+                        : Fluttertoast.showToast(
+                            msg: "These Feature is locked");
+                    Navigator.pop(context);
+                    // putCashLadderDialog(context, ladderData);
                   },
                 ),
               ),
@@ -984,14 +989,20 @@ class _LadderTabState extends State<LadderTab> {
     );
   }
 
+  Future<void> putCashLadderDialog(BuildContext context, Ladder ladderData) {
+    return showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog();
+        });
+  }
+
   Future<void> emptyLadderDialog(BuildContext context, Ladder ladderData) {
     return showDialog(
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: ladderData.ladStatus != FilterOption.cashEmpty
-                ? Text("Make Ladder Cash Empty")
-                : Text("Put Cash in empty Ladder"),
+            title: Text("Make Ladder Cash Empty"),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -1005,10 +1016,12 @@ class _LadderTabState extends State<LadderTab> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       TextButton(
-                          onPressed: () {
-                            EmptyLadderService().cashEmptyLadder(
+                          onPressed: () async {
+                            await EmptyLadderService().cashEmptyLadder(
                                 CashEmptyLadderRequest(ladId: ladderData.ladId),
                                 context);
+
+                            Navigator.pop(context);
                           },
                           child: Text("Proceed",
                               style: TextStyle(color: Colors.red))),
