@@ -44,46 +44,19 @@ LadderStepsForPlot determineHorizontalLadderSteps(
     double maxHistoricalValue,
     double minHistoricalValue,
     double stepSize) {
-
   print("inside determineHorizontalLadderSteps");
   print(stepsAboveInitialBuy.length);
   print(stepsBelowInitialBuy.length);
   List<double> ladderStepsToBeIncluded = [];
 
-  int skipperA = 0;
-  int skipperB = 0;
   for (var i in stepsAboveInitialBuy) {
     if (i <= maxHistoricalValue && i >= minHistoricalValue) {
-      if(stepsAboveInitialBuy.length > 100) {
-
-        if(skipperA == (stepsAboveInitialBuy.length / 100).floor()) {
-          skipperA = 0;
-          ladderStepsToBeIncluded.add(i);
-        } else {
-          skipperA++;
-        }
-
-      } else {
-        ladderStepsToBeIncluded.add(i);
-      }
-
+      ladderStepsToBeIncluded.add(i);
     }
   }
   for (var i in stepsBelowInitialBuy) {
     if (i >= minHistoricalValue && i <= maxHistoricalValue) {
-      if(stepsBelowInitialBuy.length > 100) {
-
-        if(skipperB == (stepsAboveInitialBuy.length / 100).floor()) {
-          skipperB = 0;
-          ladderStepsToBeIncluded.add(i);
-        } else {
-          skipperB++;
-        }
-
-      } else {
-        ladderStepsToBeIncluded.add(i);
-      }
-      // ladderStepsToBeIncluded.add(i);
+      ladderStepsToBeIncluded.add(i);
     }
   }
 

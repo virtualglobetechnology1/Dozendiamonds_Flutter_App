@@ -152,7 +152,6 @@ class AdjustOrderSizeScreen extends StatelessWidget {
                 controller:
                     modifyLadderTargetPriceProvider.modifiedOrderSizeController,
                 borderRadius: 5,
-                currencyFormat: true,
                 isFilled: true,
                 elevation: 0,
                 isLabelEnabled: false,
@@ -233,9 +232,7 @@ class AdjustOrderSizeScreen extends StatelessWidget {
                 value: modifyLadderTargetPriceProvider
                     .orderSizeCheckBox, //ladderAddOrWithdrawCashProvider.updateCheckbox,
                 activeColor: Colors.blue,
-                side: BorderSide(
-                  color: Colors.white
-                ),
+                side: BorderSide(color: Colors.white),
                 onChanged: (bool? newValue) {
                   modifyLadderTargetPriceProvider.modifyOrderSize();
                   // setState(() {
@@ -317,10 +314,10 @@ class AdjustOrderSizeScreen extends StatelessWidget {
             ),
           ),
           onPressed: () async {
-            if(false){
-
-            }else{
-              modifyLadderTargetPriceProvider.modifyOrderSizeBusinessLogic(context);
+            if (false) {
+            } else {
+              modifyLadderTargetPriceProvider
+                  .modifyOrderSizeBusinessLogic(context);
             }
           },
           child: const Text('Accept Changes',
