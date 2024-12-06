@@ -788,7 +788,9 @@ class _SearchPageState extends State<SearchPage> {
                   }
                 },
                 style: ElevatedButton.styleFrom(),
-                child: Text('Assign cash', style: TextStyle(fontSize: 17))),
+                child: Text('Assign cash',
+                    // style: TextStyle(fontSize: 17)
+                )),
           ),
         ],
       ),

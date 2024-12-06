@@ -8,6 +8,7 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/widgets/custom_container.dart';
+import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
 import '../models/watch_list_data_response.dart';
 import '../stateManagement/watchlist_provider.dart';
 
@@ -26,6 +27,7 @@ class WatchlistScreen extends StatefulWidget {
 class _WatchlistScreenState extends State<WatchlistScreen> {
   late CustomHomeAppBarProvider customHomeAppBarProvider;
   late WatchlistProvider watchlistProvider;
+  late WebSocketServiceProvider webSocketServiceProvider;
 
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
@@ -47,6 +49,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
     customHomeAppBarProvider.getFieldVisibilityOfAccountInfoBar();
     watchlistProvider = Provider.of<WatchlistProvider>(context, listen: true);
+    webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(context, listen: true);
     return Scaffold(
       key: _key,
       resizeToAvoidBottomInset: false,
@@ -68,6 +71,91 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                         SizedBox(
                           height: 10,
                         ),
+
+                        // remove this code
+
+                        // ListView.builder(
+                        //     physics: NeverScrollableScrollPhysics(),
+                        //     itemCount: webSocketServiceProvider.testWebSocketData.length,
+                        //     shrinkWrap: true,
+                        //     itemBuilder: (context, index) {
+                        //       return Padding(
+                        //         padding: const EdgeInsets.only(bottom: 10, left: 8.0, right: 8),
+                        //         child: Column(
+                        //           children: [
+                        //
+                        //             Row(
+                        //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        //               children: [
+                        //                 Text(
+                        //                     "Symbol"
+                        //                 ),
+                        //
+                        //                 Text(
+                        //                   "${webSocketServiceProvider.testWebSocketData[index].s}",
+                        //                   style: TextStyle(
+                        //                       color: Colors.orange
+                        //                   ),
+                        //                 )
+                        //               ],
+                        //             ),
+                        //
+                        //             SizedBox(
+                        //               height: 5,
+                        //             ),
+                        //
+                        //             Row(
+                        //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        //               children: [
+                        //                 Text(
+                        //                     "Last price"
+                        //                 ),
+                        //
+                        //                 Text(
+                        //                   "${currencyConstantsProvider.currency} ${webSocketServiceProvider.testWebSocketData[index].p}",
+                        //                   style: TextStyle(
+                        //                       color: Colors.green
+                        //                   ),
+                        //                 )
+                        //               ],
+                        //             ),
+                        //
+                        //             SizedBox(
+                        //               height: 5,
+                        //             ),
+                        //
+                        //             Row(
+                        //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        //               children: [
+                        //                 Text(
+                        //                     "Volume"
+                        //                 ),
+                        //
+                        //                 Text(
+                        //                   "${webSocketServiceProvider.testWebSocketData[index].v}",
+                        //                   style: TextStyle(
+                        //                       color: Colors.blue
+                        //                   ),
+                        //                 )
+                        //               ],
+                        //             ),
+                        //
+                        //             Divider(),
+                        //
+                        //             SizedBox(
+                        //               height: 5,
+                        //             ),
+                        //           ],
+                        //         ),
+                        //       );
+                        //     }),
+
+                        // (webSocketServiceProvider.testWebSocketData.isNotEmpty)
+                        //     ?:Container(),
+
+                        // remove above code
+
+
                         (watchlistProvider.watchList.isEmpty)
                             ? Center(
                                 child: Text(
@@ -167,7 +255,11 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                       children: [
                                                         Text(
                                                           // '${stock['change'].toStringAsFixed(2).replaceAll("-", "")}%',
-                                                          '${stock.wlLtpProvidedByBroker!.replaceAll("-", "")}',
+                                                          (stock.tradingMode == "SIMULATION-PAPER")?(stock.wlSimulatedPrice == null)
+                                                              ?""
+                                                              :'${stock.wlSimulatedPrice!.replaceAll("-", "")}':(stock.wlLtpProvidedByBroker == null)
+                                                              ?""
+                                                              :'${stock.wlLtpProvidedByBroker!.replaceAll("-", "")}',
                                                           style: TextStyle(
                                                               color: stock
                                                                       .isPositive!
