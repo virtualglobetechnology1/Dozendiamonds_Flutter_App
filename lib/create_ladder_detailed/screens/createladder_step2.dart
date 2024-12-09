@@ -42,6 +42,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
   bool minimumPriceCheck = true;
   bool targetPriceCheck = true;
   bool _isBtnClicked = false;
+  Color valueFieldColor = Color.fromARGB(255, 21, 24, 31);
+  Color textOfValueFieldColor = Colors.white;
 
   void initState() {
     super.initState();
@@ -133,7 +135,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
             ),
           ],
         ),
-
         buildTargetPriceSlider(context)
       ],
     );
@@ -229,7 +230,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
                   Expanded(
                     flex: 1,
                     child: TextFormField(
-                      controller: _stateProvider!.targetPriceMultiplierController,
+                      controller:
+                          _stateProvider!.targetPriceMultiplierController,
                       maxLength: 6,
                       onTap: () {
                         _stateProvider!.updateTargetPriceMultiplier(
@@ -241,17 +243,19 @@ class _CreateLadder2State extends State<CreateLadder2> {
                       },
                       onChanged: (onChangeValue) {
                         // _stateProvider!.targetPriceMultiplierController = onChangeValue;
-                        _stateProvider!.targetPriceMultiplierController.value = TextEditingValue(
-                            text: onChangeValue,
-                          selection: TextSelection.fromPosition(
-                            TextPosition(
-                                offset: _stateProvider!
-                                    .targetPriceMultiplierController.selection.baseOffset)),
+                        _stateProvider!.targetPriceMultiplierController.value =
+                            TextEditingValue(
+                          text: onChangeValue,
+                          selection: TextSelection.fromPosition(TextPosition(
+                              offset: _stateProvider!
+                                  .targetPriceMultiplierController
+                                  .selection
+                                  .baseOffset)),
                         );
                         _stateProvider!.updateTargetPriceMultiplier(
                           onChangeValue,
-                          _stateProvider!
-                              .targetPriceMultiplierController.selection.baseOffset,
+                          _stateProvider!.targetPriceMultiplierController
+                              .selection.baseOffset,
                         );
                       },
                       decoration: allocatedAmountFieldDecoration(
@@ -281,14 +285,16 @@ class _CreateLadder2State extends State<CreateLadder2> {
       children: [
         Row(
           children: [
-            Text("Minimum Price", style: TextStyle(fontSize: 16)),
+            Text("Minimum Price",
+                style: TextStyle(fontSize: 16, color: Colors.black)),
             SizedBox(
               width: 27,
               height: 27,
               child: InfoIconDisplay().infoIconDisplay(
                   context,
                   termsInfoConstant.titleMinimum,
-                  termsInfoConstant.messageMinimum),
+                  termsInfoConstant.messageMinimum,
+                  color: Colors.black),
             )
           ],
         ),
@@ -305,13 +311,13 @@ class _CreateLadder2State extends State<CreateLadder2> {
                 child: Container(
                   padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                   decoration: BoxDecoration(
-                      color: Colors.grey,
+                      color: valueFieldColor,
                       borderRadius: BorderRadius.circular(5)),
                   child: Text(
                     "${currencyConstantsProvider.currency} ${_stateProvider!.minimumPrice}",
                     style: TextStyle(
                         fontSize: 16,
-                        color: Colors.black,
+                        color: textOfValueFieldColor,
                         fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -329,14 +335,16 @@ class _CreateLadder2State extends State<CreateLadder2> {
       children: [
         Row(
           children: [
-            Text("Initial Buy Price", style: TextStyle(fontSize: 16)),
+            Text("Initial Buy Price",
+                style: TextStyle(fontSize: 16, color: Colors.black)),
             SizedBox(
               width: 27,
               height: 27,
               child: InfoIconDisplay().infoIconDisplay(
                   context,
                   termsInfoConstant.titleInitial,
-                  termsInfoConstant.messageInitial),
+                  termsInfoConstant.messageInitial,
+                  color: Colors.black),
             )
           ],
         ),
@@ -353,13 +361,13 @@ class _CreateLadder2State extends State<CreateLadder2> {
                 child: Container(
                   padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                   decoration: BoxDecoration(
-                      color: Colors.grey,
+                      color: valueFieldColor,
                       borderRadius: BorderRadius.circular(5)),
                   child: Text(
                     "${currencyConstantsProvider.currency} ${_stateProvider!.initialBuyPrice}",
                     style: TextStyle(
                         fontSize: 16,
-                        color: Colors.black,
+                        color: textOfValueFieldColor,
                         fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -384,7 +392,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
   Widget nextBtn() {
     return ElevatedButton(
       onPressed: () {
-        if(_stateProvider!.targetPrice <= 0 || _stateProvider!.k <= 0) {
+        if (_stateProvider!.targetPrice <= 0 || _stateProvider!.k <= 0) {
           showDialog(
             context: context,
             barrierDismissible: false,
@@ -409,8 +417,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
             }
           }
         }
-
-
       },
       child: Text("Select ladder Initial Buy"),
     );
@@ -434,8 +440,6 @@ class _CreateLadder2State extends State<CreateLadder2> {
           ),
         );
 
-
-
         _navigationProvider.selectedIndex = 4;
       },
       child: Text("Back"),
@@ -455,7 +459,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
     currencyConstantsProvider = Provider.of(context);
-    createLadderEasyProvider = Provider.of<CreateLadderEasyProvider>(context, listen: true);
+    createLadderEasyProvider =
+        Provider.of<CreateLadderEasyProvider>(context, listen: true);
     return Scaffold(
         key: _key,
         drawer: const NavigationDrawerWidget(),
@@ -494,14 +499,22 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                         builder: (context, themeValue, child) {
                                       return Column(
                                         children: [
-                                          initialBuyPriceUi(
-                                              currencyConstantsProvider),
-                                          SizedBox(height: 5),
-                                          minimumPriceUi(
-                                              currencyConstantsProvider),
-                                          SizedBox(height: 5),
-                                          Divider(
-                                              height: 2, color: Colors.white),
+                                          Container(
+                                            decoration: BoxDecoration(
+                                                color: Colors.grey,
+                                                borderRadius: BorderRadius.all(
+                                                    Radius.circular(4.0))),
+                                            child: Column(
+                                              children: [
+                                                initialBuyPriceUi(
+                                                    currencyConstantsProvider),
+                                                SizedBox(height: 5),
+                                                minimumPriceUi(
+                                                    currencyConstantsProvider),
+                                                SizedBox(height: 5),
+                                              ],
+                                            ),
+                                          ),
                                           SizedBox(height: 5),
                                           kFormulaUi(),
                                           SizedBox(height: 10),
@@ -537,16 +550,13 @@ class _CreateLadder2State extends State<CreateLadder2> {
                   ),
                 ),
               ),
-
               buildPageNumberCircle(context, screenWidth),
-
               CustomHomeAppBarWithProvider(
                   backButton: false,
                   leadingAction: _triggerDrawer,
                   widthOfWidget:
                       screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
                   ),
-
             ],
           ),
         ));
@@ -578,8 +588,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
                     child: Text(
                       "1",
                       style: TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold),
+                          color: Colors.black, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),
@@ -670,63 +679,71 @@ class _CreateLadder2State extends State<CreateLadder2> {
 
   Widget buildTargetPriceMultiplierSlider(BuildContext context) {
     return Slider(
-      value: (_stateProvider!.targetPriceMultiplierController.text == "")?2:(double.parse(_stateProvider!.targetPriceMultiplierController.text) > 50)
-          ?50:(double.parse(_stateProvider!.targetPriceMultiplierController.text) < 2)?2:double.parse(_stateProvider!.targetPriceMultiplierController.text),
+      value: (_stateProvider!.targetPriceMultiplierController.text == "")
+          ? 2
+          : (double.parse(
+                      _stateProvider!.targetPriceMultiplierController.text) >
+                  50)
+              ? 50
+              : (double.parse(_stateProvider!
+                          .targetPriceMultiplierController.text) <
+                      2)
+                  ? 2
+                  : double.parse(
+                      _stateProvider!.targetPriceMultiplierController.text),
       max: 50,
-      divisions: 50-2,
+      divisions: 50 - 2,
       min: 2,
       label: _stateProvider!.targetPriceMultiplierController.text,
       onChanged: (double value) {
-        _stateProvider!.targetPriceMultiplierController.value = TextEditingValue(
+        _stateProvider!.targetPriceMultiplierController.value =
+            TextEditingValue(
           text: value.toString(),
-          selection: TextSelection.fromPosition(
-              TextPosition(
-                  offset: _stateProvider!
-                      .targetPriceMultiplierController.selection.baseOffset)),
+          selection: TextSelection.fromPosition(TextPosition(
+              offset: _stateProvider!
+                  .targetPriceMultiplierController.selection.baseOffset)),
         );
         // _stateProvider!.targetPriceMultiplierController.text = value.toString();
 
         _stateProvider!.updateTargetPriceMultiplier(
           _stateProvider!.targetPriceMultiplierController.text,
-          _stateProvider!
-              .targetPriceMultiplierController.selection.baseOffset,
+          _stateProvider!.targetPriceMultiplierController.selection.baseOffset,
         );
       },
     );
   }
 
   Widget buildTargetPriceSlider(BuildContext context) {
-
     double min = _stateProvider!.initialBuyPrice * 1.2;
     double max = _stateProvider!.initialBuyPrice * 50;
-    double targetPrice = double.parse(_stateProvider!.targetPriceController.text.replaceAll(",",""));
+    double targetPrice = double.parse(
+        _stateProvider!.targetPriceController.text.replaceAll(",", ""));
     return Slider(
-      value: (_stateProvider!
-          .targetPriceController.text == "")?min:(targetPrice > max)
-          ?max:(targetPrice < min)?min:targetPrice,
+      value: (_stateProvider!.targetPriceController.text == "")
+          ? min
+          : (targetPrice > max)
+              ? max
+              : (targetPrice < min)
+                  ? min
+                  : targetPrice,
       max: max,
-      divisions: int.parse((max-min).toStringAsFixed(0)),
+      divisions: int.parse((max - min).toStringAsFixed(0)),
       min: min,
-      label: currencyConstantsProvider.currency + _stateProvider!
-          .targetPriceController.text,
+      label: currencyConstantsProvider.currency +
+          _stateProvider!.targetPriceController.text,
       onChanged: (double value) {
-        _stateProvider!
-            .targetPriceController.value = TextEditingValue(
+        _stateProvider!.targetPriceController.value = TextEditingValue(
           text: value.toString(),
-          selection: TextSelection.fromPosition(
-              TextPosition(
-                  offset: _stateProvider!
-                      .targetPriceController.selection.baseOffset)),
+          selection: TextSelection.fromPosition(TextPosition(
+              offset:
+                  _stateProvider!.targetPriceController.selection.baseOffset)),
         );
 
-
-        List<String> splittedValues =
-        doublValueSplitterBydot(value.toString());
+        List<String> splittedValues = doublValueSplitterBydot(value.toString());
         _stateProvider!.updateTargetPrice(
           splittedValues[0],
           splittedValues[1],
-          _stateProvider!
-              .targetPriceController.selection.baseOffset,
+          _stateProvider!.targetPriceController.selection.baseOffset,
         );
       },
     );

@@ -30,6 +30,8 @@ class _CreateLadder3State extends State<CreateLadder3> {
   final FocusNode _initialBuyQtyFocus = FocusNode();
   TermsInfoConstant termsInfoConstant = TermsInfoConstant();
   bool _isBtnClicked = false;
+  Color valueFieldColor = Color.fromARGB(255, 21, 24, 31);
+  Color textOfValueFieldColor = Colors.white;
 
   @override
   void initState() {
@@ -117,7 +119,6 @@ class _CreateLadder3State extends State<CreateLadder3> {
             ),
           ],
         ),
-
         buildBuyQtySlider(context),
       ],
     );
@@ -139,14 +140,16 @@ class _CreateLadder3State extends State<CreateLadder3> {
       children: [
         Row(
           children: [
-            Text("Cash Assigned", style: TextStyle(fontSize: 16)),
+            Text("Cash Assigned",
+                style: TextStyle(fontSize: 16, color: Colors.black)),
             SizedBox(
               width: 27,
               height: 27,
               child: InfoIconDisplay().infoIconDisplay(
                   context,
                   termsInfoConstant.titleCashAllocated,
-                  termsInfoConstant.messageCashAllocated),
+                  termsInfoConstant.messageCashAllocated,
+                  color: Colors.black),
             )
           ],
         ),
@@ -160,13 +163,13 @@ class _CreateLadder3State extends State<CreateLadder3> {
                 child: Container(
                   padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                   decoration: BoxDecoration(
-                      color: Colors.grey,
+                      color: valueFieldColor,
                       borderRadius: BorderRadius.circular(5)),
                   child: Text(
                     "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(double.tryParse(_stateProvider!.ladderCreationParametersScreen2.clpCashAllocated!.text.isNotEmpty ? _stateProvider!.ladderCreationParametersScreen2.clpCashAllocated!.text.replaceAll(",", "") : "2.0") ?? 1.0, decimalDigit: 2)}",
                     style: TextStyle(
                         fontSize: 16,
-                        color: Colors.black,
+                        color: textOfValueFieldColor,
                         fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -219,14 +222,16 @@ class _CreateLadder3State extends State<CreateLadder3> {
       children: [
         Row(
           children: [
-            Text("Est. initial buy cash", style: TextStyle(fontSize: 16)),
+            Text("Est. initial buy cash",
+                style: TextStyle(fontSize: 16, color: Colors.black)),
             SizedBox(
               width: 27,
               height: 27,
               child: InfoIconDisplay().infoIconDisplay(
                   context,
                   termsInfoConstant.titleCashAllocated,
-                  termsInfoConstant.messageCashAllocated),
+                  termsInfoConstant.messageCashAllocated,
+                  color: Colors.black),
             )
           ],
         ),
@@ -240,13 +245,13 @@ class _CreateLadder3State extends State<CreateLadder3> {
                 child: Container(
                   padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                   decoration: BoxDecoration(
-                      color: Colors.grey,
+                      color: valueFieldColor,
                       borderRadius: BorderRadius.circular(5)),
                   child: Text(
                     "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(_stateProvider!.estInitialBuyCash, decimalDigit: 2)} ",
                     style: TextStyle(
                         fontSize: 16,
-                        color: Colors.black,
+                        color: textOfValueFieldColor,
                         fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -264,14 +269,16 @@ class _CreateLadder3State extends State<CreateLadder3> {
       children: [
         Row(
           children: [
-            Text("Actual initial buy cash", style: TextStyle(fontSize: 16)),
+            Text("Actual initial buy cash",
+                style: TextStyle(fontSize: 16, color: Colors.black)),
             SizedBox(
               width: 27,
               height: 27,
               child: InfoIconDisplay().infoIconDisplay(
                   context,
                   termsInfoConstant.titleCashAllocated,
-                  termsInfoConstant.messageCashAllocated),
+                  termsInfoConstant.messageCashAllocated,
+                  color: Colors.black),
             )
           ],
         ),
@@ -284,13 +291,13 @@ class _CreateLadder3State extends State<CreateLadder3> {
                 child: Container(
                   padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                   decoration: BoxDecoration(
-                      color: Colors.grey,
+                      color: valueFieldColor,
                       borderRadius: BorderRadius.circular(5)),
                   child: Text(
                     "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(_stateProvider!.actualInitialBuyCash, decimalDigit: 2)}",
                     style: TextStyle(
                         fontSize: 16,
-                        color: Colors.black,
+                        color: textOfValueFieldColor,
                         fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -595,14 +602,15 @@ class _CreateLadder3State extends State<CreateLadder3> {
   Widget nextBtn() {
     return ElevatedButton(
         onPressed: () {
-
-
           double initialBuyQty = 0;
-          if(_stateProvider!.initialBuyQtyController.text != "") {
-            initialBuyQty = double.parse(_stateProvider!.initialBuyQtyController.text.replaceAll(",", "").replaceAll(" ", ""));
+          if (_stateProvider!.initialBuyQtyController.text != "") {
+            initialBuyQty = double.parse(_stateProvider!
+                .initialBuyQtyController.text
+                .replaceAll(",", "")
+                .replaceAll(" ", ""));
           }
 
-          if(_stateProvider!.actualInitialBuyCash <= 0 || initialBuyQty <= 0) {
+          if (_stateProvider!.actualInitialBuyCash <= 0 || initialBuyQty <= 0) {
             showDialog(
               context: context,
               barrierDismissible: false,
@@ -633,7 +641,6 @@ class _CreateLadder3State extends State<CreateLadder3> {
               }
             }
           }
-
         },
         child: Text("Select ladder Step Size"));
   }
@@ -696,48 +703,52 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                     SizedBox(
                                                       height: 5,
                                                     ),
-                                                    Divider(
-                                                      color: Colors.white,
-                                                      height: 2,
-                                                    ),
                                                     SizedBox(
                                                       height: 10,
                                                     ),
-                                                    cashAllocatedUi(
-                                                        currencyConstantsProvider),
-                                                    if (_stateProvider!
-                                                            .cashAllocatedWarning
-                                                            .length !=
-                                                        0)
-                                                      cashAllocatedWarningUi(),
-                                                    SizedBox(height: 10),
-                                                    estInitialBuyCashUi(
-                                                        currencyConstantsProvider),
-                                                    SizedBox(height: 2),
-                                                    formulaCheckBox(false),
-                                                    _stateProvider!
-                                                            .displayFormulaOfInitialBuyCash
-                                                        ? Column(
-                                                            children: [
-                                                              estInitialBuyCashFormulaUi(),
-                                                              SizedBox(
-                                                                  height: 2),
-                                                              Divider(
-                                                                  height: 2,
-                                                                  color: Colors
-                                                                      .white),
-                                                              SizedBox(
-                                                                  height: 5),
-                                                            ],
-                                                          )
-                                                        : Container(),
-                                                    SizedBox(height: 2),
-                                                    actualInitialBuyCashUi(
-                                                        currencyConstantsProvider),
-                                                    SizedBox(height: 5),
-                                                    Divider(
-                                                      height: 2,
-                                                      color: Colors.white,
+                                                    Container(
+                                                      decoration: BoxDecoration(
+                                                          color: Colors.grey,
+                                                          borderRadius:
+                                                              BorderRadius.all(
+                                                                  Radius
+                                                                      .circular(
+                                                                          4.0))),
+                                                      child: Column(
+                                                        children: [
+                                                          cashAllocatedUi(
+                                                              currencyConstantsProvider),
+                                                          if (_stateProvider!
+                                                                  .cashAllocatedWarning
+                                                                  .length !=
+                                                              0)
+                                                            cashAllocatedWarningUi(),
+                                                          SizedBox(height: 10),
+                                                          estInitialBuyCashUi(
+                                                              currencyConstantsProvider),
+                                                          SizedBox(height: 2),
+                                                          formulaCheckBox(
+                                                              false),
+                                                          _stateProvider!
+                                                                  .displayFormulaOfInitialBuyCash
+                                                              ? Column(
+                                                                  children: [
+                                                                    estInitialBuyCashFormulaUi(),
+                                                                    SizedBox(
+                                                                        height:
+                                                                            2),
+                                                                    SizedBox(
+                                                                        height:
+                                                                            5),
+                                                                  ],
+                                                                )
+                                                              : Container(),
+                                                          SizedBox(height: 2),
+                                                          actualInitialBuyCashUi(
+                                                              currencyConstantsProvider),
+                                                          SizedBox(height: 5),
+                                                        ],
+                                                      ),
                                                     ),
                                                     SizedBox(height: 10),
                                                     initialBuyQtyUi(),
@@ -780,15 +791,12 @@ class _CreateLadder3State extends State<CreateLadder3> {
                   ),
                 ),
               ),
-
               buildPageNumberCircle(context, screenWidth),
-
               CustomHomeAppBarWithProvider(
                   backButton: true,
                   widthOfWidget:
                       screenWidth //these leadingAction button is not working, I have tired making it work, but it isn't.
                   ),
-
             ],
           ),
         ));
@@ -820,8 +828,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                     child: Text(
                       "2",
                       style: TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold),
+                          color: Colors.black, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),
@@ -911,10 +918,9 @@ class _CreateLadder3State extends State<CreateLadder3> {
   }
 
   Widget buildBuyQtySlider(BuildContext context) {
-
     double initialBuyCash = double.tryParse(_stateProvider!
-        .ladderCreationParametersScreen2.initialBuyCash!.text
-        .replaceAll(",", "")) ??
+            .ladderCreationParametersScreen2.initialBuyCash!.text
+            .replaceAll(",", "")) ??
         0.0;
     double initialBuyPrice = _stateProvider!.initialBuyPrice;
 
@@ -923,7 +929,8 @@ class _CreateLadder3State extends State<CreateLadder3> {
 
     double min = 1;
     double max = result.floor().toDouble();
-    double targetPrice = double.parse(_stateProvider!.initialBuyQtyController.text.replaceAll(",",""));
+    double targetPrice = double.parse(
+        _stateProvider!.initialBuyQtyController.text.replaceAll(",", ""));
 
     print("below are values of buildBuyQtySlider");
     print(min);
@@ -931,29 +938,29 @@ class _CreateLadder3State extends State<CreateLadder3> {
     print(targetPrice);
     print(result);
     return Slider(
-      value: (_stateProvider!
-          .initialBuyQtyController.text == "")?min:(targetPrice > max)
-          ?max:(targetPrice < min)?min:targetPrice,
+      value: (_stateProvider!.initialBuyQtyController.text == "")
+          ? min
+          : (targetPrice > max)
+              ? max
+              : (targetPrice < min)
+                  ? min
+                  : targetPrice,
       max: max <= 1 ? 2 : max,
-      divisions: ((max-min) <= 0)?1:int.parse((max-min).toStringAsFixed(0)),
+      divisions:
+          ((max - min) <= 0) ? 1 : int.parse((max - min).toStringAsFixed(0)),
       min: min,
-      label: _stateProvider!
-          .initialBuyQtyController.text,
+      label: _stateProvider!.initialBuyQtyController.text,
       onChanged: (double value) {
-        _stateProvider!
-            .initialBuyQtyController.value = TextEditingValue(
+        _stateProvider!.initialBuyQtyController.value = TextEditingValue(
           text: value.toString(),
-          selection: TextSelection.fromPosition(
-              TextPosition(
-                  offset: _stateProvider!
-                      .initialBuyQtyController.selection.baseOffset)),
+          selection: TextSelection.fromPosition(TextPosition(
+              offset: _stateProvider!
+                  .initialBuyQtyController.selection.baseOffset)),
         );
-
 
         _stateProvider!.updateInitialBuyQuantity(
           _stateProvider!.initialBuyQtyController.text.replaceAll(',', ''),
-          _stateProvider!
-              .initialBuyQtyController.selection.baseOffset,
+          _stateProvider!.initialBuyQtyController.selection.baseOffset,
         );
       },
     );

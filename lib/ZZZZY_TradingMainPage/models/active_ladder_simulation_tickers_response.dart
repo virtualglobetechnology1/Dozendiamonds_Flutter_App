@@ -1,6 +1,6 @@
 import 'package:dozen_diamond/global/models/api_request_response.dart';
 
-class ActiveLadderSimulationTickersResponse implements ApiRequestResponse{
+class ActiveLadderSimulationTickersResponse implements ApiRequestResponse {
   bool? status;
   String? message;
   List<Data>? data;
@@ -32,16 +32,27 @@ class ActiveLadderSimulationTickersResponse implements ApiRequestResponse{
   }
 }
 
-class Data implements ApiRequestResponse{
+class Data implements ApiRequestResponse {
   int? ladTickerId;
   String? ladTicker;
+  double? ladInitialBuyPrice;
+  double? ladCurrentPrice;
+  double? ladStepSize;
 
-  Data({this.ladTickerId, this.ladTicker});
+  Data(
+      {this.ladTickerId,
+      this.ladTicker,
+      this.ladInitialBuyPrice,
+      this.ladCurrentPrice,
+      this.ladStepSize});
 
   @override
   Data fromJson(Map<String, dynamic> json) {
     ladTickerId = json['lad_ticker_id'];
     ladTicker = json['lad_ticker'];
+    ladInitialBuyPrice = json['lad_initial_buy_price'];
+    ladCurrentPrice = json['lad_current_price'];
+    ladStepSize = json['lad_step_size'];
     return this;
   }
 
@@ -50,7 +61,9 @@ class Data implements ApiRequestResponse{
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['lad_ticker_id'] = this.ladTickerId;
     data['lad_ticker'] = this.ladTicker;
+    data['lad_initial_buy_price'] = this.ladInitialBuyPrice;
+    data['lad_current_price'] = this.ladCurrentPrice;
+    data['lad_step_size'] = this.ladStepSize;
     return data;
   }
 }
-

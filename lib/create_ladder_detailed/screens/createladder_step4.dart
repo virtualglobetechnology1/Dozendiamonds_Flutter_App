@@ -147,14 +147,16 @@ class _CreateLadder4State extends State<CreateLadder4> {
           children: [
             Row(
               children: [
-                Text("Steps Below (SB)", style: TextStyle(fontSize: 16)),
+                Text("Steps Below (SB)",
+                    style: TextStyle(fontSize: 16, color: Colors.black)),
                 SizedBox(
                   width: 27,
                   height: 27,
                   child: InfoIconDisplay().infoIconDisplay(
                       context,
                       termsInfoConstant.titleNumberOfStepsBelow,
-                      termsInfoConstant.messageNumberOfStepsBelow),
+                      termsInfoConstant.messageNumberOfStepsBelow,
+                      color: Colors.black),
                 )
               ],
             ),
@@ -166,12 +168,13 @@ class _CreateLadder4State extends State<CreateLadder4> {
               width: 50,
               padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
               decoration: BoxDecoration(
-                  color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+                  color: Color.fromARGB(255, 21, 24, 31),
+                  borderRadius: BorderRadius.circular(5)),
               child: Text(
                 " ${_stateProvider!.numberOfStepsBelow}",
                 style: TextStyle(
                     fontSize: 14,
-                    color: Colors.black,
+                    color: Colors.white,
                     fontWeight: FontWeight.w600),
               ),
             ),
@@ -192,14 +195,16 @@ class _CreateLadder4State extends State<CreateLadder4> {
               children: [
                 Row(
                   children: [
-                    Text("Order Size", style: TextStyle(fontSize: 16)),
+                    Text("Order Size",
+                        style: TextStyle(fontSize: 16, color: Colors.black)),
                     SizedBox(
                       height: 27,
                       width: 27,
                       child: InfoIconDisplay().infoIconDisplay(
                           context,
                           termsInfoConstant.titleDefaultBuySellQty,
-                          termsInfoConstant.messageDefaultBuySellQty),
+                          termsInfoConstant.messageDefaultBuySellQty,
+                          color: Colors.black),
                     ),
                   ],
                 ),
@@ -211,12 +216,13 @@ class _CreateLadder4State extends State<CreateLadder4> {
               width: 50,
               padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
               decoration: BoxDecoration(
-                  color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+                  color: Color.fromARGB(255, 21, 24, 31),
+                  borderRadius: BorderRadius.circular(5)),
               child: Text(
                 " ${_stateProvider!.buySellQtyController.text}",
                 style: TextStyle(
                     fontSize: 14,
-                    color: Colors.black,
+                    color: Colors.white,
                     fontWeight: FontWeight.w600),
               ),
             ),
@@ -248,14 +254,16 @@ class _CreateLadder4State extends State<CreateLadder4> {
       children: [
         Row(
           children: [
-            Text("Calculated Steps above", style: TextStyle(fontSize: 16)),
+            Text("Calculated Steps above",
+                style: TextStyle(fontSize: 16, color: Colors.black)),
             SizedBox(
               width: 27,
               height: 27,
               child: InfoIconDisplay().infoIconDisplay(
                   context,
                   termsInfoConstant.titleDefaultBuySellQty,
-                  termsInfoConstant.messageDefaultBuySellQty),
+                  termsInfoConstant.messageDefaultBuySellQty,
+                  color: Colors.black),
             )
           ],
         ),
@@ -264,12 +272,13 @@ class _CreateLadder4State extends State<CreateLadder4> {
           width: 70,
           padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
           decoration: BoxDecoration(
-              color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+              color: Color.fromARGB(255, 21, 24, 31),
+              borderRadius: BorderRadius.circular(5)),
           child: Text(
             "${_stateProvider!.calculatedNumberOfStepsAbove}",
             // "${numToComma(_stateProvider!.calculatedNumberOfStepsAbove)}",
             style: TextStyle(
-                fontSize: 16, color: Colors.black, fontWeight: FontWeight.w600),
+                fontSize: 16, color: Colors.white, fontWeight: FontWeight.w600),
           ),
         ),
       ],
@@ -730,14 +739,16 @@ class _CreateLadder4State extends State<CreateLadder4> {
       children: [
         Row(
           children: [
-            Text("Calculated Step Size", style: TextStyle(fontSize: 16)),
+            Text("Calculated Step Size",
+                style: TextStyle(fontSize: 16, color: Colors.black)),
             SizedBox(
               width: 27,
               height: 27,
               child: InfoIconDisplay().infoIconDisplay(
                   context,
                   termsInfoConstant.titleDefaultBuySellQty,
-                  termsInfoConstant.messageDefaultBuySellQty),
+                  termsInfoConstant.messageDefaultBuySellQty,
+                  color: Colors.black),
             )
           ],
         ),
@@ -746,11 +757,12 @@ class _CreateLadder4State extends State<CreateLadder4> {
           width: 100,
           padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
           decoration: BoxDecoration(
-              color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+              color: Color.fromARGB(255, 21, 24, 31),
+              borderRadius: BorderRadius.circular(5)),
           child: Text(
             "${currencyConstantsProvider.currency} ${numToComma(_stateProvider!.calculatedStepSize)}",
             style: TextStyle(
-                fontSize: 16, color: Colors.black, fontWeight: FontWeight.w600),
+                fontSize: 16, color: Colors.white, fontWeight: FontWeight.w600),
           ),
         ),
       ],
@@ -1051,41 +1063,50 @@ class _CreateLadder4State extends State<CreateLadder4> {
                                                   actualCashAllocatedUi(
                                                       currencyConstantsProvider),
                                                   ///////////////////////////////////
-                                                  Divider(
-                                                      height: 2,
-                                                      color: Colors.white),
+
                                                   SizedBox(
                                                     height: 2,
                                                   ),
-                                                  numberOfPriceStepBetweenInitialBuyAndTarget(),
-                                                  SizedBox(height: 5),
-                                                  numberOfStepsBelowUi(),
-                                                  SizedBox(height: 5),
-                                                  calculatedStepSize(),
-                                                  SizedBox(height: 5),
-                                                  buySellQtyUi(value),
-                                                  if (_stateProvider!
-                                                          .buySellQtyWarning
-                                                          .length !=
-                                                      0)
-                                                    buySellQtyWarningUi(),
-                                                  formulaCheckBox(true),
-                                                  _stateProvider!
-                                                          .displayFormulaOfOrderSize
-                                                      ? buySellQtyFormulaUi(
-                                                          value.ceilBuySellQty)
-                                                      : SizedBox(),
-                                                  SizedBox(
-                                                    height: 2,
-                                                  ),
-                                                  //////////////////
-                                                  Divider(
-                                                    color: Colors.white,
-                                                    height: 2,
-                                                  ),
-                                                  SizedBox(
-                                                    height: 5,
-                                                  ),
+                                                  Container(
+                                                      decoration: BoxDecoration(
+                                                          color: Colors.grey,
+                                                          borderRadius:
+                                                              BorderRadius.all(
+                                                                  Radius
+                                                                      .circular(
+                                                                          4.0))),
+                                                      child: Column(
+                                                        children: [
+                                                          numberOfPriceStepBetweenInitialBuyAndTarget(),
+                                                          SizedBox(height: 5),
+                                                          numberOfStepsBelowUi(),
+                                                          SizedBox(height: 5),
+                                                          calculatedStepSize(),
+                                                          SizedBox(height: 5),
+                                                          buySellQtyUi(value),
+                                                          if (_stateProvider!
+                                                                  .buySellQtyWarning
+                                                                  .length !=
+                                                              0)
+                                                            buySellQtyWarningUi(),
+                                                          formulaCheckBox(true),
+                                                          _stateProvider!
+                                                                  .displayFormulaOfOrderSize
+                                                              ? buySellQtyFormulaUi(
+                                                                  value
+                                                                      .ceilBuySellQty)
+                                                              : SizedBox(),
+                                                          SizedBox(
+                                                            height: 2,
+                                                          ),
+                                                          //////////////////
+
+                                                          SizedBox(
+                                                            height: 5,
+                                                          ),
+                                                        ],
+                                                      )),
+
                                                   suggestedNumberOfStepsAbove(),
                                                   if (_stateProvider!
                                                           .numberOfStepsAboveWarning
@@ -1269,19 +1290,19 @@ class _CreateLadder4State extends State<CreateLadder4> {
   Widget buildStepAboveSuggestedSlider(BuildContext context) {
     double min = 1;
     double max = 2;
-    if(_stateProvider!
-        .ladderCreationParametersScreen3.clpInitialBuyQuantity.text.isNotEmpty) {
+    if (_stateProvider!.ladderCreationParametersScreen3.clpInitialBuyQuantity
+        .text.isNotEmpty) {
       max = double.parse(_stateProvider!
           .ladderCreationParametersScreen3.clpInitialBuyQuantity.text
           .replaceAll(",", ""));
     }
 
     double stepsAbove = 1;
-    if(_stateProvider!.numberOfStepsAboveController.text.isNotEmpty) {
-      stepsAbove = double.parse(
-          _stateProvider!.numberOfStepsAboveController.text.replaceAll(",", ""));
+    if (_stateProvider!.numberOfStepsAboveController.text.isNotEmpty) {
+      stepsAbove = double.parse(_stateProvider!
+          .numberOfStepsAboveController.text
+          .replaceAll(",", ""));
     }
-
 
     print("below are values of buildBuyQtySliderbuildStepAboveSuggestedSlider");
     print(min);
@@ -1298,7 +1319,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   ? min
                   : stepsAbove,
       max: max <= 1 ? 2 : max,
-      divisions: ((max-min) <= 0)?10:int.parse((max - min).toStringAsFixed(0)),
+      divisions:
+          ((max - min) <= 0) ? 10 : int.parse((max - min).toStringAsFixed(0)),
       min: min,
       label: _stateProvider!.numberOfStepsAboveController.text,
       onChanged: (double value) {
@@ -1362,7 +1384,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                   ? min
                   : stepsAbove,
       max: max <= 1 ? 2 : max,
-      divisions: ((max-min) <= 0)?1:int.parse((max - min).toStringAsFixed(0)),
+      divisions:
+          ((max - min) <= 0) ? 1 : int.parse((max - min).toStringAsFixed(0)),
       min: min,
       label: _stateProvider!.stepSizeController.text,
       onChanged: (double value) {

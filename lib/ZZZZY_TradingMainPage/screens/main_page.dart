@@ -853,7 +853,16 @@ class _MainPageState extends State<MainPage>
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(1000)),
                   child: InkWell(
-                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      splashFactory: NoSplash.splashFactory,
+                      onTapDown: (details) => {
+                            _tradeMainProvider?.colorOfIncrementButton =
+                                Colors.purple
+                          },
+                      onTapUp: (details) => {
+                            _tradeMainProvider?.colorOfIncrementButton =
+                                Colors.green
+                          },
                       onTap: () async {
                         if (_tradeMainProvider!
                                     .selectedTickerForSimulation.ticker !=
@@ -867,15 +876,18 @@ class _MainPageState extends State<MainPage>
                                   .selectedTickerForSimulation.tickerId,
                               context);
                           refreshDataAtSimulation();
+                          Fluttertoast.showToast(
+                              msg: "Price increased",
+                              backgroundColor: Colors.green);
                         } else {
                           Fluttertoast.showToast(
                               msg:
                                   "Please select ticker from dropdown for simulation");
                         }
                       },
-                      child: const FaIcon(
+                      child: FaIcon(
                         FontAwesomeIcons.circleArrowUp,
-                        color: Color.fromARGB(216, 0, 255, 8),
+                        color: _tradeMainProvider?.colorOfIncrementButton,
                       )),
                 ),
               SizedBox(
@@ -887,7 +899,15 @@ class _MainPageState extends State<MainPage>
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(100)),
                   child: InkWell(
-                    splashColor: Colors.transparent,
+                    highlightColor: Colors.transparent,
+                    splashFactory: NoSplash.splashFactory,
+                    onTapDown: (details) => {
+                      _tradeMainProvider?.colorOfDecrementButton = Colors.yellow
+                      // Color.fromARGB(255, 255, 0, 85)
+                    },
+                    onTapUp: (details) => {
+                      _tradeMainProvider?.colorOfDecrementButton = Colors.red
+                    },
                     onTap: () async {
                       if (_tradeMainProvider!
                               .selectedTickerForSimulation.ticker !=
@@ -900,18 +920,28 @@ class _MainPageState extends State<MainPage>
                                 .selectedTickerForSimulation.tickerId,
                             context);
                         refreshDataAtSimulation();
+                        Fluttertoast.showToast(
+                            msg: "Price dropped", backgroundColor: Colors.red);
                       } else {
                         Fluttertoast.showToast(
                             msg:
                                 "Please select ticker from dropdown for simulation");
                       }
                     },
-                    child: const FaIcon(
+                    child: FaIcon(
                       FontAwesomeIcons.circleArrowDown,
-                      color: Color.fromARGB(255, 255, 0, 0),
+                      color: _tradeMainProvider?.colorOfDecrementButton,
                     ),
                   ),
-                )
+                ),
+              SizedBox(
+                width: 60,
+              ),
+              _tradeMainProvider!.selectedTickerForSimulation.ticker !=
+                      "Select ticker"
+                  ? Text(
+                      "${((tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice) / tradeMainState.ladStepSize).toStringAsFixed(2)} / ${(tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice).toStringAsFixed(2)}")
+                  : SizedBox(),
             ],
           ),
         ],

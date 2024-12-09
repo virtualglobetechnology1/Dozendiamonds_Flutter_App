@@ -1,3 +1,5 @@
+import 'dart:js_util';
+
 import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
@@ -23,6 +25,20 @@ enum TradingOptions {
 }
 
 class TradeMainProvider extends ChangeNotifier {
+  Color _colorOfIncrementButton = Colors.green;
+  Color get colorOfIncrementButton => _colorOfIncrementButton;
+  set colorOfIncrementButton(Color colorOfIncrementButtonBunch) {
+    _colorOfIncrementButton = colorOfIncrementButtonBunch;
+    notifyListeners();
+  }
+
+  Color _colorOfDecrementButton = Colors.red;
+  Color get colorOfDecrementButton => _colorOfDecrementButton;
+  set colorOfDecrementButton(Color colorOfDecrementButtonBunch) {
+    _colorOfDecrementButton = colorOfDecrementButtonBunch;
+    notifyListeners();
+  }
+
   bool _isLoading = true;
   bool _togglePriceAboveTradeReturn = true;
   bool _isStartTrading = false;
@@ -36,6 +52,27 @@ class TradeMainProvider extends ChangeNotifier {
   bool? _singleActiveLadderStatus = false;
   int _tabBarIndex = 0;
   bool _singleLadderExist = false;
+
+  double _firstLadderInitialBuyPrice = 0.0;
+  double get firstLadderInitialBuyPrice => _firstLadderInitialBuyPrice;
+  set firstLadderInitialBuyPrice(double firstLadderInitialBuyPriceBunch) {
+    _firstLadderInitialBuyPrice = firstLadderInitialBuyPriceBunch;
+    notifyListeners();
+  }
+
+  double _ladCurrentPrice = 0.0;
+  double get ladCurrentPrice => _ladCurrentPrice;
+  set ladCurrentPrice(double ladCurrentPriceBunch) {
+    _ladCurrentPrice = ladCurrentPriceBunch;
+    notifyListeners();
+  }
+
+  double _ladStepSize = 0.0;
+  double get ladStepSize => _ladStepSize;
+  set ladStepSize(double ladStepSizeBunch) {
+    _ladStepSize = ladStepSizeBunch;
+    notifyListeners();
+  }
 
   IsAbleToSendCsv _isAbleToSendCsv = IsAbleToSendCsv(
     position: false,
@@ -119,11 +156,13 @@ class TradeMainProvider extends ChangeNotifier {
     if (indexValue == 0) {
       await SettingRestApiService().switchingTradeMode(
           // SwitchingTradingModeRequest(tradingMode: "SIMULATION")); //'Simulation'));
-          SwitchingTradingModeRequest(tradingMode: "SIMULATION-PAPER")); //'Simulation'));
+          SwitchingTradingModeRequest(
+              tradingMode: "SIMULATION-PAPER")); //'Simulation'));
     } else if (indexValue == 1) {
       await SettingRestApiService().switchingTradeMode(
           // SwitchingTradingModeRequest(tradingMode: "PRACTICEMARKET")); //'PracticeMarket'));
-          SwitchingTradingModeRequest(tradingMode: "REALTIME-PAPER")); //'PracticeMarket'));
+          SwitchingTradingModeRequest(
+              tradingMode: "REALTIME-PAPER")); //'PracticeMarket'));
     } else {
       await SettingRestApiService().switchingTradeMode(
           // SwitchingTradingModeRequest(tradingMode: "REALMARKET")); //'RealMarket'));
@@ -165,6 +204,11 @@ class TradeMainProvider extends ChangeNotifier {
         _activeLadderTickers += activeLadderSimulationsTickers;
         i = activeLadderTickers.indexOf(_selectedTickerForSimulation);
         _selectedTickerForSimulation = activeLadderTickers[i == -1 ? 0 : i];
+
+        _firstLadderInitialBuyPrice =
+            value.data![i == -1 ? 0 : i].ladInitialBuyPrice ?? 0.0;
+        _ladCurrentPrice = value.data![i == -1 ? 0 : i].ladCurrentPrice ?? 0.0;
+        _ladStepSize = value.data![i == -1 ? 0 : i].ladStepSize ?? 0.0;
         if (_activeLadderTickers.length == 2 &&
             Provider.of<LadderProvider>(ctx, listen: false)
                     .stockLadders
@@ -243,13 +287,14 @@ class TradeMainProvider extends ChangeNotifier {
         updateSimulationVisibility = res.data?.isStartTradingOn ?? false;
         _isAbleToSendCsv = res.data!.isAbleToSendCsv!;
         _singleLadderExist = res.data!.anyLadderExists!;
+
         if ((res.data!.currentTradingStatus ?? "").toUpperCase() ==
             "SIMULATION-PAPER") {
-            // "SIMULATION") {
+          // "SIMULATION") {
           tradingOptions = TradingOptions.simulationTradingWithSimulatedPrices;
         } else if ((res.data!.currentTradingStatus ?? "").toUpperCase() ==
             "REALTIME-PAPER") {
-            // "PRACTICEMARKET") {
+          // "PRACTICEMARKET") {
           tradingOptions = TradingOptions.simulationTradingWithRealValues;
         } else {
           tradingOptions = TradingOptions.tradingWithRealCash;
