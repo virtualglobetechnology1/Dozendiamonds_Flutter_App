@@ -1020,17 +1020,12 @@ class _LadderTabState extends State<LadderTab> {
                             await EmptyLadderService().cashEmptyLadder(
                                 CashEmptyLadderRequest(ladId: ladderData.ladId),
                                 context);
-
-
                           },
                           child: Text("Proceed",
                               style: TextStyle(color: Colors.red))),
                       TextButton(
                           onPressed: () {
-
-
                             Navigator.pop(context);
-
                           },
                           child: Text("Cancel")),
                     ],
@@ -1572,6 +1567,7 @@ class _LadderTabState extends State<LadderTab> {
                     ],
                   ),
                 ),
+
                 Container(
                   alignment: Alignment.topLeft,
                   child: Row(
@@ -1589,6 +1585,34 @@ class _LadderTabState extends State<LadderTab> {
                       ),
                       Text(
                         "${((ladderData.ladCurrentQuantity == 0 ? ladderData.ladInitialBuyQuantity : ladderData.ladCurrentQuantity) / ladderData.ladDefaultBuySellQuantity).toStringAsFixed(2)}/${(stockData.currentPrice / ladderData.ladStepSize).floor()}",
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: !value.defaultTheme
+                              ? Color.fromARGB(255, 222, 142, 13)
+                              : Color.fromARGB(255, 226, 98, 43),
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  alignment: Alignment.topLeft,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Steps/Price Moved:",
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: !value.defaultTheme
+                              ? Color.fromARGB(255, 222, 142, 13)
+                              : Color.fromARGB(255, 226, 98, 43),
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                      Text(
+                        "${((stockData.currentPrice - ladderData.ladInitialBuyPrice) / ladderData.ladStepSize).toStringAsFixed(2)}/${(stockData.currentPrice - ladderData.ladInitialBuyPrice).toStringAsFixed(2)}",
                         style: TextStyle(
                           fontSize: 16,
                           color: !value.defaultTheme

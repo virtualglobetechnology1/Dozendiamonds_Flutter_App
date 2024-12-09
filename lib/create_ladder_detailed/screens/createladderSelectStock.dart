@@ -282,13 +282,14 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               Expanded(
                 child: IconButton(
                   onPressed: () {
-                    if(listofData.length == 1) {
-                      stateProvider!.removeSingleStockAndLadders(stockListIndex);
+                    if (listofData.length == 1) {
+                      stateProvider!
+                          .removeSingleStockAndLadders(stockListIndex);
                       _navigationProvider.selectedIndex = 3;
                     } else {
-                      stateProvider!.removeSingleStockAndLadders(stockListIndex);
+                      stateProvider!
+                          .removeSingleStockAndLadders(stockListIndex);
                     }
-
                   },
                   icon: Icon(
                     Icons.remove_circle_outline,
@@ -348,7 +349,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       stateProvider?.updateSumOfAssignedCashForLadder = sum;
                       print("Parsed value: $parsedValue");
                       if (sum >
-                          (stateProvider!.accountUnallocatedCash ?? 0.0)) {
+                          (stateProvider!.accountCashForNewLadders ?? 0.0)) {
                         stateProvider!.insufficientCashAllocated = true;
                       } else {
                         stateProvider!.insufficientCashAllocated = false;
@@ -572,7 +573,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           return Center(
             child: ElevatedButton(
               onPressed: () async {
-
                 // ----------------------------
                 // double sum = 0;
                 // for (int i = 0;
@@ -612,10 +612,12 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
                 // -------------------------------------------
 
-                double unallocatedCash = stateProvider!.accountUnallocatedCash ?? 0.0;
-                double assignedCash = stateProvider!.sumOfAssignedCashForLadder ?? 0.0;
+                double cashForNewLadders =
+                    stateProvider!.accountCashForNewLadders ?? 0.0;
+                double assignedCash =
+                    stateProvider!.sumOfAssignedCashForLadder ?? 0.0;
 
-                double unAssignedCash = unallocatedCash - assignedCash;
+                double unAssignedCash = cashForNewLadders - assignedCash;
                 if (stateProvider!.insufficientCashAllocated) {
                   showDialog(
                     context: context,
@@ -627,16 +629,13 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                     },
                   );
                 } else if (unAssignedCash < 0) {
-
                   showDialog(
                     context: context,
                     barrierDismissible: false,
                     builder: (context) {
                       return warningMessageDialog(
-                          "In Sufficient Cash",
-                          context);
+                          "In Sufficient Cash", context);
                     },
-
                   );
                 } else {
                   print("help is here ${value.ladderCreationScreen1.length}");
@@ -816,15 +815,10 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Text("UnAssigned Cash:"),
           Consumer<CreateLadderProvider>(builder: (context, value, child) {
-            double unallocatedCash = value.accountUnallocatedCash ?? 0.0;
+            double cashForNewLadders = value.accountCashForNewLadders ?? 0.0;
             double assignedCash = value.sumOfAssignedCashForLadder ?? 0.0;
 
-            double result = unallocatedCash - assignedCash;
-
-            // Debugging print statements
-            print("Unallocated Cash: $unallocatedCash");
-            print("Assigned Cash: $assignedCash");
-            print("Result: $result");
+            double result = cashForNewLadders - assignedCash;
 
             return Text("${amountToInrFormat(context, result)}");
           })

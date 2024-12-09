@@ -20,6 +20,8 @@ class Ladder {
   final int? ladDefinitionId;
   final int? ladPositionId;
   final String ladTicker;
+  final double ladStepsMoved;
+  final double ladPriceMoved;
   final String ladName;
   final FilterOption ladStatus;
   final int? ladTickerId;
@@ -51,6 +53,8 @@ class Ladder {
     this.isVisible = true, // Default value for visibility
     required this.ladId,
     required this.ladUserId,
+    this.ladStepsMoved = 0.0,
+    this.ladPriceMoved = 0.0,
     this.ladDefinitionId,
     this.ladPositionId,
     required this.ladTicker,

@@ -1,8 +1,8 @@
 class ApiConstant {
-  static const domain = 'https://jhthkkgf-3000.inc1.devtunnels.ms';
+  // static const domain = 'http://localhost:3000';
   // static const domain = 'https://api-app-backup-1.dozendiamonds.com'; // backup1
-  // static const domain =
-  //     'https://api-app.dozendiamonds.com'; //app.dozendiamonds.com
+  static const domain =
+      'https://api-app.dozendiamonds.com'; //app.dozendiamonds.com
   static const api = '/api';
   static const version = '1';
   static const baseUrl_v2 = "$domain/api/v1/user/";
