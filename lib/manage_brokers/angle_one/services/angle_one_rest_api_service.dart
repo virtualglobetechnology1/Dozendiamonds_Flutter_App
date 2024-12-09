@@ -11,6 +11,7 @@ import '../../../../global/constants/app_modules.dart';
 import '../../../../global/functions/http_api_helpers.dart';
 import '../../../../global/models/http_api_exception.dart';
 import '../models/angle_one_login_response.dart';
+import '../models/angle_one_logout_response.dart';
 
 class AngleOneRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -48,6 +49,34 @@ class AngleOneRestApiService {
       print(response.body);
       if (httpStatusChecker(response)) {
         return AngleOneLoginResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<AngleOneLogoutResponse> doAngleOneLogout(
+      Map<String, dynamic>? requestBody) async {
+    // String tempbaseUrl_v2 = "https://2fw8x25q-3000.inc1.devtunnels.ms/api/v1/user/";
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await getUserID();
+      var url = Uri.parse("$baseUrl_v2$userId/angelOneCustomerLogout");
+      // var url = Uri.parse("$tempbaseUrl_v2$userId/smcTradeCustomerAccessToken");
+      var payload = json.encode(requestBody);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(payload);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return AngleOneLogoutResponse.fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

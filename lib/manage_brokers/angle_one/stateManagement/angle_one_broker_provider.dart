@@ -5,6 +5,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../../global/models/http_api_exception.dart';
 import '../models/angle_one_login_response.dart';
+import '../models/angle_one_logout_response.dart';
 import '../services/angle_one_rest_api_service.dart';
 
 class AngleOneBrokersProvider extends ChangeNotifier {
@@ -66,6 +67,35 @@ class AngleOneBrokersProvider extends ChangeNotifier {
 
       AngleOneLoginResponse? res =
       await AngleOneRestApiService().doAngleOneLogin(request);
+
+      if(res.message!.toLowerCase() == "access token generated successfully") {
+        Fluttertoast.showToast(msg: res.message ?? "");
+        return true;
+      } else {
+        return false;
+      }
+
+      return false;
+
+    } on HttpApiException catch (err) {
+      print(err.errorSuggestion);
+      print(err.errorTitle);
+      print(err.errorCode);
+      Fluttertoast.showToast(msg: err.errorTitle);
+      return false;
+    }
+  }
+
+  Future<bool> doAngleOneLogout() async {
+    try {
+
+      Map<String, dynamic> request = {
+        "clientcode": angleOneClientCodeTextController.text,
+
+      };
+
+      AngleOneLogoutResponse? res =
+      await AngleOneRestApiService().doAngleOneLogout(request);
 
       if(res.message!.toLowerCase() == "access token generated successfully") {
         Fluttertoast.showToast(msg: res.message ?? "");
