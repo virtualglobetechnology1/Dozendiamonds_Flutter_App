@@ -174,16 +174,19 @@ class WatchlistProvider extends ChangeNotifier {
   Future<bool> addToWatchlist(List<SelectedTickerModel> selectedTickers) async {
     try {
 
-      List<Map<String, dynamic>> dataList = [];
+      // List<Map<String, dynamic>> dataList = [];
+      List<String> dataList = [];
       for(int i=0; i< selectedTickers.length; i++) {
-        Map<String, dynamic> data = {
-          "ss_id": selectedTickers[i].ssId,
-        };
-        dataList.add(data);
+        // Map<String, dynamic> data = {
+        //   "ss_id": selectedTickers[i].ssId,
+        // };
+        // dataList.add(data);
+        dataList.add(selectedTickers[i].ssId.toString());
       }
 
       Map<String, dynamic> request = {
-        'data': dataList,
+        // 'data': dataList,
+        'ss_id': dataList,
       };
 
 
