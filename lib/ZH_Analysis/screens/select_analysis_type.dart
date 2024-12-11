@@ -26,6 +26,9 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../ZH_analysisProfitVsPrice/screens/analysis_price_vs_number_of_stocks_screen.dart';
+import '../../ZH_analysisProfitVsPrice/screens/analysis_price_vs_value_screen.dart';
+import '../../ZH_analysisProfitVsPrice/screens/analysis_value_vs_number_of_stocks_screen.dart';
 import '../services/analytics_rest_api_service.dart';
 
 class SelectAnalysisType extends StatefulWidget {
@@ -143,18 +146,33 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               userSelectedAnalysis: analysisType,
               userSelectedStock: _selectedStock!,
             );
+          // case 2:
+          //   return AnalysisPriceVsNumberOfStocks(
+          //     userSelectedAnalysis: analysisType,
+          //     userSelectedStock: _selectedStock!,
+          //   );
           case 2:
-            return AnalysisPriceVsNumberOfStocks(
+            return AnalysisPriceVsNumberOfStocksScreen(
               userSelectedAnalysis: analysisType,
               userSelectedStock: _selectedStock!,
             );
+          // case 3:
+          //   return AnalysisPriceVsValue(
+          //     userSelectedAnalysis: analysisType,
+          //     userSelectedStock: _selectedStock!,
+          //   );
           case 3:
-            return AnalysisPriceVsValue(
+            return AnalysisPriceVsValueScreen(
               userSelectedAnalysis: analysisType,
               userSelectedStock: _selectedStock!,
             );
+          // case 4:
+          //   return AnalysisValueVsNumberOfStocks(
+          //     userSelectedAnalysis: analysisType,
+          //     userSelectedStock: _selectedStock!,
+          //   );
           case 4:
-            return AnalysisValueVsNumberOfStocks(
+            return AnalysisValueVsNumberOfStocksScreen(
               userSelectedAnalysis: analysisType,
               userSelectedStock: _selectedStock!,
             );
