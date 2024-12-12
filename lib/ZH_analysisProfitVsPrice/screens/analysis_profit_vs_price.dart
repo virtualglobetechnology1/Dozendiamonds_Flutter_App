@@ -187,6 +187,8 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
     );
   }
 
+  double maxMinY = 0;
+
   Future<void> getProfitVsPriceGraphData() async {
     print("inside getProfitVsPriceGraphData");
     try {
@@ -225,8 +227,18 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                 "product of units and price ${((entry.units ?? 0) * (entry.price ?? 0.0))}");
             double profit = (entry.cashGain ?? 0.0) +
                 ((entry.units ?? 0) * (entry.price ?? 0.0));
-            print("the graphData is here $profit");
+            print("------------------------");
+            print(entry.cashGain);
+            print(entry.units);
+            print(entry.price);
+            print("the graphData is here profit $profit");
+
             hiddenGraphData.add(FlSpot(entry.price ?? 0.0, profit));
+
+            setState((){
+              maxMinY = hiddenGraphData.map((point) => point.y).reduce((a, b) => a > b ? a : b);
+            });
+
           }
         }
 
@@ -356,7 +368,11 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                 color: Colors.white, dashArray: [10, 5], strokeWidth: 0.6);
           },
         ),
-        maxY: null,
+        // maxY: null,
+        // maxY: 750000,
+        // minY: -750000,
+        // maxY: maxMinY,
+        // minY: -maxMinY,
         lineTouchData: LineTouchData(
           // touchCallback: (p0, p1) {
           //   print("pak ${p1!.lineBarSpots!.length}");
@@ -367,11 +383,15 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
 
                 for (int i = 0; i < value.length; i++) {
                   if (i == value.length - 1) {
-                    tooltipData
-                        .add(LineTooltipItem("", TextStyle(fontSize: 0)));
+                    // tooltipData
+                    //     .add(LineTooltipItem("", TextStyle(fontSize: 0)));
+                    tooltipData.add(LineTooltipItem(
+                        "${i == 0 ? 'Price: ${value[i].x}\n' : ''}Profit: ${value[i].y.toStringAsFixed(2)}",
+                        TextStyle(color: Colors.white),
+                        textAlign: TextAlign.left));
                   } else {
                     tooltipData.add(LineTooltipItem(
-                        "${i == 0 ? 'Price: ${value[i].x}\n' : ''}Profit: ${value[i].y}",
+                        "${i == 0 ? 'Price: ${value[i].x}\n' : ''}Profit: ${value[i].y.toStringAsFixed(2)}",
                         TextStyle(color: Colors.white),
                         textAlign: TextAlign.left));
                   }
