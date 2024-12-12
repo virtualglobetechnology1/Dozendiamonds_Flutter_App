@@ -380,7 +380,7 @@ class ReplicateOrReduceScreen extends StatelessWidget {
                   width: 27,
                   height: 27,
                   child: InfoIconDisplay().infoIconDisplay(context,
-                      "Reduce Units", "Unit that you want to Replicate"),
+                      "Reduce Units", "Unit that you want to Reduce"),
                 )
               ],
             ),
