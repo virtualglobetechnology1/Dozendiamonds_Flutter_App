@@ -154,7 +154,7 @@ class SearchProvider extends ChangeNotifier {
   }
 
   List<String> _filterList = [
-    "Select stocks by sector",
+    "Select stocks by Sector",
     "Select stocks by Name/Ticker",
     "Recommended stocks based on extra cash",
     "Recommended ETF's based on extra cash"

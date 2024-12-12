@@ -1,4 +1,5 @@
 import 'package:dozen_diamond/ZH_analysis/models/analysis_type.dart';
+import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/analyticsRequest.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -52,7 +53,11 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
   }
 
   loadData() async {
-    await _dateTimeState!.getExtraGraphData(_selectedStock);
+    await _dateTimeState!.getExtraGraphData(AnalyticsRequest(
+        startDate:
+            DateFormat('yyyy-MM-dd').format(_dateTimeState!.startFullDate),
+        endDate: DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),
+        stockName: _selectedStock));
     getExtraCashVsPriceGraphData(_dateTimeState!.extraCashGraphData);
   }
 
@@ -67,11 +72,11 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
     try {
       for (var i = 0; i < graphData.data!.length; i++) {
         hiddenGraphData.add(FlSpot(
-            double.parse((graphData.data![i].priceOfStock!).toString()),
+            double.parse((graphData.data![i].price!).toString()),
             double.tryParse((graphData.data![i].extraCash).toString()) ?? 0));
         selectedGraphData.add(LineChartBarData(
           spots: [
-            FlSpot(double.parse((graphData.data![i].priceOfStock!).toString()),
+            FlSpot(double.parse((graphData.data![i].price!).toString()),
                 double.tryParse((graphData.data![i].extraCash).toString()) ?? 0)
           ],
           barWidth: 10,
@@ -107,7 +112,7 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         ));
       }
 
-      int j=0;
+      int j = 0;
       selectedGraphData.add(LineChartBarData(
         spots: hiddenGraphData,
 
@@ -116,17 +121,15 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         barWidth: 1,
         dotData: FlDotData(
           getDotPainter: (p0, p1, p2, p3) {
-
-            if(j >= graphData.data!.length - 1) {
+            if (j >= graphData.data!.length - 1) {
               j = 0;
             } else {
               j++;
             }
 
-            if(j>graphData.data!.length - 1){
+            if (j > graphData.data!.length - 1) {
               j = graphData.data!.length - 1;
             }
-
 
             if (graphData.data![j].type?.toLowerCase() == 'buy') {
               if (j == 0) {

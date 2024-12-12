@@ -342,15 +342,14 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
 
       Fluttertoast.showToast(msg: res!.message!);
     } on HttpApiException catch (err) {
-
       print("error in the createLadder function $err");
       showDialog(
         context: context,
         builder: (context) {
           return errorDialog(err.errorTitle);
         },
-      ).then((onValue){
-        if(onValue == 'ladderCreated') {
+      ).then((onValue) {
+        if (onValue == 'ladderCreated') {
           Navigator.of(context).pop("ladderCreated");
         }
       });
@@ -406,7 +405,6 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                         ),
                       ),
                     ),
-
                   ],
                 )
               ],
@@ -818,7 +816,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               borderRadius: BorderRadius.circular(5),
             ),
             side: const BorderSide(
-              color: Colors.white,
+              color: Colors.transparent,
             ),
           ),
           onPressed: () {

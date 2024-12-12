@@ -178,7 +178,7 @@ class _SearchPageState extends State<SearchPage> {
                           child: ListTile(
                             dense: true,
                             trailing: Icon(
-                              e == 'Select stocks by sector' ||
+                              e == 'Select stocks by Sector' ||
                                       e == "Select stocks by Name/Ticker"
                                   ? Icons.arrow_forward_ios_rounded
                                   : Icons.lock,
@@ -191,10 +191,10 @@ class _SearchPageState extends State<SearchPage> {
                               e,
                               style: TextStyle(
                                   color: false // value.defaultTheme
-                                      ? e != 'Select stocks by sector'
+                                      ? e != 'Select stocks by Sector'
                                           ? Colors.grey
                                           : Colors.black
-                                      : e == 'Select stocks by sector' ||
+                                      : e == 'Select stocks by Sector' ||
                                               e ==
                                                   "Select stocks by Name/Ticker"
                                           ? Colors.white
@@ -203,7 +203,7 @@ class _SearchPageState extends State<SearchPage> {
                             ),
                             onTap: () async {
                               switch (e) {
-                                case "Select stocks by sector":
+                                case "Select stocks by Sector":
                                   {
                                     Navigator.pop(context);
                                     showDialog(
@@ -756,9 +756,8 @@ class _SearchPageState extends State<SearchPage> {
                 ),
               ),
               onPressed: () async {
-
-                watchlistProvider.addToWatchlist(searchProvider.selectedStockList.data!);
-
+                watchlistProvider
+                    .addToWatchlist(searchProvider.selectedStockList.data!);
               },
               child: const Text(
                 "Add to Watchlist",
@@ -766,7 +765,6 @@ class _SearchPageState extends State<SearchPage> {
               ),
             ),
           ),
-
           Container(
             margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
             height: 27,
@@ -788,8 +786,9 @@ class _SearchPageState extends State<SearchPage> {
                   }
                 },
                 style: ElevatedButton.styleFrom(),
-                child: Text('Assign cash',
-                    // style: TextStyle(fontSize: 17)
+                child: Text(
+                  'Assign cash',
+                  // style: TextStyle(fontSize: 17)
                 )),
           ),
         ],

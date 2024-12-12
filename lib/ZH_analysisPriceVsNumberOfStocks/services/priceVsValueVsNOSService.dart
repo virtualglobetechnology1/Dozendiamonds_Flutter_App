@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/analyticsRequest.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/closedOrderPriceAndUnits.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/priceVsValueVsNOSRequest.dart';
 import 'package:flutter/foundation.dart';
@@ -16,6 +17,7 @@ import '../models/ExtraCashVsPriceDataResponse.dart';
 class PriceVsValueVsNoOfStocks {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -23,9 +25,26 @@ class PriceVsValueVsNoOfStocks {
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<ExtraCashVsPriceDataResponse> extraCashVsPriceOfStocks() async {
-    return await DummyAnalysisPriceVsNumberOfStocksData()
-        .extraCashVsPriceOfStocksDummy();
+  Future<ExtraCashVsPriceDataResponse> extraCashVsPriceOfStocks(
+      AnalyticsRequest analyticsRequest) async {
+    try {
+      var _accessToken = await _generateToken;
+      var userId = await _getUserID;
+      var uri = Uri.parse("$baseUrl_v2$userId/analytics/extraCashVsPrice");
+      var payload = json.encode(analyticsRequest.toJson());
+      var response = await http.post(uri, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: _accessToken
+      });
+      if (httpStatusChecker(response)) {
+        var apiResponse = json.decode(response.body);
+        return ExtraCashVsPriceDataResponse().fromJson(apiResponse);
+      } else {
+        return ExtraCashVsPriceDataResponse();
+      }
+    } catch (e) {
+      throw e;
+    }
   }
 
   Future<ClosedOrderPriceAndUnitsResponse?> priceVsValueVsNumberOfStocks(

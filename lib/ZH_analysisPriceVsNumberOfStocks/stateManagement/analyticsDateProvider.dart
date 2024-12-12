@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/analyticsRequest.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/closedOrderPriceAndUnits.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/plotGraphData.dart';
 import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/priceVsValueVsNOSRequest.dart';
@@ -56,9 +57,9 @@ class DateTimeProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> getExtraGraphData(selectedStock) async {
-    extraCashGraphData =
-        await PriceVsValueVsNoOfStocks().extraCashVsPriceOfStocks();
+  Future<void> getExtraGraphData(AnalyticsRequest analyticsRequest) async {
+    extraCashGraphData = await PriceVsValueVsNoOfStocks()
+        .extraCashVsPriceOfStocks(analyticsRequest);
 
     print("below is extra cash graph data");
     print(extraCashGraphData.data!.isEmpty);
