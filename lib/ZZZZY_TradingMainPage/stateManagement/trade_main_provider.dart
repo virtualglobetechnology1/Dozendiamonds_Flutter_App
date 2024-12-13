@@ -46,6 +46,8 @@ class TradeMainProvider extends ChangeNotifier {
   List<SimulateTicker> _activeLadderTickers = [];
   SimulateTicker _selectedTickerForSimulation =
       SimulateTicker("Select ticker", -1);
+  SimulateTicker _selectedTickerForSimulationTemp =
+  SimulateTicker("Select ticker", -1);
   bool simulationVisibility = false;
   bool startTradingVisibility = false;
   bool? tradingStatus;
@@ -185,7 +187,7 @@ class TradeMainProvider extends ChangeNotifier {
   //   notifyListeners();
   // }
 
-  Future<bool> getActiveLadderTickers(BuildContext ctx) async {
+  Future<bool> getActiveLadderTickers(BuildContext ctx, {bool fromSimulationButtonUPAndDown = false}) async {
     try {
       ActiveLadderSimulationTickersResponse? value =
           await TradeMainRestApiService().fetchActiveLaddersimulationTickers();
@@ -199,11 +201,25 @@ class TradeMainProvider extends ChangeNotifier {
         }
         int i = 0;
         _isLoading = false;
-        _activeLadderTickers.clear();
-        _activeLadderTickers = [SimulateTicker("Select ticker", -1)];
-        _activeLadderTickers += activeLadderSimulationsTickers;
-        i = activeLadderTickers.indexOf(_selectedTickerForSimulation);
-        _selectedTickerForSimulation = activeLadderTickers[i == -1 ? 0 : i];
+
+        if(fromSimulationButtonUPAndDown == true) {
+
+        } else {
+          _activeLadderTickers.clear();
+          _activeLadderTickers = [SimulateTicker("Select ticker", -1)];
+          _activeLadderTickers += activeLadderSimulationsTickers;
+        }
+
+
+
+        if(fromSimulationButtonUPAndDown == true) {
+          i = activeLadderTickers.indexOf(_selectedTickerForSimulationTemp);
+          _selectedTickerForSimulationTemp = activeLadderTickers[i == -1 ? 0 : i];
+        } else {
+          i = activeLadderTickers.indexOf(_selectedTickerForSimulation);
+          _selectedTickerForSimulation = activeLadderTickers[i == -1 ? 0 : i];
+        }
+
 
         _firstLadderInitialBuyPrice =
             value.data![i == -1 ? 0 : i].ladInitialBuyPrice ?? 0.0;
@@ -214,7 +230,12 @@ class TradeMainProvider extends ChangeNotifier {
                     .stockLadders
                     .length ==
                 1) {
-          _selectedTickerForSimulation = activeLadderTickers[1];
+          if(fromSimulationButtonUPAndDown) {
+            _selectedTickerForSimulationTemp = activeLadderTickers[1];
+          } else {
+            _selectedTickerForSimulation = activeLadderTickers[1];
+          }
+
         }
         notifyListeners();
         return true;
