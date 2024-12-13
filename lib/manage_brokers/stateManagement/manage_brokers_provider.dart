@@ -58,6 +58,11 @@ class ManageBrokersProvider extends ChangeNotifier {
       "is_login": false,
     },
     {
+      "broker_name" : "Motilal Oswal",
+      "broker_image": "lib/manage_brokers/assets/motilal_oswal.jpg",
+      "is_login": false,
+    },
+    {
       "broker_name" : "Zerodha",
       "broker_image": "lib/manage_brokers/assets/zerodha.jpeg",
       "is_login": false,

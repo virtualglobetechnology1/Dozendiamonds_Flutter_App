@@ -37,6 +37,7 @@ import '../../manage_brokers/5paisa/stateManagement/5paisa_broker_provider.dart'
 import '../../manage_brokers/ICICISecurities/stateManagement/icici_security_provider.dart';
 import '../../manage_brokers/angle_one/stateManagement/angle_one_broker_provider.dart';
 import '../../manage_brokers/kotak_neo/stateManagement/kotak_neo_broker_provider.dart';
+import '../../manage_brokers/motilal_oswal/stateManagement/motilal_oswal_broker_provider.dart';
 import '../../manage_brokers/smc/stateManagement/smc_broker_provider.dart';
 import '../../manage_brokers/stateManagement/manage_brokers_provider.dart';
 import '../../manage_brokers/upstox/stateManagement/upstox_broker_provider.dart';
@@ -156,6 +157,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(
             value: AngleOneBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: EmptyLadderProvider()),
+        ChangeNotifierProvider.value(value: MotilalOswalBrokersProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
