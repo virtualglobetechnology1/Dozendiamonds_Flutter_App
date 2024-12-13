@@ -12,6 +12,7 @@ import '../5paisa/screens/enter_paach_paisa_details_screen.dart';
 import '../ICICISecurities/screens/enter_icici_security_details_screen.dart';
 import '../IIFL/screens/iifl_enter_client_id_and_secret_key_screen.dart';
 import '../kotak_neo/screens/enter_kotak_neo_details_screen.dart';
+import '../motilal_oswal/screens/enter_motilal_oswal_details_screen.dart';
 import '../smc/screens/enter_smc_details_screen.dart';
 import '../upstox/screens/upstox_enter_client_id_and_secret_key_screen.dart';
 
@@ -139,6 +140,12 @@ class BrokerList extends StatelessWidget {
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => EnterAngleOneDetailsScreen(),
+                  ),
+                );
+              } else if (broker['broker_name'] == "Motilal Oswal") {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => EnterMotilalOswalDetailsScreen(),
                   ),
                 );
               } else {

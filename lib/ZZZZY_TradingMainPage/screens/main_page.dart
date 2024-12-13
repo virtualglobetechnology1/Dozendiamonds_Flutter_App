@@ -876,7 +876,7 @@ class _MainPageState extends State<MainPage>
                                   .selectedTickerForSimulation.tickerId,
                               context);
                           refreshDataAtSimulation();
-                          tradeMainState.getActiveLadderTickers(context);
+                          tradeMainState.getActiveLadderTickers(context, fromSimulationButtonUPAndDown: true);
                           Fluttertoast.showToast(
                               msg: "Price increased",
                               backgroundColor: Colors.green);
@@ -921,7 +921,7 @@ class _MainPageState extends State<MainPage>
                                 .selectedTickerForSimulation.tickerId,
                             context);
                         refreshDataAtSimulation();
-                        tradeMainState.getActiveLadderTickers(context);
+                        tradeMainState.getActiveLadderTickers(context, fromSimulationButtonUPAndDown: true);
                         Fluttertoast.showToast(
                             msg: "Price dropped", backgroundColor: Colors.red);
                       } else {
