@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import '../../AA_positions/models/close_position_request.dart';
 import 'package:flutter/material.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/services/num_formatting.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/my_text_field.dart';
@@ -33,6 +34,7 @@ class _PositionsTabState extends State<PositionsTab> {
   LadderProvider? _ladderProvider;
   CurrencyConstants? _currencyConstantsProvider;
   String? stockName;
+  late ThemeProvider themeProvider;
 
   late PositionProvider positionProvider;
 
@@ -327,9 +329,9 @@ class _PositionsTabState extends State<PositionsTab> {
                           children: [
                             Text(
                               "${position.postnTicker}",
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 16,
-                                color: Colors.white,
+                                color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                                 // fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -343,7 +345,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           style: TextStyle(
                             fontSize: 16,
                             // color: Colors.awhite,
-                            color: Colors.yellow[200],
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -375,7 +377,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           style: TextStyle(
                             fontSize: 16,
                             // color: Colors.white,
-                            color: Colors.yellow[200],
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -384,7 +386,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           style: TextStyle(
                             fontSize: 16,
                             // color: Colors.white,
-                            color: Colors.yellow[200],
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -393,7 +395,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           style: TextStyle(
                             fontSize: 16,
                             // color: Colors.white,
-                            color: Colors.yellow[200],
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -402,7 +404,7 @@ class _PositionsTabState extends State<PositionsTab> {
                           style: TextStyle(
                             fontSize: 16,
                             // color: Colors.white,
-                            color: Colors.indigo[200],
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.indigo[200],
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -518,6 +520,7 @@ class _PositionsTabState extends State<PositionsTab> {
   @override
   Widget build(BuildContext context) {
     positionProvider = Provider.of<PositionProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Consumer<PositionProvider>(builder: (_, state, __) {
       // Checking if loading is required
       if (state.isLoading) {

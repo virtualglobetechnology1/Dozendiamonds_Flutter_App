@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import 'package:dozen_diamond/AD_Orders/models/get_all_open_order_list_response.dart';
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/services/num_formatting.dart';
 import '../models/close_order_request.dart';
 import '../services/orders_rest_api_service.dart';
@@ -29,6 +30,7 @@ class _OrdersTabState extends State<OrdersTab> {
   OrderProvider? _orderProvider;
   CurrencyConstants? _currencyConstantsProvider;
   late LadderProvider ladderProvider;
+  late ThemeProvider themeProvider;
 
   TradeMainProvider? _tradeMainProvider;
   @override
@@ -229,7 +231,7 @@ class _OrdersTabState extends State<OrdersTab> {
               border: Border(
             bottom: BorderSide(
               width: 1,
-              color: Colors.white54,
+              color: (themeProvider.defaultTheme)?Colors.black:Colors.white54,
             ),
           )),
           child: Column(
@@ -250,9 +252,9 @@ class _OrdersTabState extends State<OrdersTab> {
                                 child: Text(
                                   //  ${orderData.opoBuyLadderName?.trim()}
                                   "${orderData.orderStockName?.trim()} :Lad-${orderData.orderLadName} ${orderData.orderUnits}UNITS",
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 16,
-                                    color: Colors.white,
+                                    color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                                     fontWeight: FontWeight.normal,
                                   ),
                                 ),
@@ -262,9 +264,9 @@ class _OrdersTabState extends State<OrdersTab> {
                                 child: Text(
                                   //  ${orderData.opoSellLadName?.trim()}
                                   "${orderData.orderStockName?.trim()} Lad-${orderData.orderLadName}: ${orderData.orderUnits}UNITS",
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 16,
-                                    color: Colors.white,
+                                    color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                                     fontWeight: FontWeight.normal,
                                   ),
                                 ),
@@ -282,7 +284,7 @@ class _OrdersTabState extends State<OrdersTab> {
                                   ? "Buy Entry@ : ${amountToInrFormat(context, orderData.orderOpenPrice)}"
                                   : "Sell Entry@ : ${amountToInrFormat(context, orderData.orderOpenPrice)}",
                               style: TextStyle(
-                                color: orderData.orderType == "BUY"
+                                color: (themeProvider.defaultTheme)?Colors.black:orderData.orderType == "BUY"
                                     ? Colors.green
                                     : Colors.orange,
                                 fontWeight: FontWeight.normal,
@@ -301,13 +303,13 @@ class _OrdersTabState extends State<OrdersTab> {
                                     "Order cost: ${amountToInrFormat(context, orderData.orderOpenPrice * orderData.orderUnits)}",
                                     style: TextStyle(
                                         fontSize: 16,
-                                        color: Colors.yellow[200]),
+                                        color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]),
                                   ),
                                   Text(
                                     "Ticket# :  ${orderData.orderId}",
                                     style: TextStyle(
                                         fontSize: 16,
-                                        color: Colors.yellow[200]),
+                                        color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]),
                                   ),
                                 ],
                               )
@@ -319,13 +321,13 @@ class _OrdersTabState extends State<OrdersTab> {
                                     "Order return: ${amountToInrFormat(context, orderData.orderOpenPrice * (-orderData.orderUnits))}",
                                     style: TextStyle(
                                         fontSize: 16,
-                                        color: Colors.yellow[200]),
+                                        color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]),
                                   ),
                                   Text(
                                     "Ticket# : ${orderData.orderId}",
                                     style: TextStyle(
                                         fontSize: 16,
-                                        color: Colors.yellow[200]),
+                                        color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]),
                                   ),
                                 ],
                               )
@@ -570,6 +572,7 @@ class _OrdersTabState extends State<OrdersTab> {
   @override
   Widget build(BuildContext context) {
     ladderProvider = Provider.of<LadderProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Consumer<OrderProvider>(builder: (_, state, __) {
       return state.isLoading
           ? Center(child: Text("N/A"))

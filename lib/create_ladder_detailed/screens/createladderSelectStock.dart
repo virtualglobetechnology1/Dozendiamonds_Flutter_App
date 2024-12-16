@@ -35,6 +35,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   CreateLadderProvider? stateProvider;
   FundsProvider? _fundsProvider;
   late NavigationProvider _navigationProvider;
+  late ThemeProvider themeProvider;
   StockPriceListener? _stockPriceListener;
   RestApiService restApiService = RestApiService();
   bool isListReorderable = false;
@@ -250,8 +251,11 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
       margin: EdgeInsets.only(top: 7, bottom: 7),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
+        color: (themeProvider.defaultTheme)
+            ?Color(0xFF0066C0):Colors.transparent,
         border: Border.all(
-          color: Colors.white,
+          color: (themeProvider.defaultTheme)
+              ?Colors.black:Colors.white,
           width: 2.0, // Specify the border width
         ),
       ),
@@ -262,13 +266,16 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               SizedBox(
-                width: 20,
+                width: 10, //20,
               ),
               Expanded(
                 flex: 3,
                 child: Text(
                   stockLadderProvData.clpTicker ?? "Stock name NA",
-                  style: normalHead,
+                  style: normalHead.copyWith(
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.white:Colors.white
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -276,7 +283,10 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 flex: 3,
                 child: Text(
                   stockLadderProvData.clpInitialPurchasePrice!.text,
-                  style: normalHead,
+                  style: normalHead.copyWith(
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.white:Colors.white
+                  ),
                 ),
               ),
               Expanded(
@@ -293,7 +303,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   },
                   icon: Icon(
                     Icons.remove_circle_outline,
-                    color: Colors.red,
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.yellow:Colors.red,
                   ),
                 ),
               ),
@@ -306,15 +317,20 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
               ),
               Text(
                 "Cash Allocated",
-                style: TextStyle(fontSize: minFontSize),
+                style: TextStyle(
+                  color: (themeProvider.defaultTheme)
+                      ?Colors.white:Colors.white,
+                    fontSize: minFontSize
+                ),
               ),
               SizedBox(
                 width: 50,
               ),
               Container(
                 height: 30,
-                width: 150, // Adjust the width of the TextFormField here
+                width: 130, // Adjust the width of the TextFormField here
                 child: TextFormField(
+
                   controller: stateProvider
                       ?.cashAllocatedControllerList[stockListIndex],
                   inputFormatters: <TextInputFormatter>[
@@ -325,8 +341,42 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   ],
                   keyboardType: TextInputType.number,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white), // Text color is white
+                  style: TextStyle(
+                      color: (themeProvider.defaultTheme)
+                          ?Colors.black:Colors.white
+                  ), // Text color is white
                   decoration: cashAllocatedTextFormFieldDecoration.copyWith(
+                    fillColor: (themeProvider.defaultTheme)
+                        ?Colors.white:Colors.transparent,
+                    filled: true,
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.only(left: 4.0, right: 0.0),
+                      child: CurrencyIcon(
+                        color: (themeProvider.defaultTheme)
+                            ?Colors.black:Colors.white,
+                        size: 15,
+                      ),
+                    ), // White icon
+                    hintText: 'Enter amount',
+
+                    hintStyle: TextStyle(
+                        color: (themeProvider.defaultTheme)
+                            ?Colors.black:Colors.white
+                    ), // White hint text
+                    enabledBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: (themeProvider.defaultTheme)
+                              ?Colors.white:Colors.white
+                      ), // White border when enabled
+                    ),
+
+                    border: OutlineInputBorder(),
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: (themeProvider.defaultTheme)
+                              ?Colors.white:Colors.white
+                      ), // White border when focused
+                    ),
                     contentPadding: EdgeInsets
                         .zero, // Remove padding inside the TextFormField
                   ),
@@ -377,9 +427,69 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   },
                 ),
               ),
+
+              (themeProvider.defaultTheme == false)?Container():Container(
+                margin: EdgeInsets.only(left: 10),
+                child:
+                Consumer<ThemeProvider>(builder: (context, themeValue, child) {
+                  return Column(
+                    children: [
+                      for (int i = 0;
+                      i < stockLadderProvData.ladderDetails!.length;
+                      i++)
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Text(
+                            //   "${stockLadderProvData.clpTicker} ${stockLadderProvData.ladderDetails?[i].ladId} - ${stockLadderProvData.ladderDetails?[i].ladStatus}",
+                            //   style: TextStyle(
+                            //     fontSize: 15,
+                            //     color: (themeProvider.defaultTheme)
+                            //         ?Colors.white
+                            //         :Colors.white,
+                            //   ),
+                            // ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                ElevatedButton(
+                                  onPressed: () {
+                                    if (!_isBtnClicked) {
+                                      displayDialog(
+                                        context,
+                                        LadderDetailsRequest(
+                                            ladId: stockLadderProvData
+                                                .ladderDetails?[i].ladId),
+                                        stockLadderProvData.clpTickerId,
+                                      );
+                                      _isBtnClicked = true;
+                                    }
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    minimumSize: Size(0, 0),
+                                    fixedSize: Size(70, 20),
+                                    backgroundColor: Colors.white
+                                  ),
+                                  child: Text("Review",
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                                      )),
+                                ),
+                                SizedBox(
+                                  width: 10,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                    ],
+                  );
+                }),
+              ),
             ],
           ),
-          Container(
+          (themeProvider.defaultTheme)?Container():Container(
             margin: EdgeInsets.only(left: 10),
             child:
                 Consumer<ThemeProvider>(builder: (context, themeValue, child) {
@@ -393,7 +503,10 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       children: [
                         Text(
                           " ${stockLadderProvData.clpTicker} ${stockLadderProvData.ladderDetails?[i].ladId} - ${stockLadderProvData.ladderDetails?[i].ladStatus}",
-                          style: TextStyle(fontSize: 15),
+                          style: TextStyle(
+                              fontSize: 15,
+                            color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+                          ),
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -416,7 +529,10 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                                 fixedSize: Size(70, 20),
                               ),
                               child: Text("Review",
-                                  style: TextStyle(fontSize: 12)),
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                    color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+                                  )),
                             ),
                             SizedBox(
                               width: 10,
@@ -430,7 +546,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             }),
           ),
           SizedBox(
-            height: 20,
+            height: 10,
           ),
         ],
       ),
@@ -685,7 +801,15 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   // }
                 }
               },
-              child: Text("Confirm Assigned Cash"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: (themeProvider.defaultTheme)?Colors.green:Colors.orange
+              ),
+              child: Text(
+                  "Confirm Assigned Cash",
+                style: TextStyle(
+                  color: (themeProvider.defaultTheme)?Colors.white:Colors.white
+                ),
+              ),
             ),
           );
         },
@@ -831,6 +955,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
     stateProvider = Provider.of<CreateLadderProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     createLadderEasyProvider =
         Provider.of<CreateLadderEasyProvider>(context, listen: true);
 
@@ -841,6 +966,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         return false;
       },
       child: Scaffold(
+        backgroundColor: Colors.black,
         key: _key,
         resizeToAvoidBottomInset: false,
         drawer: const NavigationDrawerWidget(),
@@ -849,6 +975,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             children: [
               Center(
                 child: Container(
+                  color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.black,
                   width: screenWidth,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,

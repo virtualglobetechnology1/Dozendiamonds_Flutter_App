@@ -8,6 +8,8 @@ import 'package:dozen_diamond/create_ladder_easy/stateManagement/create_ladder_e
 import 'package:dozen_diamond/create_ladder_easy/model/ladder_creation_tickers_response.dart';
 import 'package:provider/provider.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
+
 class LadderCreationOptionScreen extends StatefulWidget {
   final int indexOfLadder;
   final String message;
@@ -33,6 +35,7 @@ class _LadderCreationOptionScreenState
     extends State<LadderCreationOptionScreen> {
   String? ladderCreationType; // This will store the ladder creation type
   late CurrencyConstants currencyConstantsProvider;
+  late ThemeProvider themeProvider;
 
   @override
   void initState() {
@@ -53,7 +56,6 @@ class _LadderCreationOptionScreenState
       children: [
         Text(
           widget.message,
-          style: const TextStyle(color: Colors.white),
           textAlign: TextAlign.center,
         ),
         SizedBox(
@@ -65,7 +67,7 @@ class _LadderCreationOptionScreenState
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 side: BorderSide(color: Colors.blue),
-                backgroundColor: Colors.transparent,
+                backgroundColor: (themeProvider.defaultTheme)?Colors.blue:Colors.transparent,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
               ),
@@ -76,15 +78,15 @@ class _LadderCreationOptionScreenState
                 widget.navigationProvider.selectedIndex = 5;
                 Navigator.pop(buildContext); // Close the current screen
               },
-              child: const Text(
+              child: Text(
                 'Detailed',
-                style: TextStyle(color: Colors.blue),
+                style: TextStyle(color: (themeProvider.defaultTheme)?Colors.white:Colors.blue),
               ),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 side: BorderSide(color: Colors.green),
-                backgroundColor: Colors.transparent,
+                backgroundColor: (themeProvider.defaultTheme)?Colors.green:Colors.transparent,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
               ),
@@ -113,7 +115,9 @@ class _LadderCreationOptionScreenState
                     widget.navigationProvider.selectedIndex;
                 widget.navigationProvider.selectedIndex = 8;
               },
-              child: const Text('Easy', style: TextStyle(color: Colors.green)),
+              child: Text('Easy', style: TextStyle(
+                  color: (themeProvider.defaultTheme)?Colors.white:Colors.green
+              )),
             ),
           ],
         ),
@@ -127,8 +131,10 @@ class _LadderCreationOptionScreenState
       children: [
         ElevatedButton(
           style: ElevatedButton.styleFrom(
-            side: BorderSide(color: Colors.blue),
-            backgroundColor: Colors.transparent,
+            side: BorderSide(
+                color: Colors.blue
+            ),
+            backgroundColor: (themeProvider.defaultTheme)?Colors.blue:Colors.transparent,
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
           ),
           onPressed: () {
@@ -154,8 +160,10 @@ class _LadderCreationOptionScreenState
                 widget.navigationProvider.selectedIndex;
             widget.navigationProvider.selectedIndex = 8;
           },
-          child: const Text('Proceed to Easy Ladder Creation',
-              style: TextStyle(color: Colors.blue)),
+          child: Text('Proceed to Easy Ladder Creation',
+              style: TextStyle(
+                  color: (themeProvider.defaultTheme)?Colors.white:Colors.blue
+              )),
         ),
       ],
     );
@@ -168,7 +176,7 @@ class _LadderCreationOptionScreenState
         ElevatedButton(
           style: ElevatedButton.styleFrom(
             side: BorderSide(color: Colors.green),
-            backgroundColor: Colors.transparent,
+            backgroundColor: (themeProvider.defaultTheme)?Colors.green:Colors.transparent,
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
           ),
           onPressed: () {
@@ -178,9 +186,9 @@ class _LadderCreationOptionScreenState
             widget.navigationProvider.selectedIndex = 5;
             Navigator.pop(buildContext); // Close the current screen
           },
-          child: const Text(
+          child: Text(
             'Proceed to Detailed Ladder Creation',
-            style: TextStyle(color: Colors.green),
+            style: TextStyle(color: (themeProvider.defaultTheme)?Colors.white:Colors.green),
           ),
         ),
       ],
@@ -281,7 +289,7 @@ class _LadderCreationOptionScreenState
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               side: BorderSide(style: BorderStyle.solid, color: Colors.red),
-              backgroundColor: Colors.transparent,
+              backgroundColor: (themeProvider.defaultTheme)?Colors.red:Colors.transparent,
               padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
             ),
             onPressed: () {
@@ -290,9 +298,11 @@ class _LadderCreationOptionScreenState
               widget.navigationProvider.selectedIndex = 4;
               Navigator.pop(buildContext); // Close the current screen
             },
-            child: const Text(
+            child: Text(
               'Modify Cash Assign',
-              style: TextStyle(color: Colors.red),
+              style: TextStyle(
+                  color: (themeProvider.defaultTheme)?Colors.white:Colors.red
+              ),
             ),
           ),
         ],
@@ -305,6 +315,7 @@ class _LadderCreationOptionScreenState
     double screenWidth = screenWidthRecognizer(context);
     currencyConstantsProvider =
         Provider.of<CurrencyConstants>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Scaffold(
       body: Stack(
         children: [
@@ -312,6 +323,7 @@ class _LadderCreationOptionScreenState
             padding: const EdgeInsets.all(20.0),
             child: Center(
               child: Container(
+                color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
                 width: screenWidth,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,

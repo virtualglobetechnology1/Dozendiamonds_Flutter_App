@@ -28,6 +28,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
   late CustomHomeAppBarProvider customHomeAppBarProvider;
   late WatchlistProvider watchlistProvider;
   late WebSocketServiceProvider webSocketServiceProvider;
+  late ThemeProvider themeProvider;
 
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
@@ -51,6 +52,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
     watchlistProvider = Provider.of<WatchlistProvider>(context, listen: true);
     webSocketServiceProvider =
         Provider.of<WebSocketServiceProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Scaffold(
       key: _key,
       resizeToAvoidBottomInset: false,
@@ -59,11 +61,19 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
       body: SafeArea(
         child: Stack(
           children: [
+            Center(
+              child: Container(
+                color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                height: MediaQuery.of(context).size.height,
+                width: screenWidth,
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.only(top: 60.0),
               child: SingleChildScrollView(
                 child: Center(
                   child: Container(
+                    color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
                     width: screenWidth,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,

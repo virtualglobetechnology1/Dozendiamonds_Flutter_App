@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../functions/graphical_view_functions.dart';
 
 class LineChartSample4 extends StatefulWidget {
@@ -46,6 +47,8 @@ class _LineChartSample4State extends State<LineChartSample4> {
   int plotMinuteInterval = 15;
   List<double> _plotHistoricalData = [];
   List<FlSpot> flSpotsCurrentStockPrice = [];
+
+  late ThemeProvider themeProvider;
   final List<Color> gradientColors = [
     Colors.greenAccent,
     Colors.transparent,
@@ -422,8 +425,10 @@ class _LineChartSample4State extends State<LineChartSample4> {
       ),
       titlesData: FlTitlesData(
         show: true,
+
         rightTitles: AxisTitles(
-          sideTitles: SideTitles(showTitles: false),
+          sideTitles: SideTitles(
+              showTitles: false),
         ),
         topTitles: AxisTitles(
           sideTitles: SideTitles(showTitles: false),
@@ -431,6 +436,7 @@ class _LineChartSample4State extends State<LineChartSample4> {
         bottomTitles: AxisTitles(sideTitles: bottomTitles),
         leftTitles: AxisTitles(
           sideTitles: SideTitles(
+
             showTitles: true,
             interval: _newInterval,
             reservedSize: 42.0,
@@ -499,8 +505,12 @@ class _LineChartSample4State extends State<LineChartSample4> {
   }
 
   Widget _titleBuilderWidget(double value, TitleMeta meta) {
-    const style = TextStyle(
-        fontWeight: FontWeight.bold, fontSize: 12, color: Colors.white);
+    var style = TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: 12,
+        color: (themeProvider.defaultTheme)
+            ?Colors.black:Colors.white
+    );
     if (value == meta.max) {
       return SizedBox();
     }
@@ -537,15 +547,17 @@ class _LineChartSample4State extends State<LineChartSample4> {
 
   Widget leftTile(String titleText) => Text(
         titleText,
-        style: const TextStyle(
+        style: TextStyle(
           fontWeight: FontWeight.bold,
           fontSize: 12,
-          color: Colors.white,
+          color: (themeProvider.defaultTheme)
+              ?Colors.black:Colors.white,
         ),
       );
 
   @override
   Widget build(BuildContext context) {
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return _loadingHistoricalData
         ? Center(
             child: progressBar(context),

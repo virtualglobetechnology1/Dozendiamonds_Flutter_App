@@ -1,5 +1,8 @@
 import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../Settings/stateManagement/theme_provider.dart';
 
 class StockLadder1 extends StatefulWidget {
   const StockLadder1({
@@ -43,6 +46,8 @@ class StockLadder1 extends StatefulWidget {
 
 class _StockLadder1State extends State<StockLadder1> {
   ScrollController _ladderScrollbar = ScrollController();
+  late ThemeProvider themeProvider;
+
   final dataKey = GlobalKey();
   @override
   void initState() {
@@ -108,13 +113,16 @@ class _StockLadder1State extends State<StockLadder1> {
               color: currentPriceCell
                   ? Colors.lightGreen.shade800
                   : Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(
+                  color: (themeProvider.defaultTheme)
+                      ?Colors.black:Colors.white, width: 0.5),
             ),
             child: Text(
               formatToComma ? intToUnits(int.tryParse(text1) ?? 0) : text1,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: currentPriceCell ? Colors.white : Colors.greenAccent,
+                color: currentPriceCell ? Colors.white : (themeProvider.defaultTheme)
+                    ?Colors.green:Colors.greenAccent,
               ),
             ),
           ),
@@ -128,13 +136,15 @@ class _StockLadder1State extends State<StockLadder1> {
               color: currentPriceCell
                   ? Colors.lightGreen.shade800
                   : Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white, width: 0.5),
             ),
             child: Text(
               formatToComma ? intToUnits(int.tryParse(text2) ?? 0) : text2,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: currentPriceCell ? Colors.white : Colors.greenAccent,
+                color: currentPriceCell ? Colors.white : (themeProvider.defaultTheme)
+                    ?Colors.green:Colors.greenAccent,
               ),
             ),
           ),
@@ -148,13 +158,15 @@ class _StockLadder1State extends State<StockLadder1> {
               color: currentPriceCell
                   ? Colors.lightGreen.shade800
                   : Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white, width: 0.5),
             ),
             child: Text(
               formatToComma ? numToComma(double.tryParse(text3) ?? 0.0) : text3,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: currentPriceCell ? Colors.white : Colors.greenAccent,
+                color: currentPriceCell ? Colors.white : (themeProvider.defaultTheme)
+                    ?Colors.green:Colors.greenAccent,
               ),
             ),
           ),
@@ -165,6 +177,7 @@ class _StockLadder1State extends State<StockLadder1> {
 
   @override
   Widget build(BuildContext context) {
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Column(
       children: [
         // Padding(
