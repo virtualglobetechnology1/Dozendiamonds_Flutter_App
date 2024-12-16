@@ -212,10 +212,12 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
             totalCashGain = entry.cashGain ?? 0.0;
           } else {
             entry.units = (entry.units ?? 0) + totalUnits;
+            entry.cashGain = (entry.cashGain ?? 0) + totalCashGain;
             totalUnits = entry.units!;
-            if (entry.tradeNumber == 1) {
-              entry.cashGain = (entry.cashGain ?? 0.0) + totalCashGain;
-            }
+            totalCashGain = entry.cashGain!;
+            // if (entry.tradeNumber == 1) {
+            //   entry.cashGain = (entry.cashGain ?? 0.0) + totalCashGain;
+            // }
           }
         }
 
@@ -235,10 +237,11 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
 
             hiddenGraphData.add(FlSpot(entry.price ?? 0.0, profit));
 
-            setState((){
-              maxMinY = hiddenGraphData.map((point) => point.y).reduce((a, b) => a > b ? a : b);
+            setState(() {
+              maxMinY = hiddenGraphData
+                  .map((point) => point.y)
+                  .reduce((a, b) => a > b ? a : b);
             });
-
           }
         }
 

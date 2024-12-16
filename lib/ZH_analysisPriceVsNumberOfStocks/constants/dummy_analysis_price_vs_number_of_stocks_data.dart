@@ -51,7 +51,7 @@ class DummyAnalysisPriceVsNumberOfStocksData {
 
     // Use the fromJson method to convert the map to TradeAnalyticsStocksResponse
     ExtraCashVsPriceDataResponse response =
-        ExtraCashVsPriceDataResponse.fromJson(jsonData);
+        ExtraCashVsPriceDataResponse().fromJson(jsonData);
 
     print("below is lenth");
 
