@@ -3,6 +3,7 @@ import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/analyticsR
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -11,6 +12,7 @@ import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import '../../global/models/http_api_exception.dart';
 import '../models/ExtraCashVsPriceDataResponse.dart';
 import '../models/plotGraphData.dart';
+import '../services/priceVsValueVsNOSService.dart';
 import '../stateManagement/analyticsDateProvider.dart';
 
 class ExtraCashVsPrice extends StatefulWidget {
@@ -206,7 +208,8 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
                         .add(LineTooltipItem("", TextStyle(fontSize: 0)));
                   } else {
                     tooltipData.add(LineTooltipItem(
-                        "${i == 0 ? 'number of stocks: ${value[i].x}\n' : ''}value: ${value[i].y}",
+                        // "${i == 0 ? 'Price: ${value[i].x}\n' : ''}Extra Cash: ${value[i].y}",
+                        "Extra Cash: ${value[i].y}\n${i == 0 ? 'Price: ${value[i].x}' : ''}",
                         TextStyle(color: Colors.white),
                         textAlign: TextAlign.left));
                   }
@@ -220,7 +223,7 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         ),
         titlesData: FlTitlesData(
           bottomTitles: AxisTitles(
-            axisNameWidget: Text("number of stock"),
+            axisNameWidget: Text("Price"),
             sideTitles: SideTitles(
               showTitles: true,
               // interval: 30,
@@ -243,7 +246,7 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
             axisNameSize: 16,
           ),
           leftTitles: AxisTitles(
-            axisNameWidget: Text("value"),
+            axisNameWidget: Text("Extra Cash"),
             axisNameSize: 16,
             sideTitles: SideTitles(
               showTitles: true,
@@ -281,10 +284,10 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         ),
         // backgroundColor: Colors.white,
       ),
-      // duration: Duration(milliseconds: 150),
-      // curve: Curves.linear,
-      swapAnimationDuration: Duration(milliseconds: 150), // Optional
-      swapAnimationCurve: Curves.linear, // Optional
+      duration: Duration(milliseconds: 150),
+      curve: Curves.linear,
+      // swapAnimationDuration: Duration(milliseconds: 150), // Optional
+      // swapAnimationCurve: Curves.linear, // Optional
     );
   }
 
@@ -341,6 +344,7 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
+                                    extraCashVsPriceCsvDialog(),
                                     Container(
                                         height:
                                             MediaQuery.of(context).size.height *
@@ -397,6 +401,114 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget extraCashVsPriceCsvDialog() {
+    return Container(
+      child: TextButton(
+        onPressed: () {
+          showDialog(
+              context: context,
+              builder: (context) {
+                return csvDownloadDialog(context);
+              });
+        },
+        child: Text(
+          "Download CSV",
+          style: TextStyle(
+            color: Color(0xFF0099CC),
+          ),
+        ),
+        style: TextButton.styleFrom(padding: EdgeInsets.zero),
+      ),
+      margin: EdgeInsets.fromLTRB(0, 0, 18, 0),
+    );
+  }
+
+  Widget csvDownloadDialog(BuildContext context) {
+    return AlertDialog(
+      title: Text(
+        "Are you sure you want to download ${widget.userSelectedAnalysis.itemString!} records in CSV for ${widget.userSelectedStock} ?",
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+      content: Container(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              "* An email containing a CSV document will be sent to the registered email ID.",
+              style: TextStyle(color: Colors.greenAccent),
+            )
+          ],
+        ),
+      ),
+      actions: [
+        Row(
+          children: [
+            SizedBox(
+              width: 5,
+            ),
+            Expanded(
+              child: ElevatedButton(
+                onPressed: () async {
+                  print("clicked here");
+                  Navigator.pop(context);
+                  Map<String, dynamic> data = {
+                    "stock_name": widget.userSelectedStock,
+                    'startDate': DateFormat('yyyy-MM-dd')
+                        .format(_dateTimeState!.startFullDate),
+                    'endDate' : DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),
+                  };
+                  PriceVsValueVsNoOfStocks()
+                      .stockExtraCashVsPriceAnalyticsCsv(
+                      data
+                    // ProfitVsPriceAnalyticsCsvRequest(
+                    //     stockName: widget.stockName,
+                    //     month: widget.duration)
+                  )
+                      .then((value) {
+                    Fluttertoast.showToast(msg: value!.message!);
+                  }).catchError((err) {
+                    print(err);
+                  });
+                },
+                child: Text('OK', style: TextStyle(fontSize: 18)),
+              ),
+            ),
+            SizedBox(
+              width: 10,
+            ),
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: Text('Cancel', style: TextStyle(fontSize: 18)),
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(color: Colors.blue),
+                ),
+              ),
+            ),
+            SizedBox(
+              width: 5,
+            ),
+          ],
+        )
+      ],
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(7),
+        side: const BorderSide(
+          color: Colors.white,
+          width: 1,
+        ),
+      ),
+      actionsAlignment: MainAxisAlignment.center,
+      backgroundColor: const Color(0xFF15181F),
     );
   }
 }

@@ -6,6 +6,7 @@ import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -163,16 +164,15 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
     );
   }
 
-  Widget valueVsNumberOfStocksCsvDialog() {
+  Widget stockValueVsNumberOfStocksCsvDialog() {
     return Container(
       child: TextButton(
         onPressed: () {
           showDialog(
               context: context,
               builder: (context) {
-                return ProfitVsPriceCsvDialog(
-                    stockName: _selectedStock,
-                    duration: _selectedTimePeriod!.timePeriodNumber);
+                return csvDownloadDialog(
+                    context);
               });
         },
         child: Text(
@@ -236,7 +236,8 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
             print(entry.price);
             print("the graphData is here number of stocks $numberOfStocks");
 
-            hiddenGraphData.add(FlSpot(value, numberOfStocks));
+            // hiddenGraphData.add(FlSpot(value, numberOfStocks));
+            hiddenGraphData.add(FlSpot(numberOfStocks, value));
 
             setState((){
               maxMinY = hiddenGraphData.map((point) => point.y).reduce((a, b) => a > b ? a : b);
@@ -389,12 +390,12 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
                     // tooltipData
                     //     .add(LineTooltipItem("", TextStyle(fontSize: 0)));
                     tooltipData.add(LineTooltipItem(
-                        "${i == 0 ? 'Value: ${value[i].x}\n' : ''}No. of Stocks: ${value[i].y.toStringAsFixed(2)}",
+                        "${i == 0 ? 'Stock Value: ${value[i].x}\n' : ''}No. of Stocks: ${value[i].y.toStringAsFixed(2)}",
                         TextStyle(color: Colors.white),
                         textAlign: TextAlign.left));
                   } else {
                     tooltipData.add(LineTooltipItem(
-                        "${i == 0 ? 'Value: ${value[i].x}\n' : ''}No. of Stocks: ${value[i].y.toStringAsFixed(2)}",
+                        "${i == 0 ? 'Stock Value: ${value[i].x}\n' : ''}No. of Stocks: ${value[i].y.toStringAsFixed(2)}",
                         TextStyle(color: Colors.white),
                         textAlign: TextAlign.left));
                   }
@@ -408,7 +409,8 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
         ),
         titlesData: FlTitlesData(
           bottomTitles: AxisTitles(
-            axisNameWidget: Text("Value"),
+            // axisNameWidget: Text("Stock Value"),
+            axisNameWidget: Text("Number of Stocks"),
             sideTitles: SideTitles(
               showTitles: true,
               // interval: 30,
@@ -435,7 +437,8 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
             axisNameSize: 16,
           ),
           leftTitles: AxisTitles(
-            axisNameWidget: Text("Number of Stocks"),
+            // axisNameWidget: Text("Number of Stocks"),
+            axisNameWidget: Text("Stock Value"),
             axisNameSize: 16,
             sideTitles: SideTitles(
               showTitles: true,
@@ -544,7 +547,7 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
                           crossAxisAlignment: CrossAxisAlignment.end,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            valueVsNumberOfStocksCsvDialog(),
+                            stockValueVsNumberOfStocksCsvDialog(),
                             Container(
                                 height:
                                 MediaQuery.of(context).size.height *
@@ -603,6 +606,92 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
           ],
         ),
       ),
+    );
+  }
+
+  Widget csvDownloadDialog(BuildContext context) {
+    return AlertDialog(
+      title: Text(
+        "Are you sure you want to download ${widget.userSelectedAnalysis.itemString!} records in CSV for ${widget.userSelectedStock} ?",
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+      content: Container(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              "* An email containing a CSV document will be sent to the registered email ID.",
+              style: TextStyle(color: Colors.greenAccent),
+            )
+          ],
+        ),
+      ),
+      actions: [
+        Row(
+          children: [
+            SizedBox(
+              width: 5,
+            ),
+            Expanded(
+              child: ElevatedButton(
+                onPressed: () async {
+                  print("clicked here");
+                  Navigator.pop(context);
+                  Map<String, dynamic> data = {
+                    "stock_name": widget.userSelectedStock,
+                    'startDate': DateFormat('yyyy-MM-dd')
+                        .format(_dateTimeState!.startFullDate),
+                    'endDate' : DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),
+                  };
+                  AnalysisProfitVsPriceRestApiService()
+                      .stockValueVsNumberOfStockAnalyticsCsv(
+                      data
+                    // ProfitVsPriceAnalyticsCsvRequest(
+                    //     stockName: widget.stockName,
+                    //     month: widget.duration)
+                  )
+                      .then((value) {
+                    Fluttertoast.showToast(msg: value!.message!);
+                  }).catchError((err) {
+                    print(err);
+                  });
+                },
+                child: Text('OK', style: TextStyle(fontSize: 18)),
+              ),
+            ),
+            SizedBox(
+              width: 10,
+            ),
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: Text('Cancel', style: TextStyle(fontSize: 18)),
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(color: Colors.blue),
+                ),
+              ),
+            ),
+            SizedBox(
+              width: 5,
+            ),
+          ],
+        )
+      ],
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(7),
+        side: const BorderSide(
+          color: Colors.white,
+          width: 1,
+        ),
+      ),
+      actionsAlignment: MainAxisAlignment.center,
+      backgroundColor: const Color(0xFF15181F),
     );
   }
 }

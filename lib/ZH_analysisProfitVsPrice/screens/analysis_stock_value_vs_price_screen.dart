@@ -6,6 +6,7 @@ import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -17,19 +18,19 @@ import '../models/analytics_profit_vs_price_graph_response.dart';
 import '../services/analysis_profit_vs_price_rest_api_service.dart';
 import '../widgets/profit_vs_price_csv_dialog.dart';
 
-class AnalysisPriceVsValueScreen extends StatefulWidget {
+class AnalysisStockValuePriceScreen extends StatefulWidget {
   final AnalysisType userSelectedAnalysis;
   final String userSelectedStock;
-  const AnalysisPriceVsValueScreen(
+  const AnalysisStockValuePriceScreen(
       {super.key,
         required this.userSelectedAnalysis,
         required this.userSelectedStock});
 
   @override
-  State<AnalysisPriceVsValueScreen> createState() => _AnalysisPriceVsValueScreenState();
+  State<AnalysisStockValuePriceScreen> createState() => _AnalysisStockValuePriceScreenState();
 }
 
-class _AnalysisPriceVsValueScreenState extends State<AnalysisPriceVsValueScreen> {
+class _AnalysisStockValuePriceScreenState extends State<AnalysisStockValuePriceScreen> {
   String? warningMessage = "";
   String? _selectedStock;
   TradeAnalyticsTimeDropdown? _selectedTimePeriod;
@@ -163,17 +164,23 @@ class _AnalysisPriceVsValueScreenState extends State<AnalysisPriceVsValueScreen>
     );
   }
 
-  Widget PriceVsValueCsvDialog() {
+  Widget stockValueVsPriceCsvDialog() {
     return Container(
       child: TextButton(
         onPressed: () {
+
+          // showDialog(
+          //     context: context,
+          //     builder: (context) {
+          //       return ProfitVsPriceCsvDialog(
+          //           stockName: _selectedStock,
+          //           duration: _selectedTimePeriod!.timePeriodNumber);
+          //     });
           showDialog(
-              context: context,
-              builder: (context) {
-                return ProfitVsPriceCsvDialog(
-                    stockName: _selectedStock,
-                    duration: _selectedTimePeriod!.timePeriodNumber);
-              });
+          context: context,
+          builder: (context) {
+            return csvDownloadDialog(context);
+          });
         },
         child: Text(
           "Download CSV",
@@ -387,12 +394,13 @@ class _AnalysisPriceVsValueScreenState extends State<AnalysisPriceVsValueScreen>
                     // tooltipData
                     //     .add(LineTooltipItem("", TextStyle(fontSize: 0)));
                     tooltipData.add(LineTooltipItem(
-                        "${i == 0 ? 'Price: ${value[i].x}\n' : ''}Value: ${value[i].y.toStringAsFixed(2)}",
+                        // "${i == 0 ? 'Price: ${value[i].x}\n' : ''}Stock Value: ${value[i].y.toStringAsFixed(2)}",
+                        "Stock Value: ${value[i].y.toStringAsFixed(2)}\n${i == 0 ? 'Price: ${value[i].x}' : ''}",
                         TextStyle(color: Colors.white),
                         textAlign: TextAlign.left));
                   } else {
                     tooltipData.add(LineTooltipItem(
-                        "${i == 0 ? 'Price: ${value[i].x}\n' : ''}Value: ${value[i].y.toStringAsFixed(2)}",
+                        "Stock Value: ${value[i].y.toStringAsFixed(2)}\n${i == 0 ? 'Price: ${value[i].x}' : ''}",
                         TextStyle(color: Colors.white),
                         textAlign: TextAlign.left));
                   }
@@ -433,7 +441,7 @@ class _AnalysisPriceVsValueScreenState extends State<AnalysisPriceVsValueScreen>
             axisNameSize: 16,
           ),
           leftTitles: AxisTitles(
-            axisNameWidget: Text("Value"),
+            axisNameWidget: Text("Stock Value"),
             axisNameSize: 16,
             sideTitles: SideTitles(
               showTitles: true,
@@ -542,7 +550,7 @@ class _AnalysisPriceVsValueScreenState extends State<AnalysisPriceVsValueScreen>
                           crossAxisAlignment: CrossAxisAlignment.end,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            PriceVsValueCsvDialog(),
+                            stockValueVsPriceCsvDialog(),
                             Container(
                                 height:
                                 MediaQuery.of(context).size.height *
@@ -601,6 +609,92 @@ class _AnalysisPriceVsValueScreenState extends State<AnalysisPriceVsValueScreen>
           ],
         ),
       ),
+    );
+  }
+
+  Widget csvDownloadDialog(BuildContext context) {
+    return AlertDialog(
+      title: Text(
+        "Are you sure you want to download ${widget.userSelectedAnalysis.itemString!} records in CSV for ${widget.userSelectedStock} ?",
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+      content: Container(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              "* An email containing a CSV document will be sent to the registered email ID.",
+              style: TextStyle(color: Colors.greenAccent),
+            )
+          ],
+        ),
+      ),
+      actions: [
+        Row(
+          children: [
+            SizedBox(
+              width: 5,
+            ),
+            Expanded(
+              child: ElevatedButton(
+                onPressed: () async {
+                  print("clicked here");
+                  Navigator.pop(context);
+                  Map<String, dynamic> data = {
+                    "stock_name": widget.userSelectedStock,
+                    'startDate': DateFormat('yyyy-MM-dd')
+                        .format(_dateTimeState!.startFullDate),
+                    'endDate' : DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),
+                  };
+                  AnalysisProfitVsPriceRestApiService()
+                      .stockValueVsPriceAnalyticsCsv(
+                      data
+                    // ProfitVsPriceAnalyticsCsvRequest(
+                    //     stockName: widget.stockName,
+                    //     month: widget.duration)
+                  )
+                      .then((value) {
+                    Fluttertoast.showToast(msg: value!.message!);
+                  }).catchError((err) {
+                    print(err);
+                  });
+                },
+                child: Text('OK', style: TextStyle(fontSize: 18)),
+              ),
+            ),
+            SizedBox(
+              width: 10,
+            ),
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: Text('Cancel', style: TextStyle(fontSize: 18)),
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(color: Colors.blue),
+                ),
+              ),
+            ),
+            SizedBox(
+              width: 5,
+            ),
+          ],
+        )
+      ],
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(7),
+        side: const BorderSide(
+          color: Colors.white,
+          width: 1,
+        ),
+      ),
+      actionsAlignment: MainAxisAlignment.center,
+      backgroundColor: const Color(0xFF15181F),
     );
   }
 }

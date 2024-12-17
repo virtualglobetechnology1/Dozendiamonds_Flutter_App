@@ -11,6 +11,7 @@ import '../../global/models/http_api_exception.dart';
 import '../constants/dummy_analysis_profit_vs_price_data.dart';
 import '../models/analytics_profit_vs_price_graph_request.dart';
 import '../models/analytics_profit_vs_price_graph_response.dart';
+import '../models/csv_download_response.dart';
 import '../models/profit_vs_price_analytics_csv_request.dart';
 import '../models/profit_vs_price_analytics_csv_response.dart';
 
@@ -32,7 +33,8 @@ class AnalysisProfitVsPriceRestApiService {
 
       var userId = await _getUserID;
       var payload = json.encode(stockData.toJson());
-      Uri url = Uri.parse("$baseUrl_v2$userId/analytics/profitVsPrice");
+      Uri url = Uri.parse(
+          "$baseUrl_v2$userId/analytics/profitVsPrice");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: _accessToken
@@ -60,15 +62,23 @@ class AnalysisProfitVsPriceRestApiService {
   }
 
   Future<ProfitVsPriceAnalyticsCsvResponse?> profitVsPriceAnalyticsCsv(
-      ProfitVsPriceAnalyticsCsvRequest stockData) async {
+      stockData) async {
+    print("inside profitVsPriceAnalyticsCsv");
+    print(stockData);
     try {
+      print("inside try");
       var accessToken = await _generateToken;
+      print("below is token");
+      print(accessToken);
 
       final userId = await _getUserID;
       var url = Uri.parse(
-          "$baseUrl$userId/stock/analytics/profit-vs-price/downloadCsv");
+          "$baseUrl_v2$userId/analytics/profit-vs-price/downloadCsv");
 
-      var payload = jsonEncode(stockData.toJson());
+      var payload = jsonEncode(stockData);
+
+      print("below is payload");
+      print(payload);
 
       var response = await http.post(
         url,
@@ -79,10 +89,99 @@ class AnalysisProfitVsPriceRestApiService {
         },
       );
 
+      print("below is response");
+      print(response);
+
       if (httpStatusChecker(response)) {
         dynamic apiResponse = jsonDecode(response.body);
 
         return ProfitVsPriceAnalyticsCsvResponse().fromJson(apiResponse);
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw HttpApiException(errorCode: 404);
+    }
+  }
+
+  Future<CsvDownloadResponse?> stockValueVsPriceAnalyticsCsv(
+      stockData) async {
+    print("inside stockValueVsPriceAnalyticsCsv");
+    print(stockData);
+    try {
+      print("inside try");
+      var accessToken = await _generateToken;
+      print("below is token");
+      print(accessToken);
+
+      final userId = await _getUserID;
+      var url = Uri.parse(
+          "$baseUrl_v2$userId/analytics/stockValue-vs-price/downloadCsv");
+
+      var payload = jsonEncode(stockData);
+
+      print("below is payload");
+      print(payload);
+
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      print("below is response");
+      print(response);
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+
+        return CsvDownloadResponse().fromJson(apiResponse);
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw HttpApiException(errorCode: 404);
+    }
+  }
+
+  Future<CsvDownloadResponse?> stockValueVsNumberOfStockAnalyticsCsv(
+      stockData) async {
+    print("inside stockValueVsNumberOfStockAnalyticsCsv");
+    print(stockData);
+    try {
+      print("inside try");
+      var accessToken = await _generateToken;
+      print("below is token");
+      print(accessToken);
+
+      final userId = await _getUserID;
+      var url = Uri.parse(
+          "$baseUrl_v2$userId/analytics/numberOfStocks-vs-stockValue/downloadCsv");
+
+      var payload = jsonEncode(stockData);
+
+      print("below is payload");
+      print(payload);
+
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      print("below is response");
+      print(response);
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+
+        return CsvDownloadResponse().fromJson(apiResponse);
       } else {
         throw HttpApiException(errorCode: 404);
       }

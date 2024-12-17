@@ -27,9 +27,12 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../ZH_analysisProfitVsPrice/screens/analysis_price_vs_number_of_stocks_screen.dart';
-import '../../ZH_analysisProfitVsPrice/screens/analysis_price_vs_value_screen.dart';
+import '../../ZH_analysisProfitVsPrice/screens/analysis_stock_value_vs_price_screen.dart';
 import '../../ZH_analysisProfitVsPrice/screens/analysis_value_vs_number_of_stocks_screen.dart';
 import '../services/analytics_rest_api_service.dart';
+import 'analysis_average_cost_vs_number_of_stocks.dart';
+import 'analysis_average_cost_vs_price.dart';
+import 'analysis_price_vs_ladder_value.dart';
 
 class SelectAnalysisType extends StatefulWidget {
   const SelectAnalysisType({super.key});
@@ -63,10 +66,14 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
       itemId: 1,
       itemString: 'Profit vs Price (Chart)',
     ),
-    AnalysisType(itemId: 2, itemString: 'Price vs Number of stocks'),
-    AnalysisType(itemId: 3, itemString: 'Price vs Value'),
-    AnalysisType(itemId: 4, itemString: 'Value vs Number of stocks'),
+    // AnalysisType(itemId: 2, itemString: 'Price vs Number of stocks'),
+    AnalysisType(itemId: 2, itemString: 'Number of stocks vs Price'),
+    // AnalysisType(itemId: 3, itemString: 'Price vs Value'),
+    AnalysisType(itemId: 3, itemString: 'Stock Value vs Price'),
+    // AnalysisType(itemId: 4, itemString: 'Value vs Number of stocks'),
+    AnalysisType(itemId: 4, itemString: 'Stock Value vs Number of stocks'),
     AnalysisType(itemId: 5, itemString: 'Extra Cash vs Price'),
+    AnalysisType(itemId: 17, itemString: 'Ladders Value vs Price'),
     AnalysisType(itemId: 6, itemString: 'Average Cost vs Price'),
     AnalysisType(itemId: 7, itemString: 'Average Cost vs Number of stocks'),
     AnalysisType(
@@ -162,7 +169,8 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
           //     userSelectedStock: _selectedStock!,
           //   );
           case 3:
-            return AnalysisPriceVsValueScreen(
+            // return AnalysisPriceVsValueScreen(
+            return AnalysisStockValuePriceScreen(
               userSelectedAnalysis: analysisType,
               userSelectedStock: _selectedStock!,
             );
@@ -182,9 +190,18 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               userSelectedStock: _selectedStock!,
             );
           case 6:
-            return AverageCostVsPrice();
+            return AnalysisAverageCostVsPriceScreen(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+            // return AverageCostVsPrice();
           case 7:
-            return AverageCostVsNOS();
+
+            return AnalysisAverageCostVsNumberOfStocksScreen(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+            // return AverageCostVsNOS();
           case 8:
             return DifferentialCostVsNOS();
           case 9:
@@ -219,6 +236,12 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
             );
           case 16:
             return AnalysisAlpha(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+          case 17:
+          // return AnalysisPriceVsValueScreen(
+            return AnalysisPriceVsLadderValueScreen(
               userSelectedAnalysis: analysisType,
               userSelectedStock: _selectedStock!,
             );
