@@ -205,11 +205,24 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                       MainAxisAlignment
                                                           .spaceBetween,
                                                   children: [
-                                                    Text(
-                                                      stock.wlTicker ?? "",
-                                                      style: TextStyle(
-                                                        fontSize: 20,
-                                                      ),
+                                                    Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment.end,
+                                                      children: [
+                                                        Text(
+                                                          stock.wlTicker ?? "",
+                                                          style: TextStyle(
+                                                            fontSize: 20,
+                                                          ),
+                                                        ),
+                                                        Text(
+                                                            " ${stock.wlExchange ?? '-'}",
+                                                            style: TextStyle(
+                                                                fontSize: 14,
+                                                                color:
+                                                                    Colors.grey[
+                                                                        600])),
+                                                      ],
                                                     ),
                                                     SizedBox(
                                                       height: 4,
@@ -217,17 +230,6 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                     Text(
                                                       // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
                                                       '${stock.issuerName ?? ""}',
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                        color: Colors.grey[600],
-                                                      ),
-                                                    ),
-                                                    SizedBox(
-                                                      height: 4,
-                                                    ),
-                                                    Text(
-                                                      // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
-                                                      '${stock.wlExchange ?? '-'}',
                                                       style: TextStyle(
                                                         fontSize: 14,
                                                         color: Colors.grey[600],
