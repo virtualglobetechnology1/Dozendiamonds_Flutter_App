@@ -83,6 +83,8 @@ class PriceVsValueVsNoOfStocks {
     }
   }
 
+// Future<AverageCostVsPriceResponse?> aver
+
 //   Future<ProfitVsPriceAnalyticsCsvResponse?> profitVsPriceAnalyticsCsv(
 //       ProfitVsPriceAnalyticsCsvRequest stockData) async {
 //     try {

@@ -10,7 +10,6 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import '../../global/models/http_api_exception.dart';
 import '../models/ExtraCashVsPriceDataResponse.dart';
-import '../models/plotGraphData.dart';
 import '../stateManagement/analyticsDateProvider.dart';
 
 class ExtraCashVsPrice extends StatefulWidget {
