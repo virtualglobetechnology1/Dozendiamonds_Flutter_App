@@ -15,6 +15,7 @@ class LadderListModel {
 
 class Ladder {
   bool isVisible;
+  bool isAllValueVisible;
   final int? ladId;
   final int? ladUserId;
   final int? ladDefinitionId;
@@ -51,6 +52,7 @@ class Ladder {
 
   Ladder({
     this.isVisible = true, // Default value for visibility
+    this.isAllValueVisible = true,
     required this.ladId,
     required this.ladUserId,
     this.ladStepsMoved = 0.0,

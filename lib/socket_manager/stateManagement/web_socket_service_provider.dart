@@ -4,7 +4,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
+import '../../global/models/http_api_exception.dart';
+import '../model/latest_price_response.dart';
 import '../model/test_socket_response.dart';
+import '../services/socket_manager_rest_api_service.dart';
+import 'dart:async';
+import 'package:flutter/foundation.dart';
 
 class WebSocketServiceProvider with ChangeNotifier {
   WebSocketServiceProvider(this.navigatorKey);
@@ -34,6 +39,34 @@ class WebSocketServiceProvider with ChangeNotifier {
 
   set testWebSocketData(List<TestWebSocketData> value) {
     _testWebSocketData = value;
+    notifyListeners();
+  }
+
+  List<LatestPriceData> _latestPriceData = [];
+
+  List<LatestPriceData> get latestPriceData => _latestPriceData;
+
+  set latestPriceData(List<LatestPriceData> value) {
+    _latestPriceData = value;
+    notifyListeners();
+  }
+
+  Map<String, dynamic> _latestPriceMap = {};
+
+  Map<String, dynamic> get latestPriceMap => _latestPriceMap;
+
+  set latestPriceMap(Map<String, dynamic> value) {
+    _latestPriceMap = value;
+    notifyListeners();
+  }
+
+  Timer? _timer;
+  bool _isActive = false;
+
+  bool get isActive => _isActive;
+
+  set isActive(bool value) {
+    _isActive = value;
     notifyListeners();
   }
 
@@ -108,5 +141,55 @@ class WebSocketServiceProvider with ChangeNotifier {
     _channel?.sink.close();
     _status = "Disconnected";
     notifyListeners();
+  }
+
+  // Start the timer
+  void startFetching() {
+    if (_isActive) return;
+    _isActive = true;
+
+    getLatestPrice();
+    _timer = Timer.periodic(Duration(seconds: 15), (_) {
+      getLatestPrice();
+    });
+
+    notifyListeners();
+  }
+
+  // Stop the timer
+  void stopFetching() {
+    _isActive = false;
+    _timer?.cancel();
+    notifyListeners();
+  }
+
+  Future<bool> getLatestPrice() async {
+    print("inside getLatestPrice");
+    try {
+
+      LatestPriceResponse? res =
+      await SocketManagerRestApiService().getLatestPrice();
+
+      // if(res.message!.toLowerCase() == "SocketManagerRestApiService") {
+      if(res.status!) {
+        latestPriceData = res.data ?? [];
+
+        for(int i=0; i<latestPriceData.length; i++) {
+
+          latestPriceMap[latestPriceData[i].tickerName ?? "temp"] = double.parse((latestPriceData[i].tickerPrice ?? 0.0).toString());
+        }
+        // Fluttertoast.showToast(msg: res.message ?? "");
+        return true;
+      } else {
+        return false;
+      }
+
+    } on HttpApiException catch (err) {
+      print(err.errorSuggestion);
+      print(err.errorTitle);
+      print(err.errorCode);
+      // Fluttertoast.showToast(msg: err.errorTitle);
+      return false;
+    }
   }
 }

@@ -7,6 +7,7 @@ import '../../ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dar
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
+import '../../global/services/num_formatting.dart';
 import '../../global/widgets/custom_container.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
 import '../models/watch_list_data_response.dart';
@@ -220,6 +221,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                           MainAxisAlignment.end,
                                                       children: [
                                                         Text(
+
                                                           stock.wlTicker ?? "",
                                                           style: TextStyle(
                                                             fontSize: 20,
@@ -267,16 +269,17 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                       children: [
                                                         Text(
                                                           // '${stock['change'].toStringAsFixed(2).replaceAll("-", "")}%',
-                                                          (stock.tradingMode ==
-                                                                  "SIMULATION-PAPER")
-                                                              ? (stock.wlSimulatedPrice ==
-                                                                      null)
-                                                                  ? ""
-                                                                  : '${stock.wlSimulatedPrice!.replaceAll("-", "")}'
-                                                              : (stock.wlLtpProvidedByBroker ==
-                                                                      null)
-                                                                  ? ""
-                                                                  : '${stock.wlLtpProvidedByBroker!.replaceAll("-", "")}',
+                                                          "${amountToInrFormat(context, webSocketServiceProvider.latestPriceMap[stock.wlTicker])}",
+                                                          // (stock.tradingMode ==
+                                                          //         "SIMULATION-PAPER")
+                                                          //     ? (stock.wlSimulatedPrice ==
+                                                          //             null)
+                                                          //         ? ""
+                                                          //         : '${stock.wlSimulatedPrice!.replaceAll("-", "")}'
+                                                          //     : (stock.wlLtpProvidedByBroker ==
+                                                          //             null)
+                                                          //         ? ""
+                                                          //         : '${stock.wlLtpProvidedByBroker!.replaceAll("-", "")}',
                                                           style: TextStyle(
                                                               color: stock
                                                                       .isPositive!

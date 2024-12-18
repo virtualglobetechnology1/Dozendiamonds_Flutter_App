@@ -11,6 +11,7 @@ import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step2.
 import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step3.dart';
 import 'package:dozen_diamond/create_ladder_detailed/screens/createladder_step4.dart';
 import 'package:dozen_diamond/global/constants/data_string.dart';
+import 'package:dozen_diamond/global/services/socket_manager.dart';
 import 'package:dozen_diamond/ladder_add_or_withdraw_cash/screens/ladder_add_or_withdraw_cash_screen.dart';
 import 'package:dozen_diamond/merge_ladder/screens/merge_ladder_screen.dart';
 import 'package:provider/provider.dart';
@@ -26,6 +27,7 @@ import '../../modify_ladder_target_price/screen/adjust_step_size_screen.dart';
 import '../../modify_ladder_target_price/screen/adjust_target_price_screen.dart';
 import '../../move_funds_to_ladder/screens/move_funds_to_ladder_screen.dart';
 import '../../replicate_or_reduce/screens/replicate_or_reduce_screen.dart';
+import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
 import '../../watchlist/screens/watchlist_screen.dart';
 import './bottom_nav_bar.dart';
 import './nav_drawer.dart';
@@ -101,6 +103,10 @@ class _CommonScreenState extends State<CommonScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Start the API fetching service when the home screen is shown
+      Provider.of<WebSocketServiceProvider>(context, listen: false).startFetching();
+    });
   }
 
   @override
