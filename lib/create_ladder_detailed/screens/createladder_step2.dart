@@ -88,8 +88,9 @@ class _CreateLadder2State extends State<CreateLadder2> {
                       context,
                       termsInfoConstant.titleTarget,
                       termsInfoConstant.messageTarget,
-                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white
-                  ),
+                      color: (themeProvider.defaultTheme)
+                          ? Colors.black
+                          : Colors.white),
                 ),
               ],
             ),
@@ -166,7 +167,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
                 width: 120,
                 child: Divider(
                   color: (themeProvider.defaultTheme)
-                      ?Colors.black:Colors.white,
+                      ? Colors.black
+                      : Colors.white,
                   indent: 10,
                   thickness: 1,
                   endIndent: 10,
@@ -223,8 +225,9 @@ class _CreateLadder2State extends State<CreateLadder2> {
                         context,
                         termsInfoConstant.titleMultiplier,
                         termsInfoConstant.messageMultiplier,
-                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white
-                    ),
+                        color: (themeProvider.defaultTheme)
+                            ? Colors.black
+                            : Colors.white),
                   )
                 ],
               ),
@@ -295,8 +298,9 @@ class _CreateLadder2State extends State<CreateLadder2> {
             Text("Minimum Price",
                 style: TextStyle(
                     fontSize: 16,
-                    color: (themeProvider.defaultTheme)?Colors.white:Colors.black
-                )),
+                    color: (themeProvider.defaultTheme)
+                        ? Colors.white
+                        : Colors.black)),
             SizedBox(
               width: 27,
               height: 27,
@@ -304,7 +308,9 @@ class _CreateLadder2State extends State<CreateLadder2> {
                   context,
                   termsInfoConstant.titleMinimum,
                   termsInfoConstant.messageMinimum,
-                  color: (themeProvider.defaultTheme)?Colors.white:Colors.black),
+                  color: (themeProvider.defaultTheme)
+                      ? Colors.white
+                      : Colors.black),
             )
           ],
         ),
@@ -321,13 +327,17 @@ class _CreateLadder2State extends State<CreateLadder2> {
                 child: Container(
                   padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                   decoration: BoxDecoration(
-                      color: (themeProvider.defaultTheme)?Colors.white:valueFieldColor,
+                      color: (themeProvider.defaultTheme)
+                          ? Colors.white
+                          : valueFieldColor,
                       borderRadius: BorderRadius.circular(5)),
                   child: Text(
                     "${currencyConstantsProvider.currency} ${_stateProvider!.minimumPrice}",
                     style: TextStyle(
                         fontSize: 16,
-                        color: (themeProvider.defaultTheme)?Colors.black:textOfValueFieldColor,
+                        color: (themeProvider.defaultTheme)
+                            ? Colors.black
+                            : textOfValueFieldColor,
                         fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -347,8 +357,10 @@ class _CreateLadder2State extends State<CreateLadder2> {
           children: [
             Text("Initial Buy Price",
                 style: TextStyle(
-                    fontSize: 16, color: (themeProvider.defaultTheme)?Colors.white:Colors.black
-                )),
+                    fontSize: 16,
+                    color: (themeProvider.defaultTheme)
+                        ? Colors.white
+                        : Colors.black)),
             SizedBox(
               width: 27,
               height: 27,
@@ -356,7 +368,9 @@ class _CreateLadder2State extends State<CreateLadder2> {
                   context,
                   termsInfoConstant.titleInitial,
                   termsInfoConstant.messageInitial,
-                  color: (themeProvider.defaultTheme)?Colors.white:Colors.black),
+                  color: (themeProvider.defaultTheme)
+                      ? Colors.white
+                      : Colors.black),
             )
           ],
         ),
@@ -373,13 +387,17 @@ class _CreateLadder2State extends State<CreateLadder2> {
                 child: Container(
                   padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                   decoration: BoxDecoration(
-                      color: (themeProvider.defaultTheme)?Colors.white:valueFieldColor,
+                      color: (themeProvider.defaultTheme)
+                          ? Colors.white
+                          : valueFieldColor,
                       borderRadius: BorderRadius.circular(5)),
                   child: Text(
                     "${currencyConstantsProvider.currency} ${_stateProvider!.initialBuyPrice}",
                     style: TextStyle(
                         fontSize: 16,
-                        color: (themeProvider.defaultTheme)?Colors.black:textOfValueFieldColor,
+                        color: (themeProvider.defaultTheme)
+                            ? Colors.black
+                            : textOfValueFieldColor,
                         fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -404,6 +422,8 @@ class _CreateLadder2State extends State<CreateLadder2> {
   Widget nextBtn() {
     return ElevatedButton(
       onPressed: () {
+        print(
+            "here is the value of the following ${_stateProvider!.targetPriceController.text}");
         if (_stateProvider!.targetPrice <= 0 || _stateProvider!.k <= 0) {
           showDialog(
             context: context,
@@ -431,14 +451,12 @@ class _CreateLadder2State extends State<CreateLadder2> {
         }
       },
       style: ElevatedButton.styleFrom(
-          backgroundColor: (themeProvider.defaultTheme)?Colors.green:Colors.orange
-      ),
+          backgroundColor:
+              (themeProvider.defaultTheme) ? Colors.green : Colors.orange),
       child: Text(
-          "Select ladder Initial Buy",
+        "Select ladder Initial Buy",
         style: TextStyle(
-            color: (themeProvider.defaultTheme)?Colors.white:Colors.white
-
-        ),
+            color: (themeProvider.defaultTheme) ? Colors.white : Colors.white),
       ),
     );
   }
@@ -464,13 +482,12 @@ class _CreateLadder2State extends State<CreateLadder2> {
         _navigationProvider.selectedIndex = 4;
       },
       style: ElevatedButton.styleFrom(
-        backgroundColor: (themeProvider.defaultTheme)?Colors.red:Colors.orange
-      ),
+          backgroundColor:
+              (themeProvider.defaultTheme) ? Colors.red : Colors.orange),
       child: Text(
-          "Back",
+        "Back",
         style: TextStyle(
-          color: (themeProvider.defaultTheme)?Colors.white:Colors.white
-        ),
+            color: (themeProvider.defaultTheme) ? Colors.white : Colors.white),
       ),
     );
   }
@@ -499,7 +516,9 @@ class _CreateLadder2State extends State<CreateLadder2> {
             children: [
               Center(
                 child: Container(
-                  color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                  color: (themeProvider.defaultTheme)
+                      ? Color(0XFFF5F5F5)
+                      : Colors.transparent,
                   height: MediaQuery.of(context).size.height,
                   width: screenWidth,
                 ),
@@ -507,7 +526,9 @@ class _CreateLadder2State extends State<CreateLadder2> {
               SingleChildScrollView(
                 child: Center(
                   child: Container(
-                    color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                    color: (themeProvider.defaultTheme)
+                        ? Color(0XFFF5F5F5)
+                        : Colors.transparent,
                     width: screenWidth,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -539,11 +560,15 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                         children: [
                                           Container(
                                             decoration: BoxDecoration(
-                                                color: (themeProvider.defaultTheme)?Color(0xFF0066C0):Colors.grey,
+                                                color:
+                                                    (themeProvider.defaultTheme)
+                                                        ? Color(0xFF0066C0)
+                                                        : Colors.grey,
                                                 borderRadius: BorderRadius.all(
                                                     Radius.circular(4.0))),
                                             child: Padding(
-                                              padding: const EdgeInsets.all(8.0),
+                                              padding:
+                                                  const EdgeInsets.all(8.0),
                                               child: Column(
                                                 children: [
                                                   initialBuyPriceUi(
@@ -620,11 +645,13 @@ class _CreateLadder2State extends State<CreateLadder2> {
               children: [
                 CustomContainer(
                   borderColor: (themeProvider.defaultTheme)
-                      ?Colors.black:Colors.white,
+                      ? Colors.black
+                      : Colors.white,
                   borderWidth: 1,
                   borderRadius: 50,
                   backgroundColor: (themeProvider.defaultTheme)
-                      ?Colors.black:Colors.white,
+                      ? Colors.black
+                      : Colors.white,
                   height: 30,
                   width: 30,
                   child: Center(
@@ -632,7 +659,9 @@ class _CreateLadder2State extends State<CreateLadder2> {
                       "1",
                       style: TextStyle(
                           color: (themeProvider.defaultTheme)
-                              ?Colors.white:Colors.black, fontWeight: FontWeight.bold),
+                              ? Colors.white
+                              : Colors.black,
+                          fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),
