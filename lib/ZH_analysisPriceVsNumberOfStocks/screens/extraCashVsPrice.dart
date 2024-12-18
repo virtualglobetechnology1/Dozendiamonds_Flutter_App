@@ -284,10 +284,10 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         ),
         // backgroundColor: Colors.white,
       ),
-      duration: Duration(milliseconds: 150),
-      curve: Curves.linear,
-      // swapAnimationDuration: Duration(milliseconds: 150), // Optional
-      // swapAnimationCurve: Curves.linear, // Optional
+      // duration: Duration(milliseconds: 150),
+      // curve: Curves.linear,
+      swapAnimationDuration: Duration(milliseconds: 150), // Optional
+      swapAnimationCurve: Curves.linear, // Optional
     );
   }
 
