@@ -63,7 +63,9 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
           children: [
             Center(
               child: Container(
-                color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                color: (themeProvider.defaultTheme)
+                    ? Color(0XFFF5F5F5)
+                    : Colors.transparent,
                 height: MediaQuery.of(context).size.height,
                 width: screenWidth,
               ),
@@ -73,7 +75,9 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
               child: SingleChildScrollView(
                 child: Center(
                   child: Container(
-                    color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                    color: (themeProvider.defaultTheme)
+                        ? Color(0XFFF5F5F5)
+                        : Colors.transparent,
                     width: screenWidth,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -266,17 +270,18 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                               .end,
                                                       children: [
                                                         Text(
+                                                          '${stock.tickerPrice!.replaceAll("-", "")}',
                                                           // '${stock['change'].toStringAsFixed(2).replaceAll("-", "")}%',
-                                                          (stock.tradingMode ==
-                                                                  "SIMULATION-PAPER")
-                                                              ? (stock.wlSimulatedPrice ==
-                                                                      null)
-                                                                  ? ""
-                                                                  : '${stock.wlSimulatedPrice!.replaceAll("-", "")}'
-                                                              : (stock.wlLtpProvidedByBroker ==
-                                                                      null)
-                                                                  ? ""
-                                                                  : '${stock.wlLtpProvidedByBroker!.replaceAll("-", "")}',
+                                                          // (stock.tradingMode ==
+                                                          //         "SIMULATION-PAPER")
+                                                          //     ? (stock.wlSimulatedPrice ==
+                                                          //             null)
+                                                          //         ? ""
+                                                          //         : '${stock.wlSimulatedPrice!.replaceAll("-", "")}'
+                                                          //     : (stock.wlLtpProvidedByBroker ==
+                                                          //             null)
+                                                          //         ? ""
+                                                          //         : '${stock.wlLtpProvidedByBroker!.replaceAll("-", "")}',
                                                           style: TextStyle(
                                                               color: stock
                                                                       .isPositive!

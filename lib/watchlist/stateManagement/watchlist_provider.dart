@@ -114,14 +114,12 @@ class WatchlistProvider extends ChangeNotifier {
 
   Future<bool> fetchWatchList() async {
     try {
+      watchList.clear();
 
       WatchListDataResponse? res =
-      await WatchlistRestApiService().fetchWatchList();
+          await WatchlistRestApiService().fetchWatchList();
 
-
-
-      if(res.message!.toLowerCase() == "success") {
-
+      if (res.message!.toLowerCase() == "success") {
         watchList = res.data ?? [];
         // otpResponse = res;
         // Fluttertoast.showToast(msg: res.message ?? "");
@@ -131,7 +129,6 @@ class WatchlistProvider extends ChangeNotifier {
       }
 
       return false;
-
     } on HttpApiException catch (err) {
       print(err.errorSuggestion);
       print(err.errorTitle);
@@ -142,18 +139,15 @@ class WatchlistProvider extends ChangeNotifier {
 
   Future<bool> removeWatchList(String? watchlistId, String? tickerId) async {
     try {
-
       Map<String, dynamic> request = {
         "wl_id": watchlistId,
         "tickerId": tickerId,
       };
 
       RemoveFromWatchListDataResponse? res =
-      await WatchlistRestApiService().removeFromWatchList(request);
+          await WatchlistRestApiService().removeFromWatchList(request);
 
-
-
-      if(res.message!.toLowerCase() == "success") {
+      if (res.message!.toLowerCase() == "success") {
         // otpResponse = res;
         // Fluttertoast.showToast(msg: res.message ?? "");
         return true;
@@ -162,7 +156,6 @@ class WatchlistProvider extends ChangeNotifier {
       }
 
       return false;
-
     } on HttpApiException catch (err) {
       print(err.errorSuggestion);
       print(err.errorTitle);
@@ -173,28 +166,26 @@ class WatchlistProvider extends ChangeNotifier {
 
   Future<bool> addToWatchlist(List<SelectedTickerModel> selectedTickers) async {
     try {
-
       // List<Map<String, dynamic>> dataList = [];
       List<String> dataList = [];
-      for(int i=0; i< selectedTickers.length; i++) {
+      for (int i = 0; i < selectedTickers.length; i++) {
         // Map<String, dynamic> data = {
         //   "ss_id": selectedTickers[i].ssId,
         // };
         // dataList.add(data);
-        dataList.add(selectedTickers[i].ssId.toString());
+        dataList.add(selectedTickers[i].ssTickerId.toString());
       }
 
       Map<String, dynamic> request = {
         // 'data': dataList,
-        'ss_id': dataList,
+        'ticker_id': dataList,
       };
 
-
       AddToWatchlistResponse? res =
-      await WatchlistRestApiService().addToWatchList(request);
+          await WatchlistRestApiService().addToWatchList(request);
 
       // if(res.message!.toLowerCase() == "success") {
-      if(res.status!) {
+      if (res.status!) {
         // otpResponse = res;
         Fluttertoast.showToast(msg: res.message ?? "");
         return true;
@@ -203,7 +194,6 @@ class WatchlistProvider extends ChangeNotifier {
       }
 
       return false;
-
     } on HttpApiException catch (err) {
       print(err.errorSuggestion);
       print(err.errorTitle);
@@ -211,6 +201,4 @@ class WatchlistProvider extends ChangeNotifier {
       return false;
     }
   }
-
-
 }
