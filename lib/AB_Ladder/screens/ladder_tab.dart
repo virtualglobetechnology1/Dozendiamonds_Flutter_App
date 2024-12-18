@@ -143,12 +143,12 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: Colors.black,
+                    color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
                     borderRadius: BorderRadius.circular(
                       20,
                     ),
                     border: Border.all(
-                      color: Colors.white,
+                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                     ),
                   ),
                   child: Column(
@@ -157,10 +157,10 @@ class _LadderTabState extends State<LadderTab> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
+                          Text(
                             "Reinvest extra cash?",
                             style: TextStyle(
-                              color: Colors.white,
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                             ),
                           ),
                           Theme(
@@ -251,23 +251,23 @@ class _LadderTabState extends State<LadderTab> {
                 ),
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: Colors.black,
+                  color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
                   borderRadius: BorderRadius.circular(
                     20,
                   ),
                   border: Border.all(
-                    color: Colors.white,
+                    color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                   ),
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    const Text(
+                    Text(
                       "Trading Status is currently active. To Modify the Ladder please stop trading first.",
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: Colors.white,
+                        color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                       ),
                     ),
                     const SizedBox(
@@ -322,12 +322,12 @@ class _LadderTabState extends State<LadderTab> {
             ),
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.black,
+              color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
               borderRadius: BorderRadius.circular(
                 20,
               ),
               border: Border.all(
-                color: Colors.white,
+                color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
               ),
             ),
             child: Column(
@@ -342,10 +342,10 @@ class _LadderTabState extends State<LadderTab> {
                       icon: Icon(Icons.arrow_back),
                       color: Colors.white,
                     ),
-                    const Text(
+                    Text(
                       "Modify ladder",
                       style: TextStyle(
-                        color: Colors.white,
+                        color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                       ),
@@ -418,11 +418,10 @@ class _LadderTabState extends State<LadderTab> {
         padding: const EdgeInsets.only(bottom: 5),
         width: screenWidth,
         decoration: BoxDecoration(
-          color: Color(
-              0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+          color: (themeProvider.defaultTheme)?Colors.white:Color(0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: Colors.white54,
+            color: (themeProvider.defaultTheme)?Colors.black:Colors.white54,
           ),
         ),
         child: Column(
@@ -439,7 +438,7 @@ class _LadderTabState extends State<LadderTab> {
                     padding: const EdgeInsets.only(left: 12.0),
                     child: Icon(
                       Icons.close,
-                      color: Colors.white,
+                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                     ),
                   ),
                 ),
@@ -470,13 +469,13 @@ class _LadderTabState extends State<LadderTab> {
                   trailing: Icon(
                     Icons.arrow_forward_ios_rounded,
                     size: 18,
-                    color: false // value.defaultTheme
+                    color: (themeProvider.defaultTheme) // value.defaultTheme
                         ? Colors.black
                         : Colors.white,
                   ),
                   title: Text(
                     "Add Cash to ladder",
-                    style: TextStyle(color: Colors.white, fontSize: 16),
+                    style: TextStyle(fontSize: 16),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -542,13 +541,13 @@ class _LadderTabState extends State<LadderTab> {
                   trailing: Icon(
                     Icons.arrow_forward_ios_rounded,
                     size: 18,
-                    color: false // value.defaultTheme
+                    color: (themeProvider.defaultTheme) // value.defaultTheme
                         ? Colors.black
                         : Colors.white,
                   ),
                   title: Text(
                     "Withdraw Cash from ladder",
-                    style: TextStyle(color: Colors.white, fontSize: 16),
+                    style: TextStyle(fontSize: 16),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -614,13 +613,13 @@ class _LadderTabState extends State<LadderTab> {
                   trailing: Icon(
                     Icons.arrow_forward_ios_rounded,
                     size: 18,
-                    color: false // value.defaultTheme
+                    color: (themeProvider.defaultTheme) // value.defaultTheme
                         ? Colors.black
                         : Colors.white,
                   ),
                   title: Text(
                     "Merge two ladders",
-                    style: TextStyle(color: Colors.white, fontSize: 16),
+                    style: TextStyle(fontSize: 16),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -697,13 +696,13 @@ class _LadderTabState extends State<LadderTab> {
                   trailing: Icon(
                     Icons.arrow_forward_ios_rounded,
                     size: 18,
-                    color: false // value.defaultTheme
+                    color: (themeProvider.defaultTheme) // value.defaultTheme
                         ? Colors.black
                         : Colors.white,
                   ),
                   title: Text(
                     "Adjust Target",
-                    style: TextStyle(color: Colors.white, fontSize: 16),
+                    style: TextStyle(fontSize: 16),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -743,13 +742,13 @@ class _LadderTabState extends State<LadderTab> {
                   trailing: Icon(
                     Icons.arrow_forward_ios_rounded,
                     size: 18,
-                    color: false // value.defaultTheme
+                    color: (themeProvider.defaultTheme) // value.defaultTheme
                         ? Colors.black
                         : Colors.white,
                   ),
                   title: Text(
                     "Adjust step size",
-                    style: TextStyle(color: Colors.white, fontSize: 16),
+                    style: TextStyle( fontSize: 16),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -789,13 +788,13 @@ class _LadderTabState extends State<LadderTab> {
                   trailing: Icon(
                     Icons.arrow_forward_ios_rounded,
                     size: 18,
-                    color: false // value.defaultTheme
+                    color: (themeProvider.defaultTheme) // value.defaultTheme
                         ? Colors.black
                         : Colors.white,
                   ),
                   title: Text(
                     "Adjust order size",
-                    style: TextStyle(color: Colors.white, fontSize: 16),
+                    style: TextStyle( fontSize: 16),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -835,13 +834,13 @@ class _LadderTabState extends State<LadderTab> {
                   trailing: Icon(
                     Icons.arrow_forward_ios_rounded,
                     size: 18,
-                    color: false // value.defaultTheme
+                    color: (themeProvider.defaultTheme) // value.defaultTheme
                         ? Colors.black
                         : Colors.white,
                   ),
                   title: Text(
                     "Move Funds to Ladder",
-                    style: TextStyle(color: Colors.white, fontSize: 16),
+                    style: TextStyle(fontSize: 16),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -930,7 +929,7 @@ class _LadderTabState extends State<LadderTab> {
                     ladderData.ladStatus != FilterOption.cashEmpty
                         ? "Make Ladder Cash Empty"
                         : "Put Cash in empty ladder",
-                    style: TextStyle(color: Colors.white, fontSize: 16),
+                    style: TextStyle(fontSize: 16),
                   ),
                   onTap: () async {
                     emptyLadderProvider.ladStatus = ladderData.ladStatus;
@@ -1266,12 +1265,12 @@ class _LadderTabState extends State<LadderTab> {
             ),
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.black,
+              color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
               borderRadius: BorderRadius.circular(
                 20,
               ),
               border: Border.all(
-                color: Colors.white,
+                color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
               ),
             ),
             child: Column(
@@ -1279,8 +1278,8 @@ class _LadderTabState extends State<LadderTab> {
               children: [
                 Text(
                   message,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                   ),
                 ),
                 const SizedBox(
@@ -2137,12 +2136,12 @@ class _LadderTabState extends State<LadderTab> {
             ),
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.black,
+              color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
               borderRadius: BorderRadius.circular(
                 20,
               ),
               border: Border.all(
-                color: Colors.white,
+                color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
               ),
             ),
             child: Column(
@@ -2150,8 +2149,8 @@ class _LadderTabState extends State<LadderTab> {
               children: [
                 Text(
                   msg,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                   ),
                 ),
                 const SizedBox(
@@ -2165,10 +2164,10 @@ class _LadderTabState extends State<LadderTab> {
                         Navigator.of(context).pop();
                         deleteLadder(ladderData);
                       },
-                      child: const Text(
+                      child: Text(
                         "Save",
                         style: TextStyle(
-                          color: Colors.white,
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                         ),
                       ),
                     ),

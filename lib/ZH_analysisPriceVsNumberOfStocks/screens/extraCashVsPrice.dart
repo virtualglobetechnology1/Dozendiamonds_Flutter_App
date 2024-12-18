@@ -7,6 +7,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import '../../global/models/http_api_exception.dart';
@@ -44,6 +45,10 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
   ];
   final formatter = NumberFormat.compact(locale: "en_US", explicitSign: false);
   bool _graphDataAvailable = false;
+
+  bool loadingGraphData = false;
+
+  late ThemeProvider themeProvider;
   @override
   void initState() {
     super.initState();
@@ -55,6 +60,7 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
   }
 
   loadData() async {
+    loadingGraphData = true;
     await _dateTimeState!.getExtraGraphData(AnalyticsRequest(
         startDate:
             DateFormat('yyyy-MM-dd').format(_dateTimeState!.startFullDate),
@@ -71,6 +77,7 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
 
   Future<void> getExtraCashVsPriceGraphData(
       ExtraCashVsPriceDataResponse graphData) async {
+
     try {
       for (var i = 0; i < graphData.data!.length; i++) {
         hiddenGraphData.add(FlSpot(
@@ -173,8 +180,10 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
       _graphDataAvailable = selectedGraphData.length > 0;
     } on HttpApiException catch (err) {
       print("getProfitVsPriceGraphData function $err");
+      loadingGraphData = false;
     }
 
+    loadingGraphData = false;
     _updateState();
   }
 
@@ -186,11 +195,11 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         gridData: FlGridData(
           getDrawingHorizontalLine: (value) {
             return FlLine(
-                color: Colors.white, dashArray: [10, 5], strokeWidth: 0.6);
+                color: (themeProvider.defaultTheme)?Colors.black:Colors.white, dashArray: [10, 5], strokeWidth: 0.6);
           },
           getDrawingVerticalLine: (value) {
             return FlLine(
-                color: Colors.white, dashArray: [10, 5], strokeWidth: 0.6);
+                color: (themeProvider.defaultTheme)?Colors.black:Colors.white, dashArray: [10, 5], strokeWidth: 0.6);
           },
         ),
         maxY: null,
@@ -278,8 +287,8 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         borderData: FlBorderData(
           show: true,
           border: Border(
-            left: BorderSide(color: Colors.white),
-            bottom: BorderSide(color: Colors.white),
+            left: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
+            bottom: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
           ),
         ),
         // backgroundColor: Colors.white,
@@ -294,12 +303,20 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       // drawer: const NavigationDrawerWidget(),
       body: SafeArea(
         child: Stack(
           children: [
+            Center(
+              child: Container(
+                color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                height: MediaQuery.of(context).size.height,
+                width: screenWidth,
+              ),
+            ),
             SingleChildScrollView(
               child: Center(
                 child: Container(
@@ -336,7 +353,18 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
                       ),
                       (_selectedAnalysisType?.itemId ?? 0) < 6
                           ? !_graphDataAvailable
-                              ? Container(
+                              ? (loadingGraphData)
+                          ?Container(
+                        height: MediaQuery.of(context).size.height * 0.5,
+                        child: Center(
+                            child: SizedBox(
+                              height: 30,
+                              width: 30,
+                              child: CircularProgressIndicator(
+                              ),
+                            )
+                        ),
+                      ):Container(
                                   margin: EdgeInsets.only(top: 10, left: 40),
                                   child: Text(warningMessage!),
                                 )
