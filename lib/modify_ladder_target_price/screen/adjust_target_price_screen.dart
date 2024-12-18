@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../create_ladder_easy/widgets/my_text_field.dart';
 import '../../global/constants/currency_constants.dart';
@@ -16,6 +17,7 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
   late ModifyLadderTargetPriceProvider modifyLadderTargetPriceProvider;
   late CurrencyConstants currencyConstantsProvider;
   late NavigationProvider navigationProvider;
+  late ThemeProvider themeProvider;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +27,7 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
     currencyConstantsProvider =
         Provider.of<CurrencyConstants>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return WillPopScope(
       onWillPop: () async {
         navigationProvider.selectedIndex =
@@ -36,6 +39,13 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
           body: SingleChildScrollView(
             child: Stack(
               children: [
+                Center(
+                  child: Container(
+                    color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                    height: MediaQuery.of(context).size.height,
+                    width: screenWidth,
+                  ),
+                ),
                 Center(
                   child: Container(
                     width: screenWidth == 0 ? null : screenWidth,
@@ -178,7 +188,7 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
                             0.0;
                   }
                 },
-                borderColor: Colors.white,
+                borderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                 labelText: "Enter Target Price",
                 hintText: "Enter Target Price",
                 maxLength: 9,
@@ -189,12 +199,12 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
                     fontSize: 16,
                     color: Colors.grey,
                     fontWeight: FontWeight.w500),
-                focusedBorderColor: Colors.white,
+                focusedBorderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                 isPasswordField: false,
 
                 isEnabled: true,
                 // showLeadingWidget: true,
-                textStyle: const TextStyle(fontSize: 16, color: Colors.white),
+                textStyle: TextStyle(fontSize: 16, color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
                 keyboardType: TextInputType.number,
 
                 validator: (value) {
@@ -235,7 +245,7 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
                 value: modifyLadderTargetPriceProvider.targetPriceCheckBox,
                 activeColor: Colors.blue,
                 side: BorderSide(
-                  color: Colors.white
+                  color: (themeProvider.defaultTheme)?Colors.black:Colors.white
                 ),
                 onChanged: (bool? newValue) {
                   modifyLadderTargetPriceProvider.modifyTargetPrice();
@@ -247,7 +257,6 @@ class ModifyLadderTargetPriceScreen extends StatelessWidget {
             ),
             const Text(
               "Note : Update value by clicking the checkbox!",
-              style: TextStyle(color: Colors.white),
             )
           ],
         ),

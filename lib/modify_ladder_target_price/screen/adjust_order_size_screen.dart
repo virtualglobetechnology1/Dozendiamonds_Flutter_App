@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -16,6 +17,7 @@ class AdjustOrderSizeScreen extends StatelessWidget {
   late ModifyLadderTargetPriceProvider modifyLadderTargetPriceProvider;
   late CurrencyConstants currencyConstantsProvider;
   late NavigationProvider navigationProvider;
+  late ThemeProvider themeProvider;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +27,7 @@ class AdjustOrderSizeScreen extends StatelessWidget {
     currencyConstantsProvider =
         Provider.of<CurrencyConstants>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return WillPopScope(
       onWillPop: () async {
         navigationProvider.selectedIndex =
@@ -36,6 +39,13 @@ class AdjustOrderSizeScreen extends StatelessWidget {
           body: SingleChildScrollView(
             child: Stack(
               children: [
+                Center(
+                  child: Container(
+                    color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                    height: MediaQuery.of(context).size.height,
+                    width: screenWidth,
+                  ),
+                ),
                 Center(
                   child: Container(
                     width: screenWidth == 0 ? null : screenWidth,
@@ -175,7 +185,7 @@ class AdjustOrderSizeScreen extends StatelessWidget {
                             0;
                   }
                 },
-                borderColor: Colors.white,
+                borderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                 labelText: "Enter Order Size",
                 hintText: "Enter Order Size",
                 maxLength: 9,
@@ -186,12 +196,12 @@ class AdjustOrderSizeScreen extends StatelessWidget {
                     fontSize: 16,
                     color: Colors.grey,
                     fontWeight: FontWeight.w500),
-                focusedBorderColor: Colors.white,
+                focusedBorderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                 isPasswordField: false,
 
                 isEnabled: true,
                 // showLeadingWidget: true,
-                textStyle: const TextStyle(fontSize: 16, color: Colors.white),
+                textStyle: TextStyle(fontSize: 16, color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
                 keyboardType: TextInputType.number,
 
                 validator: (value) {
@@ -232,7 +242,7 @@ class AdjustOrderSizeScreen extends StatelessWidget {
                 value: modifyLadderTargetPriceProvider
                     .orderSizeCheckBox, //ladderAddOrWithdrawCashProvider.updateCheckbox,
                 activeColor: Colors.blue,
-                side: BorderSide(color: Colors.white),
+                side: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
                 onChanged: (bool? newValue) {
                   modifyLadderTargetPriceProvider.modifyOrderSize();
                   // setState(() {
@@ -246,7 +256,6 @@ class AdjustOrderSizeScreen extends StatelessWidget {
             ),
             const Text(
               "Note : Update value by clicking the checkbox!",
-              style: TextStyle(color: Colors.white),
             )
           ],
         ),

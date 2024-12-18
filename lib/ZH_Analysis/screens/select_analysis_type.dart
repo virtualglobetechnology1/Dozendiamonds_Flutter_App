@@ -43,24 +43,7 @@ class SelectAnalysisType extends StatefulWidget {
 
 class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
-  InputDecoration dateFieldInputDecortion = InputDecoration(
-    contentPadding: EdgeInsets.only(left: 10.0),
-    labelStyle: TextStyle(color: Colors.white),
-    hintText: 'MM-DD-YYYY',
-    hintStyle: TextStyle(color: Colors.white70),
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
-      borderSide: BorderSide(color: Colors.white),
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
-      borderSide: BorderSide(color: Colors.white),
-    ),
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
-      borderSide: BorderSide(color: Colors.white),
-    ),
-  );
+
   List<AnalysisType> _analysisTypes = [
     AnalysisType(
       itemId: 1,
@@ -93,6 +76,8 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   String? _selectedStock;
   String? _selectedStockDropdownPlaceholder = "";
   String? warningMessage = "";
+
+  late ThemeProvider themeProvider;
 
   @override
   void initState() {
@@ -301,7 +286,10 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                 children: [
                   Text(
                     'Start Date',
-                    style: TextStyle(color: Colors.white),
+                    style: TextStyle(
+                        color: (themeProvider.defaultTheme)
+                            ?Colors.black:Colors.white
+                    ),
                   ),
                   SizedBox(
                       height: 4), // Spacing between label and TextFormField
@@ -311,8 +299,39 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                       keyboardType: TextInputType.datetime,
                       controller: _dateTimeState!.startDateTimeController,
                       readOnly: false, // Allow keyboard input
-                      decoration: dateFieldInputDecortion,
-                      style: TextStyle(color: Colors.white),
+                      decoration: InputDecoration(
+                        contentPadding: EdgeInsets.only(left: 10.0),
+                        labelStyle: TextStyle(
+                            color: (themeProvider.defaultTheme)
+                                ?Colors.black
+                                :Colors.white
+                        ),
+                        hintText: 'MM-DD-YYYY',
+                        hintStyle: TextStyle(color: (themeProvider.defaultTheme)
+                            ?Colors.black
+                            :Colors.white70),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(color: (themeProvider.defaultTheme)
+                              ?Colors.black
+                              :Colors.white),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(color: (themeProvider.defaultTheme)
+                              ?Colors.black
+                              :Colors.white),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(color: (themeProvider.defaultTheme)
+                              ?Colors.black
+                              :Colors.white),
+                        ),
+                      ),
+                      style: TextStyle(color: (themeProvider.defaultTheme)
+                          ?Colors.black
+                          :Colors.white),
                       onChanged: (value) {
                         String formattedValue =
                             value.replaceAll(RegExp(r'[^0-9]'), '');
@@ -347,7 +366,9 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               child: IconButton(
                 onPressed: () => _selectDate(isStartDate: true),
                 icon: Icon(Icons.calendar_month),
-                color: Colors.white,
+                color: (themeProvider.defaultTheme)
+                    ?Colors.black
+                    :Colors.white,
               ),
             ),
           ],
@@ -361,7 +382,9 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                 children: [
                   Text(
                     'End Date',
-                    style: TextStyle(color: Colors.white),
+                    style: TextStyle(color: (themeProvider.defaultTheme)
+                        ?Colors.black
+                        :Colors.white),
                   ),
                   SizedBox(
                       height: 4), // Spacing between label and TextFormField
@@ -371,8 +394,40 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                       keyboardType: TextInputType.datetime,
                       controller: _dateTimeState!.endDateTimeController,
                       readOnly: false, // Allow keyboard input
-                      decoration: dateFieldInputDecortion,
-                      style: TextStyle(color: Colors.white),
+                      // decoration: dateFieldInputDecortion,
+                      decoration: InputDecoration(
+                        contentPadding: EdgeInsets.only(left: 10.0),
+                        labelStyle: TextStyle(
+                            color: (themeProvider.defaultTheme)
+                                ?Colors.black
+                                :Colors.white
+                        ),
+                        hintText: 'MM-DD-YYYY',
+                        hintStyle: TextStyle(color: (themeProvider.defaultTheme)
+                            ?Colors.black
+                            :Colors.white70),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(color: (themeProvider.defaultTheme)
+                              ?Colors.black
+                              :Colors.white),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(color: (themeProvider.defaultTheme)
+                              ?Colors.black
+                              :Colors.white),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(color: (themeProvider.defaultTheme)
+                              ?Colors.black
+                              :Colors.white),
+                        ),
+                      ),
+                      style: TextStyle(color: (themeProvider.defaultTheme)
+                          ?Colors.black
+                          :Colors.white),
                       onChanged: (value) {
                         String formattedValue =
                             value.replaceAll(RegExp(r'[^0-9]'), '');
@@ -407,7 +462,9 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               child: IconButton(
                 onPressed: () => _selectDate(),
                 icon: Icon(Icons.calendar_month),
-                color: Colors.white,
+                color: (themeProvider.defaultTheme)
+                    ?Colors.black
+                    :Colors.white,
               ),
             ),
           ],
@@ -441,7 +498,9 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               !stocksPresent
                   ? "No Stocks"
                   : _selectedStockDropdownPlaceholder ?? '',
-              style: TextStyle(color: Colors.white),
+              style: TextStyle(
+                  color: (themeProvider.defaultTheme)?Colors.black:Colors.white
+              ),
             ),
             value: !stocksPresent ? null : _selectedStock,
             onChanged: (value) {
@@ -509,6 +568,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Scaffold(
       key: _key,
       drawer: NavigationDrawerWidget(),
@@ -516,6 +576,13 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
       body: SafeArea(
         child: Stack(
           children: [
+            Center(
+              child: Container(
+                color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                height: MediaQuery.of(context).size.height,
+                width: screenWidth,
+              ),
+            ),
             SingleChildScrollView(
               child: Center(
                 child: Container(

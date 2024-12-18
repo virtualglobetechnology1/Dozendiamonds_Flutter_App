@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/constants/currency_constants.dart';
 import 'custom_container.dart';
 
@@ -108,6 +109,7 @@ class _MyTextFieldState extends State<MyTextField> {
   late NumberFormat _currencyFormat;
   late CurrencyConstants _currencyConstantsProvider;
   late bool _showPassword;
+  late ThemeProvider themeProvider;
 
   @override
   void initState() {
@@ -130,6 +132,7 @@ class _MyTextFieldState extends State<MyTextField> {
         decimalDigits: 0);
     this.widget.borderColor ??= Colors.grey;
     this.widget.focusedBorderColor ??= Colors.white;
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return CustomContainer(
       width: this.widget.width,
       padding: 0,
@@ -250,7 +253,7 @@ class _MyTextFieldState extends State<MyTextField> {
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 13.0),
                         child: Container(
-                          color: Color(0xFF15181F),
+                          color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Color(0xFF15181F),
                           child: Text(
                               (this.widget.controller == null)
                                   ? ""

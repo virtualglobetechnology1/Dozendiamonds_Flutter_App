@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import '../../global/constants/currency_constants.dart';
@@ -29,6 +30,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
   late TradeMainProvider tradeMainProvider;
   late CreateLadderProvider stateProvider;
+  late ThemeProvider themeProvider;
   ScrollController _scrollbar = ScrollController();
   void initState() {
     super.initState();
@@ -104,6 +106,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
     navigationProvider = Provider.of(context);
     tradeMainProvider = Provider.of(context);
     _currencyConstantsProvider = Provider.of(context);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
     return WillPopScope(
       onWillPop: () async {
@@ -119,6 +122,13 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
           child: SafeArea(
             child: Stack(
               children: [
+                Center(
+                  child: Container(
+                    color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                    height: MediaQuery.of(context).size.height,
+                    width: screenWidth,
+                  ),
+                ),
                 Center(
                   child: Container(
                     width: screenWidth,
@@ -247,7 +257,12 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
 
         // navigationProvider.selectedIndex = 4;
       },
-      child: Text("Back"),
+      child: Text(
+          "Back",
+        style: TextStyle(
+          color: Colors.white
+        )
+      ),
     );
   }
 
@@ -349,7 +364,7 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                           createLadderEasyProvider
                               .initialBuyQuantityTextEditingController.text);
                     },
-                    borderColor: Colors.white,
+                    borderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                     labelText: "Enter Target",
                     hintText: "Enter Target",
                     maxLength: 9,
@@ -357,13 +372,13 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
 
                     overrideHintText: true,
 
-                    focusedBorderColor: Colors.white,
+                    focusedBorderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                     isPasswordField: false,
                     trailing: Icon(
                       Icons.check_circle,
                       color: (createLadderEasyProvider.enableTargetButton)
                           ? Colors.green
-                          : Colors.white,
+                          : (themeProvider.defaultTheme)?Colors.black:Colors.white,
                       size: 25,
                     ),
                     trailingFunction: () {
@@ -379,7 +394,15 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                     // showLeadingWidget: true,
 
                     keyboardType: TextInputType.number,
-
+                    hintTextStyle: TextStyle(
+                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                    ),
+                    labelStyle: TextStyle(
+                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                    ),
+                    textStyle: TextStyle(
+                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                    ),
                     validator: (value) {
                       print("inside of validator");
                       if (value!.isNotEmpty && value != "") {
@@ -454,22 +477,31 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                           createLadderEasyProvider
                               .initialBuyQuantityTextEditingController.text);
                     },
-                    borderColor: Colors.white,
+                    borderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                     labelText: "Enter Initial Buy Quantity",
                     hintText: "Enter Initial Buy Quantity",
                     overrideHintText: true,
-                    focusedBorderColor: Colors.white,
+                    focusedBorderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                     isPasswordField: false,
                     trailing: Icon(
                       Icons.check_circle,
                       color: (createLadderEasyProvider
                               .enableInitialBuyQuantityButton)
                           ? Colors.green
-                          : Colors.white,
+                          : (themeProvider.defaultTheme)?Colors.black:Colors.white,
                       size: 25,
                     ),
                     isEnabled: true,
                     keyboardType: TextInputType.number,
+                    hintTextStyle: TextStyle(
+                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                    ),
+                    labelStyle: TextStyle(
+                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                    ),
+                    textStyle: TextStyle(
+                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                    ),
                     validator: (value) {
                       if (value!.isNotEmpty && value != "") {
                         if (int.parse(value) >
@@ -546,18 +578,27 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                           createLadderEasyProvider
                               .initialBuyQuantityTextEditingController.text);
                     },
-                    borderColor: Colors.white,
+                    borderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                     labelText: "Enter Number of Steps Above",
                     hintText: "Enter Number of Steps Above",
                     overrideHintText: true,
-                    focusedBorderColor: Colors.white,
+                    focusedBorderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                     isPasswordField: false,
+                    hintTextStyle: TextStyle(
+                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                    ),
+                    labelStyle: TextStyle(
+                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                    ),
+                    textStyle: TextStyle(
+                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                    ),
                     trailing: Icon(
                       Icons.check_circle,
                       color: (createLadderEasyProvider
                               .enableNumberOfStepsAboveButton)
                           ? Colors.green
-                          : Colors.white,
+                          : (themeProvider.defaultTheme)?Colors.black:Colors.white,
                       size: 25,
                     ),
                     isEnabled: true,
@@ -758,6 +799,9 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                 child: const Text(
                   'Show Ladder',
                   textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white
+                  )
                 ),
               )
             : Container()

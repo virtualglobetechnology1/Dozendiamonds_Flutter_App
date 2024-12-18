@@ -10,6 +10,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
@@ -49,6 +50,10 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
   ];
   final formatter = NumberFormat.compact(locale: "en_US", explicitSign: false);
   bool _graphDataAvailable = false;
+
+  bool loadingGraphData = false;
+
+  late ThemeProvider themeProvider;
 
   @override
   void initState() {
@@ -191,6 +196,7 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
 
   Future<void> getValueVsNumberOfStocksGraphData() async {
     print("inside getValueVsNumberOfStocksGraphData");
+    loadingGraphData = true;
     try {
       graphData = await AnalysisProfitVsPriceRestApiService()
           .analyticsProfitVsPriceGraph(AnalyticsProfitVsPriceGraphRequest(
@@ -352,7 +358,10 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
       }
     } on HttpApiException catch (err) {
       print("getValueVsNumberOfStockGraphData function $err");
+      loadingGraphData = false;
     }
+
+    loadingGraphData = false;
 
     _updateState();
   }
@@ -365,11 +374,11 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
         gridData: FlGridData(
           getDrawingHorizontalLine: (value) {
             return FlLine(
-                color: Colors.white, dashArray: [10, 5], strokeWidth: 0.6);
+                color: (themeProvider.defaultTheme)?Colors.black:Colors.white, dashArray: [10, 5], strokeWidth: 0.6);
           },
           getDrawingVerticalLine: (value) {
             return FlLine(
-                color: Colors.white, dashArray: [10, 5], strokeWidth: 0.6);
+                color: (themeProvider.defaultTheme)?Colors.black:Colors.white, dashArray: [10, 5], strokeWidth: 0.6);
           },
         ),
         // maxY: null,
@@ -475,8 +484,8 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
         borderData: FlBorderData(
           show: true,
           border: Border(
-            left: BorderSide(color: Colors.white),
-            bottom: BorderSide(color: Colors.white),
+            left: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
+            bottom: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
           ),
         ),
         // backgroundColor: Colors.white,
@@ -491,12 +500,21 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
+
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       // drawer: const NavigationDrawerWidget(),
       body: SafeArea(
         child: Stack(
           children: [
+            Center(
+              child: Container(
+                color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                height: MediaQuery.of(context).size.height,
+                width: screenWidth,
+              ),
+            ),
             SingleChildScrollView(
               child: Center(
                   child: Container(
@@ -539,7 +557,18 @@ class _AnalysisValueVsNumberOfStocksScreenState extends State<AnalysisValueVsNum
                         _selectedAnalysisType!.itemId == 4 || //1 ||
                             _selectedAnalysisType!.itemId == 13
                             ? !_graphDataAvailable
-                            ? Container(
+                            ? (loadingGraphData)
+                            ?Container(
+                          height: MediaQuery.of(context).size.height * 0.5,
+                          child: Center(
+                              child: SizedBox(
+                                height: 30,
+                                width: 30,
+                                child: CircularProgressIndicator(
+                                ),
+                              )
+                          ),
+                        ):Container(
                           margin: EdgeInsets.only(top: 10, left: 40),
                           child: Text(warningMessage!),
                         )

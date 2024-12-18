@@ -634,14 +634,14 @@ class _MainPageState extends State<MainPage>
                                             "Active any ladder to start trading");
                                   },
                                   style: ButtonStyle(
-                                      backgroundColor: MaterialStatePropertyAll(
-                                          Colors.grey)),
+                                      backgroundColor: (themeProvider.defaultTheme) ? MaterialStatePropertyAll(
+                                          Colors.black): MaterialStatePropertyAll(Colors.grey)),
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      const Text("Start Trading",
-                                          textAlign: TextAlign.center),
+                                       Text("Start Trading",
+                                          textAlign: TextAlign.center, style: TextStyle(color: (themeProvider.defaultTheme) ? Colors.white : null )),
                                     ],
                                   ),
                                 ),
@@ -1169,7 +1169,7 @@ class _MainPageState extends State<MainPage>
                       .catchError((err) {});
                 },
                 child: Text("Activate All the Ladders",
-                    style: TextStyle(fontSize: 12)));
+                    style: TextStyle(fontSize: 12, color: (themeProvider.defaultTheme) ? Colors.white : null)));
   }
 
   Widget tradeTabBarChildrenWidget(
@@ -1282,7 +1282,7 @@ class _MainPageState extends State<MainPage>
                                                   context, true);
                                             },
                                             child: Text(
-                                              "Deactivate All the Ladders",
+                                              "Deactivate All the Ladders",style: TextStyle(color: (themeProvider.defaultTheme) ? Colors.white : null)
                                             ))
                                         : ElevatedButton(
                                             style: ButtonStyle(
@@ -1296,7 +1296,7 @@ class _MainPageState extends State<MainPage>
                                                   .getTradeMenuButtonsVisibilityStatus();
                                             },
                                             child: Text(
-                                              "Activate All the Ladders",
+                                              "Activate All the Ladders", style: TextStyle(color: (themeProvider.defaultTheme) ? Colors.white : null)
                                             )),
                                   if (_tradeMainProvider?.tradingOptions ==
                                           TradingOptions
