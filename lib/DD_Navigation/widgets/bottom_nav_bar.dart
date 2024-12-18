@@ -3,6 +3,7 @@ import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/constants/constants.dart';
 
 class BottomNavigationbar extends StatefulWidget {
@@ -31,6 +32,7 @@ class BottomNavigationbar extends StatefulWidget {
 
 class _BottomNavigationbarState extends State<BottomNavigationbar> {
   late NavigationProvider navigationProvider;
+  late ThemeProvider themeProvider;
 
   @override
   void initState() {
@@ -40,6 +42,7 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
   @override
   Widget build(BuildContext context) {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
 
     return Align(
@@ -59,7 +62,8 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
         ),
         child: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
-          unselectedItemColor: Colors.white60,
+          unselectedItemColor: (themeProvider.defaultTheme)
+              ?Colors.black:Colors.white60,
           selectedItemColor: Color(0xFF0099CC), //Color.fromARGB(255, 136, 174, 186),
           items: [
             BottomNavigationBarItem(
@@ -72,7 +76,8 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                   width: 25,
                   color: navigationProvider.selectedIndex == 3
                       ? Color(0xFF0099CC)
-                      : Colors.white60),
+                      : (themeProvider.defaultTheme)
+                      ?Colors.black:Colors.white60),
               label: 'Create ladder',
             ),
 
@@ -87,7 +92,8 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                   width: 25,
                   color: navigationProvider.selectedIndex == 1
                       ? Color(0xFF0099CC)
-                      : Colors.white60),
+                      : (themeProvider.defaultTheme)
+                      ?Colors.black:Colors.white60),
               label: 'Trade',
             ),
             BottomNavigationBarItem(
@@ -96,7 +102,8 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                   width: 25,
                   color: navigationProvider.selectedIndex == 2
                       ? Color(0xFF0099CC)
-                      : Colors.white60),
+                      : (themeProvider.defaultTheme)
+                      ?Colors.black:Colors.white60),
               label: 'Analytics',
             ),
           ],

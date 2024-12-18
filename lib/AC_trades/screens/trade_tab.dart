@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/services/num_formatting.dart';
 import '../../replicate_or_reduce/stateManagement/replicate_or_reduce_provider.dart';
 import '../models/get_all_unsettled_trade_list_response.dart';
@@ -40,6 +41,7 @@ class _TradesTabState extends State<TradesTab> {
 
   late NavigationProvider navigationProvider;
   late ReplicateOrReduceProvider replicateOrReduceProvider;
+  late ThemeProvider themeProvider;
 
   TradeMainProvider? _tradeMainProvider;
   ScrollController _scrollController = ScrollController();
@@ -354,7 +356,7 @@ class _TradesTabState extends State<TradesTab> {
             border: Border(
               bottom: BorderSide(
                 width: 1,
-                color: Colors.white54,
+                color: (themeProvider.defaultTheme)?Colors.black:Colors.white54,
               ),
             ),
           ),
@@ -365,7 +367,9 @@ class _TradesTabState extends State<TradesTab> {
                 // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 // crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Center(child: Text("$i")),
+                  Center(child: Text(
+                      "$i"
+                  )),
                   SizedBox(
                     width: 5,
                   ),
@@ -376,9 +380,9 @@ class _TradesTabState extends State<TradesTab> {
                       children: [
                         Text(
                           "${tradeData.tradeTicker} Lad ${tradeData.tradeLadderName}: ${tradeData.tradeUnsettledTradeUnits} UNITS",
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 16,
-                            color: Colors.white,
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                             // fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -421,7 +425,7 @@ class _TradesTabState extends State<TradesTab> {
                             "Profit from trade: ${amountToInrFormat(context, tradeData.tradeRealizedProfit)}",
                             style: TextStyle(
                               // color: Colors.white,
-                              color: Colors.yellow[200],
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
                               fontWeight: FontWeight.normal,
                               fontSize: 16,
                             ),
@@ -468,7 +472,7 @@ class _TradesTabState extends State<TradesTab> {
                                       text:
                                           "${amountToInrFormat(context, tradeData.currentPrice - tradeData.tradeExecutionPrice)}",
                                       style: TextStyle(
-                                        color: determineColorByValue(
+                                        color: (themeProvider.defaultTheme)?Colors.black:determineColorByValue(
                                             tradeData.currentPrice -
                                                 tradeData.tradeExecutionPrice),
                                         fontWeight: FontWeight.normal,
@@ -488,7 +492,7 @@ class _TradesTabState extends State<TradesTab> {
                                       text:
                                           "${amountToInrFormat(context, (tradeData.currentPrice - tradeData.tradeExecutionPrice) * (tradeData.tradeUnsettledTradeUnits ?? 0))}",
                                       style: TextStyle(
-                                        color: determineColorByValue(
+                                        color: (themeProvider.defaultTheme)?Colors.black:determineColorByValue(
                                             tradeData.currentPrice -
                                                 tradeData.tradeExecutionPrice),
                                         fontWeight: FontWeight.normal,
@@ -498,7 +502,7 @@ class _TradesTabState extends State<TradesTab> {
                                           text: "\nTrade return",
                                           style: TextStyle(
                                               // color: Colors.white
-                                              color: Colors.yellow[200]),
+                                              color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]),
                                         )
                                       ]),
                                 ),
@@ -668,6 +672,7 @@ class _TradesTabState extends State<TradesTab> {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     replicateOrReduceProvider =
         Provider.of<ReplicateOrReduceProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Consumer<TradesProvider>(builder: (_, state, __) {
       return state.isLoading
           ? Center(child: Text("N/A"))

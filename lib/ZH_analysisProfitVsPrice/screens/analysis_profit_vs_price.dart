@@ -172,7 +172,12 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
               builder: (context) {
                 return ProfitVsPriceCsvDialog(
                     stockName: _selectedStock,
-                    duration: _selectedTimePeriod!.timePeriodNumber);
+                    duration: _selectedTimePeriod!.timePeriodNumber,
+                  startDate: DateFormat('yyyy-MM-dd')
+                      .format(_dateTimeState!.startFullDate),
+                  endDate:
+                  DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),
+                );
               });
         },
         child: Text(
@@ -523,16 +528,16 @@ class _AnalysisProfitVsPriceState extends State<AnalysisProfitVsPrice> {
                     SizedBox(
                       height: 10,
                     ),
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 18),
-                      child: Wrap(
-                        children: [
-                          // stockListDropdown(),
-
-                          filterDataByTime(),
-                        ],
-                      ),
-                    ),
+                    // Container(
+                    //   margin: EdgeInsets.symmetric(horizontal: 18),
+                    //   child: Wrap(
+                    //     children: [
+                    //       // stockListDropdown(),
+                    //
+                    //       filterDataByTime(),
+                    //     ],
+                    //   ),
+                    // ),
                     _selectedAnalysisType!.itemId == 1 ||
                             _selectedAnalysisType!.itemId == 13
                         ? !_graphDataAvailable

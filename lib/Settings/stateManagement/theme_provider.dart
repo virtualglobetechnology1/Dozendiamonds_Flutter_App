@@ -47,6 +47,11 @@ class ThemeProvider extends ChangeNotifier {
     await prefs.setBool(_themeKey, _defaultTheme);
   }
 
+  Future<bool> isDefaultTheme() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_themeKey) ?? true;
+  }
+
   Future<void> _loadTheme() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     _defaultTheme = prefs.getBool(_themeKey) ?? false;

@@ -107,6 +107,7 @@ class _CommonScreenState extends State<CommonScreen> {
   Widget build(BuildContext context) {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     return Scaffold(
+      backgroundColor: Colors.black,
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
       body: Stack(children: [
         Column(
@@ -119,7 +120,11 @@ class _CommonScreenState extends State<CommonScreen> {
         ),
         Padding(
           padding: const EdgeInsets.all(8.0),
-          child: Text("${dataStrings.version}", style: TextStyle(fontSize: 22)),
+          child: Text("${dataStrings.version}",
+              style: TextStyle(
+                  fontSize: 22,
+                color: Colors.white
+              )),
         ),
       ]),
     );

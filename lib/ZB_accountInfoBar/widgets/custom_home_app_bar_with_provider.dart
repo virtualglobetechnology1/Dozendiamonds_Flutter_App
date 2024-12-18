@@ -4,6 +4,7 @@ import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/services/num_formatting.dart';
 import '../stateManagement/custom_home_app_bar_provider.dart';
 
@@ -32,6 +33,7 @@ class _CustomHomeAppBarWithProviderState
   late CustomHomeAppBarProvider customHomeAppBarProvider;
   late NavigationProvider navigationProvider;
   late CurrencyConstants currencyConstants;
+  late ThemeProvider themeProvider;
 
   @override
   void initState() {
@@ -56,9 +58,15 @@ class _CustomHomeAppBarWithProviderState
         children: [
           Text(
             title,
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+            ),
           ),
           Text(
             extraCash,
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+            ),
           )
         ],
       ),
@@ -73,9 +81,15 @@ class _CustomHomeAppBarWithProviderState
         children: [
           Text(
             title,
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+            ),
           ),
           Text(
             amountToInrFormat(context, value) ?? "N/A",
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+            ),
           )
         ],
       ),
@@ -90,9 +104,15 @@ class _CustomHomeAppBarWithProviderState
         children: [
           Text(
             title,
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+            ),
           ),
           Text(
             value != null ? intToUnits(value) : "N/A",
+            style: TextStyle(
+              color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+            ),
           ),
         ],
       ),
@@ -115,16 +135,18 @@ class _CustomHomeAppBarWithProviderState
                             : navigationProvider.selectedIndex =
                                 widget.backIndex;
                       },
-                icon: const Icon(
+                icon: Icon(
                   Icons.arrow_back_ios,
+                  color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
                 ),
               )
             : IconButton(
                 onPressed: () {
                   widget.leadingAction!();
                 },
-                icon: const Icon(
+                icon: Icon(
                   Icons.menu,
+                  color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
                 ),
               ),
         GestureDetector(
@@ -143,12 +165,19 @@ class _CustomHomeAppBarWithProviderState
                     // "NAV N/A",
                     "NAV ${amountToInrFormat(context, netAssetValue)}",
                     style:
-                        TextStyle(fontSize: 18, fontWeight: FontWeight.normal),
+                        TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.normal,
+                          color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+                        ),
                   ),
                   Text(
                     currencyConstants.currency == '₹'
                         ? "Primary (INR)"
                         : "Primary (USD)",
+                    style: TextStyle(
+                      color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+                    ),
                   ),
                 ],
               ),
@@ -162,8 +191,14 @@ class _CustomHomeAppBarWithProviderState
           child: Row(
             children: [
               customHomeAppBarProvider.isExpanded!
-                  ? Icon(Icons.keyboard_double_arrow_up)
-                  : Icon(Icons.keyboard_double_arrow_down_outlined),
+                  ? Icon(
+                  Icons.keyboard_double_arrow_up,
+                color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+              )
+                  : Icon(
+                  Icons.keyboard_double_arrow_down_outlined,
+                color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+              ),
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
@@ -184,6 +219,9 @@ class _CustomHomeAppBarWithProviderState
                   ),
                   Text(
                     "v${customHomeAppBarProvider.frontendVersion}.${customHomeAppBarProvider.backendVersion}.${customHomeAppBarProvider.databaseVersion}",
+                    style: TextStyle(
+                      color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+                    ),
                   )
                 ],
               ),
@@ -198,6 +236,7 @@ class _CustomHomeAppBarWithProviderState
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     customHomeAppBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
     double positionValues =
@@ -220,11 +259,11 @@ class _CustomHomeAppBarWithProviderState
         positionValues + cashForNewLadder + cashNeededForActiveLadder;
 
 // Print each value along with a description
-    print('NAV is here Position Values: $positionValues');
-    print('NAV is here Cash for New Ladder: $cashForNewLadder');
-    print(
-        'NAV is here Cash Needed for Active Ladder: $cashNeededForActiveLadder');
-    print('NAV is here Net Asset Value: $netAssetValue');
+//     print('NAV is here Position Values: $positionValues');
+//     print('NAV is here Cash for New Ladder: $cashForNewLadder');
+//     print(
+//         'NAV is here Cash Needed for Active Ladder: $cashNeededForActiveLadder');
+//     print('NAV is here Net Asset Value: $netAssetValue');
     //  + cashNeededForInactiveLadder;
     double accountUnrealizedProfit = positionValues - unsoldStockCost;
     return Row(
@@ -314,7 +353,7 @@ class _CustomHomeAppBarWithProviderState
                     customHomeAppBarProvider
                         .getUserAccountDetails?.data?.accountFundsInPlay),
               Divider(
-                color: Colors.white,
+                color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
                 thickness: 2,
                 height: 13,
                 endIndent: 5,

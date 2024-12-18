@@ -5,6 +5,7 @@ import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/models/priceVsVal
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../../ZH_Analysis/models/csv_download_response.dart';
 import '../../global/constants/app_modules.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 
@@ -61,6 +62,9 @@ class PriceVsValueVsNoOfStocks {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: _accessToken
       });
+      print("below is priceVsValueVsNumberOfStocks");
+      print(url);
+      print(payload);
       print(response.body);
       if (httpStatusChecker(response)) {
         var apiResponse = json.decode(response.body);
@@ -116,4 +120,47 @@ class PriceVsValueVsNoOfStocks {
 //       throw HttpApiException(errorCode: 404);
 //     }
 //   }
+
+  Future<CsvDownloadResponse?> stockExtraCashVsPriceAnalyticsCsv(
+      stockData) async {
+    print("inside stockExtraCashVsPriceAnalyticsCsv");
+    print(stockData);
+    try {
+      print("inside try");
+      var accessToken = await _generateToken;
+      print("below is token");
+      print(accessToken);
+
+      final userId = await _getUserID;
+      var url = Uri.parse(
+          "$baseUrl_v2$userId/analytics/extraCash-vs-price/downloadCsv");
+
+      var payload = jsonEncode(stockData);
+
+      print("below is payload");
+      print(payload);
+
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      print("below is response");
+      print(response);
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+
+        return CsvDownloadResponse().fromJson(apiResponse);
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw HttpApiException(errorCode: 404);
+    }
+  }
 }

@@ -59,6 +59,7 @@ class _LadderTabState extends State<LadderTab> {
   LadderProvider? _ladderProvider;
   TradeMainProvider? _tradeMainProvider;
   CurrencyConstants? _currencyConstantsProvider;
+  late ThemeProvider themeProvider;
   bool modifyBtnClick = false;
   bool reinvestExtraCash = false;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
@@ -1778,6 +1779,9 @@ class _LadderTabState extends State<LadderTab> {
                     child: Text(
                       "Show ladder",
                       textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white
+                      )
                     ),
                   ),
                 ),
@@ -1851,6 +1855,9 @@ class _LadderTabState extends State<LadderTab> {
                           ? "Activate Ladder"
                           : "Deactivate Ladder",
                       textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white
+                      )
                     ),
                   ),
                 ),
@@ -1860,12 +1867,12 @@ class _LadderTabState extends State<LadderTab> {
               ),
             ],
           ),
-        const Divider(
+        Divider(
           height: 20,
           thickness: 1,
-          color: Colors.white54,
-          indent: 15,
-          endIndent: 15,
+          color: (themeProvider.defaultTheme)?Colors.black:Colors.white54,
+          indent: (themeProvider.defaultTheme)?0:15,
+          endIndent: (themeProvider.defaultTheme)?0:15,
         )
       ],
     );
@@ -1964,8 +1971,10 @@ class _LadderTabState extends State<LadderTab> {
                       ladderState.toggleExpandLadderTileAtIndex = stockIndex;
                     },
                     icon: ladderState.ladderExpansionControllers[stockIndex]
-                        ? Icon(Icons.keyboard_arrow_up, color: Colors.white)
-                        : Icon(Icons.keyboard_arrow_down, color: Colors.white),
+                        ? Icon(Icons.keyboard_arrow_up,
+                        color: (themeProvider.defaultTheme)?Colors.black:Colors.white)
+                        : Icon(Icons.keyboard_arrow_down,
+                        color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
                   ),
                 ],
               )
@@ -2087,6 +2096,7 @@ class _LadderTabState extends State<LadderTab> {
         Provider.of<MoveFundsToLadderProvider>(context, listen: true);
     modifyLadderTargetPriceProvider =
         Provider.of<ModifyLadderTargetPriceProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Consumer<ThemeProvider>(builder: (context, value, child) {
       return Consumer<LadderProvider>(builder: (_, state, __) {
         return state.isLoading

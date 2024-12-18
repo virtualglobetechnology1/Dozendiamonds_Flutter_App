@@ -21,6 +21,7 @@ class _ActivityTabState extends State<ActivityTab> {
   GetNewUserActivityResponse? getUserNewActivityResponse;
   ActivityProvider? _activityProvider;
   late ActivityProvider activityProvider;
+  late ThemeProvider themeProvider;
   bool isError = false;
 
   // int sequence = 0;
@@ -195,7 +196,7 @@ class _ActivityTabState extends State<ActivityTab> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.normal,
-                                color: Colors.yellow[200],
+                                color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
                               ),
                             ),
 
@@ -205,7 +206,7 @@ class _ActivityTabState extends State<ActivityTab> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.normal,
-                                color: Colors.yellow[200],
+                                color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
                               ),
                             ):Container(),
                           ],
@@ -301,7 +302,7 @@ class _ActivityTabState extends State<ActivityTab> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.normal,
-                                color: Colors.yellow[200],
+                                color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
                               ),
                             ),
 
@@ -311,7 +312,7 @@ class _ActivityTabState extends State<ActivityTab> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.normal,
-                                color: Colors.yellow[200],
+                                color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
                               ),
                             ):Container(),
                           ],
@@ -460,7 +461,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
-                            color: Colors.yellow[200]
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -620,7 +621,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
-                            color: Colors.yellow[200]
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -700,7 +701,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
-                            color: Colors.yellow[200]
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -864,7 +865,7 @@ class _ActivityTabState extends State<ActivityTab> {
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                   ),
                                 ),
 
@@ -874,7 +875,7 @@ class _ActivityTabState extends State<ActivityTab> {
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                   ),
                                 )
                               ],
@@ -893,7 +894,7 @@ class _ActivityTabState extends State<ActivityTab> {
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                   ),
                                 ),
 
@@ -903,7 +904,7 @@ class _ActivityTabState extends State<ActivityTab> {
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                   ),
                                 )
                               ],
@@ -1033,7 +1034,7 @@ class _ActivityTabState extends State<ActivityTab> {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                              color: Colors.yellow[200]
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                           ),
                         ),
                       ),
@@ -1385,7 +1386,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
-                          color: Colors.yellow[200]
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -1397,7 +1398,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
-                          color: Colors.yellow[200]
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -1409,7 +1410,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
-                          color: Colors.yellow[200]
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -1495,7 +1496,7 @@ class _ActivityTabState extends State<ActivityTab> {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
-                            color: Colors.yellow[200]
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                           ),
                         ),
                       ),
@@ -1511,13 +1512,13 @@ class _ActivityTabState extends State<ActivityTab> {
                                 style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.normal,
-                                    color: Colors.yellow[200]
+                                    color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                 ),
                                 children: [
                                   TextSpan(
                                     text: "+${activity.actMessageSubtitle?.profit}",
                                     style: TextStyle(
-                                        color: Colors.yellow[200]
+                                        color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                       // Customize profit style here if needed
                                     ),
                                   ),
@@ -1613,7 +1614,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
-                          color: Colors.yellow[200]
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -1689,7 +1690,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
-                          color: Colors.yellow[200]
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                         ),
                       ),
                     ),
@@ -1785,7 +1786,7 @@ class _ActivityTabState extends State<ActivityTab> {
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                   ),
                                 ),
                               ],
@@ -1923,7 +1924,7 @@ class _ActivityTabState extends State<ActivityTab> {
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                   ),
                                 ),
 
@@ -1933,7 +1934,7 @@ class _ActivityTabState extends State<ActivityTab> {
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                   ),
                                 )
                               ],
@@ -1952,7 +1953,7 @@ class _ActivityTabState extends State<ActivityTab> {
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                   ),
                                 ),
 
@@ -1962,7 +1963,7 @@ class _ActivityTabState extends State<ActivityTab> {
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                   ),
                                 )
                               ],
@@ -2099,7 +2100,7 @@ class _ActivityTabState extends State<ActivityTab> {
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                   ),
                                 ),
 
@@ -2109,7 +2110,7 @@ class _ActivityTabState extends State<ActivityTab> {
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                   ),
                                 )
                               ],
@@ -2128,7 +2129,7 @@ class _ActivityTabState extends State<ActivityTab> {
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                   ),
                                 ),
 
@@ -2138,7 +2139,7 @@ class _ActivityTabState extends State<ActivityTab> {
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.normal,
-                                      color: Colors.yellow[200]
+                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200]
                                   ),
                                 )
                               ],
@@ -2412,7 +2413,7 @@ class _ActivityTabState extends State<ActivityTab> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.normal,
-                                color: Colors.yellow[200],
+                                color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
                               ),
                             ),
 
@@ -2447,6 +2448,7 @@ class _ActivityTabState extends State<ActivityTab> {
 
   @override
   Widget build(BuildContext context) {
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     activityProvider = Provider.of<ActivityProvider>(context, listen: true);
     return Consumer<ActivityProvider>(builder: (_, state, __) {
       return state.isLoading

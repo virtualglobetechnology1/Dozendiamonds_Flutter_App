@@ -10,7 +10,7 @@ const appTextStyleLight =
 
 class ThemeManager {
   ThemeData defaultThemeData = ThemeData(
-    scaffoldBackgroundColor: const Color(0xFFF6F1EE),
+    scaffoldBackgroundColor: Colors.black, //Color(0XFFF5F5F5), //const Color(0xFFF6F1EE),
     inputDecorationTheme: InputDecorationTheme(
       border: OutlineInputBorder(
         borderSide: BorderSide(
@@ -35,7 +35,7 @@ class ThemeManager {
       labelMedium: appTextStyleLight,
       labelSmall: appTextStyleLight,
     ),
-    dialogBackgroundColor: Colors.white,
+    dialogBackgroundColor: Color(0XFFF5F5F5), //Colors.white,
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: Color.fromARGB(255, 246, 244, 243),
       selectedItemColor: Colors.black,

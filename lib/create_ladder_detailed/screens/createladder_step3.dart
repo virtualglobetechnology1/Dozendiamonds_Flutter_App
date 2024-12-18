@@ -25,6 +25,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
   CreateLadderProvider? _stateProvider;
   ThemeProvider? _themeProvider;
   late NavigationProvider _navigationProvider;
+  late ThemeProvider themeProvider;
   bool cashLessWarning = false;
   final FocusNode _focusNode = FocusNode();
   final FocusNode _initialBuyQtyFocus = FocusNode();
@@ -87,7 +88,10 @@ class _CreateLadder3State extends State<CreateLadder3> {
                     child: InfoIconDisplay().infoIconDisplay(
                         context,
                         termsInfoConstant.titleBuyQty,
-                        termsInfoConstant.messageBuyQty),
+                        termsInfoConstant.messageBuyQty,
+                        color: (themeProvider.defaultTheme)
+                            ?Colors.black:Colors.white,
+                    ),
                   )
                 ],
               ),
@@ -141,7 +145,10 @@ class _CreateLadder3State extends State<CreateLadder3> {
         Row(
           children: [
             Text("Cash Assigned",
-                style: TextStyle(fontSize: 16, color: Colors.black)),
+                style: TextStyle(
+                    fontSize: 16,
+                    color: (themeProvider.defaultTheme)?Colors.white:Colors.black
+                )),
             SizedBox(
               width: 27,
               height: 27,
@@ -149,7 +156,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                   context,
                   termsInfoConstant.titleCashAllocated,
                   termsInfoConstant.messageCashAllocated,
-                  color: Colors.black),
+                  color: (themeProvider.defaultTheme)?Colors.white:Colors.black),
             )
           ],
         ),
@@ -163,13 +170,13 @@ class _CreateLadder3State extends State<CreateLadder3> {
                 child: Container(
                   padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                   decoration: BoxDecoration(
-                      color: valueFieldColor,
+                      color: (themeProvider.defaultTheme)?Colors.white:valueFieldColor,
                       borderRadius: BorderRadius.circular(5)),
                   child: Text(
                     "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(double.tryParse(_stateProvider!.ladderCreationParametersScreen2.clpCashAllocated!.text.isNotEmpty ? _stateProvider!.ladderCreationParametersScreen2.clpCashAllocated!.text.replaceAll(",", "") : "2.0") ?? 1.0, decimalDigit: 2)}",
                     style: TextStyle(
                         fontSize: 16,
-                        color: textOfValueFieldColor,
+                        color: (themeProvider.defaultTheme)?Colors.black:textOfValueFieldColor,
                         fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -223,7 +230,9 @@ class _CreateLadder3State extends State<CreateLadder3> {
         Row(
           children: [
             Text("Est. initial buy cash",
-                style: TextStyle(fontSize: 16, color: Colors.black)),
+                style: TextStyle(
+                    fontSize: 16,
+                    color: (themeProvider.defaultTheme)?Colors.white:Colors.black)),
             SizedBox(
               width: 27,
               height: 27,
@@ -231,7 +240,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                   context,
                   termsInfoConstant.titleCashAllocated,
                   termsInfoConstant.messageCashAllocated,
-                  color: Colors.black),
+                  color: (themeProvider.defaultTheme)?Colors.white:Colors.black),
             )
           ],
         ),
@@ -245,13 +254,13 @@ class _CreateLadder3State extends State<CreateLadder3> {
                 child: Container(
                   padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                   decoration: BoxDecoration(
-                      color: valueFieldColor,
+                      color: (themeProvider.defaultTheme)?Colors.white:valueFieldColor,
                       borderRadius: BorderRadius.circular(5)),
                   child: Text(
                     "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(_stateProvider!.estInitialBuyCash, decimalDigit: 2)} ",
                     style: TextStyle(
                         fontSize: 16,
-                        color: textOfValueFieldColor,
+                        color: (themeProvider.defaultTheme)?Colors.black:textOfValueFieldColor,
                         fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -270,7 +279,9 @@ class _CreateLadder3State extends State<CreateLadder3> {
         Row(
           children: [
             Text("Actual initial buy cash",
-                style: TextStyle(fontSize: 16, color: Colors.black)),
+                style: TextStyle(fontSize: 16,
+                    color: (themeProvider.defaultTheme)?Colors.white:Colors.black
+                )),
             SizedBox(
               width: 27,
               height: 27,
@@ -278,7 +289,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
                   context,
                   termsInfoConstant.titleCashAllocated,
                   termsInfoConstant.messageCashAllocated,
-                  color: Colors.black),
+                  color: (themeProvider.defaultTheme)?Colors.white:Colors.black),
             )
           ],
         ),
@@ -291,13 +302,13 @@ class _CreateLadder3State extends State<CreateLadder3> {
                 child: Container(
                   padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                   decoration: BoxDecoration(
-                      color: valueFieldColor,
+                      color: (themeProvider.defaultTheme)?Colors.white:valueFieldColor,
                       borderRadius: BorderRadius.circular(5)),
                   child: Text(
                     "${currencyConstantsProvider.currency} ${amountToInrFormatCLP(_stateProvider!.actualInitialBuyCash, decimalDigit: 2)}",
                     style: TextStyle(
                         fontSize: 16,
-                        color: textOfValueFieldColor,
+                        color: (themeProvider.defaultTheme)?Colors.black:textOfValueFieldColor,
                         fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -349,34 +360,53 @@ class _CreateLadder3State extends State<CreateLadder3> {
             Container(
               child: Text(
                 "Initial buy cash ",
-                style: TextStyle(fontSize: 16),
+                style: TextStyle(
+                    fontSize: 16,
+                    color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                ),
               ),
             ),
             Text(
               "=",
-              style: TextStyle(fontSize: 16),
+              style: TextStyle(
+                  fontSize: 16,
+                color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+              ),
             ),
             Column(
               children: [
-                Text(' Cash allocated', style: TextStyle(fontSize: 16)),
+                Text(' Cash allocated', style: TextStyle(
+                    fontSize: 16,
+                  color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                )),
               ],
             ),
             Text(
               ' x ',
-              style: TextStyle(fontSize: 16),
+              style: TextStyle(
+                  fontSize: 16,
+                color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+              ),
             ),
             Row(
               children: [
                 Text(
                   '(',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+                  style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w100,
+                    color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                  ),
                 ),
                 Column(
                   // mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       '2 x K - 2',
-                      style: TextStyle(fontSize: 16),
+                      style: TextStyle(
+                          fontSize: 16,
+                        color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                      ),
                     ),
                     SizedBox(
                       height: 2,
@@ -384,7 +414,8 @@ class _CreateLadder3State extends State<CreateLadder3> {
                     Container(
                       width: 80,
                       child: Divider(
-                        color: Colors.white,
+                        color: (themeProvider.defaultTheme)
+                            ?Colors.white:Colors.black,
                         indent: 10,
                         thickness: 1,
                         endIndent: 10,
@@ -396,13 +427,20 @@ class _CreateLadder3State extends State<CreateLadder3> {
                     ),
                     Text(
                       '2 x K - 1',
-                      style: TextStyle(fontSize: 16),
+                      style: TextStyle(
+                          fontSize: 16,
+                        color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                      ),
                     ),
                   ],
                 ),
                 Text(
                   ')',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+                  style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w100,
+                    color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                  ),
                 ),
               ],
             )
@@ -417,44 +455,67 @@ class _CreateLadder3State extends State<CreateLadder3> {
           children: [
             Text(
               "K",
-              style: TextStyle(fontSize: 16),
+              style: TextStyle(
+                  fontSize: 16,
+                color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+              ),
             ),
             Text(
               " = ",
-              style: TextStyle(fontSize: 16),
+              style: TextStyle(
+                  fontSize: 16,
+                color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+              ),
             ),
             Text(
               "${amountToInrFormatCLP(_stateProvider!.targetPrice / _stateProvider!.initialBuyPrice, decimalDigit: 2)}",
-              style: TextStyle(fontSize: 16),
+              style: TextStyle(
+                  fontSize: 16,
+                color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+              ),
             ),
             SizedBox(
               width: 35,
             ),
             Text(
               '(',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+              style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w100,
+                color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+              ),
             ),
             SizedBox(
               width: 7,
             ),
             Text(
               "K",
-              style: TextStyle(fontSize: 16),
+              style: TextStyle(
+                  fontSize: 16,
+                color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+              ),
             ),
             Text(
               " = ",
-              style: TextStyle(fontSize: 16),
+              style: TextStyle(
+                  fontSize: 16,
+                color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+              ),
             ),
             Column(
               children: [
-                Text('Target price', style: TextStyle(fontSize: 16)),
+                Text('Target price', style: TextStyle(
+                    fontSize: 16,
+                  color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                )),
                 SizedBox(
                   height: 2,
                 ),
                 Container(
                   width: 120,
                   child: Divider(
-                    color: Colors.white,
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.white:Colors.black,
                     indent: 10,
                     thickness: 1,
                     endIndent: 10,
@@ -464,12 +525,19 @@ class _CreateLadder3State extends State<CreateLadder3> {
                 SizedBox(
                   height: 2,
                 ),
-                Text('Initial buy price', style: TextStyle(fontSize: 16))
+                Text('Initial buy price', style: TextStyle(
+                    fontSize: 16,
+                  color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                ))
               ],
             ),
             Text(
               ')',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w100),
+              style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w100,
+                color: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+              ),
             ),
           ],
         ),
@@ -514,7 +582,8 @@ class _CreateLadder3State extends State<CreateLadder3> {
                     Container(
                       width: 120,
                       child: Divider(
-                        color: Colors.white,
+                        color: (themeProvider.defaultTheme)
+                            ?Colors.black:Colors.white,
                         indent: 10,
                         thickness: 1,
                         endIndent: 10,
@@ -548,7 +617,10 @@ class _CreateLadder3State extends State<CreateLadder3> {
       children: [
         Text(
           'Show Formula',
-          style: const TextStyle(fontSize: 12, color: Colors.yellow),
+          style: TextStyle(fontSize: 12,
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.yellow
+          ),
         ),
         SizedBox(
           width: 25,
@@ -564,8 +636,9 @@ class _CreateLadder3State extends State<CreateLadder3> {
                   : _stateProvider!.displayFormulaOfInitialBuyCash =
                       value ?? false;
             },
-            side: const BorderSide(
-              color: Colors.white, // White outline
+            side: BorderSide(
+              color: (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white, // White outline
               width: 2, // You can adjust the width if needed
             ),
           ),
@@ -595,7 +668,14 @@ class _CreateLadder3State extends State<CreateLadder3> {
       onPressed: () {
         _navigationProvider.selectedIndex = 5;
       },
-      child: Text("Back"),
+      style: ElevatedButton.styleFrom(
+          backgroundColor: (themeProvider.defaultTheme)?Colors.red:Colors.orange
+      ),
+      child: Text("Back",
+        style: TextStyle(
+            color: (themeProvider.defaultTheme)?Colors.white:Colors.white
+        ),
+      ),
     );
   }
 
@@ -642,7 +722,15 @@ class _CreateLadder3State extends State<CreateLadder3> {
             }
           }
         },
-        child: Text("Select ladder Step Size"));
+        style: ElevatedButton.styleFrom(
+            backgroundColor: (themeProvider.defaultTheme)?Colors.green:Colors.orange
+        ),
+        child: Text(
+            "Select ladder Step Size",
+          style: TextStyle(
+              color: (themeProvider.defaultTheme)?Colors.white:Colors.white
+          ),
+        ));
   }
 
   Widget heading() {
@@ -662,15 +750,24 @@ class _CreateLadder3State extends State<CreateLadder3> {
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
     CurrencyConstants currencyConstantsProvider = Provider.of(context);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Scaffold(
         key: _key,
         drawer: const NavigationDrawerWidget(),
         body: SafeArea(
           child: Stack(
             children: [
+              Center(
+                child: Container(
+                  color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                  height: MediaQuery.of(context).size.height,
+                  width: screenWidth,
+                ),
+              ),
               SingleChildScrollView(
                 child: Center(
                   child: Container(
+                    color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
                     width: screenWidth,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -708,46 +805,50 @@ class _CreateLadder3State extends State<CreateLadder3> {
                                                     ),
                                                     Container(
                                                       decoration: BoxDecoration(
-                                                          color: Colors.grey,
+                                                          color: (themeProvider.defaultTheme)
+                                                              ?Color(0xFF0066C0):Colors.grey,
                                                           borderRadius:
                                                               BorderRadius.all(
                                                                   Radius
                                                                       .circular(
                                                                           4.0))),
-                                                      child: Column(
-                                                        children: [
-                                                          cashAllocatedUi(
-                                                              currencyConstantsProvider),
-                                                          if (_stateProvider!
-                                                                  .cashAllocatedWarning
-                                                                  .length !=
-                                                              0)
-                                                            cashAllocatedWarningUi(),
-                                                          SizedBox(height: 10),
-                                                          estInitialBuyCashUi(
-                                                              currencyConstantsProvider),
-                                                          SizedBox(height: 2),
-                                                          formulaCheckBox(
-                                                              false),
-                                                          _stateProvider!
-                                                                  .displayFormulaOfInitialBuyCash
-                                                              ? Column(
-                                                                  children: [
-                                                                    estInitialBuyCashFormulaUi(),
-                                                                    SizedBox(
-                                                                        height:
-                                                                            2),
-                                                                    SizedBox(
-                                                                        height:
-                                                                            5),
-                                                                  ],
-                                                                )
-                                                              : Container(),
-                                                          SizedBox(height: 2),
-                                                          actualInitialBuyCashUi(
-                                                              currencyConstantsProvider),
-                                                          SizedBox(height: 5),
-                                                        ],
+                                                      child: Padding(
+                                                        padding: const EdgeInsets.all(8.0),
+                                                        child: Column(
+                                                          children: [
+                                                            cashAllocatedUi(
+                                                                currencyConstantsProvider),
+                                                            if (_stateProvider!
+                                                                    .cashAllocatedWarning
+                                                                    .length !=
+                                                                0)
+                                                              cashAllocatedWarningUi(),
+                                                            SizedBox(height: 10),
+                                                            estInitialBuyCashUi(
+                                                                currencyConstantsProvider),
+                                                            SizedBox(height: 2),
+                                                            formulaCheckBox(
+                                                                false),
+                                                            _stateProvider!
+                                                                    .displayFormulaOfInitialBuyCash
+                                                                ? Column(
+                                                                    children: [
+                                                                      estInitialBuyCashFormulaUi(),
+                                                                      SizedBox(
+                                                                          height:
+                                                                              2),
+                                                                      SizedBox(
+                                                                          height:
+                                                                              5),
+                                                                    ],
+                                                                  )
+                                                                : Container(),
+                                                            SizedBox(height: 2),
+                                                            actualInitialBuyCashUi(
+                                                                currencyConstantsProvider),
+                                                            SizedBox(height: 5),
+                                                          ],
+                                                        ),
                                                       ),
                                                     ),
                                                     SizedBox(height: 10),
@@ -818,17 +919,20 @@ class _CreateLadder3State extends State<CreateLadder3> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 CustomContainer(
-                  borderColor: Colors.white,
+                  borderColor: (themeProvider.defaultTheme)
+                      ?Colors.black:Colors.white,
                   borderWidth: 1,
                   borderRadius: 50,
-                  backgroundColor: Colors.white,
+                  backgroundColor: (themeProvider.defaultTheme)
+                      ?Colors.black:Colors.white,
                   height: 30,
                   width: 30,
                   child: Center(
                     child: Text(
                       "2",
                       style: TextStyle(
-                          color: Colors.black, fontWeight: FontWeight.bold),
+                          color: (themeProvider.defaultTheme)
+                              ?Colors.white:Colors.black, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),

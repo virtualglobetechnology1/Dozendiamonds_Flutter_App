@@ -8,8 +8,15 @@ import '../services/analysis_profit_vs_price_rest_api_service.dart';
 class ProfitVsPriceCsvDialog extends StatefulWidget {
   final String? stockName;
   final int? duration;
+  final String? startDate;
+  final String? endDate;
   const ProfitVsPriceCsvDialog(
-      {super.key, required this.stockName, required this.duration});
+      {super.key,
+        required this.stockName,
+        required this.duration,
+        required this.startDate,
+        required this.endDate,
+      });
 
   @override
   State<ProfitVsPriceCsvDialog> createState() => _ProfitVsPriceCsvDialogState();
@@ -52,12 +59,20 @@ class _ProfitVsPriceCsvDialogState extends State<ProfitVsPriceCsvDialog> {
             Expanded(
               child: ElevatedButton(
                 onPressed: () async {
+                  print("clicked here");
                   Navigator.pop(context);
+                  Map<String, dynamic> data = {
+                    "stock_name": widget.stockName,
+                    'startDate': widget.startDate,
+                    'endDate' : widget.endDate,
+                  };
                   AnalysisProfitVsPriceRestApiService()
                       .profitVsPriceAnalyticsCsv(
-                          ProfitVsPriceAnalyticsCsvRequest(
-                              stockName: widget.stockName,
-                              month: widget.duration))
+                      data
+                          // ProfitVsPriceAnalyticsCsvRequest(
+                          //     stockName: widget.stockName,
+                          //     month: widget.duration)
+                  )
                       .then((value) {
                     Fluttertoast.showToast(msg: value!.message!);
                   }).catchError((err) {

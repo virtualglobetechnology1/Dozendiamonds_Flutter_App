@@ -208,7 +208,6 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     },
                     leading: Icon(
                       Icons.account_balance_wallet_outlined,
-                      color: Colors.white54,
                     ),
                     title: const Text(
                       'Add Funds',

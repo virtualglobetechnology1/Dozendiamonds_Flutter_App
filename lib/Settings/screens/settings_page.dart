@@ -30,6 +30,7 @@ class SettingPage extends StatefulWidget {
 class _SettingPageState extends State<SettingPage> {
   var switchOnOff = false;
   ThemeProvider? _themeProvider;
+  late ThemeProvider themeProvider;
   TradeMainProvider? _tradeMainProvider;
   TextStyle checkerFont = TextStyle(fontSize: 16);
   late SettingProvider settingProvider;
@@ -351,6 +352,8 @@ class _SettingPageState extends State<SettingPage> {
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
     settingProvider = Provider.of<SettingProvider>(context, listen: true);
     subscriptionProvider = Provider.of<SubscriptionProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+
     return Scaffold(
       body: SingleChildScrollView(
         child: SafeArea(
@@ -358,6 +361,7 @@ class _SettingPageState extends State<SettingPage> {
             children: [
               Center(
                 child: Container(
+                  color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
                   width: screenWidth == 0 ? null : screenWidth,
                   child: Padding(
                     padding: const EdgeInsets.only(top: 60.0),
@@ -386,8 +390,7 @@ class _SettingPageState extends State<SettingPage> {
                                     "Settings",
                                     textAlign: TextAlign.left,
                                     style: TextStyle(
-                                      fontSize: 25,
-                                      color: Colors.white,))
+                                      fontSize: 25,))
                                 ],
                               ),
                             ),
@@ -465,7 +468,6 @@ class _SettingPageState extends State<SettingPage> {
                     Icon(
                       Icons.contrast,
                       size: 20,
-                      color: Colors.white,
                     ),
 
                     SizedBox(
@@ -567,7 +569,6 @@ class _SettingPageState extends State<SettingPage> {
                         Icon(
                             Icons.auto_graph,
                             size: 20,
-                          color: Colors.white,
                         ),
 
                         SizedBox(
@@ -640,7 +641,6 @@ class _SettingPageState extends State<SettingPage> {
                     Icon(
                         Icons.map,
                         size: 20,
-                      color: Colors.white,
                     ),
 
                     SizedBox(
@@ -711,7 +711,9 @@ class _SettingPageState extends State<SettingPage> {
                     Image.asset(
                         "lib/global/assets/logos/ladder.png",
                         width: 20,
-                        color: Colors.white),
+                        color: (themeProvider.defaultTheme)
+                            ?Colors.black:Colors.white,
+                    ),
                     // Icon(
                     //     Icons.stairs_outlined,
                     //     size: 20
@@ -849,7 +851,6 @@ class _SettingPageState extends State<SettingPage> {
                     Icon(
                         Icons.subscriptions,
                         size: 20,
-                      color: Colors.white,
                     ),
                     SizedBox(
                       width: 8,
@@ -904,7 +905,6 @@ class _SettingPageState extends State<SettingPage> {
                     Icon(
                         Icons.manage_accounts,
                         size: 20,
-                      color: Colors.white,
                     ),
                     SizedBox(
                       width: 8,
@@ -957,7 +957,6 @@ class _SettingPageState extends State<SettingPage> {
                     Icon(
                         Icons.contact_page,
                         size: 20,
-                      color: Colors.white,
                     ),
                     SizedBox(
                       width: 8,
@@ -1010,7 +1009,6 @@ class _SettingPageState extends State<SettingPage> {
                     Icon(
                       Icons.equalizer,
                       size: 20,
-                      color: Colors.white,
                     ),
                     SizedBox(
                       width: 8,

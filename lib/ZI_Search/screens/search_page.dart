@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/ZI_Search/screens/stock_by_sector_page.dart';
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
@@ -32,6 +33,7 @@ class _SearchPageState extends State<SearchPage> {
   late NavigationProvider _navigationProvider;
   late WatchlistProvider watchlistProvider;
   CurrencyConstants? _currencyConstantsProvider;
+  late ThemeProvider themeProvider;
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -76,8 +78,10 @@ class _SearchPageState extends State<SearchPage> {
     watchlistProvider = Provider.of<WatchlistProvider>(context, listen: true);
     _navigationProvider =
         Provider.of<NavigationProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Scaffold(
       key: _key,
+      backgroundColor: Colors.black,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       resizeToAvoidBottomInset: false,
       drawer: const NavigationDrawerWidget(),
@@ -86,6 +90,7 @@ class _SearchPageState extends State<SearchPage> {
           children: [
             Center(
               child: Container(
+                color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.black,
                 width: screenWidth,
                 child: Column(
                   children: [
@@ -128,7 +133,8 @@ class _SearchPageState extends State<SearchPage> {
         padding: const EdgeInsets.only(bottom: 5),
         width: screenWidth,
         decoration: BoxDecoration(
-          color: Color(
+          color: themeProvider.defaultTheme ? Color(0XFFF5F5F5)
+              :Color(
               0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
@@ -183,22 +189,26 @@ class _SearchPageState extends State<SearchPage> {
                                   ? Icons.arrow_forward_ios_rounded
                                   : Icons.lock,
                               size: 18,
-                              color: false // value.defaultTheme
+                              color: themeProvider.defaultTheme
                                   ? Colors.black
                                   : Colors.white,
                             ),
                             title: Text(
                               e,
                               style: TextStyle(
-                                  color: false // value.defaultTheme
-                                      ? e != 'Select stocks by Sector'
-                                          ? Colors.grey
-                                          : Colors.black
-                                      : e == 'Select stocks by Sector' ||
-                                              e ==
-                                                  "Select stocks by Name/Ticker"
-                                          ? Colors.white
-                                          : Colors.grey,
+                                color: e == 'Select stocks by Sector' ||
+                                    e == "Select stocks by Name/Ticker"
+                                    ? (themeProvider.defaultTheme)?Colors.black:Colors.white
+                                    : Colors.grey,
+                                  // color: themeProvider.defaultTheme
+                                  //     ? e != 'Select stocks by Sector'
+                                  //         ? Colors.grey
+                                  //         : Colors.black
+                                  //     : e == 'Select stocks by Sector' ||
+                                  //             e ==
+                                  //                 "Select stocks by Name/Ticker"
+                                  //         ? Colors.white
+                                  //         : Colors.grey,
                                   fontSize: 16),
                             ),
                             onTap: () async {
@@ -254,11 +264,13 @@ class _SearchPageState extends State<SearchPage> {
         return Dialog(
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          backgroundColor: const Color(0xff1c1c1c),
+          backgroundColor: (themeProvider.defaultTheme)
+              ?const Color(0xff1c1c1c):const Color(0xff1c1c1c),
           child: Container(
             width: screenWidth,
             decoration: BoxDecoration(
-              color: const Color(0xff1c1c1c),
+              color: (themeProvider.defaultTheme)
+                  ?const Color(0xff1c1c1c):const Color(0xff1c1c1c),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: Colors.white54,
@@ -274,6 +286,7 @@ class _SearchPageState extends State<SearchPage> {
                       },
                       icon: Icon(
                         Icons.arrow_back,
+                        color: Colors.white
                       ),
                     ),
                     Container(
@@ -290,6 +303,7 @@ class _SearchPageState extends State<SearchPage> {
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
+                            color: Colors.white
                           ),
                         ),
                       ),
@@ -318,14 +332,16 @@ class _SearchPageState extends State<SearchPage> {
                                             dense: true,
                                             trailing: const Icon(
                                               Icons.arrow_forward_ios_rounded,
-                                              color: Colors.white,
                                               size: 18,
                                             ),
                                             title: Text(
                                               e.stockName,
-                                              style: const TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: 16),
+                                              style: TextStyle(
+                                                  color: (themeProvider.defaultTheme)
+                                                      ?Colors.white
+                                                      :Colors.white,
+                                                  fontSize: 16
+                                              ),
                                             ),
                                             onTap: () async {
                                               Navigator.pop(context);
@@ -378,15 +394,25 @@ class _SearchPageState extends State<SearchPage> {
         ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(7),
+          color: themeProvider.defaultTheme
+              ? Colors.black
+              : Colors.transparent,
           border: Border.all(
-              color: false // value.defaultTheme
+              color: themeProvider.defaultTheme
                   ? Colors.black
                   : Colors.white),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(selectedStock.ssTicker),
+            Text(
+                selectedStock.ssTicker,
+              style: TextStyle(
+                color: themeProvider.defaultTheme
+                    ? Colors.white
+                    : Colors.white
+              )
+            ),
             SizedBox(
               width: 2,
             ),
@@ -449,7 +475,10 @@ class _SearchPageState extends State<SearchPage> {
     return Container(
       decoration: BoxDecoration(
           border: Border(
-        top: BorderSide(color: Colors.white),
+        top: BorderSide(
+            color: (themeProvider.defaultTheme)
+                ?Colors.black:Colors.white
+        ),
       )),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -512,8 +541,8 @@ class _SearchPageState extends State<SearchPage> {
         alignment: Alignment.topLeft,
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.transparent.withOpacity(0.2),
-            borderRadius: BorderRadius.circular(16),
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(3),
           ),
           child: TextField(
             onChanged: (value) {
@@ -532,19 +561,21 @@ class _SearchPageState extends State<SearchPage> {
             decoration: InputDecoration(
               enabledBorder: OutlineInputBorder(
                 borderSide: BorderSide(
-                  width: 1,
-                  color: Colors.white,
+                  width: 1.5,
+                  color: themeProvider.defaultTheme
+                      ? Colors.black:Colors.white,
                 ),
               ),
               focusedBorder: OutlineInputBorder(
                 borderSide: BorderSide(
                   width: 0.7,
-                  color: Colors.white,
+                  color: themeProvider.defaultTheme
+                      ? Colors.black54:Colors.white,
                 ),
               ),
               hintText: 'Search Stocks',
               hintStyle: TextStyle(
-                  color: false // _themeProvider!.defaultTheme
+                  color: themeProvider.defaultTheme
                       ? Colors.black54
                       : Colors.white),
               contentPadding: EdgeInsets.symmetric(vertical: 10),
@@ -553,13 +584,16 @@ class _SearchPageState extends State<SearchPage> {
                 padding: EdgeInsets.all(5.0),
                 child: Icon(
                   Icons.search,
-                  color: false // _themeProvider!.defaultTheme
+                  color: themeProvider.defaultTheme
                       ? Colors.black
                       : Colors.white,
                 ),
               ),
             ),
-            style: kBodyText,
+            style: kBodyText.copyWith(
+              color: themeProvider.defaultTheme
+                  ? Colors.black: Colors.white
+            ),
           ),
         ),
       ),
@@ -588,7 +622,7 @@ class _SearchPageState extends State<SearchPage> {
               "lib/global/assets/icons/filter.png",
               height: 22,
               width: 22,
-              color: false // _themeProvider!.defaultTheme
+              color: themeProvider.defaultTheme
                   ? Colors.black
                   : Colors.white,
             ),
@@ -691,8 +725,8 @@ class _SearchPageState extends State<SearchPage> {
                         );
                       },
                       itemCount: searchProvider.tickerList.length,
-                      separatorBuilder: (context, index) => const Divider(
-                        color: Colors.white24,
+                      separatorBuilder: (context, index) => Divider(
+                        color: (themeProvider.defaultTheme)?Colors.grey:Colors.white24,
                         height: 0,
                       ),
                     ),
@@ -746,25 +780,57 @@ class _SearchPageState extends State<SearchPage> {
             margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
             height: 27,
             alignment: Alignment.centerLeft,
-            child: OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(5),
+            child: ElevatedButton(
+                onPressed: () async {
+                  watchlistProvider
+                      .addToWatchlist(searchProvider.selectedStockList.data!);
+                },
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: Colors.green,
+                  // shape: RoundedRectangleBorder(
+                  //   borderRadius: BorderRadius.circular(5),
+                  // ),
+                  // side: const BorderSide(
+                  //   color: Color(0xFF0099CC),
+                  // ),
                 ),
-                side: const BorderSide(
-                  color: Color(0xFF0099CC),
-                ),
-              ),
-              onPressed: () async {
-                watchlistProvider
-                    .addToWatchlist(searchProvider.selectedStockList.data!);
-              },
-              child: const Text(
-                "Add to Watchlist",
-                style: TextStyle(color: Colors.white),
-              ),
-            ),
+                // style: ElevatedButton.styleFrom().copyWith(
+                //   backgroundColor: MaterialStateProperty<Color?>?.green,
+                // ),
+                child: Text(
+                    'Add to Watchlist',
+                    style: TextStyle(
+                        color: Colors.white
+                    )
+                  // style: TextStyle(fontSize: 17)
+                )),
           ),
+          // Container(
+          //   margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+          //   height: 27,
+          //   alignment: Alignment.centerLeft,
+          //   child: OutlinedButton(
+          //     style: OutlinedButton.styleFrom(
+          //       shape: RoundedRectangleBorder(
+          //         borderRadius: BorderRadius.circular(5),
+          //       ),
+          //       side: const BorderSide(
+          //         color: Color(0xFF0099CC),
+          //       ),
+          //     ),
+          //     onPressed: () async {
+          //       watchlistProvider
+          //           .addToWatchlist(searchProvider.selectedStockList.data!);
+          //     },
+          //     child: Text(
+          //       "Add to Watchlist",
+          //       style: TextStyle(
+          //           color: (themeProvider.defaultTheme)
+          //               ?Colors.black:Colors.white
+          //       ),
+          //     ),
+          //   ),
+          // ),
           Container(
             margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
             height: 27,
@@ -785,9 +851,23 @@ class _SearchPageState extends State<SearchPage> {
                         "the next button in search ${_navigationProvider.selectedIndex}");
                   }
                 },
-                style: ElevatedButton.styleFrom(),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: Colors.green,
+                  // shape: RoundedRectangleBorder(
+                  //   borderRadius: BorderRadius.circular(5),
+                  // ),
+                  // side: const BorderSide(
+                  //   color: Color(0xFF0099CC),
+                  // ),
+                ),
+                // style: ElevatedButton.styleFrom().copyWith(
+                //   backgroundColor: MaterialStateProperty<Color?>?.green,
+                // ),
                 child: Text(
                   'Assign cash',
+                  style: TextStyle(
+                    color: Colors.white
+                  )
                   // style: TextStyle(fontSize: 17)
                 )),
           ),

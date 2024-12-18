@@ -582,6 +582,9 @@ class _MainPageState extends State<MainPage>
                     },
                     child: const Text(
                       "Stop Trading",
+                        style: TextStyle(
+                            color: Colors.white
+                        )
                     ),
                   )
                 : !_tradeMainProvider!.singleLadderExist
@@ -619,7 +622,11 @@ class _MainPageState extends State<MainPage>
                                     });
                                   },
                                   child: Text("Start Trading",
-                                      textAlign: TextAlign.center),
+                                      textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: Colors.white
+                                    )
+                                  ),
                                 ),
                               ),
                             ],
@@ -755,18 +762,23 @@ class _MainPageState extends State<MainPage>
                               tradeMainState.updateSelectedTickerForSimulation =
                                   value;
                             },
-                            dropdownColor: Colors.black,
+                            dropdownColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
                             value: tradeMainState.selectedTickerForSimulation,
                             items: tradeMainState.activeLadderTickers
                                 .map((tickerDetail) =>
                                     DropdownMenuItem<SimulateTicker>(
-                                      child: Text(tickerDetail.ticker),
+                                      child: Text(
+                                          tickerDetail.ticker,
+                                        style: TextStyle(
+                                          color: (themeProvider.defaultTheme)?Colors.black:Colors.white
+                                        ),
+                                      ),
                                       value: tickerDetail,
                                     ))
                                 .toList(),
                           )),
                     decoration: BoxDecoration(
-                        border: Border.all(color: Colors.white),
+                        border: Border.all(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
                         borderRadius: BorderRadius.circular(5)),
                     padding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
                     height: 45,
@@ -787,7 +799,9 @@ class _MainPageState extends State<MainPage>
                         child: InfoIconDisplay().infoIconDisplay(
                             context,
                             termsInfoConstant.titleStepSizeMultipler,
-                            termsInfoConstant.messageStepSizeMultipler),
+                            termsInfoConstant.messageStepSizeMultipler,
+                          color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                        ),
                       )
                     ],
                   ),
@@ -800,31 +814,31 @@ class _MainPageState extends State<MainPage>
                     child: TextFormField(
                       controller: _multiplierController,
                       cursorColor: Colors.white, // White cursor
-                      style: TextStyle(color: Colors.white), // White text color
+                      style: TextStyle(color: (themeProvider.defaultTheme)?Colors.black:Colors.white), // White text color
                       keyboardType: TextInputType.number,
 
                       decoration: InputDecoration(
                         prefixText: 'X ',
                         prefixStyle: TextStyle(
-                            color: Colors.white), // White prefix text color
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white), // White prefix text color
                         hintText: '1',
                         hintStyle: TextStyle(
-                            color: Colors.white70), // Hint text color in white
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white70), // Hint text color in white
                         border: OutlineInputBorder(
                           borderSide: BorderSide(
-                              color: Colors.white), // White border color
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.white), // White border color
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                              color: Colors
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors
                                   .white), // White border for enabled state
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                              color: Colors.white), // White border when focused
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.white), // White border when focused
                         ),
                         counterStyle: TextStyle(
-                            color: Colors.white), // White counter text color
+                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white), // White counter text color
                       ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
@@ -1126,7 +1140,10 @@ class _MainPageState extends State<MainPage>
                   activateAllLadderDialog(context, true);
                 },
                 child: Text("Deactivate All the Ladders",
-                    style: TextStyle(fontSize: 12)))
+                    style: TextStyle(
+                        fontSize: 12,
+                      color: Colors.white
+                    )))
             : ElevatedButton(
                 style: ButtonStyle(
                     backgroundColor: MaterialStatePropertyAll(Colors.green)),
@@ -1204,6 +1221,7 @@ class _MainPageState extends State<MainPage>
                     padding: const EdgeInsets.only(top: 60.0),
                     child: Center(
                       child: Container(
+                        color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
                         width: screenWidth,
                         child: Column(
                           children: [

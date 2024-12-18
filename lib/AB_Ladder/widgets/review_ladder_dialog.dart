@@ -4,6 +4,7 @@ import 'package:dozen_diamond/AB_Ladder/stateManagement/buy_sell_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/services/num_formatting.dart';
 import '../models/create_ladder_request.dart';
 import 'package:flutter/material.dart';
@@ -88,6 +89,7 @@ class ReviewLadderDialog extends StatefulWidget {
 
 class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
   late TradeMainProvider tradeMainProvider;
+  late ThemeProvider themeProvider;
   ScrollController _dialogBoxScrollController = ScrollController();
   BuySellProvider? _buySellProvider;
   var graphicalModeEnable = false;
@@ -430,7 +432,9 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             ),
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.black,
+              color: (themeProvider.defaultTheme)
+                  ?Color(0XFFF5F5F5)
+                  :Colors.black,
               borderRadius: BorderRadius.circular(
                 20,
               ),
@@ -443,8 +447,10 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               children: [
                 Text(
                   msg,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.black
+                        :Colors.white,
                   ),
                 ),
                 const SizedBox(
@@ -464,10 +470,12 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                           },
                         );
                       },
-                      child: const Text(
+                      child: Text(
                         "Yes",
                         style: TextStyle(
-                          color: Colors.white,
+                          color: (themeProvider.defaultTheme)
+                              ?Colors.black
+                              :Colors.white,
                         ),
                       ),
                     ),
@@ -514,12 +522,16 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             ),
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.black,
+              color: (themeProvider.defaultTheme)
+                  ?Color(0XFFF5F5F5)
+                  :Colors.black,
               borderRadius: BorderRadius.circular(
                 20,
               ),
               border: Border.all(
-                color: Colors.white,
+                color: (themeProvider.defaultTheme)
+                    ?Colors.black
+                    :Colors.white,
               ),
             ),
             child: Column(
@@ -527,8 +539,10 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               children: [
                 Text(
                   msg,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: (themeProvider.defaultTheme)
+                        ?Colors.black
+                        :Colors.white,
                   ),
                 ),
                 const SizedBox(
@@ -542,10 +556,12 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                         Navigator.of(context).pop();
                         createLadderRequest();
                       },
-                      child: const Text(
+                      child: Text(
                         "Save",
                         style: TextStyle(
-                          color: Colors.white,
+                          color: (themeProvider.defaultTheme)
+                              ?Colors.black
+                              :Colors.white,
                         ),
                       ),
                     ),
@@ -776,8 +792,9 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(5),
             ),
-            side: const BorderSide(
-              color: Color(0xFF0099CC),
+
+            side: BorderSide(
+              color: (themeProvider.defaultTheme)?Colors.green:Color(0xFF0099CC),
             ),
           ),
           onPressed: () {
@@ -795,9 +812,13 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
               },
             );
           },
-          child: const Text(
+
+          child: Text(
             'Save Ladder',
             textAlign: TextAlign.center,
+            style: TextStyle(
+                color: (themeProvider.defaultTheme)?Colors.white:Colors.white
+            ),
           ),
         ),
       ),
@@ -934,12 +955,14 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                 },
                 icon: Icon(
                   Icons.arrow_back,
-                  color: Colors.white,
+                  color: (themeProvider.defaultTheme)
+                      ?Colors.black:Colors.white,
                 )),
             Text(
               "Simulation / Review Ladder",
               style: TextStyle(
-                color: Colors.white,
+                color: (themeProvider.defaultTheme)
+                    ?Colors.black:Colors.white,
               ),
             ),
           ],
@@ -961,9 +984,10 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         Text(
           widget.stockName,
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: (themeProvider.defaultTheme)
+                ?Colors.black:Colors.white,
             fontSize: 18,
           ),
         ),
@@ -982,8 +1006,9 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             height: 40,
             child: Text(
               "Price: ${numToComma(double.tryParse(widget.currentStockPrice))}",
-              style: const TextStyle(
-                color: Colors.white,
+              style: TextStyle(
+                color: (themeProvider.defaultTheme)
+                    ?Colors.black:Colors.white,
                 fontWeight: FontWeight.bold,
                 fontSize: 15,
               ),
@@ -1010,8 +1035,9 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                               ? "Tabular View"
                               : "Graphical View",
                           textAlign: TextAlign.end,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: (themeProvider.defaultTheme)
+                                ?Colors.black:Colors.white,
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
                           ),
@@ -1052,7 +1078,8 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         margin: const EdgeInsets.only(right: 13),
         height: MediaQuery.of(context).size.height * 0.35,
         child: Theme(
-          data: ThemeData.dark(),
+          data: (themeProvider.defaultTheme)
+              ?ThemeData.light():ThemeData.dark(),
           child: LineChartSample4(
             ladderLineValuesAboveCp: _ladderLinesValueAboveCP,
             ladderLineValuesBelowCp: _ladderLinesValueBelowCP,
@@ -1132,12 +1159,18 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(
+                  color: (themeProvider.defaultTheme)
+                      ?Colors.black:Colors.white,
+                  width: 0.5),
             ),
             child: Text(
               text1,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.greenAccent, fontSize: 15),
+              style: TextStyle(
+                  color: (themeProvider.defaultTheme)
+                      ?Colors.green:Colors.greenAccent,
+                  fontSize: 15),
             ),
           ),
         ),
@@ -1148,12 +1181,18 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(
+                  color: (themeProvider.defaultTheme)
+                      ?Colors.black:Colors.white,
+                  width: 0.5),
             ),
             child: Text(
               text2,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.greenAccent, fontSize: 15),
+              style: TextStyle(
+                  color: (themeProvider.defaultTheme)
+                      ?Colors.green:Colors.greenAccent,
+                  fontSize: 15),
             ),
           ),
         ),
@@ -1164,12 +1203,17 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 0.5),
+              border: Border.all(
+                  color: (themeProvider.defaultTheme)
+                      ?Colors.black:Colors.white,
+                  width: 0.5),
             ),
             child: Text(
               text3,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.greenAccent, fontSize: 15),
+              style: TextStyle(
+                  color: (themeProvider.defaultTheme)
+                      ?Colors.green:Colors.greenAccent, fontSize: 15),
             ),
           ),
         ),
@@ -1624,7 +1668,10 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
                 padding: const EdgeInsets.symmetric(horizontal: 15),
                 child: Text(
                   "Historical data not available for simulation",
-                  style: TextStyle(color: Colors.yellow, fontSize: 12),
+                  style: TextStyle(
+                      color: (themeProvider.defaultTheme)
+                          ?Colors.redAccent:Colors.yellow,
+                      fontSize: 12),
                   textAlign: TextAlign.center,
                 ),
               )
@@ -1633,6 +1680,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
 
   @override
   Widget build(BuildContext context) {
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return WillPopScope(
       onWillPop: () async => false,
       child: AlertDialog(
@@ -1642,13 +1690,18 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
         ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(7),
-          side: const BorderSide(
-            color: Colors.white,
+          side: BorderSide(
+            color: (themeProvider.defaultTheme)
+                ?Colors.black
+                :Color(0XFFF5F5F5),
             width: 1,
           ),
         ),
         actionsAlignment: MainAxisAlignment.center,
-        backgroundColor: const Color(0xFF15181F),
+        backgroundColor:
+        (themeProvider.defaultTheme)
+            ?Colors.white
+            :const Color(0xFF15181F),
         title: ladderTitleWidget(),
         content: StatefulBuilder(
           builder: (BuildContext context,
