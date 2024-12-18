@@ -572,20 +572,16 @@ class _MainPageState extends State<MainPage>
                     ),
                     onPressed: () async {
                       _startTrading();
-                      Map<String, dynamic> request = {
-                        "websocket": false,
-                      };
+                      // Map<String, dynamic> request = {
+                      //   "websocket": false,
+                      // };
 
-                      StartStopSmartApiWebsocketResponse? res =
-                          await TradeMainRestApiService()
-                              .startStopSmartApiWebsocket(request);
+                      // StartStopSmartApiWebsocketResponse? res =
+                      //     await TradeMainRestApiService()
+                      //         .startStopSmartApiWebsocket(request);
                     },
-                    child: const Text(
-                      "Stop Trading",
-                        style: TextStyle(
-                            color: Colors.white
-                        )
-                    ),
+                    child: const Text("Stop Trading",
+                        style: TextStyle(color: Colors.white)),
                   )
                 : !_tradeMainProvider!.singleLadderExist
                     ? const SizedBox()
@@ -611,22 +607,19 @@ class _MainPageState extends State<MainPage>
                                           .getActiveLadderTickers(context);
                                       refreshDataAtSimulation();
 
-                                      Map<String, dynamic> request = {
-                                        "websocket": true,
-                                      };
+                                      // Map<String, dynamic> request = {
+                                      //   "websocket": true,
+                                      // };
 
-                                      StartStopSmartApiWebsocketResponse? res =
-                                          await TradeMainRestApiService()
-                                              .startStopSmartApiWebsocket(
-                                                  request);
+                                      // StartStopSmartApiWebsocketResponse? res =
+                                      //     await TradeMainRestApiService()
+                                      //         .startStopSmartApiWebsocket(
+                                      //             request);
                                     });
                                   },
                                   child: Text("Start Trading",
                                       textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      color: Colors.white
-                                    )
-                                  ),
+                                      style: TextStyle(color: Colors.white)),
                                 ),
                               ),
                             ],
@@ -762,23 +755,29 @@ class _MainPageState extends State<MainPage>
                               tradeMainState.updateSelectedTickerForSimulation =
                                   value;
                             },
-                            dropdownColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                            dropdownColor: (themeProvider.defaultTheme)
+                                ? Colors.white
+                                : Colors.black,
                             value: tradeMainState.selectedTickerForSimulation,
                             items: tradeMainState.activeLadderTickers
                                 .map((tickerDetail) =>
                                     DropdownMenuItem<SimulateTicker>(
                                       child: Text(
-                                          tickerDetail.ticker,
+                                        tickerDetail.ticker,
                                         style: TextStyle(
-                                          color: (themeProvider.defaultTheme)?Colors.black:Colors.white
-                                        ),
+                                            color: (themeProvider.defaultTheme)
+                                                ? Colors.black
+                                                : Colors.white),
                                       ),
                                       value: tickerDetail,
                                     ))
                                 .toList(),
                           )),
                     decoration: BoxDecoration(
-                        border: Border.all(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
+                        border: Border.all(
+                            color: (themeProvider.defaultTheme)
+                                ? Colors.black
+                                : Colors.white),
                         borderRadius: BorderRadius.circular(5)),
                     padding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
                     height: 45,
@@ -797,10 +796,12 @@ class _MainPageState extends State<MainPage>
                         height: 27,
                         width: 27,
                         child: InfoIconDisplay().infoIconDisplay(
-                            context,
-                            termsInfoConstant.titleStepSizeMultipler,
-                            termsInfoConstant.messageStepSizeMultipler,
-                          color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                          context,
+                          termsInfoConstant.titleStepSizeMultipler,
+                          termsInfoConstant.messageStepSizeMultipler,
+                          color: (themeProvider.defaultTheme)
+                              ? Colors.black
+                              : Colors.white,
                         ),
                       )
                     ],
@@ -814,31 +815,46 @@ class _MainPageState extends State<MainPage>
                     child: TextFormField(
                       controller: _multiplierController,
                       cursorColor: Colors.white, // White cursor
-                      style: TextStyle(color: (themeProvider.defaultTheme)?Colors.black:Colors.white), // White text color
+                      style: TextStyle(
+                          color: (themeProvider.defaultTheme)
+                              ? Colors.black
+                              : Colors.white), // White text color
                       keyboardType: TextInputType.number,
 
                       decoration: InputDecoration(
                         prefixText: 'X ',
                         prefixStyle: TextStyle(
-                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white), // White prefix text color
+                            color: (themeProvider.defaultTheme)
+                                ? Colors.black
+                                : Colors.white), // White prefix text color
                         hintText: '1',
                         hintStyle: TextStyle(
-                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white70), // Hint text color in white
+                            color: (themeProvider.defaultTheme)
+                                ? Colors.black
+                                : Colors.white70), // Hint text color in white
                         border: OutlineInputBorder(
                           borderSide: BorderSide(
-                              color: (themeProvider.defaultTheme)?Colors.black:Colors.white), // White border color
+                              color: (themeProvider.defaultTheme)
+                                  ? Colors.black
+                                  : Colors.white), // White border color
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                              color: (themeProvider.defaultTheme)?Colors.black:Colors
-                                  .white), // White border for enabled state
+                              color: (themeProvider.defaultTheme)
+                                  ? Colors.black
+                                  : Colors
+                                      .white), // White border for enabled state
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                              color: (themeProvider.defaultTheme)?Colors.black:Colors.white), // White border when focused
+                              color: (themeProvider.defaultTheme)
+                                  ? Colors.black
+                                  : Colors.white), // White border when focused
                         ),
                         counterStyle: TextStyle(
-                            color: (themeProvider.defaultTheme)?Colors.black:Colors.white), // White counter text color
+                            color: (themeProvider.defaultTheme)
+                                ? Colors.black
+                                : Colors.white), // White counter text color
                       ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
@@ -890,7 +906,8 @@ class _MainPageState extends State<MainPage>
                                   .selectedTickerForSimulation.tickerId,
                               context);
                           refreshDataAtSimulation();
-                          tradeMainState.getActiveLadderTickers(context, fromSimulationButtonUPAndDown: true);
+                          tradeMainState.getActiveLadderTickers(context,
+                              fromSimulationButtonUPAndDown: true);
                           Fluttertoast.showToast(
                               msg: "Price increased",
                               backgroundColor: Colors.green);
@@ -935,7 +952,8 @@ class _MainPageState extends State<MainPage>
                                 .selectedTickerForSimulation.tickerId,
                             context);
                         refreshDataAtSimulation();
-                        tradeMainState.getActiveLadderTickers(context, fromSimulationButtonUPAndDown: true);
+                        tradeMainState.getActiveLadderTickers(context,
+                            fromSimulationButtonUPAndDown: true);
                         Fluttertoast.showToast(
                             msg: "Price dropped", backgroundColor: Colors.red);
                       } else {
@@ -1140,10 +1158,7 @@ class _MainPageState extends State<MainPage>
                   activateAllLadderDialog(context, true);
                 },
                 child: Text("Deactivate All the Ladders",
-                    style: TextStyle(
-                        fontSize: 12,
-                      color: Colors.white
-                    )))
+                    style: TextStyle(fontSize: 12, color: Colors.white)))
             : ElevatedButton(
                 style: ButtonStyle(
                     backgroundColor: MaterialStatePropertyAll(Colors.green)),
@@ -1221,7 +1236,9 @@ class _MainPageState extends State<MainPage>
                     padding: const EdgeInsets.only(top: 60.0),
                     child: Center(
                       child: Container(
-                        color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                        color: (themeProvider.defaultTheme)
+                            ? Color(0XFFF5F5F5)
+                            : Colors.transparent,
                         width: screenWidth,
                         child: Column(
                           children: [

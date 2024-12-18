@@ -293,10 +293,10 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         ),
         // backgroundColor: Colors.white,
       ),
-      duration: Duration(milliseconds: 150),
-      curve: Curves.linear,
-      // swapAnimationDuration: Duration(milliseconds: 150), // Optional
-      // swapAnimationCurve: Curves.linear, // Optional
+      // duration: Duration(milliseconds: 150),
+      // curve: Curves.linear,
+      swapAnimationDuration: Duration(milliseconds: 150), // Optional
+      swapAnimationCurve: Curves.linear, // Optional
     );
   }
 
@@ -490,15 +490,15 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
                     "stock_name": widget.userSelectedStock,
                     'startDate': DateFormat('yyyy-MM-dd')
                         .format(_dateTimeState!.startFullDate),
-                    'endDate' : DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),
+                    'endDate': DateFormat('yyyy-MM-dd')
+                        .format(_dateTimeState!.endFullDate),
                   };
                   PriceVsValueVsNoOfStocks()
-                      .stockExtraCashVsPriceAnalyticsCsv(
-                      data
-                    // ProfitVsPriceAnalyticsCsvRequest(
-                    //     stockName: widget.stockName,
-                    //     month: widget.duration)
-                  )
+                      .stockExtraCashVsPriceAnalyticsCsv(data
+                          // ProfitVsPriceAnalyticsCsvRequest(
+                          //     stockName: widget.stockName,
+                          //     month: widget.duration)
+                          )
                       .then((value) {
                     Fluttertoast.showToast(msg: value!.message!);
                   }).catchError((err) {

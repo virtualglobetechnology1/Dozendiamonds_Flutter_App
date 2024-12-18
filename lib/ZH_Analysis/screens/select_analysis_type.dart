@@ -179,14 +179,13 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               userSelectedAnalysis: analysisType,
               userSelectedStock: _selectedStock!,
             );
-            // return AverageCostVsPrice();
+          // return AverageCostVsPrice();
           case 7:
-
             return AnalysisAverageCostVsNumberOfStocksScreen(
               userSelectedAnalysis: analysisType,
               userSelectedStock: _selectedStock!,
             );
-            // return AverageCostVsNOS();
+          // return AverageCostVsNOS();
           case 8:
             return DifferentialCostVsNOS();
           case 9:
@@ -225,7 +224,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               userSelectedStock: _selectedStock!,
             );
           case 17:
-          // return AnalysisPriceVsValueScreen(
+            // return AnalysisPriceVsValueScreen(
             return AnalysisPriceVsLadderValueScreen(
               userSelectedAnalysis: analysisType,
               userSelectedStock: _selectedStock!,
