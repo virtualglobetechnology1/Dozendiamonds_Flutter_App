@@ -107,6 +107,7 @@ class _MainPageState extends State<MainPage>
 
   TradeMainProvider? _tradeMainProvider;
   LadderProvider? _ladderProvider;
+  late LadderProvider ladderProvider;
   OrderProvider? _orderProvider;
   ActivityProvider? _activityProvider;
   PositionProvider? _positionProvider;
@@ -711,6 +712,7 @@ class _MainPageState extends State<MainPage>
 
   Widget expandCollapseLadderButton(defaultTheme) {
     return TextButton.icon(
+
       icon: Icon(
         Icons.expand,
         color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
@@ -726,6 +728,29 @@ class _MainPageState extends State<MainPage>
         textAlign: TextAlign.center,
         style: TextStyle(
           color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
+        ),
+      ),
+    );
+  }
+
+  Widget expandCollapseLadderValueButton(defaultTheme) {
+    return SizedBox(
+      width: 120,
+      child: TextButton.icon(
+        icon: Icon(
+          Icons.expand,
+          color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
+          size: 21,
+        ),
+        onPressed: () {
+          _ladderProvider!.toggleAllVisible(!_ladderProvider!.toggleAllVisibleValue);
+        },
+        label: Text(
+          ladderProvider.toggleAllVisibleValue ? "Collapse Ladder" : "Expand Ladder",
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
+          ),
         ),
       ),
     );
@@ -1232,6 +1257,7 @@ class _MainPageState extends State<MainPage>
   @override
   Widget build(BuildContext context) {
     tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
+    ladderProvider = Provider.of<LadderProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
     return Consumer<TradeMainProvider>(builder: (_, state, __) {
       Widget downloadCsv = setDownloadCsvDialog();
@@ -1272,8 +1298,14 @@ class _MainPageState extends State<MainPage>
                                       state.singleLadderExist)
                                     Consumer<ThemeProvider>(
                                         builder: (context, value, child) {
-                                      return expandCollapseLadderButton(
-                                          value.defaultTheme);
+                                      return Row(
+                                        children: [
+                                          expandCollapseLadderValueButton(value.defaultTheme),
+
+                                          expandCollapseLadderButton(
+                                              value.defaultTheme),
+                                        ],
+                                      );
                                     }),
                                 ],
                               ),
@@ -1382,7 +1414,13 @@ class _MainPageState extends State<MainPage>
                     if (_tabController.index == 0 &&
                         tradeMainProvider.singleLadderExist)
                       Consumer<ThemeProvider>(builder: (context, value, child) {
-                        return expandCollapseLadderButton(value.defaultTheme);
+                        return Row(
+                          children: [
+                            expandCollapseLadderValueButton(value.defaultTheme),
+
+                            expandCollapseLadderButton(value.defaultTheme),
+                          ],
+                        );
                       }),
                   ],
                 ),

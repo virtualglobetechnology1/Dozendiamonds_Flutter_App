@@ -32,6 +32,7 @@ import '../../ZH_analysisProfitVsPrice/screens/analysis_value_vs_number_of_stock
 import '../services/analytics_rest_api_service.dart';
 import 'analysis_average_cost_vs_number_of_stocks.dart';
 import 'analysis_average_cost_vs_price.dart';
+import 'analysis_differential_selling_price_vs_open_order_price.dart';
 import 'analysis_price_vs_ladder_value.dart';
 
 class SelectAnalysisType extends StatefulWidget {
@@ -47,20 +48,21 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   List<AnalysisType> _analysisTypes = [
     AnalysisType(
       itemId: 1,
-      itemString: 'Profit vs Price (Chart)',
+      itemString: 'Profit vs Open Order Price (Chart)',
     ),
     // AnalysisType(itemId: 2, itemString: 'Price vs Number of stocks'),
-    AnalysisType(itemId: 2, itemString: 'Number of stocks vs Price'),
+    AnalysisType(itemId: 2, itemString: 'Number of stocks vs Open Order Price'),
     // AnalysisType(itemId: 3, itemString: 'Price vs Value'),
-    AnalysisType(itemId: 3, itemString: 'Stock Value vs Price'),
+    AnalysisType(itemId: 3, itemString: 'Stock Value vs Open Order Price'),
     // AnalysisType(itemId: 4, itemString: 'Value vs Number of stocks'),
     AnalysisType(itemId: 4, itemString: 'Stock Value vs Number of stocks'),
-    AnalysisType(itemId: 5, itemString: 'Extra Cash vs Price'),
-    AnalysisType(itemId: 17, itemString: 'Ladders Value vs Price'),
-    AnalysisType(itemId: 6, itemString: 'Average Cost vs Price'),
+    AnalysisType(itemId: 5, itemString: 'Extra Cash vs Open Order Price'),
+    AnalysisType(itemId: 17, itemString: 'Ladders Value vs Open Order Price'),
+    AnalysisType(itemId: 6, itemString: 'Average Cost vs Open Order Price'),
     AnalysisType(itemId: 7, itemString: 'Average Cost vs Number of stocks'),
     AnalysisType(
-        itemId: 8, itemString: 'Differential Cost vs Number of stocks'),
+        // itemId: 8, itemString: 'Differential Cost vs Number of stocks'),
+        itemId: 8, itemString: 'Differential Selling Price vs Open Order Price'),
     AnalysisType(itemId: 9, itemString: 'Unsettled (Table) Closest buys'),
     AnalysisType(itemId: 10, itemString: 'Settled (Table) Closest buys'),
     AnalysisType(itemId: 11, itemString: 'Unsettled (Table) Recent buys'),
@@ -187,7 +189,11 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
             );
           // return AverageCostVsNOS();
           case 8:
-            return DifferentialCostVsNOS();
+            return AnalysisDifferentialSellingPriceVsOpenOrderPriceScreen(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+            // return DifferentialCostVsNOS();
           case 9:
             return AnalysisUnsettledClosestBuy(
               userSelectedAnalysis: analysisType,

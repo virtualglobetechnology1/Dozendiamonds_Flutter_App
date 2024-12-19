@@ -100,6 +100,28 @@ class LadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool _toggleAllVisibleValue = true;
+
+  bool get toggleAllVisibleValue => _toggleAllVisibleValue;
+
+  set toggleAllVisibleValue(bool value) {
+    _toggleAllVisibleValue = value;
+    notifyListeners();
+  }
+
+  void toggleAllVisible(bool value) {
+
+    toggleAllVisibleValue = value;
+    for (int i = 0; i < _stockLadders.length; i++) {
+      for (int j = 0; j < _stockLadders[i].ladders.length; j++) {
+        _stockLadders[i].ladders[j].isAllValueVisible = value;
+      }
+    }
+
+    notifyListeners();
+
+  }
+
   void toggleAllValueVisible(int stockIndex, int ladderIndex) {
     _stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible =
     !_stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible;
