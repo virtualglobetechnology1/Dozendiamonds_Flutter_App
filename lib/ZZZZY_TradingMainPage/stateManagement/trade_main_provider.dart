@@ -44,6 +44,7 @@ class TradeMainProvider extends ChangeNotifier {
   bool _isStartTrading = false;
   bool _expandWidget = true;
   List<SimulateTicker> _activeLadderTickers = [];
+  List<SimulateTicker> _activeLadderTickersTemp = [];
   SimulateTicker _selectedTickerForSimulation =
       SimulateTicker("Select ticker", -1);
   SimulateTicker _selectedTickerForSimulationTemp =
@@ -86,6 +87,7 @@ class TradeMainProvider extends ChangeNotifier {
 
   int get tabBarIndex => _tabBarIndex;
   List<SimulateTicker> get activeLadderTickers => _activeLadderTickers;
+  List<SimulateTicker> get activeLadderTickersTemp => _activeLadderTickersTemp;
   SimulateTicker get selectedTickerForSimulation =>
       _selectedTickerForSimulation;
   bool get isLoading => _isLoading;
@@ -203,7 +205,9 @@ class TradeMainProvider extends ChangeNotifier {
         _isLoading = false;
 
         if(fromSimulationButtonUPAndDown == true) {
-
+          _activeLadderTickersTemp.clear();
+          _activeLadderTickersTemp = [SimulateTicker("Select ticker", -1)];
+          _activeLadderTickersTemp += activeLadderSimulationsTickers;
         } else {
           _activeLadderTickers.clear();
           _activeLadderTickers = [SimulateTicker("Select ticker", -1)];
@@ -213,30 +217,57 @@ class TradeMainProvider extends ChangeNotifier {
 
 
         if(fromSimulationButtonUPAndDown == true) {
-          i = activeLadderTickers.indexOf(_selectedTickerForSimulationTemp);
-          _selectedTickerForSimulationTemp = activeLadderTickers[i == -1 ? 0 : i];
+          print("inside if");
+          i = _activeLadderTickersTemp.indexOf(_selectedTickerForSimulationTemp);
+          _selectedTickerForSimulationTemp = _activeLadderTickersTemp[i == -1 ? 0 : i];
         } else {
+          print("inside else");
           i = activeLadderTickers.indexOf(_selectedTickerForSimulation);
           _selectedTickerForSimulation = activeLadderTickers[i == -1 ? 0 : i];
         }
+
+        print("below is i");
+        print(fromSimulationButtonUPAndDown);
+        print(i);
 
 
         _firstLadderInitialBuyPrice =
             value.data![i == -1 ? 0 : i].ladInitialBuyPrice ?? 0.0;
         _ladCurrentPrice = value.data![i == -1 ? 0 : i].ladCurrentPrice ?? 0.0;
         _ladStepSize = value.data![i == -1 ? 0 : i].ladStepSize ?? 0.0;
-        if (_activeLadderTickers.length == 2 &&
-            Provider.of<LadderProvider>(ctx, listen: false)
-                    .stockLadders
-                    .length ==
-                1) {
-          if(fromSimulationButtonUPAndDown) {
-            _selectedTickerForSimulationTemp = activeLadderTickers[1];
-          } else {
-            _selectedTickerForSimulation = activeLadderTickers[1];
+
+        if(fromSimulationButtonUPAndDown) {
+
+          if (_activeLadderTickersTemp.length == 2 &&
+              Provider.of<LadderProvider>(ctx, listen: false)
+                  .stockLadders
+                  .length ==
+                  1) {
+
+              if(activeLadderTickersTemp.length >=2) {
+                _selectedTickerForSimulationTemp = activeLadderTickersTemp[1];
+              }
+
+
+          }
+
+        } else {
+
+          if (_activeLadderTickers.length == 2 &&
+              Provider.of<LadderProvider>(ctx, listen: false)
+                  .stockLadders
+                  .length ==
+                  1) {
+            if(activeLadderTickers.length >=2) {
+                _selectedTickerForSimulation = activeLadderTickers[1];
+              }
+
+
           }
 
         }
+
+
         notifyListeners();
         return true;
       } else {
@@ -262,6 +293,7 @@ class TradeMainProvider extends ChangeNotifier {
 
   set updateSelectedTickerForSimulation(SimulateTicker? newTicker) {
     _selectedTickerForSimulation = newTicker ?? _activeLadderTickers[0];
+    _selectedTickerForSimulationTemp = newTicker ?? _activeLadderTickersTemp[0];
     notifyListeners();
   }
 
