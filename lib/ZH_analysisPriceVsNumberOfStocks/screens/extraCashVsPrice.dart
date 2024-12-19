@@ -232,7 +232,7 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         ),
         titlesData: FlTitlesData(
           bottomTitles: AxisTitles(
-            axisNameWidget: Text("Price"),
+            axisNameWidget: Text("Open Order Price"),
             sideTitles: SideTitles(
               showTitles: true,
               // interval: 30,
@@ -293,10 +293,10 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         ),
         // backgroundColor: Colors.white,
       ),
-      // duration: Duration(milliseconds: 150),
-      // curve: Curves.linear,
-      swapAnimationDuration: Duration(milliseconds: 150), // Optional
-      swapAnimationCurve: Curves.linear, // Optional
+      duration: Duration(milliseconds: 150),
+      curve: Curves.linear,
+      // swapAnimationDuration: Duration(milliseconds: 150), // Optional
+      // swapAnimationCurve: Curves.linear, // Optional
     );
   }
 

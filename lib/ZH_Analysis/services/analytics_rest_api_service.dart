@@ -13,6 +13,7 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 import '../constants/dummy_analysis_data.dart';
+import '../models/analysis_differential_selling_price_vs_open_order_price_response.dart';
 import '../models/average_cost_vs_price_number_of_stocks_response.dart';
 import '../models/graph_data_request.dart';
 import '../models/trade_analytics_stocks_response.dart';
@@ -235,6 +236,86 @@ class AnalyticsRestApiService {
       final userId = await _getUserID;
       var url = Uri.parse(
           "$baseUrl_v2$userId/analytics/averageCost-vs-price/downloadCsv");
+
+      var payload = jsonEncode(stockData);
+
+      print("below is payload");
+      print(payload);
+
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      print("below is response");
+      print(response);
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+
+        return CsvDownloadResponse().fromJson(apiResponse);
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw HttpApiException(errorCode: 404);
+    }
+  }
+
+  Future<AnalysisDifferentialSellingPriceVsOpenOrderPriceResponse?> analysisDifferentialSellingPriceVsOpenOrderPriceGraph(
+      GraphDataRequest stockData) async {
+    try {
+      var _accessToken = await _generateToken;
+
+      var userId = await _getUserID;
+      var payload = json.encode(stockData.toJson());
+      Uri url = Uri.parse(
+          "$baseUrl_v2$userId/analytics/differentialSellingPrice-vs-openOrderPrice");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: _accessToken
+      });
+      print("${response.body} here is the response hello $url");
+      if (httpStatusChecker(response)) {
+        var apiResponse = json.decode(response.body);
+        return AnalysisDifferentialSellingPriceVsOpenOrderPriceResponse.fromJson(apiResponse);
+      } else {
+        // if (kDebugMode || kIsWeb) {
+        //   return DummyAnalysisProfitVsPriceData()
+        //       .analyticsProfitVsPriceGraphDummy();
+        // } else {
+        //   throw HttpApiException(errorCode: 404);
+        // }
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      // if (kDebugMode || kIsWeb) {
+      //   return DummyAnalysisProfitVsPriceData()
+      //       .analyticsProfitVsPriceGraphDummy();
+      // } else {
+      //   throw e;
+      // }
+      throw e;
+    }
+  }
+
+  Future<CsvDownloadResponse?> differentialSellingPriceVsOpenOrderPriceAnalyticsCsv(
+      stockData) async {
+    print("inside differentialSellingPriceVsOpenOrderPriceAnalyticsCsv");
+    print(stockData);
+    try {
+      print("inside try");
+      var accessToken = await _generateToken;
+      print("below is token");
+      print(accessToken);
+
+      final userId = await _getUserID;
+      var url = Uri.parse(
+          "$baseUrl_v2$userId/analytics/differentialSelling-vs-price/downloadCsv");
 
       var payload = jsonEncode(stockData);
 

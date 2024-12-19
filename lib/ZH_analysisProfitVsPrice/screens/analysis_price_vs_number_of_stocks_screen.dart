@@ -414,7 +414,7 @@ class _AnalysisPriceVsNumberOfStocksScreenState extends State<AnalysisPriceVsNum
         ),
         titlesData: FlTitlesData(
           bottomTitles: AxisTitles(
-            axisNameWidget: Text("Price"),
+            axisNameWidget: Text("Open Order Price"),
             sideTitles: SideTitles(
               showTitles: true,
               // interval: 30,
