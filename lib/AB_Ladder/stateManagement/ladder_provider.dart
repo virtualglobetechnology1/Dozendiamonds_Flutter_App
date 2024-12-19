@@ -100,6 +100,23 @@ class LadderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void toggleAllValueVisible(int stockIndex, int ladderIndex) {
+    _stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible =
+    !_stockLadders[stockIndex].ladders[ladderIndex].isAllValueVisible;
+    // for (int i = 0; i < _stockLadders.length; i++) {
+    //   for (int j = 0; j < _stockLadders[i].ladders.length; j++) {
+    //     if (stockIndex != i) {
+    //       _stockLadders[i].ladders[j].isAllValueVisible = false;
+    //     } else {
+    //       if (ladderIndex != j) {
+    //         _stockLadders[i].ladders[j].isAllValueVisible = false;
+    //       }
+    //     }
+    //   }
+    // }
+    notifyListeners();
+  }
+
   set updateStockFilterAtIndex(int index) {
     switch (_stockLadders[index].selectedFilter) {
       case FilterOption.active:

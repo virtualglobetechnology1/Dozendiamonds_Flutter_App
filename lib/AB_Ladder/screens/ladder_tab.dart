@@ -27,6 +27,7 @@ import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
 import '../../move_funds_to_ladder/stateManagement/move_funds_to_ladder_provider.dart';
+import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
 import '../models/delete_ladder_request.dart';
 import '../models/toggle_laddder_activation_status_request.dart';
 import 'package:flutter/material.dart';
@@ -72,6 +73,7 @@ class _LadderTabState extends State<LadderTab> {
   late LadderProvider ladderProvider;
   late ModifyLadderTargetPriceProvider modifyLadderTargetPriceProvider;
   late MoveFundsToLadderProvider moveFundsToLadderProvider;
+  late WebSocketServiceProvider webSocketServiceProvider;
 
   @override
   void initState() {
@@ -1412,42 +1414,59 @@ class _LadderTabState extends State<LadderTab> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
-                      alignment: Alignment.topLeft,
-                      child: Row(
-                        children: [
-                          Text(
-                            "${stockData.stockName}  ${ladderData.ladName}",
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: !value.defaultTheme
-                                  ? Colors.white
-                                  : Colors.black,
+                      child: Expanded(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Row(
+                              children: [
+                                Text(
+                                  "${stockData.stockName}  ${ladderData.ladName}",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: !value.defaultTheme
+                                        ? Colors.white
+                                        : Colors.black,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 5,
+                                ),
+                                Text(
+                                  ladderData.ladStatus == FilterOption.active
+                                      ? "(Active)"
+                                      : ladderData.ladStatus == FilterOption.inactive
+                                          ? "(Inactive)"
+                                          : "(Cash Empty)",
+                                  style: TextStyle(
+                                    color: stockData.selectedFilter ==
+                                            FilterOption.active
+                                        ? Colors.orange
+                                        : stockData.selectedFilter ==
+                                                FilterOption.inactive
+                                            ? Colors.blue
+                                            : stockData.selectedFilter ==
+                                                    FilterOption.all
+                                                ? Colors.green
+                                                : Colors.purple,
+                                    fontSize: 16,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                          const SizedBox(
-                            width: 5,
-                          ),
-                          Text(
-                            ladderData.ladStatus == FilterOption.active
-                                ? "(Active)"
-                                : ladderData.ladStatus == FilterOption.inactive
-                                    ? "(Inactive)"
-                                    : "(Cash Empty)",
-                            style: TextStyle(
-                              color: stockData.selectedFilter ==
-                                      FilterOption.active
-                                  ? Colors.orange
-                                  : stockData.selectedFilter ==
-                                          FilterOption.inactive
-                                      ? Colors.blue
-                                      : stockData.selectedFilter ==
-                                              FilterOption.all
-                                          ? Colors.green
-                                          : Colors.purple,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ],
+
+                            InkWell(
+                              onTap: () {
+                                print("icon tapped");
+                                ladderState.toggleAllValueVisible(stockIndex, ladderIndex);
+                              },
+                              child: Icon(
+                                (ladderData.isAllValueVisible)?Icons.arrow_drop_down:Icons.arrow_drop_up,
+                                color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                              ),
+                            )
+                          ],
+                        ),
                       ),
                     ),
                   ],
@@ -1455,118 +1474,124 @@ class _LadderTabState extends State<LadderTab> {
                 SizedBox(
                   height: 10,
                 ),
-                Container(
-                  alignment: Alignment.topLeft,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Min./Initial/Target price: ",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: !value.defaultTheme
-                              ? Colors.yellow[200]
-                              : Colors.purple[400],
-                          fontWeight: FontWeight.normal,
-                        ),
+
+                (ladderData.isAllValueVisible)?Column(
+                  children: [
+                    Container(
+                      alignment: Alignment.topLeft,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Min./Initial/Target price: ",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: !value.defaultTheme
+                                  ? Colors.yellow[200]
+                                  : Colors.purple[400],
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                          Text(
+                            "${amountToInrFormat(context, ladderData.ladMinimumPrice)}/${amountToInrFormat(context, ladderData.ladInitialBuyPrice)}/${amountToInrFormat(context, ladderData.ladTargetPrice)}",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: !value.defaultTheme
+                                  ? Colors.yellow[200]
+                                  : Colors.purple[400],
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ],
                       ),
-                      Text(
-                        "${amountToInrFormat(context, ladderData.ladMinimumPrice)}/${amountToInrFormat(context, ladderData.ladInitialBuyPrice)}/${amountToInrFormat(context, ladderData.ladTargetPrice)}",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: !value.defaultTheme
-                              ? Colors.yellow[200]
-                              : Colors.purple[400],
-                          fontWeight: FontWeight.normal,
-                        ),
+                    ),
+                    Container(
+                      alignment: Alignment.topLeft,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Cash gain/Needed: ",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: !value.defaultTheme
+                                  ? Colors.green
+                                  : Colors.green[800],
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                          Text(
+                            "${amountToInrFormat(context, ladderData.ladCashGain)}/${amountToInrFormat(context, ladderData.ladCashNeeded)}",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: !value.defaultTheme
+                                  ? Colors.green
+                                  : Colors.green[800],
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
-                Container(
-                  alignment: Alignment.topLeft,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Cash gain/Needed: ",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: !value.defaultTheme
-                              ? Colors.green
-                              : Colors.green[800],
-                          fontWeight: FontWeight.normal,
-                        ),
+                    ),
+                    Container(
+                      alignment: Alignment.topLeft,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Alloc. Cash/Extra:",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: !value.defaultTheme
+                                  ? Colors.green
+                                  : Colors.green[800],
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                          Text(
+                            "${amountToInrFormat(context, ladderData.ladCashAllocated)}/${amountToInrFormat(context, ladderData.ladExtraCashGenerated)}",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: !value.defaultTheme
+                                  ? Colors.green
+                                  : Colors.green[800],
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ],
                       ),
-                      Text(
-                        "${amountToInrFormat(context, ladderData.ladCashGain)}/${amountToInrFormat(context, ladderData.ladCashNeeded)}",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: !value.defaultTheme
-                              ? Colors.green
-                              : Colors.green[800],
-                          fontWeight: FontWeight.normal,
-                        ),
+                    ),
+                    Container(
+                      alignment: Alignment.topLeft,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Realized profit/ Total Profit:",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: !value.defaultTheme
+                                  ? Colors.green
+                                  : Colors.green[800],
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                          Text(
+                            "${amountToInrFormat(context, ladderData.ladRealizedProfit)} / ${amountToInrFormat(context, (ladderData.ladCurrentQuantity * stockData.currentPrice) + ladderData.ladCashGain)}",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: !value.defaultTheme
+                                  ? Colors.green
+                                  : Colors.green[800],
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
-                Container(
-                  alignment: Alignment.topLeft,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Alloc. Cash/Extra:",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: !value.defaultTheme
-                              ? Colors.green
-                              : Colors.green[800],
-                          fontWeight: FontWeight.normal,
-                        ),
-                      ),
-                      Text(
-                        "${amountToInrFormat(context, ladderData.ladCashAllocated)}/${amountToInrFormat(context, ladderData.ladExtraCashGenerated)}",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: !value.defaultTheme
-                              ? Colors.green
-                              : Colors.green[800],
-                          fontWeight: FontWeight.normal,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  alignment: Alignment.topLeft,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Realized profit/ Total Profit:",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: !value.defaultTheme
-                              ? Colors.green
-                              : Colors.green[800],
-                          fontWeight: FontWeight.normal,
-                        ),
-                      ),
-                      Text(
-                        "${amountToInrFormat(context, ladderData.ladRealizedProfit)} / ${amountToInrFormat(context, (ladderData.ladCurrentQuantity * stockData.currentPrice) + ladderData.ladCashGain)}",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: !value.defaultTheme
-                              ? Colors.green
-                              : Colors.green[800],
-                          fontWeight: FontWeight.normal,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                    ),
+                  ],
+                ):Container(),
+
 
                 Container(
                   alignment: Alignment.topLeft,
@@ -1624,86 +1649,92 @@ class _LadderTabState extends State<LadderTab> {
                     ],
                   ),
                 ),
-                Container(
-                  alignment: Alignment.topLeft,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Ladder number: ",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: !value.defaultTheme
-                              ? Colors.indigo[200]
-                              : Colors.indigo[800],
-                          fontWeight: FontWeight.normal,
-                        ),
+
+                (ladderData.isAllValueVisible)?Column(
+                  children: [
+                    Container(
+                      alignment: Alignment.topLeft,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Ladder number: ",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: !value.defaultTheme
+                                  ? Colors.indigo[200]
+                                  : Colors.indigo[800],
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                          Text(
+                            "${ladderData.ladId}",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: !value.defaultTheme
+                                  ? Colors.indigo[200]
+                                  : Colors.indigo[800],
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ],
                       ),
-                      Text(
-                        "${ladderData.ladId}",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: !value.defaultTheme
-                              ? Colors.indigo[200]
-                              : Colors.indigo[800],
-                          fontWeight: FontWeight.normal,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  alignment: Alignment.topLeft,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Step Size: ",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color:
+                    ),
+                    Container(
+                      alignment: Alignment.topLeft,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Step Size: ",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color:
                               !value.defaultTheme ? Colors.white : Colors.black,
-                          fontWeight: FontWeight.normal,
-                        ),
-                      ),
-                      Text(
-                        "${amountToInrFormat(context, ladderData.ladStepSize)}",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color:
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                          Text(
+                            "${amountToInrFormat(context, ladderData.ladStepSize)}",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color:
                               !value.defaultTheme ? Colors.white : Colors.black,
-                          fontWeight: FontWeight.normal,
-                        ),
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
-                Container(
-                  alignment: Alignment.topLeft,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Qty init/buysell/current",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color:
+                    ),
+                    Container(
+                      alignment: Alignment.topLeft,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Qty init/buysell/current",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color:
                               !value.defaultTheme ? Colors.white : Colors.black,
-                          fontWeight: FontWeight.normal,
-                        ),
-                      ),
-                      Text(
-                        "${ladderData.ladInitialBuyQuantity}/ ${ladderData.ladDefaultBuySellQuantity}/ ${ladderData.ladCurrentQuantity}",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color:
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                          Text(
+                            "${ladderData.ladInitialBuyQuantity}/ ${ladderData.ladDefaultBuySellQuantity}/ ${ladderData.ladCurrentQuantity}",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color:
                               !value.defaultTheme ? Colors.white : Colors.black,
-                          fontWeight: FontWeight.normal,
-                        ),
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
+                    ),
+                  ],
+                ):Container()
+
                 // if (ladderData.status == FilterOption.active) ...[
                 //   if (ladderData.reinvestProfit == true)
                 //     const Text(
@@ -1908,7 +1939,8 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   SizedBox(width: 5),
                   Text(
-                    "${amountToInrFormat(context, stockLadderData.currentPrice)}",
+                    "${amountToInrFormat(context, webSocketServiceProvider.latestPriceMap[stockLadderData.stockName])}",
+                    // "${amountToInrFormat(context, stockLadderData.currentPrice)}",
                     style: TextStyle(
                         fontSize: 16,
                         color:
@@ -2096,6 +2128,7 @@ class _LadderTabState extends State<LadderTab> {
     modifyLadderTargetPriceProvider =
         Provider.of<ModifyLadderTargetPriceProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    webSocketServiceProvider = Provider.of<WebSocketServiceProvider>(context, listen: true);
     return Consumer<ThemeProvider>(builder: (context, value, child) {
       return Consumer<LadderProvider>(builder: (_, state, __) {
         return state.isLoading
