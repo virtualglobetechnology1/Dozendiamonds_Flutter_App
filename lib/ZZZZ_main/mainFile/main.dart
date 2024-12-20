@@ -28,6 +28,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../broker_info/stateManagement/broker_info_provider.dart';
 import '../../create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import '../../global/services/stock_price_listener.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -158,6 +159,7 @@ class _MyAppState extends State<MyApp> {
             value: AngleOneBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: EmptyLadderProvider()),
         ChangeNotifierProvider.value(value: MotilalOswalBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: BrokerInfoProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

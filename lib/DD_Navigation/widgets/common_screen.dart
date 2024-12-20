@@ -20,6 +20,7 @@ import '../../ZZZZY_TradingMainPage/screens/main_page.dart';
 
 import 'package:flutter/material.dart';
 
+import '../../broker_info/screens/broker_info_screen.dart';
 import '../../create_ladder_easy/create_ladder_easy_main.dart';
 import '../../manage_brokers/screens/broker_setup_successfull.dart';
 import '../../modify_ladder_target_price/screen/adjust_order_size_screen.dart';
@@ -97,7 +98,8 @@ class _CommonScreenState extends State<CommonScreen> {
         WatchlistScreen(
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
-        ) // 18
+        ), // 18
+        BrokerInfoScreen() // 19
       ];
 
   @override

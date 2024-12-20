@@ -281,6 +281,29 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 InkWell(
                   onTap: () {
                     Navigator.of(context).pop();
+                    _navigationProvider.selectedIndex = 19;
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color:
+                      value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                    ),
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.perm_device_info,
+                        color:
+                        value.defaultTheme ? Colors.black : Colors.white70,
+                      ),
+                      title: Text(
+                        "Broker Info",
+                        style: TextStyle(fontSize: 15),
+                      ),
+                    ),
+                  ),
+                ),
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pop();
                     Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (context) => const SettingPage(),
