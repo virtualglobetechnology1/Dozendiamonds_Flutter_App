@@ -81,7 +81,7 @@ class _SearchPageState extends State<SearchPage> {
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Scaffold(
       key: _key,
-      backgroundColor: Colors.black,
+      backgroundColor: Color(0xFF15181F),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       resizeToAvoidBottomInset: false,
       drawer: const NavigationDrawerWidget(),
@@ -90,7 +90,7 @@ class _SearchPageState extends State<SearchPage> {
           children: [
             Center(
               child: Container(
-                color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.black,
+                color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Color(0xFF15181F),
                 width: screenWidth,
                 child: Column(
                   children: [
