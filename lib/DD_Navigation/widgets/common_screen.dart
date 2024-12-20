@@ -113,7 +113,7 @@ class _CommonScreenState extends State<CommonScreen> {
   Widget build(BuildContext context) {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Color(0xFF15181F),
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
       body: Stack(children: [
         Column(

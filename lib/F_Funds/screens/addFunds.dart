@@ -18,6 +18,7 @@ import '../../global/constants/custom_colors_light.dart';
 
 import '../../global/services/num_formatting.dart';
 import '../../DD_navigation/widgets/nav_drawer.dart';
+import '../../global/widgets/3d_button.dart';
 import '../models/add_funds_to_user_account_request.dart';
 
 import '../services/funds_rest_api_service.dart';
@@ -418,7 +419,27 @@ class _AddFundsState extends State<AddFunds> {
       children: [
         Visibility(
           visible: !showFloatingActionBtn,
+
+          // child: threeDButton(
+          //   height: 30,
+          //   onTap: () {
+          //     navigationProvider.selectedIndex = 1;
+          //   },
+          //     child: Padding(
+          //       padding: const EdgeInsets.only(left: 12.0, right: 12),
+          //       child: Text(
+          //         "Skip adding funds",
+          //         style: TextStyle(
+          //             fontSize: 15,
+          //             color: (themeProvider.defaultTheme)?Colors.white:Colors.white
+          //         ),
+          //       ),
+          //     ),
+          // ),
+
+        //
           child: ElevatedButton(
+
             child:  Text(
               "Skip adding funds",
               style: TextStyle(
@@ -557,7 +578,7 @@ class _AddFundsState extends State<AddFunds> {
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     customHomeAppBarProvider.getFieldVisibilityOfAccountInfoBar();
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Color(0xFF15181F),
       key: _key,
       resizeToAvoidBottomInset: false,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -569,7 +590,7 @@ class _AddFundsState extends State<AddFunds> {
               padding: const EdgeInsets.only(top: 60.0),
               child: Center(
                 child: Container(
-                  color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.black,
+                  color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Color(0xFF15181F),
                   width: screenWidth,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -580,7 +601,7 @@ class _AddFundsState extends State<AddFunds> {
                           elevation: 20,
                           color: value.defaultTheme
                               ? Color(0XFF2c3e50)
-                              : Colors.black,
+                              : Color(0xFF15181F),
                           child: Padding(
                             padding: (value.defaultTheme)?EdgeInsets.only(left: 12, right: 12.0):EdgeInsets.zero,
                             child: Column(
@@ -659,7 +680,7 @@ class _AddFundsState extends State<AddFunds> {
                           padding:
                               EdgeInsets.symmetric(horizontal: 5, vertical: 12),
                           decoration: BoxDecoration(
-                              color: (themeProvider.defaultTheme)?Colors.transparent:Color.fromARGB(255, 23, 21, 13),
+                              color: (themeProvider.defaultTheme)?Colors.transparent:Color(0xFF15181F), //Color.fromARGB(255, 23, 21, 13),
                               border: Border.all(
                                   width: 1.5,
                                   color:
@@ -745,8 +766,8 @@ class _AddFundsState extends State<AddFunds> {
                                       (Set<MaterialState> states) {
                                         if (states
                                             .contains(MaterialState.disabled)) {
-                                          return Colors
-                                              .black; // Color for disabled state
+                                          return (themeProvider.defaultTheme)?Colors
+                                              .black:Colors.grey; // Color for disabled state
                                         }
                                         return Colors.green; // Default color
                                       },

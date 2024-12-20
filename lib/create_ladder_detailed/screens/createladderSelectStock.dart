@@ -966,7 +966,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
         return false;
       },
       child: Scaffold(
-        backgroundColor: Colors.black,
+        backgroundColor: Color(0xFF15181F),
         key: _key,
         resizeToAvoidBottomInset: false,
         drawer: const NavigationDrawerWidget(),
@@ -975,7 +975,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             children: [
               Center(
                 child: Container(
-                  color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.black,
+                  color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Color(0xFF15181F),
                   width: screenWidth,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
