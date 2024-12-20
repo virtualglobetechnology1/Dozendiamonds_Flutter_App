@@ -1,4 +1,6 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 
 class threeDButton extends StatefulWidget {
@@ -29,7 +31,7 @@ class threeDButton extends StatefulWidget {
         this.padding = 0,
         this.paddingEdge,
         this.borderRadius = 5,
-        this.backgroundColor = Colors.white,
+        this.backgroundColor = Colors.blue,
         this.elevation = 0,
         this.borderWidth = 1,
         this.isBorderSide = false,
@@ -44,8 +46,11 @@ class _threeDButtonState extends State<threeDButton> {
   static const double _shadowHeight = 4;
   double _position = 4;
 
+  late ThemeProvider themeProvider;
+
   @override
   Widget build(BuildContext context) {
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     // final double _height = 64 - _shadowHeight;
     return Center(
       child: GestureDetector(
@@ -70,7 +75,6 @@ class _threeDButtonState extends State<threeDButton> {
         },
         child: Container(
           height: this.widget.height! + _shadowHeight,
-          width: 200,
           child: Stack(
             children: [
               Positioned(
@@ -79,7 +83,7 @@ class _threeDButtonState extends State<threeDButton> {
                   height: this.widget.height!,
                   // width: 200,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                     borderRadius: BorderRadius.all(
                       Radius.circular(16),
                     ),
@@ -95,7 +99,8 @@ class _threeDButtonState extends State<threeDButton> {
                   height: this.widget.height!,
                   // width: 200,
                   decoration: BoxDecoration(
-                    color: Colors.blue,
+                    // color: Colors.blue,
+                    color: widget.backgroundColor,
                     borderRadius: BorderRadius.all(
                       Radius.circular(16),
                     ),
