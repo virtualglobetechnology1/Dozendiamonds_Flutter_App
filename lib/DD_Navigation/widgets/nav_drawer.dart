@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../broker_info/stateManagement/broker_info_provider.dart';
 import '../../global/functions/helper.dart';
 import '../../settings/screens/settings_page.dart';
 
@@ -42,6 +43,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   FundsProvider? _fundsProvider;
   late NavigationProvider _navigationProvider;
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
+  late BrokerInfoProvider brokerInfoProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
   CurrencyConstants? _currencyConstantsProvider;
   void _updateState() {
@@ -76,6 +78,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   Widget build(BuildContext context) {
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
+    brokerInfoProvider = Provider.of<BrokerInfoProvider>(context, listen: true);
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(top: Radius.circular(4.0)),
       child: Drawer(
@@ -275,6 +278,33 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     title: const Text(
                       'Analytics',
                       style: TextStyle(fontSize: 15),
+                    ),
+                  ),
+                ),
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    brokerInfoProvider.getCustomerProfile();
+                    brokerInfoProvider.getHoldings();
+                    brokerInfoProvider.getAllHoldings();
+                    brokerInfoProvider.getCustomerFundsAndMargins();
+                    _navigationProvider.selectedIndex = 19;
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color:
+                      value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                    ),
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.perm_device_info,
+                        color:
+                        value.defaultTheme ? Colors.black : Colors.white70,
+                      ),
+                      title: Text(
+                        "Demate Info",
+                        style: TextStyle(fontSize: 15),
+                      ),
                     ),
                   ),
                 ),

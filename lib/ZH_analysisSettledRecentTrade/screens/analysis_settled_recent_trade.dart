@@ -1,10 +1,15 @@
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import '../../ZH_analysis/models/sort_toggle_button.dart';
+import '../../ZH_analysisPriceVsNumberOfStocks/stateManagement/analyticsDateProvider.dart';
 import '../../global/services/num_formatting.dart';
+import '../models/settled_recent_trade_response.dart';
 import '../models/settled_recent_trade_table_request.dart';
 import '../models/settled_recent_trade_table_response.dart'
     as settledTradeModel;
@@ -27,24 +32,75 @@ class AnalysisSettledRecentTrade extends StatefulWidget {
 class _AnalysisSettledRecentTradeState
     extends State<AnalysisSettledRecentTrade> {
   AnalysisType? _selectedAnalysisType;
+  // unsettledBuyModel.AnalyticsUnsettledClosestBuyTableResponse? unsettledBuy;
+  SettledRecentTradeResponse? settledRecentBuyDataNew;
   String? _selectedStock;
+  DateTimeProvider? _dateTimeState;
   String? warningMessage = "";
-  settledTradeModel.SettledRecentTradeTableResponse? settledTradeRecent;
-  List<SortToggleButton> settledTradeRecentTableTitle = [
-    SortToggleButton(0, 'Purchase pr', true, true),
-    SortToggleButton(1, 'Sell pr', false, false),
-    SortToggleButton(2, '#Shares', false, false),
-    SortToggleButton(3, 'Profit', false, false),
-    SortToggleButton(4, 'Date', false, false),
+
+  late ThemeProvider themeProvider;
+  bool loadingTableData = false;
+
+  List<SortToggleButton> unsettledBuyTableTitle = [
+    SortToggleButton(0, '#', true, true),
+    SortToggleButton(1, 'Price', false, false),
+    SortToggleButton(2, 'Units', false, false),
+    SortToggleButton(3, 'Date', false, false),
   ];
+
   @override
   void initState() {
     super.initState();
     _selectedAnalysisType = widget.userSelectedAnalysis;
     _selectedStock = widget.userSelectedStock;
-    getSettledTradeRecentData();
+
+    _dateTimeState = Provider.of<DateTimeProvider>(context, listen: false);
+    // getUnsettledBuysData();
+    getSettledRecentBuysDataNew();
     // getSelectedStockList();
   }
+
+  Future<void> getSettledRecentBuysDataNew() async {
+    loadingTableData = true;
+    AnalysisSettledRecentTradeRestApiService()
+        .settledRecentTradeTableNew(
+        SettledRecentTradeTableRequest(
+            startDate: DateFormat('yyyy-MM-dd')
+                .format(_dateTimeState!.startFullDate),
+            endDate:
+            DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),
+            stockName: _selectedStock),
+        false)
+        .then((value) {
+      if (value!.status!) {
+        settledRecentBuyDataNew = value;
+        _updateState();
+      } else {
+        warningMessage = "No records available";
+      }
+      loadingTableData = false;
+    }).catchError((err) {
+      loadingTableData = false;
+      print("Error from the getUnsettledBuyData $err");
+    });
+  }
+
+  // Future<void> getUnsettledBuysData() async {
+  //   AnalysisUnsettledClosestBuyRestApiService()
+  //       .analyticsUnsettledClosestBuyTable(
+  //           AnalyticsUnsettledClosestBuyTableRequest(stockName: _selectedStock),
+  //           false)
+  //       .then((value) {
+  //     if (value!.status!) {
+  //       unsettledBuy = value;
+  //       _updateState();
+  //     } else {
+  //       warningMessage = "No records available";
+  //     }
+  //   }).catchError((err) {
+  //     print("Error from the getUnsettledBuyData $err");
+  //   });
+  // }
 
   _updateState() {
     if (mounted) {
@@ -52,34 +108,17 @@ class _AnalysisSettledRecentTradeState
     }
   }
 
-  Future<void> getSettledTradeRecentData() async {
-    AnalysisSettledRecentTradeRestApiService()
-        .settledRecentTradeTable(
-            SettledRecentTradeTableRequest(stockName: _selectedStock), true)
-        .then((value) {
-      if (value!.data!.isNotEmpty) {
-        settledTradeRecent = value;
-      } else {
-        settledTradeRecent = null;
-        warningMessage = "No records available";
-      }
-      _updateState();
-    }).catchError((err) {
-      print("Error from getSettledTradeRecentData $err");
-    });
-  }
-
-  void sortSettledRecentTrades(int titleIndex, bool increasingOrder) {
-    if (settledTradeRecent != null && settledTradeRecent!.data!.isNotEmpty) {
+  void sortUnsettledClosestBuys(int titleIndex, bool increasingOrder) {
+    if (settledRecentBuyDataNew != null && settledRecentBuyDataNew!.data!.isNotEmpty) {
       switch (titleIndex) {
         case 0:
           {
             if (increasingOrder) {
-              settledTradeRecent!.data!
-                  .sort((a, b) => a.purchasePrice!.compareTo(b.purchasePrice!));
+              settledRecentBuyDataNew!.data!
+                  .sort((a, b) => a.tradeNumber!.compareTo(b.tradeNumber!));
             } else {
-              settledTradeRecent!.data!
-                  .sort((a, b) => b.purchasePrice!.compareTo(a.purchasePrice!));
+              settledRecentBuyDataNew!.data!
+                  .sort((a, b) => b.tradeNumber!.compareTo(a.tradeNumber!));
             }
             _updateState();
             break;
@@ -87,13 +126,11 @@ class _AnalysisSettledRecentTradeState
         case 1:
           {
             if (increasingOrder) {
-              settledTradeRecent!.data!.sort((a, b) =>
-                  double.parse(a.salePrice!)
-                      .compareTo(double.parse(b.salePrice!)));
+              settledRecentBuyDataNew!.data!.sort((a, b) =>
+                  double.parse(a.price!.toString()).compareTo(double.parse(b.price!.toString())));
             } else {
-              settledTradeRecent!.data!.sort((a, b) =>
-                  double.parse(b.salePrice!)
-                      .compareTo(double.parse(a.salePrice!)));
+              settledRecentBuyDataNew!.data!.sort((a, b) =>
+                  double.parse(b.price!.toString()).compareTo(double.parse(a.price!.toString())));
             }
             _updateState();
             break;
@@ -101,11 +138,11 @@ class _AnalysisSettledRecentTradeState
         case 2:
           {
             if (increasingOrder) {
-              settledTradeRecent!.data!
-                  .sort((a, b) => a.shares!.compareTo(b.shares!));
+              settledRecentBuyDataNew!.data!
+                  .sort((a, b) => a.price!.compareTo(b.price!));
             } else {
-              settledTradeRecent!.data!
-                  .sort((a, b) => b.shares!.compareTo(a.shares!));
+              settledRecentBuyDataNew!.data!
+                  .sort((a, b) => b.price!.compareTo(a.price!));
             }
             _updateState();
             break;
@@ -113,23 +150,11 @@ class _AnalysisSettledRecentTradeState
         case 3:
           {
             if (increasingOrder) {
-              settledTradeRecent!.data!.sort((a, b) =>
-                  double.parse(a.profit!).compareTo(double.parse(b.profit!)));
+              settledRecentBuyDataNew!.data!.sort((a, b) =>
+                  double.parse(a.price!.toString()).compareTo(double.parse(b.price!.toString())));
             } else {
-              settledTradeRecent!.data!.sort((a, b) =>
-                  double.parse(b.profit!).compareTo(double.parse(a.profit!)));
-            }
-            _updateState();
-            break;
-          }
-        case 4:
-          {
-            if (increasingOrder) {
-              settledTradeRecent!.data!
-                  .sort((a, b) => a.purchaseDate!.compareTo(b.purchaseDate!));
-            } else {
-              settledTradeRecent!.data!
-                  .sort((a, b) => b.purchaseDate!.compareTo(a.purchaseDate!));
+              settledRecentBuyDataNew!.data!.sort((a, b) =>
+                  double.parse(b.price!.toString()).compareTo(double.parse(a.price!.toString())));
             }
             _updateState();
             break;
@@ -138,7 +163,7 @@ class _AnalysisSettledRecentTradeState
     }
   }
 
-  Widget settledTradeRecentWidget() {
+  Widget unsettledClosestBuyTableWidget() {
     return Container(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -150,8 +175,7 @@ class _AnalysisSettledRecentTradeState
                     context: context,
                     builder: (context) {
                       return SettledRecentTradeCsvDialog(
-                        stockName: _selectedStock,
-                      );
+                          stockName: _selectedStock);
                     });
               },
               child: Text(
@@ -163,67 +187,75 @@ class _AnalysisSettledRecentTradeState
               style: TextButton.styleFrom(padding: EdgeInsets.zero),
             ),
           ),
-          Container(
+          settledRecentBuyDataNew!.data!.isNotEmpty
+              ? Container(
             decoration: BoxDecoration(
                 border: Border(
-                    top: BorderSide(color: Colors.white),
-                    left: BorderSide(color: Colors.white),
-                    right: BorderSide(color: Colors.white))),
+                    top: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
+                    left: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
+                    right: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white))),
             child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  for (int i = 0; i < settledTradeRecentTableTitle.length; i++)
+                  for (int i = 0; i < unsettledBuyTableTitle.length; i++)
                     Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          for (int j = 0;
-                              j < settledTradeRecentTableTitle.length;
+                      child: Container(
+                          padding: EdgeInsets.symmetric(
+                              vertical: 5, horizontal: 5),
+                          child: InkWell(
+                            onTap: () {
+                              for (int j = 0;
+                              j < unsettledBuyTableTitle.length;
                               j++) {
-                            if (i == j) {
-                              settledTradeRecentTableTitle[j].selected = true;
-                              settledTradeRecentTableTitle[j].orderIncreasing =
-                                  !settledTradeRecentTableTitle[j]
+                                if (i == j) {
+                                  unsettledBuyTableTitle[j].selected =
+                                  true;
+                                  unsettledBuyTableTitle[j]
+                                      .orderIncreasing =
+                                  !unsettledBuyTableTitle[j]
                                       .orderIncreasing!;
-                              sortSettledRecentTrades(
-                                  j,
-                                  settledTradeRecentTableTitle[j]
-                                      .orderIncreasing!);
-                            } else {
-                              settledTradeRecentTableTitle[j].selected = false;
-                              settledTradeRecentTableTitle[j].orderIncreasing =
-                                  !settledTradeRecentTableTitle[j]
+                                  sortUnsettledClosestBuys(
+                                      j,
+                                      unsettledBuyTableTitle[j]
+                                          .orderIncreasing!);
+                                } else {
+                                  unsettledBuyTableTitle[j].selected =
+                                  false;
+                                  unsettledBuyTableTitle[j]
+                                      .orderIncreasing =
+                                  !unsettledBuyTableTitle[j]
                                       .orderIncreasing!;
-                            }
-                          }
-                        },
-                        child: Container(
-                            padding: EdgeInsets.symmetric(
-                                vertical: 5, horizontal: 5),
+                                }
+                              }
+                              // _updateState();
+                            },
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Expanded(
                                     child: Text(
-                                  settledTradeRecentTableTitle[i].buttonTitle!,
-                                  textAlign: TextAlign.center,
-                                )),
-                                if (settledTradeRecentTableTitle[i].selected!)
+                                      unsettledBuyTableTitle[i].buttonTitle!,
+                                      textAlign: TextAlign.center,
+                                    )),
+                                if (unsettledBuyTableTitle[i].selected!)
                                   Icon(
-                                    settledTradeRecentTableTitle[i]
-                                            .orderIncreasing!
+                                    unsettledBuyTableTitle[i]
+                                        .orderIncreasing!
                                         ? Icons.arrow_upward
                                         : Icons.arrow_downward,
                                     color: Colors.blue,
                                     size: 18,
                                   )
                               ],
-                            )),
-                      ),
+                            ),
+                          )),
                     ),
                 ]),
-          ),
-          Container(
-            height: MediaQuery.of(context).size.height * 0.425,
+          )
+              : Container(),
+          settledRecentBuyDataNew!.data!.isNotEmpty
+              ? Container(
+            height: MediaQuery.of(context).size.height * 0.36,
             child: RawScrollbar(
               thumbColor: Colors.blue,
               thickness: 4,
@@ -232,95 +264,107 @@ class _AnalysisSettledRecentTradeState
               child: SingleChildScrollView(
                 child: Table(
                   border: TableBorder(
-                      top: BorderSide(color: Colors.white),
-                      bottom: BorderSide(color: Colors.white),
-                      left: BorderSide(color: Colors.white),
-                      right: BorderSide(color: Colors.white)),
+                      top: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
+                      bottom: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
+                      left: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
+                      right: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white)),
                   children: [
-                    ...settledTradeRecent!.data!
-                        .map((tableData) => TableRow(
-                                children: [
-                                  Container(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: 5, horizontal: 5),
-                                      child: Text(
-                                        amountToInrFormat(
-                                                context,
-                                                double.parse(tableData
-                                                    .purchasePrice!)) ??
-                                            "N/A",
-                                        textAlign: TextAlign.center,
-                                      )),
-                                  Container(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: 5, horizontal: 5),
-                                      child: Text(
-                                        amountToInrFormat(
-                                                context,
-                                                double.parse(
-                                                    tableData.salePrice!)) ??
-                                            "N/A",
-                                        textAlign: TextAlign.center,
-                                      )),
-                                  Container(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: 5, horizontal: 5),
-                                      child: Text(
-                                        tableData.shares.toString(),
-                                        textAlign: TextAlign.center,
-                                      )),
-                                  Container(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: 5, horizontal: 5),
-                                      child: double.parse(tableData.profit!) > 0
-                                          ? Text(
-                                              amountToInrFormat(
-                                                      context,
-                                                      double.parse(
-                                                          tableData.profit!)) ??
-                                                  "N/A",
-                                              textAlign: TextAlign.center,
-                                            )
-                                          : Text(
-                                              "{ ${amountToInrFormat(context, double.parse(tableData.profit!))} }",
-                                              textAlign: TextAlign.center,
-                                              style: TextStyle(
-                                                  color: Colors.orange),
-                                            )),
-                                  Container(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: 5, horizontal: 5),
-                                      child: Text(
-                                        formatUtcToLocalDate(
-                                            tableData.purchaseDate!)!,
-                                        textAlign: TextAlign.center,
-                                      )),
-                                ],
-                                decoration: BoxDecoration(
-                                    border: Border(
-                                        top: BorderSide(color: Colors.white)))))
-                        .toList(),
+                    ...settledRecentBuyDataNew!.data!
+                        .map(
+                          (tableData) => TableRow(
+                        children: [
+                          Container(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 5, horizontal: 5),
+                              child: Text(
+                                tableData.tradeNumber.toString(),
+                                textAlign: TextAlign.center,
+                              )),
+                          Container(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 5, horizontal: 5),
+                              child: Text(
+                                amountToInrFormat(
+                                    context,
+                                    double.parse(
+                                        tableData.price!.toString())) ??
+                                    "N/A",
+                                textAlign: TextAlign.center,
+                              )),
+                          Container(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 5, horizontal: 5),
+                              child: Text(
+                                tableData.units.toString(),
+                                textAlign: TextAlign.center,
+                              )),
+                          Container(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 5, horizontal: 5),
+                              child: double.parse(tableData.price!.toString()) > 0
+                                  ? Text(
+                                "${tableData.timestamp!.toString()}",
+                                textAlign: TextAlign.center,
+                              )
+                                  : Text(
+                                amountToInrFormat(
+                                    context,
+                                    double.parse(
+                                        tableData.price!.toString())) ??
+                                    "N/A",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    color: Colors.orange),
+                              )),
+                        ],
+                        decoration: BoxDecoration(
+                          border: Border(
+                            top: BorderSide(
+                              color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                        .toList()
                   ],
                 ),
               ),
             ),
-          ),
+          )
+              : Container(),
           SizedBox(
-            height: 10,
+            height: 20,
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+              Text('Net Cash Gain'),
               Text(
-                'Settled profit',
-                // style: TextStyle(color: Colors.white),
-              ),
-              Text(
-                '+ ${amountToInrFormat(context, double.parse(settledTradeRecent!.totalProfit!))}',
-                style: TextStyle(color: Colors.green),
+                '${double.parse(settledRecentBuyDataNew!.total!.netCashGain!.toString()) > 0 ? "+" : ""} ${amountToInrFormat(context, double.parse(settledRecentBuyDataNew!.total!.netCashGain!.toString()))}',
+                style: TextStyle(
+                  color: double.parse(settledRecentBuyDataNew!.total!.netCashGain!.toString()) > 0
+                      ? Colors.green
+                      : (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                ),
               ),
             ],
           ),
+          SizedBox(
+            height: 7,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('Net stock bought / sold'),
+              Text(
+                  "${amountToInrFormat(context, double.parse(settledRecentBuyDataNew!.total!.netStockBought!.toString()))} / ${amountToInrFormat(context, double.parse(settledRecentBuyDataNew!.total!.netStockSold!.toString()))!.replaceAll("-", "")}"),
+            ],
+          ),
+          SizedBox(
+            height: 7,
+          ),
+
         ],
       ),
       margin: EdgeInsets.only(
@@ -333,12 +377,21 @@ class _AnalysisSettledRecentTradeState
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       // drawer: const NavigationDrawerWidget(),
       body: SafeArea(
         child: Stack(
           children: [
+            Center(
+              child: Container(
+                color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                height: MediaQuery.of(context).size.height,
+                width: screenWidth,
+              ),
+            ),
+
             SingleChildScrollView(
               child: Center(
                 child: Container(
@@ -351,7 +404,7 @@ class _AnalysisSettledRecentTradeState
                       ),
                       Container(
                         margin:
-                            EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+                        EdgeInsets.symmetric(horizontal: 18, vertical: 5),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
@@ -369,13 +422,41 @@ class _AnalysisSettledRecentTradeState
                       SizedBox(
                         height: 10,
                       ),
-                      _selectedAnalysisType!.itemId == 12 //5
-                          ? settledTradeRecent != null
-                              ? settledTradeRecentWidget()
-                              : Container(
-                                  margin: EdgeInsets.only(top: 10, left: 40),
-                                  child: Text(warningMessage!),
-                                )
+                      Container(
+                        margin: EdgeInsets.symmetric(horizontal: 18),
+                        child: Wrap(
+                          children: [
+                            // stockListDropdown(),
+                            SizedBox(
+                              width: 10,
+                              // height: 50,
+                            ),
+                            // analysisDropdown(),
+                            SizedBox(
+                              width: 10,
+                              // height: 50,
+                            ),
+                          ],
+                        ),
+                      ),
+                      _selectedAnalysisType!.itemId == 12 //2
+                          ? settledRecentBuyDataNew != null
+                          ? unsettledClosestBuyTableWidget()
+                          : (loadingTableData)
+                          ?Container(
+                        height: MediaQuery.of(context).size.height * 0.5,
+                        child: Center(
+                            child: SizedBox(
+                              height: 30,
+                              width: 30,
+                              child: CircularProgressIndicator(
+                              ),
+                            )
+                        ),
+                      ):Container(
+                        margin: EdgeInsets.only(top: 10, left: 40),
+                        child: Text(warningMessage!),
+                      )
                           : Container(),
                     ],
                   ),
@@ -384,8 +465,8 @@ class _AnalysisSettledRecentTradeState
             ),
             CustomHomeAppBarWithProvider(
               backButton: true,
-              isForPop: true,
               widthOfWidget: screenWidth,
+              isForPop: true,
             ),
           ],
         ),

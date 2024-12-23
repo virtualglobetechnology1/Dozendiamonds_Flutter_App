@@ -11,12 +11,14 @@ import '../../global/models/http_api_exception.dart';
 import '../constants/dummy_analysis_settled_closest_trade_data.dart';
 import '../models/settled_closest_trade_csv_request.dart';
 import '../models/settled_closest_trade_csv_response.dart';
+import '../models/settled_closest_trade_response.dart';
 import '../models/settled_closest_trade_table_request.dart';
 import '../models/settled_closest_trade_table_response.dart';
 
 class AnalysisSettledClosestTradeRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -65,6 +67,52 @@ class AnalysisSettledClosestTradeRestApiService {
     }
   }
 
+  Future<SettledClosestTradeResponse>
+  analyticsUnsettledClosestBuyTableNew(
+      SettledClosestTradeTableRequest stockData,
+      bool recentSorting) async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await _getUserID;
+
+      var url = Uri.parse(
+          "$baseUrl_v2$userId/analytics/settled-closed-buys");
+
+      var payload = jsonEncode(stockData.toJson());
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+        return SettledClosestTradeResponse
+            .fromJson(apiResponse);
+      } else {
+        if (kDebugMode || kIsWeb) {
+          // return AnalysisUnsettleClosestBuyResponse()
+          //     .analyticsUnsettledClosestBuyTableDummy();
+          throw HttpApiException(errorCode: 404);
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
+      }
+    } catch (e) {
+      if (kDebugMode || kIsWeb) {
+        // return DummyAnalysisUnsettledClosestBuyData()
+        //     .analyticsUnsettledClosestBuyTableDummy();
+        throw e;
+      } else {
+        throw e;
+      }
+    }
+  }
+
   Future<SettledClosestTradeCsvResponse> settledClosestTradeCsvRequest(
       SettledClosestTradeCsvRequest stockName) async {
     try {
@@ -73,7 +121,7 @@ class AnalysisSettledClosestTradeRestApiService {
       final userId = await _getUserID;
       var payload = json.encode(stockName.toJson());
       var url = Uri.parse(
-          "$baseUrl$userId/stock/analytic-table/settled-trade/downloadCSV?sort=closest");
+          "$baseUrl_v2$userId/analytics/settled-closed-buys/downloadCsv");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,

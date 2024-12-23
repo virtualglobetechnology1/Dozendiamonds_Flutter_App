@@ -9,6 +9,7 @@ import '../../authentication/services/authentication_rest_api_service.dart';
 import '../../global/functions/http_api_helpers.dart';
 import '../../global/models/http_api_exception.dart';
 import '../constants/dummy_analysis_unsettled_recent_buy_data.dart';
+import '../models/analytics_unsettled_recent_buy_response.dart';
 import '../models/analytics_unsettled_recent_buy_table_request.dart';
 import '../models/analytics_unsettled_recent_buy_table_response.dart';
 import '../models/unsettled_recent_buy_csv_request.dart';
@@ -17,6 +18,7 @@ import '../models/unsettled_recent_buy_csv_response.dart';
 class AnalysisUnsettledRecentBuyRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
+  static const baseUrl_v2 = ApiConstant.baseUrl_v2;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -67,6 +69,52 @@ class AnalysisUnsettledRecentBuyRestApiService {
     }
   }
 
+  Future<AnalyticsUnsettledRecentBuyResponse>
+  analyticsUnsettledRecentBuyTableNew(
+      AnalyticsUnsettledRecentBuyTableRequest stockData,
+      bool recentSorting) async {
+    try {
+      var accessToken = await _generateToken;
+
+      final userId = await _getUserID;
+
+      var url = Uri.parse(
+          "$baseUrl_v2$userId/analytics/unsettled-recent-buys");
+
+      var payload = jsonEncode(stockData.toJson());
+      var response = await http.post(
+        url,
+        body: payload,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+      );
+
+      if (httpStatusChecker(response)) {
+        dynamic apiResponse = jsonDecode(response.body);
+        return AnalyticsUnsettledRecentBuyResponse
+            .fromJson(apiResponse);
+      } else {
+        if (kDebugMode || kIsWeb) {
+          // return AnalysisUnsettleClosestBuyResponse()
+          //     .analyticsUnsettledClosestBuyTableDummy();
+          throw HttpApiException(errorCode: 404);
+        } else {
+          throw HttpApiException(errorCode: 404);
+        }
+      }
+    } catch (e) {
+      if (kDebugMode || kIsWeb) {
+        // return DummyAnalysisUnsettledClosestBuyData()
+        //     .analyticsUnsettledClosestBuyTableDummy();
+        throw e;
+      } else {
+        throw e;
+      }
+    }
+  }
+
   Future<UnsettledRecentBuyCsvResponse> unsettledRecentBuysCsvRequest(
       UnsettledRecentBuyCsvRequest stockName) async {
     try {
@@ -75,7 +123,7 @@ class AnalysisUnsettledRecentBuyRestApiService {
       final userId = await _getUserID;
       var payload = json.encode(stockName.toJson());
       var url = Uri.parse(
-          "$baseUrl$userId/stock/analytic-table/unsettled-buy/downloadCSV");
+          "$baseUrl_v2$userId/analytics/unsettled-recent-buys/downloadCsv");
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
