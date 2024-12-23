@@ -1,3 +1,5 @@
+import 'funds_and_margins_data.dart';
+
 class GetCustomerFundsAndMarginsResponse {
   Data? data;
 
@@ -20,7 +22,7 @@ class Data {
   bool? status;
   String? message;
   String? errorcode;
-  Data? data;
+  FundsAndMarginsData? data;
 
   Data({this.status, this.message, this.errorcode, this.data});
 
@@ -28,7 +30,7 @@ class Data {
     status = json['status'];
     message = json['message'];
     errorcode = json['errorcode'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? new FundsAndMarginsData.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {

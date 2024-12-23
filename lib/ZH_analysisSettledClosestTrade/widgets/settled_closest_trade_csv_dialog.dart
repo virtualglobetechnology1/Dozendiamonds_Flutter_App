@@ -1,4 +1,8 @@
 
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+
+import '../../ZH_analysisPriceVsNumberOfStocks/stateManagement/analyticsDateProvider.dart';
 import '../../ZH_analysisSettledClosestTrade/models/settled_closest_trade_csv_request.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -16,9 +20,13 @@ class SettledClosestTradeCsvDialog extends StatefulWidget {
 
 class _SettledClosestTradeCsvDialogState
     extends State<SettledClosestTradeCsvDialog> {
+
+  DateTimeProvider? _dateTimeState;
+
   @override
   void initState() {
     // TODO: implement initState
+    _dateTimeState = Provider.of<DateTimeProvider>(context, listen: false);
     super.initState();
   }
 
@@ -57,6 +65,10 @@ class _SettledClosestTradeCsvDialogState
                   AnalysisSettledClosestTradeRestApiService()
                       .settledClosestTradeCsvRequest(
                           SettledClosestTradeCsvRequest(
+                              startDate: DateFormat('yyyy-MM-dd')
+                                  .format(_dateTimeState!.startFullDate),
+                              endDate:
+                              DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),
                               stockName: widget.stockName))
                       .then((value) {
                     Fluttertoast.showToast(msg: value.msg!);

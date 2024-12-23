@@ -2,12 +2,16 @@ import 'package:dozen_diamond/global/models/api_request_response.dart';
 
 class SettledRecentTradeCsvRequest implements ApiRequestResponse {
   String? stockName;
+  String? startDate;
+  String? endDate;
 
-  SettledRecentTradeCsvRequest({this.stockName});
+  SettledRecentTradeCsvRequest({this.stockName, this.startDate, this.endDate});
 
   @override
   SettledRecentTradeCsvRequest fromJson(Map<String, dynamic> json) {
     stockName = json['stock_name'];
+    startDate = json['startDate'];
+    endDate = json['endDate'];
     return this;
   }
 
@@ -15,6 +19,8 @@ class SettledRecentTradeCsvRequest implements ApiRequestResponse {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['stock_name'] = this.stockName;
+    data['startDate'] = this.startDate;
+    data['endDate'] = this.endDate;
     return data;
   }
 }

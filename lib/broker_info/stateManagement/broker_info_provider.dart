@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../global/models/http_api_exception.dart';
+import '../models/funds_and_margins_data.dart';
 import '../models/get_all_holdings_response.dart';
 import '../models/get_customer_profile_response.dart';
 import '../models/get_holdings_response.dart';
+import '../models/holding_data.dart';
 import '../services/broker_info_rest_api_service.dart';
 
 class BrokerInfoProvider extends ChangeNotifier {
@@ -22,6 +24,33 @@ class BrokerInfoProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  ProfileData _brokerProfileData = ProfileData();
+
+  ProfileData get brokerProfileData => _brokerProfileData;
+
+  set brokerProfileData(ProfileData value) {
+    _brokerProfileData = value;
+    notifyListeners();
+  }
+
+  FundsAndMarginsData _fundsAndMarginsData = FundsAndMarginsData();
+
+  FundsAndMarginsData get fundsAndMarginsData => _fundsAndMarginsData;
+
+  set fundsAndMarginsData(FundsAndMarginsData value) {
+    _fundsAndMarginsData = value;
+    notifyListeners();
+  }
+
+  List<HoldingData> _holdingData = <HoldingData>[];
+
+  List<HoldingData> get holdingData => _holdingData;
+
+  set holdingData(List<HoldingData> value) {
+    _holdingData = value;
+    notifyListeners();
+  }
+
   Future<bool> getHoldings() async {
     try {
 
@@ -33,7 +62,7 @@ class BrokerInfoProvider extends ChangeNotifier {
       await BrokerInfoRestApiService().getHoldings();
 
       if(res!.data!.message!.toLowerCase() == "success") {
-
+        holdingData = res.data!.data!;
         // Fluttertoast.showToast(msg: "");
         return true;
       } else {
@@ -61,6 +90,7 @@ class BrokerInfoProvider extends ChangeNotifier {
 
       if(res!.data!.message!.toLowerCase() == "success") {
 
+        holdingData = res.data!.data!.holdings!;
         // Fluttertoast.showToast(msg: "");
         return true;
       } else {
@@ -88,7 +118,9 @@ class BrokerInfoProvider extends ChangeNotifier {
 
       if(res!.data!.message!.toLowerCase() == "success") {
 
+        fundsAndMarginsData = res.data!.data!;
         // Fluttertoast.showToast(msg: "");
+
         return true;
       } else {
         return false;
@@ -114,7 +146,7 @@ class BrokerInfoProvider extends ChangeNotifier {
       await BrokerInfoRestApiService().getCustomerProfile();
 
       if(res!.data!.message!.toLowerCase() == "success") {
-
+        brokerProfileData = res.data!.data!;
         // Fluttertoast.showToast(msg: "");
         return true;
       } else {

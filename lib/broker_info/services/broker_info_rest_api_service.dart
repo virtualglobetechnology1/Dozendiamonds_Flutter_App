@@ -47,6 +47,10 @@ class BrokerInfoRestApiService {
         },
       );
 
+      print("after getting angelOneCustomerPortfolioGetHoldings");
+      print(url);
+      print(response.body);
+
       if (httpStatusChecker(response)) {
         return GetHoldingsResponse.fromJson(jsonDecode(response.body));
       } else {
@@ -72,6 +76,10 @@ class BrokerInfoRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         },
       );
+
+      print("after getting angelOneCustomerPortfolioGetAllHoldings");
+      print(url);
+      print(response.body);
 
       if (httpStatusChecker(response)) {
         return GetAllHoldingsResponse.fromJson(jsonDecode(response.body));
@@ -99,6 +107,10 @@ class BrokerInfoRestApiService {
         },
       );
 
+      print("after getting angelOneCustomerFundsAndMargins");
+      print(url);
+      print(response.body);
+
       if (httpStatusChecker(response)) {
         return GetCustomerFundsAndMarginsResponse.fromJson(jsonDecode(response.body));
       } else {
@@ -124,6 +136,10 @@ class BrokerInfoRestApiService {
           ApiConstant.authorizationHeaderKeyName: accessToken,
         },
       );
+
+      print("after getting angelOneCustomerProfile");
+      print(url);
+      print(response.body);
 
       if (httpStatusChecker(response)) {
         return GetCustomerProfileResponse.fromJson(jsonDecode(response.body));

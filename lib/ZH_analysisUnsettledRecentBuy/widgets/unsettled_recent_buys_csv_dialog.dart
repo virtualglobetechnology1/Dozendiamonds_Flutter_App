@@ -1,7 +1,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
+import '../../ZH_analysisPriceVsNumberOfStocks/stateManagement/analyticsDateProvider.dart';
 import '../models/unsettled_recent_buy_csv_request.dart';
 import '../services/analysis_unsettled_recent_buy_rest_api_service.dart';
 
@@ -16,9 +19,14 @@ class UnsettledRecentBuysCsvDialog extends StatefulWidget {
 
 class _UnsettledRecenttBuysCsvDialogState
     extends State<UnsettledRecentBuysCsvDialog> {
+
+  DateTimeProvider? _dateTimeState;
+
   @override
   void initState() {
     // TODO: implement initState
+
+    _dateTimeState = Provider.of<DateTimeProvider>(context, listen: false);
     super.initState();
   }
 
@@ -57,6 +65,10 @@ class _UnsettledRecenttBuysCsvDialogState
                   AnalysisUnsettledRecentBuyRestApiService()
                       .unsettledRecentBuysCsvRequest(
                           UnsettledRecentBuyCsvRequest(
+                              startDate: DateFormat('yyyy-MM-dd')
+                                  .format(_dateTimeState!.startFullDate),
+                              endDate:
+                              DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),
                               stockName: widget.stockName))
                       .then((value) {
                     Fluttertoast.showToast(msg: value.msg!);
