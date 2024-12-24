@@ -29,6 +29,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../ZH_analysisProfitVsPrice/screens/analysis_price_vs_number_of_stocks_screen.dart';
 import '../../ZH_analysisProfitVsPrice/screens/analysis_stock_value_vs_price_screen.dart';
 import '../../ZH_analysisProfitVsPrice/screens/analysis_value_vs_number_of_stocks_screen.dart';
+import '../../analysis_alpha_gain_vs_open_price/screens/analysis_alpha_gain_vs_open_price_screen.dart';
+import '../../analysis_alpha_vs_open_price/screens/analysis_alpha_vs_open_price_screen.dart';
 import '../../trade_table/screens/analysis_trade_table_screen.dart';
 import '../services/analytics_rest_api_service.dart';
 import 'analysis_average_cost_vs_number_of_stocks.dart';
@@ -69,8 +71,10 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
     AnalysisType(itemId: 11, itemString: 'Unsettled (Table) Recent buys'),
     AnalysisType(itemId: 12, itemString: 'Settled (Table) Recent buys'),
     AnalysisType(itemId: 13, itemString: 'All trade (Table)'),
-    AnalysisType(itemId: 14, itemString: 'Actual vs Computed Alpha (Chart)'),
-    AnalysisType(itemId: 15, itemString: 'Alpha gain (Chart)'),
+    // AnalysisType(itemId: 14, itemString: 'Actual vs Computed Alpha (Chart)'),
+    AnalysisType(itemId: 14, itemString: 'Alpha vs Open Order Price'),
+    AnalysisType(itemId: 15, itemString: 'Alpha gain vs Open Order Price'),
+    // AnalysisType(itemId: 15, itemString: 'Alpha gain (Chart)'),
   ];
 
   DateTimeProvider? _dateTimeState;
@@ -221,15 +225,24 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
               userSelectedStock: _selectedStock!,
             );
           case 14:
-            return AnalysisTradeAnalytics(
+            return AnalysisAlphaVsOpenPriceScreen(
               userSelectedAnalysis: analysisType,
               userSelectedStock: _selectedStock!,
             );
+          // case 14:
+          //   return AnalysisTradeAnalytics(
+          //     userSelectedAnalysis: analysisType,
+          //     userSelectedStock: _selectedStock!,
+          //   );
           case 15:
-            return AnalysisAlpha(
+            return AnalysisAlphaGainVsOpenPriceScreen(
               userSelectedAnalysis: analysisType,
               userSelectedStock: _selectedStock!,
             );
+            // return AnalysisAlphaVsOpenPriceScreen(
+            //   userSelectedAnalysis: analysisType,
+            //   userSelectedStock: _selectedStock!,
+            // );
           case 16:
             return AnalysisAlpha(
               userSelectedAnalysis: analysisType,
