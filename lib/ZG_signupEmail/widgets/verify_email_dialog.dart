@@ -38,12 +38,13 @@ class _VerifyEmailDialogState extends State<VerifyEmailDialog> {
           .verifyEmailOtp(VerifyEmailOtpRequest(
         otp: otpController.text,
       ));
-      print("came here");
       Navigator.of(context).pop();
       if (result?.status == true) {
         SharedPreferences.getInstance().then((pref) {
           Navigator.of(context).pop();
           if (result?.data?.regMpin!.isEmpty ?? true) {
+            pref.setString("reg_user", result?.data?.regUsername ?? "");
+            pref.setInt("reg_id", result!.data!.regId!);
             navigateAuthenticationProvider.previousIndex =
                 navigateAuthenticationProvider.selectedIndex;
             navigateAuthenticationProvider.regId = result!.data!.regId!;

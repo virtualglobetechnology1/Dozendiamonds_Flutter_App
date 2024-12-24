@@ -3,10 +3,10 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 
-const RESOURCES = {"assets/AssetManifest.bin": "044884dab090321d01f6372b47e6b832",
-"assets/AssetManifest.json": "df6f88d0272110f3ce699f7d921331dc",
+const RESOURCES = {"assets/AssetManifest.bin": "f7ada4a7dc0f7850ff1d127e02f6d345",
+"assets/AssetManifest.json": "bac1da43e40baa5ed9ff91097ffd5910",
 "assets/FontManifest.json": "1a9524c302eb42a00eb2bf428ce59a0a",
-"assets/fonts/MaterialIcons-Regular.otf": "51f2abb6926a805321ffa8a2c54f314c",
+"assets/fonts/MaterialIcons-Regular.otf": "d9fbc99b27dae9013e38c89954764bd5",
 "assets/lib/AB_Ladder/assets/AARTIIND.csv": "10cf7a68104b822757c40e47d4d8b259",
 "assets/lib/AB_Ladder/assets/AMZN.csv": "8668428b2543bf7fa2419e85d3207ac2",
 "assets/lib/AB_Ladder/assets/GOOG.csv": "38fcddfe240b532050d22ccac1832853",
@@ -78,6 +78,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "044884dab090321d01f6372b47e6b832
 "assets/lib/manage_brokers/assets/icici.png": "02435e9cec5d9f80dab52534d70ff663",
 "assets/lib/manage_brokers/assets/iifl.png": "feb31920f5c1152b2636bfc26c2b5072",
 "assets/lib/manage_brokers/assets/kotak_neo.png": "85c77ca8066c553ff30847db201981e1",
+"assets/lib/manage_brokers/assets/motilal_oswal.jpg": "0e8cb08ed62d9046d130effefd8194c1",
 "assets/lib/manage_brokers/assets/paach_paisa_logo.png": "fec2c38b15f576c728cacf73a298c50e",
 "assets/lib/manage_brokers/assets/smc_logo.png": "2d2288a2a2a370f1cd4a5d7605e51190",
 "assets/lib/manage_brokers/assets/upstox.jpeg": "cfb1389f74d9c3493bd5d9c826f1ddc1",
@@ -439,7 +440,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "044884dab090321d01f6372b47e6b832
 "assets/packages/flutter_tex/js/katex/fonts/KaTeX_Typewriter-Regular.woff": "0e0460587676d22eae09accd6dcfebc6",
 "assets/packages/flutter_tex/js/katex/fonts/KaTeX_Typewriter-Regular.woff2": "b8b8393d2e65fcebda5fa99fa3264f41",
 "assets/packages/flutter_tex/js/katex/index.html": "d72365d725f76c51dbcb8931ca70dd68",
-"/": "40bcbecee50d29f1fd7c30866397db49",
+"/": "a36b8cb7837918c39cec837bd1276948",
 "assets/packages/flutter_tex/js/katex/katex.min.css": "c9f7e21f3011f52c6b9a93b6aeb92edb",
 "assets/packages/flutter_tex/js/katex/katex.min.js": "b1a8a50d76f3bd8d824ac86825b6ae5b",
 "assets/packages/flutter_tex/js/katex/mhchem.min.js": "9b29ccab32b45fb570484fdf14724255",
@@ -593,8 +594,8 @@ const RESOURCES = {"assets/AssetManifest.bin": "044884dab090321d01f6372b47e6b832
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "40bcbecee50d29f1fd7c30866397db49",
-"main.dart.js": "34a8861a22842c946b7c6913f5d10b1e",
+"index.html": "a36b8cb7837918c39cec837bd1276948",
+"main.dart.js": "f8ed2f24c46e831802cddaf85b40a464",
 "manifest.json": "ed67d5cf9a79e1f569e0a9993a32e5e0",
 "version.json": "ab04401c3e67052d406aef1962b96476"};
 // The application shell files that are downloaded before a service worker can

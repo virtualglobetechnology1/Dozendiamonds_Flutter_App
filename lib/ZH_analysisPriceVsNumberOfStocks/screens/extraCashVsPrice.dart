@@ -77,7 +77,6 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
 
   Future<void> getExtraCashVsPriceGraphData(
       ExtraCashVsPriceDataResponse graphData) async {
-
     try {
       for (var i = 0; i < graphData.data!.length; i++) {
         hiddenGraphData.add(FlSpot(
@@ -195,11 +194,17 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         gridData: FlGridData(
           getDrawingHorizontalLine: (value) {
             return FlLine(
-                color: (themeProvider.defaultTheme)?Colors.black:Colors.white, dashArray: [10, 5], strokeWidth: 0.6);
+                color:
+                    (themeProvider.defaultTheme) ? Colors.black : Colors.white,
+                dashArray: [10, 5],
+                strokeWidth: 0.6);
           },
           getDrawingVerticalLine: (value) {
             return FlLine(
-                color: (themeProvider.defaultTheme)?Colors.black:Colors.white, dashArray: [10, 5], strokeWidth: 0.6);
+                color:
+                    (themeProvider.defaultTheme) ? Colors.black : Colors.white,
+                dashArray: [10, 5],
+                strokeWidth: 0.6);
           },
         ),
         maxY: null,
@@ -287,16 +292,20 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
         borderData: FlBorderData(
           show: true,
           border: Border(
-            left: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
-            bottom: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
+            left: BorderSide(
+                color:
+                    (themeProvider.defaultTheme) ? Colors.black : Colors.white),
+            bottom: BorderSide(
+                color:
+                    (themeProvider.defaultTheme) ? Colors.black : Colors.white),
           ),
         ),
         // backgroundColor: Colors.white,
       ),
-      duration: Duration(milliseconds: 150),
-      curve: Curves.linear,
-      // swapAnimationDuration: Duration(milliseconds: 150), // Optional
-      // swapAnimationCurve: Curves.linear, // Optional
+      // duration: Duration(milliseconds: 150),
+      // curve: Curves.linear,
+      swapAnimationDuration: Duration(milliseconds: 150), // Optional
+      swapAnimationCurve: Curves.linear, // Optional
     );
   }
 
@@ -312,7 +321,9 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
           children: [
             Center(
               child: Container(
-                color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                color: (themeProvider.defaultTheme)
+                    ? Color(0XFFF5F5F5)
+                    : Colors.transparent,
                 height: MediaQuery.of(context).size.height,
                 width: screenWidth,
               ),
@@ -354,20 +365,22 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
                       (_selectedAnalysisType?.itemId ?? 0) < 6
                           ? !_graphDataAvailable
                               ? (loadingGraphData)
-                          ?Container(
-                        height: MediaQuery.of(context).size.height * 0.5,
-                        child: Center(
-                            child: SizedBox(
-                              height: 30,
-                              width: 30,
-                              child: CircularProgressIndicator(
-                              ),
-                            )
-                        ),
-                      ):Container(
-                                  margin: EdgeInsets.only(top: 10, left: 40),
-                                  child: Text(warningMessage!),
-                                )
+                                  ? Container(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.5,
+                                      child: Center(
+                                          child: SizedBox(
+                                        height: 30,
+                                        width: 30,
+                                        child: CircularProgressIndicator(),
+                                      )),
+                                    )
+                                  : Container(
+                                      margin:
+                                          EdgeInsets.only(top: 10, left: 40),
+                                      child: Text(warningMessage!),
+                                    )
                               : Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   mainAxisSize: MainAxisSize.min,

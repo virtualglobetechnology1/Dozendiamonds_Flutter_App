@@ -636,14 +636,23 @@ class _MainPageState extends State<MainPage>
                                             "Active any ladder to start trading");
                                   },
                                   style: ButtonStyle(
-                                      backgroundColor: (themeProvider.defaultTheme) ? MaterialStatePropertyAll(
-                                          Colors.black): MaterialStatePropertyAll(Colors.grey)),
+                                      backgroundColor:
+                                          (themeProvider.defaultTheme)
+                                              ? MaterialStatePropertyAll(
+                                                  Colors.black)
+                                              : MaterialStatePropertyAll(
+                                                  Colors.grey)),
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                       Text("Start Trading",
-                                          textAlign: TextAlign.center, style: TextStyle(color: (themeProvider.defaultTheme) ? Colors.white : null )),
+                                      Text("Start Trading",
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                              color:
+                                                  (themeProvider.defaultTheme)
+                                                      ? Colors.white
+                                                      : null)),
                                     ],
                                   ),
                                 ),
@@ -704,7 +713,6 @@ class _MainPageState extends State<MainPage>
 
   Widget expandCollapseLadderButton(defaultTheme) {
     return TextButton.icon(
-
       icon: Icon(
         Icons.expand,
         color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
@@ -735,10 +743,13 @@ class _MainPageState extends State<MainPage>
           size: 21,
         ),
         onPressed: () {
-          _ladderProvider!.toggleAllVisible(!_ladderProvider!.toggleAllVisibleValue);
+          _ladderProvider!
+              .toggleAllVisible(!_ladderProvider!.toggleAllVisibleValue);
         },
         label: Text(
-          ladderProvider.toggleAllVisibleValue ? "Collapse Ladder" : "Expand Ladder",
+          ladderProvider.toggleAllVisibleValue
+              ? "Collapse Ladder"
+              : "Expand Ladder",
           textAlign: TextAlign.center,
           style: TextStyle(
             color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
@@ -905,91 +916,94 @@ class _MainPageState extends State<MainPage>
             children: [
               if (_tradeMainProvider?.simulationVisibility == true)
                 Container(
-                  height: 30,
-                  width: 30,
-                  // decoration: BoxDecoration(
-                  //     color: Colors.white,
-                  //     borderRadius: BorderRadius.circular(1000)),
-                  child: threeDButton(
-                    height: 20,
-                    onTap: () async {
-                      if (_tradeMainProvider!
-                          .selectedTickerForSimulation.ticker !=
-                          "Select ticker" &&
-                          _tradeMainProvider?.simulationVisibility == true) {
-                        double multiplierValue =
-                            double.tryParse(_multiplierController.text) ?? 1;
-                        await simulation(
-                        multiplierValue,
-                        _tradeMainProvider!
-                            .selectedTickerForSimulation.tickerId,
-                        context);
-                        refreshDataAtSimulation();
-                        tradeMainState.getActiveLadderTickers(context,
-                            fromSimulationButtonUPAndDown: true);
-                        Fluttertoast.showToast(
-                            msg: "Price increased",
-                            backgroundColor: Colors.green);
-                      } else {
-                        Fluttertoast.showToast(
-                            msg:
-                            "Please select ticker from dropdown for simulation");
-                      }
-                    },
-                    backgroundColor: _tradeMainProvider?.colorOfIncrementButton,
-                    child: Container(
-                      height: 30,
-                      width: 30,
-                      child: Center(
-                        child: FaIcon(
-                          // FontAwesomeIcons.circleArrowUp,
-                          FontAwesomeIcons.arrowUp,
-                          color: Colors.white, //_tradeMainProvider?.colorOfIncrementButton,
-                          size: 15,
-                        ),
-                      ),
-                    )
-                  )
-                  // child: InkWell(
-                  //     highlightColor: Colors.transparent,
-                  //     splashFactory: NoSplash.splashFactory,
-                  //     onTapDown: (details) => {
-                  //           _tradeMainProvider?.colorOfIncrementButton =
-                  //               Colors.purple
-                  //         },
-                  //     onTapUp: (details) => {
-                  //           _tradeMainProvider?.colorOfIncrementButton =
-                  //               Colors.green
-                  //         },
-                  //     onTap: () async {
-                  //       if (_tradeMainProvider!
-                  //                   .selectedTickerForSimulation.ticker !=
-                  //               "Select ticker" &&
-                  //           _tradeMainProvider?.simulationVisibility == true) {
-                  //         double multiplierValue =
-                  //             double.tryParse(_multiplierController.text) ?? 1;
-                  //         await simulation(
-                  //             multiplierValue,
-                  //             _tradeMainProvider!
-                  //                 .selectedTickerForSimulation.tickerId,
-                  //             context);
-                  //         refreshDataAtSimulation();
-                  //         tradeMainState.getActiveLadderTickers(context,
-                  //             fromSimulationButtonUPAndDown: true);
-                  //         Fluttertoast.showToast(
-                  //             msg: "Price increased",
-                  //             backgroundColor: Colors.green);
-                  //       } else {
-                  //         Fluttertoast.showToast(
-                  //             msg:
-                  //                 "Please select ticker from dropdown for simulation");
-                  //       }
-                  //     },
-                  //     child: FaIcon(
-                  //       FontAwesomeIcons.circleArrowUp,
-                  //       color: _tradeMainProvider?.colorOfIncrementButton,
-                  //     )),
-                ),
+                    height: 30,
+                    width: 30,
+                    // decoration: BoxDecoration(
+                    //     color: Colors.white,
+                    //     borderRadius: BorderRadius.circular(1000)),
+                    child: threeDButton(
+                        height: 20,
+                        onTap: () async {
+                          if (_tradeMainProvider!
+                                      .selectedTickerForSimulation.ticker !=
+                                  "Select ticker" &&
+                              _tradeMainProvider?.simulationVisibility ==
+                                  true) {
+                            double multiplierValue =
+                                double.tryParse(_multiplierController.text) ??
+                                    1;
+                            await simulation(
+                                multiplierValue,
+                                _tradeMainProvider!
+                                    .selectedTickerForSimulation.tickerId,
+                                context);
+                            refreshDataAtSimulation();
+                            tradeMainState.getActiveLadderTickers(context,
+                                fromSimulationButtonUPAndDown: true);
+                            Fluttertoast.showToast(
+                                msg: "Price increased",
+                                backgroundColor: Colors.green);
+                          } else {
+                            Fluttertoast.showToast(
+                                msg:
+                                    "Please select ticker from dropdown for simulation");
+                          }
+                        },
+                        backgroundColor:
+                            _tradeMainProvider?.colorOfIncrementButton,
+                        child: Container(
+                          height: 30,
+                          width: 30,
+                          child: Center(
+                            child: FaIcon(
+                              // FontAwesomeIcons.circleArrowUp,
+                              FontAwesomeIcons.arrowUp,
+                              color: Colors
+                                  .white, //_tradeMainProvider?.colorOfIncrementButton,
+                              size: 15,
+                            ),
+                          ),
+                        ))
+                    // child: InkWell(
+                    //     highlightColor: Colors.transparent,
+                    //     splashFactory: NoSplash.splashFactory,
+                    //     onTapDown: (details) => {
+                    //           _tradeMainProvider?.colorOfIncrementButton =
+                    //               Colors.purple
+                    //         },
+                    //     onTapUp: (details) => {
+                    //           _tradeMainProvider?.colorOfIncrementButton =
+                    //               Colors.green
+                    //         },
+                    //     onTap: () async {
+                    //       if (_tradeMainProvider!
+                    //                   .selectedTickerForSimulation.ticker !=
+                    //               "Select ticker" &&
+                    //           _tradeMainProvider?.simulationVisibility == true) {
+                    //         double multiplierValue =
+                    //             double.tryParse(_multiplierController.text) ?? 1;
+                    //         await simulation(
+                    //             multiplierValue,
+                    //             _tradeMainProvider!
+                    //                 .selectedTickerForSimulation.tickerId,
+                    //             context);
+                    //         refreshDataAtSimulation();
+                    //         tradeMainState.getActiveLadderTickers(context,
+                    //             fromSimulationButtonUPAndDown: true);
+                    //         Fluttertoast.showToast(
+                    //             msg: "Price increased",
+                    //             backgroundColor: Colors.green);
+                    //       } else {
+                    //         Fluttertoast.showToast(
+                    //             msg:
+                    //                 "Please select ticker from dropdown for simulation");
+                    //       }
+                    //     },
+                    //     child: FaIcon(
+                    //       FontAwesomeIcons.circleArrowUp,
+                    //       color: _tradeMainProvider?.colorOfIncrementButton,
+                    //     )),
+                    ),
               SizedBox(
                 width: 10,
               ),
@@ -997,18 +1011,19 @@ class _MainPageState extends State<MainPage>
                 Container(
                     height: 30,
                     width: 30,
-                  // decoration: BoxDecoration(
-                  //     color: Colors.white,
-                  //     borderRadius: BorderRadius.circular(100)),
+                    // decoration: BoxDecoration(
+                    //     color: Colors.white,
+                    //     borderRadius: BorderRadius.circular(100)),
 
                     child: threeDButton(
                         height: 20,
                         onTap: () async {
                           if (_tradeMainProvider!
-                              .selectedTickerForSimulation.ticker !=
+                                  .selectedTickerForSimulation.ticker !=
                               "Select ticker") {
                             double multiplierValue =
-                                double.tryParse(_multiplierController.text) ?? 1;
+                                double.tryParse(_multiplierController.text) ??
+                                    1;
                             await simulation(
                                 -multiplierValue,
                                 _tradeMainProvider!
@@ -1018,65 +1033,67 @@ class _MainPageState extends State<MainPage>
                             tradeMainState.getActiveLadderTickers(context,
                                 fromSimulationButtonUPAndDown: true);
                             Fluttertoast.showToast(
-                                msg: "Price dropped", backgroundColor: Colors.red);
+                                msg: "Price dropped",
+                                backgroundColor: Colors.red);
                           } else {
                             Fluttertoast.showToast(
                                 msg:
-                                "Please select ticker from dropdown for simulation");
+                                    "Please select ticker from dropdown for simulation");
                           }
                         },
-                        backgroundColor: _tradeMainProvider?.colorOfDecrementButton,
+                        backgroundColor:
+                            _tradeMainProvider?.colorOfDecrementButton,
                         child: Container(
                           height: 30,
                           width: 30,
                           child: Center(
                             child: FaIcon(
                               // FontAwesomeIcons.circleArrowUp,
-                                FontAwesomeIcons.arrowDown,
-                              color: Colors.white, //_tradeMainProvider?.colorOfIncrementButton,
+                              FontAwesomeIcons.arrowDown,
+                              color: Colors
+                                  .white, //_tradeMainProvider?.colorOfIncrementButton,
                               size: 15,
                             ),
                           ),
-                        )
-                    )
-                  // child: InkWell(
-                  //   highlightColor: Colors.transparent,
-                  //   splashFactory: NoSplash.splashFactory,
-                  //   onTapDown: (details) => {
-                  //     _tradeMainProvider?.colorOfDecrementButton = Colors.yellow
-                  //     // Color.fromARGB(255, 255, 0, 85)
-                  //   },
-                  //   onTapUp: (details) => {
-                  //     _tradeMainProvider?.colorOfDecrementButton = Colors.red
-                  //   },
-                  //   onTap: () async {
-                  //     if (_tradeMainProvider!
-                  //             .selectedTickerForSimulation.ticker !=
-                  //         "Select ticker") {
-                  //       double multiplierValue =
-                  //           double.tryParse(_multiplierController.text) ?? 1;
-                  //       await simulation(
-                  //           -multiplierValue,
-                  //           _tradeMainProvider!
-                  //               .selectedTickerForSimulation.tickerId,
-                  //           context);
-                  //       refreshDataAtSimulation();
-                  //       tradeMainState.getActiveLadderTickers(context,
-                  //           fromSimulationButtonUPAndDown: true);
-                  //       Fluttertoast.showToast(
-                  //           msg: "Price dropped", backgroundColor: Colors.red);
-                  //     } else {
-                  //       Fluttertoast.showToast(
-                  //           msg:
-                  //               "Please select ticker from dropdown for simulation");
-                  //     }
-                  //   },
-                  //   child: FaIcon(
-                  //     FontAwesomeIcons.circleArrowDown,
-                  //     color: _tradeMainProvider?.colorOfDecrementButton,
-                  //   ),
-                  // ),
-                ),
+                        ))
+                    // child: InkWell(
+                    //   highlightColor: Colors.transparent,
+                    //   splashFactory: NoSplash.splashFactory,
+                    //   onTapDown: (details) => {
+                    //     _tradeMainProvider?.colorOfDecrementButton = Colors.yellow
+                    //     // Color.fromARGB(255, 255, 0, 85)
+                    //   },
+                    //   onTapUp: (details) => {
+                    //     _tradeMainProvider?.colorOfDecrementButton = Colors.red
+                    //   },
+                    //   onTap: () async {
+                    //     if (_tradeMainProvider!
+                    //             .selectedTickerForSimulation.ticker !=
+                    //         "Select ticker") {
+                    //       double multiplierValue =
+                    //           double.tryParse(_multiplierController.text) ?? 1;
+                    //       await simulation(
+                    //           -multiplierValue,
+                    //           _tradeMainProvider!
+                    //               .selectedTickerForSimulation.tickerId,
+                    //           context);
+                    //       refreshDataAtSimulation();
+                    //       tradeMainState.getActiveLadderTickers(context,
+                    //           fromSimulationButtonUPAndDown: true);
+                    //       Fluttertoast.showToast(
+                    //           msg: "Price dropped", backgroundColor: Colors.red);
+                    //     } else {
+                    //       Fluttertoast.showToast(
+                    //           msg:
+                    //               "Please select ticker from dropdown for simulation");
+                    //     }
+                    //   },
+                    //   child: FaIcon(
+                    //     FontAwesomeIcons.circleArrowDown,
+                    //     color: _tradeMainProvider?.colorOfDecrementButton,
+                    //   ),
+                    // ),
+                    ),
               SizedBox(
                 width: 60,
               ),
@@ -1278,7 +1295,11 @@ class _MainPageState extends State<MainPage>
                       .catchError((err) {});
                 },
                 child: Text("Activate All the Ladders",
-                    style: TextStyle(fontSize: 12, color: (themeProvider.defaultTheme) ? Colors.white : null)));
+                    style: TextStyle(
+                        fontSize: 12,
+                        color: (themeProvider.defaultTheme)
+                            ? Colors.white
+                            : null)));
   }
 
   Widget tradeTabBarChildrenWidget(
@@ -1366,8 +1387,8 @@ class _MainPageState extends State<MainPage>
                                         builder: (context, value, child) {
                                       return Row(
                                         children: [
-                                          expandCollapseLadderValueButton(value.defaultTheme),
-
+                                          expandCollapseLadderValueButton(
+                                              value.defaultTheme),
                                           expandCollapseLadderButton(
                                               value.defaultTheme),
                                         ],
@@ -1385,8 +1406,7 @@ class _MainPageState extends State<MainPage>
                                 children: [
                                   if (_tradeMainProvider!.singleLadderExist &&
                                       !_tradeMainProvider!.simulationVisibility)
-                                    _tradeMainProvider
-                                                ?.singleActiveLadderStatus ??
+                                    _tradeMainProvider?.singleActiveLadderStatus ??
                                             false
                                         ? ElevatedButton(
                                             style: ButtonStyle(
@@ -1397,9 +1417,11 @@ class _MainPageState extends State<MainPage>
                                               activateAllLadderDialog(
                                                   context, true);
                                             },
-                                            child: Text(
-                                              "Deactivate All the Ladders",style: TextStyle(color: (themeProvider.defaultTheme) ? Colors.white : null)
-                                            ))
+                                            child: Text("Deactivate All the Ladders",
+                                                style: TextStyle(
+                                                    color: (themeProvider.defaultTheme)
+                                                        ? Colors.white
+                                                        : null)))
                                         : ElevatedButton(
                                             style: ButtonStyle(
                                                 backgroundColor:
@@ -1411,9 +1433,11 @@ class _MainPageState extends State<MainPage>
                                               _tradeMainProvider!
                                                   .getTradeMenuButtonsVisibilityStatus();
                                             },
-                                            child: Text(
-                                              "Activate All the Ladders", style: TextStyle(color: (themeProvider.defaultTheme) ? Colors.white : null)
-                                            )),
+                                            child: Text("Activate All the Ladders",
+                                                style: TextStyle(
+                                                    color: (themeProvider.defaultTheme)
+                                                        ? Colors.white
+                                                        : null))),
                                   if (_tradeMainProvider?.tradingOptions ==
                                           TradingOptions
                                               .simulationTradingWithSimulatedPrices &&
@@ -1480,7 +1504,6 @@ class _MainPageState extends State<MainPage>
                         return Row(
                           children: [
                             expandCollapseLadderValueButton(value.defaultTheme),
-
                             expandCollapseLadderButton(value.defaultTheme),
                           ],
                         );

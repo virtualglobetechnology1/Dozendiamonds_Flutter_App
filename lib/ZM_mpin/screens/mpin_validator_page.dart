@@ -69,11 +69,6 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
     //   webSocketServiceProvider.connect("ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717");
     // }
 
-    socketManager.initializeSocket().then((value) {
-      Provider.of<StockPriceListener>(context, listen: false)
-          .updateSocketConnection = socketManager.socket;
-    });
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       FocusScope.of(context).requestFocus(pinFocusNode);
     });

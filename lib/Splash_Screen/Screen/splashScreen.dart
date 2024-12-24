@@ -52,10 +52,6 @@ class _SplashScreenState extends State<SplashScreen> {
     _tradeMainProvider = Provider.of(context, listen: false);
     _currencyConstantsProvider = Provider.of(context, listen: false);
     webSocketServiceProvider = Provider.of(context, listen: false);
-    socketManager.initializeSocket().then((value) {
-      Provider.of<StockPriceListener>(context, listen: false)
-          .updateSocketConnection = socketManager.socket;
-    });
 
     // if (webSocketServiceProvider.status == "Disconnected") {
     //   webSocketServiceProvider.connect("ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717");

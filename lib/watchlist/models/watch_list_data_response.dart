@@ -31,6 +31,7 @@ class WatchlistData {
   int? wlTickerId;
   int? wlId;
   int? wlSecurityCode;
+  String? tickerPrice;
   String? wlTicker;
   String? wlExchange;
   String? wlIsinNo;
@@ -41,22 +42,24 @@ class WatchlistData {
   String? wlSimulatedPrice;
   String? tradingMode;
 
-  WatchlistData(
-      {this.wlTickerId,
-        this.wlId,
-        this.wlSecurityCode,
-        this.wlTicker,
-        this.wlExchange,
-        this.wlIsinNo,
-        this.wlLtpProvidedByBroker,
-        this.issuerName,
-        this.change,
-        this.isPositive = true,
-        this.wlSimulatedPrice,
-        this.tradingMode,
-      });
+  WatchlistData({
+    this.wlTickerId,
+    this.wlId,
+    this.tickerPrice,
+    this.wlSecurityCode,
+    this.wlTicker,
+    this.wlExchange,
+    this.wlIsinNo,
+    this.wlLtpProvidedByBroker,
+    this.issuerName,
+    this.change,
+    this.isPositive = true,
+    this.wlSimulatedPrice,
+    this.tradingMode,
+  });
 
   WatchlistData.fromJson(Map<String, dynamic> json) {
+    tickerPrice = json['ticker_price'];
     wlTickerId = json['wl_ticker_id'];
     wlId = json['wl_id'];
     wlSecurityCode = json['wl_security_code'];
@@ -73,6 +76,7 @@ class WatchlistData {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['ticker_price'] = this.tickerPrice;
     data['wl_ticker_id'] = this.wlTickerId;
     data['wl_id'] = this.wlId;
     data['wl_security_code'] = this.wlSecurityCode;

@@ -389,9 +389,10 @@ class CreateLadderProvider extends ChangeNotifier {
       cursorOffset: cursorOffset,
     );
     _calculateTargetPriceMultiplier();
-    _calculateEstInitialBuyCash();
-    _calculateActualInitialBuyCash();
+       _calculateEstInitialBuyCash();
     _calculateInitialBuyQty();
+    _calculateActualInitialBuyCash();
+
     _calculateBuySellQty(defaultValCalculations: true);
     _calculateStepSize();
     notifyListeners();
@@ -816,7 +817,6 @@ class CreateLadderProvider extends ChangeNotifier {
         print("hello 9");
       }
     } else {
-
       updateStepsizeWarning = "Please enter valid step size";
     }
     notifyListeners();
@@ -1071,7 +1071,7 @@ class CreateLadderProvider extends ChangeNotifier {
     _ladderCreationScreen2[index].actualInitialBuyCash!.text =
         amountToInrFormatCLP(calculatedActualInitialBuyCash, decimalDigit: 2);
     print(
-        "calculated actualInitialBuyCash ${_ladderCreationScreen2[index].actualInitialBuyCash}");
+        "calculated actualInitialBuyCash ${_ladderCreationScreen2[index].actualInitialBuyCash!.text} and ${initialBuyQty} and ${initialBuyPrice}");
   }
 
   void _calculateStepSize({byUsingNumberOfStepsAbove = false}) {
