@@ -90,7 +90,9 @@ class _SearchPageState extends State<SearchPage> {
           children: [
             Center(
               child: Container(
-                color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Color(0xFF15181F),
+                color: (themeProvider.defaultTheme)
+                    ? Color(0XFFF5F5F5)
+                    : Color(0xFF15181F),
                 width: screenWidth,
                 child: Column(
                   children: [
@@ -133,9 +135,10 @@ class _SearchPageState extends State<SearchPage> {
         padding: const EdgeInsets.only(bottom: 5),
         width: screenWidth,
         decoration: BoxDecoration(
-          color: themeProvider.defaultTheme ? Color(0XFFF5F5F5)
-              :Color(
-              0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
+          color: themeProvider.defaultTheme
+              ? Color(0XFFF5F5F5)
+              : Color(
+                  0xFF15181F), //value.defaultTheme ? Colors.white : Color(0xFF15181F),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: Colors.white54,
@@ -196,10 +199,12 @@ class _SearchPageState extends State<SearchPage> {
                             title: Text(
                               e,
                               style: TextStyle(
-                                color: e == 'Select stocks by Sector' ||
-                                    e == "Select stocks by Name/Ticker"
-                                    ? (themeProvider.defaultTheme)?Colors.black:Colors.white
-                                    : Colors.grey,
+                                  color: e == 'Select stocks by Sector' ||
+                                          e == "Select stocks by Name/Ticker"
+                                      ? (themeProvider.defaultTheme)
+                                          ? Colors.black
+                                          : Colors.white
+                                      : Colors.grey,
                                   // color: themeProvider.defaultTheme
                                   //     ? e != 'Select stocks by Sector'
                                   //         ? Colors.grey
@@ -265,12 +270,14 @@ class _SearchPageState extends State<SearchPage> {
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           backgroundColor: (themeProvider.defaultTheme)
-              ?const Color(0xff1c1c1c):const Color(0xff1c1c1c),
+              ? const Color(0xff1c1c1c)
+              : const Color(0xff1c1c1c),
           child: Container(
             width: screenWidth,
             decoration: BoxDecoration(
               color: (themeProvider.defaultTheme)
-                  ?const Color(0xff1c1c1c):const Color(0xff1c1c1c),
+                  ? const Color(0xff1c1c1c)
+                  : const Color(0xff1c1c1c),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: Colors.white54,
@@ -284,10 +291,7 @@ class _SearchPageState extends State<SearchPage> {
                       onPressed: () {
                         Navigator.of(context).pop();
                       },
-                      icon: Icon(
-                        Icons.arrow_back,
-                        color: Colors.white
-                      ),
+                      icon: Icon(Icons.arrow_back, color: Colors.white),
                     ),
                     Container(
                       margin: const EdgeInsets.symmetric(
@@ -301,10 +305,9 @@ class _SearchPageState extends State<SearchPage> {
                         child: Text(
                           "Select Sector To Continue",
                           style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white
-                          ),
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white),
                         ),
                       ),
                     ),
@@ -337,11 +340,11 @@ class _SearchPageState extends State<SearchPage> {
                                             title: Text(
                                               e.stockName,
                                               style: TextStyle(
-                                                  color: (themeProvider.defaultTheme)
-                                                      ?Colors.white
-                                                      :Colors.white,
-                                                  fontSize: 16
-                                              ),
+                                                  color: (themeProvider
+                                                          .defaultTheme)
+                                                      ? Colors.white
+                                                      : Colors.white,
+                                                  fontSize: 16),
                                             ),
                                             onTap: () async {
                                               Navigator.pop(context);
@@ -394,25 +397,18 @@ class _SearchPageState extends State<SearchPage> {
         ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(7),
-          color: themeProvider.defaultTheme
-              ? Colors.black
-              : Colors.transparent,
+          color: themeProvider.defaultTheme ? Colors.black : Colors.transparent,
           border: Border.all(
-              color: themeProvider.defaultTheme
-                  ? Colors.black
-                  : Colors.white),
+              color: themeProvider.defaultTheme ? Colors.black : Colors.white),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-                selectedStock.ssTicker,
-              style: TextStyle(
-                color: themeProvider.defaultTheme
-                    ? Colors.white
-                    : Colors.white
-              )
-            ),
+            Text(selectedStock.ssTicker,
+                style: TextStyle(
+                    color: themeProvider.defaultTheme
+                        ? Colors.white
+                        : Colors.white)),
             SizedBox(
               width: 2,
             ),
@@ -476,9 +472,7 @@ class _SearchPageState extends State<SearchPage> {
       decoration: BoxDecoration(
           border: Border(
         top: BorderSide(
-            color: (themeProvider.defaultTheme)
-                ?Colors.black:Colors.white
-        ),
+            color: (themeProvider.defaultTheme) ? Colors.black : Colors.white),
       )),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -562,15 +556,16 @@ class _SearchPageState extends State<SearchPage> {
               enabledBorder: OutlineInputBorder(
                 borderSide: BorderSide(
                   width: 1.5,
-                  color: themeProvider.defaultTheme
-                      ? Colors.black:Colors.white,
+                  color:
+                      themeProvider.defaultTheme ? Colors.black : Colors.white,
                 ),
               ),
               focusedBorder: OutlineInputBorder(
                 borderSide: BorderSide(
                   width: 0.7,
                   color: themeProvider.defaultTheme
-                      ? Colors.black54:Colors.white,
+                      ? Colors.black54
+                      : Colors.white,
                 ),
               ),
               hintText: 'Search Stocks',
@@ -584,16 +579,14 @@ class _SearchPageState extends State<SearchPage> {
                 padding: EdgeInsets.all(5.0),
                 child: Icon(
                   Icons.search,
-                  color: themeProvider.defaultTheme
-                      ? Colors.black
-                      : Colors.white,
+                  color:
+                      themeProvider.defaultTheme ? Colors.black : Colors.white,
                 ),
               ),
             ),
             style: kBodyText.copyWith(
-              color: themeProvider.defaultTheme
-                  ? Colors.black: Colors.white
-            ),
+                color:
+                    themeProvider.defaultTheme ? Colors.black : Colors.white),
           ),
         ),
       ),
@@ -622,9 +615,7 @@ class _SearchPageState extends State<SearchPage> {
               "lib/global/assets/icons/filter.png",
               height: 22,
               width: 22,
-              color: themeProvider.defaultTheme
-                  ? Colors.black
-                  : Colors.white,
+              color: themeProvider.defaultTheme ? Colors.black : Colors.white,
             ),
             const SizedBox(
               width: 5,
@@ -726,7 +717,9 @@ class _SearchPageState extends State<SearchPage> {
                       },
                       itemCount: searchProvider.tickerList.length,
                       separatorBuilder: (context, index) => Divider(
-                        color: (themeProvider.defaultTheme)?Colors.grey:Colors.white24,
+                        color: (themeProvider.defaultTheme)
+                            ? Colors.grey
+                            : Colors.white24,
                         height: 0,
                       ),
                     ),
@@ -797,13 +790,10 @@ class _SearchPageState extends State<SearchPage> {
                 // style: ElevatedButton.styleFrom().copyWith(
                 //   backgroundColor: MaterialStateProperty<Color?>?.green,
                 // ),
-                child: Text(
-                    'Add to Watchlist',
-                    style: TextStyle(
-                        color: Colors.white
-                    )
-                  // style: TextStyle(fontSize: 17)
-                )),
+                child: Text('Add to Watchlist',
+                    style: TextStyle(color: Colors.white)
+                    // style: TextStyle(fontSize: 17)
+                    )),
           ),
           // Container(
           //   margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
@@ -838,6 +828,8 @@ class _SearchPageState extends State<SearchPage> {
             child: ElevatedButton(
                 onPressed: () async {
                   if (!searchProvider.isBtnClicked) {
+                    watchlistProvider
+                        .addToWatchlist(searchProvider.selectedStockList.data!);
                     searchProvider.isBtnClicked = true;
                     searchProvider.searchBarFocus.unfocus();
                     searchProvider.textEditingController.clear();
@@ -863,13 +855,9 @@ class _SearchPageState extends State<SearchPage> {
                 // style: ElevatedButton.styleFrom().copyWith(
                 //   backgroundColor: MaterialStateProperty<Color?>?.green,
                 // ),
-                child: Text(
-                  'Assign cash',
-                  style: TextStyle(
-                    color: Colors.white
-                  )
-                  // style: TextStyle(fontSize: 17)
-                )),
+                child: Text('Assign cash', style: TextStyle(color: Colors.white)
+                    // style: TextStyle(fontSize: 17)
+                    )),
           ),
         ],
       ),

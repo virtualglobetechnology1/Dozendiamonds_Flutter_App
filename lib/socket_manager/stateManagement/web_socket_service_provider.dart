@@ -1,7 +1,13 @@
 import 'dart:convert';
+import 'package:dozen_diamond/authentication/services/authentication_rest_api_service.dart';
+import 'package:dozen_diamond/global/constants/api_constants.dart';
+import 'package:dozen_diamond/global/functions/timeConverter.dart';
+import 'package:dozen_diamond/socket_manager/model/ddstock_socket_data_response.dart';
+import 'package:dozen_diamond/socket_manager/model/last_traded_price_response.dart';
 import 'package:dozen_diamond/socket_manager/model/selected_stock_web_socket_response.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../../global/models/http_api_exception.dart';
@@ -18,12 +24,11 @@ class WebSocketServiceProvider with ChangeNotifier {
 
   WebSocketChannel? _channel;
   String _status = "Disconnected";
-  // final List<String> _messages = [];
 
   String get status => _status;
-  // List<String> get messages => List.unmodifiable(_messages);
 
-  SelectedStockWebSocketResponse _selectedStockWebSocketData = SelectedStockWebSocketResponse();
+  SelectedStockWebSocketResponse _selectedStockWebSocketData =
+      SelectedStockWebSocketResponse();
 
   SelectedStockWebSocketResponse get selectedStockWebSocketData =>
       _selectedStockWebSocketData;
@@ -70,54 +75,79 @@ class WebSocketServiceProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void connect() {
-    print("inside connect socket");
+  LastTradedPriceResponse _lastTradedPriceResponse = LastTradedPriceResponse();
 
-    // url = "ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717";
-    // url = "wss://ws.finnhub.io/stock/market-status?exchange=US&token='ct996a9r01qt3llhmkk0ct996a9r01qt3llhmkkg'";
-    String url = "wss://ws.finnhub.io?token=ct996a9r01qt3llhmkk0ct996a9r01qt3llhmkkg";
+  LastTradedPriceResponse get lastTradedPriceResponse =>
+      _lastTradedPriceResponse;
+
+  set lastTradedPriceResponse(LastTradedPriceResponse value) {
+    _lastTradedPriceResponse = value;
+    notifyListeners();
+  }
+
+  Map<dynamic, dynamic> _lastTradedPriceResponseMap = {};
+
+  Map<dynamic, dynamic> get lastTradedPriceResponseMap =>
+      _lastTradedPriceResponseMap;
+
+  set lastTradedPriceResponseMap(Map<dynamic, dynamic> value) {
+    _lastTradedPriceResponseMap = value;
+    notifyListeners();
+  }
+
+  DdStockSocketDataResponse _ddStockSocketDataResponse =
+      DdStockSocketDataResponse();
+
+  DdStockSocketDataResponse get ddStockSocketDataResponse =>
+      _ddStockSocketDataResponse;
+
+  set ddStockSocketDataResponse(DdStockSocketDataResponse value) {
+    _ddStockSocketDataResponse = value;
+    notifyListeners();
+  }
+
+  Map<int, String> _updatedAtList = {};
+
+  Map<int, String> get updatedAtList => _updatedAtList;
+
+  set updatedAtList(Map<int, String> value) {
+    _updatedAtList = value;
+    notifyListeners();
+  }
+
+  Future<int> get _getUserID => AuthenticationRestApiService().getUserID();
+
+  void connect() async {
+    print("inside connect socket");
+    String domain = ApiConstant.wsDomain;
+    final userId = await _getUserID;
+    String url = "wss://$domain/ddStockTable?userId=$userId";
 
     _channel = WebSocketChannel.connect(Uri.parse(url));
     _status = "Connected";
 
-    // Connection opened -> Subscribe
-    _channel!.sink.add(jsonEncode({'type': 'subscribe', 'symbol': 'AAPL'}));
-    _channel!.sink.add(jsonEncode({'type': 'subscribe', 'symbol': 'BINANCE:BTCUSDT'}));
-    _channel!.sink.add(jsonEncode({'type': 'subscribe', 'symbol': 'IC MARKETS:1'}));
-
-
+    print("connected to the url ${url}");
     _channel!.stream.listen((event) {
-
       print("on listen socket");
-      print(event.toString());
-
-      // _channel.send(JSON.stringify({'type':'subscribe', 'symbol': 'AAPL'}))
-      // _messages.add(event);
 
       try {
         final decodedJson = jsonDecode(event) as Map<String, dynamic>;
-        TestSocketResponse value = TestSocketResponse.fromJson(decodedJson);
+        DdStockSocketDataResponse value =
+            DdStockSocketDataResponse().fromJson(decodedJson);
 
-        testWebSocketData.clear();
-        if(value.data != null) {
-          for(int i=0; i<value.data!.length; i++){
-            testWebSocketData.add(value.data![i]);
-          }
+        _ddStockSocketDataResponse = value;
+        for (int i = 0; i < ddStockSocketDataResponse.ddStock!.length; i++) {
+          _updatedAtList[ddStockSocketDataResponse.ddStock![i].tickerId ?? 0] =
+              TimeConverter().convertToISTTime(
+                  _ddStockSocketDataResponse.ddStock![i].updatedAt ?? "");
+          _lastTradedPriceResponseMap[ddStockSocketDataResponse.ddStock![i]
+              .tickerId] = _ddStockSocketDataResponse.ddStock![i].tickerPrice;
         }
-
-
         notifyListeners();
       } catch (e) {
         debugPrint("Error parsing WebSocket data: $e");
       }
 
-      // try {
-      //   final decodedJson = jsonDecode(event) as Map<String, dynamic>;
-      //   selectedStockWebSocketData = SelectedStockWebSocketResponse.fromJson(decodedJson);
-      //   notifyListeners();
-      // } catch (e) {
-      //   debugPrint("Error parsing WebSocket data: $e");
-      // }
       notifyListeners();
     }, onDone: () {
       print("on done call socket");
@@ -143,20 +173,14 @@ class WebSocketServiceProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  // Start the timer
   void startFetching() {
     if (_isActive) return;
     _isActive = true;
-
-    getLatestPrice();
-    _timer = Timer.periodic(Duration(seconds: 15), (_) {
-      getLatestPrice();
-    });
+    connect();
 
     notifyListeners();
   }
 
-  // Stop the timer
   void stopFetching() {
     _isActive = false;
     _timer?.cancel();
@@ -166,29 +190,26 @@ class WebSocketServiceProvider with ChangeNotifier {
   Future<bool> getLatestPrice() async {
     print("inside getLatestPrice");
     try {
-
       LatestPriceResponse? res =
-      await SocketManagerRestApiService().getLatestPrice();
+          await SocketManagerRestApiService().getLatestPrice();
 
-      // if(res.message!.toLowerCase() == "SocketManagerRestApiService") {
-      if(res.status!) {
+      if (res.status!) {
         latestPriceData = res.data ?? [];
 
-        for(int i=0; i<latestPriceData.length; i++) {
-
-          latestPriceMap[latestPriceData[i].tickerName ?? "temp"] = double.parse((latestPriceData[i].tickerPrice ?? 0.0).toString());
+        for (int i = 0; i < latestPriceData.length; i++) {
+          latestPriceMap[latestPriceData[i].tickerName ?? "temp"] =
+              double.parse((latestPriceData[i].tickerPrice ?? 0.0).toString());
         }
-        // Fluttertoast.showToast(msg: res.message ?? "");
+
         return true;
       } else {
         return false;
       }
-
     } on HttpApiException catch (err) {
       print(err.errorSuggestion);
       print(err.errorTitle);
       print(err.errorCode);
-      // Fluttertoast.showToast(msg: err.errorTitle);
+
       return false;
     }
   }

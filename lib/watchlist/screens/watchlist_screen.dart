@@ -54,6 +54,8 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
     webSocketServiceProvider =
         Provider.of<WebSocketServiceProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    print(
+        "here is the price ${webSocketServiceProvider.lastTradedPriceResponseMap}");
     return Scaffold(
       key: _key,
       resizeToAvoidBottomInset: false,
@@ -271,19 +273,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                               .end,
                                                       children: [
                                                         Text(
-                                                          // '${stock.tickerPrice!.replaceAll("-", "")}',
-                                                          // '${stock['change'].toStringAsFixed(2).replaceAll("-", "")}%',
-                                                          "${amountToInrFormat(context, webSocketServiceProvider.latestPriceMap[stock.wlTicker])}",
-                                                          // (stock.tradingMode ==
-                                                          //         "SIMULATION-PAPER")
-                                                          //     ? (stock.wlSimulatedPrice ==
-                                                          //             null)
-                                                          //         ? ""
-                                                          //         : '${stock.wlSimulatedPrice!.replaceAll("-", "")}'
-                                                          //     : (stock.wlLtpProvidedByBroker ==
-                                                          //             null)
-                                                          //         ? ""
-                                                          //         : '${stock.wlLtpProvidedByBroker!.replaceAll("-", "")}',
+                                                          "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] ?? ""))}",
                                                           style: TextStyle(
                                                               color: stock
                                                                       .isPositive!
@@ -293,20 +283,26 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                               fontSize: 18),
                                                         ),
                                                         SizedBox(
-                                                          height: 8,
+                                                          height: 4,
                                                         ),
                                                         Text(
-                                                          (stock.change == null)
-                                                              ? ""
-                                                              : '${stock.change!.replaceAll("-", "")}%',
-                                                          // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
-                                                          // '${stock['exchange']}',
+                                                          "${webSocketServiceProvider.updatedAtList[stock.wlTickerId]}",
                                                           style: TextStyle(
-                                                            fontSize: 14,
-                                                            color: Colors
-                                                                .grey[600],
-                                                          ),
+                                                              color:
+                                                                  Colors.grey),
                                                         ),
+                                                        // Text(
+                                                        //   (stock.change == null)
+                                                        //       ? ""
+                                                        //       : '${stock.change!.replaceAll("-", "")}%',
+                                                        //   // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
+                                                        //   // '${stock['exchange']}',
+                                                        //   style: TextStyle(
+                                                        //     fontSize: 14,
+                                                        //     color: Colors
+                                                        //         .grey[600],
+                                                        //   ),
+                                                        // ),
                                                       ],
                                                     ),
                                                     Icon(
