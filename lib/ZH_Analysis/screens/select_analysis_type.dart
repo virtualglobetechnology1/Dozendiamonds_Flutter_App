@@ -29,6 +29,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../ZH_analysisProfitVsPrice/screens/analysis_price_vs_number_of_stocks_screen.dart';
 import '../../ZH_analysisProfitVsPrice/screens/analysis_stock_value_vs_price_screen.dart';
 import '../../ZH_analysisProfitVsPrice/screens/analysis_value_vs_number_of_stocks_screen.dart';
+import '../../trade_table/screens/analysis_trade_table_screen.dart';
 import '../services/analytics_rest_api_service.dart';
 import 'analysis_average_cost_vs_number_of_stocks.dart';
 import 'analysis_average_cost_vs_price.dart';
@@ -211,6 +212,11 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
             );
           case 12:
             return AnalysisSettledRecentTrade(
+              userSelectedAnalysis: analysisType,
+              userSelectedStock: _selectedStock!,
+            );
+          case 13:
+            return AnalysisTradeTableScreen(
               userSelectedAnalysis: analysisType,
               userSelectedStock: _selectedStock!,
             );
