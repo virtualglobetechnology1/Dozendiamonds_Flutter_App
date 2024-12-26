@@ -355,8 +355,9 @@ class _AnalysisTradeTableScreenState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Net stock bought / sold'),
-              Text(
-                  "${amountToInrFormat(context, double.parse(tradeTableData!.total!.netStockBought!.toString()))} / ${amountToInrFormat(context, double.parse(tradeTableData!.total!.netStockSold!.toString()))!.replaceAll("-", "")}"),
+              Text("${tradeTableData!.total!.netStockBought} / ${tradeTableData!.total!.netStockSold}")
+              // Text(
+              //     "${amountToInrFormat(context, double.parse(tradeTableData!.total!.netStockBought!.toString()))} / ${amountToInrFormat(context, double.parse(tradeTableData!.total!.netStockSold!.toString()))!.replaceAll("-", "")}"),
             ],
           ),
           SizedBox(

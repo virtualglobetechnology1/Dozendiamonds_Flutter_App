@@ -144,7 +144,8 @@ class _AnalysisPriceVsLadderValueScreenState extends State<AnalysisPriceVsLadder
           // print("the graphData is here number of stocks $numberOfStocks");
 
           // hiddenGraphData.add(FlSpot(value, numberOfStocks));
-          hiddenGraphData.add(FlSpot(laddersValue, price));
+          // hiddenGraphData.add(FlSpot(laddersValue, price));
+          hiddenGraphData.add(FlSpot(price, laddersValue));
 
           setState((){
             maxMinY = hiddenGraphData.map((point) => point.y).reduce((a, b) => a > b ? a : b);

@@ -358,8 +358,9 @@ class _AnalysisUnsettledClosestBuyState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Net stock bought / sold'),
-              Text(
-                  "${amountToInrFormat(context, double.parse(unsettledBuyDataNew!.total!.netStockBought!.toString()))} / ${amountToInrFormat(context, double.parse(unsettledBuyDataNew!.total!.netStockSold!.toString()))!.replaceAll("-", "")}"),
+              Text("${unsettledBuyDataNew!.total!.netStockBought} / ${unsettledBuyDataNew!.total!.netStockSold}")
+              // Text(
+              //     "${amountToInrFormat(context, double.parse(unsettledBuyDataNew!.total!.netStockBought!.toString()))} / ${amountToInrFormat(context, double.parse(unsettledBuyDataNew!.total!.netStockSold!.toString()))!.replaceAll("-", "")}"),
             ],
           ),
           SizedBox(

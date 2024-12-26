@@ -64,14 +64,14 @@ class ProfileData {
         this.broker});
 
   ProfileData.fromJson(Map<String, dynamic> json) {
-    clientcode = json['clientcode'];
-    name = json['name'];
-    email = json['email'];
-    mobileno = json['mobileno'];
+    clientcode = (json['clientcode'] != null && json['clientcode'] != "") ? json['clientcode'] : "Not Available";
+    name = (json['name'] != null && json['name'] != "") ? json['name'] : "Not Available"; // json['name'];
+    email = (json['email'] != null && json['email'] != "") ? json['email'] : "Not Available"; // json['email'];
+    mobileno = (json['mobileno'] != null && json['mobileno'] != "") ? json['mobileno'] : "Not Available"; // json['mobileno'];
     exchanges = json['exchanges'].cast<String>();
     products = json['products'].cast<String>();
-    lastlogintime = json['lastlogintime'];
-    broker = json['broker'];
+    lastlogintime = (json['lastlogintime'] != null && json['lastlogintime'] != "") ? json['lastlogintime'] : "Not Available"; // json['lastlogintime'];
+    broker = (json['broker'] != null && json['broker'] != "") ? json['broker'] : "Not Available"; // json['broker'];
   }
 
   Map<String, dynamic> toJson() {

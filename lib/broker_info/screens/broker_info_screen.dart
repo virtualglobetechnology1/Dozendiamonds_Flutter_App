@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -7,14 +9,45 @@ import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../create_ladder_easy/widgets/custom_container.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
+import '../../global/services/num_formatting.dart';
 import '../stateManagement/broker_info_provider.dart';
 
-class BrokerInfoScreen extends StatelessWidget {
+class BrokerInfoScreen extends StatefulWidget {
 
+  @override
+  State<BrokerInfoScreen> createState() => _BrokerInfoScreenState();
+}
+
+class _BrokerInfoScreenState extends State<BrokerInfoScreen> {
   late NavigationProvider navigationProvider;
+
   late CurrencyConstants currencyConstantsProvider;
+
   late BrokerInfoProvider brokerInfoProvider;
+
   late ThemeProvider themeProvider;
+
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _startApiCall();
+  }
+
+  void _startApiCall() {
+    _timer = Timer.periodic(Duration(seconds: 5), (timer) async {
+      brokerInfoProvider = Provider.of<BrokerInfoProvider>(context, listen: false);
+      brokerInfoProvider.getHoldings();
+      brokerInfoProvider.getAllHoldings();
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +97,7 @@ class BrokerInfoScreen extends StatelessWidget {
                                         borderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                                         backgroundColor: (brokerInfoProvider.selectedTab == "Profile")
                                             ? Color(0xff23a42e)
-                                            : (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                                            : Colors.transparent, //(themeProvider.defaultTheme)?Colors.white:Colors.black,
                                         child: Center(
                                           child: Text("Profile",
                                               textAlign: TextAlign.center,
@@ -88,7 +121,7 @@ class BrokerInfoScreen extends StatelessWidget {
                                         borderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
                                         backgroundColor: (brokerInfoProvider.selectedTab == "Holdings")
                                             ? Color(0xff23a42e) //Color.fromARGB(255, 193, 84, 34)
-                                            : (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                                            : Colors.transparent, //(themeProvider.defaultTheme)?Colors.white:Colors.black,
                                         child: Center(
                                           child: Text("Holdings",
                                               textAlign: TextAlign.center,
@@ -111,7 +144,7 @@ class BrokerInfoScreen extends StatelessWidget {
                                         height: 50,
                                         backgroundColor: (brokerInfoProvider.selectedTab == "Funds & Margins")
                                             ? Color(0xff23a42e) //Color.fromARGB(255, 193, 84, 34)
-                                            : (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                                            : Colors.transparent, //(themeProvider.defaultTheme)?Colors.white:Colors.black,
                                         child: Center(
                                           child: Text("Funds & Margins",
                                               textAlign: TextAlign.center,
@@ -124,7 +157,7 @@ class BrokerInfoScreen extends StatelessWidget {
                               ]),
                           SizedBox(height: 20),
                           (brokerInfoProvider.selectedTab == "Holdings")
-                              ? Text("Holdings")
+                              ? buildHoldingsSection(context)
                               : (brokerInfoProvider.selectedTab == "Funds & Margins")
                               ?buildFundsAndMarginSection(context) //Text("Funds & Margins")
                               :buildBrokerProfileSection(context),
@@ -430,7 +463,7 @@ class BrokerInfoScreen extends StatelessWidget {
 
               Expanded(
                 child: Text(
-                  brokerInfoProvider.fundsAndMarginsData.net ?? "Not Available",
+                  "${currencyConstantsProvider.currency}${brokerInfoProvider.fundsAndMarginsData.net ?? 'Not Available'}",
                   textAlign: TextAlign.right,
                   style: TextStyle(
                     fontWeight: FontWeight.w100,
@@ -462,7 +495,7 @@ class BrokerInfoScreen extends StatelessWidget {
 
               Expanded(
                 child: Text(
-                  brokerInfoProvider.fundsAndMarginsData.availablecash ?? "Not Available",
+                  "${currencyConstantsProvider.currency}${brokerInfoProvider.fundsAndMarginsData.availablecash ?? 'Not Available'}",
                   textAlign: TextAlign.right,
                   style: TextStyle(
                     fontWeight: FontWeight.w100,
@@ -494,7 +527,7 @@ class BrokerInfoScreen extends StatelessWidget {
 
               Expanded(
                 child: Text(
-                  brokerInfoProvider.fundsAndMarginsData.availableintradaypayin ?? "Not Available",
+                  "${currencyConstantsProvider.currency}${brokerInfoProvider.fundsAndMarginsData.availableintradaypayin ?? 'Not Available'}",
                   textAlign: TextAlign.right,
                   style: TextStyle(
                     fontWeight: FontWeight.w100,
@@ -579,6 +612,186 @@ class BrokerInfoScreen extends StatelessWidget {
           ),
 
         ],
+      ),
+    );
+  }
+
+  Widget buildHoldingsSection(BuildContext context) {
+    return Container(
+      child: (brokerInfoProvider.holdingData.isEmpty)
+          ? Center(
+        child: Text(
+          "No Holdings to Show",
+        ),
+      )
+          : ListView.builder(
+        physics: NeverScrollableScrollPhysics(),
+        itemCount: brokerInfoProvider.holdingData.length,
+        shrinkWrap: true,
+        itemBuilder: (context, index) {
+
+          return Column(
+            children: [
+              Container(
+                margin: EdgeInsets.symmetric(
+                    vertical: 0, horizontal: 4),
+                padding: EdgeInsets.only(
+                    left: 10,
+                    right: 10,
+                    top: 6,
+                    bottom: 6),
+                child: Row(
+                  mainAxisAlignment:
+                  MainAxisAlignment.spaceBetween,
+                  children: [
+                    // Stock Icon and Name
+                    Row(
+                      children: [
+                        Column(
+                          crossAxisAlignment:
+                          CrossAxisAlignment.start,
+                          mainAxisAlignment:
+                          MainAxisAlignment
+                              .spaceBetween,
+                          children: [
+                            Row(
+                              mainAxisAlignment:
+                              MainAxisAlignment.end,
+                              children: [
+                                Text(
+                                  brokerInfoProvider.holdingData[index].tradingsymbol ?? "-",
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                  ),
+                                ),
+                                Text(
+                                    " ${brokerInfoProvider.holdingData[index].exchange ?? '-'}",
+                                    style: TextStyle(
+                                        fontSize: 14,
+                                        color:
+                                        Colors.grey[
+                                        600])),
+                              ],
+                            ),
+                            SizedBox(
+                              height: 4,
+                            ),
+                            Text(
+                              // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
+                              '${currencyConstantsProvider.currency} ${brokerInfoProvider.holdingData[index].averageprice ?? "-"}',
+                              style: TextStyle(
+                                fontSize: 14,
+                                // color: Colors.grey[600],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    // Stock Change and Remove Button
+                    Column(
+                      mainAxisAlignment:
+                      MainAxisAlignment.start,
+                      crossAxisAlignment:
+                      CrossAxisAlignment.end,
+                      children: [
+                        Row(
+                          crossAxisAlignment:
+                          CrossAxisAlignment.start,
+                          children: [
+                            Column(
+                              crossAxisAlignment:
+                              CrossAxisAlignment
+                                  .end,
+                              children: [
+                                Text(
+                                  "${amountToInrFormat(context, double.tryParse(brokerInfoProvider.holdingData[index].profitandloss.toString() ?? ""))}",
+                                  style: TextStyle(
+                                      color: (brokerInfoProvider.holdingData[index].profitandloss! >= 0)
+                                          ? Colors.green
+                                          : Colors.red,
+                                      // fontWeight: FontWeight.bold,
+                                      fontSize: 18),
+                                ),
+                                SizedBox(
+                                  height: 4,
+                                ),
+                                Text(
+                                "${brokerInfoProvider.holdingData[index].pnlpercentage.toString()}%",
+                                  // "${webSocketServiceProvider.updatedAtList[stock.wlTickerId]}",
+                                  style: TextStyle(
+                                      color: (brokerInfoProvider.holdingData[index].pnlpercentage! >= 0)
+                                          ? Colors.green
+                                          : Colors.red,
+                                      // Colors.grey
+                                  ),
+                                ),
+                                // Text(
+                                //   (stock.change == null)
+                                //       ? ""
+                                //       : '${stock.change!.replaceAll("-", "")}%',
+                                //   // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
+                                //   // '${stock['exchange']}',
+                                //   style: TextStyle(
+                                //     fontSize: 14,
+                                //     color: Colors
+                                //         .grey[600],
+                                //   ),
+                                // ),
+                              ],
+                            ),
+                            Icon(
+                              (brokerInfoProvider.holdingData[index].profitandloss! >= 0)
+                                  ? Icons.arrow_drop_up
+                                  : Icons.arrow_drop_down,
+                              // stock.isPositive!
+                              //     ? Icons.arrow_drop_up
+                              //     : Icons
+                              //     .arrow_drop_down,
+                              color: (brokerInfoProvider.holdingData[index].profitandloss! >= 0)
+                                  ? Colors.green
+                                  : Colors.red,
+                              size: 25,
+                            ),
+                            SizedBox(height: 4),
+                            // Column(
+                            //   mainAxisAlignment:
+                            //   MainAxisAlignment
+                            //       .center,
+                            //   mainAxisSize:
+                            //   MainAxisSize.max,
+                            //   children: [
+                            //     GestureDetector(
+                            //       onTap: () {
+                            //
+                            //       },
+                            //       child: Icon(
+                            //           Icons
+                            //               .remove_circle_outline,
+                            //           color:
+                            //           Colors.grey,
+                            //           size: 20),
+                            //     ),
+                            //   ],
+                            // ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                    left: 8, right: 8.0),
+                child: Divider(
+                  height: 1,
+                  color: Colors.grey,
+                ),
+              )
+            ],
+          );
+        },
       ),
     );
   }
