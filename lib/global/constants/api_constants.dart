@@ -1,9 +1,8 @@
 class ApiConstant {
-  // static const domain = 'https://2fw8x25q-3000.inc1.devtunnels.ms';
   // static const domain = 'http://localhost:3000';
-  // static const wsDomain = 'localhost:3000';
+  static const wsDomain = 'ws://localhost:3000';
   // static const domain = 'https://api-app-backup-1.dozendiamonds.com'; // backup1
-  static const wsDomain = 'api-app.dozendiamonds.com';
+  // static const wsDomain = 'wss://api-app.dozendiamonds.com';
   static const domain =
       'https://api-app.dozendiamonds.com'; //app.dozendiamonds.com
   static const api = '/api';

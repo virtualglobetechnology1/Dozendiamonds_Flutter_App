@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'package:dozen_diamond/authentication/services/authentication_rest_api_service.dart';
+import 'package:dozen_diamond/generic_socket/models/genericSocketModel.dart';
+import 'package:dozen_diamond/generic_socket/service/genericSocketService.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 import 'package:dozen_diamond/global/functions/timeConverter.dart';
 import 'package:dozen_diamond/socket_manager/model/ddstock_socket_data_response.dart';
@@ -116,12 +118,18 @@ class WebSocketServiceProvider with ChangeNotifier {
   }
 
   Future<int> get _getUserID => AuthenticationRestApiService().getUserID();
+  bool _isBlocked = false;
+  bool get isBlocked => _isBlocked;
+  set isBlocked(bool value) {
+    _isBlocked = value;
+    notifyListeners();
+  }
 
   void connect() async {
     print("inside connect socket");
     String domain = ApiConstant.wsDomain;
     final userId = await _getUserID;
-    String url = "wss://$domain/ddStockTable?userId=$userId";
+    String url = "$domain/ddStockTable?userId=$userId";
 
     _channel = WebSocketChannel.connect(Uri.parse(url));
     _status = "Connected";
@@ -173,11 +181,30 @@ class WebSocketServiceProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void startFetching() {
+  void accountBlockage() async {
+    try {
+      var userId = await _getUserID;
+      String domainWs = ApiConstant.wsDomain;
+      var url = Uri.parse("$domainWs/generic?userId=$userId");
+
+      _channel = WebSocketChannel.connect(url);
+      _channel!.stream.listen((event) {
+        final decodedJson = jsonDecode(event) as Map<String, dynamic>;
+        print("here is the event $event");
+        GenericSocketResponse genericSocketResponse =
+            GenericSocketResponse().fromJson(decodedJson);
+        _isBlocked = genericSocketResponse.isBlocked ?? false;
+      });
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  void startFetching() async {
     if (_isActive) return;
     _isActive = true;
     connect();
-
+    accountBlockage();
     notifyListeners();
   }
 
