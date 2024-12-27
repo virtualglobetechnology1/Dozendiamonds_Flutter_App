@@ -1,4 +1,8 @@
+import 'package:dozen_diamond/navigateAuthentication/screens/navigate_authentication_screen.dart';
+import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AccountBlockedScreen extends StatefulWidget {
   @override
@@ -7,7 +11,11 @@ class AccountBlockedScreen extends StatefulWidget {
 
 class _AccountBlockedScreenState extends State<AccountBlockedScreen> {
   @override
+  late NavigateAuthenticationProvider navigateAuthenticationProvider;
+
   Widget build(BuildContext context) {
+    navigateAuthenticationProvider =
+        Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     return Container(
       color: Colors.black.withOpacity(0.7), // Background with opacity
       child: Center(
@@ -41,8 +49,23 @@ class _AccountBlockedScreenState extends State<AccountBlockedScreen> {
             SizedBox(height: 30),
             ElevatedButton(
               onPressed: () {
-                // Navigate to login screen or perform appropriate action
-                Navigator.pushReplacementNamed(context, '/login');
+                SharedPreferences.getInstance().then((value) async {
+                  await value.remove("reg_id");
+                  await value.remove("reg_user");
+                  Navigator.of(context).pop();
+                  navigateAuthenticationProvider.selectedIndex = 1;
+
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => NavigateAuthenticationScreen()),
+                    (Route<dynamic> route) =>
+                        false, // this removes all previous routes
+                  );
+
+                  // Navigator.of(context).pushRemove(
+                  //     '/', (Route<dynamic> route) => false);
+                });
               },
               style: ElevatedButton.styleFrom(
                 primary: Colors.red, // Button color
