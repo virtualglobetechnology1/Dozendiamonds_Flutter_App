@@ -302,12 +302,38 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         value.defaultTheme ? Colors.black : Colors.white70,
                       ),
                       title: Text(
-                        "Demate Info",
+                        "Demat Info",
                         style: TextStyle(fontSize: 15),
                       ),
                     ),
                   ),
                 ),
+
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pop();
+
+                    _navigationProvider.selectedIndex = 20;
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color:
+                      value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                    ),
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.monitor,
+                        color:
+                        value.defaultTheme ? Colors.black : Colors.white70,
+                      ),
+                      title: Text(
+                        "Monitor",
+                        style: TextStyle(fontSize: 15),
+                      ),
+                    ),
+                  ),
+                ),
+
                 InkWell(
                   onTap: () {
                     Navigator.of(context).pop();
