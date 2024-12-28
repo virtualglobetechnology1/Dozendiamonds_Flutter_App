@@ -99,11 +99,32 @@ class _LoginPageState extends State<LoginPage> {
           //     ),
           //   ),
           // );
+        } else if (res.data?.regAccountStatus == "BLOCKED") {
+          showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return AlertDialog(
+                title: Text("Account Blocked"),
+                content: Text(
+                    "Your account is blocked. Please log in with another account."),
+                actions: [
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop(); // Close the dialog
+                    },
+                    child: Text("OK"),
+                  ),
+                ],
+              );
+            },
+          );
         } else {
           print("in else");
           print(res.data?.regEmail);
           pref.setString("reg_user", res.data?.regUsername ?? "");
           pref.setString("reg_user_email", res.data?.regEmail ?? "");
+          pref.setString(
+              "reg_account_status", res.data?.regAccountStatus ?? "");
           pref.setInt("reg_id", res.data!.regId!);
           navigateAuthenticationProvider.previousIndex =
               navigateAuthenticationProvider.selectedIndex;

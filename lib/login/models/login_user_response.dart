@@ -32,6 +32,7 @@ class Data implements ApiRequestResponse {
   String? regUsername;
   bool? regMpinExist;
   String? regEmail;
+  String? regAccountStatus;
 
   Data({this.regId, this.regUsername, this.regMpinExist});
 
@@ -41,6 +42,7 @@ class Data implements ApiRequestResponse {
     regUsername = json['reg_username'];
     regMpinExist = json['reg_mpin_exist'];
     regEmail = json['reg_email'] ?? "";
+    regAccountStatus = json['reg_account_status'] ?? "";
     return this;
   }
 
@@ -51,6 +53,7 @@ class Data implements ApiRequestResponse {
     data['reg_username'] = this.regUsername;
     data['reg_mpin_exist'] = this.regMpinExist;
     data['reg_email'] = this.regEmail;
+    data['reg_account_status'] = this.regAccountStatus;
     return data;
   }
 }
