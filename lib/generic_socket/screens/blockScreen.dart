@@ -25,7 +25,7 @@ class _AccountBlockedScreenState extends State<AccountBlockedScreen> {
             Icon(
               Icons.block,
               color: Colors.red,
-              size: 100,
+              size: 80,
             ),
             SizedBox(height: 20),
             Text(
