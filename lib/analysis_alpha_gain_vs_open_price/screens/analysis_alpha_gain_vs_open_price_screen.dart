@@ -17,14 +17,16 @@ class AnalysisAlphaGainVsOpenPriceScreen extends StatefulWidget {
   final String userSelectedStock;
   const AnalysisAlphaGainVsOpenPriceScreen(
       {super.key,
-        required this.userSelectedAnalysis,
-        required this.userSelectedStock});
+      required this.userSelectedAnalysis,
+      required this.userSelectedStock});
 
   @override
-  State<AnalysisAlphaGainVsOpenPriceScreen> createState() => _AnalysisAlphaGainVsOpenPriceScreenState();
+  State<AnalysisAlphaGainVsOpenPriceScreen> createState() =>
+      _AnalysisAlphaGainVsOpenPriceScreenState();
 }
 
-class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVsOpenPriceScreen> {
+class _AnalysisAlphaGainVsOpenPriceScreenState
+    extends State<AnalysisAlphaGainVsOpenPriceScreen> {
   String? warningMessage = "";
   String? _selectedStock;
   List<LineChartBarData> actualVsComputedAlphaGraphData = [];
@@ -60,14 +62,14 @@ class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVs
     // 100 indicates fetching all records from starting
     isGraphLoading = true;
     try {
-      analysisAlphaGainVsOpenPriceResponse = await AnalysisAlphaGainVsOpenPriceRestApiService()
-          .analyticsAlphaGainVsOpenPriceGraph(AlphaGainVsOpenPriceRequest(
-          startDate: DateFormat('yyyy-MM-dd')
-              .format(_dateTimeState!.startFullDate),
-          endDate:
-          DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),
-          stockName: _selectedStock)
-      );
+      analysisAlphaGainVsOpenPriceResponse =
+          await AnalysisAlphaGainVsOpenPriceRestApiService()
+              .analyticsAlphaGainVsOpenPriceGraph(AlphaGainVsOpenPriceRequest(
+                  startDate: DateFormat('yyyy-MM-dd')
+                      .format(_dateTimeState!.startFullDate),
+                  endDate: DateFormat('yyyy-MM-dd')
+                      .format(_dateTimeState!.endFullDate),
+                  stockName: _selectedStock));
 
       if (analysisAlphaGainVsOpenPriceResponse!.status!) {
         if (analysisAlphaGainVsOpenPriceResponse!.data!.isNotEmpty) {
@@ -75,18 +77,16 @@ class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVs
           List<FlSpot> alpha5Gain = [];
           List<FlSpot> alpha10Gain = [];
           analysisAlphaGainVsOpenPriceResponse!.data!.forEach((stockData) {
-
             stockOwn.add(FlSpot(double.parse(stockData.price!.toString()),
                 stockData.stockOwn!.toDouble()));
 
             alpha5Gain.add(FlSpot(double.parse(stockData.price!.toString()),
                 double.parse(stockData.alpha5Gain!.toStringAsFixed(2))));
 
-            if(stockData.alpha10Gain != null) {
+            if (stockData.alpha10Gain != null) {
               alpha10Gain.add(FlSpot(double.parse(stockData.price!.toString()),
                   double.parse(stockData.alpha10Gain!.toStringAsFixed(2))));
             }
-
           });
           // actualVsComputedAlphaGraphData.add(LineChartBarData(
           //   spots: stockOwn,
@@ -195,7 +195,6 @@ class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVs
                 ),
                 maxY: null,
                 lineTouchData: LineTouchData(
-
                   touchTooltipData: LineTouchTooltipData(
                       getTooltipItems: (value) {
                         List<LineTooltipItem> tooltipData = [];
@@ -207,7 +206,8 @@ class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVs
                         // }
                         for (int i = 0; i < value.length; i++) {
                           if (i % 2 == 0) {
-                            tooltipData.add(LineTooltipItem("",
+                            tooltipData.add(LineTooltipItem(
+                                "",
                                 // "${i == 1 ? 'Price: ${value[i].x}\n' : ''}",
                                 TextStyle(color: Colors.white),
                                 textAlign: TextAlign.left,
@@ -218,20 +218,15 @@ class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVs
                                   //     TextStyle(color: Colors.white))
                                   TextSpan(
                                       text:
-                                      "Price: ${value[i].x}\n${(value[i].bar.color!.value == Colors.purple.value)
-                                          ? 'Alpha10 Gain'
-                                          : (value[i].bar.color!.value == Colors.orange.value)
-                                          ? 'Alpha5 Gain'
-                                          : 'Alpha Gain'
-                                      }: ${value[i].y}",
-                                      style:
-                                      TextStyle(color: Colors.white))
+                                          "Price: ${value[i].x}\n${(value[i].bar.color!.value == Colors.purple.value) ? 'Alpha10 Gain' : (value[i].bar.color!.value == Colors.orange.value) ? 'Alpha5 Gain' : 'Alpha Gain'}: ${value[i].y}",
+                                      style: TextStyle(color: Colors.white))
                                   // TextStyle(color: value[i].bar.color))
                                 ]));
                             // tooltipData.add(
                             //     LineTooltipItem("Nothing to show", TextStyle(fontSize: 0)));
                           } else {
-                            tooltipData.add(LineTooltipItem("",
+                            tooltipData.add(LineTooltipItem(
+                                "",
                                 // "${i == 1 ? 'Price: ${value[i].x}\n' : ''}",
                                 TextStyle(color: Colors.white),
                                 textAlign: TextAlign.left,
@@ -242,14 +237,8 @@ class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVs
                                   //     TextStyle(color: Colors.white))
                                   TextSpan(
                                       text:
-                                      "Price: ${value[i].x}\n${(value[i].bar.color!.value == Colors.purple.value)
-                                          ? 'Alpha10 Gain'
-                                          : (value[i].bar.color!.value == Colors.orange.value)
-                                          ? 'Alpha5 Gain'
-                                          : 'Alpha Gain'
-                                      }: ${value[i].y}",
-                                      style:
-                                      TextStyle(color: Colors.white))
+                                          "Price: ${value[i].x}\n${(value[i].bar.color!.value == Colors.purple.value) ? 'Alpha10 Gain' : (value[i].bar.color!.value == Colors.orange.value) ? 'Alpha5 Gain' : 'Alpha Gain'}: ${value[i].y}",
+                                      style: TextStyle(color: Colors.white))
                                   // TextStyle(color: value[i].bar.color))
                                 ]));
                           }
@@ -315,7 +304,7 @@ class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVs
                     ),
                   ),
                   topTitles:
-                  AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                      AxisTitles(sideTitles: SideTitles(showTitles: false)),
                   rightTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: false,
@@ -331,17 +320,16 @@ class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVs
                 ),
                 // backgroundColor: Colors.white,
               ),
-              duration: Duration(milliseconds: 150),
-              curve: Curves.linear,
-              // swapAnimationDuration: Duration(milliseconds: 150), // Optional
-              // swapAnimationCurve: Curves.linear, // Optional
+              // duration: Duration(milliseconds: 150),
+              // curve: Curves.linear,
+              swapAnimationDuration: Duration(milliseconds: 150), // Optional
+              swapAnimationCurve: Curves.linear, // Optional
             )),
         Container(
           alignment: Alignment.centerRight,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-
               // Icon(
               //   Icons.fiber_manual_record,
               //   color: Colors.blue,
@@ -408,7 +396,7 @@ class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVs
                       ),
                       Container(
                         margin:
-                        EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+                            EdgeInsets.symmetric(horizontal: 18, vertical: 5),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
@@ -428,22 +416,22 @@ class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVs
                       ),
                       _selectedAnalysisType!.itemId == 15 //7
                           ? (isGraphLoading)
-                          ?Container(
-                        height: MediaQuery.of(context).size.height * 0.5,
-                        child: Center(
-                            child: SizedBox(
-                              height: 30,
-                              width: 30,
-                              child: CircularProgressIndicator(
-                              ),
-                            )
-                        ),
-                      ):alphaGainVsOpenPriceWidget()
+                              ? Container(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.5,
+                                  child: Center(
+                                      child: SizedBox(
+                                    height: 30,
+                                    width: 30,
+                                    child: CircularProgressIndicator(),
+                                  )),
+                                )
+                              : alphaGainVsOpenPriceWidget()
                           : Container(
-                        margin: EdgeInsets.only(
-                            top: 10, left: 20, right: 20),
-                        child: Text(warningMessage!),
-                      ),
+                              margin:
+                                  EdgeInsets.only(top: 10, left: 20, right: 20),
+                              child: Text(warningMessage!),
+                            ),
                       // _selectedAnalysisType!.itemId == 14 //8
                       //     ? alphaGainAnalysisWidget()
                       //     : Container(
@@ -460,7 +448,7 @@ class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVs
               backButton: true,
               widthOfWidget: screenWidth,
               isForPop:
-              true, //these leadingAction button is not working, I have tired making it work, but it isn't.
+                  true, //these leadingAction button is not working, I have tired making it work, but it isn't.
             )
           ],
         ),
@@ -504,15 +492,15 @@ class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVs
                     "stock_name": widget.userSelectedStock,
                     'startDate': DateFormat('yyyy-MM-dd')
                         .format(_dateTimeState!.startFullDate),
-                    'endDate' : DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),
+                    'endDate': DateFormat('yyyy-MM-dd')
+                        .format(_dateTimeState!.endFullDate),
                   };
                   AnalysisAlphaGainVsOpenPriceRestApiService()
-                      .alphaGainVsOpenPriceAnalyticsCsv(
-                      data
-                    // ProfitVsPriceAnalyticsCsvRequest(
-                    //     stockName: widget.stockName,
-                    //     month: widget.duration)
-                  )
+                      .alphaGainVsOpenPriceAnalyticsCsv(data
+                          // ProfitVsPriceAnalyticsCsvRequest(
+                          //     stockName: widget.stockName,
+                          //     month: widget.duration)
+                          )
                       .then((value) {
                     Fluttertoast.showToast(msg: value!.message!);
                   }).catchError((err) {
