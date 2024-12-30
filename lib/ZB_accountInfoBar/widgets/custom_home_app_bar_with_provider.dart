@@ -210,7 +210,19 @@ class _CustomHomeAppBarWithProviderState
                   ),
                   Expanded(
                     child: (appConfigProvider.appConfigData.logo?.ddUrl != null)?Image.network(
-                      appConfigProvider.appConfigData.logo?.ddUrl ?? "",
+                      "${appConfigProvider.appConfigData.logo?.ddUrl ?? ""}",
+                      // "https://gratisography.com/wp-content/uploads/2024/10/gratisography-cool-cat-800x525.jpg",
+                      headers: {
+                        "Accept": "image/*",
+                      },
+                      errorBuilder: (context, error, stackTrace) {
+                        return Image.asset(
+                          "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                          fit: BoxFit.contain,
+                          height: MediaQuery.of(context).size.height * 0.04,
+                          width: MediaQuery.of(context).size.width * 0.125,
+                        );
+                      },
                       fit: BoxFit.contain,
                       height: MediaQuery.of(context).size.height * 0.04,
                       width: MediaQuery.of(context).size.width * 0.125,

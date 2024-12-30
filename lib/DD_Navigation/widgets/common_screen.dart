@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -116,6 +117,8 @@ class _CommonScreenState extends State<CommonScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<WebSocketServiceProvider>(context, listen: false)
           .startFetching();
+      AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+      appConfigProvider.getAppConfig();
     });
   }
 

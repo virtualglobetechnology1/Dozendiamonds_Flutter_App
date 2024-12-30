@@ -29,6 +29,11 @@ class AppConfigProvider extends ChangeNotifier {
 
 
       appConfigData = res;
+      print("below is dataddd");
+      print(appConfigData.logo?.ddUrl);
+      print(appConfigData.versionServer);
+      print(appConfigData.versionBackend);
+      print(appConfigData.versionFrontend);
 
       return true;
 
