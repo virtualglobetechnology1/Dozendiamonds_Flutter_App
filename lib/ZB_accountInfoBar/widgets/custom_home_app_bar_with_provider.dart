@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/services/num_formatting.dart';
+import '../../global/stateManagement/app_config_provider.dart';
 import '../stateManagement/custom_home_app_bar_provider.dart';
 
 class CustomHomeAppBarWithProvider extends StatefulWidget {
@@ -34,6 +35,7 @@ class _CustomHomeAppBarWithProviderState
   late NavigationProvider navigationProvider;
   late CurrencyConstants currencyConstants;
   late ThemeProvider themeProvider;
+  late AppConfigProvider appConfigProvider;
 
   @override
   void initState() {
@@ -207,7 +209,12 @@ class _CustomHomeAppBarWithProviderState
                     height: 5,
                   ),
                   Expanded(
-                    child: Image.asset(
+                    child: (appConfigProvider.appConfigData.logo?.ddUrl != null)?Image.network(
+                      appConfigProvider.appConfigData.logo?.ddUrl ?? "",
+                      fit: BoxFit.contain,
+                      height: MediaQuery.of(context).size.height * 0.04,
+                      width: MediaQuery.of(context).size.width * 0.125,
+                    ):Image.asset(
                       "lib/global/assets/logos/dozendiamond_logo.jpeg",
                       fit: BoxFit.contain,
                       height: MediaQuery.of(context).size.height * 0.04,
@@ -218,7 +225,7 @@ class _CustomHomeAppBarWithProviderState
                     height: 2,
                   ),
                   Text(
-                    "v${customHomeAppBarProvider.frontendVersion}.${customHomeAppBarProvider.backendVersion}.${customHomeAppBarProvider.databaseVersion}",
+                    "v${appConfigProvider.appConfigData.versionFrontend ?? customHomeAppBarProvider.frontendVersion}.${appConfigProvider.appConfigData.versionBackend ?? customHomeAppBarProvider.backendVersion}.${appConfigProvider.appConfigData.versionServer ?? customHomeAppBarProvider.databaseVersion}",
                     style: TextStyle(
                       color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
                     ),
@@ -236,6 +243,7 @@ class _CustomHomeAppBarWithProviderState
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
+    appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     customHomeAppBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);

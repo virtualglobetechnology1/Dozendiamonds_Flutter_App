@@ -9,6 +9,7 @@ import 'package:dozen_diamond/generic_socket/service/genericSocketService.dart';
 import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_provider.dart';
 
 import '../../monitor/screens/monitor_screen.dart';
+import '../../strategies/screens/strategies_screen.dart';
 import './bottom_nav_bar.dart';
 import './nav_drawer.dart';
 
@@ -102,6 +103,10 @@ class _CommonScreenState extends State<CommonScreen> {
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
         ), // 20
+        StrategiesScreen(
+          updateIndex: navigationProvider.onItemTapped,
+          isAuthenticationPresent: true,
+        ), // 21
       ];
 
   @override

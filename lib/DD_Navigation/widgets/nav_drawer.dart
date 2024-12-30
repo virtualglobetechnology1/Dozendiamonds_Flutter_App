@@ -337,6 +337,31 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                 InkWell(
                   onTap: () {
                     Navigator.of(context).pop();
+
+                    _navigationProvider.selectedIndex = 21;
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color:
+                      value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                    ),
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.app_registration_rounded,
+                        color:
+                        value.defaultTheme ? Colors.black : Colors.white70,
+                      ),
+                      title: Text(
+                        "Strategies",
+                        style: TextStyle(fontSize: 15),
+                      ),
+                    ),
+                  ),
+                ),
+
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pop();
                     Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (context) => const SettingPage(),

@@ -9,6 +9,7 @@ import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/socket_manager.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
+import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/screens/navigate_authentication_screen.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import 'package:flutter/material.dart';
@@ -38,6 +39,7 @@ class _SplashScreenState extends State<SplashScreen> {
   CurrencyConstants? _currencyConstantsProvider;
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   late WebSocketServiceProvider webSocketServiceProvider;
+  late AppConfigProvider appConfigProvider;
 
   void initState() {
     super.initState();
@@ -52,6 +54,7 @@ class _SplashScreenState extends State<SplashScreen> {
     _tradeMainProvider = Provider.of(context, listen: false);
     _currencyConstantsProvider = Provider.of(context, listen: false);
     webSocketServiceProvider = Provider.of(context, listen: false);
+    appConfigProvider = Provider.of(context, listen: false);
 
     // if (webSocketServiceProvider.status == "Disconnected") {
     //   webSocketServiceProvider.connect("ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717");
@@ -61,6 +64,7 @@ class _SplashScreenState extends State<SplashScreen> {
       _customHomeAppBarProvider!.getUserAccountDetails;
       FocusScope.of(context).requestFocus(pinFocusNode);
     });
+    appConfigProvider.getAppConfig();
     Future.delayed(Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
@@ -73,10 +77,12 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> callInitialApi() async {
+
     try {
       SharedPreferences value = await SharedPreferences.getInstance();
 
       if (value.getInt("reg_id") != null) {
+
         await _customHomeAppBarProvider!.fetchUserAccountDetails();
         await _customHomeAppBarProvider!.getAppPackageInfo();
 
@@ -112,8 +118,11 @@ class _SplashScreenState extends State<SplashScreen> {
                 child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-          Image.asset('lib/global/assets/logos/dozendiamond_logo.jpeg',
-              height: 100, width: 100),
+          Image.asset(
+              // 'lib/global/assets/logos/dozendiamond_logo.jpeg',
+              'lib/global/assets/logos/kosh_logo_without_bg.png',
+              color: Colors.white,
+              height: 400, width: 400),
         ]))));
   }
 }
