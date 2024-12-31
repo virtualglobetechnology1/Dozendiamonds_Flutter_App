@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -156,7 +157,7 @@ class _CommonScreenState extends State<CommonScreen> {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Text(
-              (Platform.isAndroid || Platform.isIOS)?"":"${dataStrings.version}",
+              (kIsWeb == true)?"${dataStrings.version}":"",
               style: const TextStyle(fontSize: 22, color: Colors.white),
             ),
           ),
