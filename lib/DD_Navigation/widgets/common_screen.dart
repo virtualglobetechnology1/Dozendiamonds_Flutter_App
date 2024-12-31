@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,6 +11,8 @@ import 'package:dozen_diamond/generic_socket/screens/blockScreen.dart';
 import 'package:dozen_diamond/generic_socket/service/genericSocketService.dart';
 import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_provider.dart';
 
+import '../../monitor/screens/monitor_screen.dart';
+import '../../strategies/screens/strategies_screen.dart';
 import './bottom_nav_bar.dart';
 import './nav_drawer.dart';
 
@@ -97,6 +102,14 @@ class _CommonScreenState extends State<CommonScreen> {
           isAuthenticationPresent: true,
         ),
         BrokerInfoScreen(),
+        MonitorScreen(
+          updateIndex: navigationProvider.onItemTapped,
+          isAuthenticationPresent: true,
+        ), // 20
+        StrategiesScreen(
+          updateIndex: navigationProvider.onItemTapped,
+          isAuthenticationPresent: true,
+        ), // 21
       ];
 
   @override
@@ -106,6 +119,8 @@ class _CommonScreenState extends State<CommonScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<WebSocketServiceProvider>(context, listen: false)
           .startFetching();
+      AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+      appConfigProvider.getAppConfig();
     });
   }
 
@@ -141,7 +156,7 @@ class _CommonScreenState extends State<CommonScreen> {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Text(
-              "${dataStrings.version}",
+              (Platform.isAndroid || Platform.isIOS)?"":"${dataStrings.version}",
               style: const TextStyle(fontSize: 22, color: Colors.white),
             ),
           ),

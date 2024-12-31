@@ -189,7 +189,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         margin: EdgeInsets.only(left: 70),
                         child: const Text(
                           'Review ladder',
-                          style: TextStyle(fontSize: 15),
+                          style: TextStyle(fontSize: 15, color: Colors.white ),
                         ),
                       ),
                     ),
@@ -212,9 +212,9 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     leading: Icon(
                       Icons.account_balance_wallet_outlined,
                     ),
-                    title: const Text(
+                    title: Text(
                       'Add Funds',
-                      style: TextStyle(fontSize: 15),
+                      style: TextStyle(fontSize: 15,color: value.defaultTheme ? Colors.black : Colors.white ),
                     ),
                   ),
                 ),
@@ -233,9 +233,9 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       width: 25,
                       color: value.defaultTheme ? Colors.black : Colors.white70,
                     ),
-                    title: const Text(
+                    title:  Text(
                       'Create ladder',
-                      style: TextStyle(fontSize: 15),
+                      style: TextStyle(fontSize: 15,color: value.defaultTheme ? Colors.black : Colors.white ),
                     ),
                   ),
                 ),
@@ -254,9 +254,10 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       width: 25,
                       color: value.defaultTheme ? Colors.black : Colors.white70,
                     ),
-                    title: const Text(
+                    title: Text(
                       'Trade',
-                      style: TextStyle(fontSize: 15),
+                      style: TextStyle(fontSize: 15,
+                        color: value.defaultTheme ? Colors.black :Colors.white ),
                     ),
                   ),
                 ),
@@ -275,9 +276,9 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       width: 25,
                       color: value.defaultTheme ? Colors.black : Colors.white70,
                     ),
-                    title: const Text(
+                    title: Text(
                       'Analytics',
-                      style: TextStyle(fontSize: 15),
+                      style: TextStyle(fontSize: 15,color:value.defaultTheme ? Colors.black : Colors.white ),
                     ),
                   ),
                 ),
@@ -302,12 +303,66 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         value.defaultTheme ? Colors.black : Colors.white70,
                       ),
                       title: Text(
-                        "Demate Info",
-                        style: TextStyle(fontSize: 15),
+                        "Demat Info",
+                        style: TextStyle(fontSize: 15,color: value.defaultTheme ? Colors.black :Colors.white),
                       ),
                     ),
                   ),
                 ),
+
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pop();
+
+                    _navigationProvider.selectedIndex = 20;
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color:
+                      value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                    ),
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.monitor,
+                        color:
+                        value.defaultTheme ? Colors.black : Colors.white70,
+                      ),
+                      title: Text(
+                        "Monitor",
+                        style: TextStyle(fontSize: 15,color: value.defaultTheme ? Colors.black :Colors.white),
+                      ),
+                    ),
+                  ),
+                ),
+
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pop();
+
+                    _navigationProvider.selectedIndex = 21;
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color:
+                      value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                    ),
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.app_registration_rounded,
+                        color:
+                        value.defaultTheme ? Colors.black : Colors.white70,
+                      ),
+                      title: Text(
+                        "Strategies",
+                        style: TextStyle(
+                            fontSize: 15,
+                          color: value.defaultTheme ? Colors.black :Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
                 InkWell(
                   onTap: () {
                     Navigator.of(context).pop();
@@ -330,7 +385,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       ),
                       title: Text(
                         "Settings",
-                        style: TextStyle(fontSize: 15),
+                        style: TextStyle(fontSize: 15,color: value.defaultTheme ? Colors.black :Colors.white ),
                       ),
                     ),
                   ),
@@ -352,9 +407,9 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       Icons.loop,
                       color: value.defaultTheme ? Colors.black : Colors.white70,
                     ),
-                    title: const Text(
+                    title: Text(
                       'Reset complete simulation',
-                      style: TextStyle(fontSize: 15),
+                      style: TextStyle(fontSize: 15,color: value.defaultTheme ? Colors.black :Colors.white),
                     ),
                   ),
                 ),
@@ -392,9 +447,9 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       width: 25,
                       color: value.defaultTheme ? Colors.black : Colors.white70,
                     ),
-                    title: const Text(
+                    title: Text(
                       'Log Out',
-                      style: TextStyle(fontSize: 15),
+                      style: TextStyle(fontSize: 15,color: value.defaultTheme ? Colors.black :Colors.white),
                     ),
                   ),
                 ),

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/global/constants/data_string.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
@@ -325,7 +327,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
       Padding(
         padding: const EdgeInsets.all(8.0),
         child: Text(
-          "${DataStrings().version}",
+          (Platform.isAndroid || Platform.isIOS)?"":"${DataStrings().version}",
           style: TextStyle(fontSize: 22),
         ),
       )

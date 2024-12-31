@@ -272,7 +272,12 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                           CrossAxisAlignment
                                                               .end,
                                                       children: [
-                                                        Text(
+                                                        (webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == null || webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == "null")
+                                                            ?SizedBox(
+                                                          height: 20,
+                                                          width: 20,
+                                                          child: CircularProgressIndicator(),
+                                                        ):Text(
                                                           "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] ?? ""))}",
                                                           style: TextStyle(
                                                               color: stock
@@ -285,7 +290,8 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                         SizedBox(
                                                           height: 4,
                                                         ),
-                                                        Text(
+                                                        (webSocketServiceProvider.updatedAtList[(stock.wlTickerId)] == null || webSocketServiceProvider.updatedAtList[(stock.wlTickerId)] == "null")
+                                                            ?Container():Text(
                                                           "${webSocketServiceProvider.updatedAtList[stock.wlTickerId]}",
                                                           style: TextStyle(
                                                               color:

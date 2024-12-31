@@ -1942,7 +1942,7 @@ class _LadderTabState extends State<LadderTab> {
                     (_tradeMainProvider?.tradingOptions ==
                         TradingOptions
                             .simulationTradingWithSimulatedPrices)?"${amountToInrFormat(context, stockLadderData.currentPrice)}"
-                        :"${amountToInrFormat(context, webSocketServiceProvider.latestPriceMap[stockLadderData.stockName])}",
+                        :"${amountToInrFormat(context, webSocketServiceProvider.lastTradedPriceResponseMap[stockLadderData.ladders[0].ladTickerId])}",
                     // "${amountToInrFormat(context, stockLadderData.currentPrice)}",
                     style: TextStyle(
                         fontSize: 16,

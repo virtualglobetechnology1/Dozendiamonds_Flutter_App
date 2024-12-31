@@ -391,10 +391,10 @@ class _SearchPageState extends State<SearchPage> {
     return searchProvider.selectedStockList.data!.map((selectedStock) {
       return Container(
         margin: EdgeInsets.symmetric(vertical: 3, horizontal: 3),
-        padding: EdgeInsets.only(
-          right: 5,
-          left: 5,
-        ),
+        // padding: EdgeInsets.only(
+        //   right: 5,
+        //   left: 5,
+        // ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(7),
           color: themeProvider.defaultTheme ? Colors.black : Colors.transparent,
@@ -404,6 +404,9 @@ class _SearchPageState extends State<SearchPage> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            SizedBox(
+              width: 8,
+            ),
             Text(selectedStock.ssTicker,
                 style: TextStyle(
                     color: themeProvider.defaultTheme
@@ -413,8 +416,8 @@ class _SearchPageState extends State<SearchPage> {
               width: 2,
             ),
             IconButton(
-                constraints: BoxConstraints(
-                    maxHeight: 35, minHeight: 35, minWidth: 30, maxWidth: 30),
+                // constraints: BoxConstraints(
+                //     maxHeight: 35, minHeight: 35, minWidth: 30, maxWidth: 30),
                 padding: EdgeInsets.zero,
                 onPressed: () async {
                   // bool _stockInListExist = false;

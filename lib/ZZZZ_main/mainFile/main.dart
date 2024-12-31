@@ -34,6 +34,7 @@ import '../../global/services/stock_price_listener.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
 
+import '../../global/stateManagement/app_config_provider.dart';
 import '../../manage_brokers/5paisa/stateManagement/5paisa_broker_provider.dart';
 import '../../manage_brokers/ICICISecurities/stateManagement/icici_security_provider.dart';
 import '../../manage_brokers/angle_one/stateManagement/angle_one_broker_provider.dart';
@@ -47,6 +48,7 @@ import '../../modify_ladder_target_price/stateManagment/modifyLadderTargetPriceP
 import '../../move_funds_to_ladder/stateManagement/move_funds_to_ladder_provider.dart';
 import '../../replicate_or_reduce/stateManagement/replicate_or_reduce_provider.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
+import '../../strategies/stateManagement/strategies_provider.dart';
 import '../../subscriptions/stateManagement/subscription_provider.dart';
 import '../../watchlist/stateManagement/watchlist_provider.dart';
 import '../services/push_notification.dart';
@@ -160,9 +162,17 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: EmptyLadderProvider()),
         ChangeNotifierProvider.value(value: MotilalOswalBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: BrokerInfoProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: StrategiesProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: AppConfigProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
+          builder: (context, child) {
+            return MediaQuery(
+                data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(0.9)),
+                child: child!
+            );
+          },
           debugShowCheckedModeBanner: false,
           title: 'Flutter LoginPage',
           theme: value.defaultTheme

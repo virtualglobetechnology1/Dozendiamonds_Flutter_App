@@ -652,7 +652,7 @@ class _MainPageState extends State<MainPage>
                                               color:
                                                   (themeProvider.defaultTheme)
                                                       ? Colors.white
-                                                      : null)),
+                                                      : Colors.white)),
                                     ],
                                   ),
                                 ),
@@ -1299,7 +1299,7 @@ class _MainPageState extends State<MainPage>
                         fontSize: 12,
                         color: (themeProvider.defaultTheme)
                             ? Colors.white
-                            : null)));
+                            : Colors.white)));
   }
 
   Widget tradeTabBarChildrenWidget(
@@ -1421,7 +1421,7 @@ class _MainPageState extends State<MainPage>
                                                 style: TextStyle(
                                                     color: (themeProvider.defaultTheme)
                                                         ? Colors.white
-                                                        : null)))
+                                                        : Colors.white)))
                                         : ElevatedButton(
                                             style: ButtonStyle(
                                                 backgroundColor:
@@ -1437,7 +1437,7 @@ class _MainPageState extends State<MainPage>
                                                 style: TextStyle(
                                                     color: (themeProvider.defaultTheme)
                                                         ? Colors.white
-                                                        : null))),
+                                                        : Colors.white))),
                                   if (_tradeMainProvider?.tradingOptions ==
                                           TradingOptions
                                               .simulationTradingWithSimulatedPrices &&
