@@ -5,22 +5,17 @@ import 'package:flutter_tex/flutter_tex.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 
 class FormulaScreen extends StatefulWidget {
-
-
   @override
   State<FormulaScreen> createState() => _FormulaScreenState();
 }
 
-
 class _FormulaScreenState extends State<FormulaScreen> {
-
   bool showFormula = false;
   @override
   void initState() {
     super.initState();
-    if(mounted) {
-
-      setState((){
+    if (mounted) {
+      setState(() {
         showFormula = true;
       });
     }
@@ -65,28 +60,29 @@ class _FormulaScreenState extends State<FormulaScreen> {
                       //   width: 20,
                       //   color: Colors.red
                       // ),
+//         TeXView(
+                      //           renderingEngine: TeXViewRenderingEngine.mathjax(),
+                      //           child: TeXViewDocument(
+                      //             r"""
+                      // <p>The formula for calculating extra cash is:</p>
+                      // $$\text{Extra Cash} =  \frac{\text{Order Size} \times \text{Step Size}}{2}$$
+                      // """,
+                      //             style: TeXViewStyle(
+                      //               padding: TeXViewPadding.all(10),
+                      //               fontStyle: TeXViewFontStyle(
+                      //
+                      //               ),
+                      //               backgroundColor: Colors.white,
+                      //             ),
+                      //           ),
+                      //         ),
 
-              //         TeXView(
-              //           renderingEngine: TeXViewRenderingEngine.mathjax(),
-              //           child: TeXViewDocument(
-              //             r"""
-              // <p>The formula for calculating extra cash is:</p>
-              // $$\text{Extra Cash} =  \frac{\text{Order Size} \times \text{Step Size}}{2}$$
-              // """,
-              //             style: TeXViewStyle(
-              //               padding: TeXViewPadding.all(10),
-              //               fontStyle: TeXViewFontStyle(
-              //
-              //               ),
-              //               backgroundColor: Colors.white,
-              //             ),
-              //           ),
-              //         ),
-
-                      (showFormula)?Container(
+                      (showFormula)
+                          ? Container(
                         height: MediaQuery.of(context).size.height * 0.8,
                         child: TeXView(
-                          renderingEngine: TeXViewRenderingEngine.mathjax(),
+                          renderingEngine:
+                          TeXViewRenderingEngine.mathjax(),
                           child: TeXViewDocument(
                             r"""
                           <html>
@@ -100,44 +96,51 @@ class _FormulaScreenState extends State<FormulaScreen> {
           </style>
         </head>
         <body>
-              <p>The formula for calculating \( K \) is:</p>
+              <p>1. calculate \( K \):</p>
               $$K = \frac{\text{Target Price}}{\text{Initial Buy Price}}$$
-              
-              <p>The formula for calculating extra cash is:</p>
+              <hr>
+              <br>
+              <p>2. calculate extra cash:</p>
               $$\text{Extra Cash} =  \frac{\text{Order Size} \times \text{Step Size}}{2}$$
-              
-              <p>The formula for calculating Initial Buy Cash is:</p>
+              <hr>
+              <br>
+              <p>3. calculate Initial Buy Cash:</p>
               $$\text{Initial Buy Cash} = \text{Cash allocated} \cdot \frac{2k - 2}{2k - 1}$$
-              
-              <p>The formula for calculating Initial Buy Quantity is:</p>
+              <hr>
+              <br>
+              <p>4. calculate Initial Buy Quantity:</p>
               $$\text{Initial Buy Quantity} = \left\lfloor \frac{\text{Initial Buy Cash}}{\text{Initial Buy Price}} \right\rfloor$$
-              
-              <p>The formula for calculating Actual Initial Buy Cash is:</p>
+              <hr>
+              <br>
+              <p>5. calculate Actual Initial Buy Cash:</p>
               $$\text{Actual Initial Buy Cash} = \text{Initial Buy Quantity} \times \text{Initial Buy Price}$$
-              
-              <p>The formula for calculating Order Size is:</p>
+              <hr>
+              <br>
+              <p>6. calculate Order Size:</p>
               $$\text{Order Size} = \left\lfloor \frac{\text{Target Price} - \text{Initial Buy Price}}{\text{Number of Steps above}} \right\rfloor$$
-              
-              <p>The formula for calculating Step Size is:</p>
+              <hr>
+              <br>
+              <p>7. calculate Step Size:</p>
               $$\text{Step Size} = \frac{\text{Initial Buy Price}}{\text{Number of Steps above}}$$
-              
-              <p>The formula for calculating Number of Steps Below is:</p>
+              <hr>
+              <br>
+              <p>8. calculate Number of Steps Below:</p>
               $$\text{Number of Steps Below} = \frac{\text{Initial Buy Price}}{\text{Step Size}}$$
-              
-              <p>The formula for calculating Cash Needed is:</p>
+              <hr>
+              <br>
+              <p>9. calculate Cash Needed:</p>
               $$\text{Cash Needed} = \frac{\text{Current Price}}{2} \times \text{Number of Steps Below} \times \text{Order Size}$$
               </body>
-      </html>""",
+</html>""",
                             style: TeXViewStyle(
                               padding: TeXViewPadding.all(10),
-                              fontStyle: TeXViewFontStyle(
-
-                              ),
+                              fontStyle: TeXViewFontStyle(),
                               backgroundColor: Colors.black,
                             ),
                           ),
                         ),
-                      ):Container()
+                      )
+                          : Container()
                     ],
                   ),
                 ),
