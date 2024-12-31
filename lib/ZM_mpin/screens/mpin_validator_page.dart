@@ -5,6 +5,7 @@ import 'package:dozen_diamond/global/constants/data_string.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_provider.dart';
+import 'package:flutter/foundation.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
@@ -327,7 +328,7 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
       Padding(
         padding: const EdgeInsets.all(8.0),
         child: Text(
-          (Platform.isAndroid || Platform.isIOS)?"":"${DataStrings().version}",
+          (kIsWeb == true)?"${DataStrings().version}":"",
           style: TextStyle(fontSize: 22),
         ),
       )
