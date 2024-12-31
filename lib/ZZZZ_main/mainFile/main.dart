@@ -167,6 +167,12 @@ class _MyAppState extends State<MyApp> {
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
+          builder: (context, child) {
+            return MediaQuery(
+                data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(0.9)),
+                child: child!
+            );
+          },
           debugShowCheckedModeBanner: false,
           title: 'Flutter LoginPage',
           theme: value.defaultTheme
