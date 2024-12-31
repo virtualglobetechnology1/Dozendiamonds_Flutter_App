@@ -214,6 +214,7 @@ class _CustomHomeAppBarWithProviderState
                       // "https://gratisography.com/wp-content/uploads/2024/10/gratisography-cool-cat-800x525.jpg",
                       headers: {
                         "Accept": "image/*",
+                        'Access-Control-Allow-Origin': '*'
                       },
                       errorBuilder: (context, error, stackTrace) {
                         return Image.asset(
