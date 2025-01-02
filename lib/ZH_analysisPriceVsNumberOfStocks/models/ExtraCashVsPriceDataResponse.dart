@@ -77,8 +77,8 @@ class Data implements ApiRequestResponse {
   Data fromJson(Map<String, dynamic> json) {
     tradeNumber = json['trade_number'];
     stockName = json['stock_name'];
-    extraCash = json['extra cash'];
-    price = json['price'];
+    extraCash = json['extra cash'].toDouble();
+    price = json['price'].toDouble();
     numberOfStocks = json['number_of_stocks'];
     type = json['number_of_stocks'] > 0 ? "Buy" : "Sell";
     return this;
