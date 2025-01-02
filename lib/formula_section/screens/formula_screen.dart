@@ -16,6 +16,8 @@ class _FormulaScreenState extends State<FormulaScreen> {
     super.initState();
     if (mounted) {
       setState(() {
+    if (mounted) {
+      setState(() {
         showFormula = true;
       });
     }
@@ -98,7 +100,11 @@ class _FormulaScreenState extends State<FormulaScreen> {
         </head>
         <body>
               <p>1. calculate \( K \):</p>
+              <p>1. calculate \( K \):</p>
               $$K = \frac{\text{Target Price}}{\text{Initial Buy Price}}$$
+              <hr>
+              <br>
+              <p>2. calculate extra cash:</p>
               <hr>
               <br>
               <p>2. calculate extra cash:</p>
@@ -106,7 +112,13 @@ class _FormulaScreenState extends State<FormulaScreen> {
               <hr>
               <br>
               <p>3. calculate Initial Buy Cash:</p>
+              <hr>
+              <br>
+              <p>3. calculate Initial Buy Cash:</p>
               $$\text{Initial Buy Cash} = \text{Cash allocated} \cdot \frac{2k - 2}{2k - 1}$$
+              <hr>
+              <br>
+              <p>4. calculate Initial Buy Quantity:</p>
               <hr>
               <br>
               <p>4. calculate Initial Buy Quantity:</p>
@@ -114,7 +126,13 @@ class _FormulaScreenState extends State<FormulaScreen> {
               <hr>
               <br>
               <p>5. calculate Actual Initial Buy Cash:</p>
+              <hr>
+              <br>
+              <p>5. calculate Actual Initial Buy Cash:</p>
               $$\text{Actual Initial Buy Cash} = \text{Initial Buy Quantity} \times \text{Initial Buy Price}$$
+              <hr>
+              <br>
+              <p>6. calculate Order Size:</p>
               <hr>
               <br>
               <p>6. calculate Order Size:</p>
@@ -122,11 +140,20 @@ class _FormulaScreenState extends State<FormulaScreen> {
               <hr>
               <br>
               <p>7. calculate Step Size:</p>
+              <hr>
+              <br>
+              <p>7. calculate Step Size:</p>
               $$\text{Step Size} = \frac{\text{Initial Buy Price}}{\text{Number of Steps above}}$$
               <hr>
               <br>
               <p>8. calculate Number of Steps Below:</p>
+              <hr>
+              <br>
+              <p>8. calculate Number of Steps Below:</p>
               $$\text{Number of Steps Below} = \frac{\text{Initial Buy Price}}{\text{Step Size}}$$
+              <hr>
+              <br>
+              <p>9. calculate Cash Needed:</p>
               <hr>
               <br>
               <p>9. calculate Cash Needed:</p>

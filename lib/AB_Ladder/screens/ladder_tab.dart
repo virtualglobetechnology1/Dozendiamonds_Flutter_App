@@ -477,7 +477,12 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   title: Text(
                     "Add Cash to ladder",
-                    style: TextStyle(fontSize: 16),
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: (themeProvider.defaultTheme) // value.defaultTheme
+                          ? Colors.black
+                          : Colors.white,
+                  ),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -549,7 +554,12 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   title: Text(
                     "Withdraw Cash from ladder",
-                    style: TextStyle(fontSize: 16),
+                    style: TextStyle(
+                        fontSize: 16,
+                      color: (themeProvider.defaultTheme) // value.defaultTheme
+                          ? Colors.black
+                          : Colors.white,
+                    ),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -621,7 +631,12 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   title: Text(
                     "Merge two ladders",
-                    style: TextStyle(fontSize: 16),
+                    style: TextStyle(
+                        fontSize: 16,
+                      color: (themeProvider.defaultTheme) // value.defaultTheme
+                          ? Colors.black
+                          : Colors.white,
+                    ),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -704,7 +719,12 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   title: Text(
                     "Adjust Target",
-                    style: TextStyle(fontSize: 16),
+                    style: TextStyle(
+                        fontSize: 16,
+                      color: (themeProvider.defaultTheme) // value.defaultTheme
+                          ? Colors.black
+                          : Colors.white,
+                    ),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -750,7 +770,12 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   title: Text(
                     "Adjust step size",
-                    style: TextStyle( fontSize: 16),
+                    style: TextStyle(
+                        fontSize: 16,
+                      color: (themeProvider.defaultTheme) // value.defaultTheme
+                          ? Colors.black
+                          : Colors.white,
+                    ),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -796,7 +821,12 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   title: Text(
                     "Adjust order size",
-                    style: TextStyle( fontSize: 16),
+                    style: TextStyle(
+                        fontSize: 16,
+                      color: (themeProvider.defaultTheme) // value.defaultTheme
+                          ? Colors.black
+                          : Colors.white,
+                    ),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -842,7 +872,12 @@ class _LadderTabState extends State<LadderTab> {
                   ),
                   title: Text(
                     "Move Funds to Ladder",
-                    style: TextStyle(fontSize: 16),
+                    style: TextStyle(
+                        fontSize: 16,
+                      color: (themeProvider.defaultTheme) // value.defaultTheme
+                          ? Colors.black
+                          : Colors.white,
+                    ),
                   ),
                   onTap: () async {
                     Navigator.pop(context);
@@ -931,7 +966,12 @@ class _LadderTabState extends State<LadderTab> {
                     ladderData.ladStatus != FilterOption.cashEmpty
                         ? "Make Ladder Cash Empty"
                         : "Put Cash in empty ladder",
-                    style: TextStyle(fontSize: 16),
+                    style: TextStyle(
+                        fontSize: 16,
+                      color: (themeProvider.defaultTheme) // value.defaultTheme
+                          ? Colors.black
+                          : Colors.white,
+                    ),
                   ),
                   onTap: () async {
                     emptyLadderProvider.ladStatus = ladderData.ladStatus;
