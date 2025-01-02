@@ -273,11 +273,23 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                               .end,
                                                       children: [
                                                         (webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == null || webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == "null")
-                                                            ?SizedBox(
-                                                          height: 20,
-                                                          width: 20,
-                                                          child: CircularProgressIndicator(),
-                                                        ):Text(
+                                                            ?
+                                                        // SizedBox(
+                                                        //   height: 20,
+                                                        //   width: 20,
+                                                        //   child: CircularProgressIndicator(),
+                                                        // )
+                                                        Text(
+                                                          "-",
+                                                          style: TextStyle(
+                                                              color: stock
+                                                                  .isPositive!
+                                                                  ? Colors.green
+                                                                  : Colors.red,
+                                                              // fontWeight: FontWeight.bold,
+                                                              fontSize: 18),
+                                                        )
+                                                            :Text(
                                                           "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] ?? ""))}",
                                                           style: TextStyle(
                                                               color: stock

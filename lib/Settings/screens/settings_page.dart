@@ -16,6 +16,7 @@ import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
 
 import '../../formula_section/screens/formula_screen.dart';
 import '../../global/constants/shared_preferences_manager.dart';
+import '../../global/stateManagement/app_config_provider.dart';
 import '../../manage_brokers/screens/broker_list.dart';
 import '../../subscriptions/screens/subscriptions_list_screen.dart';
 import '../../subscriptions/stateManagement/subscription_provider.dart';
@@ -35,6 +36,7 @@ class _SettingPageState extends State<SettingPage> {
   TextStyle checkerFont = TextStyle(fontSize: 16);
   late SettingProvider settingProvider;
   late SubscriptionProvider subscriptionProvider;
+  late AppConfigProvider appConfigProvider;
   //
   late CurrencyConstants currencyConstants;
   void initState() {
@@ -353,6 +355,7 @@ class _SettingPageState extends State<SettingPage> {
     settingProvider = Provider.of<SettingProvider>(context, listen: true);
     subscriptionProvider = Provider.of<SubscriptionProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -421,7 +424,9 @@ class _SettingPageState extends State<SettingPage> {
                         // ),
                         // ladderOption(),
 
-                        subscriptionOption(context),
+                        (appConfigProvider.appConfigData.subscriptionEnable! == false)
+                            ?Container()
+                            :subscriptionOption(context),
 
                         manageBrokersOption(context),
 

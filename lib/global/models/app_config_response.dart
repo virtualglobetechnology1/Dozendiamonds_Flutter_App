@@ -4,6 +4,8 @@ class AppConfigResponse {
   String? versionBackend;
   String? versionServer;
   Logo? logo;
+  bool? subscriptionEnable;
+  bool? realTradingEnable;
   Developer? developer;
   Features? features;
   ApiConfig? apiConfig;
@@ -15,40 +17,46 @@ class AppConfigResponse {
         this.versionBackend,
         this.versionServer,
         this.logo,
+        this.subscriptionEnable = true,
+        this.realTradingEnable = true,
         this.developer,
         this.features,
         this.apiConfig,
         this.buildInfo});
 
   AppConfigResponse.fromJson(Map<String, dynamic> json) {
-    appName = json['appName'];
+    appName = json['app_name'];
     versionFrontend = json['version_frontend'];
     versionBackend = json['version_backend'];
     versionServer = json['version_server'];
     logo = json['logo'] != null ? new Logo.fromJson(json['logo']) : null;
+    subscriptionEnable = json['subscription_enable'];
+    realTradingEnable = json['realTrading_enable'];
     developer = json['developer'] != null
         ? new Developer.fromJson(json['developer'])
         : null;
     features = json['features'] != null
         ? new Features.fromJson(json['features'])
         : null;
-    apiConfig = json['apiConfig'] != null
-        ? new ApiConfig.fromJson(json['apiConfig'])
+    apiConfig = json['api_config'] != null
+        ? new ApiConfig.fromJson(json['api_config'])
         : null;
-    buildInfo = json['buildInfo'] != null
-        ? new BuildInfo.fromJson(json['buildInfo'])
+    buildInfo = json['build_info'] != null
+        ? new BuildInfo.fromJson(json['build_info'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['appName'] = this.appName;
+    data['app_name'] = this.appName;
     data['version_frontend'] = this.versionFrontend;
     data['version_backend'] = this.versionBackend;
     data['version_server'] = this.versionServer;
     if (this.logo != null) {
       data['logo'] = this.logo!.toJson();
     }
+    data['subscription_enable'] = this.subscriptionEnable;
+    data['realTrading_enable'] = this.realTradingEnable;
     if (this.developer != null) {
       data['developer'] = this.developer!.toJson();
     }
@@ -56,10 +64,10 @@ class AppConfigResponse {
       data['features'] = this.features!.toJson();
     }
     if (this.apiConfig != null) {
-      data['apiConfig'] = this.apiConfig!.toJson();
+      data['api_config'] = this.apiConfig!.toJson();
     }
     if (this.buildInfo != null) {
-      data['buildInfo'] = this.buildInfo!.toJson();
+      data['build_info'] = this.buildInfo!.toJson();
     }
     return data;
   }
@@ -93,14 +101,14 @@ class Developer {
 
   Developer.fromJson(Map<String, dynamic> json) {
     name = json['name'];
-    contactEmail = json['contactEmail'];
+    contactEmail = json['contact_email'];
     website = json['website'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['name'] = this.name;
-    data['contactEmail'] = this.contactEmail;
+    data['contact_email'] = this.contactEmail;
     data['website'] = this.website;
     return data;
   }
@@ -114,16 +122,16 @@ class Features {
   Features({this.darkMode, this.offlineSupport, this.multiLanguage});
 
   Features.fromJson(Map<String, dynamic> json) {
-    darkMode = json['darkMode'];
-    offlineSupport = json['offlineSupport'];
-    multiLanguage = json['multiLanguage'].cast<String>();
+    darkMode = json['dark_mode'];
+    offlineSupport = json['offline_support'];
+    multiLanguage = json['multi_language'].cast<String>();
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['darkMode'] = this.darkMode;
-    data['offlineSupport'] = this.offlineSupport;
-    data['multiLanguage'] = this.multiLanguage;
+    data['dark_mode'] = this.darkMode;
+    data['offline_support'] = this.offlineSupport;
+    data['multi_language'] = this.multiLanguage;
     return data;
   }
 }
@@ -135,13 +143,13 @@ class ApiConfig {
   ApiConfig({this.baseUrl, this.timeout});
 
   ApiConfig.fromJson(Map<String, dynamic> json) {
-    baseUrl = json['baseUrl'];
+    baseUrl = json['base_url'];
     timeout = json['timeout'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['baseUrl'] = this.baseUrl;
+    data['base_url'] = this.baseUrl;
     data['timeout'] = this.timeout;
     return data;
   }
@@ -154,14 +162,14 @@ class BuildInfo {
   BuildInfo({this.buildDate, this.buildNumber});
 
   BuildInfo.fromJson(Map<String, dynamic> json) {
-    buildDate = json['buildDate'];
-    buildNumber = json['buildNumber'];
+    buildDate = json['build_date'];
+    buildNumber = json['build_number'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['buildDate'] = this.buildDate;
-    data['buildNumber'] = this.buildNumber;
+    data['build_date'] = this.buildDate;
+    data['build_number'] = this.buildNumber;
     return data;
   }
 }

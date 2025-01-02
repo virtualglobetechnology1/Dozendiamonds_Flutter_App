@@ -69,7 +69,7 @@ class _AnalysisAlphaGainVsOpenPriceScreenState extends State<AnalysisAlphaGainVs
           stockName: _selectedStock)
       );
 
-      if (analysisAlphaGainVsOpenPriceResponse!.status!) {
+      if (analysisAlphaGainVsOpenPriceResponse!.status! && analysisAlphaGainVsOpenPriceResponse!.data != null) {
         if (analysisAlphaGainVsOpenPriceResponse!.data!.isNotEmpty) {
           List<FlSpot> stockOwn = [];
           List<FlSpot> alpha5Gain = [];
