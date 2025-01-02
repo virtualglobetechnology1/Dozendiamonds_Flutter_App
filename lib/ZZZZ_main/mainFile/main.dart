@@ -160,7 +160,8 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(
             value: AngleOneBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: EmptyLadderProvider()),
-        ChangeNotifierProvider.value(value: MotilalOswalBrokersProvider(navigatorKey)),
+        ChangeNotifierProvider.value(
+            value: MotilalOswalBrokersProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: BrokerInfoProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: StrategiesProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: AppConfigProvider(navigatorKey)),
@@ -169,9 +170,8 @@ class _MyAppState extends State<MyApp> {
         return MaterialApp(
           builder: (context, child) {
             return MediaQuery(
-                data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(0.9)),
-                child: child!
-            );
+                data: MediaQuery.of(context).copyWith(textScaleFactor: 0.9),
+                child: child!);
           },
           debugShowCheckedModeBanner: false,
           title: 'Flutter LoginPage',
