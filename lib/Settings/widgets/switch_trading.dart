@@ -156,8 +156,49 @@ Widget switchTarding() {
                       ],
                     ),
 
-                    (appConfigProvider.appConfigData.realTradingEnable! == false)
+                    (appConfigProvider.appConfigData.realTradingEnable != null)
+                        ?(appConfigProvider.appConfigData.realTradingEnable! == false)
                         ?Container():Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text("Real Trading",
+                              style: TextStyle(fontSize: 16)),
+                        ),
+                        Switch(
+                          value:
+                          value.tradingOptions == TradingOptions.paperCash
+                              ? true
+                              : false,
+                          onChanged: (value1) => {
+                            Fluttertoast.showToast(
+                                msg: "Real Market trading is currently locked")
+                            // if (value1)
+                            //   {
+                            //     showDialog(
+                            //       context: context,
+                            //       builder: (context) {
+                            //         return showConfirmationDialog(
+                            //             0, "Real Time Trading");
+                            //       },
+                            //     ),
+                            //   }
+                            // else
+                            //   {
+                            //     showDialog(
+                            //         context: context,
+                            //         builder: (context) {
+                            //           return showWarningDialog(
+                            //               "Real Time Trading");
+                            //         })
+                            //   },
+                          },
+                          inactiveTrackColor: Colors.grey,
+                          inactiveThumbColor: Colors.white,
+                          activeColor: const Color(0xFF0099CC),
+                        ),
+                      ],
+                    ):Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(

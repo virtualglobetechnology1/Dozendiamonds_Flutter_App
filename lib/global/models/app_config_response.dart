@@ -31,7 +31,7 @@ class AppConfigResponse {
     versionServer = json['version_server'];
     logo = json['logo'] != null ? new Logo.fromJson(json['logo']) : null;
     subscriptionEnable = json['subscription_enable'];
-    realTradingEnable = json['realTrading_enable'];
+    realTradingEnable = json['real_trading_enable'];
     developer = json['developer'] != null
         ? new Developer.fromJson(json['developer'])
         : null;
@@ -56,7 +56,7 @@ class AppConfigResponse {
       data['logo'] = this.logo!.toJson();
     }
     data['subscription_enable'] = this.subscriptionEnable;
-    data['realTrading_enable'] = this.realTradingEnable;
+    data['real_trading_enable'] = this.realTradingEnable;
     if (this.developer != null) {
       data['developer'] = this.developer!.toJson();
     }
