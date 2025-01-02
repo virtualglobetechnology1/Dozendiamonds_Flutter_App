@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
+import '../../global/stateManagement/app_config_provider.dart';
+
 Widget showConfirmationDialog(
     int indexValue, String message, BuildContext context) {
   return AlertDialog(
@@ -57,6 +59,7 @@ Widget showWarningDialog(String message, BuildContext context) {
 
 Widget switchTarding() {
   return Consumer<TradeMainProvider>(builder: (context, value, child) {
+    AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen:  true);
     if (value.tradingOptions == null) {
       return Center(child: CircularProgressIndicator());
     } else {
@@ -110,9 +113,9 @@ Widget switchTarding() {
                         ),
                       ],
                     ),
-                    SizedBox(
-                      height: 5,
-                    ),
+                    // SizedBox(
+                    //   height: 5,
+                    // ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -152,7 +155,9 @@ Widget switchTarding() {
                         ),
                       ],
                     ),
-                    Row(
+
+                    (appConfigProvider.appConfigData.realTradingEnable! == false)
+                        ?Container():Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(

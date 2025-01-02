@@ -71,7 +71,7 @@ class _AnalysisAlphaGainVsOpenPriceScreenState
                       .format(_dateTimeState!.endFullDate),
                   stockName: _selectedStock));
 
-      if (analysisAlphaGainVsOpenPriceResponse!.status!) {
+      if (analysisAlphaGainVsOpenPriceResponse!.status! && analysisAlphaGainVsOpenPriceResponse!.data != null) {
         if (analysisAlphaGainVsOpenPriceResponse!.data!.isNotEmpty) {
           List<FlSpot> stockOwn = [];
           List<FlSpot> alpha5Gain = [];
