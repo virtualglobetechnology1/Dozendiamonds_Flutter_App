@@ -77,9 +77,9 @@ class AnalyticsUnsettledRecentBuyData {
   AnalyticsUnsettledRecentBuyData.fromJson(Map<String, dynamic> json) {
     tradeNumber = json['trade_number'];
     stockName = json['stock_name'];
-    price = json['price'];
+    price = json['price'].toDouble();
     units = json['units'];
-    cashGain = json['cash_gain'];
+    cashGain = json['cash_gain'].toDouble();
     timestamp = json['timestamp'];
   }
 
@@ -103,7 +103,7 @@ class Total {
   Total({this.netCashGain, this.netStockBought, this.netStockSold});
 
   Total.fromJson(Map<String, dynamic> json) {
-    netCashGain = json['net_cash_gain'];
+    netCashGain = json['net_cash_gain'].toDouble();
     netStockBought = json['net_stock_bought'];
     netStockSold = json['net_stock_sold'];
   }

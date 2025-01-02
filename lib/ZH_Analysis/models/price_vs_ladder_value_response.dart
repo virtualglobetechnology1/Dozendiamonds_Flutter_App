@@ -66,8 +66,8 @@ class Data {
   Data.fromJson(Map<String, dynamic> json) {
     tradeNumber = json['trade_number'];
     stockName = json['stock_name'];
-    price = json['price'];
-    laddersValue = json['ladders_value'];
+    price = json['price'].toDouble();
+    laddersValue = json['ladders_value'].toDouble();
   }
 
   Map<String, dynamic> toJson() {

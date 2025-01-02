@@ -77,9 +77,9 @@ class AnalysisUnsettleClosestBuyData {
   AnalysisUnsettleClosestBuyData.fromJson(Map<String, dynamic> json) {
     tradeNumber = json['trade_number'];
     stockName = json['stock_name'];
-    price = json['price'];
+    price = json['price'].toDouble();
     units = json['units'];
-    cashGain = json['cash_gain'];
+    cashGain = json['cash_gain'].toDouble();
     timestamp = json['timestamp'];
   }
 

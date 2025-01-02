@@ -74,7 +74,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   //<--------starts here ------->
-  if (!kIsWeb) {
+  if (!kIsWeb && Platform.isIOS == false) {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
