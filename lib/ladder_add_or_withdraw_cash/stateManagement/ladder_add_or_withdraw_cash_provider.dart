@@ -283,7 +283,13 @@ class LadderAddOrWithdrawCashProvider extends ChangeNotifier {
     int calculated_number_of_steps_below = (current_price / step_size).floor();
     print(calculated_number_of_steps_below);
     double c_used = (X * current_price) +
-        (current_price / 2 * (old_number_of_steps_below * orderSize));
+        (current_price / (2 * (old_number_of_steps_below * orderSize)));
+    print("here is the c_used $c_used");
+    print("Debugging Values:");
+    print("X (Multiplier): $X");
+    print("Current Price: $current_price");
+    print("Old Number of Steps Below: $old_number_of_steps_below");
+    print("Order Size: $orderSize");
     int x_new = X.floor();
     double c_used_new = c_used;
     int d_new = d;

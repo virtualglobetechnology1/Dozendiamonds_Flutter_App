@@ -14,8 +14,7 @@ class _FormulaScreenState extends State<FormulaScreen> {
   @override
   void initState() {
     super.initState();
-    if (mounted) {
-      setState(() {
+
     if (mounted) {
       setState(() {
         showFormula = true;
