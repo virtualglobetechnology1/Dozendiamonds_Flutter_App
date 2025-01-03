@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/constants/constants.dart';
+import '../../global/stateManagement/app_config_provider.dart';
 
 class BottomNavigationbar extends StatefulWidget {
   final int? bottomNavigatonIndex;
@@ -33,6 +34,7 @@ class BottomNavigationbar extends StatefulWidget {
 class _BottomNavigationbarState extends State<BottomNavigationbar> {
   late NavigationProvider navigationProvider;
   late ThemeProvider themeProvider;
+  late AppConfigProvider appConfigProvider;
 
   @override
   void initState() {
@@ -43,7 +45,74 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
   Widget build(BuildContext context) {
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
+
+    bool showAddFunds = appConfigProvider.appConfigData.addFundsEnableBottomNavBar ?? true;
+    bool showCreateLadder = appConfigProvider.appConfigData.createLadderEnableBottomNavBar ?? true;
+    bool showWatchlist = appConfigProvider.appConfigData.watchlistEnableBottomNavBar ?? true;
+    bool showTrade = appConfigProvider.appConfigData.tradeEnableBottomNavBar ?? true;
+    bool showAnalytics = appConfigProvider.appConfigData.analyticsEnableBottomNavBar ?? true;
+
+    final tabs = [
+      if (showAddFunds)
+        {
+          'icon': Icon(Icons.account_balance_wallet_outlined),
+          'label': 'Add Funds',
+          'mappedIndex': 0,
+        },
+
+      if (showCreateLadder)
+        {
+          'icon': Image.asset("lib/global/assets/logos/ladder.png",
+              width: 25,
+              color: navigationProvider.selectedIndex == 3
+              ? Color(0xFF0099CC)
+                  : (themeProvider.defaultTheme)
+              ?Colors.black:Colors.white60),
+          'label': 'Create ladder',
+          'mappedIndex': 3,
+        },
+
+      if (showWatchlist)
+        {
+          'icon': Icon(Icons.list_alt),
+          'label': 'Watchlist',
+          'mappedIndex': 18,
+        },
+
+      if (showTrade)
+        {
+          'icon': Image.asset("lib/global/assets/icons/suitcase.png",
+              width: 25,
+              color: navigationProvider.selectedIndex == 1
+              ? Color(0xFF0099CC)
+                  : (themeProvider.defaultTheme)
+              ?Colors.black:Colors.white60),
+          'label': 'Trade',
+          'mappedIndex': 1,
+        },
+      if (showAnalytics)
+        {
+          'icon': Image.asset(
+              "lib/global/assets/icons/data-analytics-icon.png",
+              width: 25,
+              color: navigationProvider.selectedIndex == 2
+                  ? Color(0xFF0099CC)
+                  : (themeProvider.defaultTheme)
+                  ?Colors.black:Colors.white60),
+          'label': 'Analytics',
+          'mappedIndex': 2,
+        },
+    ];
+
+    int currentIndex = tabs.indexWhere(
+          (tab) => tab['mappedIndex'] == navigationProvider.selectedIndex,
+    );
+
+    if(currentIndex == -1) {
+      navigationProvider.selectedIndex = tabs[0]['mappedIndex'] as int;
+    }
 
     return Align(
       alignment: Alignment
@@ -65,85 +134,106 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
           unselectedItemColor: (themeProvider.defaultTheme)
               ?Colors.black:Colors.white60,
           selectedItemColor: Color(0xFF0099CC), //Color.fromARGB(255, 136, 174, 186),
-          items: [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.account_balance_wallet_outlined),
-              label: 'Add Funds',
 
-            ),
-            BottomNavigationBarItem(
-              icon: Image.asset("lib/global/assets/logos/ladder.png",
-                  width: 25,
-                  color: navigationProvider.selectedIndex == 3
-                      ? Color(0xFF0099CC)
-                      : (themeProvider.defaultTheme)
-                      ?Colors.black:Colors.white60),
-              label: 'Create ladder',
-            ),
-
-            BottomNavigationBarItem(
-              icon: Icon(Icons.list_alt),
-              label: 'Watchlist',
-
-            ),
-
-            BottomNavigationBarItem(
-              icon: Image.asset("lib/global/assets/icons/suitcase.png",
-                  width: 25,
-                  color: navigationProvider.selectedIndex == 1
-                      ? Color(0xFF0099CC)
-                      : (themeProvider.defaultTheme)
-                      ?Colors.black:Colors.white60),
-              label: 'Trade',
-            ),
-            BottomNavigationBarItem(
-              icon: Image.asset(
-                  "lib/global/assets/icons/data-analytics-icon.png",
-                  width: 25,
-                  color: navigationProvider.selectedIndex == 2
-                      ? Color(0xFF0099CC)
-                      : (themeProvider.defaultTheme)
-                      ?Colors.black:Colors.white60),
-              label: 'Analytics',
-            ),
-          ],
-          currentIndex: (navigationProvider.selectedIndex == 0)
-                ?0
-                :(navigationProvider.selectedIndex == 3)
-                ?1
-                :(navigationProvider.selectedIndex == 1)
-                ?3
-                :(navigationProvider.selectedIndex == 2)
-                ?4
-                :(navigationProvider.selectedIndex == 18)
-                ?2
-                :1,
+          items: tabs
+              .map((tab) => BottomNavigationBarItem(
+                icon: tab['icon'] as Widget,
+                label: tab['label'] as String,
+              )).toList(),
+          currentIndex: tabs.indexWhere(
+              (tab) => tab['mappedIndex'] == navigationProvider.selectedIndex,
+          ),
           onTap: (index) {
-            // Map the visual index to the actual desired index
-            int mappedIndex;
-            switch (index) {
-              case 0:
-                mappedIndex = 0; // 'Add Funds'
-                break;
-              case 1:
-                mappedIndex = 3; // 'Create Ladder' mapped to index 3
-                break;
-              case 2:
-                mappedIndex = 18; // 'watchlist' mapped to index 1
-                break;
-              case 3:
-                mappedIndex = 1; // 'Trade' mapped to index 2
-                break;
-              case 4:
-                mappedIndex = 2; // 'Analytics' mapped to index 2
-                break;
-              default:
-                mappedIndex = 0;
-            }
-
-            // Use the mapped index
+            final mappedIndex = tabs[index]['mappedIndex'] as int;
             navigationProvider.onItemTapped(mappedIndex);
           },
+
+
+
+          // old code starts from here
+
+          // items: [
+          //   BottomNavigationBarItem(
+          //     icon: Icon(Icons.account_balance_wallet_outlined),
+          //     label: 'Add Funds',
+          //
+          //   ),
+          //
+          //   BottomNavigationBarItem(
+          //     icon: Image.asset("lib/global/assets/logos/ladder.png",
+          //         width: 25,
+          //         color: navigationProvider.selectedIndex == 3
+          //             ? Color(0xFF0099CC)
+          //             : (themeProvider.defaultTheme)
+          //             ?Colors.black:Colors.white60),
+          //     label: 'Create ladder',
+          //   ),
+          //
+          //   BottomNavigationBarItem(
+          //     icon: Icon(Icons.list_alt),
+          //     label: 'Watchlist',
+          //
+          //   ),
+          //
+          //   BottomNavigationBarItem(
+          //     icon: Image.asset("lib/global/assets/icons/suitcase.png",
+          //         width: 25,
+          //         color: navigationProvider.selectedIndex == 1
+          //             ? Color(0xFF0099CC)
+          //             : (themeProvider.defaultTheme)
+          //             ?Colors.black:Colors.white60),
+          //     label: 'Trade',
+          //   ),
+          //   BottomNavigationBarItem(
+          //     icon: Image.asset(
+          //         "lib/global/assets/icons/data-analytics-icon.png",
+          //         width: 25,
+          //         color: navigationProvider.selectedIndex == 2
+          //             ? Color(0xFF0099CC)
+          //             : (themeProvider.defaultTheme)
+          //             ?Colors.black:Colors.white60),
+          //     label: 'Analytics',
+          //   ),
+          // ],
+          // currentIndex: (navigationProvider.selectedIndex == 0)
+          //       ?0
+          //       :(navigationProvider.selectedIndex == 3)
+          //       ?1
+          //       :(navigationProvider.selectedIndex == 1)
+          //       ?3
+          //       :(navigationProvider.selectedIndex == 2)
+          //       ?4
+          //       :(navigationProvider.selectedIndex == 18)
+          //       ?2
+          //       :1,
+          // onTap: (index) {
+          //   // Map the visual index to the actual desired index
+          //   int mappedIndex;
+          //   switch (index) {
+          //     case 0:
+          //       mappedIndex = 0; // 'Add Funds'
+          //       break;
+          //     case 1:
+          //       mappedIndex = 3; // 'Create Ladder' mapped to index 3
+          //       break;
+          //     case 2:
+          //       mappedIndex = 18; // 'watchlist' mapped to index 1
+          //       break;
+          //     case 3:
+          //       mappedIndex = 1; // 'Trade' mapped to index 2
+          //       break;
+          //     case 4:
+          //       mappedIndex = 2; // 'Analytics' mapped to index 2
+          //       break;
+          //     default:
+          //       mappedIndex = 0;
+          //   }
+          //
+          //   // Use the mapped index
+          //   navigationProvider.onItemTapped(mappedIndex);
+          // },
+
+          // old code ends here
         ),
       ),
     );

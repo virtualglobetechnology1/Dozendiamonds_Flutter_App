@@ -400,13 +400,21 @@ class _SettingPageState extends State<SettingPage> {
                           ],
                         ),
 
-                        themeChangeNew(),
+                        (appConfigProvider.appConfigData.themeEnable! == false)
+                            ?Container()
+                            :themeChangeNew(),
 
-                        tradingOptionNew(),
+                        (appConfigProvider.appConfigData.tradingOptionEnable! == false)
+                            ?Container()
+                            :tradingOptionNew(),
 
-                        countryOptionNew(),
+                        (appConfigProvider.appConfigData.countryOptionEnable! == false)
+                            ?Container()
+                            :countryOptionNew(),
 
-                        ladderOptionsNew(),
+                        (appConfigProvider.appConfigData.ladderOptionEnable! == false)
+                            ?Container()
+                            :ladderOptionsNew(),
 
                         // displaySettings(themeChanger),
                         // SizedBox(
@@ -428,11 +436,17 @@ class _SettingPageState extends State<SettingPage> {
                             ?Container()
                             :subscriptionOption(context),
 
-                        manageBrokersOption(context),
+                        (appConfigProvider.appConfigData.manageBrokersEnable! == false)
+                            ?Container()
+                            :manageBrokersOption(context),
 
-                        contactCustomerSupportOption(context),
+                        (appConfigProvider.appConfigData.contactCustomerSupportEnable! == false)
+                            ?Container()
+                            :contactCustomerSupportOption(context),
 
-                        formulaSectionOption(context),
+                        (appConfigProvider.appConfigData.formulaEnable! == false)
+                            ?Container()
+                            :formulaSectionOption(context),
 
                         SizedBox(
                           height: 20,

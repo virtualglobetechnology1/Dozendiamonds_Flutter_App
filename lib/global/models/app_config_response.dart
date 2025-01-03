@@ -6,6 +6,32 @@ class AppConfigResponse {
   Logo? logo;
   bool? subscriptionEnable;
   bool? realTradingEnable;
+
+  bool? addFundsEnableDrawer;
+  bool? createLadderEnableDrawer;
+  bool? tradeEnableDrawer;
+  bool? analyticsEnableDrawer;
+  bool? dematInfoEnableDrawer;
+  bool? monitorEnableDrawer;
+  bool? strategiesEnableDrawer;
+  bool? settingsEnableDrawer;
+  bool? resetCompleteSimulationEnableDrawer;
+  bool? logoutEnableDrawer;
+
+  bool? themeEnable;
+  bool? tradingOptionEnable;
+  bool? countryOptionEnable;
+  bool? ladderOptionEnable;
+  bool? manageBrokersEnable;
+  bool? contactCustomerSupportEnable;
+  bool? formulaEnable;
+
+  bool? addFundsEnableBottomNavBar;
+  bool? createLadderEnableBottomNavBar;
+  bool? watchlistEnableBottomNavBar;
+  bool? tradeEnableBottomNavBar;
+  bool? analyticsEnableBottomNavBar;
+
   Developer? developer;
   Features? features;
   ApiConfig? apiConfig;
@@ -19,6 +45,32 @@ class AppConfigResponse {
         this.logo,
         this.subscriptionEnable = true,
         this.realTradingEnable = true,
+
+        this.addFundsEnableDrawer = true,
+        this.createLadderEnableDrawer = true,
+        this.tradeEnableDrawer = true,
+        this.analyticsEnableDrawer = true,
+        this.dematInfoEnableDrawer = true,
+        this.monitorEnableDrawer = true,
+        this.strategiesEnableDrawer = true,
+        this.settingsEnableDrawer = true,
+        this.resetCompleteSimulationEnableDrawer = true,
+        this.logoutEnableDrawer = true,
+
+        this.themeEnable = true,
+        this.tradingOptionEnable = true,
+        this.countryOptionEnable = true,
+        this.ladderOptionEnable = true,
+        this.manageBrokersEnable = true,
+        this.contactCustomerSupportEnable = true,
+        this.formulaEnable = true,
+
+        this.addFundsEnableBottomNavBar = true,
+        this.createLadderEnableBottomNavBar = true,
+        this.watchlistEnableBottomNavBar = true,
+        this.tradeEnableBottomNavBar = true,
+        this.analyticsEnableBottomNavBar = true,
+
         this.developer,
         this.features,
         this.apiConfig,
@@ -30,8 +82,34 @@ class AppConfigResponse {
     versionBackend = json['version_backend'];
     versionServer = json['version_server'];
     logo = json['logo'] != null ? new Logo.fromJson(json['logo']) : null;
-    subscriptionEnable = json['subscription_enable'];
-    realTradingEnable = json['real_trading_enable'];
+    subscriptionEnable = json['subscription_enable'] ?? true;
+    realTradingEnable = json['real_trading_enable'] ?? true;
+
+    addFundsEnableDrawer = json['add_funds_enable_drawer'] ?? true;
+    createLadderEnableDrawer = json['create_ladder_enable_drawer'] ?? true;
+    tradeEnableDrawer = json['trade_enable_drawer'] ?? true;
+    analyticsEnableDrawer = json['analytics_enable_drawer'] ?? true;
+    dematInfoEnableDrawer = json['demat_info_enable_drawer'] ?? true;
+    monitorEnableDrawer = json['monitor_enable_drawer'] ?? true;
+    strategiesEnableDrawer = json['strategies_enable_drawer'] ?? true;
+    settingsEnableDrawer = json['settings_enable_drawer'] ?? true;
+    resetCompleteSimulationEnableDrawer = json['reset_complete_simulation_enable_drawer'] ?? true;
+    logoutEnableDrawer = json['logout_enable_drawer'] ?? true;
+
+    themeEnable = json['theme_enable'] ?? true;
+    tradingOptionEnable = json['trading_option_enable'] ?? true;
+    countryOptionEnable = json['country_option_enable'] ?? true;
+    ladderOptionEnable = json['ladder_option_enable'] ?? true;
+    manageBrokersEnable = json['manage_brokers_enable'] ?? true;
+    contactCustomerSupportEnable = json['contact_customer_support_enable'] ?? true;
+    formulaEnable = json['formula_enable'] ?? true;
+
+    addFundsEnableBottomNavBar = json['add_funds_bottom_nav_bar'] ?? true;
+    createLadderEnableBottomNavBar = json['create_ladder_enable_bottom_nav_bar'] ?? true;
+    watchlistEnableBottomNavBar = json['watchlist_enable_bottom_nav_bar'] ?? true;
+    tradeEnableBottomNavBar = json['trade_enable_bottom_nav_bar'] ?? true;
+    analyticsEnableBottomNavBar = json['analytics_enable_bottom_nav_bar'] ?? true;
+
     developer = json['developer'] != null
         ? new Developer.fromJson(json['developer'])
         : null;
@@ -57,6 +135,32 @@ class AppConfigResponse {
     }
     data['subscription_enable'] = this.subscriptionEnable;
     data['real_trading_enable'] = this.realTradingEnable;
+
+    data['add_funds_enable_drawer'] = this.addFundsEnableDrawer;
+    data['create_ladder_enable_drawer']= this.createLadderEnableDrawer;
+    data['trade_enable_drawer']= this.tradeEnableDrawer;
+    data['analytics_enable_drawer']= this.analyticsEnableDrawer;
+    data['demat_info_enable_drawer']= this.dematInfoEnableDrawer;
+    data['monitor_enable_drawer']= this.monitorEnableDrawer;
+    data['strategies_enable_drawer']= this.strategiesEnableDrawer;
+    data['settings_enable_drawer']= this.settingsEnableDrawer;
+    data['reset_complete_simulation_enable_drawer']= this.resetCompleteSimulationEnableDrawer;
+    data['logout_enable_drawer']= this.logoutEnableDrawer;
+
+    data['theme_enable']= this.themeEnable;
+    data['trading_option_enable']= this.tradingOptionEnable;
+    data['country_option_enable']= this.countryOptionEnable;
+    data['ladder_option_enable']= this.ladderOptionEnable;
+    data['manage_brokers_enable']= this.manageBrokersEnable;
+    data['contact_customer_support_enable']= this.contactCustomerSupportEnable;
+    data['formula_enable']= this.formulaEnable;
+
+    data['add_funds_bottom_nav_bar']= this.addFundsEnableBottomNavBar;
+    data['create_ladder_enable_bottom_nav_bar']= this.createLadderEnableBottomNavBar;
+    data['watchlist_enable_bottom_nav_bar']= this.watchlistEnableBottomNavBar;
+    data['trade_enable_bottom_nav_bar']= this.tradeEnableBottomNavBar;
+    data['analytics_enable_bottom_nav_bar']= this.analyticsEnableBottomNavBar;
+
     if (this.developer != null) {
       data['developer'] = this.developer!.toJson();
     }
