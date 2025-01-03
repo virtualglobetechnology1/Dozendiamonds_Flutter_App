@@ -137,7 +137,7 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
     } else if (_dateTimeState!.endDateTimeController.text == '') {
       Fluttertoast.showToast(msg: "Select the end date");
     } else {
-      await value.getGraphData(_selectedStock);
+      // await value.getGraphData(_selectedStock);
       Navigator.push(context, MaterialPageRoute(builder: (context) {
         switch (analysisType.itemId) {
           case 1:

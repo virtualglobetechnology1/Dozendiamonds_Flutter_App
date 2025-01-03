@@ -79,7 +79,7 @@ class Data implements ApiRequestResponse {
     stockName = json['stock_name'];
     units = int.tryParse(json['Units'].toString());
     type = json['type'];
-    cashGain = json['cash gain'];
+    cashGain = double.tryParse(json['cash gain'].toString());
     price = double.tryParse(json['price'].toString());
     return this;
   }
