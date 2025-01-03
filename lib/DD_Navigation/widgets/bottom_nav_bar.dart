@@ -111,7 +111,8 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
     );
 
     if(currentIndex == -1) {
-      navigationProvider.selectedIndex = tabs[0]['mappedIndex'] as int;
+      currentIndex = 0;
+      // navigationProvider.selectedIndex = tabs[0]['mappedIndex'] as int;
     }
 
     return Align(
@@ -140,9 +141,10 @@ class _BottomNavigationbarState extends State<BottomNavigationbar> {
                 icon: tab['icon'] as Widget,
                 label: tab['label'] as String,
               )).toList(),
-          currentIndex: tabs.indexWhere(
-              (tab) => tab['mappedIndex'] == navigationProvider.selectedIndex,
-          ),
+          // currentIndex: tabs.indexWhere(
+          //     (tab) => tab['mappedIndex'] == navigationProvider.selectedIndex,
+          // ),
+          currentIndex: (currentIndex >= tabs.length) ? 0 : currentIndex,
           onTap: (index) {
             final mappedIndex = tabs[index]['mappedIndex'] as int;
             navigationProvider.onItemTapped(mappedIndex);
