@@ -106,6 +106,7 @@ flutter:
     - lib/ZL_register/assets/images/flags1/
     - lib/global/assets/images/animatedtrade.gif
     - lib/global/assets/images/home_bg.png
+    - lib/global/assets/logos/kosh_logo_without_bg.png
     - lib/global/assets/images/img1.png
     - lib/global/assets/images/img1.jpeg
     - lib/global/assets/images/gp_logo.png
