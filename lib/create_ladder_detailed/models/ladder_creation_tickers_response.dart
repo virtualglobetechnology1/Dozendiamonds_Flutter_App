@@ -175,7 +175,7 @@ class LadderDetails extends ApiRequestResponse {
     ladTargetPrice = json['lad_target_price'];
     ladInitialBuyPrice = json['lad_initial_buy_price'];
     ladDefinitionId = json['lad_definition_id'];
-    ladNumOfStepsAbove = json['lad_num_of_steps_above'];
+    ladNumOfStepsAbove = double.tryParse(json['lad_num_of_steps_above'].toString());
     return this;
   }
 
