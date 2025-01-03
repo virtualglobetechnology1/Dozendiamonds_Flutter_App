@@ -77,10 +77,10 @@ class Data implements ApiRequestResponse {
   Data fromJson(Map<String, dynamic> json) {
     tradeNumber = json['trade_number'];
     stockName = json['stock_name'];
-    units = int.tryParse(json['Units']);
+    units = int.tryParse(json['Units'].toString());
     type = json['type'];
     cashGain = json['cash gain'];
-    price = double.tryParse(json['price']);
+    price = double.tryParse(json['price'].toString());
     return this;
   }
 
