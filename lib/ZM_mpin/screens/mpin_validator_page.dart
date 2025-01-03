@@ -138,6 +138,12 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
         } else {
           restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
         }
+      } else {
+        restApiErrorDialog(context, error: HttpApiException(
+          errorCode: 400,
+          errorTitle: "Something went wrong please try again later",
+          errorSuggestion: "Try using mobile network",
+        ), apiState: _apiStateProvider!);
       }
     });
   }
