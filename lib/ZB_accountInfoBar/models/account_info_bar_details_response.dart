@@ -83,15 +83,18 @@ class Data extends ApiRequestResponse {
 
   double calculatePositionValues() {
     double totalCurrentStockValues = 0.0;
+    print(
+        "length of the currentPrice ${currentPrices.length} and ${positionValueRequiredParameters.length}");
     for (int i = 0; i < currentPrices.length; i++) {
       for (int j = 0; j < positionValueRequiredParameters.length; j++) {
-        if (currentPrices[i].ssTickerId ==
+        if (currentPrices[i].usTickerId ==
             positionValueRequiredParameters[j].postnTickerId) {
-          totalCurrentStockValues += currentPrices[i].ssSimulatedPrice *
+          totalCurrentStockValues += currentPrices[i].usSimulatedPrice! *
               positionValueRequiredParameters[j].postnTotalQuantity;
         }
       }
     }
+
     return totalCurrentStockValues;
   }
 
@@ -277,33 +280,31 @@ class UnrealizedProfitRequiredParameters extends ApiRequestResponse {
 }
 
 class CurrentPrices extends ApiRequestResponse {
-  int? ssTickerId;
-  int? ssRegId;
-  String? ssTicker;
-  double ssSimulatedPrice;
+  int? usTickerId;
+  int? userId;
+  double? usSimulatedPrice;
+  double? usLtpProvidedByBroker;
 
-  CurrentPrices({
-    this.ssTickerId,
-    this.ssRegId,
-    this.ssTicker,
-    this.ssSimulatedPrice = 0.0,
-  });
+  CurrentPrices(
+      {this.usTickerId,
+      this.userId,
+      this.usSimulatedPrice,
+      this.usLtpProvidedByBroker});
 
   CurrentPrices fromJson(Map<String, dynamic> json) {
-    ssTickerId = json['ss_ticker_id'];
-    ssRegId = json['ss_reg_id'];
-    ssTicker = json['ss_ticker'];
-    ssSimulatedPrice =
-        double.tryParse(json['ss_simulated_price'] ?? "0.0") ?? 0.0;
+    usTickerId = json['us_ticker_id'];
+    userId = json['user_id'];
+    usSimulatedPrice = double.tryParse(json['us_simulated_price']);
+    usLtpProvidedByBroker = double.tryParse(json['us_ltp_provided_by_broker']);
     return this;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['ss_ticker_id'] = this.ssTickerId;
-    data['ss_reg_id'] = this.ssRegId;
-    data['ss_ticker'] = this.ssTicker;
-    data['ss_simulated_price'] = this.ssSimulatedPrice;
+    data['us_ticker_id'] = this.usTickerId;
+    data['user_id'] = this.userId;
+    data['us_simulated_price'] = this.usSimulatedPrice;
+    data['us_ltp_provided_by_broker'] = this.usLtpProvidedByBroker;
     return data;
   }
 }
