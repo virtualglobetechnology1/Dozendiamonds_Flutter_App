@@ -19,7 +19,6 @@ class SectorWiseStockListDialog extends StatefulWidget {
 }
 
 class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
-
   late SearchProvider searchProvider;
 
   @override
@@ -30,10 +29,7 @@ class _SectorWiseStockListDialogState extends State<SectorWiseStockListDialog> {
       searchProvider = Provider.of<SearchProvider>(context, listen: false);
       searchProvider.getSectorList();
     });
-
   }
-
-
 
   @override
   Widget build(BuildContext context) {

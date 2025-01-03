@@ -31,6 +31,7 @@ class SearchProvider extends ChangeNotifier {
   List<TickerModel> get tickerList => _tickerList;
 
   set tickerList(List<TickerModel> value) {
+    print("here is the value of the ticker ${value[0].tickerId}");
     _tickerList = value;
     notifyListeners();
   }
@@ -214,32 +215,33 @@ class SearchProvider extends ChangeNotifier {
   }
 
   void updateSectorTicker(int index, bool isStockSelected) {
+    print("here is the index value $index");
     sectorTickerList[index].isSelected = isStockSelected;
     notifyListeners();
   }
 
   void fillDummyData(CurrencyConstants currenyConstantsProvider) {
     if (currenyConstantsProvider.currency == "₹") {
-      tickerList = [
-        TickerModel(
-            tickerId: 3637,
-            tickerExchange: "BSE",
-            tickerIssuerName: "Tata Consultancy Services Ltd.",
-            ticker: "TCS",
-            isSelected: false),
-        TickerModel(
-            tickerId: 53,
-            tickerExchange: "BSE",
-            tickerIssuerName: "Aarti Industries Ltd",
-            ticker: "AARTIIND",
-            isSelected: false),
-        TickerModel(
-            tickerId: 4036,
-            tickerExchange: "BSE",
-            tickerIssuerName: "Wipro  Ltd.,",
-            ticker: "WIPRO",
-            isSelected: false)
-      ];
+      // tickerList = [
+      //   TickerModel(
+      //       tickerId: 3637,
+      //       tickerExchange: "BSE",
+      //       tickerIssuerName: "Tata Consultancy Services Ltd.",
+      //       ticker: "TCS",
+      //       isSelected: false),
+      //   TickerModel(
+      //       tickerId: 53,
+      //       tickerExchange: "BSE",
+      //       tickerIssuerName: "Aarti Industries Ltd",
+      //       ticker: "AARTIIND",
+      //       isSelected: false),
+      //   TickerModel(
+      //       tickerId: 4036,
+      //       tickerExchange: "BSE",
+      //       tickerIssuerName: "Wipro  Ltd.,",
+      //       ticker: "WIPRO",
+      //       isSelected: false)
+      // ];
     } else {
       tickerList = [
         TickerModel(
@@ -332,26 +334,31 @@ class SearchProvider extends ChangeNotifier {
     print("inside updateSelectedStockListNew");
 
     if (selectedStockList.data!.length < 12) {
+      List<TickerModel> actualTickerList = [];
+      if (isSectorPage) {
+        actualTickerList = sectorTickerList;
+      } else {
+        actualTickerList = tickerList;
+      }
       try {
-        if (await getHistoricalData(tickerList[index].ticker, context)) {
+        if (await getHistoricalData(actualTickerList[index].ticker, context)) {
           await SearchRestApiService()
               .addStockToSelectedStockList(AddStocksToSelectedStockListRequest(
-            tickerId: tickerList[index].tickerId,
+            tickerId: actualTickerList[index].tickerId,
           ));
-          print("insideeeee if");
-
           if (isSectorPage == true) {
+            print("insideeeee if");
+
             updateSectorTicker(index, true);
           } else {
             updateTicker(index, true);
+
+            // updateSelectedStock(index, true);
           }
-          // updateSelectedStock(index, true);
-
           selectedStockList.data!.add(SelectedTickerModel(
-              ssTicker: tickerList[index].ticker,
-              ssTickerId: tickerList[index].tickerId));
+              ssTicker: actualTickerList[index].ticker,
+              ssTickerId: actualTickerList[index].tickerId));
           isBtnClicked = false;
-
           print("all the await functions executed");
         }
       } on HttpApiException catch (err) {
@@ -368,17 +375,15 @@ class SearchProvider extends ChangeNotifier {
             updateTicker(index, true);
           }
           // updateSelectedStock(index, true);
-
           final value = await checkIfContainerSelectedStock(
               selectedStockList.data!,
               SelectedTickerModel(
-                  ssTicker: tickerList[index].ticker,
-                  ssTickerId: tickerList[index].tickerId));
-
+                  ssTicker: actualTickerList[index].ticker,
+                  ssTickerId: actualTickerList[index].tickerId));
           if (value == false) {
             selectedStockList.data!.add(SelectedTickerModel(
-                ssTicker: tickerList[index].ticker,
-                ssTickerId: tickerList[index].tickerId));
+                ssTicker: actualTickerList[index].ticker,
+                ssTickerId: actualTickerList[index].tickerId));
           }
 
           isBtnClicked = false;
@@ -447,10 +452,10 @@ class SearchProvider extends ChangeNotifier {
       print(err);
     } finally {
       print("in finally of kDebugMode");
-      if (kDebugMode || kIsWeb) {
-        print("in side kDebugMode");
-        fillDummyData(currenyConstantsProvider);
-      }
+      // if (kDebugMode || kIsWeb) {
+      //   print("in side kDebugMode");
+      //   fillDummyData(currenyConstantsProvider);
+      // }
       print("in the finally block");
     }
   }
@@ -473,6 +478,8 @@ class SearchProvider extends ChangeNotifier {
     final List<TickerModel> tempTickerList = [];
 
     for (var i = 0; i < tickerList.length; i++) {
+      print(
+          "here is the list of ticker that you are searching ${tickerList[i].tickerId}");
       bool _isSelected = false;
       if (selectedTickerList.isNotEmpty) {
         for (int j = 0; j < selectedTickerList.length; j++) {
@@ -490,6 +497,7 @@ class SearchProvider extends ChangeNotifier {
         ticker: tickerList[i].ticker ?? "",
       ));
     }
+    print('Temp Ticker List: ${tempTickerList[0].tickerId}');
     return tempTickerList;
   }
 
@@ -517,6 +525,7 @@ class SearchProvider extends ChangeNotifier {
         print("in side section");
         tickerList = await determineSelectedAndUnselectedTickers(
             res!.data!, selectedStockList.data ?? []);
+        print("here is the list of--- tickers ${tickerList[0].tickerId}");
       }
     } on HttpApiException catch (err) {
       print(err);
