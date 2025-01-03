@@ -11,7 +11,8 @@ class StrategiesProvider extends ChangeNotifier {
     "Suppressed STM (SSTM)",
     "Leverage STM (LSTM)",
     "AI STM",
-    "Upside Unbalanced STM (UUSTM)"
+    "Upside Unbalanced STM (UUSTM)",
+    "TSTM (Two-stock STM)"
   ];
 
   List<String> get strategyList => _strategyList;
