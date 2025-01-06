@@ -500,7 +500,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
             }
           },
           style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
-          child: Text('Next',
+          child: Text('Assign Cash',
               style: TextStyle(color: Colors.white, fontSize: 17))),
     );
   }
