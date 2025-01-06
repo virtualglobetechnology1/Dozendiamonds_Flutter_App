@@ -1,5 +1,3 @@
-import 'dart:js_util';
-
 import 'package:dozen_diamond/AB_Ladder/models/get_ladder_response.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/Settings/models/switching_trading_mode_request.dart';
@@ -48,7 +46,7 @@ class TradeMainProvider extends ChangeNotifier {
   SimulateTicker _selectedTickerForSimulation =
       SimulateTicker("Select ticker", -1);
   SimulateTicker _selectedTickerForSimulationTemp =
-  SimulateTicker("Select ticker", -1);
+      SimulateTicker("Select ticker", -1);
   bool simulationVisibility = false;
   bool startTradingVisibility = false;
   bool? tradingStatus;
@@ -189,7 +187,8 @@ class TradeMainProvider extends ChangeNotifier {
   //   notifyListeners();
   // }
 
-  Future<bool> getActiveLadderTickers(BuildContext ctx, {bool fromSimulationButtonUPAndDown = false}) async {
+  Future<bool> getActiveLadderTickers(BuildContext ctx,
+      {bool fromSimulationButtonUPAndDown = false}) async {
     try {
       ActiveLadderSimulationTickersResponse? value =
           await TradeMainRestApiService().fetchActiveLaddersimulationTickers();
@@ -204,7 +203,7 @@ class TradeMainProvider extends ChangeNotifier {
         int i = 0;
         _isLoading = false;
 
-        if(fromSimulationButtonUPAndDown == true) {
+        if (fromSimulationButtonUPAndDown == true) {
           _activeLadderTickersTemp.clear();
           _activeLadderTickersTemp = [SimulateTicker("Select ticker", -1)];
           _activeLadderTickersTemp += activeLadderSimulationsTickers;
@@ -214,12 +213,12 @@ class TradeMainProvider extends ChangeNotifier {
           _activeLadderTickers += activeLadderSimulationsTickers;
         }
 
-
-
-        if(fromSimulationButtonUPAndDown == true) {
+        if (fromSimulationButtonUPAndDown == true) {
           print("inside if");
-          i = _activeLadderTickersTemp.indexOf(_selectedTickerForSimulationTemp);
-          _selectedTickerForSimulationTemp = _activeLadderTickersTemp[i == -1 ? 0 : i];
+          i = _activeLadderTickersTemp
+              .indexOf(_selectedTickerForSimulationTemp);
+          _selectedTickerForSimulationTemp =
+              _activeLadderTickersTemp[i == -1 ? 0 : i];
         } else {
           print("inside else");
           i = activeLadderTickers.indexOf(_selectedTickerForSimulation);
@@ -230,43 +229,32 @@ class TradeMainProvider extends ChangeNotifier {
         print(fromSimulationButtonUPAndDown);
         print(i);
 
-
         _firstLadderInitialBuyPrice =
             value.data![i == -1 ? 0 : i].ladInitialBuyPrice ?? 0.0;
         _ladCurrentPrice = value.data![i == -1 ? 0 : i].ladCurrentPrice ?? 0.0;
         _ladStepSize = value.data![i == -1 ? 0 : i].ladStepSize ?? 0.0;
 
-        if(fromSimulationButtonUPAndDown) {
-
+        if (fromSimulationButtonUPAndDown) {
           if (_activeLadderTickersTemp.length == 2 &&
               Provider.of<LadderProvider>(ctx, listen: false)
-                  .stockLadders
-                  .length ==
+                      .stockLadders
+                      .length ==
                   1) {
-
-              if(activeLadderTickersTemp.length >=2) {
-                _selectedTickerForSimulationTemp = activeLadderTickersTemp[1];
-              }
-
-
+            if (activeLadderTickersTemp.length >= 2) {
+              _selectedTickerForSimulationTemp = activeLadderTickersTemp[1];
+            }
           }
-
         } else {
-
           if (_activeLadderTickers.length == 2 &&
               Provider.of<LadderProvider>(ctx, listen: false)
-                  .stockLadders
-                  .length ==
+                      .stockLadders
+                      .length ==
                   1) {
-            if(activeLadderTickers.length >=2) {
-                _selectedTickerForSimulation = activeLadderTickers[1];
-              }
-
-
+            if (activeLadderTickers.length >= 2) {
+              _selectedTickerForSimulation = activeLadderTickers[1];
+            }
           }
-
         }
-
 
         notifyListeners();
         return true;
