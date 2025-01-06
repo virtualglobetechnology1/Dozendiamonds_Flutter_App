@@ -441,7 +441,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "125d7418927096ac288080a48e8aa797
 "assets/packages/flutter_tex/js/katex/fonts/KaTeX_Typewriter-Regular.woff": "0e0460587676d22eae09accd6dcfebc6",
 "assets/packages/flutter_tex/js/katex/fonts/KaTeX_Typewriter-Regular.woff2": "b8b8393d2e65fcebda5fa99fa3264f41",
 "assets/packages/flutter_tex/js/katex/index.html": "d72365d725f76c51dbcb8931ca70dd68",
-"/": "1c0c9ba57b79cc9e112a446d0af92cc5",
+"/": "4248c1ae73d06ffda7eb72ab7170bae8",
 "assets/packages/flutter_tex/js/katex/katex.min.css": "c9f7e21f3011f52c6b9a93b6aeb92edb",
 "assets/packages/flutter_tex/js/katex/katex.min.js": "b1a8a50d76f3bd8d824ac86825b6ae5b",
 "assets/packages/flutter_tex/js/katex/mhchem.min.js": "9b29ccab32b45fb570484fdf14724255",
@@ -595,8 +595,8 @@ const RESOURCES = {"assets/AssetManifest.bin": "125d7418927096ac288080a48e8aa797
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "1c0c9ba57b79cc9e112a446d0af92cc5",
-"main.dart.js": "01ef6d4f7c8b785d64fc0c1283923864",
+"index.html": "4248c1ae73d06ffda7eb72ab7170bae8",
+"main.dart.js": "4172390e6d62b0bdf99d9b55987f6d46",
 "manifest.json": "ed67d5cf9a79e1f569e0a9993a32e5e0",
 "version.json": "ab04401c3e67052d406aef1962b96476"};
 // The application shell files that are downloaded before a service worker can
