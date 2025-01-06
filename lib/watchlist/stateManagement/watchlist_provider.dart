@@ -5,6 +5,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import '../../global/models/http_api_exception.dart';
 import '../models/add_to_watchlist_response.dart';
 import '../models/remove_from_watch_list_data_response.dart';
+import '../models/searched_stock_data_response.dart';
 import '../models/watch_list_data_response.dart';
 import '../services/watch_list_api_service.dart';
 
@@ -22,7 +23,55 @@ class WatchlistProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-// List<Map<String, dynamic>> watchlist = [
+  String _selectedWatchListSection = "1";
+
+  String get selectedWatchListSection => _selectedWatchListSection;
+
+  set selectedWatchListSection(String value) {
+    _selectedWatchListSection = value;
+    notifyListeners();
+  }
+
+  List<SearchedStockData> _searchedStockList = [];
+
+
+  List<SearchedStockData> get searchedStockList => _searchedStockList;
+
+  set searchedStockList(List<SearchedStockData> value) {
+    _searchedStockList = value;
+    notifyListeners();
+  }
+
+  bool _isSearchingStock = false;
+
+  bool get isSearchingStock => _isSearchingStock;
+
+  set isSearchingStock(bool value) {
+    _isSearchingStock = value;
+    notifyListeners();
+  }
+
+  bool _isButtonClicked = false;
+
+  bool get isButtonClicked => _isButtonClicked;
+
+  set isButtonClicked(bool value) {
+    _isButtonClicked = value;
+    notifyListeners();
+  }
+
+  TextEditingController searchedStockNameTextController = TextEditingController();
+
+  bool _showSearchPage = false;
+
+  bool get showSearchPage => _showSearchPage;
+
+  set showSearchPage(bool value) {
+    _showSearchPage = value;
+    notifyListeners();
+  }
+
+  // List<Map<String, dynamic>> watchlist = [
   //   {
   //     "name": "ZOMATO",
   //     "issuer_name": "ZOMATO LIMITED",
@@ -186,18 +235,50 @@ class WatchlistProvider extends ChangeNotifier {
 
       // if(res.message!.toLowerCase() == "success") {
       if (res.status!) {
+        isButtonClicked = false;
         // otpResponse = res;
         Fluttertoast.showToast(msg: res.message ?? "");
         return true;
       } else {
+        isButtonClicked = false;
         return false;
       }
 
       return false;
     } on HttpApiException catch (err) {
+      isButtonClicked = false;
       print(err.errorSuggestion);
       print(err.errorTitle);
       print(err.errorCode);
+      return false;
+    }
+  }
+
+  Future<bool> searchStock(String stockName) async {
+
+    isSearchingStock = true;
+    try {
+
+
+      SearchedStockDataResponse? res =
+      await WatchlistRestApiService().getSearchedStock(stockName);
+
+      if (res!.status!) {
+        // otpResponse = res;
+        searchedStockList = res.data ?? [];
+        isSearchingStock = false;
+        return true;
+      } else {
+
+        isSearchingStock = false;
+        return false;
+      }
+    } on HttpApiException catch (err) {
+      print(err.errorSuggestion);
+      print(err.errorTitle);
+      print(err.errorCode);
+
+      isSearchingStock = false;
       return false;
     }
   }

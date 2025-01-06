@@ -12,12 +12,14 @@ import '../../../../global/constants/app_modules.dart';
 import '../../../../global/functions/http_api_helpers.dart';
 import '../../../../global/models/http_api_exception.dart';
 import '../models/remove_from_watch_list_data_response.dart';
+import '../models/searched_stock_data_response.dart';
 import '../models/watch_list_data_response.dart';
 
 class WatchlistRestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
   AppModule appModule = AppModule();
   static const baseUrl_v2 = ApiConstant.baseUrl_v2;
+  static const baseUrl_withoutUser = ApiConstant.baseUrl_withoutUser;
   static const baseUrl = ApiConstant.baseUrl;
   static const baseUrl1 = ApiConstant.baseUrl1;
   static const baseUrl2 = ApiConstant.baseUrl2;
@@ -104,6 +106,29 @@ class WatchlistRestApiService {
       print(response.body);
       if (httpStatusChecker(response)) {
         return AddToWatchlistResponse.fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<SearchedStockDataResponse?> getSearchedStock(String stockName) async {
+    try {
+      var accessToken = await _generateToken;
+
+      var url = Uri.parse("${baseUrl_withoutUser}watchlist-ticker/search?ticker=${stockName}&country=india");
+      var response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print(url);
+      print(response.body);
+
+      if (httpStatusChecker(response)) {
+        return SearchedStockDataResponse.fromJson(jsonDecode(response.body));
       } else {
         throw HttpApiException(errorCode: 404);
       }

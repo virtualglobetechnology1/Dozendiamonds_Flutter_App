@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -5,7 +7,9 @@ import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import '../../ZI_Search/models/selected_stock_model.dart';
 import '../../global/constants/currency_constants.dart';
+import '../../global/constants/custom_colors_light.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/services/num_formatting.dart';
 import '../../global/widgets/custom_container.dart';
@@ -37,10 +41,41 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
     _key.currentState!.openDrawer();
   }
 
+  Timer? _debounce;
+
   @override
   void initState() {
     super.initState();
     Provider.of<WatchlistProvider>(context, listen: false).fetchWatchList();
+    Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.addListener(_onSearchChanged);
+  }
+
+  @override
+  void dispose() {
+    Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.removeListener(_onSearchChanged);
+    Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.dispose();
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  String oldStockName = '';
+
+  void _onSearchChanged() {
+    if (_debounce?.isActive ?? false) _debounce!.cancel();
+    _debounce = Timer(const Duration(milliseconds: 500), () {
+      // Call your API here
+      print('Search query: ${Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.text}');
+      if(Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.text.length > 1) {
+        if(oldStockName != Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.text) {
+          oldStockName = Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.text;
+          watchlistProvider.searchStock(Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.text);
+        }
+
+      } else {
+        watchlistProvider.searchedStockList.clear();
+        watchlistProvider.isSearchingStock = false;
+      }
+    });
   }
 
   @override
@@ -54,8 +89,8 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
     webSocketServiceProvider =
         Provider.of<WebSocketServiceProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
-    print(
-        "here is the price ${webSocketServiceProvider.lastTradedPriceResponseMap}");
+    // print(
+    //     "here is the price ${webSocketServiceProvider.lastTradedPriceResponseMap}");
     return Scaffold(
       key: _key,
       resizeToAvoidBottomInset: false,
@@ -82,7 +117,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                         ? Color(0XFFF5F5F5)
                         : Colors.transparent,
                     width: screenWidth,
-                    child: Column(
+                    child: (watchlistProvider.showSearchPage)?buildSearchStockSection(context, screenWidth):Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -173,6 +208,27 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
 
                         // remove above code
 
+                        // buildTopWatchlistSectionOptions(context, screenWidth),
+                        //
+                        // SizedBox(
+                        //   height: 10,
+                        // ),
+
+                        InkWell(
+                          onTap: () {
+                            print("on tap tap");
+                            watchlistProvider.showSearchPage = true;
+                          },
+                          child: IgnorePointer(
+                              ignoring: true,
+                              child: buildWatchListSearch(context)
+                          ),
+                        ),
+
+                        SizedBox(
+                          height: 10,
+                        ),
+
                         (watchlistProvider.watchList.isEmpty)
                             ? Center(
                                 child: Text(
@@ -233,7 +289,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                           ),
                                                         ),
                                                         Text(
-                                                            " ${stock.wlExchange ?? '-'}",
+                                                            "${stock.wlExchange ?? '-'}",
                                                             style: TextStyle(
                                                                 fontSize: 14,
                                                                 color:
@@ -401,6 +457,255 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
             CustomHomeAppBarWithProvider(
                 backButton: false, leadingAction: _triggerDrawer),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildTopWatchlistSectionOptions(BuildContext context, double screenWidth) {
+    return Container(
+      width: screenWidth,
+      height: 40,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 6.0, right: 6),
+        child: ListView.builder(
+          shrinkWrap: true,
+          scrollDirection: Axis.horizontal,
+          itemCount: 10, // Adjust the item count
+          itemBuilder: (context, index) {
+            return buildWatchlistSectionChip(context, index);
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget buildWatchlistSectionChip(BuildContext context, int index) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 16),
+      child: CustomContainer(
+        onTap: () {
+          watchlistProvider.selectedWatchListSection = index.toString();
+        },
+        backgroundColor: (watchlistProvider.selectedWatchListSection == index.toString())
+            ?Color(0xFF0066C0):Colors.transparent,
+        borderColor: (themeProvider.defaultTheme) ? Colors.black : Colors.white,
+        borderRadius: 50,
+        child: Padding(
+          padding: const EdgeInsets.only(left: 12.0, right: 12),
+          child: Center(
+            child: Text(
+              "Nifty-50",
+              style: TextStyle(
+                color: (themeProvider.defaultTheme) ? Colors.black : Colors.white,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget buildWatchListSearch(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 8.0, right: 8, bottom: 8.0),
+      child: TextField(
+        onChanged: (value) {
+
+
+        },
+        textInputAction: TextInputAction.search,
+        controller: watchlistProvider.searchedStockNameTextController,
+        decoration: InputDecoration(
+          enabledBorder: OutlineInputBorder(
+            borderSide: BorderSide(
+              width: 1,
+              color: Colors.white,
+            ),
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderSide: BorderSide(
+              width: 0.7,
+              color: Colors.white,
+            ),
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          hintText: 'Search Stock',
+          hintStyle: TextStyle(
+              color: false // value.defaultTheme
+                  ? Colors.black54
+                  : Colors.white),
+          contentPadding: EdgeInsets.symmetric(vertical: 10),
+          border: InputBorder.none,
+          prefixIcon: Padding(
+            padding: EdgeInsets.all(5.0),
+            child: Icon(
+              Icons.search,
+              color: false // value.defaultTheme
+                  ? Colors.black
+                  : Colors.white,
+            ),
+          ),
+        ),
+        style: kBodyText,
+      ),
+    );
+  }
+
+  Widget buildSearchStockSection(BuildContext context, double screenWidth) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+
+        SizedBox(
+          height: 10,
+        ),
+
+        Padding(
+          padding: const EdgeInsets.only(left: 8.0, right: 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              InkWell(
+                onTap: () {
+                  watchlistProvider.showSearchPage = false;
+                  watchlistProvider.searchedStockNameTextController.clear();
+                },
+                child: Icon(
+                  Icons.arrow_back,
+                ),
+              ),
+              Container(
+                width: screenWidth - 50,
+                  child: buildWatchListSearch(context)
+              ),
+            ],
+          ),
+        ),
+
+        SizedBox(
+          height: 10,
+        ),
+
+        searchStockList(context),
+      ],
+    );
+  }
+
+  Widget searchStockList(BuildContext context) {
+    return watchlistProvider.searchedStockList.isEmpty
+        ? Container(
+      margin: EdgeInsets.only(
+          top: MediaQuery.of(context).size.height * 0.25),
+      child: Center(
+        child: Text(
+          "No Stocks",
+        ),
+      ),
+    )
+        : Padding(
+
+      padding: const EdgeInsets.only(
+          left: 20.0, right: 20, top: 5, bottom: 5),
+      child: watchlistProvider.isSearchingStock
+          ? Padding(
+        padding: EdgeInsets.only(
+            top: MediaQuery.of(context).size.height * 0.25),
+            child: const Center(
+                    child: CircularProgressIndicator(
+            color: Colors.white,
+                    ),
+                  ),
+          )
+          : ListView.separated(
+        shrinkWrap: true,
+        itemBuilder: (context, index) {
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                flex: 3,
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 5),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(2),
+                        color: Color.fromARGB(90, 4, 7, 170),
+                      ),
+                      child: Text(
+                        watchlistProvider
+                            .searchedStockList[index].tickerExchange ?? "-",
+                        style: const TextStyle(
+                            color:
+                            Color.fromARGB(255, 20, 24, 228)),
+                      ),
+                    ),
+                    const SizedBox(width: 20),
+                    Text(
+                      watchlistProvider.searchedStockList[index].ticker ?? '-',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        watchlistProvider
+                            .searchedStockList[index].tickerIssuerName ?? "-",
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Flexible(
+                child: Theme(
+                  data: ThemeData(
+                      unselectedWidgetColor: Colors.white),
+                  child:
+                  (watchlistProvider.watchList.any((item) => item.wlTickerId == watchlistProvider.searchedStockList[index].tickerId))
+                  // (watchlistProvider.watchList.contains(watchlistProvider.searchedStockList[index].tickerId))
+          // watchlistProvider
+          //             .searchedStockList[index].isSelected!)
+                      ? SizedBox(height: 45)
+                      : IconButton(
+                    onPressed: () async {
+                      print("tap");
+                      print(watchlistProvider.isButtonClicked);
+                      if (!watchlistProvider.isButtonClicked) {
+                        watchlistProvider.isButtonClicked = true;
+                        // await searchProvider
+                        //     .updateSelectedStockListNew(
+                        //     index, context);
+
+                        List<SelectedTickerModel> selectedStock = [SelectedTickerModel(
+                            ssTickerId: watchlistProvider
+                                .searchedStockList[index].tickerId?? 0
+                        )];
+                        watchlistProvider
+                            .addToWatchlist(selectedStock);
+                      }
+                    },
+                    icon: Icon(
+                      Icons.add,
+                      color: Color.fromARGB(216, 0, 255, 8),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+        itemCount: watchlistProvider.searchedStockList.length,
+        separatorBuilder: (context, index) => Divider(
+          color: (themeProvider.defaultTheme)
+              ? Colors.grey
+              : Colors.white24,
+          height: 0,
         ),
       ),
     );

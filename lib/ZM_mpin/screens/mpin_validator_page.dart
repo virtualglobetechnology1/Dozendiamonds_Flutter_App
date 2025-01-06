@@ -269,30 +269,30 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
-                              OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(5),
-                                  ),
-                                  side: const BorderSide(
-                                    color: Color(0xFF0099CC),
-                                  ),
-                                ),
-                                onPressed: () async {
-                                  final auth = LocalAuthentication();
-                                  final result = await auth.authenticate(
-                                    localizedReason: "localizedReason",
-                                    options: const AuthenticationOptions(
-                                      biometricOnly: true,
-                                    ),
-                                  );
-                                  if (result && mounted) {}
-                                },
-                                child: const Text(
-                                  "Use biometric",
-                                  style: TextStyle(color: Colors.white),
-                                ),
-                              ),
+                              // OutlinedButton(
+                              //   style: OutlinedButton.styleFrom(
+                              //     shape: RoundedRectangleBorder(
+                              //       borderRadius: BorderRadius.circular(5),
+                              //     ),
+                              //     side: const BorderSide(
+                              //       color: Color(0xFF0099CC),
+                              //     ),
+                              //   ),
+                              //   onPressed: () async {
+                              //     final auth = LocalAuthentication();
+                              //     final result = await auth.authenticate(
+                              //       localizedReason: "localizedReason",
+                              //       options: const AuthenticationOptions(
+                              //         biometricOnly: true,
+                              //       ),
+                              //     );
+                              //     if (result && mounted) {}
+                              //   },
+                              //   child: const Text(
+                              //     "Use biometric",
+                              //     style: TextStyle(color: Colors.white),
+                              //   ),
+                              // ),
                               TextButton(
                                 onPressed: () {
                                   print(navigateAuthenticationProvider
