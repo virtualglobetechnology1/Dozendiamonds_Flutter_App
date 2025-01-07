@@ -5,9 +5,9 @@ double screenWidthRecognizer(BuildContext context) {
   if (MediaQuery.of(context).size.width >= 1366) {
     return MediaQuery.of(context).size.width * 0.28;
   } else if (MediaQuery.of(context).size.width < 1366 &&
-      MediaQuery.of(context).size.width >= 768) {
+      MediaQuery.of(context).size.width >= 821) { //768) {
     return MediaQuery.of(context).size.width * 0.28;
-  } else if (MediaQuery.of(context).size.width < 768) {
+  } else if (MediaQuery.of(context).size.width < 821) { //768) {
     return MediaQuery.of(context).size.width;
   }
   return screenWidth;

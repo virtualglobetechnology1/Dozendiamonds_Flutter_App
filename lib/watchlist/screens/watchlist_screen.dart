@@ -36,6 +36,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
   late ThemeProvider themeProvider;
 
   final GlobalKey<ScaffoldState> _key = GlobalKey();
+  // late FocusNode searchStockFocusNode;
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -48,6 +49,9 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
     super.initState();
     Provider.of<WatchlistProvider>(context, listen: false).fetchWatchList();
     Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.addListener(_onSearchChanged);
+
+    // searchStockFocusNode = FocusNode();
+
   }
 
   @override
@@ -55,6 +59,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
     Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.removeListener(_onSearchChanged);
     Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.dispose();
     _debounce?.cancel();
+    // searchStockFocusNode.dispose();
     super.dispose();
   }
 
@@ -218,6 +223,9 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                           onTap: () {
                             print("on tap tap");
                             watchlistProvider.showSearchPage = true;
+
+                            // FocusScope.of(context).requestFocus(searchStockFocusNode);
+                            // searchStockFocusNode.requestFocus();
                           },
                           child: IgnorePointer(
                               ignoring: true,
@@ -510,6 +518,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
     return Padding(
       padding: const EdgeInsets.only(left: 8.0, right: 8, bottom: 8.0),
       child: TextField(
+        // focusNode: searchStockFocusNode,
         onChanged: (value) {
 
 
@@ -667,7 +676,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                   data: ThemeData(
                       unselectedWidgetColor: Colors.white),
                   child:
-                  (watchlistProvider.watchList.any((item) => item.wlTickerId == watchlistProvider.searchedStockList[index].tickerId))
+                  (watchlistProvider.watchList.any((item) => item.wlTickerId == watchlistProvider.searchedStockList[index].tickerId) || watchlistProvider.searchedStockList[index].isSelected!)
                   // (watchlistProvider.watchList.contains(watchlistProvider.searchedStockList[index].tickerId))
           // watchlistProvider
           //             .searchedStockList[index].isSelected!)
@@ -686,8 +695,12 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                             ssTickerId: watchlistProvider
                                 .searchedStockList[index].tickerId?? 0
                         )];
-                        watchlistProvider
+                        await watchlistProvider
                             .addToWatchlist(selectedStock);
+                        watchlistProvider.searchedStockList[index].isSelected = true;
+                        await watchlistProvider.fetchWatchList();
+                        await webSocketServiceProvider.disconnect();
+                        await webSocketServiceProvider.connect();
                       }
                     },
                     icon: Icon(

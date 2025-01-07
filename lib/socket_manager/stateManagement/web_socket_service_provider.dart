@@ -125,7 +125,7 @@ class WebSocketServiceProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void connect() async {
+  Future<void> connect() async {
     print("inside connect socket");
     String domain = ApiConstant.wsDomain;
     final userId = await _getUserID;
@@ -136,7 +136,7 @@ class WebSocketServiceProvider with ChangeNotifier {
 
     print("connected to the url ${url}");
     _channel!.stream.listen((event) {
-      print("on listen socket");
+      // print("on listen socket");
 
       try {
         final decodedJson = jsonDecode(event) as Map<String, dynamic>;
@@ -175,7 +175,7 @@ class WebSocketServiceProvider with ChangeNotifier {
     }
   }
 
-  void disconnect() {
+  Future<void> disconnect() async {
     _channel?.sink.close();
     _status = "Disconnected";
     notifyListeners();
