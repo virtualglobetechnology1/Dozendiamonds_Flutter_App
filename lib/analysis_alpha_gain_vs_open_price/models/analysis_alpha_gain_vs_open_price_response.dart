@@ -69,8 +69,8 @@ class Data {
   Data.fromJson(Map<String, dynamic> json) {
     price = json['price'];
     stockOwn = json['stock_own'];
-    alpha5Gain = json['alpha_5_gain'];
-    alpha10Gain = json['alpha_10_gain'];
+    alpha5Gain = (json['alpha_5_gain'] == null)?null:json['alpha_5_gain'].toDouble();
+    alpha10Gain = (json['alpha_10_gain'] == null)?null:json['alpha_10_gain'].toDouble();
     tradeNumber = json['trade_number'];
   }
 
