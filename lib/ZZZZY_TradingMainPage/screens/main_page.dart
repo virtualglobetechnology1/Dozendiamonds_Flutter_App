@@ -101,7 +101,7 @@ class _MainPageState extends State<MainPage>
   ];
   List<String> activeLadderTickers = ["Select ticker"];
   String? selectedTickerSimulation;
-
+  bool _isWaiting = false;
   bool activeLadderListLoading = true;
 
   Timer? simulationTimmer;
@@ -924,11 +924,20 @@ class _MainPageState extends State<MainPage>
                     child: threeDButton(
                         height: 20,
                         onTap: () async {
+                          if (_isWaiting)
+                            return; // Prevent further actions during delay
+
+                          _isWaiting =
+                              true; // Set the flag to true to indicate waiting state
+                          await Future.delayed(
+                              Duration(seconds: 3)); // Add the delay
+                          _isWaiting = false;
                           if (_tradeMainProvider!
                                       .selectedTickerForSimulation.ticker !=
                                   "Select ticker" &&
                               _tradeMainProvider?.simulationVisibility ==
                                   true) {
+                            await Future.delayed(Duration(seconds: 3));
                             double multiplierValue =
                                 double.tryParse(_multiplierController.text) ??
                                     1;
