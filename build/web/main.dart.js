@@ -58308,7 +58308,7 @@ n=A.e8(J.be(o.h(p,"buyQuantity")),m)
 q.b=n==null?0:n
 q.c=o.h(p,"sellQuantity")
 n=o.h(p,"profit")
-q.d=n==null?"0":n
+q.d=n==null?0:n
 n=A.e8(J.be(o.h(p,"totalQuantity")),m)
 q.w=n==null?0:n
 n=A.ay(J.be(o.h(p,"totalReturn")))
