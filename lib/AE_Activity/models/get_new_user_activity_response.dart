@@ -87,7 +87,7 @@ class ActMessageSubtitle implements ApiRequestResponse {
   double? tradeExePrice;
   int? buyQuantity;
   int? sellQuantity;
-  String? profit;
+  double? profit;
   String? ticketNumber;
   double? currentPrice;
   double? totalReturn;
@@ -107,37 +107,37 @@ class ActMessageSubtitle implements ApiRequestResponse {
   String? ladder02 = "";
   String? ladderName = "";
 
-  ActMessageSubtitle(
-      {this.tradeExePrice,
-      this.buyQuantity,
-      this.sellQuantity,
-      this.profit,
-      this.ticketNumber,
-      this.currentPrice,
-      this.newSellEntry,
-      this.sellEntry,
-      this.newSellQty,
-      this.totalReturn,
-      this.totalQuantity,
-      this.newBuyEntry,
-      this.buyEntry,
-      this.newBuyQty,
-      this.targetPrice,
-      this.minimumPrice,
-      this.stepSize,
-      this.initialPurchasePrice,
-      this.ladAmount,
-      this.ladder01,
-      this.ladder02,
-      this.ladderName,
-      });
+  ActMessageSubtitle({
+    this.tradeExePrice,
+    this.buyQuantity,
+    this.sellQuantity,
+    this.profit,
+    this.ticketNumber,
+    this.currentPrice,
+    this.newSellEntry,
+    this.sellEntry,
+    this.newSellQty,
+    this.totalReturn,
+    this.totalQuantity,
+    this.newBuyEntry,
+    this.buyEntry,
+    this.newBuyQty,
+    this.targetPrice,
+    this.minimumPrice,
+    this.stepSize,
+    this.initialPurchasePrice,
+    this.ladAmount,
+    this.ladder01,
+    this.ladder02,
+    this.ladderName,
+  });
 
   @override
   ActMessageSubtitle fromJson(Map<String, dynamic> json) {
     tradeExePrice = double.tryParse(json['trade_exe_price'].toString()) ?? 0.0;
     buyQuantity = int.tryParse(json['buyQuantity'].toString()) ?? 0;
     sellQuantity = json['sellQuantity'];
-    profit = json['profit'] ?? "0";
+    profit = json['profit'] ?? 0.0;
     totalQuantity = int.tryParse(json['totalQuantity'].toString()) ?? 0;
     totalReturn = double.tryParse(json['totalReturn'].toString()) ?? 0.0;
     ticketNumber = json['ticketNumber'].toString();
