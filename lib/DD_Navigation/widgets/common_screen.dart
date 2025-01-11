@@ -65,6 +65,7 @@ class CommonScreen extends StatefulWidget {
 class _CommonScreenState extends State<CommonScreen> {
   int selectedIndex = 0;
   bool isBlocked = false;
+  String deviceUniqueId = "";
   late NavigationProvider navigationProvider;
   late WebSocketServiceProvider webSocketServiceProvider;
   final DataStrings dataStrings = DataStrings();
@@ -120,13 +121,16 @@ class _CommonScreenState extends State<CommonScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<WebSocketServiceProvider>(context, listen: false)
           .startFetching();
-      AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+      AppConfigProvider appConfigProvider =
+          Provider.of<AppConfigProvider>(context, listen: false);
       appConfigProvider.getAppConfig();
     });
   }
 
   Future<void> _checkIfBlocked() async {
-    isBlocked = await GenericRestApiService().genericSocketRestService();
+    deviceUniqueId = await GenericRestApiService().getPlatformUniqueId();
+    isBlocked =
+        await GenericRestApiService().genericSocketRestService(deviceUniqueId);
     print("isBlocked is here $isBlocked");
     setState(() {}); // Update UI based on block status
   }
@@ -157,7 +161,7 @@ class _CommonScreenState extends State<CommonScreen> {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Text(
-              (kIsWeb == true)?"${dataStrings.version}":"",
+              (kIsWeb == true) ? "${dataStrings.version}" : "",
               style: const TextStyle(fontSize: 22, color: Colors.white),
             ),
           ),

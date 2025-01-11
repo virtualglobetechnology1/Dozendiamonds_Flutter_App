@@ -204,7 +204,7 @@ class WebSocketServiceProvider with ChangeNotifier {
     if (_isActive) return;
     _isActive = true;
     connect();
-    accountBlockage();
+    // accountBlockage();
     notifyListeners();
   }
 
