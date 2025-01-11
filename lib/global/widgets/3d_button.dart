@@ -54,7 +54,7 @@ class _threeDButtonState extends State<threeDButton> {
         onTap: widget.onTap,
         onTapUp: (_) async {
           print("onTapUp");
-          await Future.delayed(Duration(seconds: 3));
+          await Future.delayed(Duration(seconds: 2));
           setState(() {
             _position = 4;
           });

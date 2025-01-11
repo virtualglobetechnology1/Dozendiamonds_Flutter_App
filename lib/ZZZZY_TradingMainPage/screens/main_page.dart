@@ -930,14 +930,14 @@ class _MainPageState extends State<MainPage>
                           _isWaiting =
                               true; // Set the flag to true to indicate waiting state
                           await Future.delayed(
-                              Duration(seconds: 3)); // Add the delay
+                              Duration(seconds: 2)); // Add the delay
                           _isWaiting = false;
                           if (_tradeMainProvider!
                                       .selectedTickerForSimulation.ticker !=
                                   "Select ticker" &&
                               _tradeMainProvider?.simulationVisibility ==
                                   true) {
-                            await Future.delayed(Duration(seconds: 3));
+                            await Future.delayed(Duration(seconds: 2));
                             double multiplierValue =
                                 double.tryParse(_multiplierController.text) ??
                                     1;
