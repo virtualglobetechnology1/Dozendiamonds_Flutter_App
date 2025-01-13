@@ -28,16 +28,14 @@ class GenericRestApiService {
     } else if (Platform.isAndroid) {
       // Android platform
       try {
-        var id = await AndroidId().getId(); // Unique Android ID
-        if (id != null && id.isNotEmpty) {
-          print('Running on Android with ID: $id');
-          return id;
-        } else {
-          DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-          AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-          // Use a fallback based on device information
-          return "android-${androidInfo.brand}-${androidInfo.model}-${DateTime.now().millisecondsSinceEpoch}";
-        }
+        // var id = await AndroidId().getId(); // Unique Android ID
+        DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+        AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+        print("below is id");
+        print(androidInfo.id);
+
+        return androidInfo.id; // Unique Android ID
+
       } catch (e) {
         print('Error fetching Android ID: $e');
         return "android-fallback-${DateTime.now().millisecondsSinceEpoch}";
