@@ -171,13 +171,17 @@ class _AnalysisPriceVsNumberOfStocksScreenState extends State<AnalysisPriceVsNum
     return Container(
       child: TextButton(
         onPressed: () {
-          // showDialog(
-          //     context: context,
-          //     builder: (context) {
-          //       return ProfitVsPriceCsvDialog(
-          //           stockName: _selectedStock,
-          //           duration: _selectedTimePeriod!.timePeriodNumber);
-          //     });
+          showDialog(
+              context: context,
+              builder: (context) {
+                return ProfitVsPriceCsvDialog(
+                    stockName: _selectedStock,
+                    duration: _selectedTimePeriod!.timePeriodNumber,
+                  startDate: DateFormat('yyyy-MM-dd')
+                      .format(_dateTimeState!.startFullDate),
+                  endDate:
+                  DateFormat('yyyy-MM-dd').format(_dateTimeState!.endFullDate),);
+              });
         },
         child: Text(
           "Download CSV",
