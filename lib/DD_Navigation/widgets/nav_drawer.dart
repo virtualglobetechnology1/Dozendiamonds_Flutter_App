@@ -46,6 +46,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   late BrokerInfoProvider brokerInfoProvider;
   late AppConfigProvider appConfigProvider;
+  late TradeMainProvider tradeMainProvider;
   CustomHomeAppBarProvider? _customHomeAppBarProvider;
   CurrencyConstants? _currencyConstantsProvider;
   void _updateState() {
@@ -82,6 +83,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     brokerInfoProvider = Provider.of<BrokerInfoProvider>(context, listen: true);
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
+    tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: true);
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(top: Radius.circular(4.0)),
       child: Drawer(
@@ -466,7 +468,10 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       color: value.defaultTheme ? Colors.black : Colors.white70,
                     ),
                     title: Text(
-                      'Reset complete simulation',
+                      (tradeMainProvider.tradingOptions == TradingOptions
+                          .simulationTradingWithSimulatedPrices)
+                          ?'Reset complete simulation'
+                          :"Reset complete real time trading",
                       style: TextStyle(
                           fontSize: 15,
                           color:
