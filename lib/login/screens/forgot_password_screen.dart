@@ -212,10 +212,21 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       label: 'Email',
                       hintText: "example@gmail.com",
                       keyboardType: TextInputType.emailAddress,
+                      // validator: (value2) {
+                      //   if (value2!.isEmpty) {
+                      //     return "* Required";
+                      //   } else if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                      //       .hasMatch(value2)) {
+                      //     return "Enter Correct Email Address";
+                      //   } else {
+                      //     return null;
+                      //   }
+                      // },
                       validator: (value2) {
                         if (value2!.isEmpty) {
                           return "* Required";
-                        } else if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                        } else if (!RegExp(
+                            r'^[\w\-.+]+@([\w-]+\.)+[\w-]{2,4}$')
                             .hasMatch(value2)) {
                           return "Enter Correct Email Address";
                         } else {

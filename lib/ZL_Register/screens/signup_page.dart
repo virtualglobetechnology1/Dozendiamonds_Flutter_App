@@ -235,14 +235,25 @@ class _SingUpPageState extends State<SignUpPage> {
           label: 'Email',
           hintText: "Enter your email address",
           keyboardType: TextInputType.emailAddress,
+          // validator: (value2) {
+          //   if (value2!.isEmpty) {
+          //     return "* Required";
+          //   } else if (value2.contains(" ")) {
+          //     return "Space is not allowed in password";
+          //   } else if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+          //       .hasMatch(value2)) {
+          //     return "Enter valid Email Address";
+          //   } else {
+          //     return null;
+          //   }
+          // },
           validator: (value2) {
             if (value2!.isEmpty) {
               return "* Required";
-            } else if (value2.contains(" ")) {
-              return "Space is not allowed in password";
-            } else if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+            } else if (!RegExp(
+                r'^[\w\-.+]+@([\w-]+\.)+[\w-]{2,4}$')
                 .hasMatch(value2)) {
-              return "Enter valid Email Address";
+              return "Enter Correct Email Address";
             } else {
               return null;
             }
