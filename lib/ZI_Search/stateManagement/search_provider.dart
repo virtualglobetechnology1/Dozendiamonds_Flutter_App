@@ -357,6 +357,7 @@ class SearchProvider extends ChangeNotifier {
           }
           selectedStockList.data!.add(SelectedTickerModel(
               ssTicker: actualTickerList[index].ticker,
+              ssExchange: actualTickerList[index].tickerExchange,
               ssTickerId: actualTickerList[index].tickerId));
           isBtnClicked = false;
           print("all the await functions executed");
@@ -379,10 +380,12 @@ class SearchProvider extends ChangeNotifier {
               selectedStockList.data!,
               SelectedTickerModel(
                   ssTicker: actualTickerList[index].ticker,
+                  ssExchange: actualTickerList[index].tickerExchange,
                   ssTickerId: actualTickerList[index].tickerId));
           if (value == false) {
             selectedStockList.data!.add(SelectedTickerModel(
                 ssTicker: actualTickerList[index].ticker,
+                ssExchange: actualTickerList[index].tickerExchange,
                 ssTickerId: actualTickerList[index].tickerId));
           }
 

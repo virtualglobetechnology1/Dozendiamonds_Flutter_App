@@ -407,8 +407,23 @@ class _SearchPageState extends State<SearchPage> {
             SizedBox(
               width: 8,
             ),
+
+
+
             Text(selectedStock.ssTicker,
                 style: TextStyle(
+                    color: themeProvider.defaultTheme
+                        ? Colors.white
+                        : Colors.white)),
+
+            SizedBox(
+              width: 2,
+            ),
+
+            Text(
+                "(${selectedStock.ssExchange})",
+                style: TextStyle(
+                    fontSize: 10,
                     color: themeProvider.defaultTheme
                         ? Colors.white
                         : Colors.white)),
@@ -668,8 +683,9 @@ class _SearchPageState extends State<SearchPage> {
                                       searchProvider
                                           .tickerList[index].tickerExchange,
                                       style: const TextStyle(
-                                          color:
-                                              Color.fromARGB(255, 20, 24, 228)),
+                                          color: Colors.white
+                                              // Color.fromARGB(255, 20, 24, 228)
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(width: 20),
