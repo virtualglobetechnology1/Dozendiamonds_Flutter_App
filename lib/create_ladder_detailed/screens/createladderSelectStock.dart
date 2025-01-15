@@ -294,9 +294,10 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                         controller: stockLadderProvData.clpInitialPurchasePrice,
                         inputFormatters: <TextInputFormatter>[
                           FilteringTextInputFormatter.allow(
-                            RegExp(r'^[0-9,\.]+$'),
+                            // RegExp(r'^[0-9,\.]+$'),
+                              RegExp(r'^\d{1,9}(,\d{9})*(\.\d*)?$'),
                           ),
-                          NumberToCurrencyFormatter()
+                          // NumberToCurrencyFormatter()
                         ],
                         keyboardType: TextInputType.number,
                         textAlign: TextAlign.center,
