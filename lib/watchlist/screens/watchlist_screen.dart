@@ -643,7 +643,8 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                           horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(2),
-                        color: Color.fromARGB(90, 4, 7, 170),
+                        // color: Color.fromARGB(90, 4, 7, 170),
+                        color: Colors.white
                       ),
                       child: Text(
                         watchlistProvider

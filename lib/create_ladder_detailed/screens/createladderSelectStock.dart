@@ -49,6 +49,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   double minFontSize = 14;
 
   late CreateLadderEasyProvider createLadderEasyProvider;
+  late CreateLadderProvider createLadderProvider;
 
   InputDecoration cashAllocatedTextFormFieldDecoration = InputDecoration(
     prefixIcon: Padding(
@@ -241,6 +242,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     });
   }
 
+  List<bool> showEditPriceField = List<bool>.generate(12, (index) => false);
+
   Widget stockAndLadderBuilder(
       List<LadderCreationScreen1> listofData,
       LadderCreationScreen1 stockLadderProvData,
@@ -279,16 +282,123 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              Expanded(
-                flex: 3,
-                child: Text(
-                  stockLadderProvData.clpInitialPurchasePrice!.text,
-                  style: normalHead.copyWith(
-                    color: (themeProvider.defaultTheme)
-                        ?Colors.white:Colors.white
-                  ),
-                ),
+              (showEditPriceField[stockListIndex])?Expanded(
+                flex: 5,
+                child: Row(
+                  children: [
+                    Container(
+                      height: 30,
+                      width: 130, // Adjust the width of the TextFormField here
+                      child: TextFormField(
+
+                        controller: stockLadderProvData.clpInitialPurchasePrice,
+                        inputFormatters: <TextInputFormatter>[
+                          FilteringTextInputFormatter.allow(
+                            RegExp(r'^[0-9,\.]+$'),
+                          ),
+                          NumberToCurrencyFormatter()
+                        ],
+                        keyboardType: TextInputType.number,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: (themeProvider.defaultTheme)
+                                ?Colors.black:Colors.white
+                        ), // Text color is white
+                        decoration: cashAllocatedTextFormFieldDecoration.copyWith(
+                          fillColor: (themeProvider.defaultTheme)
+                              ?Colors.white:Colors.transparent,
+                          filled: true,
+                          prefixIcon: Padding(
+                            padding: const EdgeInsets.only(left: 4.0, right: 0.0),
+                            child: CurrencyIcon(
+                              color: (themeProvider.defaultTheme)
+                                  ?Colors.black:Colors.white,
+                              size: 15,
+                            ),
+                          ), // White icon
+                          hintText: 'Enter price',
+
+                          hintStyle: TextStyle(
+                              color: (themeProvider.defaultTheme)
+                                  ?Colors.black:Colors.white
+                          ), // White hint text
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                                color: (themeProvider.defaultTheme)
+                                    ?Colors.white:Colors.white
+                            ), // White border when enabled
+                          ),
+
+                          border: OutlineInputBorder(),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                                color: (themeProvider.defaultTheme)
+                                    ?Colors.white:Colors.white
+                            ), // White border when focused
+                          ),
+                          contentPadding: EdgeInsets
+                              .zero, // Remove padding inside the TextFormField
+                        ),
+                        onChanged: (value) {
+
+                        },
+                        onFieldSubmitted: (value) {
+
+                        },
+                      ),
+                    ),
+
+                    SizedBox(
+                      width: 5
+                    ),
+
+                    InkWell(
+                        onTap: () {
+                          setState((){
+                            showEditPriceField[stockListIndex] = false;
+                          });
+
+                        },
+                        child: Icon(
+                            Icons.close,
+                            size: 20,
+                        )
+                    )
+                  ]
+                )
+              ):Expanded(
+                  flex: 3,
+                  child: Row(
+                      children: [
+                        Text(
+                          stockLadderProvData.clpInitialPurchasePrice!.text,
+                          style: normalHead.copyWith(
+                              color: (themeProvider.defaultTheme)
+                                  ?Colors.white:Colors.white
+                          ),
+                        ),
+
+                        SizedBox(
+                            width: 5
+                        ),
+
+                        InkWell(
+                            onTap: () {
+                              setState((){
+                                showEditPriceField[stockListIndex] = true;
+                              });
+
+                            },
+                            child: Icon(
+                                Icons.edit,
+                                size: 16
+                            )
+                        )
+                      ]
+                  )
               ),
+
+
               Expanded(
                 child: IconButton(
                   onPressed: () {
@@ -845,7 +955,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                             value.ladderCreationScreen1,
                             value.ladderCreationScreen1[stockListIndex],
                             value.index,
-                            stockListIndex),
+                            stockListIndex,
+
+                        ),
                     ],
                   ),
                 )
@@ -956,6 +1068,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     double screenWidth = screenWidthRecognizer(context);
     stateProvider = Provider.of<CreateLadderProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    createLadderProvider = Provider.of<CreateLadderProvider>(context, listen: true);
     createLadderEasyProvider =
         Provider.of<CreateLadderEasyProvider>(context, listen: true);
 
