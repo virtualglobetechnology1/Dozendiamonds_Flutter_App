@@ -16,6 +16,7 @@ import '../../global/widgets/custom_container.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
 import '../models/watch_list_data_response.dart';
 import '../stateManagement/watchlist_provider.dart';
+import 'package:intl/intl.dart';
 
 class WatchlistScreen extends StatefulWidget {
   final Function updateIndex;
@@ -36,6 +37,8 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
   late ThemeProvider themeProvider;
 
   final GlobalKey<ScaffoldState> _key = GlobalKey();
+
+  late Stream<String> _timeStream;
   // late FocusNode searchStockFocusNode;
 
   void _triggerDrawer() {
@@ -50,8 +53,17 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
     Provider.of<WatchlistProvider>(context, listen: false).fetchWatchList();
     Provider.of<WatchlistProvider>(context, listen: false).searchedStockNameTextController.addListener(_onSearchChanged);
 
+    _timeStream = Stream.periodic(Duration(seconds: 1), (_) {
+      return _formattedCurrentTime();
+    });
     // searchStockFocusNode = FocusNode();
 
+  }
+
+  String _formattedCurrentTime() {
+    final now = DateTime.now();
+    return DateFormat('hh:mm:ss a').format(now);
+    // return "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}";
   }
 
   @override
@@ -126,6 +138,12 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        SizedBox(
+                          height: 10,
+                        ),
+
+                        buildTimeSection(context),
+
                         SizedBox(
                           height: 10,
                         ),
@@ -467,6 +485,45 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget buildTimeSection(BuildContext context) {
+    return Padding(
+        padding: const EdgeInsets.only(left: 6.0, right: 6),
+      child: StreamBuilder<String>(
+        stream: _timeStream,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Text(
+              '',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            );
+          }
+          return Row(
+              children: [
+                Text(
+                  "Time : ",
+                  style: TextStyle(
+                      fontSize: 16,
+                      // fontWeight: FontWeight.bold
+                    color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                  ),
+
+                ),
+
+                Text(
+                  snapshot.data ?? '',
+                  style: TextStyle(
+                      fontSize: 16,
+                      // fontWeight: FontWeight.bold,
+                    color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                  ),
+                )
+              ]
+          );
+        },
+      )
     );
   }
 
