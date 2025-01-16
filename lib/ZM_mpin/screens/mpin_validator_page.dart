@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dozen_diamond/DD_Navigation/widgets/common_screen.dart';
 import 'package:dozen_diamond/global/constants/data_string.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
+import 'package:dozen_diamond/global/services/auth_service.dart';
 import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_provider.dart';
 import 'package:flutter/foundation.dart';
@@ -47,7 +48,11 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
   // late NavigationProvider _navigationProvider;
   final textEditingController = TextEditingController();
 
+  final AuthService _authService = AuthService();
+
   bool _isObscure = true;
+
+  bool isBiometricAvailable = false;
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   late WebSocketServiceProvider webSocketServiceProvider;
@@ -80,6 +85,15 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
     // if (widget.fetchUserData) {
     //   callInitialApi();
     // }
+
+    handleBiometric();
+  }
+
+  handleBiometric() async {
+    isBiometricAvailable = await _authService.isBiometricAvailable();
+    setState(() {
+
+    });
   }
 
   // Future<void> callInitialApi() async {
@@ -267,32 +281,48 @@ class _MpinValidatorPageState extends State<MpinValidatorPage> {
                             height: 10,
                           ),
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            mainAxisAlignment: (isBiometricAvailable)
+                                ?MainAxisAlignment.spaceEvenly:MainAxisAlignment.center,
                             children: [
-                              // OutlinedButton(
-                              //   style: OutlinedButton.styleFrom(
-                              //     shape: RoundedRectangleBorder(
-                              //       borderRadius: BorderRadius.circular(5),
-                              //     ),
-                              //     side: const BorderSide(
-                              //       color: Color(0xFF0099CC),
-                              //     ),
-                              //   ),
-                              //   onPressed: () async {
-                              //     final auth = LocalAuthentication();
-                              //     final result = await auth.authenticate(
-                              //       localizedReason: "localizedReason",
-                              //       options: const AuthenticationOptions(
-                              //         biometricOnly: true,
-                              //       ),
-                              //     );
-                              //     if (result && mounted) {}
-                              //   },
-                              //   child: const Text(
-                              //     "Use biometric",
-                              //     style: TextStyle(color: Colors.white),
-                              //   ),
-                              // ),
+                              (isBiometricAvailable)?OutlinedButton(
+                                style: OutlinedButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                  side: const BorderSide(
+                                    color: Color(0xFF0099CC),
+                                  ),
+                                ),
+                                onPressed: () async {
+                                  // final auth = LocalAuthentication();
+                                  // final result = await auth.authenticate(
+                                  //   localizedReason: "localizedReason",
+                                  //   options: const AuthenticationOptions(
+                                  //     biometricOnly: true,
+                                  //   ),
+                                  // );
+                                  // if (result && mounted) {
+                                  //   print("below is result");
+                                  //   print(result);
+                                  // }
+
+
+
+                                  bool authenticated = await _authService.authenticateWithBiometrics(context);
+                                  if (authenticated) {
+                                    print("inside authenticated");
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(builder: (context) => const CommonScreen()),
+                                    );
+                                    // _navigateToHome();
+                                  }
+                                },
+                                child: const Text(
+                                  "Use biometric",
+                                  style: TextStyle(color: Colors.white),
+                                ),
+                              ):Container(),
                               TextButton(
                                 onPressed: () {
                                   print(navigateAuthenticationProvider

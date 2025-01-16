@@ -134,9 +134,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                         ? Color(0XFFF5F5F5)
                         : Colors.transparent,
                     width: screenWidth,
-                    child: (watchlistProvider.showSearchPage)?buildSearchStockSection(context, screenWidth):Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Column(
                       children: [
                         SizedBox(
                           height: 10,
@@ -144,311 +142,318 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
 
                         buildTimeSection(context),
 
-                        SizedBox(
-                          height: 10,
-                        ),
 
-                        // remove this code
+                        (watchlistProvider.showSearchPage)?buildSearchStockSection(context, screenWidth):Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              height: 10,
+                            ),
 
-                        // ListView.builder(
-                        //     physics: NeverScrollableScrollPhysics(),
-                        //     itemCount: webSocketServiceProvider.testWebSocketData.length,
-                        //     shrinkWrap: true,
-                        //     itemBuilder: (context, index) {
-                        //       return Padding(
-                        //         padding: const EdgeInsets.only(bottom: 10, left: 8.0, right: 8),
-                        //         child: Column(
-                        //           children: [
-                        //
-                        //             Row(
-                        //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        //               children: [
-                        //                 Text(
-                        //                     "Symbol"
-                        //                 ),
-                        //
-                        //                 Text(
-                        //                   "${webSocketServiceProvider.testWebSocketData[index].s}",
-                        //                   style: TextStyle(
-                        //                       color: Colors.orange
-                        //                   ),
-                        //                 )
-                        //               ],
-                        //             ),
-                        //
-                        //             SizedBox(
-                        //               height: 5,
-                        //             ),
-                        //
-                        //             Row(
-                        //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        //               children: [
-                        //                 Text(
-                        //                     "Last price"
-                        //                 ),
-                        //
-                        //                 Text(
-                        //                   "${currencyConstantsProvider.currency} ${webSocketServiceProvider.testWebSocketData[index].p}",
-                        //                   style: TextStyle(
-                        //                       color: Colors.green
-                        //                   ),
-                        //                 )
-                        //               ],
-                        //             ),
-                        //
-                        //             SizedBox(
-                        //               height: 5,
-                        //             ),
-                        //
-                        //             Row(
-                        //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        //               children: [
-                        //                 Text(
-                        //                     "Volume"
-                        //                 ),
-                        //
-                        //                 Text(
-                        //                   "${webSocketServiceProvider.testWebSocketData[index].v}",
-                        //                   style: TextStyle(
-                        //                       color: Colors.blue
-                        //                   ),
-                        //                 )
-                        //               ],
-                        //             ),
-                        //
-                        //             Divider(),
-                        //
-                        //             SizedBox(
-                        //               height: 5,
-                        //             ),
-                        //           ],
-                        //         ),
-                        //       );
-                        //     }),
+                            // remove this code
 
-                        // (webSocketServiceProvider.testWebSocketData.isNotEmpty)
-                        //     ?:Container(),
+                            // ListView.builder(
+                            //     physics: NeverScrollableScrollPhysics(),
+                            //     itemCount: webSocketServiceProvider.testWebSocketData.length,
+                            //     shrinkWrap: true,
+                            //     itemBuilder: (context, index) {
+                            //       return Padding(
+                            //         padding: const EdgeInsets.only(bottom: 10, left: 8.0, right: 8),
+                            //         child: Column(
+                            //           children: [
+                            //
+                            //             Row(
+                            //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            //               children: [
+                            //                 Text(
+                            //                     "Symbol"
+                            //                 ),
+                            //
+                            //                 Text(
+                            //                   "${webSocketServiceProvider.testWebSocketData[index].s}",
+                            //                   style: TextStyle(
+                            //                       color: Colors.orange
+                            //                   ),
+                            //                 )
+                            //               ],
+                            //             ),
+                            //
+                            //             SizedBox(
+                            //               height: 5,
+                            //             ),
+                            //
+                            //             Row(
+                            //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            //               children: [
+                            //                 Text(
+                            //                     "Last price"
+                            //                 ),
+                            //
+                            //                 Text(
+                            //                   "${currencyConstantsProvider.currency} ${webSocketServiceProvider.testWebSocketData[index].p}",
+                            //                   style: TextStyle(
+                            //                       color: Colors.green
+                            //                   ),
+                            //                 )
+                            //               ],
+                            //             ),
+                            //
+                            //             SizedBox(
+                            //               height: 5,
+                            //             ),
+                            //
+                            //             Row(
+                            //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            //               children: [
+                            //                 Text(
+                            //                     "Volume"
+                            //                 ),
+                            //
+                            //                 Text(
+                            //                   "${webSocketServiceProvider.testWebSocketData[index].v}",
+                            //                   style: TextStyle(
+                            //                       color: Colors.blue
+                            //                   ),
+                            //                 )
+                            //               ],
+                            //             ),
+                            //
+                            //             Divider(),
+                            //
+                            //             SizedBox(
+                            //               height: 5,
+                            //             ),
+                            //           ],
+                            //         ),
+                            //       );
+                            //     }),
 
-                        // remove above code
+                            // (webSocketServiceProvider.testWebSocketData.isNotEmpty)
+                            //     ?:Container(),
 
-                        // buildTopWatchlistSectionOptions(context, screenWidth),
-                        //
-                        // SizedBox(
-                        //   height: 10,
-                        // ),
+                            // remove above code
 
-                        InkWell(
-                          onTap: () {
-                            print("on tap tap");
-                            watchlistProvider.showSearchPage = true;
+                            // buildTopWatchlistSectionOptions(context, screenWidth),
+                            //
+                            // SizedBox(
+                            //   height: 10,
+                            // ),
 
-                            // FocusScope.of(context).requestFocus(searchStockFocusNode);
-                            // searchStockFocusNode.requestFocus();
-                          },
-                          child: IgnorePointer(
-                              ignoring: true,
-                              child: buildWatchListSearch(context)
-                          ),
-                        ),
+                            InkWell(
+                              onTap: () {
+                                print("on tap tap");
+                                watchlistProvider.showSearchPage = true;
 
-                        SizedBox(
-                          height: 10,
-                        ),
+                                // FocusScope.of(context).requestFocus(searchStockFocusNode);
+                                // searchStockFocusNode.requestFocus();
+                              },
+                              child: IgnorePointer(
+                                  ignoring: true,
+                                  child: buildWatchListSearch(context)
+                              ),
+                            ),
 
-                        (watchlistProvider.watchList.isEmpty)
-                            ? Center(
-                                child: Text(
-                                  "No Stock to Show",
-                                ),
-                              )
-                            : ListView.builder(
-                                physics: NeverScrollableScrollPhysics(),
-                                itemCount: watchlistProvider.watchList.length,
-                                shrinkWrap: true,
-                                itemBuilder: (context, index) {
-                                  WatchlistData stock =
-                                      watchlistProvider.watchList[index];
-                                  return Column(
-                                    children: [
-                                      Container(
-                                        margin: EdgeInsets.symmetric(
-                                            vertical: 0, horizontal: 4),
-                                        padding: EdgeInsets.only(
-                                            left: 10,
-                                            right: 10,
-                                            top: 6,
-                                            bottom: 6),
-                                        // decoration: BoxDecoration(
-                                        //   color: Colors.black,
-                                        //   borderRadius: BorderRadius.circular(8),
-                                        //   boxShadow: [
-                                        //     BoxShadow(
-                                        //       color: Colors.grey.withOpacity(0.2),
-                                        //       blurRadius: 6,
-                                        //       spreadRadius: 1,
-                                        //       offset: Offset(0, 2),
-                                        //     ),
-                                        //   ],
-                                        // ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            // Stock Icon and Name
-                                            Row(
-                                              children: [
-                                                Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment.end,
-                                                      children: [
-                                                        Text(
-                                                          stock.wlTicker ?? "",
-                                                          style: TextStyle(
-                                                            fontSize: 20,
-                                                          ),
-                                                        ),
-                                                        Text(
-                                                            "${stock.wlExchange ?? '-'}",
-                                                            style: TextStyle(
-                                                                fontSize: 14,
-                                                                color:
-                                                                    Colors.grey[
-                                                                        600])),
-                                                      ],
-                                                    ),
-                                                    SizedBox(
-                                                      height: 4,
-                                                    ),
-                                                    Text(
-                                                      // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
-                                                      '${stock.issuerName ?? ""}',
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                        color: Colors.grey[600],
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ],
-                                            ),
-                                            // Stock Change and Remove Button
-                                            Column(
+                            SizedBox(
+                              height: 10,
+                            ),
+
+                            (watchlistProvider.watchList.isEmpty)
+                                ? Center(
+                                    child: Text(
+                                      "No Stock to Show",
+                                    ),
+                                  )
+                                : ListView.builder(
+                                    physics: NeverScrollableScrollPhysics(),
+                                    itemCount: watchlistProvider.watchList.length,
+                                    shrinkWrap: true,
+                                    itemBuilder: (context, index) {
+                                      WatchlistData stock =
+                                          watchlistProvider.watchList[index];
+                                      return Column(
+                                        children: [
+                                          Container(
+                                            margin: EdgeInsets.symmetric(
+                                                vertical: 0, horizontal: 4),
+                                            padding: EdgeInsets.only(
+                                                left: 10,
+                                                right: 10,
+                                                top: 6,
+                                                bottom: 6),
+                                            // decoration: BoxDecoration(
+                                            //   color: Colors.black,
+                                            //   borderRadius: BorderRadius.circular(8),
+                                            //   boxShadow: [
+                                            //     BoxShadow(
+                                            //       color: Colors.grey.withOpacity(0.2),
+                                            //       blurRadius: 6,
+                                            //       spreadRadius: 1,
+                                            //       offset: Offset(0, 2),
+                                            //     ),
+                                            //   ],
+                                            // ),
+                                            child: Row(
                                               mainAxisAlignment:
-                                                  MainAxisAlignment.start,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.end,
+                                                  MainAxisAlignment.spaceBetween,
                                               children: [
+                                                // Stock Icon and Name
                                                 Row(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
                                                   children: [
                                                     Column(
                                                       crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .end,
+                                                          CrossAxisAlignment.start,
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
                                                       children: [
-                                                        (webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == null || webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == "null")
-                                                            ?
-                                                        // SizedBox(
-                                                        //   height: 20,
-                                                        //   width: 20,
-                                                        //   child: CircularProgressIndicator(),
-                                                        // )
-                                                        Text(
-                                                          "-",
-                                                          style: TextStyle(
-                                                              color: stock
-                                                                  .isPositive!
-                                                                  ? Colors.green
-                                                                  : Colors.red,
-                                                              // fontWeight: FontWeight.bold,
-                                                              fontSize: 18),
-                                                        )
-                                                            :Text(
-                                                          "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] ?? ""))}",
-                                                          style: TextStyle(
-                                                              color: stock
-                                                                      .isPositive!
-                                                                  ? Colors.green
-                                                                  : Colors.red,
-                                                              // fontWeight: FontWeight.bold,
-                                                              fontSize: 18),
+                                                        Row(
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment.end,
+                                                          children: [
+                                                            Text(
+                                                              stock.wlTicker ?? "",
+                                                              style: TextStyle(
+                                                                fontSize: 20,
+                                                              ),
+                                                            ),
+                                                            Text(
+                                                                "${stock.wlExchange ?? '-'}",
+                                                                style: TextStyle(
+                                                                    fontSize: 14,
+                                                                    color:
+                                                                        Colors.grey[
+                                                                            600])),
+                                                          ],
                                                         ),
                                                         SizedBox(
                                                           height: 4,
                                                         ),
-                                                        (webSocketServiceProvider.updatedAtList[(stock.wlTickerId)] == null || webSocketServiceProvider.updatedAtList[(stock.wlTickerId)] == "null")
-                                                            ?Container():Text(
-                                                          "${webSocketServiceProvider.updatedAtList[stock.wlTickerId]}",
+                                                        Text(
+                                                          // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
+                                                          '${stock.issuerName ?? ""}',
                                                           style: TextStyle(
-                                                              color:
-                                                                  Colors.grey),
+                                                            fontSize: 14,
+                                                            color: Colors.grey[600],
+                                                          ),
                                                         ),
-                                                        // Text(
-                                                        //   (stock.change == null)
-                                                        //       ? ""
-                                                        //       : '${stock.change!.replaceAll("-", "")}%',
-                                                        //   // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
-                                                        //   // '${stock['exchange']}',
-                                                        //   style: TextStyle(
-                                                        //     fontSize: 14,
-                                                        //     color: Colors
-                                                        //         .grey[600],
-                                                        //   ),
-                                                        // ),
                                                       ],
                                                     ),
-                                                    Icon(
-                                                      stock.isPositive!
-                                                          ? Icons.arrow_drop_up
-                                                          : Icons
-                                                              .arrow_drop_down,
-                                                      color: stock.isPositive!
-                                                          ? Colors.green
-                                                          : Colors.red,
-                                                      size: 25,
-                                                    ),
-                                                    SizedBox(height: 4),
-                                                    Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      mainAxisSize:
-                                                          MainAxisSize.max,
+                                                  ],
+                                                ),
+                                                // Stock Change and Remove Button
+                                                Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.start,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.end,
+                                                  children: [
+                                                    Row(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment.start,
                                                       children: [
-                                                        GestureDetector(
-                                                          onTap: () {
-                                                            setState(() {
-                                                              watchlistProvider
-                                                                  .removeWatchList(
-                                                                      stock
-                                                                          .wlId!
-                                                                          .toString(),
-                                                                      stock
-                                                                          .wlTickerId!
-                                                                          .toString())
-                                                                  .then(
-                                                                      (onValue) {
-                                                                watchlistProvider
-                                                                    .watchList
-                                                                    .removeAt(
-                                                                        index);
-                                                              });
-                                                            });
-                                                          },
-                                                          child: Icon(
-                                                              Icons
-                                                                  .remove_circle_outline,
-                                                              color:
-                                                                  Colors.grey,
-                                                              size: 20),
+                                                        Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .end,
+                                                          children: [
+                                                            (webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == null || webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == "null")
+                                                                ?
+                                                            // SizedBox(
+                                                            //   height: 20,
+                                                            //   width: 20,
+                                                            //   child: CircularProgressIndicator(),
+                                                            // )
+                                                            Text(
+                                                              "-",
+                                                              style: TextStyle(
+                                                                  color: stock
+                                                                      .isPositive!
+                                                                      ? Colors.green
+                                                                      : Colors.red,
+                                                                  // fontWeight: FontWeight.bold,
+                                                                  fontSize: 18),
+                                                            )
+                                                                :Text(
+                                                              "${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] ?? ""))}",
+                                                              style: TextStyle(
+                                                                  color: stock
+                                                                          .isPositive!
+                                                                      ? Colors.green
+                                                                      : Colors.red,
+                                                                  // fontWeight: FontWeight.bold,
+                                                                  fontSize: 18),
+                                                            ),
+                                                            SizedBox(
+                                                              height: 4,
+                                                            ),
+                                                            (webSocketServiceProvider.updatedAtList[(stock.wlTickerId)] == null || webSocketServiceProvider.updatedAtList[(stock.wlTickerId)] == "null")
+                                                                ?Container():Text(
+                                                              "${webSocketServiceProvider.updatedAtList[stock.wlTickerId]}",
+                                                              style: TextStyle(
+                                                                  color:
+                                                                      Colors.grey),
+                                                            ),
+                                                            // Text(
+                                                            //   (stock.change == null)
+                                                            //       ? ""
+                                                            //       : '${stock.change!.replaceAll("-", "")}%',
+                                                            //   // '${currencyConstantsProvider.currency}${stock['price'].toStringAsFixed(2)}',
+                                                            //   // '${stock['exchange']}',
+                                                            //   style: TextStyle(
+                                                            //     fontSize: 14,
+                                                            //     color: Colors
+                                                            //         .grey[600],
+                                                            //   ),
+                                                            // ),
+                                                          ],
+                                                        ),
+                                                        Icon(
+                                                          stock.isPositive!
+                                                              ? Icons.arrow_drop_up
+                                                              : Icons
+                                                                  .arrow_drop_down,
+                                                          color: stock.isPositive!
+                                                              ? Colors.green
+                                                              : Colors.red,
+                                                          size: 25,
+                                                        ),
+                                                        SizedBox(height: 4),
+                                                        Column(
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
+                                                          mainAxisSize:
+                                                              MainAxisSize.max,
+                                                          children: [
+                                                            GestureDetector(
+                                                              onTap: () {
+                                                                setState(() {
+                                                                  watchlistProvider
+                                                                      .removeWatchList(
+                                                                          stock
+                                                                              .wlId!
+                                                                              .toString(),
+                                                                          stock
+                                                                              .wlTickerId!
+                                                                              .toString())
+                                                                      .then(
+                                                                          (onValue) {
+                                                                    watchlistProvider
+                                                                        .watchList
+                                                                        .removeAt(
+                                                                            index);
+                                                                  });
+                                                                });
+                                                              },
+                                                              child: Icon(
+                                                                  Icons
+                                                                      .remove_circle_outline,
+                                                                  color:
+                                                                      Colors.grey,
+                                                                  size: 20),
+                                                            ),
+                                                          ],
                                                         ),
                                                       ],
                                                     ),
@@ -456,23 +461,23 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                                 ),
                                               ],
                                             ),
-                                          ],
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                            left: 8, right: 8.0),
-                                        child: Divider(
-                                          height: 1,
-                                          color: Colors.grey,
-                                        ),
-                                      )
-                                    ],
-                                  );
-                                },
-                              ),
-                        SizedBox(
-                          height: 20,
+                                          ),
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                                left: 8, right: 8.0),
+                                            child: Divider(
+                                              height: 1,
+                                              color: Colors.grey,
+                                            ),
+                                          )
+                                        ],
+                                      );
+                                    },
+                                  ),
+                            SizedBox(
+                              height: 20,
+                            ),
+                          ],
                         ),
                       ],
                     ),
