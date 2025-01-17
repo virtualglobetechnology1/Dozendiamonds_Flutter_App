@@ -107,6 +107,7 @@ class _MainPageState extends State<MainPage>
   Timer? simulationTimmer;
 
   TradeMainProvider? _tradeMainProvider;
+  late TradeMainProvider tradeMainProvider;
   LadderProvider? _ladderProvider;
   late LadderProvider ladderProvider;
   OrderProvider? _orderProvider;
@@ -356,7 +357,7 @@ class _MainPageState extends State<MainPage>
   final List<Tab> _tabs = [
     Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
       return Container(
-          margin: const EdgeInsets.all(10),
+          margin: EdgeInsets.all(10),
           child: Text("Ladders",
               style: TextStyle(
                   color: value.defaultTheme ? Colors.black : Colors.white)));
@@ -712,22 +713,25 @@ class _MainPageState extends State<MainPage>
   }
 
   Widget expandCollapseLadderButton(defaultTheme) {
-    return TextButton.icon(
-      icon: Icon(
-        Icons.expand,
-        color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
-        size: 21,
-      ),
-      onPressed: () {
-        _tradeMainProvider!.toggleExpandWidget();
-        _ladderProvider!.toggleExpandLadderExpansionTile =
-            _tradeMainProvider!.expandWidget;
-      },
-      label: Text(
-        _tradeMainProvider!.expandWidget ? "Collapse All" : "Expand All",
-        textAlign: TextAlign.center,
-        style: TextStyle(
+    return SizedBox(
+      width: 110,
+      child: TextButton.icon(
+        icon: Icon(
+          Icons.expand,
           color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
+          size: 21,
+        ),
+        onPressed: () {
+          _tradeMainProvider!.toggleExpandWidget();
+          _ladderProvider!.toggleExpandLadderExpansionTile =
+              _tradeMainProvider!.expandWidget;
+        },
+        label: Text(
+          _tradeMainProvider!.expandWidget ? "Collapse All" : "Expand All",
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: defaultTheme ? Colors.blue : Color(0xFF0099CC),
+          ),
         ),
       ),
     );
@@ -1262,6 +1266,7 @@ class _MainPageState extends State<MainPage>
 
     return TabBar(
       isScrollable: true,
+      tabAlignment: TabAlignment.start,
       indicatorPadding: EdgeInsets.zero,
       labelPadding: const EdgeInsets.symmetric(horizontal: 0),
       padding: const EdgeInsets.symmetric(horizontal: 5),
@@ -1278,7 +1283,44 @@ class _MainPageState extends State<MainPage>
       },
       // isScrollable: true,
       controller: _tabController,
-      tabs: _tabs,
+      // tabs: _tabs,
+      tabs: [
+        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+          return Container(
+              margin: EdgeInsets.all(10),
+              child: Text("Ladders",
+                  style: TextStyle(
+                      color: (tradeMainProvider.tabBarIndex == 0)?Colors.blue:value.defaultTheme ? Colors.black : Colors.white)));
+        })),
+        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+          return Container(
+              margin: const EdgeInsets.all(10),
+              child: Text("Trades",
+                  style: TextStyle(
+                      color: (tradeMainProvider.tabBarIndex == 1)?Colors.blue:value.defaultTheme ? Colors.black : Colors.white)));
+        })),
+        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+          return Container(
+              margin: const EdgeInsets.all(10),
+              child: Text("Orders",
+                  style: TextStyle(
+                      color: (tradeMainProvider.tabBarIndex == 2)?Colors.blue:value.defaultTheme ? Colors.black : Colors.white)));
+        })),
+        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+          return Container(
+              margin: const EdgeInsets.all(10),
+              child: Text("Positions",
+                  style: TextStyle(
+                      color: (tradeMainProvider.tabBarIndex == 3)?Colors.blue:value.defaultTheme ? Colors.black : Colors.white)));
+        })),
+        Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
+          return Container(
+              margin: const EdgeInsets.all(10),
+              child: Text("Activity",
+                  style: TextStyle(
+                      color: (tradeMainProvider.tabBarIndex == 4)?Colors.blue:value.defaultTheme ? Colors.black : Colors.white)));
+        })),
+      ],
     );
   }
 
@@ -1348,7 +1390,6 @@ class _MainPageState extends State<MainPage>
     );
   }
 
-  late TradeMainProvider tradeMainProvider;
 
   @override
   Widget build(BuildContext context) {

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/widgets/custom_container.dart';
 import '../models/get_new_user_activity_response.dart';
 
@@ -281,7 +282,7 @@ class _ActivityTabState extends State<ActivityTab> {
                         height: 5,
                       ),
                       Container(
-                        // width: MediaQuery.of(context).size.width * 0.8,
+                        width: screenWidthRecognizer(context) - 60,
                         child: Text(
                           " ${activity.actMessageTitle?.trim()}".trim(),
                           style: const TextStyle(
@@ -289,6 +290,7 @@ class _ActivityTabState extends State<ActivityTab> {
                             fontWeight: FontWeight.normal,
                             color: Colors.green
                           ),
+                          softWrap: true,
                         ),
                       ),
                       Container(
@@ -296,15 +298,16 @@ class _ActivityTabState extends State<ActivityTab> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              "Initial Purchase Price: ${activity.actMessageSubtitle?.initialPurchasePrice}"
-                                  .trim(),
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.normal,
-                                color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
-                              ),
-                            ),
+                            // Text(
+                            //   // "",
+                            //   "Initial Purchase Price: ${activity.actMessageSubtitle?.initialPurchasePrice}"
+                            //       .trim(),
+                            //   style: TextStyle(
+                            //     fontSize: 16,
+                            //     fontWeight: FontWeight.normal,
+                            //     color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
+                            //   ),
+                            // ),
 
                             (activity.isExpanded!)?Text(
                               "Target Price: ${activity.actMessageSubtitle?.targetPrice} \nMinimum Purchase Price: ${activity.actMessageSubtitle?.minimumPrice} \nStep Size: ${activity.actMessageSubtitle?.stepSize}"

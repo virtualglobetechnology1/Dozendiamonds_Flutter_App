@@ -38,13 +38,19 @@ class _NavigateAuthenticationScreenState extends State<NavigateAuthenticationScr
   void initState() {
     super.initState();
 
+    handlePopUp();
+
+  }
+
+  handlePopUp() async {
+    AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+    await appConfigProvider.getAppConfig();
     if(kIsWeb == false) {
       if(Platform.isIOS || Platform.isAndroid) {
-        AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+
         appConfigProvider.handleAppUpdate(context);
       }
     }
-
   }
 
   @override

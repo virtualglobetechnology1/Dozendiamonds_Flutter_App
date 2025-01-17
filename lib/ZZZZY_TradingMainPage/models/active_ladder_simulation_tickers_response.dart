@@ -50,9 +50,9 @@ class Data implements ApiRequestResponse {
   Data fromJson(Map<String, dynamic> json) {
     ladTickerId = json['lad_ticker_id'];
     ladTicker = json['lad_ticker'];
-    ladInitialBuyPrice = json['lad_initial_buy_price'];
-    ladCurrentPrice = json['lad_current_price'];
-    ladStepSize = json['lad_step_size'];
+    ladInitialBuyPrice = json['lad_initial_buy_price'].toDouble();
+    ladCurrentPrice = json['lad_current_price'].toDouble();
+    ladStepSize = json['lad_step_size'].toDouble();
     return this;
   }
 
