@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -37,10 +38,13 @@ class _NavigateAuthenticationScreenState extends State<NavigateAuthenticationScr
   void initState() {
     super.initState();
 
-    if(Platform.isIOS || Platform.isAndroid) {
-      AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
-      appConfigProvider.handleAppUpdate(context);
+    if(kIsWeb == false) {
+      if(Platform.isIOS || Platform.isAndroid) {
+        AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+        appConfigProvider.handleAppUpdate(context);
+      }
     }
+
   }
 
   @override
