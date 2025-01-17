@@ -37,6 +37,13 @@ class AppConfigResponse {
   ApiConfig? apiConfig;
   BuildInfo? buildInfo;
 
+  bool? androidForceUpdate;
+  int? androidBuildNumber;
+  String? androidUpdateUrl;
+  bool? iosForceUpdate;
+  int? iosBuildNumber;
+  String? iosUpdateUrl;
+
   AppConfigResponse(
       {this.appName,
         this.versionFrontend,
@@ -74,7 +81,15 @@ class AppConfigResponse {
         this.developer,
         this.features,
         this.apiConfig,
-        this.buildInfo});
+        this.buildInfo,
+
+        this.androidForceUpdate,
+        this.androidBuildNumber,
+        this.androidUpdateUrl,
+        this.iosForceUpdate,
+        this.iosBuildNumber,
+        this.iosUpdateUrl,
+      });
 
   AppConfigResponse.fromJson(Map<String, dynamic> json) {
     appName = json['app_name'];
@@ -122,6 +137,13 @@ class AppConfigResponse {
     buildInfo = json['build_info'] != null
         ? new BuildInfo.fromJson(json['build_info'])
         : null;
+
+    androidForceUpdate = json['android_force_update'] ?? true;
+    androidBuildNumber = json['android_build_number'] ?? 0;
+    androidUpdateUrl = json['android_update_url'] ?? "";
+    iosForceUpdate = json['ios_force_update'] ?? true;
+    iosBuildNumber = json['ios_build_number'] ?? 0;
+    iosUpdateUrl = json['ios_update_url'] ?? "";
   }
 
   Map<String, dynamic> toJson() {
@@ -173,6 +195,13 @@ class AppConfigResponse {
     if (this.buildInfo != null) {
       data['build_info'] = this.buildInfo!.toJson();
     }
+
+    data['android_force_update']= this.androidForceUpdate;
+    data['android_build_number']= this.androidBuildNumber;
+    data['android_update_url']= this.androidUpdateUrl;
+    data['ios_force_update']= this.iosForceUpdate;
+    data['ios_build_number']= this.iosBuildNumber;
+    data['ios_update_url']= this.iosUpdateUrl;
     return data;
   }
 }
