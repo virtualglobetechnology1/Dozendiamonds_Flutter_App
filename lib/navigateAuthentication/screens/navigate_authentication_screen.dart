@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,8 +11,13 @@ import '../../login/screens/forgot_password_screen.dart';
 import '../../login/screens/login_page.dart';
 import '../stateManagement/navigate_authentication_provider.dart';
 
-class NavigateAuthenticationScreen extends StatelessWidget {
+class NavigateAuthenticationScreen extends StatefulWidget {
 
+  @override
+  State<NavigateAuthenticationScreen> createState() => _NavigateAuthenticationScreenState();
+}
+
+class _NavigateAuthenticationScreenState extends State<NavigateAuthenticationScreen> {
   bool displayFilterDialog = true;
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
@@ -23,6 +31,17 @@ class NavigateAuthenticationScreen extends StatelessWidget {
     LoginPage(forgotMpin: true,), // 5
     MpinGenerationPage(regId: navigateAuthenticationProvider.regId,), // 6
   ];
+
+
+  @override
+  void initState() {
+    super.initState();
+
+    if(Platform.isIOS || Platform.isAndroid) {
+      AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+      appConfigProvider.handleAppUpdate(context);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

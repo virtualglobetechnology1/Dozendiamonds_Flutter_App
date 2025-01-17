@@ -35,14 +35,17 @@ class AppConfigProvider extends ChangeNotifier {
     bool forceUpdate = true;
 
     if(Platform.isIOS) {
-      forceUpdate = appConfigData.iosForceUpdate ?? true;
+      forceUpdate = appConfigData.iosForceUpdate ?? false;
       updateUrl = appConfigData.iosUpdateUrl ?? "https://apps.apple.com/in/app/dozen-diamonds-kosh/id6739197055";
       appBuildNumber = appConfigData.iosBuildNumber ?? 0;
     } else {
-      forceUpdate = appConfigData.androidForceUpdate ?? true;
+      forceUpdate = appConfigData.androidForceUpdate ?? false;
       updateUrl = appConfigData.androidUpdateUrl ?? "https://play.google.com/store/apps/details?id=com.dozen_diamonds.kosh&hl=en";
       appBuildNumber = appConfigData.androidBuildNumber ?? 0;
     }
+
+    print(buildNumber);
+    print(appBuildNumber);
 
     if(buildNumber < appBuildNumber){
       Utility().showUpdate(context, forceUpdate.toString(), updateUrl);
