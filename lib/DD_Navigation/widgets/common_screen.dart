@@ -123,7 +123,12 @@ class _CommonScreenState extends State<CommonScreen> {
           .startFetching();
       AppConfigProvider appConfigProvider =
           Provider.of<AppConfigProvider>(context, listen: false);
-      appConfigProvider.getAppConfig();
+      appConfigProvider.getAppConfig().then((onValue){
+        // if(Platform.isIOS || Platform.isAndroid) {
+        //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+        //   appConfigProvider.handleAppUpdate(context);
+        // }
+      });
     });
   }
 
