@@ -4,10 +4,12 @@ import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/constants/custom_colors_light.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
+import '../../watchlist/stateManagement/watchlist_provider.dart';
 import '../models/ticker_model.dart';
 import '../stateManagement/search_provider.dart';
 
@@ -27,6 +29,8 @@ class StockBySectorPage extends StatefulWidget {
 
 class _SelectedStockPageState extends State<StockBySectorPage> {
   late SearchProvider searchProvider;
+  late WatchlistProvider watchlistProvider;
+  late ThemeProvider themeProvider;
   CurrencyConstants? _currencyConstantsProvider;
   late NavigationProvider _navigationProvider;
   @override
@@ -47,6 +51,8 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   @override
   Widget build(BuildContext context) {
     searchProvider = Provider.of<SearchProvider>(context, listen: true);
+    watchlistProvider = Provider.of<WatchlistProvider>(context, listen: true);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
     return WillPopScope(
       onWillPop: () async {
@@ -189,10 +195,36 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(selectedStock.ssTicker),
             SizedBox(
-              width: 10,
+              width: 8,
             ),
+
+
+
+            Text(selectedStock.ssTicker,
+                style: TextStyle(
+                    color: themeProvider.defaultTheme
+                        ? Colors.white
+                        : Colors.white)),
+
+            SizedBox(
+              width: 2,
+            ),
+
+            Text(
+                "(${selectedStock.ssExchange})",
+                style: TextStyle(
+                    fontSize: 10,
+                    color: themeProvider.defaultTheme
+                        ? Colors.white
+                        : Colors.white)),
+            SizedBox(
+              width: 2,
+            ),
+            // Text(selectedStock.ssTicker),
+            // SizedBox(
+            //   width: 10,
+            // ),
             IconButton(
                 constraints: BoxConstraints(
                     maxHeight: 35, minHeight: 35, minWidth: 30, maxWidth: 30),
@@ -468,40 +500,147 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   }
 
   Widget _createLadderProcessBtn() {
-    return Container(
-      margin: EdgeInsets.only(right: 10, top: 5, bottom: 10),
-      alignment: Alignment.centerRight,
-      child: ElevatedButton(
-          onPressed: () async {
-            print("hello world");
-            searchProvider.sectorSearchBarFocus.unfocus();
-            searchProvider.sectorTextEditingController.clear();
-            if (!searchProvider.isBtnClicked) {
-              searchProvider.isBtnClicked = true;
-              searchProvider.isBtnClicked = true;
-              searchProvider.searchBarFocus.unfocus();
-              searchProvider.textEditingController.clear();
-              searchProvider.isBtnClicked = false;
-              _navigationProvider.previousSelectedIndex =
-                  _navigationProvider.selectedIndex;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        Container(
+          margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+          height: 27,
+          alignment: Alignment.centerLeft,
+          child: ElevatedButton(
+              onPressed: () async {
+                watchlistProvider
+                    .addToWatchlist(searchProvider.selectedStockList.data!);
+              },
+              style: OutlinedButton.styleFrom(
+                backgroundColor: Colors.green,
+                // shape: RoundedRectangleBorder(
+                //   borderRadius: BorderRadius.circular(5),
+                // ),
+                // side: const BorderSide(
+                //   color: Color(0xFF0099CC),
+                // ),
+              ),
+              // style: ElevatedButton.styleFrom().copyWith(
+              //   backgroundColor: MaterialStateProperty<Color?>?.green,
+              // ),
+              child: Text('Add to Watchlist',
+                  style: TextStyle(color: Colors.white)
+                // style: TextStyle(fontSize: 17)
+              )),
+        ),
+        // Container(
+        //   margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+        //   height: 27,
+        //   alignment: Alignment.centerLeft,
+        //   child: OutlinedButton(
+        //     style: OutlinedButton.styleFrom(
+        //       shape: RoundedRectangleBorder(
+        //         borderRadius: BorderRadius.circular(5),
+        //       ),
+        //       side: const BorderSide(
+        //         color: Color(0xFF0099CC),
+        //       ),
+        //     ),
+        //     onPressed: () async {
+        //       watchlistProvider
+        //           .addToWatchlist(searchProvider.selectedStockList.data!);
+        //     },
+        //     child: Text(
+        //       "Add to Watchlist",
+        //       style: TextStyle(
+        //           color: (themeProvider.defaultTheme)
+        //               ?Colors.black:Colors.white
+        //       ),
+        //     ),
+        //   ),
+        // ),
+        Container(
+          margin: EdgeInsets.only(right: 10, top: 10, bottom: 5),
+          height: 27,
+          alignment: Alignment.centerLeft,
+          child: ElevatedButton(
+              onPressed: () async {
+                print("hello world");
+                searchProvider.sectorSearchBarFocus.unfocus();
+                searchProvider.sectorTextEditingController.clear();
+                if (!searchProvider.isBtnClicked) {
+                  watchlistProvider
+                      .addToWatchlist(searchProvider.selectedStockList.data!);
+                  searchProvider.isBtnClicked = true;
+                  searchProvider.isBtnClicked = true;
+                  searchProvider.searchBarFocus.unfocus();
+                  searchProvider.textEditingController.clear();
+                  searchProvider.isBtnClicked = false;
+                  _navigationProvider.previousSelectedIndex =
+                      _navigationProvider.selectedIndex;
 
-              _navigationProvider.selectedIndex = 4;
+                  _navigationProvider.selectedIndex = 4;
 
-              searchProvider.searchBarFocus.unfocus();
+                  searchProvider.searchBarFocus.unfocus();
 
-              searchProvider.textEditingController.clear();
+                  searchProvider.textEditingController.clear();
 
-              searchProvider.isBtnClicked = false;
+                  searchProvider.isBtnClicked = false;
 
-              _navigationProvider.previousSelectedIndex =
-                  _navigationProvider.selectedIndex;
+                  _navigationProvider.previousSelectedIndex =
+                      _navigationProvider.selectedIndex;
 
-              _navigationProvider.selectedIndex = 4;
-            }
-          },
-          style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
-          child: Text('Assign Cash',
-              style: TextStyle(color: Colors.white, fontSize: 17))),
+                  _navigationProvider.selectedIndex = 4;
+                }
+              },
+              style: OutlinedButton.styleFrom(
+                backgroundColor: Colors.green,
+                // shape: RoundedRectangleBorder(
+                //   borderRadius: BorderRadius.circular(5),
+                // ),
+                // side: const BorderSide(
+                //   color: Color(0xFF0099CC),
+                // ),
+              ),
+              // style: ElevatedButton.styleFrom().copyWith(
+              //   backgroundColor: MaterialStateProperty<Color?>?.green,
+              // ),
+              child: Text('Assign cash', style: TextStyle(color: Colors.white)
+                // style: TextStyle(fontSize: 17)
+              )),
+        ),
+      ],
     );
+    // return Container(
+    //   margin: EdgeInsets.only(right: 10, top: 5, bottom: 10),
+    //   alignment: Alignment.centerRight,
+    //   child: ElevatedButton(
+    //       onPressed: () async {
+    //         print("hello world");
+    //         searchProvider.sectorSearchBarFocus.unfocus();
+    //         searchProvider.sectorTextEditingController.clear();
+    //         if (!searchProvider.isBtnClicked) {
+    //           searchProvider.isBtnClicked = true;
+    //           searchProvider.isBtnClicked = true;
+    //           searchProvider.searchBarFocus.unfocus();
+    //           searchProvider.textEditingController.clear();
+    //           searchProvider.isBtnClicked = false;
+    //           _navigationProvider.previousSelectedIndex =
+    //               _navigationProvider.selectedIndex;
+    //
+    //           _navigationProvider.selectedIndex = 4;
+    //
+    //           searchProvider.searchBarFocus.unfocus();
+    //
+    //           searchProvider.textEditingController.clear();
+    //
+    //           searchProvider.isBtnClicked = false;
+    //
+    //           _navigationProvider.previousSelectedIndex =
+    //               _navigationProvider.selectedIndex;
+    //
+    //           _navigationProvider.selectedIndex = 4;
+    //         }
+    //       },
+    //       style: ElevatedButton.styleFrom(padding: EdgeInsets.zero),
+    //       child: Text('Assign Cash',
+    //           style: TextStyle(color: Colors.white, fontSize: 17))),
+    // );
   }
 }
