@@ -68,7 +68,8 @@ class _AccountBlockedScreenState extends State<AccountBlockedScreen> {
                 });
               },
               style: ElevatedButton.styleFrom(
-                primary: Colors.red, // Button color
+                backgroundColor: Colors.red,
+                // primary: Colors.red, // Button color
               ),
               child: Text('Log in with another account'),
             ),
