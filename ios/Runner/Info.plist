@@ -47,5 +47,9 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>NSFaceIDUsageDescription</key>
+   	<string>Enable Face ID for secure access.</string>
+   	<key>NSBiometricUsageDescription</key>
+   	<string>Enable biometric authentication for secure access.</string>
 </dict>
 </plist>

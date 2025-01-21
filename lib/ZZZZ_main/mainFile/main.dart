@@ -74,16 +74,16 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   //<--------starts here ------->
-  if (!kIsWeb && Platform.isIOS == false) {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-    String userNotificationToken = await PushNotification.init();
-    //listening to background notification
-    print("here is the token $userNotificationToken");
-    FirebaseMessaging.onBackgroundMessage(_firebaseBackgroundMessage);
-    // MainFileService().pushNotificationResponse(userNotificationToken);
-  }
+  // if (!kIsWeb && Platform.isIOS == false) {
+  //   await Firebase.initializeApp(
+  //     options: DefaultFirebaseOptions.currentPlatform,
+  //   );
+  //   String userNotificationToken = await PushNotification.init();
+  //   //listening to background notification
+  //   print("here is the token $userNotificationToken");
+  //   FirebaseMessaging.onBackgroundMessage(_firebaseBackgroundMessage);
+  //   // MainFileService().pushNotificationResponse(userNotificationToken);
+  // }
   //<-------ends here----------->
 
   await SystemChrome.setPreferredOrientations([

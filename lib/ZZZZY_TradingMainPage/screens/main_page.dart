@@ -1266,7 +1266,8 @@ class _MainPageState extends State<MainPage>
 
     return TabBar(
       isScrollable: true,
-      tabAlignment: TabAlignment.start,
+
+      // tabAlignment: TabAlignment.start,
       indicatorPadding: EdgeInsets.zero,
       labelPadding: const EdgeInsets.symmetric(horizontal: 0),
       padding: const EdgeInsets.symmetric(horizontal: 5),
@@ -1290,35 +1291,55 @@ class _MainPageState extends State<MainPage>
               margin: EdgeInsets.all(10),
               child: Text("Ladders",
                   style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 0)?Colors.blue:value.defaultTheme ? Colors.black : Colors.white)));
+                      color: (tradeMainProvider.tabBarIndex == 0)
+                          ? Colors.blue
+                          : value.defaultTheme
+                              ? Colors.black
+                              : Colors.white)));
         })),
         Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
           return Container(
               margin: const EdgeInsets.all(10),
               child: Text("Trades",
                   style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 1)?Colors.blue:value.defaultTheme ? Colors.black : Colors.white)));
+                      color: (tradeMainProvider.tabBarIndex == 1)
+                          ? Colors.blue
+                          : value.defaultTheme
+                              ? Colors.black
+                              : Colors.white)));
         })),
         Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
           return Container(
               margin: const EdgeInsets.all(10),
               child: Text("Orders",
                   style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 2)?Colors.blue:value.defaultTheme ? Colors.black : Colors.white)));
+                      color: (tradeMainProvider.tabBarIndex == 2)
+                          ? Colors.blue
+                          : value.defaultTheme
+                              ? Colors.black
+                              : Colors.white)));
         })),
         Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
           return Container(
               margin: const EdgeInsets.all(10),
               child: Text("Positions",
                   style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 3)?Colors.blue:value.defaultTheme ? Colors.black : Colors.white)));
+                      color: (tradeMainProvider.tabBarIndex == 3)
+                          ? Colors.blue
+                          : value.defaultTheme
+                              ? Colors.black
+                              : Colors.white)));
         })),
         Tab(child: Consumer<ThemeProvider>(builder: (context, value, child) {
           return Container(
               margin: const EdgeInsets.all(10),
               child: Text("Activity",
                   style: TextStyle(
-                      color: (tradeMainProvider.tabBarIndex == 4)?Colors.blue:value.defaultTheme ? Colors.black : Colors.white)));
+                      color: (tradeMainProvider.tabBarIndex == 4)
+                          ? Colors.blue
+                          : value.defaultTheme
+                              ? Colors.black
+                              : Colors.white)));
         })),
       ],
     );
@@ -1389,7 +1410,6 @@ class _MainPageState extends State<MainPage>
       ),
     );
   }
-
 
   @override
   Widget build(BuildContext context) {

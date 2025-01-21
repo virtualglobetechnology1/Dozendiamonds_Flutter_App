@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+// import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:flutter/material.dart';
 
 class AuthService {
   final LocalAuthentication _localAuth = LocalAuthentication();
-  final FlutterSecureStorage _secureStorage = FlutterSecureStorage();
+  // final FlutterSecureStorage _secureStorage = FlutterSecureStorage();
 
   Future<bool> isBiometricAvailable() async {
     return await _localAuth.canCheckBiometrics;
@@ -17,12 +17,14 @@ class AuthService {
 
   Future<bool> authenticateWithBiometrics(BuildContext context) async {
     try {
-      return await _localAuth.authenticate(
+      return await _localAuth
+          .authenticate(
         localizedReason: 'Authenticate to access the app',
         options: const AuthenticationOptions(
           biometricOnly: true,
         ),
-      ).then((onValue) {
+      )
+          .then((onValue) {
         print("in isde authenticate with biometircs");
         print(onValue);
         print(_localAuth.hashCode);
@@ -48,18 +50,6 @@ class AuthService {
       }
       return false;
     }
-  }
-
-  Future<void> saveMPIN(String mpin) async {
-    await _secureStorage.write(key: 'mpin', value: mpin);
-  }
-
-  Future<String?> getMPIN() async {
-    return await _secureStorage.read(key: 'mpin');
-  }
-
-  Future<void> deleteMPIN() async {
-    await _secureStorage.delete(key: 'mpin');
   }
 
   void _showPopup(BuildContext context, String title, String message) {

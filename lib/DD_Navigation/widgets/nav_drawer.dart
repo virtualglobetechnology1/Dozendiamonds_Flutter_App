@@ -205,327 +205,352 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   ),
                 ],
                 (appConfigProvider.appConfigData.addFundsEnableDrawer! == false)
-                    ?Container()
-                    :Container(
-                  decoration: BoxDecoration(
-                    color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
-                  ),
-                  child: ListTile(
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      _navigationProvider.selectedIndex = 0;
-                    },
-                    leading: Icon(
-                      Icons.account_balance_wallet_outlined,
-                      color: value.defaultTheme ? Colors.black : Colors.white70,
-                    ),
-                    title: Text(
-                      'Add Funds',
-                      style: TextStyle(
-                          fontSize: 15,
-                          color:
-                              value.defaultTheme ? Colors.black : Colors.white),
-                    ),
-                  ),
-                ),
-
-                (appConfigProvider.appConfigData.createLadderEnableDrawer! == false)
-                    ?Container()
-                    :Container(
-                  decoration: BoxDecoration(
-                    color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
-                  ),
-                  child: ListTile(
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      _navigationProvider.selectedIndex = 4;
-                    },
-                    leading: Image.asset(
-                      "lib/global/assets/logos/ladder.png",
-                      width: 25,
-                      color: value.defaultTheme ? Colors.black : Colors.white70,
-                    ),
-                    title: Text(
-                      'Create ladder',
-                      style: TextStyle(
-                          fontSize: 15,
-                          color:
-                              value.defaultTheme ? Colors.black : Colors.white),
-                    ),
-                  ),
-                ),
-
-
-                (appConfigProvider.appConfigData.tradeEnableDrawer! == false)
-                    ?Container()
-                    :Container(
-                  decoration: BoxDecoration(
-                    color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
-                  ),
-                  child: ListTile(
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      _navigationProvider.selectedIndex = 1;
-                    },
-                    leading: Image.asset(
-                      "lib/global/assets/icons/suitcase.png",
-                      width: 25,
-                      color: value.defaultTheme ? Colors.black : Colors.white70,
-                    ),
-                    title: Text(
-                      'Trade',
-                      style: TextStyle(
-                          fontSize: 15,
-                          color:
-                              value.defaultTheme ? Colors.black : Colors.white),
-                    ),
-                  ),
-                ),
-
-
-                (appConfigProvider.appConfigData.analyticsEnableDrawer! == false)
-                    ?Container()
-                    :Container(
-                  decoration: BoxDecoration(
-                    color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
-                  ),
-                  child: ListTile(
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      _navigationProvider.selectedIndex = 2;
-                    },
-                    leading: Image.asset(
-                      "lib/global/assets/icons/data-analytics-icon.png",
-                      width: 25,
-                      color: value.defaultTheme ? Colors.black : Colors.white70,
-                    ),
-                    title: Text(
-                      'Analytics',
-                      style: TextStyle(
-                          fontSize: 15,
-                          color:
-                              value.defaultTheme ? Colors.black : Colors.white),
-                    ),
-                  ),
-                ),
-
-
-                (appConfigProvider.appConfigData.dematInfoEnableDrawer! == false)
-                    ?Container()
-                    :InkWell(
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    brokerInfoProvider.getCustomerProfile();
-                    brokerInfoProvider.getHoldings();
-                    brokerInfoProvider.getAllHoldings();
-                    brokerInfoProvider.getCustomerFundsAndMargins();
-                    _navigationProvider.selectedIndex = 19;
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color:
-                          value.defaultTheme ? Colors.white : Color(0xFF15181F),
-                    ),
-                    child: ListTile(
-                      leading: Icon(
-                        Icons.perm_device_info,
-                        color:
-                            value.defaultTheme ? Colors.black : Colors.white70,
-                      ),
-                      title: Text(
-                        "Demat Info",
-                        style: TextStyle(
-                            fontSize: 15,
+                    ? Container()
+                    : Container(
+                        decoration: BoxDecoration(
+                          color: value.defaultTheme
+                              ? Colors.white54
+                              : Color(0xFF15181F),
+                        ),
+                        child: ListTile(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            _navigationProvider.selectedIndex = 0;
+                          },
+                          leading: Icon(
+                            Icons.account_balance_wallet_outlined,
                             color: value.defaultTheme
                                 ? Colors.black
-                                : Colors.white),
-                      ),
-                    ),
-                  ),
-                ),
-
-
-                (appConfigProvider.appConfigData.monitorEnableDrawer! == false)
-                    ?Container()
-                    :InkWell(
-                  onTap: () {
-                    Navigator.of(context).pop();
-
-                    _navigationProvider.selectedIndex = 20;
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color:
-                          value.defaultTheme ? Colors.white : Color(0xFF15181F),
-                    ),
-                    child: ListTile(
-                      leading: Icon(
-                        Icons.monitor,
-                        color:
-                            value.defaultTheme ? Colors.black : Colors.white70,
-                      ),
-                      title: Text(
-                        "Monitor",
-                        style: TextStyle(
-                            fontSize: 15,
-                            color: value.defaultTheme
-                                ? Colors.black
-                                : Colors.white),
-                      ),
-                    ),
-                  ),
-                ),
-
-
-                (appConfigProvider.appConfigData.strategiesEnableDrawer! == false)
-                    ?Container()
-                    :InkWell(
-                  onTap: () {
-                    Navigator.of(context).pop();
-
-                    _navigationProvider.selectedIndex = 21;
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color:
-                          value.defaultTheme ? Colors.white : Color(0xFF15181F),
-                    ),
-                    child: ListTile(
-                      leading: Icon(
-                        Icons.app_registration_rounded,
-                        color:
-                            value.defaultTheme ? Colors.black : Colors.white70,
-                      ),
-                      title: Text(
-                        "Strategies",
-                        style: TextStyle(
-                          fontSize: 15,
-                          color:
-                              value.defaultTheme ? Colors.black : Colors.white,
+                                : Colors.white70,
+                          ),
+                          title: Text(
+                            'Add Funds',
+                            style: TextStyle(
+                                fontSize: 15,
+                                color: value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                ),
-
-
-                (appConfigProvider.appConfigData.settingsEnableDrawer! == false)
-                    ?Container()
-                    :InkWell(
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) => const SettingPage(),
-                      ),
-                    );
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color:
-                          value.defaultTheme ? Colors.white : Color(0xFF15181F),
-                    ),
-                    child: ListTile(
-                      leading: Icon(
-                        Icons.settings_rounded,
-                        color:
-                            value.defaultTheme ? Colors.black : Colors.white70,
-                      ),
-                      title: Text(
-                        "Settings",
-                        style: TextStyle(
-                            fontSize: 15,
+                (appConfigProvider.appConfigData.createLadderEnableDrawer! ==
+                        false)
+                    ? Container()
+                    : Container(
+                        decoration: BoxDecoration(
+                          color: value.defaultTheme
+                              ? Colors.white54
+                              : Color(0xFF15181F),
+                        ),
+                        child: ListTile(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            _navigationProvider.selectedIndex = 4;
+                          },
+                          leading: Image.asset(
+                            "lib/global/assets/logos/ladder.png",
+                            width: 25,
                             color: value.defaultTheme
                                 ? Colors.black
-                                : Colors.white),
+                                : Colors.white70,
+                          ),
+                          title: Text(
+                            'Create ladder',
+                            style: TextStyle(
+                                fontSize: 15,
+                                color: value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                ),
-
-
-                (appConfigProvider.appConfigData.resetCompleteSimulationEnableDrawer! == false)
-                    ?Container()
-                    :Container(
-                  decoration: BoxDecoration(
-                    color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
-                  ),
-                  child: ListTile(
-                    onTap: () {
-                      showCustomAlertDialogFromHelper(context,
-                          "Are you sure you want to reset your simulation account?",
-                          () async {
-                        resetSimulationAccountRequest();
-                      });
-                    },
-                    leading: Icon(
-                      Icons.loop,
-                      color: value.defaultTheme ? Colors.black : Colors.white70,
-                    ),
-                    title: Text(
-                      (tradeMainProvider.tradingOptions == TradingOptions
-                          .simulationTradingWithSimulatedPrices)
-                          ?'Reset complete simulation'
-                          :"Reset complete real time trading",
-                      style: TextStyle(
-                          fontSize: 15,
-                          color:
-                              value.defaultTheme ? Colors.black : Colors.white),
-                    ),
-                  ),
-                ),
-
-
-                (appConfigProvider.appConfigData.logoutEnableDrawer! == false)
-                    ?Container()
-                    :Container(
-                  decoration: BoxDecoration(
-                    color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
-                  ),
-                  child: ListTile(
-                    onTap: () {
-                      showCustomAlertDialogFromHelper(
-                          context, "Are you sure you want to logout", () {
-                        SharedPreferences.getInstance().then((value) async {
-                          await value.remove("reg_id");
-                          await value.remove("reg_user");
+                (appConfigProvider.appConfigData.tradeEnableDrawer! == false)
+                    ? Container()
+                    : Container(
+                        decoration: BoxDecoration(
+                          color: value.defaultTheme
+                              ? Colors.white54
+                              : Color(0xFF15181F),
+                        ),
+                        child: ListTile(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            _navigationProvider.selectedIndex = 1;
+                          },
+                          leading: Image.asset(
+                            "lib/global/assets/icons/suitcase.png",
+                            width: 25,
+                            color: value.defaultTheme
+                                ? Colors.black
+                                : Colors.white70,
+                          ),
+                          title: Text(
+                            'Trade',
+                            style: TextStyle(
+                                fontSize: 15,
+                                color: value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white),
+                          ),
+                        ),
+                      ),
+                (appConfigProvider.appConfigData.analyticsEnableDrawer! ==
+                        false)
+                    ? Container()
+                    : Container(
+                        decoration: BoxDecoration(
+                          color: value.defaultTheme
+                              ? Colors.white54
+                              : Color(0xFF15181F),
+                        ),
+                        child: ListTile(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            _navigationProvider.selectedIndex = 2;
+                          },
+                          leading: Image.asset(
+                            "lib/global/assets/icons/data-analytics-icon.png",
+                            width: 25,
+                            color: value.defaultTheme
+                                ? Colors.black
+                                : Colors.white70,
+                          ),
+                          title: Text(
+                            'Analytics',
+                            style: TextStyle(
+                                fontSize: 15,
+                                color: value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white),
+                          ),
+                        ),
+                      ),
+                (appConfigProvider.appConfigData.dematInfoEnableDrawer! ==
+                        false)
+                    ? Container()
+                    : InkWell(
+                        onTap: () {
                           Navigator.of(context).pop();
-                          navigateAuthenticationProvider.selectedIndex = 1;
+                          brokerInfoProvider.getCustomerProfile();
+                          brokerInfoProvider.getHoldings();
+                          brokerInfoProvider.getAllHoldings();
+                          brokerInfoProvider.getCustomerFundsAndMargins();
+                          _navigationProvider.selectedIndex = 19;
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: value.defaultTheme
+                                ? Colors.white
+                                : Color(0xFF15181F),
+                          ),
+                          child: ListTile(
+                            leading: Icon(
+                              Icons.perm_device_info,
+                              color: value.defaultTheme
+                                  ? Colors.black
+                                  : Colors.white70,
+                            ),
+                            title: Text(
+                              "Demat Info",
+                              style: TextStyle(
+                                  fontSize: 15,
+                                  color: value.defaultTheme
+                                      ? Colors.black
+                                      : Colors.white),
+                            ),
+                          ),
+                        ),
+                      ),
+                (appConfigProvider.appConfigData.monitorEnableDrawer! == false)
+                    ? Container()
+                    : InkWell(
+                        onTap: () {
+                          Navigator.of(context).pop();
 
-                          Navigator.pushAndRemoveUntil(
-                            context,
+                          _navigationProvider.selectedIndex = 20;
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: value.defaultTheme
+                                ? Colors.white
+                                : Color(0xFF15181F),
+                          ),
+                          child: ListTile(
+                            leading: Icon(
+                              Icons.monitor,
+                              color: value.defaultTheme
+                                  ? Colors.black
+                                  : Colors.white70,
+                            ),
+                            title: Text(
+                              "Monitor",
+                              style: TextStyle(
+                                  fontSize: 15,
+                                  color: value.defaultTheme
+                                      ? Colors.black
+                                      : Colors.white),
+                            ),
+                          ),
+                        ),
+                      ),
+                (appConfigProvider.appConfigData.strategiesEnableDrawer! ==
+                        false)
+                    ? Container()
+                    : InkWell(
+                        onTap: () {
+                          Navigator.of(context).pop();
+
+                          _navigationProvider.selectedIndex = 21;
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: value.defaultTheme
+                                ? Colors.white
+                                : Color(0xFF15181F),
+                          ),
+                          child: ListTile(
+                            leading: Icon(
+                              Icons.app_registration_rounded,
+                              color: value.defaultTheme
+                                  ? Colors.black
+                                  : Colors.white70,
+                            ),
+                            title: Text(
+                              "Strategies",
+                              style: TextStyle(
+                                fontSize: 15,
+                                color: value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                (appConfigProvider.appConfigData.settingsEnableDrawer! == false)
+                    ? Container()
+                    : InkWell(
+                        onTap: () {
+                          Navigator.of(context).pop();
+                          Navigator.of(context).push(
                             MaterialPageRoute(
-                                builder: (context) =>
-                                    NavigateAuthenticationScreen()),
-                            (Route<dynamic> route) =>
-                                false, // this removes all previous routes
+                              builder: (context) => const SettingPage(),
+                            ),
                           );
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: value.defaultTheme
+                                ? Colors.white
+                                : Color(0xFF15181F),
+                          ),
+                          child: ListTile(
+                            leading: Icon(
+                              Icons.settings_rounded,
+                              color: value.defaultTheme
+                                  ? Colors.black
+                                  : Colors.white70,
+                            ),
+                            title: Text(
+                              "Settings",
+                              style: TextStyle(
+                                  fontSize: 15,
+                                  color: value.defaultTheme
+                                      ? Colors.black
+                                      : Colors.white),
+                            ),
+                          ),
+                        ),
+                      ),
+                (appConfigProvider.appConfigData
+                            .resetCompleteSimulationEnableDrawer! ==
+                        false)
+                    ? Container()
+                    : Container(
+                        decoration: BoxDecoration(
+                          color: value.defaultTheme
+                              ? Colors.white54
+                              : Color(0xFF15181F),
+                        ),
+                        child: ListTile(
+                          onTap: () {
+                            showCustomAlertDialogFromHelper(context,
+                                "Are you sure you want to reset your simulation account?",
+                                () async {
+                              resetSimulationAccountRequest();
+                            });
+                          },
+                          leading: Icon(
+                            Icons.loop,
+                            color: value.defaultTheme
+                                ? Colors.black
+                                : Colors.white70,
+                          ),
+                          title: Text(
+                            (tradeMainProvider.tradingOptions ==
+                                    TradingOptions
+                                        .simulationTradingWithSimulatedPrices)
+                                ? 'Reset complete Simulation'
+                                : "Reset complete Real Time Trading",
+                            style: TextStyle(
+                                fontSize: 15,
+                                color: value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white),
+                          ),
+                        ),
+                      ),
+                (appConfigProvider.appConfigData.logoutEnableDrawer! == false)
+                    ? Container()
+                    : Container(
+                        decoration: BoxDecoration(
+                          color: value.defaultTheme
+                              ? Colors.white54
+                              : Color(0xFF15181F),
+                        ),
+                        child: ListTile(
+                          onTap: () {
+                            showCustomAlertDialogFromHelper(
+                                context, "Are you sure you want to logout", () {
+                              SharedPreferences.getInstance()
+                                  .then((value) async {
+                                await value.remove("reg_id");
+                                await value.remove("reg_user");
+                                Navigator.of(context).pop();
+                                navigateAuthenticationProvider.selectedIndex =
+                                    1;
 
-                          // Navigator.of(context).pushRemove(
-                          //     '/', (Route<dynamic> route) => false);
-                        });
-                      });
-                    },
-                    leading: Image.asset(
-                      "lib/global/assets/icons/ic_logout.png",
-                      width: 25,
-                      color: value.defaultTheme ? Colors.black : Colors.white70,
-                    ),
-                    title: Text(
-                      'Log Out',
-                      style: TextStyle(
-                          fontSize: 15,
-                          color:
-                              value.defaultTheme ? Colors.black : Colors.white),
-                    ),
-                  ),
-                ),
+                                Navigator.pushAndRemoveUntil(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) =>
+                                          NavigateAuthenticationScreen()),
+                                  (Route<dynamic> route) =>
+                                      false, // this removes all previous routes
+                                );
+
+                                // Navigator.of(context).pushRemove(
+                                //     '/', (Route<dynamic> route) => false);
+                              });
+                            });
+                          },
+                          leading: Image.asset(
+                            "lib/global/assets/icons/ic_logout.png",
+                            width: 25,
+                            color: value.defaultTheme
+                                ? Colors.black
+                                : Colors.white70,
+                          ),
+                          title: Text(
+                            'Log Out',
+                            style: TextStyle(
+                                fontSize: 15,
+                                color: value.defaultTheme
+                                    ? Colors.black
+                                    : Colors.white),
+                          ),
+                        ),
+                      ),
               ],
             ),
           );
