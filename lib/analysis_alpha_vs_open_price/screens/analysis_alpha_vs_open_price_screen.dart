@@ -71,7 +71,8 @@ class _AnalysisAlphaVsOpenPriceScreenState
                       .format(_dateTimeState!.endFullDate),
                   stockName: _selectedStock));
 
-      if (analysisAlphaVsOpenPriceResponse!.status! && analysisAlphaVsOpenPriceResponse!.data != null) {
+      if (analysisAlphaVsOpenPriceResponse!.status! &&
+          analysisAlphaVsOpenPriceResponse!.data != null) {
         if (analysisAlphaVsOpenPriceResponse!.data!.isNotEmpty) {
           List<FlSpot> stockOwn = [];
           List<FlSpot> alpha5 = [];
@@ -383,10 +384,10 @@ class _AnalysisAlphaVsOpenPriceScreenState
                 ),
                 // backgroundColor: Colors.white,
               ),
-              // duration: Duration(milliseconds: 150),
-              // curve: Curves.linear,
-              swapAnimationDuration: Duration(milliseconds: 150), // Optional
-              swapAnimationCurve: Curves.linear, // Optional
+              duration: Duration(milliseconds: 150),
+              curve: Curves.linear,
+              // swapAnimationDuration: Duration(milliseconds: 150), // Optional
+              // swapAnimationCurve: Curves.linear, // Optional
             )),
         Container(
           alignment: Alignment.centerRight,

@@ -369,10 +369,10 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                 ),
                 // backgroundColor: Colors.white,
               ),
-              // duration: Duration(milliseconds: 150),
-              // curve: Curves.linear,
-              swapAnimationDuration: Duration(milliseconds: 150), // Optional
-              swapAnimationCurve: Curves.linear, // Optional
+              duration: Duration(milliseconds: 150),
+              curve: Curves.linear,
+              // swapAnimationDuration: Duration(milliseconds: 150), // Optional
+              // swapAnimationCurve: Curves.linear, // Optional
             )),
         Container(
           alignment: Alignment.centerRight,
@@ -545,10 +545,10 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
               ),
               // backgroundColor: Colors.white,
             ),
-            // duration: Duration(milliseconds: 150),
-            // curve: Curves.linear,
-            swapAnimationDuration: Duration(milliseconds: 150), // Optional
-            swapAnimationCurve: Curves.linear, // Optional
+            duration: Duration(milliseconds: 150),
+            curve: Curves.linear,
+            // swapAnimationDuration: Duration(milliseconds: 150), // Optional
+            // swapAnimationCurve: Curves.linear, // Optional
           ),
         ),
         Container(
