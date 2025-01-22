@@ -132,7 +132,7 @@ class KycProvider extends ChangeNotifier {
     return recognizedText.blocks.map((block) => block.text).join('\n');
   }
 
-  Future<void> sendAadhaarOtp() async {
+  Future<void> sendAadhaarOtp(BuildContext context) async {
     isLoading = true;
     await KycApiService().generateOtp(aadharCardController.text, 'Y').then((value) {
       if (value.data != null) {
@@ -140,7 +140,7 @@ class KycProvider extends ChangeNotifier {
         Utility.showSingleSuccessToast(value.data!.data!.message!);
 
         CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
-            EnterVerificationOpt(), navigatorKey.currentState!.context,
+            EnterVerificationOpt(), context,
             height: 230, enableDrag: false, isDismissible: false);
 
       } else {

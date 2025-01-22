@@ -18,6 +18,7 @@ import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
 import '../../formula_section/screens/formula_screen.dart';
 import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/stateManagement/app_config_provider.dart';
+import '../../kyc/screens/verify_aadhaar_screen.dart';
 import '../../manage_brokers/screens/broker_list.dart';
 import '../../subscriptions/screens/subscriptions_list_screen.dart';
 import '../../subscriptions/stateManagement/subscription_provider.dart';
@@ -1073,7 +1074,7 @@ class _SettingPageState extends State<SettingPage> {
             onTap: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
-                  builder: (context) => KycMain(),
+                  builder: (context) => VerifyAadhaarScreen(),
                 ),
               );
             },

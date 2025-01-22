@@ -25,7 +25,7 @@ class CustomBottomSheets {
           top: Radius.circular(20.0),
         ),
       ),
-      backgroundColor: Colors.transparent,
+      backgroundColor: Color(0xFF15181F),
       builder: (BuildContext context) {
         final MediaQueryData mediaQueryData = MediaQuery.of(context);
         return Padding(
@@ -35,17 +35,17 @@ class CustomBottomSheets {
           child: Container(
             height: height ?? MediaQuery.of(context).size.height * 0.7,
             decoration: BoxDecoration(
-              color: Colors.transparent,
+              color: Color(0xFF15181F),
               borderRadius: BorderRadius.only(
                   topRight: Radius.circular(20), topLeft: Radius.circular(20)),
             ),
             child: Scaffold(
-              backgroundColor: Colors.transparent,
+              backgroundColor: Color(0xFF15181F),
               resizeToAvoidBottomInset: false,
               body: Container(
                   height: height ?? MediaQuery.of(context).size.height * 0.7,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: Color(0xFF15181F),
                     borderRadius: BorderRadius.only(
                         topRight: Radius.circular(20), topLeft: Radius.circular(20)),
                   ),
@@ -53,7 +53,7 @@ class CustomBottomSheets {
                     children: [
                       Container(
                         height: 25,
-                        color: Colors.transparent,
+                        color: Color(0xFF15181F),
                       ),
 
                       Expanded(
@@ -63,8 +63,8 @@ class CustomBottomSheets {
                           borderTopLeftRadius: 20,
                           borderTopRightRadius: 20,
                           borderBottomRightRadius: 0,
-                          backgroundColor: Colors.white,
-                          borderColor: Colors.white,
+                          backgroundColor: Color(0xFF15181F),
+                          borderColor: Color(0xFF15181F),
                           padding: 0,
                           margin: EdgeInsets.fromLTRB(0, 0, 0, 0),
                           child: Align(

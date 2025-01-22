@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../global/functions/screenWidthRecoginzer.dart';
 import '../provider/kyc_provider.dart';
 import '../utility/utils.dart';
 import '../widgets/custom_container.dart';
@@ -14,10 +15,17 @@ class EnterVerificationOpt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     kycProvider = Provider.of<KycProvider>(context, listen: true);
+    double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      backgroundColor: Colors.white,
-      body: enterVerificationOtp(context),
+      backgroundColor: Color(0xFF15181F),
+      body: Center(
+        child: Container(
+          width: screenWidth,
+            color: Colors.white,
+            child: enterVerificationOtp(context)
+        ),
+      ),
     );
   }
 
