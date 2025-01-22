@@ -1,0 +1,87 @@
+import 'package:flutter/material.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+
+import 'custom_container_gradients.dart';
+
+class CustomBottomSheets {
+
+  static showBottomSheetWithHeightWithoutClose(
+      Widget child, BuildContext context, {double? height, bool? isDismissible, bool? enableDrag}) {
+    showCustomModalBottomSheet(
+      isDismissible: isDismissible ?? true,
+      expand: false,
+      bounce: true,
+      context: context,
+      enableDrag: enableDrag ?? true,
+      duration: const Duration(milliseconds: 500),
+      containerWidget: (context, animation, child) {
+        return child;
+      },
+
+      shape: const RoundedRectangleBorder(// <-- SEE HERE
+
+        borderRadius: BorderRadius.vertical(
+
+          top: Radius.circular(20.0),
+        ),
+      ),
+      backgroundColor: Colors.transparent,
+      builder: (BuildContext context) {
+        final MediaQueryData mediaQueryData = MediaQuery.of(context);
+        return Padding(
+          // padding: EdgeInsets.only(
+              // bottom: MediaQuery.of(context).viewInsets.bottom),
+          padding: mediaQueryData.viewInsets,
+          child: Container(
+            height: height ?? MediaQuery.of(context).size.height * 0.7,
+            decoration: BoxDecoration(
+              color: Colors.transparent,
+              borderRadius: BorderRadius.only(
+                  topRight: Radius.circular(20), topLeft: Radius.circular(20)),
+            ),
+            child: Scaffold(
+              backgroundColor: Colors.transparent,
+              resizeToAvoidBottomInset: false,
+              body: Container(
+                  height: height ?? MediaQuery.of(context).size.height * 0.7,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(
+                        topRight: Radius.circular(20), topLeft: Radius.circular(20)),
+                  ),
+                  child: Column(
+                    children: [
+                      Container(
+                        height: 25,
+                        color: Colors.transparent,
+                      ),
+
+                      Expanded(
+                        flex: 1,
+                        child: CustomContainerGradients(
+                          borderBottomLeftRadius: 0,
+                          borderTopLeftRadius: 20,
+                          borderTopRightRadius: 20,
+                          borderBottomRightRadius: 0,
+                          backgroundColor: Colors.white,
+                          borderColor: Colors.white,
+                          padding: 0,
+                          margin: EdgeInsets.fromLTRB(0, 0, 0, 0),
+                          child: Align(
+                            child: child,
+                            alignment: Alignment.bottomCenter,
+                          ),
+                          // height:
+                          //     MediaQuery.of(context).size.height * 0.8,
+                        ),
+                      ),
+                    ],
+                  )),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+}
