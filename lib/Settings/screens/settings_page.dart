@@ -7,6 +7,7 @@ import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_p
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
+import 'package:dozen_diamond/kyc/kyc_main.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import 'package:dozen_diamond/global/widgets/my_text_field.dart';
 import 'package:provider/provider.dart';
@@ -17,6 +18,7 @@ import 'package:dozen_diamond/Settings/widgets/switch_trading.dart';
 import '../../formula_section/screens/formula_screen.dart';
 import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/stateManagement/app_config_provider.dart';
+import '../../kyc/screens/verify_aadhaar_screen.dart';
 import '../../manage_brokers/screens/broker_list.dart';
 import '../../subscriptions/screens/subscriptions_list_screen.dart';
 import '../../subscriptions/stateManagement/subscription_provider.dart';
@@ -443,6 +445,10 @@ class _SettingPageState extends State<SettingPage> {
                         (appConfigProvider.appConfigData.contactCustomerSupportEnable! == false)
                             ?Container()
                             :contactCustomerSupportOption(context),
+
+                        (appConfigProvider.appConfigData.kycEnable! == false)
+                            ?Container()
+                            :kycOption(context),
 
                         (appConfigProvider.appConfigData.formulaEnable! == false)
                             ?Container()
@@ -1034,6 +1040,58 @@ class _SettingPageState extends State<SettingPage> {
                     ),
                     Text(
                       "Formula",
+                      style: TextStyle(fontSize: 17),
+                    ),
+                  ],
+                ),
+                Icon(
+                    Icons.arrow_forward_ios,
+                    size: 15,
+                    color: Colors.blue
+                )
+              ],
+            ),
+          ),
+
+          SizedBox(
+            height: 10,
+          ),
+
+          Divider(
+            height: 10,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget kycOption(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15.0, right: 15, bottom: 15),
+      child: Column(
+        children: [
+          InkWell(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => VerifyAadhaarScreen(),
+                ),
+              );
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.verified,
+                      size: 20,
+                    ),
+                    SizedBox(
+                      width: 8,
+                    ),
+                    Text(
+                      "Kyc",
                       style: TextStyle(fontSize: 17),
                     ),
                   ],

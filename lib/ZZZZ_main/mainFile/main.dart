@@ -35,6 +35,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
 
 import '../../global/stateManagement/app_config_provider.dart';
+import '../../kyc/provider/kyc_provider.dart';
 import '../../manage_brokers/5paisa/stateManagement/5paisa_broker_provider.dart';
 import '../../manage_brokers/ICICISecurities/stateManagement/icici_security_provider.dart';
 import '../../manage_brokers/angle_one/stateManagement/angle_one_broker_provider.dart';
@@ -165,12 +166,13 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: BrokerInfoProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: StrategiesProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: AppConfigProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: KycProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
           builder: (context, child) {
             return MediaQuery(
-                data: MediaQuery.of(context).copyWith(textScaleFactor: 0.9),
+                data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(0.9)),
                 child: child!);
           },
           debugShowCheckedModeBanner: false,
