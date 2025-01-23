@@ -25,6 +25,7 @@ class AppConfigResponse {
   bool? manageBrokersEnable;
   bool? contactCustomerSupportEnable;
   bool? formulaEnable;
+  bool? kycEnable;
 
   bool? addFundsEnableBottomNavBar;
   bool? createLadderEnableBottomNavBar;
@@ -63,6 +64,7 @@ class AppConfigResponse {
         this.settingsEnableDrawer = true,
         this.resetCompleteSimulationEnableDrawer = true,
         this.logoutEnableDrawer = true,
+        this.kycEnable = true,
 
         this.themeEnable = true,
         this.tradingOptionEnable = true,
@@ -118,6 +120,7 @@ class AppConfigResponse {
     manageBrokersEnable = json['manage_brokers_enable'] ?? true;
     contactCustomerSupportEnable = json['contact_customer_support_enable'] ?? true;
     formulaEnable = json['formula_enable'] ?? true;
+    kycEnable = json['kyc_enable'] ?? true;
 
     addFundsEnableBottomNavBar = json['add_funds_bottom_nav_bar'] ?? true;
     createLadderEnableBottomNavBar = json['create_ladder_enable_bottom_nav_bar'] ?? true;
@@ -176,6 +179,7 @@ class AppConfigResponse {
     data['manage_brokers_enable']= this.manageBrokersEnable;
     data['contact_customer_support_enable']= this.contactCustomerSupportEnable;
     data['formula_enable']= this.formulaEnable;
+    data['kyc_enable']= this.kycEnable;
 
     data['add_funds_bottom_nav_bar']= this.addFundsEnableBottomNavBar;
     data['create_ladder_enable_bottom_nav_bar']= this.createLadderEnableBottomNavBar;
