@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 enum ErrorAction { retry, closeApp, closeDialog }
 
@@ -53,7 +54,7 @@ Future<void> restApiErrorDialog(BuildContext context,
               ),
               SizedBox(height: 5),
               Text(
-                error.errorSuggestion,
+                "${error.errorSuggestion} \n${DateFormat('hh:mm a dd-MM-yyyy').format(DateTime.now())}",
                 style: const TextStyle(color: Colors.white),
                 textAlign: TextAlign.center,
               ),
