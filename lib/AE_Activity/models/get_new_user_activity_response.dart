@@ -35,6 +35,7 @@ class GetNewUserActivityResponse implements ApiRequestResponse {
 class Data implements ApiRequestResponse {
   int? actId;
   String? actMessageTitle;
+  String? actTitleColor;
   ActMessageSubtitle? actMessageSubtitle;
   String? actType;
   int? userId;
@@ -45,6 +46,7 @@ class Data implements ApiRequestResponse {
   Data(
       {this.actId,
       this.actMessageTitle,
+        this.actTitleColor,
       this.actMessageSubtitle,
       this.actType,
       this.userId,
@@ -56,6 +58,7 @@ class Data implements ApiRequestResponse {
   Data fromJson(Map<String, dynamic> json) {
     actId = json['act_id'];
     actMessageTitle = json['act_message_title'];
+    actTitleColor = json['act_title_color'];
     actMessageSubtitle = json['act_message_subtitle'] != null
         ? ActMessageSubtitle().fromJson(json['act_message_subtitle'])
         : null;
@@ -72,6 +75,7 @@ class Data implements ApiRequestResponse {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['act_id'] = actId;
     data['act_message_title'] = actMessageTitle;
+    data['act_title_color'] = actTitleColor;
     if (actMessageSubtitle != null) {
       data['act_message_subtitle'] = actMessageSubtitle!.toJson();
     }

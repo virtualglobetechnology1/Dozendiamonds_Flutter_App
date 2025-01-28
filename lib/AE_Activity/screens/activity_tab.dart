@@ -115,6 +115,14 @@ class _ActivityTabState extends State<ActivityTab> {
     );
   }
 
+  Color colorFromHex(String hexColor) {
+    hexColor = hexColor.replaceFirst('#', '');
+    if (hexColor.length == 6) {
+      hexColor = 'FF$hexColor'; // Add alpha if missing
+    }
+    return Color(int.parse(hexColor, radix: 16));
+  }
+
   Widget activityUI(Data activity, int indexTemp) {
     print("came in activityUI");
     print(activity.actType);
@@ -2444,6 +2452,139 @@ class _ActivityTabState extends State<ActivityTab> {
               ),
             )
           ],
+
+          if(activity.actType != "Ladder Update" &&
+              activity.actType != "Create Ladder" &&
+              activity.actType != "Delete Ladder" &&
+              activity.actType != "Ladder Active" &&
+              activity.actType != "Ladder Inactive" &&
+              activity.actType != "Execute" &&
+              activity.actType != "sellAllTrade" &&
+              activity.actType != "closedOrder" &&
+              activity.actType != "Open Order" &&
+              activity.actType != "BUY Trade Execute" &&
+              activity.actType != "buyOrderClosed" &&
+              activity.actType != "sellOrderClosed" &&
+              activity.actType != "replicateOrder" &&
+              activity.actType != "reduceLimitOrder" &&
+              activity.actType != "reduceMarketOrderSold" &&
+              activity.actType != "SELL Trade Execute" &&
+              activity.actType != "Buy Trade" &&
+              activity.actType != "newLimitOrder" &&
+              activity.actType != "Merged Ladder" &&
+              activity.actType != "Add cash Buy Order" &&
+              activity.actType != "Withdraw cash Sell Order" &&
+              activity.actType != "Funds Move from Ladder" &&
+              activity.actType != "Make cash empty"
+          ) ...[
+            InkWell(
+              splashColor: Colors.transparent,
+              onTap: () {
+                activity.isExpanded = _activityProvider!.changeExpanded(index-1);
+                print("below is expanded");
+                print(activity.isExpanded!);
+                setState(() {
+
+                });
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  // Text("$index"),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: CustomContainer(
+                      margin: EdgeInsets.zero,
+                      padding: 0,
+                      paddingEdge: EdgeInsets.zero,
+                      borderColor: Colors.white,
+                      borderWidth: 0,
+                      borderRadius: 50,
+                      backgroundColor: Colors.white,
+                      height: 15,
+                      width: 15,
+                      child: Center(
+                        child: Text(
+                          // '$sequence',
+                          "$index",
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  // Text("$index"),
+                  const SizedBox(width: 10),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Container(
+                        width: screenWidthRecognizer(context) - 110,
+                        child: Text(
+                          " ${activity.actMessageTitle?.trim()}".trim(),
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                              color: (activity.actTitleColor == null)?Colors.green:colorFromHex(activity.actTitleColor!),
+                              // color: Colors.green
+                          ),
+                          softWrap: true,
+                        ),
+                      ),
+                      Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Text(
+                            //   // "",
+                            //   "Initial Purchase Price: ${activity.actMessageSubtitle?.initialPurchasePrice}"
+                            //       .trim(),
+                            //   style: TextStyle(
+                            //     fontSize: 16,
+                            //     fontWeight: FontWeight.normal,
+                            //     color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
+                            //   ),
+                            // ),
+
+                            // (activity.isExpanded!)?Text(
+                            //   "Target Price: ${activity.actMessageSubtitle?.targetPrice} \nMinimum Purchase Price: ${activity.actMessageSubtitle?.minimumPrice} \nStep Size: ${activity.actMessageSubtitle?.stepSize}"
+                            //       .trim(),
+                            //   style: TextStyle(
+                            //     fontSize: 16,
+                            //     fontWeight: FontWeight.normal,
+                            //     color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow[200],
+                            //   ),
+                            // ):Container(),
+                          ],
+                        ),
+                      ),
+                      (activity.isExpanded!)?Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Created at: $formattedDateTime".trim(),
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.indigo[200]
+                          ),
+                        ),
+                      ):Container(),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            )
+          ]
         ],
       ),
     );
