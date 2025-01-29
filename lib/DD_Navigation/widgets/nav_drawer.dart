@@ -13,6 +13,7 @@ import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/navigateAuthentication/screens/navigate_authentication_screen.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
+import 'package:dozen_diamond/run_revert/screens/runRevertScreen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
@@ -500,6 +501,33 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                           ),
                         ),
                       ),
+                Container(
+                  decoration: BoxDecoration(
+                    color:
+                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                  ),
+                  child: ListTile(
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => RunRevertScreen(),
+                        ),
+                      );
+                    },
+                    leading: Icon(
+                      Icons.settings_backup_restore_sharp,
+                      color: value.defaultTheme ? Colors.black : Colors.white,
+                    ),
+                    title: Text(
+                      'Revert a run',
+                      style: TextStyle(
+                          fontSize: 15,
+                          color:
+                              value.defaultTheme ? Colors.black : Colors.white),
+                    ),
+                  ),
+                ),
                 (appConfigProvider.appConfigData.logoutEnableDrawer! == false)
                     ? Container()
                     : Container(
