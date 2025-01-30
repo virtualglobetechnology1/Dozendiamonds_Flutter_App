@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../global/screens/server_under_maintenance_screen.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -59,21 +60,43 @@ class _SplashScreenState extends State<SplashScreen> {
     // if (webSocketServiceProvider.status == "Disconnected") {
     //   webSocketServiceProvider.connect("ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717");
     // }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _customHomeAppBarProvider!.callInitialApi();
-      _customHomeAppBarProvider!.getUserAccountDetails;
-      FocusScope.of(context).requestFocus(pinFocusNode);
-    });
-    appConfigProvider.getAppConfig();
-    Future.delayed(Duration(seconds: 3), () {
+
+    // callInitialApi();
+
+    checkNavigation();
+  }
+
+  checkNavigation() async {
+    bool value = await appConfigProvider.checkServerStatus();
+
+    if(value == false) {
+
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => NavigateAuthenticationScreen(),
+          builder: (context) => ServerUnderMaintenanceScreen(),
         ),
       );
-    });
-    // callInitialApi();
+
+    } else {
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _customHomeAppBarProvider!.callInitialApi();
+        _customHomeAppBarProvider!.getUserAccountDetails;
+        FocusScope.of(context).requestFocus(pinFocusNode);
+      });
+      appConfigProvider.getAppConfig();
+      Future.delayed(Duration(seconds: 3), () {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => NavigateAuthenticationScreen(),
+          ),
+        );
+      });
+
+    }
+
   }
 
   Future<void> callInitialApi() async {

@@ -3,8 +3,14 @@ class ApiConstant {
   // static const wsDomain = 'ws://localhost:3000';
   // static const domain = 'https://api-app-backup-1.dozendiamonds.com'; // backup1
   static const wsDomain = 'wss://api-app.dozendiamonds.com';
+  // static const wsDomain = 'wss://jhthkkgf-3000.inc1.devtunnels.ms';
+  // static const wsDomain = 'wss://2fw8x25q-3000.inc1.devtunnels.ms';
   static const domain =
       'https://api-app.dozendiamonds.com'; //app.dozendiamonds.com
+      // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; // chaitanya
+      // 'https://jhthkkgf-3000.inc1.devtunnels.ms'; // saif
+      // 'https://2fw8x25q-3000.inc1.devtunnels.ms'; //app.dozendiamonds.com
+      // 'https://qfc2v7b8-3000.inc1.devtunnels.ms'; // harshal
   static const api = '/api';
   static const version = '1';
   static const baseUrl_v2 = "$domain/api/v1/user/";
@@ -13,6 +19,8 @@ class ApiConstant {
   static const baseUrl = "$domain/user/";
   static const baseUrl1 = "$domain/stocks/";
   static const baseUrl2 = "$domain/ladderRouter/user/";
+
+  static const healthKey = "adbc678dozen";
 
   static const simpleBaseUrl = "$domain$api/v$version/";
   static const clientID = "DOZEN_DIAMONDS_CLIENT_ID";

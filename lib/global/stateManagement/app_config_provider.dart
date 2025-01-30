@@ -85,4 +85,21 @@ class AppConfigProvider extends ChangeNotifier {
     }
   }
 
+  Future<bool> checkServerStatus() async {
+    print("inside checkServerStatus");
+    try {
+
+      bool res =
+      await GlobalRestApiService().checkServerStatus();
+
+      return res;
+
+    } on HttpApiException catch (err) {
+      print(err.errorSuggestion);
+      print(err.errorTitle);
+      print(err.errorCode);
+      return false;
+    }
+  }
+
 }
