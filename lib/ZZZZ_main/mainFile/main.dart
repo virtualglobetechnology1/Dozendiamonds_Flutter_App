@@ -23,7 +23,7 @@ import 'package:dozen_diamond/global/widgets/error_dialog.dart';
 import 'package:dozen_diamond/ladder_add_or_withdraw_cash/stateManagement/ladder_add_or_withdraw_cash_provider.dart';
 import 'package:dozen_diamond/manage_brokers/IIFL/stateManagement/iifl_broker_provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
-import 'package:dozen_diamond/run_revert/statemanagement/runRevertProvider.dart';
+import 'package:dozen_diamond/run_revert/stateManagement/runRevertProvider.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
