@@ -22,7 +22,7 @@ class RunRevertProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> fetchUserAccountDetails() async {
+  Future<void> getAllRunOfAUser() async {
     try {
       print("heelo from the ln 9");
       _fetchRunIdResponse = await RunRevertService().getAllRunOfAUser();
