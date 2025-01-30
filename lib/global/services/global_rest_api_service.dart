@@ -50,4 +50,30 @@ class GlobalRestApiService {
       throw e;
     }
   }
+
+  Future<bool> checkServerStatus() async {
+    try {
+      var accessToken = await _generateToken;
+      var url = Uri.parse("${baseUrl_withoutUser}health?id=${ApiConstant.healthKey}");
+      print(url);
+      var response = await http.get(url,headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+
+      print("below is checkServerStatus");
+      print(url);
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        // return AppConfigResponse.fromJson(jsonDecode(response.body));
+        return true;
+      } else {
+        // throw HttpApiException(errorCode: 404);
+        return false;
+      }
+    } catch (e) {
+      // throw e;
+      return false;
+    }
+  }
 }
