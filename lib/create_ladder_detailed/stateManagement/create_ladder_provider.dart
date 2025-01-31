@@ -1,10 +1,12 @@
 import 'dart:convert';
 
+import 'package:dozen_diamond/ZI_Search/models/selected_stock_model.dart';
 import 'package:dozen_diamond/create_ladder_detailed/services/rest_api_service.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/optimal_calculation.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:flutter/material.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
+import '../../global/models/http_api_exception.dart';
 import '../../global/services/num_formatting.dart';
 
 import '../models/ladder_creation_tickers_response.dart';
@@ -14,6 +16,7 @@ import '../models/ladder_creation_screen2.dart';
 import '../models/ladder_creation_screen3.dart';
 
 import '../models/ladder_creation_screen_bundle.dart';
+import '../models/stock_recommended_parameters_response.dart';
 
 enum StockValueType {
   targetPrice,
@@ -365,6 +368,17 @@ class CreateLadderProvider extends ChangeNotifier {
 
   set insufficientCashAllocated(bool value) {
     _insufficientCashAllocated = value;
+    notifyListeners();
+  }
+
+  List<StockRecommendedParametersData> _stockRecommendedParametersData = [];
+
+  List<StockRecommendedParametersData> get stockRecommendedParametersData =>
+      _stockRecommendedParametersData;
+
+  set stockRecommendedParametersData(
+      List<StockRecommendedParametersData> value) {
+    _stockRecommendedParametersData = value;
     notifyListeners();
   }
 
@@ -1084,6 +1098,26 @@ class CreateLadderProvider extends ChangeNotifier {
       _ladderCreationScreen3[index].clpStepSize!.text =
           amountToInrFormatCLP((stepSizeTemp), decimalDigit: 2);
     } else {
+      print("below are value of else");
+      print(targetPrice);
+      print(initialBuyPrice);
+      print(initialBuyQty);
+
+      if(initialBuyPrice <= 0) {
+        // initialBuyPrice = 1;
+        ladderCreationParametersScreen1
+            .clpInitialPurchasePrice!.text = '1';
+      }
+
+      if(initialBuyQty <= 0) {
+        ladderCreationParametersScreen2.clpInitialBuyQuantity!.text = "1";
+      }
+
+
+      print("initialBuyPrice");
+      print(initialBuyPrice);
+      print(initialBuyQty);
+      print(buySellQty);
       double stepSizeTemp =
           (targetPrice - initialBuyPrice) / (initialBuyQty / buySellQty);
       stepSizeTemp = (stepSizeTemp * 100).floorToDouble() / 100;
@@ -1103,6 +1137,7 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   void _calculateCashNeeded() {
+    print("inside _calculateCashNeeded");
     double orderSize = double.tryParse(
             _ladderCreationScreen3[index].clpDefaultBuySellQuantity!.text ??
                 "") ??
@@ -1111,7 +1146,7 @@ class CreateLadderProvider extends ChangeNotifier {
         _ladderCreationScreen3[index].numberOfStepsBelow! *
         (initialBuyPrice / 2));
     print(
-        "calculated cashNeeded ${_ladderCreationScreen3[index].cashNeeded} and buysellQty is $orderSize and ${_ladderCreationScreen3[index].numberOfStepsBelow}");
+        "calculated cashNeeded check ${_ladderCreationScreen3[index].cashNeeded} and buysellQty is $orderSize and ${_ladderCreationScreen3[index].numberOfStepsBelow}");
   }
 
   void _calculateCashLeft(double numberOfStepsAboveTemp) {
@@ -1490,5 +1525,43 @@ class CreateLadderProvider extends ChangeNotifier {
     // var numberOfStepsAboveValue = (targetPrice - initialBuyPrice) / stepSize;
     // return numberOfStepsAboveValue.round();
     return calculatedNumberOfStepsAbove;
+  }
+
+  Future<bool> stockRecommendationParameters(List<SelectedTickerModel> selectedTickers) async {
+    try {
+      // List<Map<String, dynamic>> dataList = [];
+      List<String> dataList = [];
+      for (int i = 0; i < selectedTickers.length; i++) {
+        // Map<String, dynamic> data = {
+        //   "ss_id": selectedTickers[i].ssId,
+        // };
+        // dataList.add(data);
+        dataList.add(selectedTickers[i].ssTicker.toString());
+      }
+
+      Map<String, dynamic> request = {
+        // 'data': dataList,
+        'ticker': dataList,
+      };
+
+      StockRecommendedParametersResponse res =
+      await RestApiService().addStockRecommendationParameters(request);
+
+      // if(res.message!.toLowerCase() == "success") {
+      if (res.status!) {
+        stockRecommendedParametersData = res.data!;
+        // otpResponse = res;
+        return true;
+      } else {
+        return false;
+      }
+
+      return false;
+    } on HttpApiException catch (err) {
+      print(err.errorSuggestion);
+      print(err.errorTitle);
+      print(err.errorCode);
+      return false;
+    }
   }
 }

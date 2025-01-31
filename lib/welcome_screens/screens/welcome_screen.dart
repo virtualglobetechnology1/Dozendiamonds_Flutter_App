@@ -33,7 +33,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
     if(appConfigProvider.appConfigData.welcomeScreenData != null) {
       WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-        welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
+        // welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
       });
 
     }
@@ -41,42 +41,47 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     double screenWidth = screenWidthRecognizer(context);
     return Scaffold(
       // backgroundColor: Colors.white,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            flex: 90,
-            child: PageView.builder(
-              onPageChanged: (index) {
-                welcomeScreensProvider.selectedPageIndex = index;
-              },
-              controller: welcomeScreensProvider.pageController,
-              itemCount: welcomeScreensProvider.welcomeScreenData.length,
-              itemBuilder: (context, index) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      flex: 60,
-                      child: topImageSection(context, welcomeScreensProvider.welcomeScreenData[index]),
-                    ),
+      body: Center(
+        child: Container(
+          width: screenWidth,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 90,
+                child: PageView.builder(
+                  onPageChanged: (index) {
+                    welcomeScreensProvider.selectedPageIndex = index;
+                  },
+                  controller: welcomeScreensProvider.pageController,
+                  itemCount: welcomeScreensProvider.welcomeScreenData.length,
+                  itemBuilder: (context, index) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 60,
+                          child: topImageSection(context, welcomeScreensProvider.welcomeScreenData[index]),
+                        ),
 
-                    Expanded(
-                      flex: 30,
-                      child: middleTextSection(context, welcomeScreensProvider.welcomeScreenData[index], screenWidth),
-                    ),
-                  ],
-                );
-              }
-            ),
+                        Expanded(
+                          flex: 30,
+                          child: middleTextSection(context, welcomeScreensProvider.welcomeScreenData[index], screenWidth),
+                        ),
+                      ],
+                    );
+                  }
+                ),
+              ),
+
+
+              Expanded(
+                flex: 8,
+                child: bottomButtonSection(context),
+              ),
+            ],
           ),
-
-
-          Expanded(
-            flex: 8,
-            child: bottomButtonSection(context),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -86,9 +91,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       color: Colors.transparent,
       child: Padding(
         padding: const EdgeInsets.only(top: 15.0),
-        child: Image.network(
+        child: Image.asset(
           welcomeScreensData.imageUrl ?? "",
+          // "https://dozendiamonds.com/app/wellcome_image_1.png",
           // "lib/welcome_screens/assets/images/wellcome_image_1.png",
+          fit: BoxFit.cover,
+          width: screenWidthRecognizer(context),
         ),
       ),
     );
@@ -123,7 +131,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 // textScaler: TextScaler.linear(1),
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 36 * (screenWidth / 375),
+                  fontSize: 32 * (screenWidth / 375), //36 * (screenWidth / 375),
                   fontWeight: FontWeight.w500
                 ),
               ),
