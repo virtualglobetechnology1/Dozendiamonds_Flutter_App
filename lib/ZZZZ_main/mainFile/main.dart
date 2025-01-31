@@ -53,6 +53,8 @@ import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
 import '../../strategies/stateManagement/strategies_provider.dart';
 import '../../subscriptions/stateManagement/subscription_provider.dart';
 import '../../watchlist/stateManagement/watchlist_provider.dart';
+import '../../welcome_screens/screens/welcome_screen.dart';
+import '../../welcome_screens/stateManagement/welcome_screens_provider.dart';
 import '../services/push_notification.dart';
 
 ThemeManager themeManager = new ThemeManager();
@@ -169,6 +171,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: StrategiesProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: AppConfigProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: KycProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: WelcomeScreensProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
@@ -186,7 +189,7 @@ class _MyAppState extends State<MyApp> {
 
           routes: {
             "/": (context) => SplashScreen(),
-            // "/": (context) => PreviewMicroserviceScreen(),
+            // "/": (context) => WelcomeScreen(),
           },
 
           // home: const LoginPage(),

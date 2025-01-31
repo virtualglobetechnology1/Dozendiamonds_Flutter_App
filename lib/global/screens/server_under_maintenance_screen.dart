@@ -15,11 +15,8 @@ class ServerUnderMaintenanceScreen extends StatelessWidget {
     return Scaffold(
       body: Container(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(
-              height: 30,
-            ),
 
             Center(
               child: Image.asset(

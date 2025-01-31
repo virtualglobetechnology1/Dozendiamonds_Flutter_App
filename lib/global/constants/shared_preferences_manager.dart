@@ -2,6 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferenceManager {
   static const String LADDER_CREATION_TYPE = "ACCESS_TOKEN";
+  static const String FIRST_TIME_IN_APP = "FIRST_TIME_IN_APP";
 
   static Future<void> saveLadderCreationType(String value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -16,5 +17,15 @@ class SharedPreferenceManager {
   static Future<String?> getCountryCurrency() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.getBool('isCountryUsa') ?? false ? "\$" : "₹";
+  }
+
+  static Future<void> saveIsFirstTimeInApp(bool value) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setBool(FIRST_TIME_IN_APP, value);
+  }
+
+  static Future<bool?> getIsFirstTimeInApp() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(FIRST_TIME_IN_APP);
   }
 }

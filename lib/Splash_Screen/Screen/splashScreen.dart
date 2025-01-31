@@ -6,18 +6,21 @@ import 'package:dozen_diamond/AE_Activity/stateManagement/activity_provider.dart
 import 'package:dozen_diamond/ZB_accountInfoBar/stateManagement/custom_home_app_bar_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
+import 'package:dozen_diamond/global/constants/shared_preferences_manager.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:dozen_diamond/global/services/socket_manager.dart';
 import 'package:dozen_diamond/global/services/stock_price_listener.dart';
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/screens/navigate_authentication_screen.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
+import 'package:dozen_diamond/welcome_screens/stateManagement/welcome_screens_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../global/screens/server_under_maintenance_screen.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
+import '../../welcome_screens/screens/welcome_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -41,6 +44,7 @@ class _SplashScreenState extends State<SplashScreen> {
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   late WebSocketServiceProvider webSocketServiceProvider;
   late AppConfigProvider appConfigProvider;
+  late WelcomeScreensProvider welcomeScreensProvider;
 
   void initState() {
     super.initState();
@@ -56,6 +60,7 @@ class _SplashScreenState extends State<SplashScreen> {
     _currencyConstantsProvider = Provider.of(context, listen: false);
     webSocketServiceProvider = Provider.of(context, listen: false);
     appConfigProvider = Provider.of(context, listen: false);
+    welcomeScreensProvider = Provider.of(context, listen: false);
 
     // if (webSocketServiceProvider.status == "Disconnected") {
     //   webSocketServiceProvider.connect("ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717");
@@ -80,19 +85,48 @@ class _SplashScreenState extends State<SplashScreen> {
 
     } else {
 
+      bool checkIsFirstTime = await SharedPreferenceManager.getIsFirstTimeInApp() ?? true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _customHomeAppBarProvider!.callInitialApi();
         _customHomeAppBarProvider!.getUserAccountDetails;
         FocusScope.of(context).requestFocus(pinFocusNode);
       });
-      appConfigProvider.getAppConfig();
+      await appConfigProvider.getAppConfig();
+      if(appConfigProvider.appConfigData.welcomeScreenData != null) {
+        print("assigning welcomescreendata");
+        welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
+        setState(() {
+
+        });
+      }
+
       Future.delayed(Duration(seconds: 3), () {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (context) => NavigateAuthenticationScreen(),
-          ),
-        );
+
+        if(checkIsFirstTime) {
+          SharedPreferenceManager.saveIsFirstTimeInApp(false);
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => WelcomeScreen(),
+            ),
+          );
+
+        } else {
+
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => NavigateAuthenticationScreen(),
+            ),
+          );
+
+        }
+        // Navigator.pushReplacement(
+        //   context,
+        //   MaterialPageRoute(
+        //     builder: (context) => NavigateAuthenticationScreen(),
+        //   ),
+        // );
       });
 
     }
