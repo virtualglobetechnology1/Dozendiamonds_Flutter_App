@@ -12,22 +12,22 @@ class WelcomeScreensProvider extends ChangeNotifier {
     WelcomeScreenData(
       id: 0,
       title: "Enjoy stress-less, Automated Trading",
-      // imageUrl: "lib/welcome_screens/assets/images/wellcome_image_1.png",
-      imageUrl: "https://dozendiamonds.com/app/wellcome_image_1.webp",
+      imageUrl: "lib/welcome_screens/assets/images/wellcome_image_1.png",
+      // imageUrl: "https://dozendiamonds.com/app/wellcome_image_1.webp",
     ),
 
     WelcomeScreenData(
       id: 1,
       title: "Test & Trade with real or simulated mode",
-      // imageUrl: "lib/welcome_screens/assets/images/wellcome_image_2.png",
-      imageUrl: "https://dozendiamonds.com/app/wellcome_image_2.webp",
+      imageUrl: "lib/welcome_screens/assets/images/wellcome_image_2.png",
+      // imageUrl: "https://dozendiamonds.com/app/wellcome_image_2.webp",
     ),
 
     WelcomeScreenData(
       id: 2,
       title: "Enjoy stress-less, Automated Trading",
-      // imageUrl: "lib/welcome_screens/assets/images/wellcome_image_3.png",
-      imageUrl: "https://dozendiamonds.com/app/wellcome_image_3.webp",
+      imageUrl: "lib/welcome_screens/assets/images/wellcome_image_3.png",
+      // imageUrl: "https://dozendiamonds.com/app/wellcome_image_3.webp",
     ),
 
   ];

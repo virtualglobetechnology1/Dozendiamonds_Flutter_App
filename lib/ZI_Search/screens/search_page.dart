@@ -4,11 +4,11 @@ import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
-import 'package:dozen_diamond/ZI_Search/screens/stock_by_sector_page.dart';
 import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
+import '../../create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 import '../../global/constants/custom_colors_light.dart';
 import '../../global/widgets/selected_stock_warning_dialog.dart';
 import '../../watchlist/stateManagement/watchlist_provider.dart';
@@ -34,6 +34,7 @@ class _SearchPageState extends State<SearchPage> {
   late WatchlistProvider watchlistProvider;
   CurrencyConstants? _currencyConstantsProvider;
   late ThemeProvider themeProvider;
+  late CreateLadderProvider createDetailedLadderProvider;
 
   void _triggerDrawer() {
     _key.currentState!.openDrawer();
@@ -76,6 +77,7 @@ class _SearchPageState extends State<SearchPage> {
     double screenWidth = screenWidthRecognizer(context);
     searchProvider = Provider.of<SearchProvider>(context, listen: true);
     watchlistProvider = Provider.of<WatchlistProvider>(context, listen: true);
+    createDetailedLadderProvider = Provider.of<CreateLadderProvider>(context, listen: true);
     _navigationProvider =
         Provider.of<NavigationProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
@@ -857,6 +859,7 @@ class _SearchPageState extends State<SearchPage> {
                         _navigationProvider.selectedIndex;
 
                     _navigationProvider.selectedIndex = 4;
+                    createDetailedLadderProvider.stockRecommendationParameters(searchProvider.selectedStockList.data!);
 
                     print(
                         "the next button in search ${_navigationProvider.selectedIndex}");
