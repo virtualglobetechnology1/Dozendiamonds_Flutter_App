@@ -1,3 +1,5 @@
+import '../../welcome_screens/models/welcome_screen_data.dart';
+
 class AppConfigResponse {
   String? appName;
   String? versionFrontend;
@@ -38,12 +40,15 @@ class AppConfigResponse {
   ApiConfig? apiConfig;
   BuildInfo? buildInfo;
 
+
   bool? androidForceUpdate;
   int? androidBuildNumber;
   String? androidUpdateUrl;
   bool? iosForceUpdate;
   int? iosBuildNumber;
   String? iosUpdateUrl;
+
+  List<WelcomeScreenData>? welcomeScreenData;
 
   AppConfigResponse(
       {this.appName,
@@ -91,6 +96,8 @@ class AppConfigResponse {
         this.iosForceUpdate,
         this.iosBuildNumber,
         this.iosUpdateUrl,
+
+        this.welcomeScreenData,
       });
 
   AppConfigResponse.fromJson(Map<String, dynamic> json) {
@@ -147,6 +154,16 @@ class AppConfigResponse {
     iosForceUpdate = json['ios_force_update'] ?? true;
     iosBuildNumber = json['ios_build_number'] ?? 0;
     iosUpdateUrl = json['ios_update_url'] ?? "";
+
+    if (json['welcome_screens_data'] != null) {
+      welcomeScreenData = <WelcomeScreenData>[];
+      json['welcome_screens_data'].forEach((v) {
+        welcomeScreenData!.add(new WelcomeScreenData().fromJson(v));
+      });
+    }
+    // welcomeScreenData = json['welcome_screens_data'] != null
+    //     ? new WelcomeScreenData.fromJson(json['welcome_screens_data'])
+    //     : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -206,6 +223,14 @@ class AppConfigResponse {
     data['ios_force_update']= this.iosForceUpdate;
     data['ios_build_number']= this.iosBuildNumber;
     data['ios_update_url']= this.iosUpdateUrl;
+
+    if (this.welcomeScreenData != null) {
+      data['welcome_screens_data'] = this.welcomeScreenData!.map((v) => v.toJson()).toList();
+    }
+
+    // if (this.welcomeScreenData != null) {
+    //   data['welcome_screens_data'] = this.welcomeScreenData!.toJson();
+    // }
     return data;
   }
 }
