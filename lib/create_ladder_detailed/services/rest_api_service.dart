@@ -5,6 +5,7 @@ import 'package:dozen_diamond/create_ladder_detailed/constants/message_constant.
 import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_stock_list.dart';
 import 'package:dozen_diamond/create_ladder_detailed/models/ladder_creation_parameter_values.dart';
 import 'package:dozen_diamond/create_ladder_detailed/models/reset_creation_stock_list.dart';
+import 'package:dozen_diamond/create_ladder_detailed/models/stock_recommended_parameters_response.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/constants/api_constants.dart';
 import 'package:flutter/foundation.dart';
@@ -245,6 +246,29 @@ class RestApiService {
       } else {
         throw e;
       }
+    }
+  }
+
+  Future<StockRecommendedParametersResponse> addStockRecommendationParameters(
+      Map<String, dynamic> request) async {
+    try {
+      var accessToken = await _generateToken;
+
+      var userId = await getUserID();
+      var url = Uri.parse("$baseUrl_v2$userId/stock-recommendation/parameters");
+      var payload = json.encode(request);
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken
+      });
+      if (httpStatusChecker(response)) {
+        return StockRecommendedParametersResponse.fromJson(
+            jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
     }
   }
 }

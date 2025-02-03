@@ -108,6 +108,32 @@ class CreateLadderProvider extends ChangeNotifier {
   bool get displayFormulaOfOrderSize => _displayFormulaOfOrderSize;
 
   bool get displayFormulaOfCashNeeded => _displayFormulaOfCashNeeded;
+  bool _isRecommendedParametersEnabledScreen1 = true;
+  bool get isRecommendedParametersEnabledScreen1 =>
+      _isRecommendedParametersEnabledScreen1;
+
+  set isRecommendedParametersEnabledScreen1(bool value) {
+    _isRecommendedParametersEnabledScreen1 = value;
+    getUserStockAndLadder();
+    notifyListeners();
+  }
+
+  bool _isRecommendedParametersEnabledScreen3 = false;
+  bool get isRecommendedParametersEnabledScreen3 =>
+      _isRecommendedParametersEnabledScreen3;
+
+  set isRecommendedParametersEnabledScreen3(bool value) {
+    _isRecommendedParametersEnabledScreen3 = value;
+    notifyListeners();
+  }
+
+  bool _recommendedParametersNotAvailable = false;
+  bool get recommendedParametersNotAvailable =>
+      _recommendedParametersNotAvailable;
+  set recommendedParametersNotAvailable(bool value) {
+    _recommendedParametersNotAvailable = value;
+    notifyListeners();
+  }
 
   set displayFormulaOfInitialBuyCash(bool value) {
     _displayFormulaOfInitialBuyCash = value;
@@ -384,7 +410,17 @@ class CreateLadderProvider extends ChangeNotifier {
 
   void updateTargetPrice(
       String stringTargetPrice, String stringAfterDecimal, int cursorOffset) {
+    String stringCompleteTargetPrice = stringTargetPrice + stringAfterDecimal;
+    double? givenTargetPrice = double.tryParse(stringCompleteTargetPrice);
     double? parsedTargetPrice = double.tryParse(stringTargetPrice);
+    double recommendedMultipler = double.tryParse(
+            stockRecommendedParametersData[index].targetPriceMultipler ?? "") ??
+        0;
+    if (givenTargetPrice == (recommendedMultipler * initialBuyPrice)) {
+      _isRecommendedParametersEnabledScreen1 = true;
+    } else {
+      _isRecommendedParametersEnabledScreen1 = false;
+    }
     if (parsedTargetPrice != null &&
         parsedTargetPrice < initialBuyPrice * 1.2) {
       updateTargetPriceWarning =
@@ -403,7 +439,7 @@ class CreateLadderProvider extends ChangeNotifier {
       cursorOffset: cursorOffset,
     );
     _calculateTargetPriceMultiplier();
-       _calculateEstInitialBuyCash();
+    _calculateEstInitialBuyCash();
     _calculateInitialBuyQty();
     _calculateActualInitialBuyCash();
 
@@ -699,6 +735,12 @@ class CreateLadderProvider extends ChangeNotifier {
 
   void updateTargetPriceMultiplier(
       String? stringTargetPriceMultiplier, int cursorOffset) {
+    if (stockRecommendedParametersData[index].targetPriceMultipler ==
+        stringTargetPriceMultiplier) {
+      _isRecommendedParametersEnabledScreen1 = true;
+    } else {
+      _isRecommendedParametersEnabledScreen1 = false;
+    }
     String? processedTargetPriceMultiplier = stringTargetPriceMultiplier;
     double parsedTargetPriceMultiplier =
         double.tryParse(stringTargetPriceMultiplier ?? "0") ?? 0;
@@ -1103,16 +1145,14 @@ class CreateLadderProvider extends ChangeNotifier {
       print(initialBuyPrice);
       print(initialBuyQty);
 
-      if(initialBuyPrice <= 0) {
+      if (initialBuyPrice <= 0) {
         // initialBuyPrice = 1;
-        ladderCreationParametersScreen1
-            .clpInitialPurchasePrice!.text = '1';
+        ladderCreationParametersScreen1.clpInitialPurchasePrice!.text = '1';
       }
 
-      if(initialBuyQty <= 0) {
+      if (initialBuyQty <= 0) {
         ladderCreationParametersScreen2.clpInitialBuyQuantity!.text = "1";
       }
-
 
       print("initialBuyPrice");
       print(initialBuyPrice);
@@ -1334,7 +1374,7 @@ class CreateLadderProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> getUserStockAndLadder(StockPriceListener stockPriceListener,
+  Future<bool> getUserStockAndLadder(
       {bool cashAllocatedChanged = false}) async {
     try {
       LadderCreationTickerResponse? value = await RestApiService()
@@ -1358,7 +1398,29 @@ class CreateLadderProvider extends ChangeNotifier {
         for (var tickerAndLadderData in value.data!.ladderCreationTickerList!) {
           print("calculated which values inputs $tickerAndLadderData");
           int numberOfStepsAbove = 40;
-          double targetPriceMultiplier = 2;
+          double targetPriceMultiplier;
+          _isRecommendedParametersEnabledScreen1 = true;
+          print(
+              "here is the index of the stock ${stockRecommendedParametersData[index].ddSrpId} ${_isRecommendedParametersEnabledScreen1} and ${stockRecommendedParametersData[index].ddSrpId != null} ${index} and ${stockRecommendedParametersData.length}");
+          if (_isRecommendedParametersEnabledScreen1 &&
+              stockRecommendedParametersData.length > index &&
+              stockRecommendedParametersData[index].ddSrpId != null) {
+            _recommendedParametersNotAvailable = false;
+            print(
+                "hello there targetPrice ${stockRecommendedParametersData[index].targetPriceMultipler}");
+            targetPriceMultiplier = double.tryParse(
+                    stockRecommendedParametersData[index]
+                            .targetPriceMultipler ??
+                        "") ??
+                0.0;
+          } else if (stockRecommendedParametersData[index].ddSrpId == null) {
+            print("hello in the onChanged of the 1415");
+            _recommendedParametersNotAvailable = true;
+            _isRecommendedParametersEnabledScreen1 = false;
+            targetPriceMultiplier = 2;
+          } else {
+            targetPriceMultiplier = 2;
+          }
           double initialBuyPrice =
               double.tryParse(tickerAndLadderData.ssCurrentPrice ?? "0.0") ??
                   0.0;
@@ -1440,7 +1502,8 @@ class CreateLadderProvider extends ChangeNotifier {
             clpInitialPurchasePrice: TextEditingController(
                 text: amountStringSplittedFormatted(
                     tickerAndLadderData.ssCurrentPrice)),
-            targetPriceMultiplier: TextEditingController(text: "2.00"),
+            targetPriceMultiplier: TextEditingController(
+                text: targetPriceMultiplier.toStringAsFixed(2)),
             clpTargetPrice: TextEditingController(
                 text: amountStringSplittedFormatted(
                     targetPrice.toStringAsFixed(2))),
@@ -1455,7 +1518,8 @@ class CreateLadderProvider extends ChangeNotifier {
             targetPrice: TextEditingController(
                 text: amountStringSplittedFormatted(
                     targetPrice.toStringAsFixed(2))),
-            targetPriceMultiplier: TextEditingController(text: "2.00"),
+            targetPriceMultiplier: TextEditingController(
+                text: targetPriceMultiplier.toStringAsFixed(2)),
             clpCashAllocated: TextEditingController(
                 text: amountStringSplittedFormatted(
                     (tickerAndLadderData.ssCashAllocated!)
@@ -1527,15 +1591,19 @@ class CreateLadderProvider extends ChangeNotifier {
     return calculatedNumberOfStepsAbove;
   }
 
-  Future<bool> stockRecommendationParameters(List<SelectedTickerModel> selectedTickers) async {
+  Future<bool> stockRecommendationParameters(
+      List<SelectedTickerModel> selectedTickers) async {
     try {
+      // print("here is the selected Tickers ${selectedTickers[0].ssTicker}");
       // List<Map<String, dynamic>> dataList = [];
+
       List<String> dataList = [];
       for (int i = 0; i < selectedTickers.length; i++) {
         // Map<String, dynamic> data = {
         //   "ss_id": selectedTickers[i].ssId,
         // };
         // dataList.add(data);
+        print("here is the selected Tickers ${selectedTickers[i].ssTicker}");
         dataList.add(selectedTickers[i].ssTicker.toString());
       }
 
@@ -1545,7 +1613,7 @@ class CreateLadderProvider extends ChangeNotifier {
       };
 
       StockRecommendedParametersResponse res =
-      await RestApiService().addStockRecommendationParameters(request);
+          await RestApiService().addStockRecommendationParameters(request);
 
       // if(res.message!.toLowerCase() == "success") {
       if (res.status!) {
@@ -1555,8 +1623,6 @@ class CreateLadderProvider extends ChangeNotifier {
       } else {
         return false;
       }
-
-      return false;
     } on HttpApiException catch (err) {
       print(err.errorSuggestion);
       print(err.errorTitle);

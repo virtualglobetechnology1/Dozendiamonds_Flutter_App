@@ -13,6 +13,7 @@ import 'package:dozen_diamond/global/services/num_formatting.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/widgets/text_form_field_input_decoration.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
@@ -501,6 +502,37 @@ class _CreateLadder2State extends State<CreateLadder2> {
     );
   }
 
+  Widget recommendedParameters() {
+    return Container(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            "Recommended Parameters",
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          Switch(
+            value: _stateProvider!.recommendedParametersNotAvailable
+                ? false
+                : _stateProvider!.isRecommendedParametersEnabledScreen1,
+            onChanged: (bool value) {
+              if (_stateProvider!.recommendedParametersNotAvailable) {
+                print("hello in the onChanged of the switch 1");
+                Fluttertoast.showToast(
+                    msg: "No Recommended Parameters available");
+              } else {
+                _stateProvider!.isRecommendedParametersEnabledScreen1 = value;
+              }
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
@@ -584,6 +616,10 @@ class _CreateLadder2State extends State<CreateLadder2> {
                                           SizedBox(height: 5),
                                           kFormulaUi(),
                                           SizedBox(height: 10),
+                                          recommendedParameters(),
+                                          SizedBox(
+                                            height: 10,
+                                          ),
                                           targetPriceMultiplierUi(),
                                           SizedBox(height: 10),
                                           targetPriceUI(),
