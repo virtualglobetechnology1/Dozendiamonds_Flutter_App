@@ -54,6 +54,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
     _themeProvider = Provider.of(context, listen: false);
     _navigationProvider =
         Provider.of<NavigationProvider>(context, listen: false);
+    _stateProvider!.assignValueInRecommendedParameters();
     // _stateProvider!.listenLtpOfStock(context);
   }
 

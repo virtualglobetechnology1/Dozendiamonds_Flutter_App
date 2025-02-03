@@ -862,6 +862,7 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   void _calculateCashNeeded(int numberOfStepsAboveTemp) {
+    print("inside _calculateCashNeeded222");
     _calculateBuySellQty();
     _ladderCreationScreen3[index].cashNeeded =
         (buySellQty * numberOfStepsAboveTemp * (initialBuyPrice / 2));
