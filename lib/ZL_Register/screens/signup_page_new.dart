@@ -9,6 +9,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:validators/validators.dart';
 
 import '../../ZG_signupEmail/models/verify_email_request.dart';
 import '../../ZG_signupEmail/widgets/verify_email_dialog.dart';
@@ -42,6 +43,18 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
   TextEditingController numberController = TextEditingController();
   StringConstants strings = StringConstants();
   MobileNumberCodeModel selectedCountryCode = mobileNumberCodes[0];
+  String firstNameFieldError = "";
+  bool showFirstNameFieldError = false;
+  String lastNameFieldError = "";
+  bool showLastNameFieldError = false;
+  String emailFieldError = "";
+  bool showEmailFieldError = false;
+  String passwordFieldError = "";
+  bool showPasswordFieldError = false;
+  String rePasswordFieldError = "";
+  bool showRePasswordFieldError = false;
+  String phoneNumberFieldError = "";
+  bool showPhoneNumberFieldError = false;
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   bool _isObscure = true;
@@ -130,93 +143,80 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                     ),
               // resizeToAvoidBottomInset: false,
               backgroundColor: Colors.transparent,
-              body: Padding(
-                padding: const EdgeInsets.only(left: 16, right: 16.0),
-                child: Form(
-                  key: _formkey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Image.asset(
-                        "lib/global/assets/logos/dozendiamond_logo.jpeg",
-                        width: 25,
-                      ),
-                      SizedBox(
-                        height: 12,
-                      ),
-                      Text(
-                        strings.signUpTitle,
-                        style: TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight.w500,
-                          fontFamily: "Britanica",
-                        ),
-                      ),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      Text(
-                        strings.signUpBody,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                          fontFamily: "Britanica",
-                        ),
-                      ),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      if (widget.forgotMpin) ...[
-                        const FittedBox(
-                          child: Text(
-                            "Please enter your Credential\nfor resetting your Mpin.",
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                                color: Colors.lightBlueAccent, height: 1.3),
-                          ),
-                        ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                      ],
-                      buildFirstNameAndLastNameField(context, screenWidth),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      buildEmailField(context, screenWidth),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      buildPasswordField(context, screenWidth),
-                      SizedBox(
-                        height: 15,
-                      ),
-                      buildRePasswordField(context, screenWidth),
-                      SizedBox(height: 15),
-                      buildPhoneNumberField(context, screenWidth),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      Row(
+              body: ListView(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(left: 16, right: 16.0),
+                    child: Form(
+                      key: _formkey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          Image.asset(
+                            "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                            width: 25,
+                          ),
+                          SizedBox(
+                            height: 12,
+                          ),
                           Text(
-                            strings.termsAndConditions,
-                            style: strings.aboveFieldText,
+                            strings.signUpTitle,
+                            style: TextStyle(
+                              fontSize: 32,
+                              fontWeight: FontWeight.w500,
+                              fontFamily: "Britanica",
+                            ),
                           ),
-                          InkWell(
-                            child: Text(strings.termsOfUse,
-                                style: strings.linkTextWithUnderline),
+                          SizedBox(
+                            height: 10,
                           ),
-                          Text(strings.and, style: strings.aboveFieldText),
-                          InkWell(
-                            child: Text(strings.privacyPolicy,
-                                style: strings.linkTextWithUnderline),
+                          Text(
+                            strings.signUpBody,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: "Britanica",
+                            ),
+                          ),
+                          SizedBox(
+                            height: 15,
+                          ),
+                          if (widget.forgotMpin) ...[
+                            const FittedBox(
+                              child: Text(
+                                "Please enter your Credential\nfor resetting your Mpin.",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    color: Colors.lightBlueAccent, height: 1.3),
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                          ],
+                          buildFirstNameAndLastNameField(context, screenWidth),
+                          SizedBox(
+                            height: 15,
+                          ),
+                          buildEmailField(context, screenWidth),
+                          SizedBox(
+                            height: 15,
+                          ),
+                          buildPasswordField(context, screenWidth),
+                          SizedBox(
+                            height: 15,
+                          ),
+                          buildRePasswordField(context, screenWidth),
+                          SizedBox(height: 15),
+                          buildPhoneNumberField(context, screenWidth),
+                          SizedBox(
+                            height: 10,
                           ),
                         ],
-                      )
-                    ],
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
 
               bottomNavigationBar:
@@ -244,19 +244,62 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                 height: 40,
                 child: MyTextField(
                   controller: firstNameController,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
                   elevation: 0,
                   margin: EdgeInsets.zero,
                   borderColor: Color(0xff2c2c31),
                   focusedBorderColor: Color(0xff5cbbff),
                   borderRadius: 8,
                   labelText: '',
-                  onChanged: (value) {
-                    setState(() {
-                      firstNameController.text = value;
-                    });
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      firstNameFieldError = "* required";
+                      showFirstNameFieldError = true;
+                      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                        setState(() {});
+                      });
+                      return null;
+                    } else if (value.length < 3) {
+                      firstNameFieldError =
+                          "first name should be atleast 3 characters";
+                      showFirstNameFieldError = true;
+                      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                        setState(() {});
+                      });
+                      return null;
+                    } else if (RegExp('[0-9]').hasMatch(value) ||
+                        !isAlpha(value)) {
+                      firstNameFieldError =
+                          "No number or Special character allowed";
+                      showFirstNameFieldError = true;
+                      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                        setState(() {});
+                      });
+                      return null;
+                    } else if (value.length > 15) {
+                      firstNameFieldError =
+                          "first name should not be greater than 15 characters";
+
+                      showFirstNameFieldError = true;
+                      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                        setState(() {});
+                      });
+                      return null;
+                    } else {
+                      firstNameFieldError = "";
+                      showFirstNameFieldError = false;
+                      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                        setState(() {});
+                      });
+                      return null;
+                    }
                   },
+                  onChanged: (value) {},
                 ),
               ),
+              showFirstNameFieldError
+                  ? Text(firstNameFieldError, style: strings.warningText)
+                  : Container()
             ],
           ),
         ),
@@ -273,6 +316,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
               SizedBox(
                 height: 40,
                 child: MyTextField(
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
                   elevation: 0,
                   controller: lastNameController,
                   margin: EdgeInsets.zero,
@@ -280,11 +324,61 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                   focusedBorderColor: const Color(0xff5cbbff),
                   borderRadius: 8,
                   labelText: '',
-                  onChanged: (value) {
-                    lastNameController.text = value;
+                  validator: (value1) {
+                    if (value1!.isEmpty) {
+                      lastNameFieldError = "* Required";
+                      showLastNameFieldError = true;
+                      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                        setState(() {});
+                      });
+                      return null;
+                    } else if (value1.length < 3) {
+                      lastNameFieldError =
+                          "last name should be atleast 3 characters";
+                      showLastNameFieldError = true;
+                      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                        setState(() {});
+                      });
+                      return null;
+                    } else if (value1.contains(" ")) {
+                      lastNameFieldError = "Space is not allowed in password";
+                      showLastNameFieldError = true;
+                      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                        setState(() {});
+                      });
+                      return null;
+                    } else if (RegExp('[0-9]').hasMatch(value1) ||
+                        !isAlpha(value1)) {
+                      lastNameFieldError =
+                          "No number or Special character allowed";
+                      showLastNameFieldError = true;
+                      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                        setState(() {});
+                      });
+                      return null;
+                    } else if (value1.length > 15) {
+                      lastNameFieldError =
+                          "last name should not be greater than 15 characters";
+                      showLastNameFieldError = true;
+                      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                        setState(() {});
+                      });
+                      return null;
+                    } else {
+                      lastNameFieldError = "";
+                      showLastNameFieldError = false;
+                      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                        setState(() {});
+                      });
+                      return null;
+                    }
                   },
+                  onChanged: (value) {},
                 ),
               ),
+              showLastNameFieldError
+                  ? Text(lastNameFieldError, style: strings.warningText)
+                  : Container()
             ],
           ),
         ),
@@ -306,20 +400,47 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
           child: MyTextField(
             controller: emailController,
             elevation: 0,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             margin: EdgeInsets.zero,
             borderColor: Color(0xff2c2c31),
-            focusedBorderColor: const Color(0xff5cbbff),
+            focusedBorderColor:
+                (showEmailFieldError) ? Color(0xffd41f1f) : Color(0xff5cbbff),
             borderRadius: 8,
             labelText: '',
-            onChanged: (value) {
-              setState(
-                () {
-                  emailController.text = value;
-                },
-              );
+            validator: (value) {
+              if (value!.isEmpty) {
+                emailFieldError = "* Required";
+                showEmailFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (!RegExp(r'^[\w\-.+]+@([\w-]+\.)+[\w-]{2,4}$')
+                  .hasMatch(value)) {
+                emailFieldError = "Enter Correct Email Address";
+                showEmailFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else {
+                emailFieldError = "";
+                showEmailFieldError = false;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              }
             },
+            onChanged: (value) {},
           ),
         ),
+        showEmailFieldError
+            ? Text(
+                emailFieldError,
+                style: strings.warningText,
+              )
+            : Container(),
       ],
     );
   }
@@ -339,6 +460,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
           height: 40,
           child: MyTextField(
             controller: passwordController,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             elevation: 0,
             margin: EdgeInsets.zero,
             borderColor: Color(0xff2c2c31),
@@ -347,9 +469,75 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
             borderRadius: 8,
             isPasswordField: true,
             labelText: '',
+            validator: (value3) {
+              if (value3!.isEmpty) {
+                passwordFieldError = "* Required";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (value3.contains(" ")) {
+                passwordFieldError = "Space is not allowed in password";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (value3.length < 8) {
+                passwordFieldError = "Password should be atleast 8 characters";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (!RegExp(r'[A-Z]').hasMatch(value3)) {
+                passwordFieldError =
+                    "Password should contain at least one upper case letter.";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (!RegExp(r'[a-z]').hasMatch(value3)) {
+                passwordFieldError =
+                    "Password should contain at least one lower case letter.";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (!RegExp(r'\d').hasMatch(value3)) {
+                passwordFieldError =
+                    "Password should contain at least one number.";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value3)) {
+                passwordFieldError =
+                    "Password should contain at least one special character.";
+                showPasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else {
+                passwordFieldError = "";
+                showPasswordFieldError = false;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              }
+            },
             onChanged: (value) {},
           ),
-        )
+        ),
+        showPasswordFieldError
+            ? Text(passwordFieldError, style: strings.warningText)
+            : Container()
       ],
     );
   }
@@ -367,12 +555,85 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
           height: 40,
           child: MyTextField(
             controller: confirmpasswordController,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             elevation: 0,
             margin: EdgeInsets.zero,
             borderColor: Color(0xff2c2c31),
             focusedBorderColor: const Color(0xff5cbbff),
             borderRadius: 8,
             labelText: '',
+            validator: (value4) {
+              if (value4!.isEmpty) {
+                rePasswordFieldError = "* Required";
+                showRePasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (value4.contains(" ")) {
+                rePasswordFieldError = "Space is not allowed in password";
+                showRePasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (value4.length < 8) {
+                rePasswordFieldError =
+                    "Password should be atleast 8 characters";
+                showRePasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (!RegExp(r'[A-Z]').hasMatch(value4)) {
+                rePasswordFieldError =
+                    "Password should contain at least one upper case letter.";
+                showRePasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (!RegExp(r'[a-z]').hasMatch(value4)) {
+                rePasswordFieldError =
+                    "Password should contain at least one lower case letter.";
+                showRePasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (!RegExp(r'\d').hasMatch(value4)) {
+                rePasswordFieldError =
+                    "Password should contain at least one number.";
+                showRePasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value4)) {
+                rePasswordFieldError =
+                    "Password should contain at least one special character.";
+                showRePasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (confirmpasswordController.text !=
+                  passwordController.text) {
+                rePasswordFieldError = "Password Missmatch";
+                showRePasswordFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else {
+                rePasswordFieldError = "";
+                showRePasswordFieldError = false;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              }
+            },
             onChanged: (value) {
               setState(
                 () {
@@ -382,6 +643,9 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
             },
           ),
         ),
+        showRePasswordFieldError
+            ? Text(rePasswordFieldError, style: strings.warningText)
+            : Container()
       ],
     );
   }
@@ -406,6 +670,8 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
               }
             },
             controller: numberController,
+            keyboardType: TextInputType.numberWithOptions(),
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             isForPhoneNumber: true,
             elevation: 0,
             margin: EdgeInsets.zero,
@@ -413,6 +679,46 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
             focusedBorderColor: const Color(0xff5cbbff),
             borderRadius: 8,
             labelText: '',
+            validator: (value5) {
+              if (value5!.isEmpty) {
+                phoneNumberFieldError = "* Required";
+                showPhoneNumberFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (value5.length < 10) {
+                phoneNumberFieldError =
+                    "Mobile number cannot be less than 9 characters";
+                showPhoneNumberFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (value5.contains(" ")) {
+                phoneNumberFieldError = "Space is not allowed in password";
+                showPhoneNumberFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else if (value5.length > 10) {
+                phoneNumberFieldError =
+                    "Mobile number cannot be greater than 11 characters";
+                showPhoneNumberFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              } else {
+                phoneNumberFieldError = "";
+                showPhoneNumberFieldError = false;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {});
+                });
+                return null;
+              }
+            },
             onChanged: (value) {
               setState(
                 () {
@@ -422,6 +728,9 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
             },
           ),
         ),
+        showPhoneNumberFieldError
+            ? Text(phoneNumberFieldError, style: strings.warningText)
+            : Container()
       ],
     );
   }
@@ -429,67 +738,111 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
   Widget buildBottomNavigationSection(BuildContext context, screenWidth) {
     return Container(
       width: screenWidth,
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 16, right: 16.0),
-                child: CustomContainer(
-                  onTap: () {
-                    //  if (_formkey.currentState?.validate() == true ||
-                    //               selectedMobileNumberCode != null) {
-                    //             if (selectedMobileNumberCode == null) {
-                    //               showCustomAlertDialogFromHelper(
-                    //                   context, "Please select country code");
-                    //             } else {
-                    _registerUser();
-                    //   }
-                    // }
-                  },
-                  backgroundColor: Color(0xfff0f0f0),
-                  borderRadius: 12,
-                  height: 52,
-                  width: screenWidth - 34,
-                  child: Center(
-                    child: Text(
-                      strings.continueButton,
-                      style: GoogleFonts.poppins(
-                          color: Colors.black,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500),
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: 18,
-              ),
-              Row(
+          Padding(
+            padding: const EdgeInsets.only(left: 16, right: 16.0),
+            child: RichText(
+              text: TextSpan(
                 children: [
-                  Text(
-                    strings.alreadyHaveAccount,
-                    style: GoogleFonts.poppins(
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w500,
+                  TextSpan(
+                    text: strings.termsAndConditions,
+                    style: strings.aboveFieldText,
+                  ),
+                  WidgetSpan(
+                    child: InkWell(
+                      onTap: () {
+                        // Handle terms of use click
+                      },
+                      child: Text(
+                        strings.termsOfUse,
+                        style: strings.linkTextWithUnderline,
+                      ),
                     ),
                   ),
-                  InkWell(
-                    onTap: () {
-                      navigateAuthenticationProvider.previousIndex =
-                          navigateAuthenticationProvider.selectedIndex;
-                      navigateAuthenticationProvider.selectedIndex = 1;
-                    },
-                    child: Text(
-                      strings.logInText,
-                      style: strings.linkText,
+                  TextSpan(
+                    text: ' ${strings.and} ',
+                    style: strings.aboveFieldText,
+                  ),
+                  WidgetSpan(
+                    child: InkWell(
+                      onTap: () {
+                        // Handle privacy policy click
+                      },
+                      child: Text(
+                        strings.privacyPolicy,
+                        style: strings.linkTextWithUnderline,
+                      ),
                     ),
-                  )
+                  ),
                 ],
               ),
-              SizedBox(
-                height: 18,
+            ),
+          ),
+          Row(
+            children: [
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(left: 16, right: 16.0),
+                    child: CustomContainer(
+                      onTap: () {
+                        //  if (_formkey.currentState?.validate() == true ||
+                        //               selectedMobileNumberCode != null) {
+                        //             if (selectedMobileNumberCode == null) {
+                        //               showCustomAlertDialogFromHelper(
+                        //                   context, "Please select country code");
+                        //             } else {
+                        _registerUser();
+                        //   }
+                        // }
+                      },
+                      backgroundColor: Color(0xfff0f0f0),
+                      borderRadius: 12,
+                      height: 52,
+                      width: screenWidth - 34,
+                      child: Center(
+                        child: Text(
+                          strings.continueButton,
+                          style: GoogleFonts.poppins(
+                              color: Colors.black,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500),
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 18,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        strings.alreadyHaveAccount,
+                        style: GoogleFonts.poppins(
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      InkWell(
+                        onTap: () {
+                          navigateAuthenticationProvider.previousIndex =
+                              navigateAuthenticationProvider.selectedIndex;
+                          navigateAuthenticationProvider.selectedIndex = 1;
+                        },
+                        child: Text(
+                          strings.logInText,
+                          style: strings.linkText,
+                        ),
+                      )
+                    ],
+                  ),
+                  SizedBox(
+                    height: 18,
+                  ),
+                ],
               ),
             ],
           ),
