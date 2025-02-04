@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class StringConstants {
+  String signUpTitle = "Create your account";
+  String signUpBody =
+      "Get access to advanced algorithms, real-time insights, and automated trading strategies.";
+
+  String firstName = "First Name";
+  String lastName = "Last Name";
+  String firstNameError =
+      "Name should not contain numbers or special characters";
+  String lastNameError =
+      "Name should not contain numbers or special characters";
+
+  String email = "Email";
+  String emailError = "Please enter a valid email ID";
+
+  String password = "Password";
+  String passwordHint =
+      "Your password must be at least 8 characters long, include a mix of uppercase, lowercase, numbers, and special characters.";
+  String confirmPassword = "Re-enter password";
+  String passwordMismatchError = "Your passwords don’t match, please try again";
+
+  String phoneNumber = "Phone Number";
+
+  String termsAndConditions = "By signing up, you agree to our";
+  String termsOfUse = "Terms of Use";
+  String and = "and";
+  String privacyPolicy = "Privacy Policy";
+
+  String continueButton = "Continue";
+  String alreadyHaveAccount = "Already a user? Click here to ";
+  String logInText = "Log In";
+
+  TextStyle aboveFieldText = GoogleFonts.poppins(
+    fontSize: 13,
+    fontWeight: FontWeight.w300,
+  );
+}
