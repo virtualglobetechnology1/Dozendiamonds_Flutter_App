@@ -26,15 +26,15 @@ import '../../login/widgets/background_image.dart';
 import '../../navigateAuthentication/screens/navigate_authentication_screen.dart';
 import '../services/mpin_rest_api_service.dart';
 
-class MpinValidatorPage extends StatefulWidget {
+class MpinValidatorPageOld extends StatefulWidget {
   final bool fetchUserData;
-  const MpinValidatorPage({super.key, this.fetchUserData = false});
+  const MpinValidatorPageOld({super.key, this.fetchUserData = false});
 
   @override
-  State<MpinValidatorPage> createState() => _MpinValidatorPageState();
+  State<MpinValidatorPageOld> createState() => _MpinValidatorPageState();
 }
 
-class _MpinValidatorPageState extends State<MpinValidatorPage> {
+class _MpinValidatorPageState extends State<MpinValidatorPageOld> {
   SocketManager socketManager = SocketManager();
   FocusNode pinFocusNode = FocusNode();
   // LadderProvider? _ladderProvider;

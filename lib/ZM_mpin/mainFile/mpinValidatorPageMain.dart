@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'dart:io';
 
 import '../screens/mpin_validator_page.dart';
+import '../screens/mpin_validator_page_new.dart';
 
 
 const appTextStyle =
@@ -72,7 +73,8 @@ class _LoginMainState extends State<LoginMain> {
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
         routes: {
-          "/": (context) => MpinValidatorPage(fetchUserData: true),
+          // "/": (context) => MpinValidatorPage(fetchUserData: true),
+          "/": (context) => MpinValidatorPageNew(fetchUserData: true),
         },
       ),
       // home: const LoginPage(),

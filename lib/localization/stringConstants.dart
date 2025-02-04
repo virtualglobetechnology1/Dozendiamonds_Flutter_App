@@ -24,9 +24,9 @@ class StringConstants {
 
   String phoneNumber = "Phone Number";
 
-  String termsAndConditions = "By signing up, you agree to our";
-  String termsOfUse = "Terms of Use";
-  String and = "and";
+  String termsAndConditions = "By signing up, you agree to our ";
+  String termsOfUse = "Terms of Use ";
+  String and = "and ";
   String privacyPolicy = "Privacy Policy";
 
   String continueButton = "Continue";
@@ -36,5 +36,16 @@ class StringConstants {
   TextStyle aboveFieldText = GoogleFonts.poppins(
     fontSize: 13,
     fontWeight: FontWeight.w300,
+  );
+  TextStyle linkText = GoogleFonts.poppins(
+    fontSize: 14.5,
+    fontWeight: FontWeight.w600,
+    color: Color(0xff1a94f2),
+  );
+  TextStyle linkTextWithUnderline = GoogleFonts.poppins(
+    decoration: TextDecoration.underline,
+    fontSize: 14.5,
+    fontWeight: FontWeight.w600,
+    color: Color(0xff1a94f2),
   );
 }

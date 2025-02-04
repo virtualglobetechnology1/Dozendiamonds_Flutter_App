@@ -1,3 +1,5 @@
+import 'package:dozen_diamond/ZL_Register/constants/countryCodeFlags.dart';
+import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -8,9 +10,11 @@ import 'custom_container.dart';
 
 // ignore: must_be_immutable
 class MyTextField extends StatefulWidget {
+  bool isForPhoneNumber = false;
   final bool autoFocus;
   final String labelText;
   final void Function(String) onChanged;
+  final ValueChanged<MobileNumberCodeModel?>? onChangedForNumber;
   final void Function(String)? onFieldSubmitted;
   final void Function()? onTap;
   final VoidCallback? trailingFunction;
@@ -56,6 +60,8 @@ class MyTextField extends StatefulWidget {
   MyTextField({
     required this.labelText,
     required this.onChanged,
+    this.onChangedForNumber,
+    this.isForPhoneNumber = false,
     this.onFieldSubmitted,
     this.onTap,
     this.hintText,
@@ -81,8 +87,8 @@ class MyTextField extends StatefulWidget {
     this.isSimpleBorder = false,
     this.labelStyle,
     this.contentPadding = const EdgeInsets.symmetric(
-      vertical: 10.0,
-      horizontal: 20.0,
+      vertical: -7.5,
+      horizontal: 10.0,
     ),
     this.fillColor = Colors.white,
     this.isFilled = false,
@@ -107,6 +113,10 @@ class MyTextField extends StatefulWidget {
 }
 
 class _MyTextFieldState extends State<MyTextField> {
+  MobileNumberCodeModel selectedCountryCode = mobileNumberCodes[0];
+
+  // List of country codes with flags
+
   late NumberFormat _currencyFormat;
   late CurrencyConstants _currencyConstantsProvider;
   late bool _showPassword;
@@ -169,7 +179,7 @@ class _MyTextFieldState extends State<MyTextField> {
             onChanged: this.widget.onChanged,
             enabled: this.widget.isEnabled,
             obscureText:
-            this.widget.isPasswordField ? !this._showPassword : false,
+                this.widget.isPasswordField ? !this._showPassword : false,
 
             style: this.widget.textStyle != null
                 ? this.widget.textStyle
@@ -188,21 +198,54 @@ class _MyTextFieldState extends State<MyTextField> {
               labelStyle: this.widget.labelStyle != null
                   ? this.widget.labelStyle
                   : this.widget.textStyle != null
-                  ? this.widget.textStyle
-                  : TextStyle(color: Colors.white),
+                      ? this.widget.textStyle
+                      : TextStyle(color: Colors.white),
               contentPadding: this.widget.contentPadding,
-              prefixIcon: this.widget.showLeadingWidget
-                  ? Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    child: this.widget.showLeadingWidget
-                        ? this.widget.leading
-                        : null,
-                  )
-                ],
-              )
-                  : null,
+              prefixIcon: widget.isForPhoneNumber
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10.0, vertical: 10.0),
+                      child: DropdownButtonHideUnderline(
+                        child: DropdownButton<MobileNumberCodeModel>(
+                          value: selectedCountryCode,
+                          items: mobileNumberCodes
+                              .map((MobileNumberCodeModel model) {
+                            return DropdownMenuItem<MobileNumberCodeModel>(
+                              value: model,
+                              child: Row(
+                                children: [
+                                  Image.asset(
+                                    model.countryFlagAssetPath,
+                                    width: 24,
+                                    height: 16,
+                                    fit: BoxFit.cover,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    model.countryCode,
+                                    style: widget.textStyle ??
+                                        const TextStyle(color: Colors.grey),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }).toList(),
+                          onChanged: this.widget.onChangedForNumber,
+                        ),
+                      ),
+                    )
+                  : this.widget.showLeadingWidget
+                      ? Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              child: this.widget.showLeadingWidget
+                                  ? this.widget.leading
+                                  : null,
+                            )
+                          ],
+                        )
+                      : null,
               border: InputBorder.none,
               enabledBorder: OutlineInputBorder(
                 borderSide: BorderSide(
@@ -225,47 +268,47 @@ class _MyTextFieldState extends State<MyTextField> {
               labelText: this.widget.labelText,
               suffixIcon: this.widget.showTrailingWidget
                   ? this.widget.trailing == null
-                  ? Padding(
-                padding: const EdgeInsets.only(right: 5.0),
-                child: this.widget.isPasswordField
-                    ? IconButton(
-                  splashRadius: 1,
-                  color: Colors.black,
-                  icon: _showPassword
-                      ? Icon(Icons.visibility, size: 25.0)
-                      : Icon(Icons.visibility_off, size: 25.0),
-                  onPressed: toggleShowPassword,
-                )
-                    : null,
-              )
-                  : GestureDetector(
-                  onTap: this.widget.trailingFunction,
-                  child: this.widget.trailing)
+                      ? Padding(
+                          padding: const EdgeInsets.only(right: 5.0),
+                          child: this.widget.isPasswordField
+                              ? IconButton(
+                                  splashRadius: 1,
+                                  color: Colors.black,
+                                  icon: _showPassword
+                                      ? Icon(Icons.visibility, size: 25.0)
+                                      : Icon(Icons.visibility_off, size: 25.0),
+                                  onPressed: toggleShowPassword,
+                                )
+                              : null,
+                        )
+                      : GestureDetector(
+                          onTap: this.widget.trailingFunction,
+                          child: this.widget.trailing)
                   : null,
             ),
           ),
           (this.widget.currencyFormat == false)
               ? Container()
               : Positioned.fill(
-            child: IgnorePointer(
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 13.0),
-                  child: Container(
-                    color: Color(0xFF15181F),
-                    child: Text(
-                        (this.widget.controller == null)
-                            ? ""
-                            : (this.widget.controller!.text == "")
-                            ? ""
-                            : "${_currencyFormat.format(double.parse(this.widget.controller!.text))}",
-                        style: this.widget.textStyle ?? null),
+                  child: IgnorePointer(
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 13.0),
+                        child: Container(
+                          color: Color(0xFF15181F),
+                          child: Text(
+                              (this.widget.controller == null)
+                                  ? ""
+                                  : (this.widget.controller!.text == "")
+                                      ? ""
+                                      : "${_currencyFormat.format(double.parse(this.widget.controller!.text))}",
+                              style: this.widget.textStyle ?? null),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ),
         ],
       ),
     );

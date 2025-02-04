@@ -1,7 +1,9 @@
-import 'package:dozen_diamond/ZG_signupEmail/services/signup_email_rest_api_service.dart';
+import 'package:dozen_diamond/ZL_Register/constants/countryCodeFlags.dart';
+import 'package:dozen_diamond/ZL_Register/models/get_resgistered_user_request.dart';
+import 'package:dozen_diamond/ZL_Register/models/mobile_number_codes_model.dart';
+import 'package:dozen_diamond/global/functions/helper.dart';
 import 'package:dozen_diamond/localization/stringConstants.dart';
 import 'package:dozen_diamond/login/models/login_user_request.dart';
-import 'package:dozen_diamond/login/services/login_rest_api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -16,6 +18,7 @@ import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/error_dialog.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
+import '../services/signup_rest_api_service.dart';
 
 class SignUpPageNew extends StatefulWidget {
   final bool forgotMpin;
@@ -29,13 +32,18 @@ class SignUpPageNew extends StatefulWidget {
 }
 
 class _SignUpPageNewState extends State<SignUpPageNew> {
+  TextEditingController firstNameController = TextEditingController();
+  TextEditingController lastNameController = TextEditingController();
+
+  TextEditingController passwordController = TextEditingController();
+  TextEditingController confirmpasswordController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController genderController = TextEditingController();
+  TextEditingController numberController = TextEditingController();
   StringConstants strings = StringConstants();
-  final textEditingController = TextEditingController();
-  final textEditingController1 = TextEditingController();
+  MobileNumberCodeModel selectedCountryCode = mobileNumberCodes[0];
+
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
-  String signUpTitle = "Create your account";
-  String signUpBody =
-      "Get access to advanced algorithms, real-time insights, and automated trading strategies.";
   bool _isObscure = true;
 
   final bool _isObscure1 = false;
@@ -60,95 +68,26 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
     _apiStateProvider = Provider.of(context, listen: false);
   }
 
-  Future<void> verifyEmailShootOtp() async {
-    final result =
-        await SignupEmailRestApiService().verifyEmail(VerifyEmailRequest(
-      email: textEditingController.text,
-    ));
-    if (mounted) {
-      if (result?.status == true) {
-        return showDialog(
-          barrierDismissible: false,
-          context: context,
-          builder: (context) {
-            return VerifyEmailDialog(
-              resendOtp: verifyEmailShootOtp,
-            );
-          },
-        );
-      }
-    }
-  }
-
-  void _loginUser() async {
-    LoginRestApiService()
-        .getLoginUser(LoginUserRequest(
-      useremail: textEditingController.text,
-      password: textEditingController1.text,
+  void _registerUser() async {
+    SignupRestApiService()
+        .getRegisteredUser(RegisterUserRequest(
+      emailId: emailController.text,
+      mobileNo: "${selectedCountryCode.countryCode}-${numberController.text}",
+      firstName: firstNameController.text,
+      lastName: lastNameController.text,
+      password: passwordController.text,
+      confirmPassword: confirmpasswordController.text,
     ))
         .then((res) {
-      ApiStateProvider().resetApiRetry();
-      SharedPreferences.getInstance().then((pref) {
-        if (widget.forgotMpin || !res!.data!.regMpinExist!) {
-          print("in if");
-          navigateAuthenticationProvider.previousIndex =
-              navigateAuthenticationProvider.selectedIndex;
-          navigateAuthenticationProvider.regId = res!.data!.regId!;
-          navigateAuthenticationProvider.selectedIndex = 6;
-          // Navigator.pushReplacement(
-          //   context,
-          //   MaterialPageRoute(
-          //     builder: (context) => MpinGenerationPage(
-          //       regId: res!.data!.regId!,
-          //     ),
-          //   ),
-          // );
-        } else if (res.data?.regAccountStatus == "BLOCKED") {
-          showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return AlertDialog(
-                title: Text("Account Blocked"),
-                content: Text(
-                    "Your account is blocked. Please log in with another account."),
-                actions: [
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop(); // Close the dialog
-                    },
-                    child: Text("OK"),
-                  ),
-                ],
-              );
-            },
-          );
-        } else {
-          print("in else");
-          print(res.data?.regEmail);
-          pref.setString("reg_user", res.data?.regUsername ?? "");
-          pref.setString("reg_user_email", res.data?.regEmail ?? "");
-          pref.setString(
-              "reg_account_status", res.data?.regAccountStatus ?? "");
-          pref.setInt("reg_id", res.data!.regId!);
-          navigateAuthenticationProvider.previousIndex =
-              navigateAuthenticationProvider.selectedIndex;
-          navigateAuthenticationProvider.selectedIndex = 3;
-        }
+      showCustomAlertDialogFromHelper(context, res!.message.toString(), () {
+        navigateAuthenticationProvider.previousIndex =
+            navigateAuthenticationProvider.selectedIndex;
+        navigateAuthenticationProvider.selectedIndex = 1;
+        // Navigator.pushReplacement(
+        //     context, MaterialPageRoute(builder: (context) => LoginPage()));
       });
     }).catchError((err) {
-      textEditingController1.clear();
-      if (err.runtimeType == HttpApiException &&
-          err.errorCode == 400 &&
-          err.errorTitle == "User's email address is not verified.") {
-        Fluttertoast.showToast(
-          msg: 'Email sent to registered email ID containing verification pin!',
-        );
-        verifyEmailShootOtp();
-      } else {
-        print("hello from the error dialog");
-        restApiErrorDialog(context,
-            error: err, action: _loginUser, apiState: _apiStateProvider!);
-      }
+      restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
     });
   }
 
@@ -206,7 +145,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                         height: 12,
                       ),
                       Text(
-                        signUpTitle,
+                        strings.signUpTitle,
                         style: TextStyle(
                           fontSize: 32,
                           fontWeight: FontWeight.w500,
@@ -217,7 +156,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                         height: 10,
                       ),
                       Text(
-                        signUpBody,
+                        strings.signUpBody,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w400,
@@ -258,9 +197,22 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                       SizedBox(
                         height: 10,
                       ),
-                      Text(
-                        strings.termsAndConditions,
-                        style: strings.aboveFieldText,
+                      Row(
+                        children: [
+                          Text(
+                            strings.termsAndConditions,
+                            style: strings.aboveFieldText,
+                          ),
+                          InkWell(
+                            child: Text(strings.termsOfUse,
+                                style: strings.linkTextWithUnderline),
+                          ),
+                          Text(strings.and, style: strings.aboveFieldText),
+                          InkWell(
+                            child: Text(strings.privacyPolicy,
+                                style: strings.linkTextWithUnderline),
+                          ),
+                        ],
                       )
                     ],
                   ),
@@ -291,12 +243,18 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
               SizedBox(
                 height: 40,
                 child: MyTextField(
+                  controller: firstNameController,
+                  elevation: 0,
                   margin: EdgeInsets.zero,
                   borderColor: Color(0xff2c2c31),
                   focusedBorderColor: Color(0xff5cbbff),
                   borderRadius: 8,
                   labelText: '',
-                  onChanged: (value) {},
+                  onChanged: (value) {
+                    setState(() {
+                      firstNameController.text = value;
+                    });
+                  },
                 ),
               ),
             ],
@@ -315,12 +273,16 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
               SizedBox(
                 height: 40,
                 child: MyTextField(
+                  elevation: 0,
+                  controller: lastNameController,
                   margin: EdgeInsets.zero,
                   borderColor: Color(0xff2c2c31),
                   focusedBorderColor: const Color(0xff5cbbff),
                   borderRadius: 8,
                   labelText: '',
-                  onChanged: (value) {},
+                  onChanged: (value) {
+                    lastNameController.text = value;
+                  },
                 ),
               ),
             ],
@@ -342,12 +304,20 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
+            controller: emailController,
+            elevation: 0,
             margin: EdgeInsets.zero,
             borderColor: Color(0xff2c2c31),
             focusedBorderColor: const Color(0xff5cbbff),
             borderRadius: 8,
             labelText: '',
-            onChanged: (value) {},
+            onChanged: (value) {
+              setState(
+                () {
+                  emailController.text = value;
+                },
+              );
+            },
           ),
         ),
       ],
@@ -359,7 +329,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Password",
+          strings.password,
           style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w300),
         ),
         SizedBox(
@@ -368,6 +338,8 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
+            controller: passwordController,
+            elevation: 0,
             margin: EdgeInsets.zero,
             borderColor: Color(0xff2c2c31),
             focusedBorderColor: Color(0xff5cbbff),
@@ -375,7 +347,7 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
             borderRadius: 8,
             isPasswordField: true,
             labelText: '',
-            onChanged: (String) {},
+            onChanged: (value) {},
           ),
         )
       ],
@@ -394,12 +366,20 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
+            controller: confirmpasswordController,
+            elevation: 0,
             margin: EdgeInsets.zero,
             borderColor: Color(0xff2c2c31),
             focusedBorderColor: const Color(0xff5cbbff),
             borderRadius: 8,
             labelText: '',
-            onChanged: (value) {},
+            onChanged: (value) {
+              setState(
+                () {
+                  confirmpasswordController.text = value;
+                },
+              );
+            },
           ),
         ),
       ],
@@ -418,12 +398,28 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
+            onChangedForNumber: (MobileNumberCodeModel? newValue) {
+              if (newValue != null) {
+                setState(() {
+                  selectedCountryCode = newValue;
+                });
+              }
+            },
+            controller: numberController,
+            isForPhoneNumber: true,
+            elevation: 0,
             margin: EdgeInsets.zero,
             borderColor: Color(0xff2c2c31),
             focusedBorderColor: const Color(0xff5cbbff),
             borderRadius: 8,
             labelText: '',
-            onChanged: (value) {},
+            onChanged: (value) {
+              setState(
+                () {
+                  numberController.text = value;
+                },
+              );
+            },
           ),
         ),
       ],
@@ -441,6 +437,17 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
               Padding(
                 padding: const EdgeInsets.only(left: 16, right: 16.0),
                 child: CustomContainer(
+                  onTap: () {
+                    //  if (_formkey.currentState?.validate() == true ||
+                    //               selectedMobileNumberCode != null) {
+                    //             if (selectedMobileNumberCode == null) {
+                    //               showCustomAlertDialogFromHelper(
+                    //                   context, "Please select country code");
+                    //             } else {
+                    _registerUser();
+                    //   }
+                    // }
+                  },
                   backgroundColor: Color(0xfff0f0f0),
                   borderRadius: 12,
                   height: 52,
@@ -468,12 +475,15 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  Text(
-                    strings.logInText,
-                    style: GoogleFonts.poppins(
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xff1a94f2),
+                  InkWell(
+                    onTap: () {
+                      navigateAuthenticationProvider.previousIndex =
+                          navigateAuthenticationProvider.selectedIndex;
+                      navigateAuthenticationProvider.selectedIndex = 1;
+                    },
+                    child: Text(
+                      strings.logInText,
+                      style: strings.linkText,
                     ),
                   )
                 ],

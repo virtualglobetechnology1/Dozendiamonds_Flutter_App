@@ -7,8 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../ZL_Register/screens/signup_page.dart';
+import '../../ZL_Register/screens/signup_page_new.dart';
 import '../../ZM_mpin/screens/mpin_generation_page.dart';
 import '../../ZM_mpin/screens/mpin_validator_page.dart';
+import '../../ZM_mpin/screens/mpin_validator_page_new.dart';
 import '../../login/screens/forgot_password_screen.dart';
 import '../../login/screens/login_page.dart';
 import '../../login/screens/login_page_new.dart';
@@ -27,12 +29,14 @@ class _NavigateAuthenticationScreenState
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
 
   List get pages => [
-        SignUpPageNew(),
         // SignUpPage(), // 0
-        // LoginPageOld(), // 1
+        SignUpPageNew(), // 0
+        // LoginPage(), // 1
         LoginPageNew(), // 1
-        MpinValidatorPage(), // 2
-        MpinValidatorPage(fetchUserData: true), // 3
+        // MpinValidatorPage(), // 2
+        // MpinValidatorPage(fetchUserData: true), // 3
+        MpinValidatorPageNew(), // 2
+        MpinValidatorPageNew(fetchUserData: true), // 3
         ForgotPasswordScreen(), // 4
         // LoginPage(forgotMpin: true,), // 5
         LoginPageNew(
