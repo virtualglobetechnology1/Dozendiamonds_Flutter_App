@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:dozen_diamond/ZL_Register/screens/signup_page_new.dart';
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -14,43 +15,47 @@ import '../../login/screens/login_page_new.dart';
 import '../stateManagement/navigate_authentication_provider.dart';
 
 class NavigateAuthenticationScreen extends StatefulWidget {
-
   @override
-  State<NavigateAuthenticationScreen> createState() => _NavigateAuthenticationScreenState();
+  State<NavigateAuthenticationScreen> createState() =>
+      _NavigateAuthenticationScreenState();
 }
 
-class _NavigateAuthenticationScreenState extends State<NavigateAuthenticationScreen> {
+class _NavigateAuthenticationScreenState
+    extends State<NavigateAuthenticationScreen> {
   bool displayFilterDialog = true;
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
 
   List get pages => [
-    SignUpPage(), // 0
-    // LoginPage(), // 1
-    LoginPageNew(), // 1
-    MpinValidatorPage(), // 2
-    MpinValidatorPage(fetchUserData: true), // 3
-    ForgotPasswordScreen(), // 4
-    // LoginPage(forgotMpin: true,), // 5
-    LoginPageNew(forgotMpin: true,), // 5
-    MpinGenerationPage(regId: navigateAuthenticationProvider.regId,), // 6
-  ];
-
+        SignUpPageNew(),
+        // SignUpPage(), // 0
+        // LoginPageOld(), // 1
+        LoginPageNew(), // 1
+        MpinValidatorPage(), // 2
+        MpinValidatorPage(fetchUserData: true), // 3
+        ForgotPasswordScreen(), // 4
+        // LoginPage(forgotMpin: true,), // 5
+        LoginPageNew(
+          forgotMpin: true,
+        ), // 5
+        MpinGenerationPage(
+          regId: navigateAuthenticationProvider.regId,
+        ), // 6
+      ];
 
   @override
   void initState() {
     super.initState();
 
     handlePopUp();
-
   }
 
   handlePopUp() async {
-    AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
+    AppConfigProvider appConfigProvider =
+        Provider.of<AppConfigProvider>(context, listen: false);
     await appConfigProvider.getAppConfig();
-    if(kIsWeb == false) {
-      if(Platform.isIOS || Platform.isAndroid) {
-
+    if (kIsWeb == false) {
+      if (Platform.isIOS || Platform.isAndroid) {
         appConfigProvider.handleAppUpdate(context);
       }
     }
@@ -58,7 +63,8 @@ class _NavigateAuthenticationScreenState extends State<NavigateAuthenticationScr
 
   @override
   Widget build(BuildContext context) {
-    navigateAuthenticationProvider = Provider.of<NavigateAuthenticationProvider>(context, listen: true);
+    navigateAuthenticationProvider =
+        Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     return Scaffold(
       body: pages[navigateAuthenticationProvider.selectedIndex],
     );
