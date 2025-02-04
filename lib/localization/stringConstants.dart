@@ -48,4 +48,9 @@ class StringConstants {
     fontWeight: FontWeight.w600,
     color: Color(0xff1a94f2),
   );
+  TextStyle warningText =  GoogleFonts.poppins(
+              fontSize: 13,
+              fontWeight: FontWeight.w400,
+            color: Color(0xffd41f1f)
+          );
 }
