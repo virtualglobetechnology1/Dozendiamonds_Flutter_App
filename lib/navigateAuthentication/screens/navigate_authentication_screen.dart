@@ -29,8 +29,8 @@ class _NavigateAuthenticationScreenState
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
 
   List get pages => [
-        // SignUpPage(), // 0
-        SignUpPageNew(), // 0
+        SignUpPage(), // 0
+        // SignUpPageNew(), // 0
         // LoginPage(), // 1
         LoginPageNew(), // 1
         // MpinValidatorPage(), // 2
