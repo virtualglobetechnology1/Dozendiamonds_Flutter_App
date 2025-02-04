@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'dart:io';
 
 import '../screens/login_page.dart';
+import '../screens/login_page_new.dart';
 
 const appTextStyle =
     TextStyle(color: Colors.white, fontFamily: "Roboto_Condensed");
@@ -66,7 +67,7 @@ class _LoginMainState extends State<LoginMain> {
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
       routes: {
-        "/": (context) => LoginPage(),
+        "/": (context) => LoginPageNew(),
       },
     );
   }

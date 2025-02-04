@@ -17,18 +17,18 @@ import '../../ZG_signupEmail/widgets/verify_email_dialog.dart';
 import '../../login/widgets/signup_button.dart';
 import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 
-class LoginPage extends StatefulWidget {
+class LoginPageOld extends StatefulWidget {
   final bool forgotMpin;
-  const LoginPage({
+  const LoginPageOld({
     Key? key,
     this.forgotMpin = false,
   }) : super(key: key);
 
   @override
-  State<LoginPage> createState() => _LoginPageState();
+  State<LoginPageOld> createState() => _LoginPageState();
 }
 
-class _LoginPageState extends State<LoginPage> {
+class _LoginPageState extends State<LoginPageOld> {
   final textEditingController = TextEditingController();
   final textEditingController1 = TextEditingController();
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
