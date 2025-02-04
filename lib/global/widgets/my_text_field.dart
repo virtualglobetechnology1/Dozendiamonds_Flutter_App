@@ -51,6 +51,7 @@ class MyTextField extends StatefulWidget {
   final int? maxLine;
   final bool? currencyFormat;
   List<TextInputFormatter>? textInputFormatters;
+  final AutovalidateMode autovalidateMode;
 
   MyTextField({
     required this.labelText,
@@ -98,6 +99,7 @@ class MyTextField extends StatefulWidget {
     this.maxLine,
     this.textInputFormatters,
     this.currencyFormat = false,
+    this.autovalidateMode = AutovalidateMode.disabled,
   });
 
   @override
@@ -134,15 +136,16 @@ class _MyTextFieldState extends State<MyTextField> {
       width: this.widget.width,
       padding: 0,
       margin: this.widget.margin,
-      shadowColor: this.widget.borderColor,
+      // shadowColor: this.widget.borderColor,
       elevation: this.widget.elevation,
       borderColor: this.widget.isSimpleBorder! ? null : this.widget.borderColor,
       borderWidth: this.widget.borderWidth,
       borderRadius: this.widget.borderRadius,
-      backgroundColor: Colors.transparent,
+      backgroundColor: this.widget.borderColor,
       child: Stack(
         children: [
           TextFormField(
+            autovalidateMode: widget.autovalidateMode,
             focusNode: this.widget.focusNode,
             scrollPadding: this.widget.scrollPadding == null
                 ? EdgeInsets.zero
@@ -227,7 +230,7 @@ class _MyTextFieldState extends State<MyTextField> {
                 child: this.widget.isPasswordField
                     ? IconButton(
                   splashRadius: 1,
-                  color: Colors.blue,
+                  color: Colors.black,
                   icon: _showPassword
                       ? Icon(Icons.visibility, size: 25.0)
                       : Icon(Icons.visibility_off, size: 25.0),

@@ -41,6 +41,9 @@ class _LoginPageNewState extends State<LoginPageNew> {
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
 
+  String emailFieldError = "";
+  bool showEmailFieldError = false;
+
   @override
   void initState() {
     print("in login screen");
@@ -246,12 +249,28 @@ class _LoginPageNewState extends State<LoginPageNew> {
                         height: 10,
                       ),
 
-                      Text(
-                        "Forgot Password?",
-                        style: GoogleFonts.poppins(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
-                          color: Color(0xff5cbbff),
+                      InkWell(
+                        onTap: () {
+                          print(
+                              navigateAuthenticationProvider
+                                  .selectedIndex);
+                          navigateAuthenticationProvider
+                              .previousIndex =
+                              navigateAuthenticationProvider
+                                  .selectedIndex;
+                          navigateAuthenticationProvider
+                              .selectedIndex = 4;
+                          print(
+                              navigateAuthenticationProvider
+                                  .selectedIndex);
+                        },
+                        child: Text(
+                          "Forgot Password?",
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 13,
+                            color: Color(0xff5cbbff),
+                          ),
                         ),
                       )
                     ],
@@ -285,10 +304,48 @@ class _LoginPageNewState extends State<LoginPageNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
-
+            elevation: 0,
+            autovalidateMode: AutovalidateMode
+                .onUserInteraction,
+            keyboardType: TextInputType.emailAddress,
+            borderColor: Color(0xff2c2c31),
             margin: EdgeInsets.zero,
-            focusedBorderColor: Color(0xff5cbbff),
+            focusedBorderColor: (showEmailFieldError)?Color(0xffd41f1f):Color(0xff5cbbff),
+            validator: (value2) {
+              if (value2!.isEmpty) {
+                // return "* Required";
+                emailFieldError = "* Required";
+                showEmailFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {
 
+                  });
+                });
+                return null;
+              } else if (!RegExp(
+                  r'^[\w\-.+]+@([\w-]+\.)+[\w-]{2,4}$')
+                  .hasMatch(value2)) {
+                emailFieldError = "Enter Correct Email Address";
+                showEmailFieldError = true;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {
+
+                  });
+                });
+                // return "Enter Correct Email Address";
+                return null;
+              } else {
+                emailFieldError = "";
+                showEmailFieldError = false;
+                WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                  setState(() {
+
+                  });
+                });
+                return null;
+              }
+            },
+            controller: textEditingController,
             borderRadius: 8,
             labelText: '',
             onChanged: (String ) {
@@ -296,7 +353,20 @@ class _LoginPageNewState extends State<LoginPageNew> {
             },
 
           ),
-        )
+        ),
+
+        (showEmailFieldError)?SizedBox(
+          height: 3,
+        ):Container(),
+
+        (showEmailFieldError)?Text(
+          emailFieldError,
+          style: GoogleFonts.poppins(
+              fontSize: 13,
+              fontWeight: FontWeight.w400,
+            color: Color(0xffd41f1f)
+          ),
+        ):Container(),
       ],
     );
   }
@@ -320,11 +390,13 @@ class _LoginPageNewState extends State<LoginPageNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
+            borderColor: Color(0xff2c2c31),
+            elevation: 0,
             margin: EdgeInsets.zero,
             focusedBorderColor: Color(0xff5cbbff),
             maxLine: 1,
             borderRadius: 8,
-
+            controller: textEditingController1,
             isPasswordField: true,
             labelText: '',
             onChanged: (String ) {
@@ -348,6 +420,13 @@ class _LoginPageNewState extends State<LoginPageNew> {
               Padding(
                 padding: const EdgeInsets.only(left: 16, right: 16.0),
                 child: CustomContainer(
+                  onTap: () {
+                    if (_formkey.currentState
+                        ?.validate() ==
+                        true && showEmailFieldError == false) {
+                      _loginUser();
+                    }
+                  },
                   backgroundColor: Color(0xfff0f0f0),
                   borderRadius: 12,
                   height: 52,
@@ -379,12 +458,19 @@ class _LoginPageNewState extends State<LoginPageNew> {
                     ),
                   ),
 
-                  Text(
-                    "Create your account",
-                    style: GoogleFonts.poppins(
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xff1a94f2),
+                  InkWell(
+                    onTap: () {
+                      navigateAuthenticationProvider.previousIndex =
+                          navigateAuthenticationProvider.selectedIndex;
+                      navigateAuthenticationProvider.selectedIndex = 0;
+                    },
+                    child: Text(
+                      "Create your account",
+                      style: GoogleFonts.poppins(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xff1a94f2),
+                      ),
                     ),
                   )
                 ],
