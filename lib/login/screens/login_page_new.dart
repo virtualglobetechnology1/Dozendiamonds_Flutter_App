@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../../global/functions/screenWidthRecoginzer.dart';
+import '../../global/widgets/custom_container.dart';
 import '../../global/widgets/error_dialog.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
@@ -105,6 +106,67 @@ class _LoginPageNewState extends State<LoginPageNew> {
                       },
 
                     )
+                  ],
+                ),
+              ),
+
+              bottomNavigationBar: Container(
+                width: screenWidth,
+                child: Row(
+                  children: [
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 16, right: 16.0),
+                          child: CustomContainer(
+                            backgroundColor: Color(0xfff0f0f0),
+                            borderRadius: 12,
+                            height: 52,
+                            width: screenWidth - 34,
+                            child: Center(
+                              child: Text(
+                                "Login",
+                                style: TextStyle(
+                                  color: Colors.black,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        SizedBox(
+                          height: 18,
+                        ),
+
+                        Row(
+                          children: [
+                            Text(
+                              "New here? ",
+                              style: GoogleFonts.poppins(
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+
+                            Text(
+                                "Create your account",
+                              style: GoogleFonts.poppins(
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xff1a94f2),
+                              ),
+                            )
+                          ],
+                        ),
+
+                        SizedBox(
+                          height: 18,
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
