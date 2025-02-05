@@ -247,8 +247,13 @@ class _AddFundsState extends State<AddFunds> {
                                   // });
                                 }
                               },
-                              fillColor: MaterialStateColor.resolveWith(
-                                  (states) => Colors.blue),
+                              fillColor:
+                                  MaterialStateColor.resolveWith((states) {
+                                return states.contains(MaterialState.selected)
+                                    ? Colors.blue // Selected color
+                                    : Colors
+                                        .transparent; // Transparent when unselected
+                              }),
                             ),
                           ),
                           SizedBox(width: 5),
@@ -259,9 +264,12 @@ class _AddFundsState extends State<AddFunds> {
                                 width: 27,
                                 height: 27,
                                 child: InfoIconDisplay().infoIconDisplay(
-                                    context, details[0],
+                                  context,
+                                  details[0],
                                   details[4],
-                                  color: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                                  color: (themeProvider.defaultTheme)
+                                      ? Colors.black
+                                      : Colors.white,
                                 ),
                               )
                             ],
@@ -358,25 +366,35 @@ class _AddFundsState extends State<AddFunds> {
                                       // });
                                     }
                                   },
-                                  fillColor: MaterialStateColor.resolveWith(
-                                      (states) => Colors.blue),
+                                  fillColor:
+                                      MaterialStateColor.resolveWith((states) {
+                                    return states
+                                            .contains(MaterialState.selected)
+                                        ? Colors.blue // Selected color
+                                        : Colors
+                                            .transparent; // Transparent when unselected
+                                  }),
                                 ),
                               ),
                               SizedBox(width: 5),
                               Row(
                                 children: [
                                   Text(details[0],
-                                      style: totalCashAvailableParametersFontSize.copyWith(
-                                        color: (themeProvider.defaultTheme)?Colors.black:Colors.yellow,
-                                      )
-                                  ),
+                                      style:
+                                          totalCashAvailableParametersFontSize
+                                              .copyWith(
+                                        color: (themeProvider.defaultTheme)
+                                            ? Colors.black
+                                            : Colors.yellow,
+                                      )),
                                   SizedBox(
                                     width: 27,
                                     height: 27,
                                     child: InfoIconDisplay().infoIconDisplay(
                                         context, details[0], details[4],
-                                      color: (themeProvider.defaultTheme)?Colors.black:Colors.white
-                                    ),
+                                        color: (themeProvider.defaultTheme)
+                                            ? Colors.black
+                                            : Colors.white),
                                   )
                                 ],
                               ),
@@ -389,10 +407,11 @@ class _AddFundsState extends State<AddFunds> {
                           // ),
                           Text(
                             (details[1].length < 20)
-                                ?details[1]:details[1].toString().replaceAll("/", "\n/ "),
+                                ? details[1]
+                                : details[1].toString().replaceAll("/", "\n/ "),
                             textAlign: TextAlign.end,
                             style: TextStyle(
-                                fontSize: 16,
+                              fontSize: 16,
                             ),
                           ),
                           // Expanded(
@@ -437,15 +456,15 @@ class _AddFundsState extends State<AddFunds> {
           //     ),
           // ),
 
-        //
+          //
           child: ElevatedButton(
-
-            child:  Text(
+            child: Text(
               "Skip adding funds",
               style: TextStyle(
                   fontSize: 15,
-                color: (themeProvider.defaultTheme)?Colors.white:Colors.white
-              ),
+                  color: (themeProvider.defaultTheme)
+                      ? Colors.white
+                      : Colors.white),
             ),
             onPressed: () {
               navigationProvider.selectedIndex = 1;
@@ -590,7 +609,9 @@ class _AddFundsState extends State<AddFunds> {
               padding: const EdgeInsets.only(top: 60.0),
               child: Center(
                 child: Container(
-                  color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Color(0xFF15181F),
+                  color: (themeProvider.defaultTheme)
+                      ? Color(0XFFF5F5F5)
+                      : Color(0xFF15181F),
                   width: screenWidth,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -603,7 +624,9 @@ class _AddFundsState extends State<AddFunds> {
                               ? Color(0XFF2c3e50)
                               : Color(0xFF15181F),
                           child: Padding(
-                            padding: (value.defaultTheme)?EdgeInsets.only(left: 12, right: 12.0):EdgeInsets.zero,
+                            padding: (value.defaultTheme)
+                                ? EdgeInsets.only(left: 12, right: 12.0)
+                                : EdgeInsets.zero,
                             child: Column(
                               children: [
                                 Row(
@@ -617,8 +640,7 @@ class _AddFundsState extends State<AddFunds> {
                                           "Total cash left",
                                           style: TextStyle(
                                               color: Colors.white,
-                                              fontSize: 18
-                                          ),
+                                              fontSize: 18),
                                         ),
                                         IconButton(
                                           onPressed: () {
@@ -634,8 +656,8 @@ class _AddFundsState extends State<AddFunds> {
                                             decoration: BoxDecoration(
                                               shape: BoxShape.circle,
                                               border: Border.all(
-                                                color:
-                                                    Colors.white, // Border color
+                                                color: Colors
+                                                    .white, // Border color
                                                 width: 0.75, // Border width
                                               ),
                                             ),
@@ -644,7 +666,8 @@ class _AddFundsState extends State<AddFunds> {
                                               child: Icon(
                                                 Icons.question_mark,
                                                 size: 15,
-                                                color: Colors.black, // Icon color
+                                                color:
+                                                    Colors.black, // Icon color
                                               ),
                                             ),
                                           ),
@@ -675,18 +698,23 @@ class _AddFundsState extends State<AddFunds> {
                       }),
                       Padding(
                         padding: (themeProvider.defaultTheme)
-                            ?EdgeInsets.only(top: 8, left:5.0, right: 5):EdgeInsets.zero,
+                            ? EdgeInsets.only(top: 8, left: 5.0, right: 5)
+                            : EdgeInsets.zero,
                         child: Container(
                           padding:
                               EdgeInsets.symmetric(horizontal: 5, vertical: 12),
                           decoration: BoxDecoration(
-                              color: (themeProvider.defaultTheme)?Colors.transparent:Color(0xFF15181F), //Color.fromARGB(255, 23, 21, 13),
+                              color: (themeProvider.defaultTheme)
+                                  ? Colors.transparent
+                                  : Color(
+                                      0xFF15181F), //Color.fromARGB(255, 23, 21, 13),
                               border: Border.all(
                                   width: 1.5,
-                                  color:
-                                  (themeProvider.defaultTheme)?Colors.black:const Color.fromARGB(255, 224, 206, 206)),
+                                  color: (themeProvider.defaultTheme)
+                                      ? Colors.black
+                                      : const Color.fromARGB(
+                                          255, 224, 206, 206)),
                               borderRadius: BorderRadius.circular(10.0)),
-
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -697,12 +725,14 @@ class _AddFundsState extends State<AddFunds> {
                                 child: Container(
                                   decoration: BoxDecoration(
                                     color: (themeProvider.defaultTheme)
-                                        ?Colors.transparent:Colors.transparent.withOpacity(0.2),
+                                        ? Colors.transparent
+                                        : Colors.transparent.withOpacity(0.2),
                                     borderRadius: BorderRadius.circular(3),
                                     border: Border.all(
                                         width: 1.5,
-                                        color:
-                                        (themeProvider.defaultTheme)?Colors.black:Colors.transparent),
+                                        color: (themeProvider.defaultTheme)
+                                            ? Colors.black
+                                            : Colors.transparent),
                                   ),
                                   child: Consumer<ThemeProvider>(
                                       builder: (context, value, child) {
@@ -724,9 +754,9 @@ class _AddFundsState extends State<AddFunds> {
                                         validator: enterAmountValid,
                                         decoration: textFormFieldDecoration(
                                             "Enter amount", value.defaultTheme),
-                                        style: (value.defaultTheme)?TextStyle(
-                                          color: Colors.black
-                                        ):kBodyText,
+                                        style: (value.defaultTheme)
+                                            ? TextStyle(color: Colors.black)
+                                            : kBodyText,
                                       ),
                                     );
                                   }),
@@ -761,13 +791,15 @@ class _AddFundsState extends State<AddFunds> {
                                           }
                                         },
                                   style: ButtonStyle(
-                                    backgroundColor:
-                                        MaterialStateProperty.resolveWith<Color>(
+                                    backgroundColor: MaterialStateProperty
+                                        .resolveWith<Color>(
                                       (Set<MaterialState> states) {
                                         if (states
                                             .contains(MaterialState.disabled)) {
-                                          return (themeProvider.defaultTheme)?Colors
-                                              .black:Colors.grey; // Color for disabled state
+                                          return (themeProvider.defaultTheme)
+                                              ? Colors.black
+                                              : Colors
+                                                  .grey; // Color for disabled state
                                         }
                                         return Colors.green; // Default color
                                       },

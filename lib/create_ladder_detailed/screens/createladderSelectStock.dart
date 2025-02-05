@@ -697,11 +697,10 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   Widget checkboxToToggleReordering() {
     return Checkbox(
         value: isListReorderable,
-        fillColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
-            return Color(0xFF0099CC); // Color when selected
-          }
-          return Color(0xFF0099CC);
+        fillColor: MaterialStateColor.resolveWith((states) {
+          return states.contains(MaterialState.selected)
+              ? Colors.blue // Selected color
+              : Colors.transparent; // Transparent when unselected
         }),
         onChanged: (isReorderable) {
           isListReorderable = isReorderable ?? true;

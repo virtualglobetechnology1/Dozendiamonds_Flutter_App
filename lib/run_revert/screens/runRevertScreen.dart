@@ -48,7 +48,9 @@ class _RunRevertScreenState extends State<RunRevertScreen> {
                                     ? null
                                     : runRevertProvider.selectedRunId,
                                 hint: Text(
-                                  (dropdownItems.isNotEmpty)?'Select the run id':'No previous run found',
+                                  (dropdownItems.isNotEmpty)
+                                      ? 'Select the run id'
+                                      : 'No previous run found',
                                   style: TextStyle(color: Colors.white),
                                 ),
                                 onChanged: (int? newValue) {
@@ -62,7 +64,8 @@ class _RunRevertScreenState extends State<RunRevertScreen> {
                                     value: value,
                                     child: Text(
                                       value.toString(),
-                                      style: const TextStyle(color: Colors.white),
+                                      style:
+                                          const TextStyle(color: Colors.white),
                                     ),
                                   );
                                 }).toList(),
@@ -82,17 +85,14 @@ class _RunRevertScreenState extends State<RunRevertScreen> {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                   content:
-                                      Text(
-                                          'Please select a run ID first.'),
+                                      Text('Please select a run ID first.'),
                                 ),
                               );
                             }
                           },
                           child: const Text(
-                              'Select',
-                            style: TextStyle(
-                              color: Colors.white
-                            ),
+                            'Select',
+                            style: TextStyle(color: Colors.white),
                           ),
                         ),
                       ],

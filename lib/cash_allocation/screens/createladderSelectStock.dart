@@ -1,6 +1,4 @@
-
 import 'package:flutter/foundation.dart';
-
 
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -84,8 +82,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   Future<void> callInitialApi() async {
     try {
-      bool stockListEmpty =
-          await stateProvider!.getUserStockAndLadder(_stockPriceListener!);
+      bool stockListEmpty = await stateProvider!.getUserStockAndLadder();
 
       if (stockListEmpty) {
         Navigator.pop(context);
@@ -472,22 +469,24 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
             child: ElevatedButton(
               onPressed: () async {
                 if (!_isBtnClicked) {
+                  String ladderCreationType =
+                      await SharedPreferenceManager.getLadderCreationType() ??
+                          "";
 
-                  String ladderCreationType = await SharedPreferenceManager.getLadderCreationType() ?? "";
-
-                  if(ladderCreationType == 'beginner') {
-
+                  if (ladderCreationType == 'beginner') {
                     createLadderEasyProvider.ladderDetailsList.clear();
-                    for(int i=0; i<value.ladderCreationScreen1.length; i++) {
-
-                      createLadderEasyProvider.ladderDetailsList.add(
-                          LadderDetails(
-                            ladTickerId: value.ladderCreationScreen1[i].clpTickerId,
-                            ladTicker: value.ladderCreationScreen1[i].clpTicker,
-                            ladInitialBuyPrice: value.ladderCreationScreen1[i].clpInitialPurchasePrice!.text,
-                            ladCashAllocated: value.cashAllocatedControllerList[i].text,
-                          )
-                      );
+                    for (int i = 0;
+                        i < value.ladderCreationScreen1.length;
+                        i++) {
+                      createLadderEasyProvider.ladderDetailsList
+                          .add(LadderDetails(
+                        ladTickerId: value.ladderCreationScreen1[i].clpTickerId,
+                        ladTicker: value.ladderCreationScreen1[i].clpTicker,
+                        ladInitialBuyPrice: value.ladderCreationScreen1[i]
+                            .clpInitialPurchasePrice!.text,
+                        ladCashAllocated:
+                            value.cashAllocatedControllerList[i].text,
+                      ));
                       // data.add(
                       //     {
                       //       'ticker': value.ladderCreationScreen1[i].clpTicker,
@@ -501,16 +500,14 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                     _navigationProvider.previousSelectedIndex =
                         _navigationProvider.selectedIndex;
                     _navigationProvider.selectedIndex = 8;
-
-                  } else if(ladderCreationType == 'custom') {
-
+                  } else if (ladderCreationType == 'custom') {
                     showDialog(
                       context: context,
                       builder: (context) {
-                        return showLadderCreationOptionDialog("Select Ladder creation option", context, value);
+                        return showLadderCreationOptionDialog(
+                            "Select Ladder creation option", context, value);
                       },
                     );
-
                   } else {
                     _navigationProvider.previousSelectedIndex =
                         _navigationProvider.selectedIndex;
@@ -530,7 +527,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
     );
   }
 
-  Widget showLadderCreationOptionDialog(String msg, BuildContext context, value) {
+  Widget showLadderCreationOptionDialog(
+      String msg, BuildContext context, value) {
     return AlertDialog(
       backgroundColor: Colors.transparent,
       content: Column(
@@ -574,7 +572,6 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                         _navigationProvider.previousSelectedIndex =
                             _navigationProvider.selectedIndex;
                         _navigationProvider.selectedIndex = 5;
-
                       },
                       child: const Text(
                         "Advance",
@@ -587,18 +584,21 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                       onPressed: () {
                         Navigator.of(context).pop();
                         createLadderEasyProvider.ladderDetailsList.clear();
-                        for(int i=0; i<value.ladderCreationScreen1.length; i++) {
-
+                        for (int i = 0;
+                            i < value.ladderCreationScreen1.length;
+                            i++) {
                           createLadderEasyProvider.resetValue();
 
-                          createLadderEasyProvider.ladderDetailsList.add(
-                              LadderDetails(
-                                ladTickerId: value.ladderCreationScreen1[i].clpTickerId,
-                                ladTicker: value.ladderCreationScreen1[i].clpTicker,
-                                ladInitialBuyPrice: value.ladderCreationScreen1[i].clpInitialPurchasePrice!.text,
-                                ladCashAllocated: value.cashAllocatedControllerList[i].text,
-                              )
-                          );
+                          createLadderEasyProvider.ladderDetailsList
+                              .add(LadderDetails(
+                            ladTickerId:
+                                value.ladderCreationScreen1[i].clpTickerId,
+                            ladTicker: value.ladderCreationScreen1[i].clpTicker,
+                            ladInitialBuyPrice: value.ladderCreationScreen1[i]
+                                .clpInitialPurchasePrice!.text,
+                            ladCashAllocated:
+                                value.cashAllocatedControllerList[i].text,
+                          ));
                         }
 
                         _navigationProvider.previousSelectedIndex =
@@ -693,9 +693,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
           child: Container(
               alignment: Alignment.centerRight,
               margin: EdgeInsets.only(right: 15),
-              child: Text(
-                  amountToInrFormat(context, stateProvider!.accountUnallocatedCash) ??
-                      "N/A")),
+              child: Text(amountToInrFormat(
+                      context, stateProvider!.accountUnallocatedCash) ??
+                  "N/A")),
         ),
       ],
     );
@@ -723,7 +723,8 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
   @override
   Widget build(BuildContext context) {
     stateProvider = Provider.of<CreateLadderProvider>(context, listen: true);
-    createLadderEasyProvider = Provider.of<CreateLadderEasyProvider>(context, listen: true);
+    createLadderEasyProvider =
+        Provider.of<CreateLadderEasyProvider>(context, listen: true);
     return WillPopScope(
       onWillPop: () async {
         _navigationProvider.selectedIndex =
