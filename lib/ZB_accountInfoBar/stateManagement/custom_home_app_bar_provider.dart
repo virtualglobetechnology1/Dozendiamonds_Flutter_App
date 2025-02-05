@@ -75,7 +75,7 @@ class CustomHomeAppBarProvider extends ChangeNotifier {
     _accountInfoBarHeight = 370;
 
     _accountInfoBarHeight +=
-        _accountInfoBarFieldVisibility.numberOfFieldsVisible() * 22;
+        _accountInfoBarFieldVisibility.numberOfFieldsVisible() * 25;
   }
 
   void updateAccountInfoBarFieldVisibility(
