@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dozen_diamond/ZL_Register/screens/signup_page_new.dart';
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
+import 'package:dozen_diamond/login/screens/forgot_password_screen_new.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -29,15 +30,16 @@ class _NavigateAuthenticationScreenState
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
 
   List get pages => [
-        SignUpPage(), // 0
-        // SignUpPageNew(), // 0
+        // SignUpPage(), // 0
+        SignUpPageNew(), // 0
         // LoginPage(), // 1
         LoginPageNew(), // 1
         // MpinValidatorPage(), // 2
         // MpinValidatorPage(fetchUserData: true), // 3
         MpinValidatorPageNew(), // 2
         MpinValidatorPageNew(fetchUserData: true), // 3
-        ForgotPasswordScreen(), // 4
+        ForgotPasswordScreenNew(),
+        // ForgotPasswordScreen(), // 4
         // LoginPage(forgotMpin: true,), // 5
         LoginPageNew(
           forgotMpin: true,

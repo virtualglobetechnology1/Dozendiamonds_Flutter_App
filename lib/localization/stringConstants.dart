@@ -32,6 +32,9 @@ class StringConstants {
   String continueButton = "Continue";
   String alreadyHaveAccount = "Already a user? Click here to ";
   String logInText = "Log In";
+  String forgotPassword = "Forgot Password";
+  String forgortPasswordSubTitle =
+      "Enter the email associated with your account.";
 
   TextStyle aboveFieldText = GoogleFonts.poppins(
     fontSize: 13,
@@ -51,4 +54,14 @@ class StringConstants {
   );
   TextStyle warningText = GoogleFonts.poppins(
       fontSize: 13, fontWeight: FontWeight.w400, color: Color(0xffd41f1f));
+  TextStyle subtitleStyleForSignup = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w400,
+    fontFamily: "Britanica",
+  );
+  TextStyle subtitleStyle = GoogleFonts.poppins(
+    fontSize: 14,
+    color: Colors.white,
+    fontWeight: FontWeight.w400,
+  );
 }
