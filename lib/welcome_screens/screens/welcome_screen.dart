@@ -114,10 +114,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               height: 20,
             ),
 
-            SvgPicture.asset(
-              "lib/welcome_screens/assets/icons/kosh_icon.svg",
-              color: Colors.white,
-            ),
+            // SvgPicture.asset(
+            //   "lib/welcome_screens/assets/icons/kosh_icon.svg",
+            //   color: Colors.white,
+            // ),
 
             SizedBox(
               height: 10,

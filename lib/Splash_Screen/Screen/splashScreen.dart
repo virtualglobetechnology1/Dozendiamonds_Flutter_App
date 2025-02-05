@@ -74,35 +74,32 @@ class _SplashScreenState extends State<SplashScreen> {
   checkNavigation() async {
     bool value = await appConfigProvider.checkServerStatus();
 
-    if(value == false) {
-
+    if (value == false) {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
           builder: (context) => ServerUnderMaintenanceScreen(),
         ),
       );
-
     } else {
-
-      bool checkIsFirstTime = await SharedPreferenceManager.getIsFirstTimeInApp() ?? true;
+      bool checkIsFirstTime =
+          await SharedPreferenceManager.getIsFirstTimeInApp() ?? true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _customHomeAppBarProvider!.callInitialApi();
         _customHomeAppBarProvider!.getUserAccountDetails;
         FocusScope.of(context).requestFocus(pinFocusNode);
       });
       await appConfigProvider.getAppConfig();
-      if(appConfigProvider.appConfigData.welcomeScreenData != null) {
-        print("assigning welcomescreendata");
-        welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
-        setState(() {
+      // if(appConfigProvider.appConfigData.welcomeScreenData != null) {
+      //   print("assigning welcomescreendata");
+      //   welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
+      //   setState(() {
 
-        });
-      }
+      //   });
+      // }
 
       Future.delayed(Duration(seconds: 3), () {
-
-        if(checkIsFirstTime) {
+        if (checkIsFirstTime) {
           SharedPreferenceManager.saveIsFirstTimeInApp(false);
           Navigator.pushReplacement(
             context,
@@ -110,16 +107,13 @@ class _SplashScreenState extends State<SplashScreen> {
               builder: (context) => WelcomeScreen(),
             ),
           );
-
         } else {
-
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(
               builder: (context) => NavigateAuthenticationScreen(),
             ),
           );
-
         }
         // Navigator.pushReplacement(
         //   context,
@@ -128,18 +122,14 @@ class _SplashScreenState extends State<SplashScreen> {
         //   ),
         // );
       });
-
     }
-
   }
 
   Future<void> callInitialApi() async {
-
     try {
       SharedPreferences value = await SharedPreferences.getInstance();
 
       if (value.getInt("reg_id") != null) {
-
         await _customHomeAppBarProvider!.fetchUserAccountDetails();
         await _customHomeAppBarProvider!.getAppPackageInfo();
 
@@ -179,7 +169,8 @@ class _SplashScreenState extends State<SplashScreen> {
               // 'lib/global/assets/logos/dozendiamond_logo.jpeg',
               'lib/global/assets/logos/kosh_logo_without_bg.png',
               color: Colors.white,
-              height: 400, width: 400),
+              height: 400,
+              width: 400),
         ]))));
   }
 }
