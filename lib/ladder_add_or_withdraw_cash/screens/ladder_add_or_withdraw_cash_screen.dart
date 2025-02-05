@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-import '../../create_ladder_easy/widgets/my_text_field.dart';
+import '../../global/widgets/my_text_field.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/services/num_formatting.dart';
 import '../stateManagement/ladder_add_or_withdraw_cash_provider.dart';
@@ -41,8 +41,11 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
               children: [
                 Center(
                   child: Container(
-                    color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
-                    height: MediaQuery.of(context).size.height + AppBar().preferredSize.height * 1.5,
+                    color: (themeProvider.defaultTheme)
+                        ? Color(0XFFF5F5F5)
+                        : Colors.transparent,
+                    height: MediaQuery.of(context).size.height +
+                        AppBar().preferredSize.height * 1.5,
                     width: screenWidth,
                   ),
                 ),
@@ -192,7 +195,8 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                         .validateAddCashToLadderPrice(context);
                   }
                 },
-                borderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                borderColor:
+                    (themeProvider.defaultTheme) ? Colors.black : Colors.white,
                 labelText: "Enter Cash",
                 hintText: "Enter Cash",
                 maxLength: 9,
@@ -203,12 +207,17 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
                     fontSize: 16,
                     color: Colors.grey,
                     fontWeight: FontWeight.w500),
-                focusedBorderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                focusedBorderColor:
+                    (themeProvider.defaultTheme) ? Colors.black : Colors.white,
                 isPasswordField: false,
 
                 isEnabled: true,
                 // showLeadingWidget: true,
-                textStyle: TextStyle(fontSize: 16, color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
+                textStyle: TextStyle(
+                    fontSize: 16,
+                    color: (themeProvider.defaultTheme)
+                        ? Colors.black
+                        : Colors.white),
                 keyboardType: TextInputType.number,
 
                 validator: (value) {
@@ -268,7 +277,8 @@ class LadderAddOrWithdrawCashScreen extends StatelessWidget {
       children: [
         Text(title),
         DropdownButton<String>(
-          dropdownColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+          dropdownColor:
+              (themeProvider.defaultTheme) ? Colors.white : Colors.black,
           hint: Text("Select Duration"),
           value: ladderAddOrWithdrawCashProvider.selectedDuration,
           icon: Icon(Icons.arrow_drop_down),
