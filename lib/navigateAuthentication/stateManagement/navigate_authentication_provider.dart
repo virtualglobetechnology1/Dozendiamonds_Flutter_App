@@ -30,4 +30,13 @@ class NavigateAuthenticationProvider extends ChangeNotifier {
     _regId = value;
     notifyListeners();
   }
+
+  String _selectedEmail = "";
+
+  String get selectedEmail => _selectedEmail;
+
+  set selectedEmail(String value) {
+    _selectedEmail = value;
+    notifyListeners();
+  }
 }

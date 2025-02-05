@@ -14,15 +14,15 @@ import '../../global/functions/helper.dart';
 import '../../login/widgets/background_image.dart';
 import '../services/mpin_rest_api_service.dart';
 
-class MpinGenerationPage extends StatefulWidget {
-  const MpinGenerationPage({super.key, required this.regId});
+class MpinGenerationPageOld extends StatefulWidget {
+  const MpinGenerationPageOld({super.key, required this.regId});
   final int regId;
 
   @override
-  State<MpinGenerationPage> createState() => _MpinGenerationPageState();
+  State<MpinGenerationPageOld> createState() => _MpinGenerationPageState();
 }
 
-class _MpinGenerationPageState extends State<MpinGenerationPage> {
+class _MpinGenerationPageState extends State<MpinGenerationPageOld> {
   final textEditingController = TextEditingController();
   bool _isObscure = true;
 

@@ -67,15 +67,20 @@ class _LoginPageNewState extends State<LoginPageNew> {
     ));
     if (mounted) {
       if (result?.status == true) {
-        return showDialog(
-          barrierDismissible: false,
-          context: context,
-          builder: (context) {
-            return VerifyEmailDialog(
-              resendOtp: verifyEmailShootOtp,
-            );
-          },
-        );
+        navigateAuthenticationProvider.selectedEmail = textEditingController.text;
+
+        navigateAuthenticationProvider.previousIndex =
+            navigateAuthenticationProvider.selectedIndex;
+        navigateAuthenticationProvider.selectedIndex = 7;
+        // return showDialog(
+        //   barrierDismissible: false,
+        //   context: context,
+        //   builder: (context) {
+        //     return VerifyEmailDialog(
+        //       resendOtp: verifyEmailShootOtp,
+        //     );
+        //   },
+        // );
       }
     }
   }
@@ -174,10 +179,28 @@ class _LoginPageNewState extends State<LoginPageNew> {
               appBar: widget.forgotMpin == true
                   ? AppBar(
                   backgroundColor: Colors.transparent,
+                  title: InkWell(
+                    onTap: () {
+                      navigateAuthenticationProvider.selectedIndex =
+                          navigateAuthenticationProvider.previousIndex;
+                      navigateAuthenticationProvider.previousIndex =
+                          navigateAuthenticationProvider.selectedIndex;
+                    },
+                    child: Text(
+                      "Go Back",
+                      style: GoogleFonts.poppins(
+                        color: Colors.white,
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w500
+                      ),
+                    ),
+                  ),
+                  leadingWidth: 15,
                   leading: IconButton(
                     icon: const Icon(
-                      Icons.arrow_back_ios,
+                      Icons.arrow_back,
                       color: Colors.white,
+                      size: 15,
                     ),
                     onPressed: () {
                       navigateAuthenticationProvider.selectedIndex =
@@ -226,9 +249,9 @@ class _LoginPageNewState extends State<LoginPageNew> {
                         const FittedBox(
                           child: Text(
                             "Please enter your Credential\nfor resetting your Mpin.",
-                            textAlign: TextAlign.center,
+                            textAlign: TextAlign.start,
                             style: TextStyle(
-                                color: Colors.lightBlueAccent,
+                                color: Colors.white, //Colors.lightBlueAccent,
                                 height: 1.3),
                           ),
                         ),
@@ -307,6 +330,9 @@ class _LoginPageNewState extends State<LoginPageNew> {
             elevation: 0,
             autovalidateMode: AutovalidateMode
                 .onUserInteraction,
+            textStyle: TextStyle(
+              color: Colors.white,
+            ),
             keyboardType: TextInputType.emailAddress,
             borderColor: Color(0xff2c2c31),
             margin: EdgeInsets.zero,
@@ -391,6 +417,9 @@ class _LoginPageNewState extends State<LoginPageNew> {
           height: 40,
           child: MyTextField(
             borderColor: Color(0xff2c2c31),
+            textStyle: TextStyle(
+              color: Colors.white,
+            ),
             elevation: 0,
             margin: EdgeInsets.zero,
             focusedBorderColor: Color(0xff5cbbff),
@@ -427,7 +456,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
                       _loginUser();
                     }
                   },
-                  backgroundColor: Color(0xfff0f0f0),
+                  backgroundColor: (textEditingController.text == "" || textEditingController1.text == "")?Color(0xffa8a8a8):Color(0xfff0f0f0),
                   borderRadius: 12,
                   height: 52,
                   width: screenWidth - 34,
@@ -477,7 +506,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
               ),
 
               SizedBox(
-                height: 18,
+                height: 18+18,
               ),
             ],
           ),

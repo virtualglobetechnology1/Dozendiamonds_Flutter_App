@@ -91,7 +91,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       color: Colors.transparent,
       child: Padding(
         padding: const EdgeInsets.only(top: 15.0),
-        child: Image.asset(
+        child: Image.network(
           welcomeScreensData.imageUrl ?? "",
           // "https://dozendiamonds.com/app/wellcome_image_1.png",
           // "lib/welcome_screens/assets/images/wellcome_image_1.png",
@@ -210,7 +210,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 ),
 
                 CustomContainer(
-                  backgroundColor: Color(0xff3065EB),
+                  // backgroundColor: Color(0xff3065EB),
+                  backgroundColor: Color(0xffF0F0F0),
                   // backgroundColor: Color(0xff1E1E1E),
                   width: 109,
                   onTap: () {
@@ -239,9 +240,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           (welcomeScreensProvider.selectedPageIndex < welcomeScreensProvider.welcomeScreenData.length-1)
                               ?"Next":"Get Started",
                           style: TextStyle(
-                            color: Colors.white,
+                            color: Color(0XFF1A1A25),
                             fontSize: 14.5,
-                            fontWeight: FontWeight.w500
+                            fontWeight: FontWeight.w600
                           ),
                         ),
                       ),
