@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:dozen_diamond/welcome_screens/models/welcome_screen_data.dart';
 import 'package:dozen_diamond/welcome_screens/stateManagement/welcome_screens_provider.dart';
@@ -91,7 +93,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       color: Colors.transparent,
       child: Padding(
         padding: const EdgeInsets.only(top: 15.0),
-        child: Image.network(
+        child: (Platform.isAndroid || Platform.isIOS)?Image.network(
+          welcomeScreensData.imageUrl ?? "",
+          // "https://dozendiamonds.com/app/wellcome_image_1.png",
+          // "lib/welcome_screens/assets/images/wellcome_image_1.png",
+          fit: BoxFit.cover,
+          width: screenWidthRecognizer(context),
+        ):Image.asset(
           welcomeScreensData.imageUrl ?? "",
           // "https://dozendiamonds.com/app/wellcome_image_1.png",
           // "lib/welcome_screens/assets/images/wellcome_image_1.png",
