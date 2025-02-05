@@ -57,6 +57,8 @@ class MyTextField extends StatefulWidget {
   List<TextInputFormatter>? textInputFormatters;
   final AutovalidateMode autovalidateMode;
 
+  final MobileNumberCodeModel selectedCountryCode;
+
   MyTextField({
     required this.labelText,
     required this.onChanged,
@@ -86,6 +88,10 @@ class MyTextField extends StatefulWidget {
     this.autoFocus = true,
     this.isSimpleBorder = false,
     this.labelStyle,
+    this.selectedCountryCode = const MobileNumberCodeModel(
+        countryCode: "+91",
+        countryName: "India",
+        countryFlagAssetPath: "lib/ZL_register/assets/images/flags1/ind.png"),
     this.contentPadding = const EdgeInsets.symmetric(
       vertical: -7.5,
       horizontal: 10.0,
@@ -113,8 +119,6 @@ class MyTextField extends StatefulWidget {
 }
 
 class _MyTextFieldState extends State<MyTextField> {
-  MobileNumberCodeModel selectedCountryCode = mobileNumberCodes[0];
-
   // List of country codes with flags
 
   late NumberFormat _currencyFormat;
@@ -207,7 +211,7 @@ class _MyTextFieldState extends State<MyTextField> {
                           horizontal: 10.0, vertical: 10.0),
                       child: DropdownButtonHideUnderline(
                         child: DropdownButton<MobileNumberCodeModel>(
-                          value: selectedCountryCode,
+                          value: this.widget.selectedCountryCode,
                           items: mobileNumberCodes
                               .map((MobileNumberCodeModel model) {
                             return DropdownMenuItem<MobileNumberCodeModel>(
@@ -273,7 +277,7 @@ class _MyTextFieldState extends State<MyTextField> {
                           child: this.widget.isPasswordField
                               ? IconButton(
                                   splashRadius: 1,
-                                  color: Colors.black,
+                                  color: Colors.white,
                                   icon: _showPassword
                                       ? Icon(Icons.visibility, size: 25.0)
                                       : Icon(Icons.visibility_off, size: 25.0),
