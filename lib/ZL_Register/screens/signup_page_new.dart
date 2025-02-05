@@ -662,10 +662,13 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
+            selectedCountryCode: selectedCountryCode,
             onChangedForNumber: (MobileNumberCodeModel? newValue) {
               if (newValue != null) {
                 setState(() {
+                  print("here is the value ${newValue.countryCode}");
                   selectedCountryCode = newValue;
+                  print("here is the value ${selectedCountryCode.countryCode}");
                 });
               }
             },
