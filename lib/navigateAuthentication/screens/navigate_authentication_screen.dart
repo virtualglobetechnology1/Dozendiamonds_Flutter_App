@@ -7,9 +7,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../ZG_signupEmail/widgets/verify_email_screen_new.dart';
 import '../../ZL_Register/screens/signup_page.dart';
 import '../../ZL_Register/screens/signup_page_new.dart';
 import '../../ZM_mpin/screens/mpin_generation_page.dart';
+import '../../ZM_mpin/screens/mpin_generation_page_new.dart';
 import '../../ZM_mpin/screens/mpin_validator_page.dart';
 import '../../ZM_mpin/screens/mpin_validator_page_new.dart';
 import '../../login/screens/forgot_password_screen.dart';
@@ -44,9 +46,14 @@ class _NavigateAuthenticationScreenState
         LoginPageNew(
           forgotMpin: true,
         ), // 5
-        MpinGenerationPage(
+        // MpinGenerationPage(
+        //   regId: navigateAuthenticationProvider.regId,
+        // ), // 6
+        MpinGenerationPageNew(
           regId: navigateAuthenticationProvider.regId,
         ), // 6
+
+        VerifyEmailScreenNew(), // 7
       ];
 
   @override
