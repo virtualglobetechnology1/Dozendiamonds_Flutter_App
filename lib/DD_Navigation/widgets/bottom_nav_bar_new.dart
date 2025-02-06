@@ -126,11 +126,11 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
 
                 CustomContainer(
                   onTap: () {
-                    navigationProvider.selectedIndex = 19;
+                    navigationProvider.selectedIndex = 18;
                   },
                   height: 75,
                   width: 71,
-                  backgroundColor: (navigationProvider.selectedIndex == 19)
+                  backgroundColor: (navigationProvider.selectedIndex == 18)
                       ?Color(0xff2c2c31):Colors.transparent,
                   padding: 0,
                   borderRadius: 100,
