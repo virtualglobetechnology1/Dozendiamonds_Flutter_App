@@ -37,6 +37,7 @@ import '../../modify_ladder_target_price/screen/adjust_target_price_screen.dart'
 import '../../move_funds_to_ladder/screens/move_funds_to_ladder_screen.dart';
 import '../../replicate_or_reduce/screens/replicate_or_reduce_screen.dart';
 import '../../watchlist/screens/watchlist_screen.dart';
+import 'bottom_nav_bar_new.dart';
 
 class CommonScreen extends StatefulWidget {
   final int? bottomNavigatonIndex;
@@ -160,7 +161,8 @@ class _CommonScreenState extends State<CommonScreen> {
               Expanded(
                 child: pages[navigationProvider.selectedIndex], // Main content
               ),
-              const BottomNavigationbar(), // Bottom navigation bar
+              // const BottomNavigationbar(), // Bottom navigation bar
+              const BottomNavBarNew(), // Bottom navigation bar
             ],
           ),
           Padding(

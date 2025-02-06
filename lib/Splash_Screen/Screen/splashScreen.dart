@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dozen_diamond/AA_positions/stateManagement/position_provider.dart';
 import 'package:dozen_diamond/AB_Ladder/stateManagement/ladder_provider.dart';
 import 'package:dozen_diamond/AC_trades/stateManagement/trades_provider.dart';
@@ -90,11 +92,20 @@ class _SplashScreenState extends State<SplashScreen> {
         FocusScope.of(context).requestFocus(pinFocusNode);
       });
       await appConfigProvider.getAppConfig();
+      if(Platform.isAndroid || Platform.isIOS) {
+        if(appConfigProvider.appConfigData.welcomeScreenData != null) {
+          print("assigning welcomescreendata");
+          welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
+          setState(() {
+
+          });
+        }
+      }
       // if(appConfigProvider.appConfigData.welcomeScreenData != null) {
       //   print("assigning welcomescreendata");
       //   welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
       //   setState(() {
-
+      //
       //   });
       // }
 
