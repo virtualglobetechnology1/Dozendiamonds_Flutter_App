@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class LadderCreationScreen3 {
   // Initialized within the class, no need to pass via constructor.
+  int? clpTickerId;
   TextEditingController clpInitialBuyQuantity;
   TextEditingController? numberOfStepsAbove;
   double? calculatedNumberOfStepsAbove;
@@ -17,6 +18,7 @@ class LadderCreationScreen3 {
     TextEditingController? clpInitialBuyQuantity, // Optional initialization
     int? calculatedNumberOfStepsAbove,
     double? calculateStepSize,
+    required this.clpTickerId,
     required this.numberOfStepsAbove,
     required this.clpStepSize,
     required this.numberOfStepsBelow,

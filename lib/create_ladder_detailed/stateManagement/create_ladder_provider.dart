@@ -66,10 +66,19 @@ class CreateLadderProvider extends ChangeNotifier {
   OptimalLadderCalculation? optimalLadderCalculation;
   double? _sumOfAssignedCashForLadder;
 
-  List<TextEditingController> _cashAllocatedControllerList = [];
+  Map<int, TextEditingController> _cashAllocatedControllerList = {};
 
-  List<TextEditingController> get cashAllocatedControllerList =>
+  Map<int, TextEditingController> get cashAllocatedControllerList =>
       _cashAllocatedControllerList;
+
+  set cashAllocatedControllerList(Map<int, TextEditingController> value) {
+    _cashAllocatedControllerList = value;
+  }
+
+  List<TextEditingController> _cashAllocatedControllerListOld = [];
+
+  List<TextEditingController> get cashAllocatedControllerListOld =>
+      _cashAllocatedControllerListOld;
 
   List<LadderCreationScreen1> get ladderCreationScreen1 =>
       _ladderCreationScreen1;
@@ -114,7 +123,7 @@ class CreateLadderProvider extends ChangeNotifier {
 
   set isRecommendedParametersEnabledScreen1(bool value) {
     _isRecommendedParametersEnabledScreen1 = value;
-    getUserStockAndLadder();
+    // getUserStockAndLadder();
     notifyListeners();
   }
 
@@ -652,8 +661,10 @@ class CreateLadderProvider extends ChangeNotifier {
     _ladderCreationScreen3.insert(newIndex, item3);
 
     TextEditingController itemCashAllocated =
-        _cashAllocatedControllerList.removeAt(oldIndex);
-    _cashAllocatedControllerList.insert(newIndex, itemCashAllocated);
+        _cashAllocatedControllerListOld.removeAt(oldIndex);
+    _cashAllocatedControllerListOld.insert(newIndex, itemCashAllocated);
+
+    // cashAllocatedControllerList[item1.clpTickerId!] = _ladderCreationScreen2[oldIndex].clpCashAllocated!;
 
     notifyListeners();
   }
@@ -1223,9 +1234,19 @@ class CreateLadderProvider extends ChangeNotifier {
   void addListOfStocksAndLadders(
       List<LadderCreationScreenBundle> ladderCreationBundles) {
     print("inside addListOfStocksAndLadders");
+    print(cashAllocatedControllerList!.toString());
     if(_ladderCreationScreen1.isNotEmpty) {
 
+      // Extract IDs from model2List
+      Set<int> model2Ids = _ladderCreationScreen1.map((e) => e.clpTickerId!).toSet();
+
+      // Filter model1List to remove items whose subList IDs are not in model2Ids
+      ladderCreationBundles.removeWhere((model1) =>
+          model1.screen1List.every((sub) => !model2Ids.contains(sub.clpTickerId)));
+
       updateListOrder1(_ladderCreationScreen1, ladderCreationBundles.expand((bundle) => bundle.screen1List).toList());
+
+      cashAllocatedControllerList.removeWhere((key, value) => !model2Ids.contains(key));
 
     } else {
       _ladderCreationScreen1 =
@@ -1234,21 +1255,53 @@ class CreateLadderProvider extends ChangeNotifier {
 
     if(_ladderCreationScreen2.isNotEmpty) {
 
+      print("below is reordering screen 2 data assign");
+      print(index);
+      print(_ladderCreationScreen2[index].clpCashAllocated!.text);
+
+      // Extract IDs from model2List
+      Set<int> model2Ids = _ladderCreationScreen1.map((e) => e.clpTickerId!).toSet();
+
+      // Filter model1List to remove items whose subList IDs are not in model2Ids
+      ladderCreationBundles.removeWhere((model1) =>
+          model1.screen2List.every((sub) => !model2Ids.contains(sub.clpTickerId)));
+
       updateListOrder2(_ladderCreationScreen2, ladderCreationBundles.expand((bundle) => bundle.screen2List).toList());
+
+      cashAllocatedControllerList.removeWhere((key, value) => !model2Ids.contains(key));
 
     } else {
       _ladderCreationScreen2 =
           ladderCreationBundles.expand((bundle) => bundle.screen2List).toList();
+
     }
 
     if(_ladderCreationScreen3.isNotEmpty) {
 
+      // Extract IDs from model2List
+      Set<int> model2Ids = _ladderCreationScreen1.map((e) => e.clpTickerId!).toSet();
+
+      // Filter model1List to remove items whose subList IDs are not in model2Ids
+      ladderCreationBundles.removeWhere((model1) =>
+          model1.screen3List.every((sub) => !model2Ids.contains(sub.clpTickerId)));
+
       updateListOrder3(_ladderCreationScreen3, ladderCreationBundles.expand((bundle) => bundle.screen3List).toList());
 
+      cashAllocatedControllerList.removeWhere((key, value) => !model2Ids.contains(key));
     } else {
       _ladderCreationScreen3 =
           ladderCreationBundles.expand((bundle) => bundle.screen3List).toList();
     }
+
+    double sum = 0;
+    sum = cashAllocatedControllerList.values
+        .map((e) => double.tryParse(e.text.replaceAll(",", "")) ?? 0.0) // Convert to int, default to 0 if parsing fails
+        .reduce((a, b) => a + b); // Sum all values
+
+    print("below is sum sum");
+    print(sum);
+
+    updateSumOfAssignedCashForLadder = sum;
 
 
 
@@ -1268,21 +1321,42 @@ class CreateLadderProvider extends ChangeNotifier {
     // Assign the updated list back to local list
     localList.clear();
     localList.addAll(updatedList);
+    // for(int i=0;i<updatedList.length; i++){
+    //   localList.add(LadderCreationScreen1(
+    //       clpTicker: updatedList[i].clpTicker,
+    //       clpTickerId: updatedList[i].clpTickerId,
+    //     ladderDetails: updatedList[i].ladderDetails,
+    //     clpStockId: updatedList[i].clpStockId,
+    //     clpInitialPurchasePrice: updatedList[i].clpInitialPurchasePrice,
+    //     targetPriceMultiplier: updatedList[i].targetPriceMultiplier,
+    //     clpTargetPrice: updatedList[i].clpTargetPrice,
+    //     clpMinimumPrice: updatedList[i].clpMinimumPrice,
+    //
+    //   ));
+    // }
 
     _ladderCreationScreen1 = localList;
   }
 
   void updateListOrder2(List<LadderCreationScreen2> localList, List<LadderCreationScreen2> backendList) {
     // Create a map from backend list for quick lookup
-    Map<String, LadderCreationScreen2> backendMap = {for (var item in backendList) item.initialPurchasePrice!.text: item};
+    Map<int, LadderCreationScreen2> backendMap = {for (var item in backendList) item.clpTickerId!: item};
 
     // Reorder backend items based on localList order
     List<LadderCreationScreen2> updatedList = localList
-        .map((localItem) => backendMap[localItem.initialPurchasePrice!.text] ?? localItem)
+        .map((localItem) => backendMap[localItem.clpTickerId] ?? localItem)
         .toList();
 
     // Assign the updated list back to local list
     localList.clear();
+    // for(int i=0;i<updatedList.length; i++){
+    //   localList.add(LadderCreationScreen2(
+    //     clpTickerId: updatedList[i].clpTickerId,
+    //     initialPurchasePrice: updatedList[i].initialPurchasePrice,
+    //
+    //
+    //   ));
+    // }
     localList.addAll(updatedList);
 
     _ladderCreationScreen2 = localList;
@@ -1290,11 +1364,11 @@ class CreateLadderProvider extends ChangeNotifier {
 
   void updateListOrder3(List<LadderCreationScreen3> localList, List<LadderCreationScreen3> backendList) {
     // Create a map from backend list for quick lookup
-    Map<String, LadderCreationScreen3> backendMap = {for (var item in backendList) item.clpInitialBuyQuantity.text: item};
+    Map<int, LadderCreationScreen3> backendMap = {for (var item in backendList) item.clpTickerId!: item};
 
     // Reorder backend items based on localList order
     List<LadderCreationScreen3> updatedList = localList
-        .map((localItem) => backendMap[localItem.clpInitialBuyQuantity.text] ?? localItem)
+        .map((localItem) => backendMap[localItem.clpTickerId] ?? localItem)
         .toList();
 
     // Assign the updated list back to local list
@@ -1305,13 +1379,16 @@ class CreateLadderProvider extends ChangeNotifier {
   }
 
   void removeSingleStockAndLadders(int index) {
+
+    cashAllocatedControllerList.remove(_ladderCreationScreen1[index].clpTickerId!);
     _ladderCreationScreen1.removeAt(index);
     _ladderCreationScreen2.removeAt(index);
     _ladderCreationScreen3.removeAt(index);
-    _cashAllocatedControllerList.removeAt(index);
+    _cashAllocatedControllerListOld.removeAt(index);
     double sum = 0;
     for (int i = 0; i < cashAllocatedControllerList.length; i++) {
-      String textValue = cashAllocatedControllerList[i].text ?? "0.0";
+      // String textValue = cashAllocatedControllerListOld[i].text ?? "0.0";
+      String textValue = cashAllocatedControllerList[_ladderCreationScreen1[i].clpTickerId!]!.text ?? "0.0";
 
       double parsedValue =
           double.tryParse(textValue.replaceAll(",", "")) ?? 0.0;
@@ -1385,7 +1462,8 @@ class CreateLadderProvider extends ChangeNotifier {
       print("kTemp for Index $i: $kTemp");
 
       _ladderCreationScreen2[i].clpCashAllocated!.text =
-          (_cashAllocatedControllerList[i].text);
+          // (_cashAllocatedControllerListOld[i].text);
+          (_cashAllocatedControllerList[_ladderCreationScreen1[i].clpTickerId]!.text);
 
       // Debugging prints for clpCashAllocated
       print(
@@ -1464,10 +1542,12 @@ class CreateLadderProvider extends ChangeNotifier {
 
   Future<bool> getUserStockAndLadder(
       {bool cashAllocatedChanged = false}) async {
+
+
     try {
 
       LadderCreationTickerResponse? value = await RestApiService()
-          .fetchLadderCreationTickers(cashAllocatedControllerList,
+          .fetchLadderCreationTickers(cashAllocatedControllerListOld,
           cashAllocatedChanged: cashAllocatedChanged);
 
 
@@ -1483,8 +1563,12 @@ class CreateLadderProvider extends ChangeNotifier {
 
       if (value.data!.ladderCreationTickerList != null &&
           value.data!.ladderCreationTickerList!.isNotEmpty) {
-        cashAllocatedControllerList.clear();
+        if(cashAllocatedControllerList.isEmpty) {
+          cashAllocatedControllerList.clear();
+        }
+
         List<LadderCreationScreenBundle> ladderCreationBundleTemp = [];
+        int dataIndex = 0;
         for (var tickerAndLadderData in value.data!.ladderCreationTickerList!) {
           print("calculated which values inputs $tickerAndLadderData");
           int numberOfStepsAbove = 40;
@@ -1497,8 +1581,8 @@ class CreateLadderProvider extends ChangeNotifier {
           //     "here is the index of the stock ${stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]?.ddSrpId} ${_isRecommendedParametersEnabledScreen1} and ${stockRecommendedParametersData[ladderCreationParametersScreen1.clpTicker ?? ""]?.ddSrpId != null} ${index} and ${stockRecommendedParametersData.length}");
           if (_isRecommendedParametersEnabledScreen1 &&
               _ladderCreationScreen1.isNotEmpty && _ladderCreationScreen1.length > index
-              // stockRecommendedParametersData.length > index &&
-              // stockRecommendedParametersData[value.data!.ladderCreationTickerList![index].ssTicker ?? ""]?.ddSrpId != null
+          // stockRecommendedParametersData.length > index &&
+          // stockRecommendedParametersData[value.data!.ladderCreationTickerList![index].ssTicker ?? ""]?.ddSrpId != null
           ) {
             print("isdie this one");
             _recommendedParametersNotAvailable = false;
@@ -1544,22 +1628,54 @@ class CreateLadderProvider extends ChangeNotifier {
           double k = targetPrice / initialBuyPrice;
           print("cashAllocated is here ${tickerAndLadderData.ssCashAllocated}");
           double cashAllocated = double.tryParse(
-                  (tickerAndLadderData.ssCashAllocated ?? "0.0")
-                      .replaceAll(",", "")) ??
+              (tickerAndLadderData.ssCashAllocated ?? "0.0")
+                  .replaceAll(",", "")) ??
               0.0;
 
           print("cashAllocated is here in a varaible $cashAllocated");
-          cashAllocatedControllerList.add(TextEditingController(
-            text: amountToInrFormatCLP(cashAllocated,
-                decimalDigit: 2, showSymbol: false),
-          ));
+          print(cashAllocatedControllerList.length != value.data!.ladderCreationTickerList!.length);
+          // if(cashAllocatedControllerList.length != value.data!.ladderCreationTickerList!.length) {
+
+          if(_ladderCreationScreen1.isEmpty) {
+            print("inside if");
+            cashAllocatedControllerListOld.add(TextEditingController(
+              text: amountToInrFormatCLP(cashAllocated,
+                  decimalDigit: 2, showSymbol: false),
+            ));
+
+            cashAllocatedControllerList[tickerAndLadderData.ssTickerId!] = TextEditingController(
+              text: amountToInrFormatCLP(cashAllocated,
+                  decimalDigit: 2, showSymbol: false),
+            );
+            print(cashAllocatedControllerList[tickerAndLadderData.ssTickerId!]!.text);
+          } else {
+            // if(_ladderCreationScreen1.isNotEmpty){
+            //   value.data!.ladderCreationTickerList![dataIndex].ssCashAllocated = _ladderCreationScreen1[dataIndex].;
+            //   tickerAndLadderData.ssCashAllocated = cashAllocatedControllerList[dataIndex].text;
+            // }
+            print("inside else");
+            // value.data!.ladderCreationTickerList![dataIndex].ssCashAllocated = cashAllocatedControllerList[dataIndex].text;
+            // tickerAndLadderData.ssCashAllocated = cashAllocatedControllerList[dataIndex].text;
+            value.data!.ladderCreationTickerList![dataIndex].ssCashAllocated = cashAllocatedControllerList[tickerAndLadderData.ssTickerId!]!.text;
+            tickerAndLadderData.ssCashAllocated = cashAllocatedControllerList[tickerAndLadderData.ssTickerId!]!.text;
+          }
+
+          cashAllocated = double.tryParse(
+              (tickerAndLadderData.ssCashAllocated ?? "0.0")
+                  .replaceAll(",", "")) ??
+              0.0;
+
+          print("after assign cash allocated");
+          print(cashAllocated);
+          dataIndex++;
+
           double initialBuyCash =
               (((2 * k) - 2) / ((2 * k) - 1)) * cashAllocated;
           int initialBuyQty = (initialBuyCash / initialBuyPrice).floor();
           double actualInitialBuyCash = initialBuyQty * initialBuyPrice;
           // Calculations for LadderCreationScreen3
           double stepSize =
-              ((targetPrice - initialBuyPrice) / numberOfStepsAbove);
+          ((targetPrice - initialBuyPrice) / numberOfStepsAbove);
           print("here is the stepsize $stepSize");
           stepSize = (stepSize * 100).floorToDouble() / 100;
           int numberOfStepsBelow = (initialBuyPrice / stepSize).floor();
@@ -1630,6 +1746,7 @@ class CreateLadderProvider extends ChangeNotifier {
             initialPurchasePrice: TextEditingController(
                 text: amountStringSplittedFormatted(
                     tickerAndLadderData.ssCurrentPrice)),
+            clpTickerId: tickerAndLadderData.ssTickerId,
             targetPrice: TextEditingController(
                 text: amountStringSplittedFormatted(
                     targetPrice.toStringAsFixed(2))),
@@ -1643,21 +1760,22 @@ class CreateLadderProvider extends ChangeNotifier {
                 text: amountStringSplittedFormatted(
                     initialBuyCash.toStringAsFixed(2))),
             clpInitialBuyQuantity:
-                TextEditingController(text: intToUnits(initialBuyQty)),
+            TextEditingController(text: intToUnits(initialBuyQty)),
             actualInitialBuyCash: TextEditingController(
                 text: amountStringSplittedFormatted(
                     actualInitialBuyCash.toStringAsFixed(2))),
           );
           // Create LadderCreationScreen3 instance
           LadderCreationScreen3 screen3 = LadderCreationScreen3(
+            clpTickerId: tickerAndLadderData.ssTickerId,
             numberOfStepsAbove:
-                TextEditingController(text: intToUnits(numberOfStepsAbove)),
+            TextEditingController(text: intToUnits(numberOfStepsAbove)),
             clpStepSize: TextEditingController(
                 text:
-                    amountStringSplittedFormatted(stepSize.toStringAsFixed(2))),
+                amountStringSplittedFormatted(stepSize.toStringAsFixed(2))),
             numberOfStepsBelow: numberOfStepsBelow,
             clpDefaultBuySellQuantity:
-                TextEditingController(text: buySellQty.toString()),
+            TextEditingController(text: buySellQty.toString()),
             cashNeeded: cashNeeded,
             cashLeft: cashLeft,
             actualCashAllocated: actualCashAllocated,
@@ -1673,12 +1791,21 @@ class CreateLadderProvider extends ChangeNotifier {
         }
         double sum = 0;
         for (int i = 0; i < cashAllocatedControllerList.length; i++) {
-          String textValue = cashAllocatedControllerList[i].text ?? "0.0";
+          // String textValue = cashAllocatedControllerListOld[i].text ?? "0.0";
+          // String textValue = cashAllocatedControllerList[_ladderCreationScreen1[i].clpTickerId]!.text ?? "0.0";
+          //
+          // double parsedValue =
+          //     double.tryParse(textValue.replaceAll(",", "")) ?? 0.0;
+          //
+          // sum += parsedValue;
+          print(cashAllocatedControllerList.toString());
+          sum = cashAllocatedControllerList.values
+              .map((e) => double.tryParse(e.text.replaceAll(",", "")) ?? 0.0) // Convert to int, default to 0 if parsing fails
+              .reduce((a, b) => a + b); // Sum all values
 
-          double parsedValue =
-              double.tryParse(textValue.replaceAll(",", "")) ?? 0.0;
+          print("below is sum sum");
+          print(sum);
 
-          sum += parsedValue;
           updateSumOfAssignedCashForLadder = sum;
         }
         // Now add the complete list of bundles
@@ -1689,6 +1816,8 @@ class CreateLadderProvider extends ChangeNotifier {
       } else {
         return true;
       }
+
+
     } catch (e) {
       print("error caught in the getUserStockAndLadder api");
       print(e);

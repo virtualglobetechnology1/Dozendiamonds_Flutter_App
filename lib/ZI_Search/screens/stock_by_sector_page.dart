@@ -1,6 +1,7 @@
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
+import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 
@@ -33,6 +34,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
   late ThemeProvider themeProvider;
   CurrencyConstants? _currencyConstantsProvider;
   late NavigationProvider _navigationProvider;
+  late CreateLadderProvider createDetailedLadderProvider;
   @override
   void initState() {
     super.initState();
@@ -53,6 +55,7 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
     searchProvider = Provider.of<SearchProvider>(context, listen: true);
     watchlistProvider = Provider.of<WatchlistProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    createDetailedLadderProvider = Provider.of<CreateLadderProvider>(context, listen: true);
     double screenWidth = screenWidthRecognizer(context);
     return WillPopScope(
       onWillPop: () async {
@@ -565,6 +568,10 @@ class _SelectedStockPageState extends State<StockBySectorPage> {
                 searchProvider.sectorSearchBarFocus.unfocus();
                 searchProvider.sectorTextEditingController.clear();
                 if (!searchProvider.isBtnClicked) {
+                  createDetailedLadderProvider.cashAllocatedControllerList.clear();
+                  createDetailedLadderProvider.ladderCreationScreen1.clear();
+                  createDetailedLadderProvider.ladderCreationScreen2.clear();
+                  createDetailedLadderProvider.ladderCreationScreen3.clear();
                   watchlistProvider
                       .addToWatchlist(searchProvider.selectedStockList.data!);
                   searchProvider.isBtnClicked = true;

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 class LadderCreationScreen2 {
+  int? clpTickerId;
   TextEditingController? initialPurchasePrice;
   TextEditingController? targetPrice;
   TextEditingController? targetPriceMultiplier;
@@ -10,6 +11,7 @@ class LadderCreationScreen2 {
   TextEditingController? actualInitialBuyCash;
 
   LadderCreationScreen2({
+    required this.clpTickerId,
     this.initialPurchasePrice,
     this.targetPrice,
     this.targetPriceMultiplier,
