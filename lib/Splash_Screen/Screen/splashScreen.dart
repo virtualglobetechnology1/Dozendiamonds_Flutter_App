@@ -16,6 +16,7 @@ import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:dozen_diamond/navigateAuthentication/screens/navigate_authentication_screen.dart';
 import 'package:dozen_diamond/navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
 import 'package:dozen_diamond/welcome_screens/stateManagement/welcome_screens_provider.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -92,7 +93,7 @@ class _SplashScreenState extends State<SplashScreen> {
         FocusScope.of(context).requestFocus(pinFocusNode);
       });
       await appConfigProvider.getAppConfig();
-      if(Platform.isAndroid || Platform.isIOS) {
+      if(kIsWeb == false) {
         if(appConfigProvider.appConfigData.welcomeScreenData != null) {
           print("assigning welcomescreendata");
           welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
