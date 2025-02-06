@@ -87,6 +87,9 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   Future<void> callInitialApi() async {
     try {
+      stateProvider!.ladderCreationScreen1.clear();
+      stateProvider!.ladderCreationScreen2.clear();
+      stateProvider!.ladderCreationScreen3.clear();
       bool stockListEmpty = await stateProvider!.getUserStockAndLadder();
       if (stockListEmpty) {
         Navigator.pop(context);
