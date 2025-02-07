@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
-import '../../create_ladder_easy/widgets/my_text_field.dart';
+import '../../global/widgets/my_text_field.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/services/num_formatting.dart';
 import '../stateManagment/modifyLadderTargetPriceProvider.dart';
@@ -41,7 +41,9 @@ class AdjustOrderSizeScreen extends StatelessWidget {
               children: [
                 Center(
                   child: Container(
-                    color: (themeProvider.defaultTheme)?Color(0XFFF5F5F5):Colors.transparent,
+                    color: (themeProvider.defaultTheme)
+                        ? Color(0XFFF5F5F5)
+                        : Colors.transparent,
                     height: MediaQuery.of(context).size.height,
                     width: screenWidth,
                   ),
@@ -185,7 +187,8 @@ class AdjustOrderSizeScreen extends StatelessWidget {
                             0;
                   }
                 },
-                borderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                borderColor:
+                    (themeProvider.defaultTheme) ? Colors.black : Colors.white,
                 labelText: "Enter Order Size",
                 hintText: "Enter Order Size",
                 maxLength: 9,
@@ -196,12 +199,17 @@ class AdjustOrderSizeScreen extends StatelessWidget {
                     fontSize: 16,
                     color: Colors.grey,
                     fontWeight: FontWeight.w500),
-                focusedBorderColor: (themeProvider.defaultTheme)?Colors.black:Colors.white,
+                focusedBorderColor:
+                    (themeProvider.defaultTheme) ? Colors.black : Colors.white,
                 isPasswordField: false,
 
                 isEnabled: true,
                 // showLeadingWidget: true,
-                textStyle: TextStyle(fontSize: 16, color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
+                textStyle: TextStyle(
+                    fontSize: 16,
+                    color: (themeProvider.defaultTheme)
+                        ? Colors.black
+                        : Colors.white),
                 keyboardType: TextInputType.number,
 
                 validator: (value) {
@@ -242,7 +250,10 @@ class AdjustOrderSizeScreen extends StatelessWidget {
                 value: modifyLadderTargetPriceProvider
                     .orderSizeCheckBox, //ladderAddOrWithdrawCashProvider.updateCheckbox,
                 activeColor: Colors.blue,
-                side: BorderSide(color: (themeProvider.defaultTheme)?Colors.black:Colors.white),
+                side: BorderSide(
+                    color: (themeProvider.defaultTheme)
+                        ? Colors.black
+                        : Colors.white),
                 onChanged: (bool? newValue) {
                   modifyLadderTargetPriceProvider.modifyOrderSize();
                   // setState(() {

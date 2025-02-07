@@ -170,14 +170,8 @@ class _SignUpPageNewState extends State<SignUpPageNew> {
                           SizedBox(
                             height: 10,
                           ),
-                          Text(
-                            strings.signUpBody,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w400,
-                              fontFamily: "Britanica",
-                            ),
-                          ),
+                          Text(strings.signUpBody,
+                              style: strings.subtitleStyleForSignup),
                           SizedBox(
                             height: 15,
                           ),

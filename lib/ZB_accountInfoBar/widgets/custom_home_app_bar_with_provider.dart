@@ -61,13 +61,13 @@ class _CustomHomeAppBarWithProviderState
           Text(
             title,
             style: TextStyle(
-              color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+              color: (themeProvider.defaultTheme) ? Colors.white : Colors.white,
             ),
           ),
           Text(
             extraCash,
             style: TextStyle(
-              color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+              color: (themeProvider.defaultTheme) ? Colors.white : Colors.white,
             ),
           )
         ],
@@ -84,13 +84,13 @@ class _CustomHomeAppBarWithProviderState
           Text(
             title,
             style: TextStyle(
-              color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+              color: (themeProvider.defaultTheme) ? Colors.white : Colors.white,
             ),
           ),
           Text(
             amountToInrFormat(context, value) ?? "N/A",
             style: TextStyle(
-              color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+              color: (themeProvider.defaultTheme) ? Colors.white : Colors.white,
             ),
           )
         ],
@@ -107,13 +107,13 @@ class _CustomHomeAppBarWithProviderState
           Text(
             title,
             style: TextStyle(
-              color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+              color: (themeProvider.defaultTheme) ? Colors.white : Colors.white,
             ),
           ),
           Text(
             value != null ? intToUnits(value) : "N/A",
             style: TextStyle(
-              color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+              color: (themeProvider.defaultTheme) ? Colors.white : Colors.white,
             ),
           ),
         ],
@@ -139,7 +139,9 @@ class _CustomHomeAppBarWithProviderState
                       },
                 icon: Icon(
                   Icons.arrow_back_ios,
-                  color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+                  color: (themeProvider.defaultTheme)
+                      ? Colors.white
+                      : Colors.white,
                 ),
               )
             : IconButton(
@@ -148,7 +150,9 @@ class _CustomHomeAppBarWithProviderState
                 },
                 icon: Icon(
                   Icons.menu,
-                  color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+                  color: (themeProvider.defaultTheme)
+                      ? Colors.white
+                      : Colors.white,
                 ),
               ),
         GestureDetector(
@@ -166,19 +170,22 @@ class _CustomHomeAppBarWithProviderState
                     //     ? "NAV ${amountToInrFormat(context,(portfolioCashDetails.cashLeft! + double.parse(accountDetails!.data!.usrAccuntPositionValue!)))}"
                     // "NAV N/A",
                     "NAV ${amountToInrFormat(context, netAssetValue)}",
-                    style:
-                        TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.normal,
-                          color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
-                        ),
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.normal,
+                      color: (themeProvider.defaultTheme)
+                          ? Colors.white
+                          : Colors.white,
+                    ),
                   ),
                   Text(
                     currencyConstants.currency == '₹'
                         ? "Primary (INR)"
                         : "Primary (USD)",
                     style: TextStyle(
-                      color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+                      color: (themeProvider.defaultTheme)
+                          ? Colors.white
+                          : Colors.white,
                     ),
                   ),
                 ],
@@ -194,13 +201,17 @@ class _CustomHomeAppBarWithProviderState
             children: [
               customHomeAppBarProvider.isExpanded!
                   ? Icon(
-                  Icons.keyboard_double_arrow_up,
-                color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
-              )
+                      Icons.keyboard_double_arrow_up,
+                      color: (themeProvider.defaultTheme)
+                          ? Colors.white
+                          : Colors.white,
+                    )
                   : Icon(
-                  Icons.keyboard_double_arrow_down_outlined,
-                color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
-              ),
+                      Icons.keyboard_double_arrow_down_outlined,
+                      color: (themeProvider.defaultTheme)
+                          ? Colors.white
+                          : Colors.white,
+                    ),
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
@@ -209,30 +220,34 @@ class _CustomHomeAppBarWithProviderState
                     height: 5,
                   ),
                   Expanded(
-                    child: (appConfigProvider.appConfigData.logo?.ddUrl != null)?Image.network(
-                      "${appConfigProvider.appConfigData.logo?.ddUrl ?? ""}",
-                      // "https://gratisography.com/wp-content/uploads/2024/10/gratisography-cool-cat-800x525.jpg",
-                      headers: {
-                        "Accept": "image/*",
-                        'Access-Control-Allow-Origin': '*'
-                      },
-                      errorBuilder: (context, error, stackTrace) {
-                        return Image.asset(
-                          "lib/global/assets/logos/dozendiamond_logo.jpeg",
-                          fit: BoxFit.contain,
-                          height: MediaQuery.of(context).size.height * 0.04,
-                          width: MediaQuery.of(context).size.width * 0.125,
-                        );
-                      },
-                      fit: BoxFit.contain,
-                      height: MediaQuery.of(context).size.height * 0.04,
-                      width: MediaQuery.of(context).size.width * 0.125,
-                    ):Image.asset(
-                      "lib/global/assets/logos/dozendiamond_logo.jpeg",
-                      fit: BoxFit.contain,
-                      height: MediaQuery.of(context).size.height * 0.04,
-                      width: MediaQuery.of(context).size.width * 0.125,
-                    ),
+                    child: (appConfigProvider.appConfigData.logo?.ddUrl != null)
+                        ? Image.network(
+                            "${appConfigProvider.appConfigData.logo?.ddUrl ?? ""}",
+                            // "https://gratisography.com/wp-content/uploads/2024/10/gratisography-cool-cat-800x525.jpg",
+                            headers: {
+                              "Accept": "image/*",
+                              'Access-Control-Allow-Origin': '*'
+                            },
+                            errorBuilder: (context, error, stackTrace) {
+                              return Image.asset(
+                                "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                                fit: BoxFit.contain,
+                                height:
+                                    MediaQuery.of(context).size.height * 0.04,
+                                width:
+                                    MediaQuery.of(context).size.width * 0.125,
+                              );
+                            },
+                            fit: BoxFit.contain,
+                            height: MediaQuery.of(context).size.height * 0.04,
+                            width: MediaQuery.of(context).size.width * 0.125,
+                          )
+                        : Image.asset(
+                            "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                            fit: BoxFit.contain,
+                            height: MediaQuery.of(context).size.height * 0.04,
+                            width: MediaQuery.of(context).size.width * 0.125,
+                          ),
                   ),
                   SizedBox(
                     height: 2,
@@ -240,7 +255,9 @@ class _CustomHomeAppBarWithProviderState
                   Text(
                     "v${appConfigProvider.appConfigData.versionFrontend ?? customHomeAppBarProvider.frontendVersion}.${appConfigProvider.appConfigData.versionBackend ?? customHomeAppBarProvider.backendVersion}.${appConfigProvider.appConfigData.versionServer ?? customHomeAppBarProvider.databaseVersion}",
                     style: TextStyle(
-                      color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+                      color: (themeProvider.defaultTheme)
+                          ? Colors.white
+                          : Colors.white,
                     ),
                   )
                 ],
@@ -374,7 +391,8 @@ class _CustomHomeAppBarWithProviderState
                     customHomeAppBarProvider
                         .getUserAccountDetails?.data?.accountFundsInPlay),
               Divider(
-                color: (themeProvider.defaultTheme)?Colors.white:Colors.white,
+                color:
+                    (themeProvider.defaultTheme) ? Colors.white : Colors.white,
                 thickness: 2,
                 height: 13,
                 endIndent: 5,
@@ -394,8 +412,8 @@ class _CustomHomeAppBarWithProviderState
                       ?.accountInactiveLaddersCount),
               _unitsFieldWidget(
                   "Cash Empty ladders",
-                  customHomeAppBarProvider.getUserAccountDetails?.data
-                      ?.accountSelectedTickersCount),
+                  customHomeAppBarProvider
+                      .getUserAccountDetails?.data?.accountCashEmptyCount),
               _unitsFieldWidget(
                   "Trades",
                   customHomeAppBarProvider.getUserAccountDetails?.data

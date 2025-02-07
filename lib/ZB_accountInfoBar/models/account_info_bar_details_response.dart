@@ -41,6 +41,7 @@ class Data extends ApiRequestResponse {
   double accountCashForNewLadders;
   double accountUnsoldStocksCashGain;
   double accountCashNeededForInactiveLadders;
+  int accountCashEmptyCount;
   int accountSelectedTickersCount;
   int accountActiveLaddersCount;
   int accountInactiveLaddersCount;
@@ -52,6 +53,7 @@ class Data extends ApiRequestResponse {
 
   Data(
       {this.accountId,
+      this.accountCashEmptyCount = 0,
       this.accountRealizedProfit = 0.0,
       this.accountUserId,
       this.accountCashLeft = 0.0,
@@ -132,6 +134,7 @@ class Data extends ApiRequestResponse {
     accountUnsoldStocksCashGain =
         double.tryParse(json['account_unsold_stocks_cash_gain'] ?? "0.0") ??
             0.0;
+    accountCashEmptyCount = json['account_cash_empty_count'] ?? 0;
     accountSelectedTickersCount = json['account_selected_tickers_count'] ?? 0;
     accountActiveLaddersCount = json['account_active_ladders_count'] ?? 0;
     accountInactiveLaddersCount = json['account_inactive_ladders_count'] ?? 0;
@@ -180,6 +183,7 @@ class Data extends ApiRequestResponse {
     data['account_extra_cash_generated'] = this.accountExtraCashGenerated;
     data['account_cash_for_new_ladders'] = this.accountCashForNewLadders;
     data['account_unsold_stocks_cash_gain'] = this.accountUnsoldStocksCashGain;
+    data['account_cash_empty_count'] = this.accountCashEmptyCount;
     data['account_selected_tickers_count'] = this.accountSelectedTickersCount;
     data['account_active_ladders_count'] = this.accountActiveLaddersCount;
     data['account_inactive_ladders_count'] = this.accountInactiveLaddersCount;
