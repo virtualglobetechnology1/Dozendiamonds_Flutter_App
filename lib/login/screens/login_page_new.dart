@@ -28,7 +28,6 @@ class LoginPageNew extends StatefulWidget {
 }
 
 class _LoginPageNewState extends State<LoginPageNew> {
-
   final textEditingController = TextEditingController();
   final textEditingController1 = TextEditingController();
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
@@ -62,12 +61,13 @@ class _LoginPageNewState extends State<LoginPageNew> {
 
   Future<void> verifyEmailShootOtp() async {
     final result =
-    await SignupEmailRestApiService().verifyEmail(VerifyEmailRequest(
+        await SignupEmailRestApiService().verifyEmail(VerifyEmailRequest(
       email: textEditingController.text,
     ));
     if (mounted) {
       if (result?.status == true) {
-        navigateAuthenticationProvider.selectedEmail = textEditingController.text;
+        navigateAuthenticationProvider.selectedEmail =
+            textEditingController.text;
 
         navigateAuthenticationProvider.previousIndex =
             navigateAuthenticationProvider.selectedIndex;
@@ -163,7 +163,6 @@ class _LoginPageNewState extends State<LoginPageNew> {
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
 
-
     return WillPopScope(
         onWillPop: () async {
           navigateAuthenticationProvider.selectedIndex =
@@ -178,41 +177,40 @@ class _LoginPageNewState extends State<LoginPageNew> {
             child: Scaffold(
               appBar: widget.forgotMpin == true
                   ? AppBar(
-                  backgroundColor: Colors.transparent,
-                  title: InkWell(
-                    onTap: () {
-                      navigateAuthenticationProvider.selectedIndex =
-                          navigateAuthenticationProvider.previousIndex;
-                      navigateAuthenticationProvider.previousIndex =
-                          navigateAuthenticationProvider.selectedIndex;
-                    },
-                    child: Text(
-                      "Go Back",
-                      style: GoogleFonts.poppins(
-                        color: Colors.white,
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w500
+                      backgroundColor: Colors.transparent,
+                      title: InkWell(
+                        onTap: () {
+                          navigateAuthenticationProvider.selectedIndex =
+                              navigateAuthenticationProvider.previousIndex;
+                          navigateAuthenticationProvider.previousIndex =
+                              navigateAuthenticationProvider.selectedIndex;
+                        },
+                        child: Text(
+                          "Go Back",
+                          style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w500),
+                        ),
                       ),
-                    ),
-                  ),
-                  leadingWidth: 15,
-                  leading: IconButton(
-                    icon: const Icon(
-                      Icons.arrow_back,
-                      color: Colors.white,
-                      size: 15,
-                    ),
-                    onPressed: () {
-                      navigateAuthenticationProvider.selectedIndex =
-                          navigateAuthenticationProvider.previousIndex;
-                      navigateAuthenticationProvider.previousIndex =
-                          navigateAuthenticationProvider.selectedIndex;
-                      // navigateAuthenticationProvider.selectedIndex = 4;
-                    },
-                  ))
+                      leadingWidth: 15,
+                      leading: IconButton(
+                        icon: const Icon(
+                          Icons.arrow_back,
+                          color: Colors.white,
+                          size: 15,
+                        ),
+                        onPressed: () {
+                          navigateAuthenticationProvider.selectedIndex =
+                              navigateAuthenticationProvider.previousIndex;
+                          navigateAuthenticationProvider.previousIndex =
+                              navigateAuthenticationProvider.selectedIndex;
+                          // navigateAuthenticationProvider.selectedIndex = 4;
+                        },
+                      ))
                   : AppBar(
-                backgroundColor: Colors.transparent,
-              ),
+                      backgroundColor: Colors.transparent,
+                    ),
               // resizeToAvoidBottomInset: false,
               backgroundColor: Colors.transparent,
               body: Padding(
@@ -222,16 +220,13 @@ class _LoginPageNewState extends State<LoginPageNew> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-
                       Image.asset(
-                          "lib/global/assets/logos/dozendiamond_logo.jpeg",
+                        "lib/global/assets/logos/dozendiamond_logo.jpeg",
                         width: 25,
                       ),
-
                       SizedBox(
                         height: 12,
                       ),
-
                       Text(
                         "Login to your account",
                         style: TextStyle(
@@ -240,11 +235,9 @@ class _LoginPageNewState extends State<LoginPageNew> {
                           fontFamily: "Britanica",
                         ),
                       ),
-
                       SizedBox(
                         height: 15,
                       ),
-
                       if (widget.forgotMpin) ...[
                         const FittedBox(
                           child: Text(
@@ -259,33 +252,21 @@ class _LoginPageNewState extends State<LoginPageNew> {
                           height: 20,
                         ),
                       ],
-
                       buildEmailField(context, screenWidth),
-
                       SizedBox(
                         height: 15,
                       ),
-
                       buildPasswordField(context, screenWidth),
-
                       SizedBox(
                         height: 10,
                       ),
-
                       InkWell(
                         onTap: () {
-                          print(
-                              navigateAuthenticationProvider
-                                  .selectedIndex);
-                          navigateAuthenticationProvider
-                              .previousIndex =
-                              navigateAuthenticationProvider
-                                  .selectedIndex;
-                          navigateAuthenticationProvider
-                              .selectedIndex = 4;
-                          print(
-                              navigateAuthenticationProvider
-                                  .selectedIndex);
+                          print(navigateAuthenticationProvider.selectedIndex);
+                          navigateAuthenticationProvider.previousIndex =
+                              navigateAuthenticationProvider.selectedIndex;
+                          navigateAuthenticationProvider.selectedIndex = 4;
+                          print(navigateAuthenticationProvider.selectedIndex);
                         },
                         child: Text(
                           "Forgot Password?",
@@ -301,11 +282,11 @@ class _LoginPageNewState extends State<LoginPageNew> {
                 ),
               ),
 
-              bottomNavigationBar: buildBottomNavigationSection(context, screenWidth),
+              bottomNavigationBar:
+                  buildBottomNavigationSection(context, screenWidth),
             ),
           ),
-        )
-    );
+        ));
   }
 
   Widget buildEmailField(BuildContext context, screenWidth) {
@@ -314,49 +295,39 @@ class _LoginPageNewState extends State<LoginPageNew> {
       children: [
         Text(
           "Email",
-          style: GoogleFonts.poppins(
-              fontSize: 13,
-              fontWeight: FontWeight.w300
-          ),
+          style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w300),
         ),
-
         SizedBox(
           height: 3,
         ),
-
         SizedBox(
           height: 40,
           child: MyTextField(
             elevation: 0,
-            autovalidateMode: AutovalidateMode
-                .onUserInteraction,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             textStyle: TextStyle(
               color: Colors.white,
             ),
             keyboardType: TextInputType.emailAddress,
             borderColor: Color(0xff2c2c31),
             margin: EdgeInsets.zero,
-            focusedBorderColor: (showEmailFieldError)?Color(0xffd41f1f):Color(0xff5cbbff),
+            focusedBorderColor:
+                (showEmailFieldError) ? Color(0xffd41f1f) : Color(0xff5cbbff),
             validator: (value2) {
               if (value2!.isEmpty) {
                 // return "* Required";
                 emailFieldError = "* Required";
                 showEmailFieldError = true;
                 WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-                  setState(() {
-
-                  });
+                  setState(() {});
                 });
                 return null;
-              } else if (!RegExp(
-                  r'^[\w\-.+]+@([\w-]+\.)+[\w-]{2,4}$')
+              } else if (!RegExp(r'^[\w\-.+]+@([\w-]+\.)+[\w-]{2,4}$')
                   .hasMatch(value2)) {
                 emailFieldError = "Enter Correct Email Address";
                 showEmailFieldError = true;
                 WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-                  setState(() {
-
-                  });
+                  setState(() {});
                 });
                 // return "Enter Correct Email Address";
                 return null;
@@ -364,9 +335,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
                 emailFieldError = "";
                 showEmailFieldError = false;
                 WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-                  setState(() {
-
-                  });
+                  setState(() {});
                 });
                 return null;
               }
@@ -374,25 +343,23 @@ class _LoginPageNewState extends State<LoginPageNew> {
             controller: textEditingController,
             borderRadius: 8,
             labelText: '',
-            onChanged: (String ) {
-
-            },
-
+            onChanged: (String) {},
           ),
         ),
-
-        (showEmailFieldError)?SizedBox(
-          height: 3,
-        ):Container(),
-
-        (showEmailFieldError)?Text(
-          emailFieldError,
-          style: GoogleFonts.poppins(
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-            color: Color(0xffd41f1f)
-          ),
-        ):Container(),
+        (showEmailFieldError)
+            ? SizedBox(
+                height: 3,
+              )
+            : Container(),
+        (showEmailFieldError)
+            ? Text(
+                emailFieldError,
+                style: GoogleFonts.poppins(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w400,
+                    color: Color(0xffd41f1f)),
+              )
+            : Container(),
       ],
     );
   }
@@ -403,16 +370,11 @@ class _LoginPageNewState extends State<LoginPageNew> {
       children: [
         Text(
           "Password",
-          style: GoogleFonts.poppins(
-              fontSize: 13,
-              fontWeight: FontWeight.w300
-          ),
+          style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w300),
         ),
-
         SizedBox(
           height: 3,
         ),
-
         SizedBox(
           height: 40,
           child: MyTextField(
@@ -428,10 +390,7 @@ class _LoginPageNewState extends State<LoginPageNew> {
             controller: textEditingController1,
             isPasswordField: true,
             labelText: '',
-            onChanged: (String ) {
-
-            },
-
+            onChanged: (String) {},
           ),
         )
       ],
@@ -450,13 +409,15 @@ class _LoginPageNewState extends State<LoginPageNew> {
                 padding: const EdgeInsets.only(left: 16, right: 16.0),
                 child: CustomContainer(
                   onTap: () {
-                    if (_formkey.currentState
-                        ?.validate() ==
-                        true && showEmailFieldError == false) {
+                    if (_formkey.currentState?.validate() == true &&
+                        showEmailFieldError == false) {
                       _loginUser();
                     }
                   },
-                  backgroundColor: (textEditingController.text == "" || textEditingController1.text == "")?Color(0xffa8a8a8):Color(0xfff0f0f0),
+                  backgroundColor: (textEditingController.text == "" ||
+                          textEditingController1.text == "")
+                      ? Color(0xffa8a8a8)
+                      : Color(0xfff0f0f0),
                   borderRadius: 12,
                   height: 52,
                   width: screenWidth - 34,
@@ -464,19 +425,19 @@ class _LoginPageNewState extends State<LoginPageNew> {
                     child: Text(
                       "Login",
                       style: GoogleFonts.poppins(
-                          color: Colors.black,
+                          color: (textEditingController.text == "" ||
+                                  textEditingController1.text == "")
+                              ? Color.fromRGBO(242, 242, 242, 1)
+                              : Color.fromRGBO(11, 11, 11, 1),
                           fontSize: 14,
-                          fontWeight: FontWeight.w500
-                      ),
+                          fontWeight: FontWeight.w500),
                     ),
                   ),
                 ),
               ),
-
               SizedBox(
                 height: 18,
               ),
-
               Row(
                 children: [
                   Text(
@@ -486,7 +447,6 @@ class _LoginPageNewState extends State<LoginPageNew> {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-
                   InkWell(
                     onTap: () {
                       navigateAuthenticationProvider.previousIndex =
@@ -504,9 +464,8 @@ class _LoginPageNewState extends State<LoginPageNew> {
                   )
                 ],
               ),
-
               SizedBox(
-                height: 18+18,
+                height: 18 + 18,
               ),
             ],
           ),

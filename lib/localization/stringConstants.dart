@@ -36,6 +36,15 @@ class StringConstants {
   String forgortPasswordSubTitle =
       "Enter the email associated with your account.";
 
+  String sixDigitVerification =
+      "We have sent you a 6-digit verification code at  ";
+
+  String resendCode = "Resend Code";
+  String requestAgain = "Code resent. You can request again in ";
+  String verificationCode = "Verification code";
+
+  String goBack = "Go Back";
+
   TextStyle aboveFieldText = GoogleFonts.poppins(
     fontSize: 13,
     color: Colors.white,
@@ -55,6 +64,7 @@ class StringConstants {
   TextStyle warningText = GoogleFonts.poppins(
       fontSize: 13, fontWeight: FontWeight.w400, color: Color(0xffd41f1f));
   TextStyle subtitleStyleForSignup = TextStyle(
+    color: Colors.white,
     fontSize: 16,
     fontWeight: FontWeight.w400,
     fontFamily: "Britanica",
@@ -63,5 +73,16 @@ class StringConstants {
     fontSize: 14,
     color: Colors.white,
     fontWeight: FontWeight.w400,
+  );
+
+  TextStyle infoStyle = GoogleFonts.poppins(
+    fontWeight: FontWeight.w400,
+    fontSize: 11,
+    color: Colors.white,
+  );
+  TextStyle inkWellStyle = GoogleFonts.poppins(
+    fontWeight: FontWeight.w600,
+    fontSize: 11,
+    color: Color(0xff5cbbff),
   );
 }
