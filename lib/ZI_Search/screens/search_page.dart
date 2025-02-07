@@ -78,6 +78,9 @@ class _SearchPageState extends State<SearchPage> {
     searchProvider = Provider.of<SearchProvider>(context, listen: true);
     watchlistProvider = Provider.of<WatchlistProvider>(context, listen: true);
     createDetailedLadderProvider = Provider.of<CreateLadderProvider>(context, listen: true);
+    createDetailedLadderProvider.ladderCreationScreen1.clear();
+    createDetailedLadderProvider.ladderCreationScreen2.clear();
+    createDetailedLadderProvider.ladderCreationScreen3.clear();
     _navigationProvider =
         Provider.of<NavigationProvider>(context, listen: true);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
@@ -849,6 +852,7 @@ class _SearchPageState extends State<SearchPage> {
             child: ElevatedButton(
                 onPressed: () async {
                   if (!searchProvider.isBtnClicked) {
+                    createDetailedLadderProvider.cashAllocatedControllerList.clear();
                     watchlistProvider
                         .addToWatchlist(searchProvider.selectedStockList.data!);
                     searchProvider.isBtnClicked = true;

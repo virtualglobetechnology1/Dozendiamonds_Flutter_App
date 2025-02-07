@@ -87,9 +87,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
   Future<void> callInitialApi() async {
     try {
-      stateProvider!.ladderCreationScreen1.clear();
-      stateProvider!.ladderCreationScreen2.clear();
-      stateProvider!.ladderCreationScreen3.clear();
+
       bool stockListEmpty = await stateProvider!.getUserStockAndLadder();
       if (stockListEmpty) {
         Navigator.pop(context);
@@ -427,7 +425,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                 width: 130, // Adjust the width of the TextFormField here
                 child: TextFormField(
                   controller: stateProvider
-                      ?.cashAllocatedControllerList[stockListIndex],
+                      ?.cashAllocatedControllerList[listofData[stockListIndex].clpTickerId],
                   inputFormatters: <TextInputFormatter>[
                     FilteringTextInputFormatter.allow(
                       RegExp(r'^[0-9,\.]+$'),
@@ -485,7 +483,7 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                         i < stateProvider!.cashAllocatedControllerList.length;
                         i++) {
                       String textValue =
-                          stateProvider?.cashAllocatedControllerList[i].text ??
+                          stateProvider?.cashAllocatedControllerList[listofData[i].clpTickerId]!.text ??
                               "0.0";
                       print("Text value at index $i: ${textValue.runtimeType}");
 
@@ -514,11 +512,11 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                   onFieldSubmitted: (value) {
                     if (!value.contains('.')) {
                       // Add .00 if the number doesn't have decimal points
-                      stateProvider?.cashAllocatedControllerList[stockListIndex]
+                      stateProvider?.cashAllocatedControllerList[stockLadderProvData.clpTickerId]!
                           .text = value + ".00";
                     } else if (RegExp(r'^\d+(\.\d{1})$').hasMatch(value)) {
                       // Add one zero if the number has only one decimal digit
-                      stateProvider?.cashAllocatedControllerList[stockListIndex]
+                      stateProvider?.cashAllocatedControllerList[stockLadderProvData.clpTickerId]!
                           .text = value + "0";
                     }
                   },

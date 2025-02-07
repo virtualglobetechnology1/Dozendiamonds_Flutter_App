@@ -751,6 +751,7 @@ class _CreateLadder3State extends State<CreateLadder3> {
     double screenWidth = screenWidthRecognizer(context);
     CurrencyConstants currencyConstantsProvider = Provider.of(context);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
+    _stateProvider = Provider.of<CreateLadderProvider>(context, listen: true);
     return Scaffold(
         key: _key,
         drawer: const NavigationDrawerWidget(),
@@ -1029,20 +1030,30 @@ class _CreateLadder3State extends State<CreateLadder3> {
     double initialBuyPrice = _stateProvider!.initialBuyPrice;
 
 // Calculate the result without flooring
-    double result = initialBuyCash / initialBuyPrice;
+    double result = (initialBuyPrice != 0) ? initialBuyCash / initialBuyPrice : 0.0;
 
     double min = 1;
     double max = result.floor().toDouble();
     double targetPrice = double.parse(
         _stateProvider!.initialBuyQtyController.text.replaceAll(",", ""));
+        // _stateProvider!.ladderCreationParametersScreen2.clpInitialBuyQuantity!.text.replaceAll(",", ""));
+    if(targetPrice == 0) {
+      targetPrice = 1;
+    }
 
     print("below are values of buildBuyQtySlider");
+    print(targetPrice);
+    print((targetPrice > max));
+    print((targetPrice < min));
+    print("lllllllll");
+    print((_stateProvider!.initialBuyQtyController.text.isEmpty));
     print(min);
     print(max);
+    print('targetPrice');
     print(targetPrice);
     print(result);
     return Slider(
-      value: (_stateProvider!.initialBuyQtyController.text == "")
+      value: (_stateProvider!.initialBuyQtyController.text.isEmpty)
           ? min
           : (targetPrice > max)
               ? max
@@ -1055,12 +1066,26 @@ class _CreateLadder3State extends State<CreateLadder3> {
       min: min,
       label: _stateProvider!.initialBuyQtyController.text,
       onChanged: (double value) {
+        print("inside on change");
+        print(value);
         _stateProvider!.initialBuyQtyController.value = TextEditingValue(
           text: value.toString(),
           selection: TextSelection.fromPosition(TextPosition(
               offset: _stateProvider!
                   .initialBuyQtyController.selection.baseOffset)),
         );
+
+        _stateProvider!.ladderCreationParametersScreen2.clpInitialBuyQuantity!.value = TextEditingValue(
+          text: value.toString(),
+          selection: TextSelection.fromPosition(TextPosition(
+              offset: _stateProvider!
+                  .initialBuyQtyController.selection.baseOffset)),
+        );
+
+        print("below is value of initialBuyQtyController");
+        print(_stateProvider!.initialBuyQtyController.text);
+
+
 
         _stateProvider!.updateInitialBuyQuantity(
           _stateProvider!.initialBuyQtyController.text.replaceAll(',', ''),
