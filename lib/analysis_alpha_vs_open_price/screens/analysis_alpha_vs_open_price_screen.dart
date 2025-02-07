@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/Settings/stateManagement/theme_provider.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -8,6 +9,7 @@ import 'package:provider/provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
 import '../../ZH_analysisPriceVsNumberOfStocks/stateManagement/analyticsDateProvider.dart';
+import '../../global/widgets/info_icon_display.dart';
 import '../models/alpha_vs_open_price_request.dart';
 import '../models/analysis_alpha_vs_open_price_response.dart';
 import '../services/analysis_alpha_vs_open_price_rest_api_service.dart';
@@ -33,6 +35,7 @@ class _AnalysisAlphaVsOpenPriceScreenState
   List<LineChartBarData> alphaGainGraphData = [];
   AnalysisType? _selectedAnalysisType;
   AnalysisAlphaVsOpenPriceResponse? analysisAlphaVsOpenPriceResponse;
+  late ThemeProvider themeProvider;
 
   bool isGraphLoading = false;
 
@@ -441,6 +444,8 @@ class _AnalysisAlphaVsOpenPriceScreenState
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
+
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       // drawer: const NavigationDrawerWidget(),
@@ -464,11 +469,28 @@ class _AnalysisAlphaVsOpenPriceScreenState
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Expanded(
-                              child: Text(
-                                "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                                style: TextStyle(
-                                  fontSize: 20,
-                                ),
+                              child: Row(
+                                children: [
+                                  Text(
+                                    "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                    ),
+                                  ),
+
+                                  SizedBox(
+                                    width: 27,
+                                    height: 27,
+                                    child: InfoIconDisplay().infoIconDisplay(
+                                      context,
+                                      widget.userSelectedAnalysis.itemString!,
+                                      widget.userSelectedAnalysis.itemDescription!,
+                                      color: (themeProvider.defaultTheme)
+                                          ? Colors.black
+                                          : Colors.white,
+                                    ),
+                                  )
+                                ],
                               ),
                             ),
                           ],

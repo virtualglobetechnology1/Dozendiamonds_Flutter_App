@@ -9,6 +9,7 @@ import '../../ZH_analysis/models/analysis_type.dart';
 import '../../ZH_analysis/models/sort_toggle_button.dart';
 import '../../ZH_analysisPriceVsNumberOfStocks/stateManagement/analyticsDateProvider.dart';
 import '../../global/services/num_formatting.dart';
+import '../../global/widgets/info_icon_display.dart';
 import '../models/settled_recent_trade_response.dart';
 import '../models/settled_recent_trade_table_request.dart';
 import '../models/settled_recent_trade_table_response.dart'
@@ -410,11 +411,28 @@ class _AnalysisSettledRecentTradeState
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Expanded(
-                              child: Text(
-                                "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                                style: TextStyle(
-                                  fontSize: 20,
-                                ),
+                              child: Row(
+                                children: [
+                                  Text(
+                                    "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                    ),
+                                  ),
+
+                                  SizedBox(
+                                    width: 27,
+                                    height: 27,
+                                    child: InfoIconDisplay().infoIconDisplay(
+                                      context,
+                                      widget.userSelectedAnalysis.itemString!,
+                                      widget.userSelectedAnalysis.itemDescription!,
+                                      color: (themeProvider.defaultTheme)
+                                          ? Colors.black
+                                          : Colors.white,
+                                    ),
+                                  )
+                                ],
                               ),
                             ),
                           ],

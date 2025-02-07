@@ -31,6 +31,7 @@ import '../../ZH_analysisProfitVsPrice/screens/analysis_stock_value_vs_price_scr
 import '../../ZH_analysisProfitVsPrice/screens/analysis_value_vs_number_of_stocks_screen.dart';
 import '../../analysis_alpha_gain_vs_open_price/screens/analysis_alpha_gain_vs_open_price_screen.dart';
 import '../../analysis_alpha_vs_open_price/screens/analysis_alpha_vs_open_price_screen.dart';
+import '../../global/widgets/info_icon_display.dart';
 import '../../trade_table/screens/analysis_trade_table_screen.dart';
 import '../services/analytics_rest_api_service.dart';
 import 'analysis_average_cost_vs_number_of_stocks.dart';
@@ -52,28 +53,37 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
     AnalysisType(
       itemId: 1,
       itemString: 'Profit vs Open Order Price (Chart)',
+        itemDescription: "",
     ),
     // AnalysisType(itemId: 2, itemString: 'Price vs Number of stocks'),
-    AnalysisType(itemId: 2, itemString: 'Number of stocks vs Open Order Price'),
-    // AnalysisType(itemId: 3, itemString: 'Price vs Value'),
-    AnalysisType(itemId: 3, itemString: 'Stock Value vs Open Order Price'),
-    // AnalysisType(itemId: 4, itemString: 'Value vs Number of stocks'),
-    AnalysisType(itemId: 4, itemString: 'Stock Value vs Number of stocks'),
-    AnalysisType(itemId: 5, itemString: 'Extra Cash vs Open Order Price'),
-    AnalysisType(itemId: 17, itemString: 'Ladders Value vs Open Order Price'),
-    AnalysisType(itemId: 6, itemString: 'Average Cost vs Open Order Price'),
-    AnalysisType(itemId: 7, itemString: 'Average Cost vs Number of stocks'),
     AnalysisType(
-        // itemId: 8, itemString: 'Differential Cost vs Number of stocks'),
-        itemId: 8, itemString: 'Differential Selling Price vs Open Order Price'),
-    AnalysisType(itemId: 9, itemString: 'Unsettled (Table) Closest buys'),
-    AnalysisType(itemId: 10, itemString: 'Settled (Table) Closest buys'),
-    AnalysisType(itemId: 11, itemString: 'Unsettled (Table) Recent buys'),
-    AnalysisType(itemId: 12, itemString: 'Settled (Table) Recent buys'),
-    AnalysisType(itemId: 13, itemString: 'All trade (Table)'),
-    // AnalysisType(itemId: 14, itemString: 'Actual vs Computed Alpha (Chart)'),
-    AnalysisType(itemId: 14, itemString: 'Alpha vs Open Order Price'),
-    AnalysisType(itemId: 15, itemString: 'Alpha gain vs Open Order Price'),
+        itemId: 2,
+        itemString: 'Number of stocks vs Open Order Price',
+      itemDescription: "",
+    ),
+    // AnalysisType(itemId: 3, itemString: 'Price vs Value'),
+    AnalysisType(
+      itemId: 3,
+        itemString: 'Stock Value vs Open Order Price',
+      itemDescription: "",
+    ),
+    // AnalysisType(itemId: 4, itemString: 'Value vs Number of stocks'),
+    AnalysisType(itemId: 4, itemString: 'Stock Value vs Number of stocks', itemDescription: "",),
+    AnalysisType(itemId: 5, itemString: 'Extra Cash vs Open Order Price', itemDescription: "",),
+    AnalysisType(itemId: 17, itemString: 'Ladders Value vs Open Order Price', itemDescription: "",),
+    AnalysisType(itemId: 6, itemString: 'Average Cost vs Open Order Price', itemDescription: "",),
+    AnalysisType(itemId: 7, itemString: 'Average Cost vs Number of stocks', itemDescription: "",),
+    AnalysisType(
+        // itemId: 8, itemString: 'Differential Cost vs Number of stocks', itemDescription: "",),
+        itemId: 8, itemString: 'Differential Selling Price vs Open Order Price', itemDescription: "",),
+    AnalysisType(itemId: 9, itemString: 'Unsettled (Table) Closest buys', itemDescription: "",),
+    AnalysisType(itemId: 10, itemString: 'Settled (Table) Closest buys', itemDescription: "",),
+    AnalysisType(itemId: 11, itemString: 'Unsettled (Table) Recent buys', itemDescription: "",),
+    AnalysisType(itemId: 12, itemString: 'Settled (Table) Recent buys', itemDescription: "",),
+    AnalysisType(itemId: 13, itemString: 'All trade (Table)', itemDescription: "",),
+    // AnalysisType(itemId: 14, itemString: 'Actual vs Computed Alpha (Chart)', itemDescription: "",),
+    AnalysisType(itemId: 14, itemString: 'Alpha vs Open Order Price', itemDescription: "",),
+    AnalysisType(itemId: 15, itemString: 'Alpha gain vs Open Order Price', itemDescription: "",),
     // AnalysisType(itemId: 15, itemString: 'Alpha gain (Chart)'),
   ];
 
@@ -573,9 +583,26 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
           child: Row(
             children: [
               Expanded(
-                child: Text(
-                  analysisType.itemString!,
-                  style: TextStyle(fontSize: 18),
+                child: Row(
+                  children: [
+                    Text(
+                      analysisType.itemString!,
+                      style: TextStyle(fontSize: 18),
+                    ),
+
+                    SizedBox(
+                      width: 27,
+                      height: 27,
+                      child: InfoIconDisplay().infoIconDisplay(
+                        context,
+                        analysisType.itemString!,
+                        analysisType.itemDescription!,
+                        color: (themeProvider.defaultTheme)
+                            ? Colors.black
+                            : Colors.white,
+                      ),
+                    )
+                  ],
                 ),
               ),
               Icon(

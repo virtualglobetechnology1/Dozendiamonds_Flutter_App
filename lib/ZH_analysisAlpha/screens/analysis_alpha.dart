@@ -3,8 +3,11 @@ import 'package:dozen_diamond/global/models/http_api_exception.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
+import '../../global/widgets/info_icon_display.dart';
 import '../models/actual_vs_computed_alpha_request.dart';
 import '../models/actual_vs_computed_alpha_response.dart';
 import '../models/alpha_gain_analysis_request.dart';
@@ -35,6 +38,8 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
   AlphaGainAnalysisResponse? alphaGain;
   List<FlSpot> hiddenAlphaGainGraphData = [];
   final formatter = NumberFormat.compact(locale: "en_US", explicitSign: false);
+
+  late ThemeProvider themeProvider;
 
   @override
   void initState() {
@@ -576,6 +581,7 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
+    themeProvider = Provider.of<ThemeProvider>(context, listen: true);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       // drawer: const NavigationDrawerWidget(),
@@ -599,11 +605,28 @@ class _AnalysisAlphaState extends State<AnalysisAlpha> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Expanded(
-                              child: Text(
-                                "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                                style: TextStyle(
-                                  fontSize: 20,
-                                ),
+                              child: Row(
+                                children: [
+                                  Text(
+                                    "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                    ),
+                                  ),
+
+                                  SizedBox(
+                                    width: 27,
+                                    height: 27,
+                                    child: InfoIconDisplay().infoIconDisplay(
+                                      context,
+                                      widget.userSelectedAnalysis.itemString!,
+                                      widget.userSelectedAnalysis.itemDescription!,
+                                      color: (themeProvider.defaultTheme)
+                                          ? Colors.black
+                                          : Colors.white,
+                                    ),
+                                  )
+                                ],
                               ),
                             ),
                           ],
