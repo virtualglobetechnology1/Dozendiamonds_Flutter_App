@@ -26,10 +26,11 @@ class InfoIconDisplay {
   }
 
   Widget infoIconDisplay(BuildContext context, String title, String message,
-      {double? size}) {
+      {double? size, Color? color}) {
     return IconButton(
       icon: Icon(Icons.info),
       iconSize: size ?? 18,
+      color: color ?? Colors.white,
       onPressed: () {
         // Show the dialog box here
         showDialog(

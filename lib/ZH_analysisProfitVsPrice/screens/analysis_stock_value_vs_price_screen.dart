@@ -14,6 +14,7 @@ import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import '../../ZH_analysis/models/analysis_type.dart';
+import '../../global/widgets/info_icon_display.dart';
 import '../models/analytics_profit_vs_price_graph_request.dart';
 import '../models/analytics_profit_vs_price_graph_response.dart';
 import '../services/analysis_profit_vs_price_rest_api_service.dart';
@@ -532,11 +533,28 @@ class _AnalysisStockValuePriceScreenState extends State<AnalysisStockValuePriceS
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Expanded(
-                                child: Text(
-                                  "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                  ),
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                                      style: TextStyle(
+                                        fontSize: 20,
+                                      ),
+                                    ),
+
+                                    SizedBox(
+                                      width: 27,
+                                      height: 27,
+                                      child: InfoIconDisplay().infoIconDisplay(
+                                        context,
+                                        widget.userSelectedAnalysis.itemString!,
+                                        widget.userSelectedAnalysis.itemDescription!,
+                                        color: (themeProvider.defaultTheme)
+                                            ? Colors.black
+                                            : Colors.white,
+                                      ),
+                                    )
+                                  ],
                                 ),
                               ),
                             ],

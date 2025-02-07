@@ -11,6 +11,7 @@ import '../../Settings/stateManagement/theme_provider.dart';
 import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider.dart';
 import '../../ZH_Analysis/models/trade_analytics_time_dropdown_model.dart';
 import '../../global/models/http_api_exception.dart';
+import '../../global/widgets/info_icon_display.dart';
 import '../models/ExtraCashVsPriceDataResponse.dart';
 import '../models/plotGraphData.dart';
 import '../services/priceVsValueVsNOSService.dart';
@@ -349,11 +350,28 @@ class _ExtraCashVsPriceState extends State<ExtraCashVsPrice> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Expanded(
-                              child: Text(
-                                "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
-                                style: TextStyle(
-                                  fontSize: 20,
-                                ),
+                              child: Row(
+                                children: [
+                                  Text(
+                                    "${widget.userSelectedStock}  ${widget.userSelectedAnalysis.itemString!}",
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                    ),
+                                  ),
+
+                                  SizedBox(
+                                    width: 27,
+                                    height: 27,
+                                    child: InfoIconDisplay().infoIconDisplay(
+                                      context,
+                                      widget.userSelectedAnalysis.itemString!,
+                                      widget.userSelectedAnalysis.itemDescription!,
+                                      color: (themeProvider.defaultTheme)
+                                          ? Colors.black
+                                          : Colors.white,
+                                    ),
+                                  )
+                                ],
                               ),
                             ),
                           ],
