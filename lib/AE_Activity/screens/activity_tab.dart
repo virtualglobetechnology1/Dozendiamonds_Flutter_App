@@ -56,28 +56,8 @@ class _ActivityTabState extends State<ActivityTab> {
     return Padding(
       padding: const EdgeInsets.only(left: 8.0, top: 8),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.end,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-
-          CustomContainer(
-            // borderColor: (activityProvider.isAscending)?Colors.white:Colors.grey,
-            borderWidth: 0,
-            backgroundColor: Colors.transparent,
-            height: 40,
-            elevation: 0,
-            onTap: () {
-              activityProvider.isAscending = !activityProvider.isAscending ?? false;
-              callInitialApi();
-            },
-            child: Padding(
-              padding: const EdgeInsets.only(left: 8.0, right: 8),
-              child: Icon(
-                Icons.sort,
-                size: 20,
-                color: (activityProvider.isAscending)?Colors.white:Colors.grey,
-              ),
-            ),
-          ),
 
           CustomContainer(
             borderColor: Colors.white,
@@ -91,12 +71,12 @@ class _ActivityTabState extends State<ActivityTab> {
                     onChanged: (String? value) {
                       // tradeMainState.updateSelectedTickerForSimulation =
                       //     value;
-                      activityProvider.selectedSortType = value!;
+                      activityProvider.selectedLevelType = value!;
                       callInitialApi();
                     },
                     dropdownColor: Colors.black,
-                    value: activityProvider.selectedSortType,
-                    items: activityProvider.sortType
+                    value: activityProvider.selectedLevelType,
+                    items: activityProvider.levelType
                         .map((sortType) =>
                         DropdownMenuItem<String>(
                           child: Text(sortType!),
@@ -107,9 +87,63 @@ class _ActivityTabState extends State<ActivityTab> {
             ),
           ),
 
-          SizedBox(
-            width: 10,
-          )
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+
+              CustomContainer(
+                // borderColor: (activityProvider.isAscending)?Colors.white:Colors.grey,
+                borderWidth: 0,
+                backgroundColor: Colors.transparent,
+                height: 40,
+                elevation: 0,
+                onTap: () {
+                  activityProvider.isAscending = !activityProvider.isAscending ?? false;
+                  callInitialApi();
+                },
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 8.0, right: 8),
+                  child: Icon(
+                    Icons.sort,
+                    size: 20,
+                    color: (activityProvider.isAscending)?Colors.white:Colors.grey,
+                  ),
+                ),
+              ),
+
+              CustomContainer(
+                borderColor: Colors.white,
+                borderWidth: 1,
+                backgroundColor: Colors.transparent,
+                height: 40,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 8, right: 8.0),
+                  child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String?>(
+                        onChanged: (String? value) {
+                          // tradeMainState.updateSelectedTickerForSimulation =
+                          //     value;
+                          activityProvider.selectedSortType = value!;
+                          callInitialApi();
+                        },
+                        dropdownColor: Colors.black,
+                        value: activityProvider.selectedSortType,
+                        items: activityProvider.sortType
+                            .map((sortType) =>
+                            DropdownMenuItem<String>(
+                              child: Text(sortType!),
+                              value: sortType,
+                            ))
+                            .toList(),
+                      )),
+                ),
+              ),
+
+              SizedBox(
+                width: 10,
+              )
+            ],
+          ),
         ],
       ),
     );
@@ -180,9 +214,25 @@ class _ActivityTabState extends State<ActivityTab> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+
                       const SizedBox(
                         height: 5,
                       ),
+                      Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Level ${activity.actLevel?? 1}",
+                          style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.white
+                          ),
+                        ),
+                      ),
+
+                      // const SizedBox(
+                      //   height: 5,
+                      // ),
                       Container(
                         // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
@@ -286,9 +336,25 @@ class _ActivityTabState extends State<ActivityTab> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+
                       const SizedBox(
                         height: 5,
                       ),
+                      Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Level ${activity.actLevel?? 1}",
+                          style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.white
+                          ),
+                        ),
+                      ),
+
+                      // const SizedBox(
+                      //   height: 5,
+                      // ),
                       Container(
                         width: screenWidthRecognizer(context) - 60,
                         child: Text(
@@ -383,9 +449,25 @@ class _ActivityTabState extends State<ActivityTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     const SizedBox(
                       height: 5,
                     ),
+                    Container(
+                      // width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        "Level ${activity.actLevel?? 1}",
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white
+                        ),
+                      ),
+                    ),
+
+                    // const SizedBox(
+                    //   height: 5,
+                    // ),
                     Container(
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
@@ -450,9 +532,25 @@ class _ActivityTabState extends State<ActivityTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     const SizedBox(
                       height: 5,
                     ),
+                    Container(
+                      // width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        "Level ${activity.actLevel?? 1}",
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white
+                        ),
+                      ),
+                    ),
+
+                    // const SizedBox(
+                    //   height: 5,
+                    // ),
                     Container(
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
@@ -530,9 +628,25 @@ class _ActivityTabState extends State<ActivityTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     const SizedBox(
                       height: 5,
                     ),
+                    Container(
+                      // width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        "Level ${activity.actLevel?? 1}",
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white
+                        ),
+                      ),
+                    ),
+
+                    // const SizedBox(
+                    //   height: 5,
+                    // ),
                     Container(
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
@@ -610,9 +724,25 @@ class _ActivityTabState extends State<ActivityTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     const SizedBox(
                       height: 5,
                     ),
+                    Container(
+                      // width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        "Level ${activity.actLevel?? 1}",
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white
+                        ),
+                      ),
+                    ),
+
+                    // const SizedBox(
+                    //   height: 5,
+                    // ),
                     Container(
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
@@ -690,9 +820,25 @@ class _ActivityTabState extends State<ActivityTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     const SizedBox(
                       height: 5,
                     ),
+                    Container(
+                      // width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        "Level ${activity.actLevel?? 1}",
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white
+                        ),
+                      ),
+                    ),
+
+                    // const SizedBox(
+                    //   height: 5,
+                    // ),
                     Container(
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
@@ -769,9 +915,25 @@ class _ActivityTabState extends State<ActivityTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     const SizedBox(
                       height: 5,
                     ),
+                    Container(
+                      // width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        "Level ${activity.actLevel?? 1}",
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white
+                        ),
+                      ),
+                    ),
+
+                    // const SizedBox(
+                    //   height: 5,
+                    // ),
                     Container(
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
@@ -850,7 +1012,23 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const SizedBox(height: 5),
+
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Container(
+                            // width: MediaQuery.of(context).size.width * 0.8,
+                            child: Text(
+                              "Level ${activity.actLevel?? 1}",
+                              style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.normal,
+                                  color: Colors.white
+                              ),
+                            ),
+                          ),
+
+                          // const SizedBox(height: 5),
                           Container(
                             // width: MediaQuery.of(context).size.width * 0.8,
                             child: Text(
@@ -1023,9 +1201,25 @@ class _ActivityTabState extends State<ActivityTab> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+
                       const SizedBox(
                         height: 5,
                       ),
+                      Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Level ${activity.actLevel?? 1}",
+                          style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.white
+                          ),
+                        ),
+                      ),
+
+                      // const SizedBox(
+                      //   height: 5,
+                      // ),
                       Container(
                         // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
@@ -1105,9 +1299,25 @@ class _ActivityTabState extends State<ActivityTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     const SizedBox(
                       height: 5,
                     ),
+                    Container(
+                      // width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        "Level ${activity.actLevel?? 1}",
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white
+                        ),
+                      ),
+                    ),
+
+                    // const SizedBox(
+                    //   height: 5,
+                    // ),
                     Container(
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
@@ -1173,9 +1383,25 @@ class _ActivityTabState extends State<ActivityTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     const SizedBox(
                       height: 5,
                     ),
+                    Container(
+                      // width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        "Level ${activity.actLevel?? 1}",
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white
+                        ),
+                      ),
+                    ),
+
+                    // const SizedBox(
+                    //   height: 5,
+                    // ),
                     Container(
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
@@ -1241,9 +1467,25 @@ class _ActivityTabState extends State<ActivityTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     const SizedBox(
                       height: 5,
                     ),
+                    Container(
+                      // width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        "Level ${activity.actLevel?? 1}",
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white
+                        ),
+                      ),
+                    ),
+
+                    // const SizedBox(
+                    //   height: 5,
+                    // ),
                     Container(
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
@@ -1309,9 +1551,25 @@ class _ActivityTabState extends State<ActivityTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     const SizedBox(
                       height: 5,
                     ),
+                    Container(
+                      // width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        "Level ${activity.actLevel?? 1}",
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white
+                        ),
+                      ),
+                    ),
+
+                    // const SizedBox(
+                    //   height: 5,
+                    // ),
                     Container(
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
@@ -1377,7 +1635,23 @@ class _ActivityTabState extends State<ActivityTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 5),
+
+                    const SizedBox(
+                      height: 5,
+                    ),
+                    Container(
+                      // width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        "Level ${activity.actLevel?? 1}",
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white
+                        ),
+                      ),
+                    ),
+
+                    // const SizedBox(height: 5),
                     Container(
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
@@ -1487,7 +1761,38 @@ class _ActivityTabState extends State<ActivityTab> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 5),
+
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Level ${activity.actLevel?? 1}",
+                          style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.white
+                          ),
+                        ),
+                      ),
+
+                      // const SizedBox(
+                      //   height: 5,
+                      // ),
+                      Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Level ${activity.actLevel?? 1}",
+                          style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.white
+                          ),
+                        ),
+                      ),
+
+                      // const SizedBox(height: 5),
                       Container(
                         // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
@@ -1605,7 +1910,23 @@ class _ActivityTabState extends State<ActivityTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 5),
+
+                    const SizedBox(
+                      height: 5,
+                    ),
+                    Container(
+                      // width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        "Level ${activity.actLevel?? 1}",
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white
+                        ),
+                      ),
+                    ),
+
+                    // const SizedBox(height: 5),
                     Container(
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
@@ -1681,7 +2002,23 @@ class _ActivityTabState extends State<ActivityTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 5),
+
+                    const SizedBox(
+                      height: 5,
+                    ),
+                    Container(
+                      // width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        "Level ${activity.actLevel?? 1}",
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white
+                        ),
+                      ),
+                    ),
+
+                    // const SizedBox(height: 5),
                     Container(
                       // width: MediaQuery.of(context).size.width * 0.8,
                       child: Text(
@@ -1771,7 +2108,23 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const SizedBox(height: 5),
+
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Container(
+                            // width: MediaQuery.of(context).size.width * 0.8,
+                            child: Text(
+                              "Level ${activity.actLevel?? 1}",
+                              style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.normal,
+                                  color: Colors.white
+                              ),
+                            ),
+                          ),
+
+                          // const SizedBox(height: 5),
                           Container(
                             // width: MediaQuery.of(context).size.width * 0.8,
                             child: Text(
@@ -1908,7 +2261,22 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const SizedBox(height: 5),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Container(
+                            // width: MediaQuery.of(context).size.width * 0.8,
+                            child: Text(
+                              "Level ${activity.actLevel?? 1}",
+                              style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.normal,
+                                  color: Colors.white
+                              ),
+                            ),
+                          ),
+
+                          // const SizedBox(height: 5),
                           Container(
                             // width: MediaQuery.of(context).size.width * 0.8,
                             child: Text(
@@ -2085,7 +2453,23 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const SizedBox(height: 5),
+
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Container(
+                            // width: MediaQuery.of(context).size.width * 0.8,
+                            child: Text(
+                              "Level ${activity.actLevel?? 1}",
+                              style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.normal,
+                                  // color: Colors.white
+                              ),
+                            ),
+                          ),
+
+                          // const SizedBox(height: 5),
                           Container(
                             // width: MediaQuery.of(context).size.width * 0.8,
                             child: Text(
@@ -2262,7 +2646,23 @@ class _ActivityTabState extends State<ActivityTab> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const SizedBox(height: 5),
+
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Container(
+                            // width: MediaQuery.of(context).size.width * 0.8,
+                            child: Text(
+                              "Level ${activity.actLevel?? 1}",
+                              style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.normal,
+                                  color: Colors.white
+                              ),
+                            ),
+                          ),
+
+                          // const SizedBox(height: 5),
                           Container(
                             // width: MediaQuery.of(context).size.width * 0.8,
                             child: Text(
@@ -2399,9 +2799,25 @@ class _ActivityTabState extends State<ActivityTab> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+
                       const SizedBox(
                         height: 5,
                       ),
+                      Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Level ${activity.actLevel?? 1}",
+                          style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.white
+                          ),
+                        ),
+                      ),
+
+                      // const SizedBox(
+                      //   height: 5,
+                      // ),
                       Container(
                         // width: MediaQuery.of(context).size.width * 0.8,
                         child: Text(
@@ -2521,9 +2937,25 @@ class _ActivityTabState extends State<ActivityTab> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+
                       const SizedBox(
                         height: 5,
                       ),
+                      Container(
+                        // width: MediaQuery.of(context).size.width * 0.8,
+                        child: Text(
+                          "Level ${activity.actLevel?? 1}",
+                          style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.white
+                          ),
+                        ),
+                      ),
+
+                      // const SizedBox(
+                      //   height: 5,
+                      // ),
                       Container(
                         width: screenWidthRecognizer(context) - 110,
                         child: Text(

@@ -39,6 +39,7 @@ class Data implements ApiRequestResponse {
   ActMessageSubtitle? actMessageSubtitle;
   String? actType;
   int? userId;
+  int? actLevel;
   String? createdAt;
   String? updatedAt;
   bool? isExpanded = false;
@@ -50,6 +51,7 @@ class Data implements ApiRequestResponse {
       this.actMessageSubtitle,
       this.actType,
       this.userId,
+      this.actLevel,
       this.createdAt,
       this.updatedAt,
       this.isExpanded = false});
@@ -64,6 +66,7 @@ class Data implements ApiRequestResponse {
         : null;
     actType = json['act_type'];
     userId = json['user_id'];
+    actLevel = json['act_level'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     isExpanded = false;
@@ -81,6 +84,7 @@ class Data implements ApiRequestResponse {
     }
     data['act_type'] = actType;
     data['user_id'] = userId;
+    data['act_level'] = actLevel;
     data['createdAt'] = createdAt;
     data['updatedAt'] = updatedAt;
     return data;
