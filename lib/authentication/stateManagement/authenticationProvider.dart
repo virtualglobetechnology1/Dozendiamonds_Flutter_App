@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 
 class AuthenticationProvider extends ChangeNotifier {
+  AuthenticationProvider(this.navigatorKey);
+
+  final GlobalKey<NavigatorState> navigatorKey;
+
   TextEditingController _forgotPasswordEmailController =
       TextEditingController();
   int _countdown = 0;

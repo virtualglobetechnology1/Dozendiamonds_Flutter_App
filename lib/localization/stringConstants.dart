@@ -33,7 +33,7 @@ class StringConstants {
   String alreadyHaveAccount = "Already a user? Click here to ";
   String logInText = "Log In";
   String forgotPassword = "Forgot Password";
-  String forgortPasswordSubTitle =
+  String forgotPasswordSubTitle =
       "Enter the email associated with your account.";
 
   String sixDigitVerification =

@@ -15,6 +15,7 @@ import '../../ZM_mpin/screens/mpin_generation_page.dart';
 import '../../ZM_mpin/screens/mpin_generation_page_new.dart';
 import '../../ZM_mpin/screens/mpin_validator_page.dart';
 import '../../ZM_mpin/screens/mpin_validator_page_new.dart';
+import '../../login/screens/enter_new_password_screen_new.dart';
 import '../../login/screens/forgot_password_screen.dart';
 import '../../login/screens/login_page.dart';
 import '../../login/screens/login_page_new.dart';
@@ -41,21 +42,22 @@ class _NavigateAuthenticationScreenState
         // MpinValidatorPage(fetchUserData: true), // 3
         MpinValidatorPageNew(), // 2
         MpinValidatorPageNew(fetchUserData: true), // 3
-        ForgotPasswordScreenNew(), // 4
-        ForgotPasswordVerificationScreen(), // 5
+        ForgotPasswordScreenNew(), // 5
         // ForgotPasswordScreen(), // 4
         // LoginPage(forgotMpin: true,), // 5
         LoginPageNew(
           forgotMpin: true,
-        ), // 6
+        ), // 5
         // MpinGenerationPage(
         //   regId: navigateAuthenticationProvider.regId,
         // ), // 6
         MpinGenerationPageNew(
           regId: navigateAuthenticationProvider.regId,
-        ), // 7
+        ), // 6
 
-        VerifyEmailScreenNew(), // 8
+        VerifyEmailScreenNew(), // 7
+        ForgotPasswordVerificationScreen(), // 8
+        EnterNewPasswordScreenNew() // 9
       ];
 
   @override

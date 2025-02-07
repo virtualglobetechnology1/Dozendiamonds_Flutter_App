@@ -306,12 +306,12 @@ class _AnalysisAverageCostVsNumberOfStocksScreenState extends State<AnalysisAver
                     // tooltipData
                     //     .add(LineTooltipItem("", TextStyle(fontSize: 0)));
                     tooltipData.add(LineTooltipItem(
-                        "Average Cost: ${value[i].y.toStringAsFixed(2)}\n${i == 0 ? 'Number of Cost: ${value[i].x}\n' : ''}",
+                        "Average Cost: ${value[i].y.toStringAsFixed(2)}\n${i == 0 ? 'Number of Stocks: ${value[i].x}\n' : ''}",
                         TextStyle(color: Colors.white),
                         textAlign: TextAlign.left));
                   } else {
                     tooltipData.add(LineTooltipItem(
-                        "Average Cost: ${value[i].y.toStringAsFixed(2)}\n${i == 0 ? 'Number of Cost: ${value[i].x}\n' : ''}",
+                        "Average Cost: ${value[i].y.toStringAsFixed(2)}\n${i == 0 ? 'Number of Stocks: ${value[i].x}\n' : ''}",
                         TextStyle(color: Colors.white),
                         textAlign: TextAlign.left));
                   }

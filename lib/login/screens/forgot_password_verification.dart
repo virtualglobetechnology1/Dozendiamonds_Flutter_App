@@ -72,53 +72,58 @@ class _ForgotPasswordVerificationScreenState
 
   Future<void> _submitOtp() async {
     if (textEditingController.text.length < 6) return;
-    progressbar(context);
+    // progressbar(context);
     final pref = await SharedPreferences.getInstance();
-    MpinRestApiService()
-        .getValidateMpin(
-      GetValidateMpinRequest(
-        userId: pref.getInt("reg_id").toString(),
-        mPinNo: textEditingController.text,
-      ),
-    )
-        .then((value) {
-      Navigator.of(context).pop();
-      if (value!.status!) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => const CommonScreen()),
-        );
-      }
-    }).catchError((err) {
-      textEditingController.clear();
-      Navigator.pop(context);
-      if (err is HttpApiException) {
-        if (err.errorTitle == "User not found") {
-          Fluttertoast.showToast(msg: err.errorTitle);
-          SharedPreferences.getInstance().then((value) async {
-            await value.remove("reg_id");
-            await value.remove("reg_user");
-            navigateAuthenticationProvider.selectedIndex = 1;
-            Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => NavigateAuthenticationScreen()),
-              (Route<dynamic> route) => false,
-            );
-          });
-        } else {
-          restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
-        }
-      } else {
-        restApiErrorDialog(context,
-            error: HttpApiException(
-              errorCode: 400,
-              errorTitle: "Something went wrong please try again later",
-              errorSuggestion: "Try using mobile network",
-            ),
-            apiState: _apiStateProvider!);
-      }
-    });
+
+    navigateAuthenticationProvider.previousIndex =
+        navigateAuthenticationProvider.selectedIndex;
+    navigateAuthenticationProvider.selectedIndex = 9;
+
+    // MpinRestApiService()
+    //     .getValidateMpin(
+    //   GetValidateMpinRequest(
+    //     userId: pref.getInt("reg_id").toString(),
+    //     mPinNo: textEditingController.text,
+    //   ),
+    // )
+    //     .then((value) {
+    //   Navigator.of(context).pop();
+    //   if (value!.status!) {
+    //     Navigator.pushReplacement(
+    //       context,
+    //       MaterialPageRoute(builder: (context) => const CommonScreen()),
+    //     );
+    //   }
+    // }).catchError((err) {
+    //   textEditingController.clear();
+    //   Navigator.pop(context);
+    //   if (err is HttpApiException) {
+    //     if (err.errorTitle == "User not found") {
+    //       Fluttertoast.showToast(msg: err.errorTitle);
+    //       SharedPreferences.getInstance().then((value) async {
+    //         await value.remove("reg_id");
+    //         await value.remove("reg_user");
+    //         navigateAuthenticationProvider.selectedIndex = 1;
+    //         Navigator.pushAndRemoveUntil(
+    //           context,
+    //           MaterialPageRoute(
+    //               builder: (context) => NavigateAuthenticationScreen()),
+    //           (Route<dynamic> route) => false,
+    //         );
+    //       });
+    //     } else {
+    //       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
+    //     }
+    //   } else {
+    //     restApiErrorDialog(context,
+    //         error: HttpApiException(
+    //           errorCode: 400,
+    //           errorTitle: "Something went wrong please try again later",
+    //           errorSuggestion: "Try using mobile network",
+    //         ),
+    //         apiState: _apiStateProvider!);
+    //   }
+    // });
   }
 
   String maskEmail(String email) {
