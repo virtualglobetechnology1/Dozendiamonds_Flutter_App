@@ -39,6 +39,22 @@ class ActivityProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  List<String?> levelType = [
+    "LEVEL1",
+    "LEVEL2",
+    "LEVEL3",
+    "LEVEL4",
+  ];
+
+  String _selectedLevelType = "LEVEL1";
+
+  String get selectedLevelType => _selectedLevelType;
+
+  set selectedLevelType(String value) {
+    _selectedLevelType = value;
+    notifyListeners();
+  }
+
   Future<bool> fetchActivities() async {
     print("inside fetchActivities");
     try {
@@ -57,7 +73,7 @@ class ActivityProvider extends ChangeNotifier {
       }
 
       GetNewUserActivityResponse? res =
-          await ActivityRestApiService().getNewUserActivity(sortType, sortAs);
+          await ActivityRestApiService().getNewUserActivity(sortType, sortAs, selectedLevelType);
       if (res?.status == true && res?.data != null) {
         _isLoading = false;
         _activities = res;
