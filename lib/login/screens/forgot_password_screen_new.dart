@@ -1,3 +1,4 @@
+import 'package:dozen_diamond/authentication/stateManagement/authenticationProvider.dart';
 import 'package:dozen_diamond/create_ladder_easy/widgets/custom_container.dart';
 import 'package:dozen_diamond/global/widgets/my_text_field.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
@@ -27,13 +28,13 @@ class ForgotPasswordScreenNew extends StatefulWidget {
 }
 
 class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
-  final emailController = TextEditingController();
+  late AuthenticationProvider authenticationProvider;
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
   ApiStateProvider? _apiStateProvider;
   final bool _isObscure1 = false;
   String emailFieldError = "";
-  bool showEmailFieldError = false;
+  bool showEmailFieldError = true;
   StringConstants strings = StringConstants();
   @override
   void initState() {
@@ -44,7 +45,8 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
   Future<void> forgotPassword() async {
     try {
       await LoginRestApiService().forgotPassword(ForgotPasswordRequest(
-        email: emailController.text.toString(),
+        email: authenticationProvider.forgotPasswordEmailController.text
+            .toString(),
       ));
       ApiStateProvider().resetApiRetry();
       if (mounted) {
@@ -52,15 +54,12 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
             msg:
                 'Email sent successfully to registered email ID containing OTP to reset password.',
             backgroundColor: Colors.black38);
-        showDialog(
-          context: context,
-          builder: (context) {
-            return const ForgotPasswordDialog();
-          },
-        );
+        navigateAuthenticationProvider.previousIndex =
+            navigateAuthenticationProvider.selectedIndex;
+        navigateAuthenticationProvider.selectedIndex = 5;
       }
     } on HttpApiException catch (err) {
-      emailController.clear();
+      authenticationProvider.forgotPasswordEmailController.clear();
       restApiErrorDialog(context,
           error: err, action: forgotPassword, apiState: _apiStateProvider!);
     }
@@ -69,6 +68,8 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
+    authenticationProvider =
+        Provider.of<AuthenticationProvider>(context, listen: true);
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
 
@@ -86,10 +87,27 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
             child: Scaffold(
               appBar: AppBar(
                   backgroundColor: Colors.transparent,
+                  title: InkWell(
+                    onTap: () {
+                      navigateAuthenticationProvider.selectedIndex =
+                          navigateAuthenticationProvider.previousIndex;
+                      navigateAuthenticationProvider.previousIndex =
+                          navigateAuthenticationProvider.selectedIndex;
+                    },
+                    child: Text(
+                      "Go Back",
+                      style: GoogleFonts.poppins(
+                          color: Colors.white,
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w500),
+                    ),
+                  ),
+                  leadingWidth: 15,
                   leading: IconButton(
                     icon: const Icon(
-                      Icons.arrow_back_ios,
+                      Icons.arrow_back,
                       color: Colors.white,
+                      size: 15,
                     ),
                     onPressed: () {
                       navigateAuthenticationProvider.selectedIndex =
@@ -156,7 +174,7 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
         SizedBox(
           height: 40,
           child: MyTextField(
-            controller: emailController,
+            controller: authenticationProvider.forgotPasswordEmailController,
             elevation: 0,
             autovalidateMode: AutovalidateMode.onUserInteraction,
             margin: EdgeInsets.zero,
@@ -215,17 +233,16 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
                     padding: const EdgeInsets.only(left: 16, right: 16.0),
                     child: CustomContainer(
                       onTap: () {
-                        //  if (_formkey.currentState?.validate() == true ||
-                        //               selectedMobileNumberCode != null) {
-                        //             if (selectedMobileNumberCode == null) {
-                        //               showCustomAlertDialogFromHelper(
-                        //                   context, "Please select country code");
-                        //             } else {
-
-                        //   }
-                        // }
+                        if (!showEmailFieldError &&
+                            authenticationProvider
+                                    .forgotPasswordEmailController.text !=
+                                "") {
+                          forgotPassword();
+                        } else {
+                          Fluttertoast.showToast(msg: "Enter Email");
+                        }
                       },
-                      backgroundColor: !showEmailFieldError && false
+                      backgroundColor: !showEmailFieldError
                           ? Color(0xfff0f0f0)
                           : Color.fromRGBO(168, 168, 168, 1),
                       borderRadius: 12,
@@ -235,7 +252,7 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
                         child: Text(
                           strings.continueButton,
                           style: GoogleFonts.poppins(
-                              color: !showEmailFieldError && false
+                              color: !showEmailFieldError
                                   ? Colors.black
                                   : Color.fromRGBO(242, 242, 242, 1),
                               fontSize: 14,
