@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dozen_diamond/ZL_Register/screens/signup_page_new.dart';
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:dozen_diamond/login/screens/forgot_password_screen_new.dart';
+import 'package:dozen_diamond/login/screens/forgot_password_verification.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -14,6 +15,7 @@ import '../../ZM_mpin/screens/mpin_generation_page.dart';
 import '../../ZM_mpin/screens/mpin_generation_page_new.dart';
 import '../../ZM_mpin/screens/mpin_validator_page.dart';
 import '../../ZM_mpin/screens/mpin_validator_page_new.dart';
+import '../../login/screens/enter_new_password_screen_new.dart';
 import '../../login/screens/forgot_password_screen.dart';
 import '../../login/screens/login_page.dart';
 import '../../login/screens/login_page_new.dart';
@@ -54,6 +56,8 @@ class _NavigateAuthenticationScreenState
         ), // 6
 
         VerifyEmailScreenNew(), // 7
+        ForgotPasswordVerificationScreen(), // 8
+        EnterNewPasswordScreenNew() // 9
       ];
 
   @override

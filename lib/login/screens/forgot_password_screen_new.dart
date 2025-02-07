@@ -56,7 +56,7 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
             backgroundColor: Colors.black38);
         navigateAuthenticationProvider.previousIndex =
             navigateAuthenticationProvider.selectedIndex;
-        navigateAuthenticationProvider.selectedIndex = 5;
+        navigateAuthenticationProvider.selectedIndex = 8;
       }
     } on HttpApiException catch (err) {
       authenticationProvider.forgotPasswordEmailController.clear();
@@ -163,7 +163,7 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
   }
 
   Widget forgetPasswordSubtitle(BuildContext context) {
-    return Text(strings.forgortPasswordSubTitle, style: strings.subtitleStyle);
+    return Text(strings.forgotPasswordSubTitle, style: strings.subtitleStyle);
   }
 
   Widget emailFieldForForgotPassword(BuildContext context) {
@@ -171,6 +171,11 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(strings.email, style: strings.aboveFieldText),
+
+        SizedBox(
+          height: 3
+        ),
+
         SizedBox(
           height: 40,
           child: MyTextField(
