@@ -345,7 +345,10 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                     elevation: 0,
                     isLabelEnabled: false,
                     borderWidth: 1,
-                    fillColor: Colors.transparent,
+                    // fillColor: Colors.transparent,
+                    fillColor: (themeProvider.defaultTheme)
+                        ? Color(0XFFF5F5F5)
+                        : Color(0xFF15181F),
                     contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
 
                     onChanged: (value) {
@@ -474,7 +477,9 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                     elevation: 0,
                     isLabelEnabled: false,
                     borderWidth: 1,
-                    fillColor: Colors.transparent,
+                    fillColor: (themeProvider.defaultTheme)
+                                ? Color(0XFFF5F5F5)
+                                : Color(0xFF15181F),
                     contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
                     onChanged: (value) {
                       createLadderEasyProvider.validateNumberOfStepsAbove();
@@ -587,7 +592,10 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                     counterText: "",
                     isLabelEnabled: false,
                     borderWidth: 1,
-                    fillColor: Colors.transparent,
+                    // fillColor: Colors.transparent,
+                    fillColor: (themeProvider.defaultTheme)
+                        ? Color(0XFFF5F5F5)
+                        : Color(0xFF15181F),
                     contentPadding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
                     onChanged: (value) {
                       createLadderEasyProvider.validateNumberOfStepsAbove();
