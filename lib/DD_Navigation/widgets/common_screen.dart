@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:dozen_diamond/F_Funds/screens/add_funds_new.dart';
 import 'package:dozen_diamond/global/stateManagement/app_config_provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -76,6 +77,10 @@ class _CommonScreenState extends State<CommonScreen> {
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
         ),
+        // AddFundsNew(
+        //   updateIndex: navigationProvider.onItemTapped,
+        //   isAuthenticationPresent: true,
+        // ),
         MainPage(
           enableBackButton: false,
           enableMenuButton: true,

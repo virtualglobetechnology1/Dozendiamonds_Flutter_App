@@ -75,55 +75,40 @@ class _ForgotPasswordVerificationScreenState
     // progressbar(context);
     final pref = await SharedPreferences.getInstance();
 
-    navigateAuthenticationProvider.previousIndex =
-        navigateAuthenticationProvider.selectedIndex;
-    navigateAuthenticationProvider.selectedIndex = 9;
+    // navigateAuthenticationProvider.previousIndex =
+    //     navigateAuthenticationProvider.selectedIndex;
+    // navigateAuthenticationProvider.selectedIndex = 9;
 
-    // MpinRestApiService()
-    //     .getValidateMpin(
-    //   GetValidateMpinRequest(
-    //     userId: pref.getInt("reg_id").toString(),
-    //     mPinNo: textEditingController.text,
-    //   ),
-    // )
-    //     .then((value) {
-    //   Navigator.of(context).pop();
-    //   if (value!.status!) {
-    //     Navigator.pushReplacement(
-    //       context,
-    //       MaterialPageRoute(builder: (context) => const CommonScreen()),
-    //     );
-    //   }
-    // }).catchError((err) {
-    //   textEditingController.clear();
-    //   Navigator.pop(context);
-    //   if (err is HttpApiException) {
-    //     if (err.errorTitle == "User not found") {
-    //       Fluttertoast.showToast(msg: err.errorTitle);
-    //       SharedPreferences.getInstance().then((value) async {
-    //         await value.remove("reg_id");
-    //         await value.remove("reg_user");
-    //         navigateAuthenticationProvider.selectedIndex = 1;
-    //         Navigator.pushAndRemoveUntil(
-    //           context,
-    //           MaterialPageRoute(
-    //               builder: (context) => NavigateAuthenticationScreen()),
-    //           (Route<dynamic> route) => false,
-    //         );
-    //       });
-    //     } else {
-    //       restApiErrorDialog(context, error: err, apiState: _apiStateProvider!);
-    //     }
-    //   } else {
-    //     restApiErrorDialog(context,
-    //         error: HttpApiException(
-    //           errorCode: 400,
-    //           errorTitle: "Something went wrong please try again later",
-    //           errorSuggestion: "Try using mobile network",
-    //         ),
-    //         apiState: _apiStateProvider!);
-    //   }
-    // });
+    try {
+
+      Map<String, dynamic> request = {
+        "otp": textEditingController.text,
+      };
+
+      final value = await LoginRestApiService().verifyOtpForResetPassword(request);
+
+      if (value) {
+
+        navigateAuthenticationProvider.forgotPasswordOtp = textEditingController.text;
+
+        navigateAuthenticationProvider.previousIndex =
+            navigateAuthenticationProvider.selectedIndex;
+        navigateAuthenticationProvider.selectedIndex = 9;
+      } else {
+        Fluttertoast.showToast(
+            msg:
+            'Invalid OTP',
+            backgroundColor: Colors.black38);
+
+      }
+    } on HttpApiException catch (err) {
+      restApiErrorDialog(context,
+          error: err, action: _submitOtp, apiState: _apiStateProvider!);
+      // Fluttertoast.showToast(
+      //     msg:
+      //     'Invalid OTP',
+      //     backgroundColor: Colors.black38);
+    }
   }
 
   String maskEmail(String email) {
