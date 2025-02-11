@@ -15,6 +15,7 @@ import 'package:dozen_diamond/ZH_analysisPriceVsNumberOfStocks/stateManagement/a
 import 'package:dozen_diamond/ZI_Search/stateManagement/search_provider.dart';
 import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/ZZZZ_main/services/push_notification.dart';
+import 'package:dozen_diamond/authentication/stateManagement/authenticationProvider.dart';
 import 'package:dozen_diamond/create_ladder_detailed/stateManagement/create_ladder_provider.dart';
 import 'package:dozen_diamond/firebase_options.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
@@ -131,6 +132,8 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: DateTimeProvider()),
         ChangeNotifierProvider.value(value: NavigationProvider()),
         ChangeNotifierProvider.value(
+            value: AuthenticationProvider(navigatorKey)),
+        ChangeNotifierProvider.value(
             value: LadderAddOrWithdrawCashProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: SearchProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: ApiStateProvider()),
@@ -171,7 +174,8 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: StrategiesProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: AppConfigProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: KycProvider(navigatorKey)),
-        ChangeNotifierProvider.value(value: WelcomeScreensProvider(navigatorKey)),
+        ChangeNotifierProvider.value(
+            value: WelcomeScreensProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(
