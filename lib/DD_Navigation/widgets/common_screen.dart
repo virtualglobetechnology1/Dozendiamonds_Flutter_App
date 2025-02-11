@@ -73,14 +73,14 @@ class _CommonScreenState extends State<CommonScreen> {
   final DataStrings dataStrings = DataStrings();
 
   List get pages => [
-        AddFunds(
-          updateIndex: navigationProvider.onItemTapped,
-          isAuthenticationPresent: true,
-        ),
-        // AddFundsNew(
+        // AddFunds(
         //   updateIndex: navigationProvider.onItemTapped,
         //   isAuthenticationPresent: true,
         // ),
+        AddFundsNew(
+          updateIndex: navigationProvider.onItemTapped,
+          isAuthenticationPresent: true,
+        ),
         MainPage(
           enableBackButton: false,
           enableMenuButton: true,
