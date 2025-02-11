@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../../authentication/stateManagement/authenticationProvider.dart';
 import '../../create_ladder_easy/widgets/custom_container.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
+import '../../global/models/http_api_exception.dart';
+import '../../global/widgets/error_dialog.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../localization/stringConstants.dart';
 import '../../navigateAuthentication/stateManagement/navigate_authentication_provider.dart';
+import '../services/login_rest_api_service.dart';
 
 class EnterNewPasswordScreenNew extends StatefulWidget {
   const EnterNewPasswordScreenNew({super.key});
@@ -30,6 +34,56 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
 
   String confirmPasswordFieldError = "";
   bool showConfirmPasswordFieldError = false;
+
+  ApiStateProvider? _apiStateProvider;
+
+  @override
+  void initState() {
+    super.initState();
+    _apiStateProvider = Provider.of(context, listen: false);
+  }
+
+  Future<void> _submitPassword() async {
+
+    // navigateAuthenticationProvider.previousIndex =
+    //     navigateAuthenticationProvider.selectedIndex;
+    // navigateAuthenticationProvider.selectedIndex = 9;
+
+    try {
+
+      Map<String, dynamic> request = {
+        "otp": navigateAuthenticationProvider.forgotPasswordOtp,
+        "new_password": passwordTextEditingController.text,
+        "confirm_password": confirmPasswordTextEditingController.text,
+      };
+
+      final value = await LoginRestApiService().resetPassword(request);
+
+      if (value) {
+
+        navigateAuthenticationProvider.previousIndex =
+            navigateAuthenticationProvider.selectedIndex;
+        navigateAuthenticationProvider.selectedIndex = 1;
+      } else {
+        Fluttertoast.showToast(
+            msg:
+            'Invalid Password',
+            backgroundColor: Colors.black38);
+
+      }
+    } on HttpApiException catch (err) {
+      // Fluttertoast.showToast(
+      //     msg:
+      //     'Invalid Password',
+      //     backgroundColor: Colors.black38);
+      restApiErrorDialog(context,
+          error: err, action: _submitPassword, apiState: _apiStateProvider!);
+
+      // navigateAuthenticationProvider.previousIndex =
+      //     navigateAuthenticationProvider.selectedIndex;
+      // navigateAuthenticationProvider.selectedIndex = 1;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -166,7 +220,9 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
             controller: passwordTextEditingController,
             isPasswordField: true,
             labelText: '',
-            onChanged: (String) {},
+            onChanged: (String) {
+
+            },
           ),
         ),
         (showPasswordFieldError)
@@ -214,7 +270,19 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
             controller: confirmPasswordTextEditingController,
             isPasswordField: true,
             labelText: '',
-            onChanged: (String) {},
+            onChanged: (String) {
+              if(confirmPasswordTextEditingController.text != passwordTextEditingController.text) {
+                showConfirmPasswordFieldError = true;
+                confirmPasswordFieldError = "Password Should match.";
+              } else {
+                showConfirmPasswordFieldError = false;
+                confirmPasswordFieldError = "";
+              }
+
+              setState(() {
+
+              });
+            },
           ),
         ),
         (showConfirmPasswordFieldError)
@@ -250,6 +318,46 @@ class _EnterNewPasswordScreenNewState extends State<EnterNewPasswordScreenNew> {
                     padding: const EdgeInsets.only(left: 16, right: 16.0),
                     child: CustomContainer(
                       onTap: () {
+
+                        if(passwordTextEditingController.text == "") {
+                          passwordFieldError = 'Enter New Password';
+                          showPasswordFieldError = true;
+                        } else if(confirmPasswordTextEditingController.text == "") {
+                          confirmPasswordFieldError = 'Enter Confirm Password';
+                          showConfirmPasswordFieldError = true;
+                        } else if(passwordTextEditingController.text != confirmPasswordTextEditingController.text) {
+                          passwordFieldError = 'Password does not match';
+                          showPasswordFieldError = true;
+
+                          confirmPasswordFieldError = 'Password does not match';
+                          showConfirmPasswordFieldError = true;
+                        } else {
+
+                          final passwordRegex = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$');
+
+                          if(passwordRegex.hasMatch(passwordTextEditingController.text)) {
+                            passwordFieldError = '';
+                            showPasswordFieldError = false;
+
+                            confirmPasswordFieldError = '';
+                            showConfirmPasswordFieldError = false;
+                            _submitPassword();
+
+                          } else {
+
+                            passwordFieldError = 'Password must container number, one capital and small latter and one special character';
+                            showPasswordFieldError = true;
+
+                            confirmPasswordFieldError = 'Password must container number, one capital and small latter and one special character';
+                            showConfirmPasswordFieldError = true;
+
+                          }
+
+                        }
+
+                        setState(() {
+
+                        });
 
                       },
                       backgroundColor:

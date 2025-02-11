@@ -29,6 +29,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../authentication/stateManagement/authenticationProvider.dart';
 import '../../broker_info/stateManagement/broker_info_provider.dart';
 import '../../create_ladder_easy/stateManagement/create_ladder_easy_provider.dart';
 import '../../global/services/stock_price_listener.dart';
@@ -172,6 +173,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider.value(value: AppConfigProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: KycProvider(navigatorKey)),
         ChangeNotifierProvider.value(value: WelcomeScreensProvider(navigatorKey)),
+        ChangeNotifierProvider.value(value: AuthenticationProvider(navigatorKey)),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

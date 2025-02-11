@@ -39,4 +39,13 @@ class NavigateAuthenticationProvider extends ChangeNotifier {
     _selectedEmail = value;
     notifyListeners();
   }
+
+  String _forgotPasswordOtp = "";
+
+  String get forgotPasswordOtp => _forgotPasswordOtp;
+
+  set forgotPasswordOtp(String value) {
+    _forgotPasswordOtp = value;
+    notifyListeners();
+  }
 }

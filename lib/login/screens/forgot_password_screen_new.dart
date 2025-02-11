@@ -89,10 +89,13 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
                   backgroundColor: Colors.transparent,
                   title: InkWell(
                     onTap: () {
-                      navigateAuthenticationProvider.selectedIndex =
-                          navigateAuthenticationProvider.previousIndex;
+                      print(navigateAuthenticationProvider.selectedIndex);
+                      navigateAuthenticationProvider.selectedIndex = 1;
+                          // navigateAuthenticationProvider.previousIndex;
                       navigateAuthenticationProvider.previousIndex =
                           navigateAuthenticationProvider.selectedIndex;
+
+                      print(navigateAuthenticationProvider.selectedIndex);
                     },
                     child: Text(
                       "Go Back",
@@ -110,8 +113,8 @@ class _ForgotPasswordScreenNewState extends State<ForgotPasswordScreenNew> {
                       size: 15,
                     ),
                     onPressed: () {
-                      navigateAuthenticationProvider.selectedIndex =
-                          navigateAuthenticationProvider.previousIndex;
+                      navigateAuthenticationProvider.selectedIndex = 1;
+                          // navigateAuthenticationProvider.previousIndex;
                       navigateAuthenticationProvider.previousIndex =
                           navigateAuthenticationProvider.selectedIndex;
                       // navigateAuthenticationProvider.selectedIndex = 4;

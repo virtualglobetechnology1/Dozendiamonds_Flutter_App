@@ -29,6 +29,7 @@ class LoginRestApiService {
       var accessToken = await _generateToken;
 
       var url = Uri.parse("${baseUrl}forgetpassword");
+      // var url = Uri.parse("https://api-app.dozendiamonds.com/user/forgetpassword");
       var payload = json.encode(forgotPasswordRequest.toJson());
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
@@ -89,6 +90,57 @@ class LoginRestApiService {
       if (httpStatusChecker(response)) {
         dynamic apiResponse = jsonDecode(response.body);
         return LoginUserResponse().fromJson(apiResponse);
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+  Future<bool> verifyOtpForResetPassword(
+      Map<String, dynamic>? requestBody) async {
+    try {
+      var accessToken = await _generateToken;
+
+      // var payload = json.encode(partialOrderGenerationRequest.toJson());
+      var payload = json.encode(requestBody);
+      print(payload);
+
+      var url = Uri.parse("${baseUrl}verifyOtpForResetPassword");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return true;
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
+
+
+  Future<bool> resetPassword(
+      Map<String, dynamic>? requestBody) async {
+    try {
+      var accessToken = await _generateToken;
+
+      // var payload = json.encode(partialOrderGenerationRequest.toJson());
+      var payload = json.encode(requestBody);
+      print(payload);
+
+      var url = Uri.parse("${baseUrl}resetPassword");
+      var response = await http.post(url, body: payload, headers: {
+        "Content-Type": "application/json",
+        ApiConstant.authorizationHeaderKeyName: accessToken,
+      });
+      print(response.body);
+      if (httpStatusChecker(response)) {
+        return true;
       } else {
         throw HttpApiException(errorCode: 404);
       }
