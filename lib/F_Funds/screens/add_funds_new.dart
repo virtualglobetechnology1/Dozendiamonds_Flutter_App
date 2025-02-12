@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
+import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/constants/custom_colors_light.dart';
@@ -151,18 +152,44 @@ class _AddFundsNewState extends State<AddFundsNew> {
               child: Container(
                 width: screenWidth,
                 child: Scaffold(
+                  drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
                   key: _key,
                   // backgroundColor: Colors.red,
                   backgroundColor: (themeProvider.defaultTheme)
                       ? Color(0XFFF5F5F5)
                       : Color(0xFF15181F),
+                  appBar: PreferredSize(
+                    preferredSize: Size.fromHeight(42),
+                    child: AppBar(
+                      backgroundColor: Color(0xff2C2C31),
+                      leading: InkWell(
+                        onTap: () {
+                          _key.currentState!.openDrawer();
+                        },
+                        child: Icon(
+                          Icons.menu,
+                          color: Colors.white,
+                        ),
+                      ),
+                      actions: [
+                        Icon(
+                          Icons.lightbulb_outline,
+                          color: Colors.white,
+                        ),
+
+                        SizedBox(
+                          width: 10,
+                        ),
+                      ],
+                    ),
+                  ),
                   body: Center(
                     child: ListView(
                       shrinkWrap: true,
                       children: [
 
                         SizedBox(
-                          height: 65, //30, //65,
+                          height: 10, //65,
                         ),
 
                         Padding(
@@ -216,8 +243,8 @@ class _AddFundsNewState extends State<AddFundsNew> {
               ),
             ),
       
-            CustomHomeAppBarWithProvider(
-                backButton: false, leadingAction: _triggerDrawer),
+            // CustomHomeAppBarWithProvider(
+            //     backButton: false, leadingAction: _triggerDrawer),
           ],
         ),
       ),
@@ -1011,15 +1038,24 @@ class _AddFundsNewState extends State<AddFundsNew> {
                     _currencyFieldsWidget("Realized Profit", customHomeAppBarProvider.getUserAccountDetails?.data?.accountRealizedProfit),
         
                     _currencyFieldsWidget("NAV", netAssetValue),
+
+                    Padding(
+                      padding: const EdgeInsets.only(left: 12.0),
+                      child: Column(
+                        children: [
+                          if (Provider.of<CustomHomeAppBarProvider>(context).accountInfoBarFieldVisibility.showUnallocatedCashLeftForTrading)
+                            _currencyFieldsWidget("(a)Unallocated cash", customHomeAppBarProvider.getUserAccountDetails?.data?.accountUnallocatedCash),
+
+                          if (Provider.of<CustomHomeAppBarProvider>(context).accountInfoBarFieldVisibility.showCashNeededForActiveLadders)
+                            _currencyFieldsWidget("(b)Cash needed for ladders", customHomeAppBarProvider.getUserAccountDetails?.data?.accountCashNeededForActiveLadders),
+
+                          if (Provider.of<CustomHomeAppBarProvider>(context).accountInfoBarFieldVisibility.showExtraCash)
+                            _extraCashWidget("Extra cash (c)left/(d)generated", customHomeAppBarProvider.getUserAccountDetails?.data?.accountExtraCashLeft, customHomeAppBarProvider.getUserAccountDetails?.data?.accountExtraCashGenerated),
+                        ],
+                      ),
+                    ),
         
-                    if (Provider.of<CustomHomeAppBarProvider>(context).accountInfoBarFieldVisibility.showUnallocatedCashLeftForTrading)
-                      _currencyFieldsWidget("(a)Unallocated cash", customHomeAppBarProvider.getUserAccountDetails?.data?.accountUnallocatedCash),
-        
-                    if (Provider.of<CustomHomeAppBarProvider>(context).accountInfoBarFieldVisibility.showCashNeededForActiveLadders)
-                      _currencyFieldsWidget("(b)Cash needed for ladders", customHomeAppBarProvider.getUserAccountDetails?.data?.accountCashNeededForActiveLadders),
-        
-                    if (Provider.of<CustomHomeAppBarProvider>(context).accountInfoBarFieldVisibility.showExtraCash)
-                      _extraCashWidget("Extra cash (c)left/(d)generated", customHomeAppBarProvider.getUserAccountDetails?.data?.accountExtraCashLeft, customHomeAppBarProvider.getUserAccountDetails?.data?.accountExtraCashGenerated),
+
         
                     if (Provider.of<CustomHomeAppBarProvider>(context).accountInfoBarFieldVisibility.showCashForNewLadders)
                       _currencyFieldsWidget("Cash for new ladders(a+c)", customHomeAppBarProvider.getUserAccountDetails?.data?.accountCashForNewLadders),
@@ -1034,6 +1070,11 @@ class _AddFundsNewState extends State<AddFundsNew> {
                       endIndent: 5,
                       indent: 5,
                     ),
+
+                    // Divider(
+                    //   color: Color(0xff2c2c31),
+                    //   thickness: 1,
+                    // ),
         
                     _unitsFieldWidget("Number of tickers", customHomeAppBarProvider.getUserAccountDetails?.data?.accountSelectedTickersCount),
         
