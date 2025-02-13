@@ -32,9 +32,13 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
   late CreateLadderProvider stateProvider;
   late ThemeProvider themeProvider;
   ScrollController _scrollbar = ScrollController();
+
+  @override
   void initState() {
+    print("inside init state");
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      print("inside add post frame callback");
       prepareScreen();
     });
   }
@@ -52,7 +56,10 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
     navigationProvider =
         Provider.of<NavigationProvider>(context, listen: false);
 
+    print("before goint in if");
+    print(createLadderEasyProvider.ladderDetailsList.isNotEmpty);
     if (createLadderEasyProvider.ladderDetailsList.isNotEmpty) {
+      print("iside if");
       createLadderEasyProvider.tickerId =
           createLadderEasyProvider.ladderDetailsList[0].ladTickerId!.toString();
       createLadderEasyProvider.ticker =

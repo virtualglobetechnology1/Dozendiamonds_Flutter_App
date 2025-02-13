@@ -92,7 +92,7 @@ class _LadderCreationOptionScreenState
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
               ),
-              onPressed: () {
+              onPressed: () async {
                 // Clear the ladder details list and fill in details
                 widget.createLadderEasyProvider.ladderDetailsList.clear();
                 for (int i = widget.indexOfLadder;
@@ -116,8 +116,17 @@ class _LadderCreationOptionScreenState
                     ),
                   );
                 }
+                widget.navigationProvider.selectedIndex = 4;
+                await Future.delayed(const Duration(seconds: 1));
                 // Navigate to Easy Ladder Creation Option
                 Navigator.pop(buildContext); // Close the current screen
+
+                print("selectedIndex");
+                print(widget.navigationProvider.selectedIndex);
+
+
+                print("previousSelectedIndex");
+                print(widget.navigationProvider.previousSelectedIndex);
                 widget.navigationProvider.previousSelectedIndex =
                     widget.navigationProvider.selectedIndex;
                 widget.navigationProvider.selectedIndex = 8;
@@ -144,7 +153,7 @@ class _LadderCreationOptionScreenState
             backgroundColor: (themeProvider.defaultTheme)?Colors.blue:Colors.transparent,
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
           ),
-          onPressed: () {
+          onPressed: () async {
             // Provide to Easy Ladder Creation
             widget.createLadderEasyProvider.ladderDetailsList.clear();
             for (int i = widget.indexOfLadder;
@@ -167,6 +176,8 @@ class _LadderCreationOptionScreenState
                 ),
               );
             }
+            widget.navigationProvider.selectedIndex = 4;
+            await Future.delayed(const Duration(seconds: 1));
             Navigator.pop(buildContext);
             widget.navigationProvider.previousSelectedIndex =
                 widget.navigationProvider.selectedIndex;
