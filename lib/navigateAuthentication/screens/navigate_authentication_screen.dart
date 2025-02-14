@@ -42,7 +42,7 @@ class _NavigateAuthenticationScreenState
         // MpinValidatorPage(fetchUserData: true), // 3
         MpinValidatorPageNew(), // 2
         MpinValidatorPageNew(fetchUserData: true), // 3
-        ForgotPasswordScreenNew(),
+        ForgotPasswordScreenNew(), // 5
         // ForgotPasswordScreen(), // 4
         // LoginPage(forgotMpin: true,), // 5
         LoginPageNew(
