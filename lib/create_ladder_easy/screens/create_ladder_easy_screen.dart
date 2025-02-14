@@ -781,6 +781,8 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                         ladTargetPriceMultiplier:
                             (createLadderEasyProvider.targetValue /
                                 createLadderEasyProvider.initialBuyPrice),
+                        // assignedCash: double.tryParse(stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0,
+                        assignedCash: double.tryParse(stateProvider!.cashAllocatedControllerList[stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
                       );
                     },
                   ).then((dialogBoxResponse) async {
@@ -1169,6 +1171,8 @@ class _CreateLadderEasyScreenState extends State<CreateLadderEasyScreen> {
                                     .finalCashAllocation,
                                 actualInitialBuyCash:
                                     createLadderEasyProvider.initialBuyCash,
+                                // assignedCash: double.tryParse(stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0,
+                                assignedCash: double.tryParse(stateProvider!.cashAllocatedControllerList[stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
                               );
                             },
                           );

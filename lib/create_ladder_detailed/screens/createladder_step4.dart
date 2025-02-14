@@ -972,6 +972,8 @@ class _CreateLadder4State extends State<CreateLadder4> {
                     actualInitialBuyCash: _stateProvider!.actualInitialBuyCash,
                     ladTargetPriceMultiplier:
                         _stateProvider!.targetPriceMultiplier,
+                    // assignedCash: double.tryParse(_stateProvider!.ladderCreationParametersScreen1.clpInitialPurchasePrice!.text.replaceAll(",", "")) ?? 0.0,
+                    assignedCash: double.tryParse(_stateProvider!.cashAllocatedControllerList[_stateProvider!.ladderCreationParametersScreen1.clpTickerId]!.text.replaceAll(",", "")) ?? 0.0,
                   );
                 },
               ).then((dialogBoxResponse) async {
