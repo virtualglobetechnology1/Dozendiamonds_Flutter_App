@@ -251,7 +251,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                         child: ListTile(
                           onTap: () {
                             Navigator.of(context).pop();
-                            _navigationProvider.selectedIndex = 4;
+                            _navigationProvider.selectedIndex = 3;
                           },
                           leading: Image.asset(
                             "lib/global/assets/logos/ladder.png",
