@@ -80,6 +80,93 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
         Provider.of<NavigationProvider>(context, listen: false);
   }
 
+  Future<void> showResetOptionDialog(BuildContext context, String msg) async {
+    await showDialog(
+      barrierDismissible: false,
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: Colors.transparent,
+          content: Container(
+            padding: const EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: 20,
+              right: 20,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(
+                20,
+              ),
+              border: Border.all(
+                color: Colors.white,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  msg,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                          showCustomAlertDialogFromHelper(context,
+                              "Are you sure you want to reset your account?",
+                                  () async {
+                                resetRetainSimulationAccountRequest();
+                              });
+
+                        },
+                        child: const Text(
+                          "Retain all ladders",
+                          style: TextStyle(
+                            color: Color(0xFF0099CC),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                          showCustomAlertDialogFromHelper(context,
+                              "Are you sure you want to reset your account?",
+                                  () async {
+                                resetSimulationAccountRequest();
+                              });
+                        },
+                        child: const Text(
+                          "Erase all ladders",
+                          style: TextStyle(
+                            // color: Colors.white,
+                            color: Color(0xFF0099CC),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     navigateAuthenticationProvider =
@@ -213,7 +300,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     :Container(
                   decoration: BoxDecoration(
                     color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                    value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
                   ),
                   child: ListTile(
                     onTap: () {
@@ -229,7 +316,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       style: TextStyle(
                           fontSize: 15,
                           color:
-                              value.defaultTheme ? Colors.black : Colors.white),
+                          value.defaultTheme ? Colors.black : Colors.white),
                     ),
                   ),
                 ),
@@ -239,7 +326,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     :Container(
                   decoration: BoxDecoration(
                     color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                    value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
                   ),
                   child: ListTile(
                     onTap: () {
@@ -256,7 +343,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       style: TextStyle(
                           fontSize: 15,
                           color:
-                              value.defaultTheme ? Colors.black : Colors.white),
+                          value.defaultTheme ? Colors.black : Colors.white),
                     ),
                   ),
                 ),
@@ -267,7 +354,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     :Container(
                   decoration: BoxDecoration(
                     color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                    value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
                   ),
                   child: ListTile(
                     onTap: () {
@@ -284,7 +371,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       style: TextStyle(
                           fontSize: 15,
                           color:
-                              value.defaultTheme ? Colors.black : Colors.white),
+                          value.defaultTheme ? Colors.black : Colors.white),
                     ),
                   ),
                 ),
@@ -295,7 +382,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     :Container(
                   decoration: BoxDecoration(
                     color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                    value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
                   ),
                   child: ListTile(
                     onTap: () {
@@ -312,7 +399,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       style: TextStyle(
                           fontSize: 15,
                           color:
-                              value.defaultTheme ? Colors.black : Colors.white),
+                          value.defaultTheme ? Colors.black : Colors.white),
                     ),
                   ),
                 ),
@@ -332,13 +419,13 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   child: Container(
                     decoration: BoxDecoration(
                       color:
-                          value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                      value.defaultTheme ? Colors.white : Color(0xFF15181F),
                     ),
                     child: ListTile(
                       leading: Icon(
                         Icons.perm_device_info,
                         color:
-                            value.defaultTheme ? Colors.black : Colors.white70,
+                        value.defaultTheme ? Colors.black : Colors.white70,
                       ),
                       title: Text(
                         "Demat Info",
@@ -364,13 +451,13 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   child: Container(
                     decoration: BoxDecoration(
                       color:
-                          value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                      value.defaultTheme ? Colors.white : Color(0xFF15181F),
                     ),
                     child: ListTile(
                       leading: Icon(
                         Icons.monitor,
                         color:
-                            value.defaultTheme ? Colors.black : Colors.white70,
+                        value.defaultTheme ? Colors.black : Colors.white70,
                       ),
                       title: Text(
                         "Monitor",
@@ -396,20 +483,20 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   child: Container(
                     decoration: BoxDecoration(
                       color:
-                          value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                      value.defaultTheme ? Colors.white : Color(0xFF15181F),
                     ),
                     child: ListTile(
                       leading: Icon(
                         Icons.app_registration_rounded,
                         color:
-                            value.defaultTheme ? Colors.black : Colors.white70,
+                        value.defaultTheme ? Colors.black : Colors.white70,
                       ),
                       title: Text(
                         "Strategies",
                         style: TextStyle(
                           fontSize: 15,
                           color:
-                              value.defaultTheme ? Colors.black : Colors.white,
+                          value.defaultTheme ? Colors.black : Colors.white,
                         ),
                       ),
                     ),
@@ -431,13 +518,13 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                   child: Container(
                     decoration: BoxDecoration(
                       color:
-                          value.defaultTheme ? Colors.white : Color(0xFF15181F),
+                      value.defaultTheme ? Colors.white : Color(0xFF15181F),
                     ),
                     child: ListTile(
                       leading: Icon(
                         Icons.settings_rounded,
                         color:
-                            value.defaultTheme ? Colors.black : Colors.white70,
+                        value.defaultTheme ? Colors.black : Colors.white70,
                       ),
                       title: Text(
                         "Settings",
@@ -457,15 +544,17 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     :Container(
                   decoration: BoxDecoration(
                     color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                    value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
                   ),
                   child: ListTile(
                     onTap: () {
-                      showCustomAlertDialogFromHelper(context,
-                          "Are you sure you want to reset your simulation account?",
-                          () async {
-                        resetSimulationAccountRequest();
-                      });
+                      // showCustomAlertDialogFromHelper(context,
+                      //     "Are you sure you want to reset your account?",
+                      //     () async {
+                      //   resetSimulationAccountRequest();
+                      // });
+
+                      showResetOptionDialog(context, "Start a new run by?");
                     },
                     leading: Icon(
                       Icons.loop,
@@ -479,7 +568,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       style: TextStyle(
                           fontSize: 15,
                           color:
-                              value.defaultTheme ? Colors.black : Colors.white),
+                          value.defaultTheme ? Colors.black : Colors.white),
                     ),
                   ),
                 ),
@@ -522,7 +611,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     :Container(
                   decoration: BoxDecoration(
                     color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                    value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
                   ),
                   child: ListTile(
                     onTap: () {
@@ -546,7 +635,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       style: TextStyle(
                           fontSize: 15,
                           color:
-                              value.defaultTheme ? Colors.black : Colors.white),
+                          value.defaultTheme ? Colors.black : Colors.white),
                     ),
                   ),
                 ),
@@ -555,7 +644,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                     :Container(
                   decoration: BoxDecoration(
                     color:
-                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                    value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
                   ),
                   child: ListTile(
                     onTap: () {
@@ -572,8 +661,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                             MaterialPageRoute(
                                 builder: (context) =>
                                     NavigateAuthenticationScreen()),
-                            (Route<dynamic> route) =>
-                                false, // this removes all previous routes
+                                (Route<dynamic> route) =>
+                            false, // this removes all previous routes
                           );
 
                           // Navigator.of(context).pushRemove(
@@ -591,7 +680,7 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                       style: TextStyle(
                           fontSize: 15,
                           color:
-                              value.defaultTheme ? Colors.black : Colors.white),
+                          value.defaultTheme ? Colors.black : Colors.white),
                     ),
                   ),
                 ),
@@ -601,6 +690,64 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
         }),
       ),
     );
+  }
+
+  Future<bool> resetRetainSimulationAccountRequest() async {
+    try {
+
+      String currentTradingMode = "SIMULATION-PAPER";
+
+      if(tradeMainProvider.tradingOptions == TradingOptions.simulationTradingWithSimulatedPrices) {
+        currentTradingMode = "SIMULATION-PAPER";
+      }
+
+      if(tradeMainProvider.tradingOptions == TradingOptions.simulationTradingWithRealValues) {
+        currentTradingMode = "REALTIME-PAPER";
+      }
+
+      if(tradeMainProvider.tradingOptions == TradingOptions.tradingWithRealCash) {
+        currentTradingMode = "REAL";
+      }
+
+      Map<String, dynamic> request = {
+        // "current_trading_mode": tradeMainProvider.tradingOptions.name,
+        "current_trading_mode": currentTradingMode,
+      };
+
+      bool? res =
+      await DrawerRestApiService().resetWithRetainAccount(request);
+
+
+
+      if(res!) {
+        await _customHomeAppBarProvider!.fetchUserAccountDetails();
+        await _fundsProvider!.callInitialApi();
+        await _customHomeAppBarProvider!.getAppPackageInfo();
+        await _tradeMainProvider!.getTradeMenuButtonsVisibilityStatus();
+        await _tradeMainProvider!
+            .initialGetLadderData(_currencyConstantsProvider!);
+        await _ladderProvider!.fetchAllLadder(_currencyConstantsProvider!);
+        await _tradeMainProvider!.getActiveLadderTickers(context);
+        await _tradesProvider!.fetchTrades(_currencyConstantsProvider!);
+        await _orderProvider!.fetchOrders(_currencyConstantsProvider!);
+        await _positionProvider!.fetchPositions(_currencyConstantsProvider!);
+
+        await _activityProvider!.fetchActivities();
+        Scaffold.of(context).closeDrawer();
+        Fluttertoast.showToast(
+            msg: "Successfully reset done");
+        return true;
+      } else {
+        return false;
+      }
+
+    } on HttpApiException catch (err) {
+      print(err.errorSuggestion);
+      print(err.errorTitle);
+      print(err.errorCode);
+      Fluttertoast.showToast(msg: err.errorTitle);
+      return false;
+    }
   }
 
   void resetSimulationAccountRequest() async {
@@ -620,6 +767,8 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
 
       await _activityProvider!.fetchActivities();
       Scaffold.of(context).closeDrawer();
+      Fluttertoast.showToast(
+          msg: "Successfully reset done");
     } on HttpApiException catch (err) {
       print(err.errorTitle);
     }
