@@ -14,6 +14,7 @@ class CreateLadderRequest extends ApiRequestResponse {
   double? ladStepSize;
   double? targetPriceMultiplier;
   bool? continueTradingAfterHittingTargetPrice = false;
+  double? ladCashAssigned = 0;
 
   CreateLadderRequest(
       {this.ladTickerId,
@@ -29,6 +30,7 @@ class CreateLadderRequest extends ApiRequestResponse {
       this.ladStepSize,
       this.targetPriceMultiplier,
         this.continueTradingAfterHittingTargetPrice,
+        this.ladCashAssigned,
       });
 
   CreateLadderRequest fromJson(Map<String, dynamic> json) {
@@ -45,6 +47,7 @@ class CreateLadderRequest extends ApiRequestResponse {
     ladStepSize = json['lad_step_size'];
     ladTargetPrice = json['lad_target_price_multiplier'];
     continueTradingAfterHittingTargetPrice = json['continue_trading_after_hitting_target_price'];
+    ladCashAssigned = json['lad_cash_assigned'];
     return this;
   }
 
@@ -63,6 +66,7 @@ class CreateLadderRequest extends ApiRequestResponse {
     data['lad_step_size'] = this.ladStepSize;
     data['target_price_multiplier'] = this.targetPriceMultiplier;
     data['continue_trading_after_hitting_target_price'] = this.continueTradingAfterHittingTargetPrice;
+    data['lad_cash_assigned'] = this.ladCashAssigned;
     return data;
   }
 }

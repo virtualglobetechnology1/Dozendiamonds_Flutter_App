@@ -54,6 +54,7 @@ class ReviewLadderDialog extends StatefulWidget {
   final double actualInitialBuyCash;
   final double ladTargetPriceMultiplier;
   final bool inTradePage;
+  final double assignedCash;
 
   ReviewLadderDialog({
     Key? key,
@@ -81,6 +82,7 @@ class ReviewLadderDialog extends StatefulWidget {
     this.symSecurityCode,
     required this.actualCashAllocated,
     this.ladTargetPriceMultiplier = 0,
+    this.assignedCash = 0,
   }) : super(key: key);
 
   @override
@@ -338,6 +340,7 @@ class _ReviewLadderDialogState extends State<ReviewLadderDialog> {
           targetPriceMultiplier: widget.ladTargetPriceMultiplier,
           continueTradingAfterHittingTargetPrice:
               _continueTradingAfterHittingTargetPrice,
+          ladCashAssigned: widget.assignedCash,
         ),
       );
       Navigator.of(context).pop("ladderCreated");
