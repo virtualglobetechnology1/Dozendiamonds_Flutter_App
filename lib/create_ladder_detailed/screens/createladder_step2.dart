@@ -54,7 +54,7 @@ class _CreateLadder2State extends State<CreateLadder2> {
     _themeProvider = Provider.of(context, listen: false);
     _navigationProvider =
         Provider.of<NavigationProvider>(context, listen: false);
-    _stateProvider!.assignValueInRecommendedParameters();
+    // _stateProvider!.assignValueInRecommendedParameters();
     // _stateProvider!.listenLtpOfStock(context);
   }
 
@@ -516,17 +516,19 @@ class _CreateLadder2State extends State<CreateLadder2> {
             ),
           ),
           Switch(
-            value: _stateProvider!.recommendedParametersNotAvailable
-                ? false
-                : _stateProvider!.isRecommendedParametersEnabledScreen1,
+            value:
+                //_stateProvider!.recommendedParametersNotAvailable ?
+                false,
+            // : _stateProvider!.isRecommendedParametersEnabledScreen1,
             onChanged: (bool value) {
-              if (_stateProvider!.recommendedParametersNotAvailable) {
-                print("hello in the onChanged of the switch 1");
-                Fluttertoast.showToast(
-                    msg: "No Recommended Parameters available");
-              } else {
-                _stateProvider!.isRecommendedParametersEnabledScreen1 = value;
-              }
+              Fluttertoast.showToast(msg: "Feature Locked");
+              // if (_stateProvider!.recommendedParametersNotAvailable) {
+              //   print("hello in the onChanged of the switch 1");
+              //   Fluttertoast.showToast(
+              //       msg: "No Recommended Parameters available");
+              // } else {
+              //   _stateProvider!.isRecommendedParametersEnabledScreen1 = value;
+              // }
             },
           ),
         ],

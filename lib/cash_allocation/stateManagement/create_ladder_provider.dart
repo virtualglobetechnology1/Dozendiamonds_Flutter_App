@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-
 import 'package:flutter/material.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../../global/services/num_formatting.dart';
@@ -955,8 +954,7 @@ class CreateLadderProvider extends ChangeNotifier {
     socket.off('tick', tickListener!);
   }
 
-  Future<bool> getUserStockAndLadder(
-      StockPriceListener stockPriceListener) async {
+  Future<bool> getUserStockAndLadder() async {
     print("inside getUserStockAndLadder");
     try {
       LadderCreationTickerResponse? value =
