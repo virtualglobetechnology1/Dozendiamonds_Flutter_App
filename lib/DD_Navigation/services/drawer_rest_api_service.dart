@@ -41,4 +41,34 @@ class DrawerRestApiService {
       throw e;
     }
   }
+
+  Future<bool?> resetWithRetainAccount(
+      Map<String, dynamic>? requestBody) async {
+    try {
+      var accessToken = await _generateToken;
+      var userId = await _getUserID;
+
+      var url = Uri.parse("$baseUrl_v2$userId/account/reset-retain-ladder");
+
+      var payload = json.encode(requestBody);
+      print(payload);
+      var response = await http.delete(
+        url,
+        headers: {
+          "Content-Type": "application/json",
+          ApiConstant.authorizationHeaderKeyName: accessToken,
+        },
+        body: payload,
+      );
+      if (httpStatusChecker(response)) {
+        return true;
+        // return ResetCompleteSimulationResponse()
+        //     .fromJson(jsonDecode(response.body));
+      } else {
+        throw HttpApiException(errorCode: 404);
+      }
+    } catch (e) {
+      throw e;
+    }
+  }
 }

@@ -83,7 +83,6 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
 
   Future<void> showResetOptionDialog(BuildContext context, String msg) async {
     await showDialog(
-      barrierDismissible: false,
       context: context,
       builder: (context) {
         return AlertDialog(
@@ -675,6 +674,26 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
                           ),
                         ),
                       ),
+                Container(
+                  decoration: BoxDecoration(
+                    color:
+                        value.defaultTheme ? Colors.white54 : Color(0xFF15181F),
+                  ),
+                  child: ListTile(
+                    onTap: () => _showHelpDialog(context),
+                    leading: Icon(
+                      Icons.help_outline, // Help icon
+                      color: value.defaultTheme ? Colors.black : Colors.white70,
+                    ),
+                    title: Text(
+                      'Help',
+                      style: TextStyle(
+                          fontSize: 15,
+                          color:
+                              value.defaultTheme ? Colors.black : Colors.white),
+                    ),
+                  ),
+                ),
                 (appConfigProvider.appConfigData.logoutEnableDrawer! == false)
                     ? Container()
                     : Container(
