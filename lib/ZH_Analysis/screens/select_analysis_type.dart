@@ -14,6 +14,7 @@ import 'package:dozen_diamond/ZH_analysisSettledRecentTrade/screens/analysis_set
 import 'package:dozen_diamond/ZH_analysisTradeAnalytics/screens/analysis_trade_analytics.dart';
 import 'package:dozen_diamond/ZH_analysisUnsettledClosestBuy/screens/analysis_unsettled_closest_buy.dart';
 import 'package:dozen_diamond/ZH_analysisUnsettledRecentBuy/screens/analysis_unsettled_recent_buy.dart';
+import 'package:dozen_diamond/ZZZZY_TradingMainPage/stateManagement/trade_main_provider.dart';
 import 'package:dozen_diamond/global/functions/screenWidthRecoginzer.dart';
 import 'package:dozen_diamond/global/constants/currency_constants.dart';
 import 'package:intl/intl.dart';
@@ -49,33 +50,50 @@ class SelectAnalysisType extends StatefulWidget {
 class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
+  bool showActiveStock = true;
+
   List<AnalysisType> _analysisTypes = [
     AnalysisType(
       itemId: 1,
       itemString: 'Profit vs Open Order Price (Chart)',
-        itemDescription: "",
+        itemDescription: "The Profit vs. Open Order Price graph shows how much profit is made based on the price at which buy or sell orders are placed. As the open order price increases, the potential profit from selling also increases. If shares are bought at a lower price and later sold at a higher price, the graph clearly displays the profit difference. Green dots indicate buy points, meaning stocks were purchased. Red dots indicate sell points, meaning stocks were sold.",
     ),
     // AnalysisType(itemId: 2, itemString: 'Price vs Number of stocks'),
     AnalysisType(
         itemId: 2,
         itemString: 'Number of stocks vs Open Order Price',
-      itemDescription: "",
+      itemDescription: "The graph represents the relationship between the stock price and the number of stocks held. As the stock price decreases, the number of stocks increases, and as the price rises, the number of stocks decreases. This suggests an inverse relationship between stock price and stock quantity. Green dots indicate buy points, meaning stocks were purchased. Red dots indicate sell points, meaning stocks were sold. This graph represents the relationship between stock value and open order price over a selected time period.",
     ),
     // AnalysisType(itemId: 3, itemString: 'Price vs Value'),
     AnalysisType(
       itemId: 3,
         itemString: 'Stock Value vs Open Order Price',
-      itemDescription: "",
+      itemDescription: "The open order price is the price at which a stock trade is placed. The stock value is calculated by multiplying the number of stocks held by the open order price. As trades occur, the graph updates to show how the stock's value changes with different open order prices. When more stocks are bought at lower prices, the total value increases, and when stocks are sold at higher prices, the total value decreases accordingly. This graph shows the relationship between the total stock value and the number of stocks held.",
     ),
     // AnalysisType(itemId: 4, itemString: 'Value vs Number of stocks'),
-    AnalysisType(itemId: 4, itemString: 'Stock Value vs Number of stocks', itemDescription: "",),
-    AnalysisType(itemId: 5, itemString: 'Extra Cash vs Open Order Price', itemDescription: "",),
-    AnalysisType(itemId: 17, itemString: 'Ladders Value vs Open Order Price', itemDescription: "",),
+    AnalysisType(
+      itemId: 4,
+      itemString: 'Stock Value vs Number of stocks',
+      itemDescription: "Number of Stocks represents the total quantity of shares owned at any point. Stock Value is calculated as: Stock Value = Number of Stocks × open order Price As the number of stocks increases, the total stock value also increases, assuming the stock price remains the same. If stock prices fluctuate, the graph helps visualize how stock value changes with different stock quantities.",
+    ),
+    AnalysisType(
+      itemId: 5,
+      itemString: 'Extra Cash vs Open Order Price',
+      itemDescription: "This graph shows how extra cash is generated during each trade, regardless of whether stocks are bought or sold. Extra Cash represents the additional funds generated from each trade (buy or sell). Price is the price of the stock at the time of each trade.",
+    ),
+    AnalysisType(
+      itemId: 17,
+      itemString: 'Ladders Value vs Open Order Price',
+      itemDescription: "The Ladder's Value vs. Open Order Price graph shows how the ladder's value changes in relation to the open order price over a set of trades. Here’s how it works: Ladder's Value: This is the total value calculated for a particular stock trade, which includes the cash needed for the trade (based on the stock's price), the cumulative extra cash generated from previous orders, and the value of the stock position. Open Order Price: This is the price at which the stock is bought or sold at the time of each trade.",
+    ),
     AnalysisType(itemId: 6, itemString: 'Average Cost vs Open Order Price', itemDescription: "",),
     AnalysisType(itemId: 7, itemString: 'Average Cost vs Number of stocks', itemDescription: "",),
     AnalysisType(
         // itemId: 8, itemString: 'Differential Cost vs Number of stocks', itemDescription: "",),
-        itemId: 8, itemString: 'Differential Selling Price vs Open Order Price', itemDescription: "",),
+        itemId: 8,
+      itemString: 'Differential Selling Price vs Open Order Price',
+      itemDescription: "The Differential Selling Price vs. Open Order Price graph represents the relationship between the price at which a stock is bought (Open Order Price) and the price at which it is sold (Differential Selling Price). The Open Order Price refers to the price at which a stock is purchased. The Differential Selling Price represents the price at which the stock is effectively sold, taking into account the cumulative cash gain and the stock ownership. \nGreen dots represent a good point, where the stock was sold at a higher price than the buying price (Open Order Price) \nRed dots represent a bad point, where the stock was sold at a lower price than the Open Order Price",
+    ),
     AnalysisType(itemId: 9, itemString: 'Unsettled (Table) Closest buys', itemDescription: "",),
     AnalysisType(itemId: 10, itemString: 'Settled (Table) Closest buys', itemDescription: "",),
     AnalysisType(itemId: 11, itemString: 'Unsettled (Table) Recent buys', itemDescription: "",),
@@ -115,8 +133,31 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
   }
 
   Future<void> getSelectedStockList() async {
+
+    TradeMainProvider tradeMainProvider = Provider.of<TradeMainProvider>(context, listen: false);
+    String currentTradingMode = "SIMULATION-PAPER";
+
+    if (tradeMainProvider.tradingOptions ==
+        TradingOptions.simulationTradingWithSimulatedPrices) {
+      currentTradingMode = "SIMULATION-PAPER";
+    }
+
+    if (tradeMainProvider.tradingOptions ==
+        TradingOptions.simulationTradingWithRealValues) {
+      currentTradingMode = "REALTIME-PAPER";
+    }
+
+    if (tradeMainProvider.tradingOptions ==
+        TradingOptions.tradingWithRealCash) {
+      currentTradingMode = "REAL";
+    }
+
+    Map<String, dynamic> request = {
+      "trading_mode": currentTradingMode,
+      "active_stocks_only": showActiveStock,
+    };
     SharedPreferences.getInstance().then((pref) {
-      AnalyticsRestApiService().tradeAnalyticStockList().then((value) {
+      AnalyticsRestApiService().tradeAnalyticStockList(request).then((value) {
         _stockListApiCall = true;
         selectedStockList = value!.data!;
         selectedStockList.insert(0, 'Tickers');
@@ -645,6 +686,53 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
                       SizedBox(
                         height: AppBar().preferredSize.height * 1.5,
                       ),
+
+                      Container(
+                        margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
+                        child: Row(
+                          children: [
+
+                            SizedBox(
+                              height: 34,
+                              width: 24,
+                              child: Checkbox(
+                                value: showActiveStock,
+                                onChanged: (bool? checked) {
+                                  setState(() {
+                                    showActiveStock = checked!;
+                                    _selectedStock = "Tickers";
+                                    // _dateTimeState!.startDateTimeController.text = "";
+                                    // _dateTimeState!.endDateTimeController.text = "";
+                                  });
+                                  getSelectedStockList();
+
+                                },
+                                side: BorderSide(
+                                  color: Colors.white
+                                ),
+                                checkColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                                fillColor:
+                                WidgetStateColor.resolveWith((states) {
+                                  return states.contains(WidgetState.selected)
+                                      ? Colors.white // Selected color
+                                      : Colors
+                                      .black; // Transparent when unselected
+                                }),
+                              ),
+                            ),
+                            SizedBox(width: 5),
+                            Text(
+                              "Show active stock only",
+                              style: TextStyle(
+                                  fontSize: 18,
+                                  color: Colors.white
+                                  // color: Color(0xFF0099CC)
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+
                       Container(
                         margin: EdgeInsets.fromLTRB(20, 0, 5, 0),
                         child: Text(

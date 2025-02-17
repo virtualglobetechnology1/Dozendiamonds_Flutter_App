@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/widgets/custom_container.dart';
+import '../../global/widgets/info_icon_display.dart';
 import '../models/get_new_user_activity_response.dart';
 
 class ActivityTab extends StatefulWidget {
@@ -59,32 +60,49 @@ class _ActivityTabState extends State<ActivityTab> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
 
-          CustomContainer(
-            borderColor: Colors.white,
-            borderWidth: 1,
-            backgroundColor: Colors.transparent,
-            height: 40,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 8, right: 8.0),
-              child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String?>(
-                    onChanged: (String? value) {
-                      // tradeMainState.updateSelectedTickerForSimulation =
-                      //     value;
-                      activityProvider.selectedLevelType = value!;
-                      callInitialApi();
-                    },
-                    dropdownColor: Colors.black,
-                    value: activityProvider.selectedLevelType,
-                    items: activityProvider.levelType
-                        .map((sortType) =>
-                        DropdownMenuItem<String>(
-                          child: Text(sortType!),
-                          value: sortType,
-                        ))
-                        .toList(),
-                  )),
-            ),
+          Row(
+            children: [
+              CustomContainer(
+                borderColor: Colors.white,
+                borderWidth: 1,
+                backgroundColor: Colors.transparent,
+                height: 40,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 8, right: 8.0),
+                  child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String?>(
+                        onChanged: (String? value) {
+                          // tradeMainState.updateSelectedTickerForSimulation =
+                          //     value;
+                          activityProvider.selectedLevelType = value!;
+                          callInitialApi();
+                        },
+                        dropdownColor: Colors.black,
+                        value: activityProvider.selectedLevelType,
+                        items: activityProvider.levelType
+                            .map((sortType) =>
+                            DropdownMenuItem<String>(
+                              child: Text(sortType!),
+                              value: sortType,
+                            ))
+                            .toList(),
+                      )),
+                ),
+              ),
+
+              SizedBox(
+                height: 27,
+                width: 27,
+                child: InfoIconDisplay().infoIconDisplay(
+                  context,
+                  "About Activity Levels",
+                  "Level 1: All the Activities that you can see in 5 tabs (Ladder, Trades, Orders, Positions and Activity) \n\nCalculation activity perform while creating orders, generating trades, position, etc. \n\nLevel 3: Fetch and update data in the database \n\nLevel 4: Error logs in level 4",
+                  color: (themeProvider.defaultTheme)
+                      ? Colors.black
+                      : Colors.white,
+                ),
+              )
+            ],
           ),
 
           Row(

@@ -652,6 +652,9 @@ class _TradesTabState extends State<TradesTab> {
                         },
                         child: Text(
                           'Replicate or Reduce',
+                          style: TextStyle(
+                            color: Colors.black
+                          ),
                         ),
                       ),
                     ),

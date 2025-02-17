@@ -15,6 +15,7 @@ import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_
 
 import '../../monitor/screens/monitor_screen.dart';
 import '../../strategies/screens/strategies_screen.dart';
+import '../../watchlist/screens/watchlist_screen_new.dart';
 import './bottom_nav_bar.dart';
 import './nav_drawer.dart';
 
@@ -109,6 +110,10 @@ class _CommonScreenState extends State<CommonScreen> {
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
         ),
+        // WatchlistScreenNew(
+        //   updateIndex: navigationProvider.onItemTapped,
+        //   isAuthenticationPresent: true,
+        // ),
         BrokerInfoScreen(),
         MonitorScreen(
           updateIndex: navigationProvider.onItemTapped,

@@ -29,18 +29,22 @@ class AnalyticsRestApiService {
   Future<String> get _generateToken => authentication.generateToken();
   Future<int> get _getUserID => authentication.getUserID();
 
-  Future<TradeAnalyticsStocksResponse?> tradeAnalyticStockList() async {
+  Future<TradeAnalyticsStocksResponse?> tradeAnalyticStockList(Map<String, dynamic>? requestBody) async {
     try {
       var _accessToken = await _generateToken;
       if (_accessToken.isEmpty) {
         throw HttpApiException(errorCode: 404);
       } else {
+        var payload = json.encode(requestBody);
         var userId = await _getUserID;
         var url = Uri.parse("$baseUrl_v2$userId/analytics");
-        var response = await http.get(url, headers: {
+        var response = await http.post(url, headers: {
+        // var response = await http.get(url, headers: {
           "Content-Type": "application/json",
           ApiConstant.authorizationHeaderKeyName: _accessToken
-        });
+        },
+          body: payload,
+        );
         print("response body is here ${response.body}");
         if (httpStatusChecker(response)) {
           final apiResponse = json.decode(response.body);

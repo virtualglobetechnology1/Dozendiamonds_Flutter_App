@@ -85,7 +85,7 @@ class _PositionsTabState extends State<PositionsTab> {
                   'Close position',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Colors.blue,
+                    color: Colors.white,
                   ),
                 ),
                 content: Column(
@@ -480,6 +480,9 @@ class _PositionsTabState extends State<PositionsTab> {
                           child: Text(
                             (position.noFollowup == false)
                                 ?'Close position':'Cancel close position',
+                            style: TextStyle(
+                                color: Colors.white
+                            ),
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.red,

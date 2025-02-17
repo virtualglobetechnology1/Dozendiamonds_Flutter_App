@@ -566,63 +566,71 @@ class _MainPageState extends State<MainPage>
                 child: CircularProgressIndicator(),
               )
             : _tradeMainProvider?.tradingStatus == true
-                ? ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red,
-                      textStyle: const TextStyle(
-                        color: Colors.white,
-                      ),
-                    ),
-                    onPressed: () async {
-                      _startTrading();
-                      // Map<String, dynamic> request = {
-                      //   "websocket": false,
-                      // };
+                ? Container(
+                  width: screenWidthRecognizer(context) * 0.28,
+                  child: ElevatedButton(
 
-                      // StartStopSmartApiWebsocketResponse? res =
-                      //     await TradeMainRestApiService()
-                      //         .startStopSmartApiWebsocket(request);
-                    },
-                    child: const Text("Stop Trading",
-                        style: TextStyle(color: Colors.white)),
-                  )
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red,
+                        textStyle: const TextStyle(
+                          color: Colors.white,
+                        ),
+                      ),
+                      onPressed: () async {
+                        _startTrading();
+                        // Map<String, dynamic> request = {
+                        //   "websocket": false,
+                        // };
+
+                        // StartStopSmartApiWebsocketResponse? res =
+                        //     await TradeMainRestApiService()
+                        //         .startStopSmartApiWebsocket(request);
+                      },
+                      child: const Text("Stop Trading",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: Colors.white)),
+                    ),
+                )
                 : !_tradeMainProvider!.singleLadderExist
                     ? const SizedBox()
                     : _tradeMainProvider?.singleActiveLadderStatus ?? false
                         ? Column(
                             children: [
                               Center(
-                                child: ElevatedButton(
-                                  onPressed: () {
-                                    _tradeMainProvider?.updateTradingStatus =
-                                        null;
+                                child: Container(
+                                  width: screenWidthRecognizer(context) * 0.28,
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      _tradeMainProvider?.updateTradingStatus =
+                                          null;
 
-                                    TradeMainRestApiService()
-                                        .startTrading(
-                                      StartTradingRequest(
-                                        actTradingStatus: true,
-                                      ),
-                                    )
-                                        .then((res) async {
-                                      _tradeMainProvider!
-                                          .getTradeMenuButtonsVisibilityStatus();
-                                      _tradeMainProvider!
-                                          .getActiveLadderTickers(context);
-                                      refreshDataAtSimulation();
+                                      TradeMainRestApiService()
+                                          .startTrading(
+                                        StartTradingRequest(
+                                          actTradingStatus: true,
+                                        ),
+                                      )
+                                          .then((res) async {
+                                        _tradeMainProvider!
+                                            .getTradeMenuButtonsVisibilityStatus();
+                                        _tradeMainProvider!
+                                            .getActiveLadderTickers(context);
+                                        refreshDataAtSimulation();
 
-                                      // Map<String, dynamic> request = {
-                                      //   "websocket": true,
-                                      // };
+                                        // Map<String, dynamic> request = {
+                                        //   "websocket": true,
+                                        // };
 
-                                      // StartStopSmartApiWebsocketResponse? res =
-                                      //     await TradeMainRestApiService()
-                                      //         .startStopSmartApiWebsocket(
-                                      //             request);
-                                    });
-                                  },
-                                  child: Text("Start Trading",
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(color: Colors.white)),
+                                        // StartStopSmartApiWebsocketResponse? res =
+                                        //     await TradeMainRestApiService()
+                                        //         .startStopSmartApiWebsocket(
+                                        //             request);
+                                      });
+                                    },
+                                    child: Text("Start Trading",
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(color: Colors.white)),
+                                  ),
                                 ),
                               ),
                             ],
@@ -630,31 +638,34 @@ class _MainPageState extends State<MainPage>
                         : Column(
                             children: [
                               Center(
-                                child: ElevatedButton(
-                                  onPressed: () {
-                                    Fluttertoast.showToast(
-                                        msg:
-                                            "Active any ladder to start trading");
-                                  },
-                                  style: ButtonStyle(
-                                      backgroundColor:
-                                          (themeProvider.defaultTheme)
-                                              ? MaterialStatePropertyAll(
-                                                  Colors.black)
-                                              : MaterialStatePropertyAll(
-                                                  Colors.grey)),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text("Start Trading",
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                              color:
-                                                  (themeProvider.defaultTheme)
-                                                      ? Colors.white
-                                                      : Colors.white)),
-                                    ],
+                                child: Container(
+                                  width: screenWidthRecognizer(context) * 0.28,
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      Fluttertoast.showToast(
+                                          msg:
+                                              "Active any ladder to start trading");
+                                    },
+                                    style: ButtonStyle(
+                                        backgroundColor:
+                                            (themeProvider.defaultTheme)
+                                                ? MaterialStatePropertyAll(
+                                                    Colors.black)
+                                                : MaterialStatePropertyAll(
+                                                    Colors.grey)),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text("Start Trading",
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                                color:
+                                                    (themeProvider.defaultTheme)
+                                                        ? Colors.white
+                                                        : Colors.white)),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
@@ -773,7 +784,7 @@ class _MainPageState extends State<MainPage>
               Column(
                 children: [
                   Container(
-                    // width: MediaQuery.of(context).size.width * 0.3,
+                    width: screenWidthRecognizer(context) * 0.3,
                     child: const Text(
                       "Tick By Tick",
                     ),
@@ -782,6 +793,7 @@ class _MainPageState extends State<MainPage>
                     height: 10,
                   ),
                   Container(
+                    width: screenWidthRecognizer(context) * 0.3,
                     child: tradeMainState.isLoading
                         ? Container(
                             padding: EdgeInsets.symmetric(
@@ -832,7 +844,9 @@ class _MainPageState extends State<MainPage>
                 children: [
                   Row(
                     children: [
-                      Text("Multiplier"),
+                      Container(
+                          width: screenWidthRecognizer(context) * 0.13,
+                          child: Text("Multiplier")),
                       SizedBox(
                         height: 27,
                         width: 27,
@@ -852,7 +866,8 @@ class _MainPageState extends State<MainPage>
                   ),
                   Container(
                     height: 45,
-                    width: 60,
+                    width: screenWidthRecognizer(context) * 0.12,
+                    // width: 60,
                     child: TextFormField(
                       controller: _multiplierController,
                       cursorColor: Colors.white, // White cursor
@@ -1112,8 +1127,11 @@ class _MainPageState extends State<MainPage>
               ),
               _tradeMainProvider!.selectedTickerForSimulation.ticker !=
                       "Select ticker"
-                  ? Text(
-                      "${((tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice) / tradeMainState.ladStepSize).toStringAsFixed(2)} / ${(tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice).toStringAsFixed(2)}")
+                  ? Container(
+                width: screenWidthRecognizer(context) * 0.18,
+                    child: Text(
+                        "${((tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice) / tradeMainState.ladStepSize).toStringAsFixed(2)} / ${(tradeMainState.ladCurrentPrice - tradeMainState.firstLadderInitialBuyPrice).toStringAsFixed(2)}"),
+                  )
                   : SizedBox(),
             ],
           ),

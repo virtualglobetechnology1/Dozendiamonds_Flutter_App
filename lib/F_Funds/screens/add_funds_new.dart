@@ -22,6 +22,7 @@ import '../../global/widgets/my_text_field.dart';
 import '../models/add_funds_to_user_account_request.dart';
 import '../services/funds_rest_api_service.dart';
 import '../stateManagement/funds_provider.dart';
+import '../widgets/withdrawal_option.dart';
 
 class AddFundsNew extends StatefulWidget {
   final Function updateIndex;
@@ -172,10 +173,10 @@ class _AddFundsNewState extends State<AddFundsNew> {
                         ),
                       ),
                       actions: [
-                        Icon(
-                          Icons.lightbulb_outline,
-                          color: Colors.white,
-                        ),
+                        // Icon(
+                        //   Icons.lightbulb_outline,
+                        //   color: Colors.white,
+                        // ),
 
                         SizedBox(
                           width: 10,
@@ -223,19 +224,39 @@ class _AddFundsNewState extends State<AddFundsNew> {
                           height: 15,
                         ),
 
-                        buildNAVSection(context, screenWidth),
+                        Stack(
+                          children: [
 
-                        SizedBox(
-                          height: 10,
-                        ),
 
-                        buildMiddleValuesSection(context),
 
-                        SizedBox(
-                          height: 25,
-                        ),
+                            Column(
+                              children: [
 
-                        buildAddCashSection(context, screenWidth)
+                                SizedBox(
+                                  height: 100,
+                                ),
+
+                                SizedBox(
+                                  height: 10,
+                                ),
+
+                                buildMiddleValuesSection(context),
+
+                                SizedBox(
+                                  height: 25,
+                                ),
+
+                                buildAddCashSection(context, screenWidth)
+                              ],
+                            ),
+
+
+                            buildNAVSection(context, screenWidth),
+
+                          ],
+                        )
+
+
                       ],
                     ),
                   ),
@@ -408,13 +429,39 @@ class _AddFundsNewState extends State<AddFundsNew> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
 
-          Text(
-            "Cash summary",
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w400,
-              fontFamily: "Britanica",
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "Cash summary",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w400,
+                  fontFamily: "Britanica",
+                ),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.only(right: 8.0),
+                child: InkWell(
+                  onTap: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) => const WithdrawalOptionDialogBox(),
+                    );
+                  },
+                  child: Text(
+                    "Withdraw",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: "Britanica",
+                      color: Color(0xff1a94f2)
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
 
           SizedBox(
@@ -962,7 +1009,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
           paddingEdge: EdgeInsets.zero,
           margin: EdgeInsets.zero,
           padding: 0,
-          backgroundColor: Color(0xff1a94f2).withOpacity(0.3),
+          backgroundColor: Color(0xff163c5b), //Color(0xff1a94f2).withOpacity(0.3),
           borderRadius: 16,
           child: Padding(
             padding: const EdgeInsets.all(10.0),

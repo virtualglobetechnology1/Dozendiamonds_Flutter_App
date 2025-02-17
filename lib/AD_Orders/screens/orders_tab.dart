@@ -165,7 +165,12 @@ class _OrdersTabState extends State<OrdersTab> {
                       onPressed: () {
                         closeOrder(closeOrderReq!, stockName!, orderType1!);
                       },
-                      child: Text('Cancel order'),
+                      child: Text(
+                          'Cancel order',
+                        style: TextStyle(
+                            color: Colors.white
+                        ),
+                      ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.red,
                       ),
@@ -554,7 +559,11 @@ class _OrdersTabState extends State<OrdersTab> {
 
                             if (orderData.noFollowup == false) {}
                           },
-                          child: Text('Cancel order')),
+                          child: Text('Cancel order',
+                            style: TextStyle(
+                                color: Colors.white
+                            ),
+                          )),
                     )
                   ],
                 ),
