@@ -25,7 +25,7 @@ class CustomBottomSheets {
           top: Radius.circular(20.0),
         ),
       ),
-      backgroundColor: Color(0xFF15181F),
+      backgroundColor: Colors.transparent, // Color(0xFF15181F),
       builder: (BuildContext context) {
         final MediaQueryData mediaQueryData = MediaQuery.of(context);
         return Padding(
@@ -35,17 +35,17 @@ class CustomBottomSheets {
           child: Container(
             height: height ?? MediaQuery.of(context).size.height * 0.7,
             decoration: BoxDecoration(
-              color: Color(0xFF15181F),
+              color: Colors.transparent, //Color(0xFF15181F),
               borderRadius: BorderRadius.only(
                   topRight: Radius.circular(20), topLeft: Radius.circular(20)),
             ),
             child: Scaffold(
-              backgroundColor: Color(0xFF15181F),
+              backgroundColor: Colors.transparent, //Color(0xFF15181F),
               resizeToAvoidBottomInset: false,
               body: Container(
                   height: height ?? MediaQuery.of(context).size.height * 0.7,
                   decoration: BoxDecoration(
-                    color: Color(0xFF15181F),
+                    color: Colors.transparent, //Color(0xFF15181F),
                     borderRadius: BorderRadius.only(
                         topRight: Radius.circular(20), topLeft: Radius.circular(20)),
                   ),
@@ -53,7 +53,7 @@ class CustomBottomSheets {
                     children: [
                       Container(
                         height: 25,
-                        color: Color(0xFF15181F),
+                        color: Colors.transparent, //Color(0xFF15181F),
                       ),
 
                       Expanded(

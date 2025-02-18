@@ -184,81 +184,83 @@ class _AddFundsNewState extends State<AddFundsNew> {
                       ],
                     ),
                   ),
-                  body: Center(
-                    child: ListView(
-                      shrinkWrap: true,
-                      children: [
+                  body: ListView(
+                    shrinkWrap: true,
+                    children: [
 
-                        SizedBox(
-                          height: 10, //65,
-                        ),
+                      SizedBox(
+                        height: 10, //65,
+                      ),
 
-                        Padding(
-                          padding: const EdgeInsets.only(left: 10, right: 10.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Hi ${username}",
-                                style: TextStyle(
-                                    fontFamily: 'Britanica',
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.w400,
-                                  color: Color(0xfff0f0f0),
-                                ),
-                              ),
-
-                              Text(
-                                "Welcome back",
-                                style: GoogleFonts.poppins(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w400,
-                                  color: Color(0x99f0f0f0),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        SizedBox(
-                          height: 15,
-                        ),
-
-                        Stack(
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10, right: 10.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-
-
-
-                            Column(
-                              children: [
-
-                                SizedBox(
-                                  height: 100,
-                                ),
-
-                                SizedBox(
-                                  height: 10,
-                                ),
-
-                                buildMiddleValuesSection(context),
-
-                                SizedBox(
-                                  height: 25,
-                                ),
-
-                                buildAddCashSection(context, screenWidth)
-                              ],
+                            Text(
+                              "Hi ${username}",
+                              style: TextStyle(
+                                  fontFamily: 'Britanica',
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w400,
+                                color: Color(0xfff0f0f0),
+                              ),
                             ),
 
-
-                            buildNAVSection(context, screenWidth),
-
+                            Text(
+                              "Welcome back",
+                              style: GoogleFonts.poppins(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                                color: Color(0x99f0f0f0),
+                              ),
+                            ),
                           ],
-                        )
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 15,
+                      ),
+
+                      Stack(
+                        children: [
 
 
-                      ],
-                    ),
+
+                          Column(
+                            children: [
+
+                              SizedBox(
+                                height: 100,
+                              ),
+
+                              SizedBox(
+                                height: 10,
+                              ),
+
+                              buildMiddleValuesSection(context),
+
+                              SizedBox(
+                                height: 25,
+                              ),
+
+                              buildAddCashSection(context, screenWidth)
+                            ],
+                          ),
+
+
+                          buildNAVSection(context, screenWidth),
+
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 40, //65,
+                      ),
+
+
+                    ],
                   ),
                 ),
               ),

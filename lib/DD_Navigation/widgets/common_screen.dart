@@ -106,14 +106,14 @@ class _CommonScreenState extends State<CommonScreen> {
         AdjustStepSizeScreen(),
         AdjustOrderSizeScreen(),
         MoveFundsToLadderScreen(),
-        WatchlistScreen(
-          updateIndex: navigationProvider.onItemTapped,
-          isAuthenticationPresent: true,
-        ),
-        // WatchlistScreenNew(
+        // WatchlistScreen(
         //   updateIndex: navigationProvider.onItemTapped,
         //   isAuthenticationPresent: true,
         // ),
+        WatchlistScreenNew(
+          updateIndex: navigationProvider.onItemTapped,
+          isAuthenticationPresent: true,
+        ),
         BrokerInfoScreen(),
         MonitorScreen(
           updateIndex: navigationProvider.onItemTapped,

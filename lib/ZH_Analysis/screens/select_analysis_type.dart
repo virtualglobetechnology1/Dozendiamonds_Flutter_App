@@ -94,7 +94,10 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
       itemString: 'Differential Selling Price vs Open Order Price',
       itemDescription: "The Differential Selling Price vs. Open Order Price graph represents the relationship between the price at which a stock is bought (Open Order Price) and the price at which it is sold (Differential Selling Price). The Open Order Price refers to the price at which a stock is purchased. The Differential Selling Price represents the price at which the stock is effectively sold, taking into account the cumulative cash gain and the stock ownership. \nGreen dots represent a good point, where the stock was sold at a higher price than the buying price (Open Order Price) \nRed dots represent a bad point, where the stock was sold at a lower price than the Open Order Price",
     ),
-    AnalysisType(itemId: 9, itemString: 'Unsettled (Table) Closest buys', itemDescription: "",),
+    AnalysisType(
+      itemId: 9,
+      itemString: 'Unsettled (Table) Closest buys',
+      itemDescription: "",),
     AnalysisType(itemId: 10, itemString: 'Settled (Table) Closest buys', itemDescription: "",),
     AnalysisType(itemId: 11, itemString: 'Unsettled (Table) Recent buys', itemDescription: "",),
     AnalysisType(itemId: 12, itemString: 'Settled (Table) Recent buys', itemDescription: "",),

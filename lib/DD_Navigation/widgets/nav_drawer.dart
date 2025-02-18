@@ -107,11 +107,29 @@ class _NavigationDrawerWidgetState extends State<NavigationDrawerWidget> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  msg,
-                  style: const TextStyle(
-                    color: Colors.white,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: Icon(
+                        Icons.close,
+                        size: 20,
+                      ),
+                    ),
+                    Text(
+                      msg,
+                      style: const TextStyle(
+                        color: Colors.white,
+                      ),
+                    ),
+
+                    SizedBox(
+                      width: 1,
+                    )
+                  ],
                 ),
                 const SizedBox(
                   height: 20,
