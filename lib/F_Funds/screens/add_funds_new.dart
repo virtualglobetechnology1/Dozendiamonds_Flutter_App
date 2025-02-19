@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../DD_Navigation/stateManagement/navigation_provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/constants/custom_colors_light.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
@@ -159,112 +160,125 @@ class _AddFundsNewState extends State<AddFundsNew> {
                   backgroundColor: (themeProvider.defaultTheme)
                       ? Color(0XFFF5F5F5)
                       : Color(0xFF15181F),
-                  appBar: PreferredSize(
-                    preferredSize: Size.fromHeight(42),
-                    child: AppBar(
-                      backgroundColor: Color(0xff2C2C31),
-                      leading: InkWell(
-                        onTap: () {
-                          _key.currentState!.openDrawer();
-                        },
-                        child: Icon(
-                          Icons.menu,
-                          color: Colors.white,
-                        ),
-                      ),
-                      actions: [
-                        // Icon(
-                        //   Icons.lightbulb_outline,
-                        //   color: Colors.white,
-                        // ),
-
-                        SizedBox(
-                          width: 10,
-                        ),
-                      ],
-                    ),
-                  ),
-                  body: ListView(
-                    shrinkWrap: true,
+                  // appBar: PreferredSize(
+                  //   preferredSize: Size.fromHeight(42),
+                  //   child: AppBar(
+                  //     backgroundColor: Color(0xff2C2C31),
+                  //     leading: InkWell(
+                  //       onTap: () {
+                  //         _key.currentState!.openDrawer();
+                  //       },
+                  //       child: Icon(
+                  //         Icons.menu,
+                  //         color: Colors.white,
+                  //       ),
+                  //     ),
+                  //     actions: [
+                  //       // Icon(
+                  //       //   Icons.lightbulb_outline,
+                  //       //   color: Colors.white,
+                  //       // ),
+                  //
+                  //       SizedBox(
+                  //         width: 10,
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
+                  body: Stack(
                     children: [
-
-                      SizedBox(
-                        height: 10, //65,
-                      ),
-
-                      Padding(
-                        padding: const EdgeInsets.only(left: 10, right: 10.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "Hi ${username}",
-                              style: TextStyle(
-                                  fontFamily: 'Britanica',
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.w400,
-                                color: Color(0xfff0f0f0),
-                              ),
-                            ),
-
-                            Text(
-                              "Welcome back",
-                              style: GoogleFonts.poppins(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                                color: Color(0x99f0f0f0),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      SizedBox(
-                        height: 15,
-                      ),
-
-                      Stack(
+                      ListView(
+                        shrinkWrap: true,
                         children: [
 
+                          SizedBox(
+                            height: 45,
+                          ),
 
+                          SizedBox(
+                            height: 10, //65,
+                          ),
 
-                          Column(
+                          Padding(
+                            padding: const EdgeInsets.only(left: 10, right: 10.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Hi ${username}",
+                                  style: TextStyle(
+                                      fontFamily: 'Britanica',
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.w400,
+                                    color: Color(0xfff0f0f0),
+                                  ),
+                                ),
+
+                                Text(
+                                  "Welcome back",
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w400,
+                                    color: Color(0x99f0f0f0),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          SizedBox(
+                            height: 15,
+                          ),
+
+                          Stack(
                             children: [
 
-                              SizedBox(
-                                height: 100,
+
+
+                              Column(
+                                children: [
+
+                                  SizedBox(
+                                    height: 100,
+                                  ),
+
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+
+                                  buildMiddleValuesSection(context),
+
+                                  SizedBox(
+                                    height: 25,
+                                  ),
+
+                                  buildAddCashSection(context, screenWidth)
+                                ],
                               ),
 
-                              SizedBox(
-                                height: 10,
-                              ),
 
-                              buildMiddleValuesSection(context),
+                              buildNAVSection(context, screenWidth),
 
-                              SizedBox(
-                                height: 25,
-                              ),
-
-                              buildAddCashSection(context, screenWidth)
                             ],
                           ),
 
+                          SizedBox(
+                            height: 40, //65,
+                          ),
 
-                          buildNAVSection(context, screenWidth),
 
                         ],
                       ),
 
-                      SizedBox(
-                        height: 40, //65,
-                      ),
-
-
+                      CustomHomeAppBarWithProviderNew(
+                          backButton: false, leadingAction: _triggerDrawer),
                     ],
                   ),
                 ),
               ),
             ),
+
+
       
             // CustomHomeAppBarWithProvider(
             //     backButton: false, leadingAction: _triggerDrawer),

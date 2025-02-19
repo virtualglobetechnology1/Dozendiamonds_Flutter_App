@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../DD_Navigation/widgets/nav_drawer.dart';
 import '../../Settings/stateManagement/theme_provider.dart';
+import '../../ZB_accountInfoBar/widgets/custom_home_app_bar_with_provider_new.dart';
 import '../../ZI_Search/models/selected_stock_model.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
@@ -123,62 +124,79 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                         : Colors.transparent,
                   width: screenWidth,
                   child: Scaffold(
+
                     drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
                     key: _key,
                     // backgroundColor: Colors.red,
                     backgroundColor: (themeProvider.defaultTheme)
                         ? Color(0XFFF5F5F5)
                         : Color(0xFF15181F),
-                    appBar: PreferredSize(
-                      preferredSize: Size.fromHeight(42),
-                      child: AppBar(
-                        backgroundColor: Color(0xff2C2C31),
-                        leading: InkWell(
-                          onTap: () {
-                            _key.currentState!.openDrawer();
-                          },
-                          child: Icon(
-                            Icons.menu,
-                            color: Colors.white,
-                          ),
-                        ),
-                        actions: [
-                          // Icon(
-                          //   Icons.lightbulb_outline,
-                          //   color: Colors.white,
-                          // ),
-
-                          SizedBox(
-                            width: 10,
-                          ),
-                        ],
-                      ),
-                    ),
-                    body: Column(
+                    // appBar: PreferredSize(
+                    //   preferredSize: Size.fromHeight((false) ? 280 + 45 : 45),
+                    //   child: CustomHomeAppBarWithProviderNew(
+                    //       backButton: false, leadingAction: _triggerDrawer),
+                    // ),
+                    // appBar: PreferredSize(
+                    //   preferredSize: Size.fromHeight(42),
+                    //   child: AppBar(
+                    //     backgroundColor: Color(0xff2C2C31),
+                    //     leading: InkWell(
+                    //       onTap: () {
+                    //         _key.currentState!.openDrawer();
+                    //       },
+                    //       child: Icon(
+                    //         Icons.menu,
+                    //         color: Colors.white,
+                    //       ),
+                    //     ),
+                    //     actions: [
+                    //       // Icon(
+                    //       //   Icons.lightbulb_outline,
+                    //       //   color: Colors.white,
+                    //       // ),
+                    //
+                    //       SizedBox(
+                    //         width: 10,
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
+                    body: Stack(
                       children: [
+                        Column(
+                          children: [
 
-                        SizedBox(
-                          height: 10,
+                            SizedBox(
+                              height: 45,
+                            ),
+
+                            SizedBox(
+                              height: 10,
+                            ),
+
+                            buildTimeSection(context),
+
+                            Expanded(
+                              child: (watchlistProvider.showSearchPage)?buildSearchPageSection(context, screenWidth):Column(
+                                children: [
+
+                                  buildTopNameSection(context, screenWidth),
+
+                                  Expanded(
+                                    child: (watchlistProvider.watchList.isEmpty)
+                                        ?buildEmptyWatchlistSection(context, screenWidth)
+                                        :buildWatchlistListSection(context, screenWidth),
+                                  )
+
+                                  // buildStockCard(context, screenWidth)
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
 
-                        buildTimeSection(context),
-
-                        Expanded(
-                          child: (watchlistProvider.showSearchPage)?buildSearchPageSection(context, screenWidth):Column(
-                            children: [
-                          
-                              buildTopNameSection(context, screenWidth),
-                          
-                              Expanded(
-                                child: (watchlistProvider.watchList.isEmpty)
-                                    ?buildEmptyWatchlistSection(context, screenWidth)
-                                    :buildWatchlistListSection(context, screenWidth),
-                              )
-                          
-                              // buildStockCard(context, screenWidth)
-                            ],
-                          ),
-                        ),
+                        CustomHomeAppBarWithProviderNew(
+                            backButton: false, leadingAction: _triggerDrawer),
                       ],
                     ),
                   )
@@ -250,6 +268,11 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
               InkWell(
                 onTap: () {
                   watchlistProvider.showSearchPage = true;
+                  setState((){
+
+                  });
+                  print("below is watchlistProvider");
+                  print(watchlistProvider.showSearchPage);
                 },
                 child: Icon(
                   Icons.search,
@@ -780,8 +803,9 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                 (watchlistProvider.watchList.any((item) => item.wlTickerId == watchlistProvider.searchedStockList[index].tickerId) || watchlistProvider.searchedStockList[index].isSelected!)
                     ? Icon(
                   // Icons.add_circle_outline,
-                  Icons.check_circle_outline,
-                  size: 18,
+                  // Icons.check_circle_outline,
+                  Icons.bookmark,
+                  size: 22,
                   color: Color(0xff1a94f2),
                 ) : InkWell(
                   onTap: () async {
@@ -809,9 +833,10 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                   },
                   child: Icon(
                     // Icons.add_circle_outline,
-                    Icons.add_circle_outline,
-                    size: 18,
-                    color: Color(0xff1a94f2),
+                    // Icons.add_circle_outline,
+                    Icons.bookmark_border,
+                    size: 22,
+                    color: Color(0xff808083), //Color(0xff1a94f2),
                   ),
                 )
               ],
