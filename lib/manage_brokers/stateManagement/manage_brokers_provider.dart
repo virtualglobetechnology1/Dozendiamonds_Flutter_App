@@ -67,6 +67,11 @@ class ManageBrokersProvider extends ChangeNotifier {
       "broker_image": "lib/manage_brokers/assets/zerodha.jpeg",
       "is_login": false,
     },
+    {
+      "broker_name" : "Sharkhan",
+      "broker_image": "lib/manage_brokers/assets/sherkhan.jpg",
+      "is_login": false,
+    },
 
   ];
 

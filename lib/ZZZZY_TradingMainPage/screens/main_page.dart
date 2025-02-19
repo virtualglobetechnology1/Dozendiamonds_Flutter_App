@@ -943,8 +943,10 @@ class _MainPageState extends State<MainPage>
                     child: threeDButton(
                         height: 20,
                         onTap: () async {
-                          if (_isWaiting)
+                          if (_isWaiting) {
                             return; // Prevent further actions during delay
+                          }
+
 
                           _isWaiting =
                               true; // Set the flag to true to indicate waiting state
@@ -1046,6 +1048,18 @@ class _MainPageState extends State<MainPage>
                     child: threeDButton(
                         height: 20,
                         onTap: () async {
+
+                          if (_isWaiting) {
+                            return; // Prevent further actions during delay
+                          }
+
+
+                          _isWaiting =
+                          true; // Set the flag to true to indicate waiting state
+                          await Future.delayed(
+                              Duration(seconds: 2)); // Add the delay
+                          _isWaiting = false;
+
                           if (_tradeMainProvider!
                                   .selectedTickerForSimulation.ticker !=
                               "Select ticker") {
