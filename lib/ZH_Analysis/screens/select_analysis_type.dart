@@ -97,14 +97,39 @@ class _SelectAnalysisTypeState extends State<SelectAnalysisType> {
     AnalysisType(
       itemId: 9,
       itemString: 'Unsettled (Table) Closest buys',
-      itemDescription: "",),
-    AnalysisType(itemId: 10, itemString: 'Settled (Table) Closest buys', itemDescription: "",),
-    AnalysisType(itemId: 11, itemString: 'Unsettled (Table) Recent buys', itemDescription: "",),
-    AnalysisType(itemId: 12, itemString: 'Settled (Table) Recent buys', itemDescription: "",),
-    AnalysisType(itemId: 13, itemString: 'All trade (Table)', itemDescription: "",),
+      itemDescription: "The trades are first arranged from highest to lowest based on their execution price. Then, for every buy order, we look for the closest matching sell order. If there's a match, the trade is completed. This process repeats until no more trades can be settled. Any remaining unmatched trades are then shown in the graph.",
+    ),
+    AnalysisType(
+      itemId: 10,
+      itemString: 'Settled (Table) Closest buys',
+      itemDescription: "First, the orders are sorted by execution price in descending order. Then, we look for the closest buy order and find the nearest sell order that matches it. If a match is found, the trade is settled and added to the settledClosedBuysData list. This process continues for the next closest buy order, finding its nearest matching sell order and settling the trade. All settled trades are then displayed in a table for easy viewing and analysis.",
+    ),
+    AnalysisType(
+      itemId: 11,
+      itemString: 'Unsettled (Table) Recent buys',
+      itemDescription: "First, the orderDetails are sorted by order_execution_price in descending order. If multiple orders have the same price, they are further sorted by time, from newest to oldest. Next, we identify the closest buy order and find the nearest sell order based on time for that buy order. If a match is found, the trade is settled. This process continues until all possible trades are settled. Any remaining unsettled trades are then displayed in a graph for better visualization.",
+    ),
+    AnalysisType(
+      itemId: 12,
+      itemString: 'Settled (Table) Recent buys',
+      itemDescription: "First, the orderDetails are sorted by order_execution_price in descending order. If multiple orders have the same price, they are further sorted by time, from newest to oldest. Then, we find the closest buy order and look for the nearest sell order based on time for that buy order. If a match is found, the trade is settled and added to settledRecentBuysData. This process continues until all possible trades are settled. Finally, the settled trades are displayed in a table for easy viewing and analysis.",
+    ),
+    AnalysisType(
+      itemId: 13,
+      itemString: 'All trade (Table)',
+      itemDescription: "The All Trades Table includes a complete record of all buy and sell trades made by the user. It provides a clear overview of every transaction, helping users track their trading activity easily.",
+    ),
     // AnalysisType(itemId: 14, itemString: 'Actual vs Computed Alpha (Chart)', itemDescription: "",),
-    AnalysisType(itemId: 14, itemString: 'Alpha vs Open Order Price', itemDescription: "",),
-    AnalysisType(itemId: 15, itemString: 'Alpha gain vs Open Order Price', itemDescription: "",),
+    AnalysisType(
+      itemId: 14,
+      itemString: 'Alpha vs Open Order Price',
+      itemDescription: "Alpha is the gain in portfolio value for every unit price change in the stock. Here we are plotting alpha vs price.",
+    ),
+    AnalysisType(
+      itemId: 15,
+      itemString: 'Alpha gain vs Open Order Price',
+      itemDescription: "For the buy and hold strategy, alpha should be the number of stock. Alpha gain is the difference between the alpha in the portfolio and the alpha in the buy and hold strategy.",
+    ),
     // AnalysisType(itemId: 15, itemString: 'Alpha gain (Chart)'),
   ];
 
