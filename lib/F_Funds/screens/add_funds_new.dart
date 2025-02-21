@@ -878,118 +878,162 @@ class _AddFundsNewState extends State<AddFundsNew> {
           height: 5,
         ),
 
-        for (var details in totalCashItems) ...[
-          Padding(
-            padding: const EdgeInsets.only(left: 15.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
+        IntrinsicHeight(
+
+          child: Padding(
+              padding: const EdgeInsets.only(left: 15.0),
+              child: Row(
                   children: [
-                    SizedBox(
-                      height: 34,
-                      width: 24,
-                      child: Checkbox(
-                        checkColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
-                        value: details[2],
-                        onChanged: (bool? checked) {
-                          if (checked != null) {
-                            // setState(() {
-                            // Update the respective visibility field dynamically
-                            if (details[3] ==
-                                'showUnallocatedCashLeftForTrading') {
-                              _customHomeAppBarProvider
-                                  ?.accountInfoBarFieldVisibility
-                                  .showUnallocatedCashLeftForTrading =
-                                  checked;
-                            } else if (details[3] ==
-                                'showCashNeededForActiveLadders') {
-                              _customHomeAppBarProvider
-                                  ?.accountInfoBarFieldVisibility
-                                  .showCashNeededForActiveLadders =
-                                  checked;
-                            } else if (details[3] ==
-                                'showExtraCash') {
-                              _customHomeAppBarProvider
-                                  ?.accountInfoBarFieldVisibility
-                                  .showExtraCash = checked;
-                            } else if (details[3] ==
-                                'showCashForNewLadders') {
-                              _customHomeAppBarProvider
-                                  ?.accountInfoBarFieldVisibility
-                                  .showCashForNewLadders = checked;
-                            } else if (details[3] ==
-                                'showFundsInPlay') {
-                              _customHomeAppBarProvider
-                                  ?.accountInfoBarFieldVisibility
-                                  .showFundsInPlay = checked;
-                            }
-                            _customHomeAppBarProvider!
-                                .updateAccountInfoBarFieldVisibility(
-                                _customHomeAppBarProvider!
-                                    .accountInfoBarFieldVisibility);
-                            // });
-                          }
-                        },
-                        fillColor:
-                        WidgetStateColor.resolveWith((states) {
-                          return states.contains(WidgetState.selected)
-                              ? Colors.white // Selected color
-                              : Colors
-                              .black; // Transparent when unselected
-                        }),
+
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 16.5),
+                      child: Container(
+                        width: 1, // Thickness of the vertical line
+                        // height: double.infinity, // Make it stretch to fit the Column
+                        color: Colors.white, // Line color
                       ),
                     ),
-                    SizedBox(width: 5),
-                    Row(
-                      children: [
-                        Text(
-                          details[0],
-                          style: GoogleFonts.poppins(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                            // color: Color(0xfff0f0f0),
-                            color: (details[2])?Color(0xfff0f0f0):Color(0xff8d8d8d),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 27,
-                          height: 27,
-                          child: InfoIconDisplay().infoIconDisplay(
-                              context, details[0], details[4],
-                              color: (themeProvider.defaultTheme)
-                                  ? Colors.black
-                                  : Colors.white),
-                        )
-                      ],
-                    ),
-                  ],
-                ),
 
-                // Expanded(
-                //   flex: 2,
-                //   child:
-                // ),
-                Text(
-                  (details[1].length < 20)
-                      ? details[1]
-                      : details[1].toString().replaceAll("/", "\n/ "),
-                  textAlign: TextAlign.end,
-                  style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      // color: Color(0xfff0f0f0)
-                    color: (details[2])?Color(0xfff0f0f0):Color(0xff8d8d8d),
-                  ),
-                ),
-                // Expanded(
-                //   child: ,
-                // ),
-                // SizedBox(width: 5),
-              ],
-            ),
-          ),
-        ]
+
+
+                    Expanded(
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+
+                              for (var details in totalCashItems) ...[
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 0.0),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Row(
+                                        children: [
+
+                                          Container(
+                                            height: 1,
+                                            width: 10,
+                                            color: Colors.white
+                                          ),
+
+                                          SizedBox(
+                                            height: 34,
+                                            width: 24,
+                                            child: Checkbox(
+                                              checkColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
+                                              value: details[2],
+                                              onChanged: (bool? checked) {
+                                                if (checked != null) {
+                                                  // setState(() {
+                                                  // Update the respective visibility field dynamically
+                                                  if (details[3] ==
+                                                      'showUnallocatedCashLeftForTrading') {
+                                                    _customHomeAppBarProvider
+                                                        ?.accountInfoBarFieldVisibility
+                                                        .showUnallocatedCashLeftForTrading =
+                                                        checked;
+                                                  } else if (details[3] ==
+                                                      'showCashNeededForActiveLadders') {
+                                                    _customHomeAppBarProvider
+                                                        ?.accountInfoBarFieldVisibility
+                                                        .showCashNeededForActiveLadders =
+                                                        checked;
+                                                  } else if (details[3] ==
+                                                      'showExtraCash') {
+                                                    _customHomeAppBarProvider
+                                                        ?.accountInfoBarFieldVisibility
+                                                        .showExtraCash = checked;
+                                                  } else if (details[3] ==
+                                                      'showCashForNewLadders') {
+                                                    _customHomeAppBarProvider
+                                                        ?.accountInfoBarFieldVisibility
+                                                        .showCashForNewLadders = checked;
+                                                  } else if (details[3] ==
+                                                      'showFundsInPlay') {
+                                                    _customHomeAppBarProvider
+                                                        ?.accountInfoBarFieldVisibility
+                                                        .showFundsInPlay = checked;
+                                                  }
+                                                  _customHomeAppBarProvider!
+                                                      .updateAccountInfoBarFieldVisibility(
+                                                      _customHomeAppBarProvider!
+                                                          .accountInfoBarFieldVisibility);
+                                                  // });
+                                                }
+                                              },
+                                              fillColor:
+                                              WidgetStateColor.resolveWith((states) {
+                                                return states.contains(WidgetState.selected)
+                                                    ? Colors.white // Selected color
+                                                    : Colors
+                                                    .black; // Transparent when unselected
+                                              }),
+                                            ),
+                                          ),
+                                          SizedBox(width: 5),
+                                          Row(
+                                            children: [
+                                              Text(
+                                                details[0],
+                                                style: GoogleFonts.poppins(
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.w400,
+                                                  // color: Color(0xfff0f0f0),
+                                                  color: (details[2])?Color(0xfff0f0f0):Color(0xff8d8d8d),
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 27,
+                                                height: 27,
+                                                child: InfoIconDisplay().infoIconDisplay(
+                                                    context, details[0], details[4],
+                                                    color: (themeProvider.defaultTheme)
+                                                        ? Colors.black
+                                                        : Colors.white),
+                                              )
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+
+                                      // Expanded(
+                                      //   flex: 2,
+                                      //   child:
+                                      // ),
+                                      Text(
+                                        (details[1].length < 16)
+                                            ? details[1]
+                                            : details[1].toString().replaceAll("/", "\n/ "),
+                                        textAlign: TextAlign.end,
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w500,
+                                          // color: Color(0xfff0f0f0)
+                                          color: (details[2])?Color(0xfff0f0f0):Color(0xff8d8d8d),
+                                        ),
+                                      ),
+                                      // Expanded(
+                                      //   child: ,
+                                      // ),
+                                      // SizedBox(width: 5),
+                                    ],
+                                  ),
+                                ),
+                              ]
+                            ]
+                        )
+                    )
+
+
+                  ]
+              )
+          )
+
+        )
+
+
+
+
       ],
     );
   }
