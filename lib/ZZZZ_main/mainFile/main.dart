@@ -58,6 +58,7 @@ import '../../watchlist/stateManagement/watchlist_provider.dart';
 import '../../welcome_screens/screens/welcome_screen.dart';
 import '../../welcome_screens/stateManagement/welcome_screens_provider.dart';
 import '../services/push_notification.dart';
+import '../stateManagement/notification_provider.dart';
 
 ThemeManager themeManager = new ThemeManager();
 
@@ -76,8 +77,19 @@ Future _firebaseBackgroundMessage(RemoteMessage message) async {
   }
 }
 
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  print("Handling background message: ${message.notification?.title}");
+}
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  if(kIsWeb == false) {
+    WidgetsFlutterBinding.ensureInitialized();
+    await Firebase.initializeApp(); // Initialize Firebase
+  }
+
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
   //<--------starts here ------->
   // if (!kIsWeb && Platform.isIOS == false) {
@@ -179,6 +191,8 @@ class _MyAppState extends State<MyApp> {
             value: WelcomeScreensProvider(navigatorKey)),
         ChangeNotifierProvider.value(
             value: AuthenticationProvider(navigatorKey)),
+
+        ChangeNotifierProvider(create: (_) => NotificationProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

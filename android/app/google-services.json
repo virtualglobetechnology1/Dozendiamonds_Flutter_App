@@ -1,40 +1,21 @@
 {
   "project_info": {
-    "project_number": "837991657477",
-    "project_id": "pushnotification-dad24",
-    "storage_bucket": "pushnotification-dad24.appspot.com"
+    "project_number": "486769585980",
+    "project_id": "dozen-diamonds-5b32d",
+    "storage_bucket": "dozen-diamonds-5b32d.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:837991657477:android:9cdce78d61b8cd6146ec6c",
+        "mobilesdk_app_id": "1:486769585980:android:27345b7fbe8057c1ed3839",
         "android_client_info": {
-          "package_name": "com.example.city_discount"
+          "package_name": "com.dozen_diamonds.kosh"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyATnac1qYFzHNTwb5-aE-gv-Lct6bwfaYw"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:837991657477:android:8c0e663567f430e246ec6c",
-        "android_client_info": {
-          "package_name": "com.example.dozen_diamonds"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyATnac1qYFzHNTwb5-aE-gv-Lct6bwfaYw"
+          "current_key": "AIzaSyChqu7Hx4tw3CrVUeisA8iVXgwdUE908uk"
         }
       ],
       "services": {

@@ -13,6 +13,7 @@ import 'package:dozen_diamond/generic_socket/screens/blockScreen.dart';
 import 'package:dozen_diamond/generic_socket/service/genericSocketService.dart';
 import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_provider.dart';
 
+import '../../ZZZZ_main/stateManagement/notification_provider.dart';
 import '../../monitor/screens/monitor_screen.dart';
 import '../../strategies/screens/strategies_screen.dart';
 import '../../watchlist/screens/watchlist_screen_new.dart';
@@ -72,6 +73,8 @@ class _CommonScreenState extends State<CommonScreen> {
   late NavigationProvider navigationProvider;
   late WebSocketServiceProvider webSocketServiceProvider;
   final DataStrings dataStrings = DataStrings();
+
+  late NotificationProvider notificationProvider = Provider.of<NotificationProvider>(context);
 
   List get pages => [
         // AddFunds(
@@ -134,6 +137,7 @@ class _CommonScreenState extends State<CommonScreen> {
           .startFetching();
       AppConfigProvider appConfigProvider =
           Provider.of<AppConfigProvider>(context, listen: false);
+      notificationProvider = Provider.of<NotificationProvider>(context, listen: false);
       appConfigProvider.getAppConfig().then((onValue){
         // if(Platform.isIOS || Platform.isAndroid) {
         //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
