@@ -528,7 +528,7 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
 
                         Text(
                           (webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == null || webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == "null")
-                              ?"-":"| ${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] ?? ""))}",
+                              ?"-":"| ${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] ?? "0.0"))}",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w600,
                             fontSize: 16,
@@ -547,31 +547,50 @@ class _WatchlistScreenNewState extends State<WatchlistScreenNew> {
                       children: [
                         Text(
                           // "+3.09 ",
-                          (webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == null || webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] == "null")
-                              ?"-":"${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.lastTradedPriceResponseMap[(stock.wlTickerId)] ?? ""))}",
+                          (webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] == null || webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] == "null")
+                              ?"-"
+                              :((double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0") ?? 0) == 0)
+                              ?"-"
+                              :"${amountToInrFormat(context, double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0"))}",
                           style: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
                             fontSize: 16,
-                            color: stock
-                                .isPositive!?Color(0xff00ff89):Color(0xffe21e00),
+                            color: ((double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0") ?? 0) < 0)
+                                ?Colors.redAccent //Color(0xffe21e00)
+                                :Color(0xff00ff89),
                           ),
                         ),
 
-                        // Text(
-                        //   "(1.03%)",
-                        //   style: GoogleFonts.poppins(
-                        //     fontWeight: FontWeight.w300,
-                        //     fontSize: 16,
-                        //     color: stock
-                        //         .isPositive!?Color(0xff00ff89):Color(0xffe21e00),
-                        //   ),
-                        // ),
+                        SizedBox(
+                          width: 5,
+                        ),
+
+                        Text(
+                          // "(1.03%)",
+                          (webSocketServiceProvider.upDownStockPercentage[(stock.wlTickerId)] == null || webSocketServiceProvider.upDownStockPercentage[(stock.wlTickerId)] == "null")
+                              ?"-"
+                              :((double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0") ?? 0) == 0)
+                              ?"-"
+                              :"(${double.tryParse(webSocketServiceProvider.upDownStockPercentage[(stock.wlTickerId)] ?? "")}%)",
+                          style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w300,
+                            fontSize: 16,
+                            color:
+                            ((double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0") ?? 0) < 0)
+                                ?Colors.redAccent //Color(0xffe21e00)
+                                :Color(0xff00ff89),
+                          ),
+                        ),
 
                         Icon(
-                          stock
-                              .isPositive!?Icons.arrow_drop_up:Icons.arrow_drop_down,
-                          color: stock
-                              .isPositive!?Color(0xff00ff89):Color(0xffe21e00),
+                          // stock
+                          //     .isPositive!
+                          ((double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0") ?? 0) < 0)
+                        ?Icons.arrow_drop_down:Icons.arrow_drop_up,
+                          color:
+                          ((double.tryParse(webSocketServiceProvider.upDownStockPrice[(stock.wlTickerId)] ?? "0.0") ?? 0) < 0)
+                              ?Colors.redAccent //Color(0xffe21e00)
+                              :Color(0xff00ff89)
                         )
                       ],
                     )

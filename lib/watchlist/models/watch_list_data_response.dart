@@ -41,6 +41,9 @@ class WatchlistData {
   bool? isPositive = true;
   String? wlSimulatedPrice;
   String? tradingMode;
+  String? previousClose;
+  String? upDownPrice = "0";
+  String? upDownPercentage = "0";
 
   WatchlistData({
     this.wlTickerId,
@@ -56,6 +59,9 @@ class WatchlistData {
     this.isPositive = true,
     this.wlSimulatedPrice,
     this.tradingMode,
+    this.previousClose,
+    this.upDownPrice,
+    this.upDownPercentage,
   });
 
   WatchlistData.fromJson(Map<String, dynamic> json) {
@@ -69,9 +75,13 @@ class WatchlistData {
     wlLtpProvidedByBroker = json['wl_ltp_provided_by_broker'];
     issuerName = json['issuer_name'];
     change = json['change'];
-    isPositive = json['is_positive'] ?? true;
+    
     wlSimulatedPrice = json['wl_simulated_price'];
     tradingMode = json['tradingMode'];
+    previousClose = json['previous_close'];
+    upDownPrice = (json['previous_close'] != null) ? (double.parse(json['previous_close'].toString()) - double.parse(json['ticker_price'].toString())).toStringAsFixed(2) : '0';
+    isPositive = (double.parse(upDownPrice ?? '0') > 0) ? true : false;
+    upDownPercentage = (((double.parse(tickerPrice ?? "0") - double.parse(previousClose ?? "0")) / double.parse(previousClose ?? "0")) / 100).toStringAsFixed(2);
   }
 
   Map<String, dynamic> toJson() {
@@ -89,6 +99,7 @@ class WatchlistData {
     data['is_positive'] = this.isPositive;
     data['wl_simulated_price'] = this.wlSimulatedPrice;
     data['tradingMode'] = this.tradingMode;
+    data['previous_close'] = this.previousClose;
     return data;
   }
 }

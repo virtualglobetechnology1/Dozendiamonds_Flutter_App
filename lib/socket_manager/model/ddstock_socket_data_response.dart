@@ -32,6 +32,10 @@ class DdStock implements ApiRequestResponse {
   String? tickerName;
   String? tickerPrice;
   String? tickerExchange;
+  bool? isPositive = true;
+  String? previousClose;
+  String? upDownPrice = "0";
+  String? upDownPercentage = "0";
 
   DdStock(
       {this.updatedAt,
@@ -40,7 +44,12 @@ class DdStock implements ApiRequestResponse {
       this.tickerId,
       this.tickerName,
       this.tickerPrice,
-      this.tickerExchange});
+      this.tickerExchange,
+        this.isPositive = true,
+        this.previousClose,
+        this.upDownPrice,
+        this.upDownPercentage,
+      });
 
   DdStock fromJson(Map<String, dynamic> json) {
     createdAt = json['created_at'];
@@ -50,6 +59,10 @@ class DdStock implements ApiRequestResponse {
     tickerName = json['ticker_name'];
     tickerPrice = json['ticker_price'];
     tickerExchange = json['ticker_exchange'];
+    previousClose = json['previous_close'];
+    upDownPrice = (json['previous_close'] != null) ? (double.parse(json['ticker_price'].toString()) - double.parse(json['previous_close'].toString())).toStringAsFixed(2) : '0';
+    isPositive = (double.parse(upDownPrice ?? '0.0') > 0) ? true : false;
+    upDownPercentage = (json['previous_close'] != null) ? (((double.parse(json['ticker_price'].toString()) - double.parse(json['previous_close'].toString())) / double.parse(json['previous_close'].toString())) * 100).toStringAsFixed(2) : '0';
     return this;
   }
 

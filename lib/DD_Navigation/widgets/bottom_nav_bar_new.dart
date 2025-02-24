@@ -143,7 +143,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                       "lib/DD_Navigation/assets/watchlist_icon_image.png",
                       height: 24,
                       width: 24,
-                      color: (navigationProvider.selectedIndex == 19)
+                      color: (navigationProvider.selectedIndex == 18)
                           ?Color(0xff1a94f2):Colors.white,
                     ),
 
@@ -156,7 +156,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                       style: GoogleFonts.poppins(
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
-                        color: (navigationProvider.selectedIndex == 19)
+                        color: (navigationProvider.selectedIndex == 18)
                             ?Color(0xff1a94f2):Colors.white,
                       ),
                     )

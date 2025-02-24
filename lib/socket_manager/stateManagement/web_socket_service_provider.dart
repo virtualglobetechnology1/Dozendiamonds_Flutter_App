@@ -97,6 +97,24 @@ class WebSocketServiceProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  Map<dynamic, dynamic> _upDownStockPrice = {};
+
+  Map<dynamic, dynamic> get upDownStockPrice => _upDownStockPrice;
+
+  set upDownStockPrice(Map<dynamic, dynamic> value) {
+    _upDownStockPrice = value;
+    notifyListeners();
+  }
+
+  Map<dynamic, dynamic> _upDownStockPercentage = {};
+
+  Map<dynamic, dynamic> get upDownStockPercentage => _upDownStockPercentage;
+
+  set upDownStockPercentage(Map<dynamic, dynamic> value) {
+    _upDownStockPercentage = value;
+    notifyListeners();
+  }
+
   DdStockSocketDataResponse _ddStockSocketDataResponse =
       DdStockSocketDataResponse();
 
@@ -150,6 +168,12 @@ class WebSocketServiceProvider with ChangeNotifier {
                   _ddStockSocketDataResponse.ddStock![i].updatedAt ?? "");
           _lastTradedPriceResponseMap[ddStockSocketDataResponse.ddStock![i]
               .tickerId] = _ddStockSocketDataResponse.ddStock![i].tickerPrice;
+
+          upDownStockPrice[ddStockSocketDataResponse.ddStock![i]
+              .tickerId] = _ddStockSocketDataResponse.ddStock![i].upDownPrice;
+
+          upDownStockPercentage[ddStockSocketDataResponse.ddStock![i]
+              .tickerId] = _ddStockSocketDataResponse.ddStock![i].upDownPercentage;
         }
         notifyListeners();
       } catch (e) {
