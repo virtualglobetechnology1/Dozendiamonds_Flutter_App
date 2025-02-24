@@ -79,9 +79,10 @@ class WatchlistData {
     wlSimulatedPrice = json['wl_simulated_price'];
     tradingMode = json['tradingMode'];
     previousClose = json['previous_close'];
-    upDownPrice = (json['previous_close'] != null) ? (double.parse(json['previous_close'].toString()) - double.parse(json['ticker_price'].toString())).toStringAsFixed(2) : '0';
-    isPositive = (double.parse(upDownPrice ?? '0') > 0) ? true : false;
-    upDownPercentage = (((double.parse(tickerPrice ?? "0") - double.parse(previousClose ?? "0")) / double.parse(previousClose ?? "0")) / 100).toStringAsFixed(2);
+    isPositive = true;
+    // upDownPrice = (json['previous_close'] != null) ? (double.parse(json['previous_close'].toString()) - double.parse(json['ticker_price'].toString())).toStringAsFixed(2) : '0';
+    // isPositive = (double.parse(upDownPrice ?? '0') > 0) ? true : false;
+    // upDownPercentage = (((double.parse(tickerPrice ?? "0") - double.parse(previousClose ?? "0")) / double.parse(previousClose ?? "0")) / 100).toStringAsFixed(2);
   }
 
   Map<String, dynamic> toJson() {
