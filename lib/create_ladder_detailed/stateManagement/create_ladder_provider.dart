@@ -1401,8 +1401,19 @@ class CreateLadderProvider extends ChangeNotifier {
 
   void resetIbqToEstInitialBuyCashQty() {
     if (initialBuyQtyWarning.length > 0) {
-      _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
-          intToUnits(((cashAllocated / initialBuyPrice) * (k1 / k2)).floor());
+
+      double initialBuyCash = double.tryParse(ladderCreationParametersScreen2.initialBuyCash!.text
+          .replaceAll(",", "")) ??
+          0.0;
+      double initialBuyPriceValue = initialBuyPrice;
+
+// Calculate the result without flooring
+      double result = initialBuyCash / initialBuyPriceValue;
+
+      _ladderCreationScreen2[index].clpInitialBuyQuantity!.text = result.toString();
+
+      // _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
+      //     intToUnits(((cashAllocated / initialBuyPrice) * (k1 / k2)).floor());
       _calculateActualInitialBuyCash();
       updateInitialBuyQtyWarning = "";
       notifyListeners();
