@@ -883,7 +883,7 @@ class CreateLadderProvider extends ChangeNotifier {
         _ladderCreationScreen3[index].clpInitialBuyQuantity!.text =
             intToUnits(listOfItems['initialBuyQuantityValue']);
         print("hello 5");
-        _ladderCreationScreen3[index].calculatedStepSize =
+       _ladderCreationScreen3[index].calculatedStepSize =
             listOfItems['stepSizeValue'];
         print("hello 6");
         _ladderCreationScreen3[index].cashNeeded = listOfItems['cashNeeded'];
@@ -1075,6 +1075,7 @@ class CreateLadderProvider extends ChangeNotifier {
       if (targetPrice > 0 && targetPrice > initialBuyPrice) {
         _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
             intToUnits(((cashAllocated / initialBuyPrice) * (k1 / k2)).floor());
+        print("breakpoint value4 ${index} :${_ladderCreationScreen2[index].clpInitialBuyQuantity!.text}");
       } else {}
     }
     print(
@@ -1402,18 +1403,22 @@ class CreateLadderProvider extends ChangeNotifier {
   void resetIbqToEstInitialBuyCashQty() {
     if (initialBuyQtyWarning.length > 0) {
 
-      double initialBuyCash = double.tryParse(ladderCreationParametersScreen2.initialBuyCash!.text
-          .replaceAll(",", "")) ??
-          0.0;
-      double initialBuyPriceValue = initialBuyPrice;
+//       double initialBuyCash = double.tryParse(ladderCreationParametersScreen2.initialBuyCash!.text
+//           .replaceAll(",", "")) ??
+//           0.0;
+//       double initialBuyPriceValue = initialBuyPrice;
+//
+// // Calculate the result without flooring
+//       double result = initialBuyCash / initialBuyPriceValue;
+//
+//       _ladderCreationScreen2[index].clpInitialBuyQuantity!.text = result.toString();
 
-// Calculate the result without flooring
-      double result = initialBuyCash / initialBuyPriceValue;
+      _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
+          intToUnits(((cashAllocated / initialBuyPrice) * (k1 / k2)).floor());
+      print("breakpoint value5 ${index} :${_ladderCreationScreen2[index].clpInitialBuyQuantity!.text}");
 
-      _ladderCreationScreen2[index].clpInitialBuyQuantity!.text = result.toString();
-
-      // _ladderCreationScreen2[index].clpInitialBuyQuantity!.text =
-      //     intToUnits(((cashAllocated / initialBuyPrice) * (k1 / k2)).floor());
+      print("below is clpInitialBuyQuantity");
+      print(_ladderCreationScreen2[index].clpInitialBuyQuantity!.text);
       _calculateActualInitialBuyCash();
       updateInitialBuyQtyWarning = "";
       notifyListeners();
@@ -1488,10 +1493,15 @@ class CreateLadderProvider extends ChangeNotifier {
       // Debugging initial buy calculations
       print("Initial Buy Cash for Index $i: $initialBuyCash");
 
-      int initialBuyQty = (initialBuyCash / initialBuyPrice).floor();
+      print("below is value value ${i}");
+      print(_ladderCreationScreen2[i].initialPurchasePrice!.text);
+      double initialBuyPriceValue = double.tryParse(_ladderCreationScreen2[i].initialPurchasePrice!.text.replaceAll(",", '')) ?? initialBuyPrice;
+      // int initialBuyQty = (initialBuyCash / initialBuyPrice).floor();
+      int initialBuyQty = (initialBuyCash / initialBuyPriceValue).floor();
       print("Initial Buy Quantity for Index $i: ${initialBuyQty}");
 
-      double actualInitialBuyCash = initialBuyQty * initialBuyPrice;
+      // double actualInitialBuyCash = initialBuyQty * initialBuyPrice;
+      double actualInitialBuyCash = initialBuyQty * initialBuyPriceValue;
       print("Actual Initial Buy Cash for Index $i: $actualInitialBuyCash");
 
       // Debugging buy/sell quantity calculations
@@ -1503,16 +1513,19 @@ class CreateLadderProvider extends ChangeNotifier {
 
       double cashNeeded = buySellQty *
           numberOfStepsBelow *
-          (initialBuyPrice / targetPriceMultiplier);
+          // (initialBuyPrice / targetPriceMultiplier);
+          (initialBuyPriceValue / targetPriceMultiplier);
       print("Cash Needed for Index $i: $cashNeeded");
 
       print(
           "NumberOfStepsBelow for Index $i: $numberOfStepsBelow and ${_ladderCreationScreen3[i].numberOfStepsBelow}");
-      double cashLeft = cashAllocated - initialBuyQty * initialBuyPrice;
+      // double cashLeft = cashAllocated - initialBuyQty * initialBuyPrice;
+      double cashLeft = cashAllocated - initialBuyQty * initialBuyPriceValue;
       print("Cash Left for Index $i: $cashLeft");
 
       double actualCashAllocated =
-          (initialBuyQty * initialBuyPrice) + cashNeeded;
+          // (initialBuyQty * initialBuyPrice) + cashNeeded;
+          (initialBuyQty * initialBuyPriceValue) + cashNeeded;
 
       print("Actual Cash Allocated for Index $i: $actualCashAllocated");
 
@@ -1521,6 +1534,7 @@ class CreateLadderProvider extends ChangeNotifier {
           initialBuyCash.toStringAsFixed(2);
       _ladderCreationScreen2[i].clpInitialBuyQuantity!.text =
           initialBuyQty.toStringAsFixed(2);
+      print("breakpoint value6 ${i} :${_ladderCreationScreen2[i].clpInitialBuyQuantity!.text}");
       _ladderCreationScreen2[i].actualInitialBuyCash!.text =
           actualInitialBuyCash.toStringAsFixed(2);
 
