@@ -59,7 +59,7 @@ class DdStock implements ApiRequestResponse {
     tickerName = json['ticker_name'];
     tickerPrice = json['ticker_price'];
     tickerExchange = json['ticker_exchange'];
-    previousClose = json['previous_close'];
+    previousClose = (json['previous_close'] != null) ? json['previous_close'].toString() : '0';
     upDownPrice = (json['previous_close'] != null) ? (double.parse(json['ticker_price'].toString()) - double.parse(json['previous_close'].toString())).toStringAsFixed(2) : '0';
     isPositive = (double.parse(upDownPrice ?? '0.0') > 0) ? true : false;
     upDownPercentage = (json['previous_close'] != null) ? (((double.parse(json['ticker_price'].toString()) - double.parse(json['previous_close'].toString())) / double.parse(json['previous_close'].toString())) * 100).toStringAsFixed(2) : '0';
