@@ -90,7 +90,12 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
 
       bool stockListEmpty = await stateProvider!.getUserStockAndLadder();
       if (stockListEmpty) {
-        Navigator.pop(context);
+        print("inside shtiss");
+
+        _navigationProvider.selectedIndex = 3;
+        Fluttertoast.showToast(msg: "Empty selected stock");
+        Navigator.canPop(context);
+
       }
     } on HttpApiException catch (err) {
       print("something gone wrong");
