@@ -207,7 +207,7 @@ class AdjustOrderSizeScreen extends StatelessWidget {
                 // showLeadingWidget: true,
                 textStyle: TextStyle(
                     fontSize: 16,
-                    color: (themeProvider.defaultTheme)
+                    color: (!themeProvider.defaultTheme)
                         ? Colors.black
                         : Colors.white),
                 keyboardType: TextInputType.number,
