@@ -4,6 +4,9 @@ class SharedPreferenceManager {
   static const String LADDER_CREATION_TYPE = "ACCESS_TOKEN";
   static const String FIRST_TIME_IN_APP = "FIRST_TIME_IN_APP";
 
+  static const String FIRST_TIME_ON_LADDER_PAGE = "FIRST_TIME_ON_LADDER_PAGE";
+  static const String IS_LADDER_INTRO_DONE = "IS_LADDER_INTRO_DONE";
+
   static Future<void> saveLadderCreationType(String value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString(LADDER_CREATION_TYPE, value);
@@ -27,5 +30,25 @@ class SharedPreferenceManager {
   static Future<bool?> getIsFirstTimeInApp() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.getBool(FIRST_TIME_IN_APP);
+  }
+
+  static Future<void> saveIsFirstTimeOnLadderPage(bool value) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setBool(FIRST_TIME_ON_LADDER_PAGE, value);
+  }
+
+  static Future<bool?> getIsFirstTimeOnLadderPage() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(FIRST_TIME_ON_LADDER_PAGE);
+  }
+
+  static Future<void> saveIsLadderIntroDone(bool value) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setBool(IS_LADDER_INTRO_DONE, value);
+  }
+
+  static Future<bool?> getIsLadderIntroDone() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(IS_LADDER_INTRO_DONE);
   }
 }

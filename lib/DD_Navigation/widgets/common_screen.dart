@@ -13,6 +13,8 @@ import 'package:dozen_diamond/generic_socket/screens/blockScreen.dart';
 import 'package:dozen_diamond/generic_socket/service/genericSocketService.dart';
 import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_provider.dart';
 
+import '../../ZI_Search/screens/ladder_intro_screen1.dart';
+import '../../ZI_Search/screens/search_page_new.dart';
 import '../../ZZZZ_main/stateManagement/notification_provider.dart';
 import '../../monitor/screens/monitor_screen.dart';
 import '../../strategies/screens/strategies_screen.dart';
@@ -94,7 +96,8 @@ class _CommonScreenState extends State<CommonScreen> {
           selectedTicker: widget.selectedTicker,
         ),
         SelectAnalysisType(),
-        SearchPage(updateIndex: () {}, refreshProviderState: true),
+        // SearchPage(updateIndex: () {}, refreshProviderState: true),
+        SearchPageNew(updateIndex: () {}, refreshProviderState: true),
         CreateLadderSelectStock(),
         CreateLadder2(),
         CreateLadder3(),
@@ -126,6 +129,8 @@ class _CommonScreenState extends State<CommonScreen> {
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
         ), // 21
+
+        LadderIntroScreen1(updateIndex: () {}, refreshProviderState: true), //22
       ];
 
   @override

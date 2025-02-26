@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/widgets/custom_container.dart';
 import '../stateManagement/navigation_provider.dart';
 
@@ -25,6 +26,8 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
     return Container(
       width: screenWidth,
       height: 75,
+      color: (navigationProvider.selectedIndex == 3)
+          ?Color(0xff454545):Colors.transparent,
       child: Stack(
         children: [
 
@@ -83,12 +86,24 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
               ),
 
               CustomContainer(
-                onTap: () {
-                  navigationProvider.selectedIndex = 3;
+                onTap: () async {
+
+                  final value = (await SharedPreferenceManager.getIsLadderIntroDone()) ?? false;
+
+                  if(value) {
+
+                    navigationProvider.selectedIndex = 3;
+
+                  } else {
+                    SharedPreferenceManager.saveIsLadderIntroDone(true);
+                    navigationProvider.selectedIndex = 22;
+                  }
+                  // navigationProvider.selectedIndex = 3;
+                  // navigationProvider.selectedIndex = 22;
                 },
                 height: 75,
                 width: 71,
-                backgroundColor: (navigationProvider.selectedIndex == 3)
+                backgroundColor: (navigationProvider.selectedIndex == 3 || navigationProvider.selectedIndex == 22)
                     ?Color(0xff2c2c31):Colors.transparent,
                 padding: 0,
                 borderRadius: 100,
@@ -102,7 +117,7 @@ class _BottomNavBarNewState extends State<BottomNavBarNew> {
                       "lib/DD_Navigation/assets/ladder_icon_image.png",
                       height: 24,
                       width: 24,
-                      color: (navigationProvider.selectedIndex == 3)
+                      color: (navigationProvider.selectedIndex == 3 || navigationProvider.selectedIndex == 22)
                           ?Color(0xff1a94f2):Colors.white,
                     ),
 

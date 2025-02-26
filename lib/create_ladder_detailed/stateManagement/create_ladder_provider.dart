@@ -31,6 +31,16 @@ enum StockValueType {
 }
 
 class CreateLadderProvider extends ChangeNotifier {
+
+  bool _showLadderIntroToolTip = false;
+
+  bool get showLadderIntroToolTip => _showLadderIntroToolTip;
+
+  set showLadderIntroToolTip(bool value) {
+    _showLadderIntroToolTip = value;
+    notifyListeners();
+  }
+
   int? _stockSubscribedId;
   String? _subscribedStockPrice;
 
