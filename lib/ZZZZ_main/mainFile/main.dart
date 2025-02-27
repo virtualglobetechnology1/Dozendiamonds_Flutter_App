@@ -38,6 +38,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'dart:io';
 
 import '../../global/stateManagement/app_config_provider.dart';
+import '../../global/stateManagement/connectivity_provider.dart';
 import '../../kyc/provider/kyc_provider.dart';
 import '../../manage_brokers/5paisa/stateManagement/5paisa_broker_provider.dart';
 import '../../manage_brokers/ICICISecurities/stateManagement/icici_security_provider.dart';
@@ -193,6 +194,7 @@ class _MyAppState extends State<MyApp> {
             value: AuthenticationProvider(navigatorKey)),
 
         ChangeNotifierProvider(create: (_) => NotificationProvider()),
+        ChangeNotifierProvider(create: (_) => ConnectivityProvider()),
       ],
       child: Consumer<ThemeProvider>(builder: (context, value, child) {
         return MaterialApp(

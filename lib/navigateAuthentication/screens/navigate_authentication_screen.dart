@@ -15,11 +15,14 @@ import '../../ZM_mpin/screens/mpin_generation_page.dart';
 import '../../ZM_mpin/screens/mpin_generation_page_new.dart';
 import '../../ZM_mpin/screens/mpin_validator_page.dart';
 import '../../ZM_mpin/screens/mpin_validator_page_new.dart';
+import '../../global/screens/no_internet_screen.dart';
+import '../../global/stateManagement/connectivity_provider.dart';
 import '../../login/screens/enter_new_password_screen_new.dart';
 import '../../login/screens/forgot_password_screen.dart';
 import '../../login/screens/login_page.dart';
 import '../../login/screens/login_page_new.dart';
 import '../stateManagement/navigate_authentication_provider.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 
 class NavigateAuthenticationScreen extends StatefulWidget {
   @override
@@ -32,6 +35,7 @@ class _NavigateAuthenticationScreenState
   bool displayFilterDialog = true;
 
   late NavigateAuthenticationProvider navigateAuthenticationProvider;
+  late ConnectivityProvider connectivityProvider;
 
   List get pages => [
         // SignUpPage(), // 0
@@ -82,8 +86,13 @@ class _NavigateAuthenticationScreenState
   Widget build(BuildContext context) {
     navigateAuthenticationProvider =
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
-    return Scaffold(
+    connectivityProvider = Provider.of<ConnectivityProvider>(context, listen: true);
+
+    return (connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
+        connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
+        connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
+        connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn))?Scaffold(
       body: pages[navigateAuthenticationProvider.selectedIndex],
-    );
+    ):NoInternetScreen();
   }
 }

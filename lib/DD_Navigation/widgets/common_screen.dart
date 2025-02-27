@@ -16,6 +16,8 @@ import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_
 import '../../ZI_Search/screens/ladder_intro_screen1.dart';
 import '../../ZI_Search/screens/search_page_new.dart';
 import '../../ZZZZ_main/stateManagement/notification_provider.dart';
+import '../../global/screens/no_internet_screen.dart';
+import '../../global/stateManagement/connectivity_provider.dart';
 import '../../monitor/screens/monitor_screen.dart';
 import '../../strategies/screens/strategies_screen.dart';
 import '../../watchlist/screens/watchlist_screen_new.dart';
@@ -43,6 +45,7 @@ import '../../move_funds_to_ladder/screens/move_funds_to_ladder_screen.dart';
 import '../../replicate_or_reduce/screens/replicate_or_reduce_screen.dart';
 import '../../watchlist/screens/watchlist_screen.dart';
 import 'bottom_nav_bar_new.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 
 class CommonScreen extends StatefulWidget {
   final int? bottomNavigatonIndex;
@@ -77,6 +80,7 @@ class _CommonScreenState extends State<CommonScreen> {
   final DataStrings dataStrings = DataStrings();
 
   late NotificationProvider notificationProvider = Provider.of<NotificationProvider>(context);
+  late ConnectivityProvider connectivityProvider;
 
   List get pages => [
         // AddFunds(
@@ -166,11 +170,16 @@ class _CommonScreenState extends State<CommonScreen> {
     webSocketServiceProvider =
         Provider.of<WebSocketServiceProvider>(context, listen: true);
 
+    connectivityProvider = Provider.of<ConnectivityProvider>(context, listen: true);
+
     if (webSocketServiceProvider.isBlocked) {
       return Scaffold(body: AccountBlockedScreen()); // Blocked account screen
     }
 
-    return Scaffold(
+    return (connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
+        connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
+        connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
+        connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn))?Scaffold(
       backgroundColor: const Color(0xFF15181F),
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
       body: Stack(
@@ -193,6 +202,6 @@ class _CommonScreenState extends State<CommonScreen> {
           ),
         ],
       ),
-    );
+    ):NoInternetScreen();
   }
 }

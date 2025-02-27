@@ -21,9 +21,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../global/screens/no_internet_screen.dart';
 import '../../global/screens/server_under_maintenance_screen.dart';
+import '../../global/stateManagement/connectivity_provider.dart';
 import '../../socket_manager/stateManagement/web_socket_service_provider.dart';
 import '../../welcome_screens/screens/welcome_screen.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -48,6 +51,7 @@ class _SplashScreenState extends State<SplashScreen> {
   late WebSocketServiceProvider webSocketServiceProvider;
   late AppConfigProvider appConfigProvider;
   late WelcomeScreensProvider welcomeScreensProvider;
+  late ConnectivityProvider connectivityProvider;
 
   void initState() {
     super.initState();
@@ -64,6 +68,7 @@ class _SplashScreenState extends State<SplashScreen> {
     webSocketServiceProvider = Provider.of(context, listen: false);
     appConfigProvider = Provider.of(context, listen: false);
     welcomeScreensProvider = Provider.of(context, listen: false);
+    connectivityProvider = Provider.of(context, listen: false);
 
     // if (webSocketServiceProvider.status == "Disconnected") {
     //   webSocketServiceProvider.connect("ws://pxkjng5f-3000.inc1.devtunnels.ms/selected-stocks?userId=717");
@@ -77,64 +82,83 @@ class _SplashScreenState extends State<SplashScreen> {
   checkNavigation() async {
     bool value = await appConfigProvider.checkServerStatus();
 
-    if (value == false) {
+    if(connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
+        connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
+        connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
+        connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn)){
+      print("inside wifi");
+
+      if (value == false) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ServerUnderMaintenanceScreen(),
+          ),
+        );
+      } else {
+        bool checkIsFirstTime =
+            await SharedPreferenceManager.getIsFirstTimeInApp() ?? true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          _customHomeAppBarProvider!.callInitialApi();
+          _customHomeAppBarProvider!.getUserAccountDetails;
+          FocusScope.of(context).requestFocus(pinFocusNode);
+        });
+        await appConfigProvider.getAppConfig();
+        if(kIsWeb == false) {
+          if(appConfigProvider.appConfigData.welcomeScreenData != null) {
+            print("assigning welcomescreendata");
+            welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
+            setState(() {
+
+            });
+          }
+        }
+        // if(appConfigProvider.appConfigData.welcomeScreenData != null) {
+        //   print("assigning welcomescreendata");
+        //   welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
+        //   setState(() {
+        //
+        //   });
+        // }
+
+        Future.delayed(Duration(seconds: 3), () {
+          if (checkIsFirstTime) {
+            SharedPreferenceManager.saveIsFirstTimeInApp(false);
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (context) => WelcomeScreen(),
+              ),
+            );
+          } else {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (context) => NavigateAuthenticationScreen(),
+              ),
+            );
+          }
+          // Navigator.pushReplacement(
+          //   context,
+          //   MaterialPageRoute(
+          //     builder: (context) => NavigateAuthenticationScreen(),
+          //   ),
+          // );
+        });
+      }
+
+
+    } else {
+
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => ServerUnderMaintenanceScreen(),
+          builder: (context) => NoInternetScreen(),
         ),
       );
-    } else {
-      bool checkIsFirstTime =
-          await SharedPreferenceManager.getIsFirstTimeInApp() ?? true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _customHomeAppBarProvider!.callInitialApi();
-        _customHomeAppBarProvider!.getUserAccountDetails;
-        FocusScope.of(context).requestFocus(pinFocusNode);
-      });
-      await appConfigProvider.getAppConfig();
-      if(kIsWeb == false) {
-        if(appConfigProvider.appConfigData.welcomeScreenData != null) {
-          print("assigning welcomescreendata");
-          welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
-          setState(() {
 
-          });
-        }
-      }
-      // if(appConfigProvider.appConfigData.welcomeScreenData != null) {
-      //   print("assigning welcomescreendata");
-      //   welcomeScreensProvider.welcomeScreenData = appConfigProvider.appConfigData.welcomeScreenData!;
-      //   setState(() {
-      //
-      //   });
-      // }
-
-      Future.delayed(Duration(seconds: 3), () {
-        if (checkIsFirstTime) {
-          SharedPreferenceManager.saveIsFirstTimeInApp(false);
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) => WelcomeScreen(),
-            ),
-          );
-        } else {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) => NavigateAuthenticationScreen(),
-            ),
-          );
-        }
-        // Navigator.pushReplacement(
-        //   context,
-        //   MaterialPageRoute(
-        //     builder: (context) => NavigateAuthenticationScreen(),
-        //   ),
-        // );
-      });
     }
+
   }
 
   Future<void> callInitialApi() async {
