@@ -118,6 +118,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
     print("iside prepraScreen");
     print(createDetailedLadderProvider.showLadderIntroToolTip);
     if(createDetailedLadderProvider.showLadderIntroToolTip) {
+      createDetailedLadderProvider.showLadderIntroToolTip = false;
       Future.delayed(const Duration(milliseconds: 1000), () {
         print("before calling tooltips");
         ShowCaseWidget.of(_key.currentContext!).startShowCase([_one, _two, _three, _four, _five]);
