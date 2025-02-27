@@ -17,6 +17,7 @@ import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/widgets/my_text_field.dart';
 import '../../watchlist/stateManagement/watchlist_provider.dart';
+import '../models/selected_stock_model.dart';
 import '../stateManagement/search_provider.dart';
 
 class SearchPageNew extends StatefulWidget {
@@ -106,9 +107,11 @@ class _SearchPageNewState extends State<SearchPageNew> {
 
   Future<void> prepareScreen() async {
     searchProvider = Provider.of<SearchProvider>(context, listen: false);
+    await searchProvider.fetchWatchList();
     await searchProvider.getSelectedStockList(_currencyConstantsProvider!);
     searchProvider.searchingStockByNameNew(searchProvider.currentPage);
     searchProvider.getSectorList();
+
     _navigationProvider =
         Provider.of<NavigationProvider>(context, listen: false);
 
@@ -313,7 +316,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
 
                                   (showStockListSection)
                                       ?Expanded(child: buildStockListSection(context, screenWidth))
-                                      :buildLadderStepInfoSection(context, screenWidth),
+                                      :SingleChildScrollView(child: buildLadderStepInfoSection(context, screenWidth)),
 
                                 ],
                               ),
@@ -394,6 +397,25 @@ class _SearchPageNewState extends State<SearchPageNew> {
 
               InkWell(
                 onTap: () async {
+                  setState(() {
+                    showStockListSection = !showStockListSection;
+                    showSelectedStockSection = !showSelectedStockSection;
+                  });
+
+                },
+                child: Icon(
+                  Icons.info_outline,
+                  color: Color(0xfff0f0f0),
+                  size: 22,
+                ),
+              ),
+
+              SizedBox(
+                width: 10,
+              ),
+
+              InkWell(
+                onTap: () async {
                   await showDialog(
                     context: context,
                     builder: (ctx) => filterDialogbox(context),
@@ -441,7 +463,11 @@ class _SearchPageNewState extends State<SearchPageNew> {
 
         Expanded(
             child: buildStockList(context, screenWidth)
-        )
+        ),
+
+        (!searchProvider.isLoading)
+            ? searchedStockPaginationBtns()
+            : Container(),
 
       ],
     );
@@ -542,25 +568,51 @@ class _SearchPageNewState extends State<SearchPageNew> {
             Row(
               children: [
 
-                // (false)
-                //     ? Icon(
-                //   // Icons.add_circle_outline,
-                //   // Icons.check_circle_outline,
-                //   Icons.bookmark,
-                //   size: 22,
-                //   color: Color(0xff1a94f2),
-                // ) : InkWell(
-                //   onTap: () async {
-                //
-                //   },
-                //   child: Icon(
-                //     // Icons.add_circle_outline,
-                //     // Icons.add_circle_outline,
-                //     Icons.bookmark_border,
-                //     size: 22,
-                //     color: Color(0xff808083), //Color(0xff1a94f2),
-                //   ),
-                // ),
+                (searchProvider
+                    .tickerList[index].isAddedToWatchList)
+                    ? InkWell(
+                  onTap: () async {
+                    searchProvider.updateTickerWatchlist(index, false, searchProvider.tickerList[index].wlId);
+
+                    await watchlistProvider.removeWatchList(searchProvider
+                        .tickerList[index].wlId, searchProvider
+                        .tickerList[index].tickerId.toString());
+                    await searchProvider.fetchWatchList();
+
+                    searchProvider.tickerList = await searchProvider.determineSelectedAndUnselectedTickers(
+                        searchProvider.tickerList, searchProvider.selectedStockList.data ?? []);
+
+                  },
+                      child: Icon(
+                                        // Icons.add_circle_outline,
+                                        // Icons.check_circle_outline,
+                                        Icons.bookmark,
+                                        size: 22,
+                                        color: Color(0xfff0f0f0), //Color(0xff1a94f2),
+                                      ),
+                    ) : InkWell(
+                  onTap: () async {
+
+                    searchProvider.updateTickerWatchlist(index, true, searchProvider.tickerList[index].wlId);
+                    List<SelectedTickerModel>? data = [
+                      SelectedTickerModel(
+                        ssTickerId: searchProvider
+                            .tickerList[index].tickerId,
+                      )
+                    ];
+                    await watchlistProvider.addToWatchlist(data);
+                    await searchProvider.fetchWatchList();
+                    searchProvider.tickerList = await searchProvider.determineSelectedAndUnselectedTickers(
+                        searchProvider.tickerList, searchProvider.selectedStockList.data ?? []);
+                  },
+                  child: Icon(
+                    // Icons.add_circle_outline,
+                    // Icons.add_circle_outline,
+                    Icons.bookmark_border,
+                    size: 22,
+                    color: Color(0xfff0f0f0), // Color(0xff808083), //Color(0xff1a94f2),
+                  ),
+                ),
 
                 SizedBox(
                   width: 10,
@@ -1441,4 +1493,66 @@ class _SearchPageNewState extends State<SearchPageNew> {
       ),
     );
   }
+
+  Widget searchedStockPaginationBtns() {
+    return Container(
+      decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(
+                color: (themeProvider.defaultTheme) ? Colors.black : Colors.white),
+          )),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          if (searchProvider.currentPage > 0)
+            Container(
+              margin: const EdgeInsets.only(left: 40, bottom: 0),
+              child: InkWell(
+                child: const Icon(
+                  Icons.keyboard_double_arrow_left_outlined,
+                  textDirection: TextDirection.rtl,
+                  color: Colors.blue,
+                  size: 40,
+                ),
+                onTap: () async {
+                  if (searchProvider.currentPage > 0) {
+                    searchProvider.isLoading = true;
+
+                    searchProvider.currentPage -= 1;
+
+                    searchProvider.searchingStockByNameNew(
+                        searchProvider.currentPage,
+                        query: searchProvider.textEditingController.text);
+                  }
+                },
+              ),
+            )
+          else
+            const SizedBox(),
+          if (searchProvider.tickerList.length >= 50)
+            Container(
+              margin: const EdgeInsets.only(right: 40, bottom: 0),
+              child: InkWell(
+                child: const Icon(
+                  Icons.keyboard_double_arrow_right_outlined,
+                  color: Colors.blue,
+                  size: 40,
+                ),
+                onTap: () async {
+                  searchProvider.isLoading = true;
+                  searchProvider.currentPage += 1;
+
+                  searchProvider.searchingStockByNameNew(
+                      searchProvider.currentPage,
+                      query: searchProvider.textEditingController.text);
+                },
+              ),
+            )
+          else
+            const SizedBox()
+        ],
+      ),
+    );
+  }
+
 }
