@@ -1498,60 +1498,121 @@ class _SearchPageNewState extends State<SearchPageNew> {
   Widget searchedStockPaginationBtns() {
     return Container(
       decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(
-                color: (themeProvider.defaultTheme) ? Colors.black : Colors.white),
-          )),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          if (searchProvider.currentPage > 0)
-            Container(
-              margin: const EdgeInsets.only(left: 40, bottom: 0),
-              child: InkWell(
-                child: const Icon(
-                  Icons.keyboard_double_arrow_left_outlined,
-                  textDirection: TextDirection.rtl,
-                  color: Colors.blue,
-                  size: 40,
-                ),
-                onTap: () async {
-                  if (searchProvider.currentPage > 0) {
-                    searchProvider.isLoading = true;
+          // border: Border(
+          //   top: BorderSide(
+          //       color: (themeProvider.defaultTheme) ? Colors.black : Colors.white),
+          // )
+      ),
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8.0, bottom: 8),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            if (searchProvider.currentPage > 0)
+              Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 8, left: 12.0),
+                child: CustomContainer(
+                  paddingEdge: EdgeInsets.zero,
+                  margin: EdgeInsets.zero,
+                  padding: 0,
+                  backgroundColor: Colors.transparent,
+                  borderColor: Color(0xfff0f0f0),
+                  borderRadius: 50,
+                  onTap: () {
+                    if (searchProvider.currentPage > 0) {
+                      searchProvider.isLoading = true;
 
-                    searchProvider.currentPage -= 1;
+                      searchProvider.currentPage -= 1;
+
+                      searchProvider.searchingStockByNameNew(
+                          searchProvider.currentPage,
+                          query: searchProvider.textEditingController.text);
+                    }
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      color: Color(0xff1a94f2),
+                      size: 12,
+                    ),
+                  ),
+                ),
+              )
+              // Container(
+              //   margin: const EdgeInsets.only(left: 40, bottom: 0),
+              //   child: InkWell(
+              //     child: const Icon(
+              //       Icons.keyboard_double_arrow_left_outlined,
+              //       textDirection: TextDirection.rtl,
+              //       color: Colors.blue,
+              //       size: 40,
+              //     ),
+              //     onTap: () async {
+              //       if (searchProvider.currentPage > 0) {
+              //         searchProvider.isLoading = true;
+              //
+              //         searchProvider.currentPage -= 1;
+              //
+              //         searchProvider.searchingStockByNameNew(
+              //             searchProvider.currentPage,
+              //             query: searchProvider.textEditingController.text);
+              //       }
+              //     },
+              //   ),
+              // )
+            else
+              const SizedBox(),
+            if (searchProvider.tickerList.length >= 50)
+              Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 8, right: 12.0),
+                child: CustomContainer(
+                  paddingEdge: EdgeInsets.zero,
+                  margin: EdgeInsets.zero,
+                  padding: 0,
+                  backgroundColor: Colors.transparent,
+                  borderColor: Color(0xfff0f0f0),
+                  borderRadius: 50,
+                  onTap: () {
+                    searchProvider.isLoading = true;
+                    searchProvider.currentPage += 1;
 
                     searchProvider.searchingStockByNameNew(
                         searchProvider.currentPage,
                         query: searchProvider.textEditingController.text);
-                  }
-                },
-              ),
-            )
-          else
-            const SizedBox(),
-          if (searchProvider.tickerList.length >= 50)
-            Container(
-              margin: const EdgeInsets.only(right: 40, bottom: 0),
-              child: InkWell(
-                child: const Icon(
-                  Icons.keyboard_double_arrow_right_outlined,
-                  color: Colors.blue,
-                  size: 40,
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: Icon(
+                      Icons.arrow_forward_ios,
+                      color: Color(0xff1a94f2),
+                      size: 12,
+                    ),
+                  ),
                 ),
-                onTap: () async {
-                  searchProvider.isLoading = true;
-                  searchProvider.currentPage += 1;
-
-                  searchProvider.searchingStockByNameNew(
-                      searchProvider.currentPage,
-                      query: searchProvider.textEditingController.text);
-                },
-              ),
-            )
-          else
-            const SizedBox()
-        ],
+              )
+              // Container(
+              //   margin: const EdgeInsets.only(right: 40, bottom: 0),
+              //   child: InkWell(
+              //     child: const Icon(
+              //       Icons.keyboard_double_arrow_right_outlined,
+              //       color: Colors.blue,
+              //       size: 40,
+              //     ),
+              //     onTap: () async {
+              //       searchProvider.isLoading = true;
+              //       searchProvider.currentPage += 1;
+              //
+              //       searchProvider.searchingStockByNameNew(
+              //           searchProvider.currentPage,
+              //           query: searchProvider.textEditingController.text);
+              //     },
+              //   ),
+              // )
+            else
+              const SizedBox()
+          ],
+        ),
       ),
     );
   }
