@@ -6,6 +6,8 @@ class TickerModel implements ApiRequestResponse {
   String ticker;
   int tickerId;
   bool isSelected;
+  bool isAddedToWatchList;
+  String wlId;
 
   TickerModel({
     this.tickerIssuerName = "",
@@ -13,6 +15,8 @@ class TickerModel implements ApiRequestResponse {
     this.tickerExchange = "",
     this.ticker = "",
     this.isSelected = false,
+    this.isAddedToWatchList = false,
+    this.wlId = "",
   });
 
   @override

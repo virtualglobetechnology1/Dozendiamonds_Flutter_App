@@ -8,6 +8,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../global/constants/currency_constants.dart';
 import '../../global/functions/debouncer.dart';
 import '../../global/models/http_api_exception.dart';
+import '../../watchlist/models/watch_list_data_response.dart';
+import '../../watchlist/services/watch_list_api_service.dart';
 import '../models/add_sector_wise_stock_list.dart';
 import '../models/add_stocks_to_selected_stock_list_request.dart';
 import '../models/delete_user_stocks_draft_request.dart';
@@ -29,6 +31,15 @@ class SearchProvider extends ChangeNotifier {
   List<TickerModel> _tickerList = [];
 
   List<TickerModel> get tickerList => _tickerList;
+
+  List<WatchlistData> _watchList = [];
+
+  List<WatchlistData> get watchList => _watchList;
+
+  set watchList(List<WatchlistData> value) {
+    _watchList = value;
+    notifyListeners();
+  }
 
   set tickerList(List<TickerModel> value) {
     print("here is the value of the ticker ${value[0].tickerId}");
@@ -220,6 +231,19 @@ class SearchProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateTickerWatchlist(int index, bool isStockSelected, String wlId) {
+    tickerList[index].isAddedToWatchList = isStockSelected;
+    // tickerList[index].wlId = wlId;
+    notifyListeners();
+  }
+
+  void updateSectorTickerWatchlist(int index, bool isStockSelected, String wlId) {
+    print("here is the index value $index");
+    sectorTickerList[index].isAddedToWatchList = isStockSelected;
+    // sectorTickerList[index].wlId = wlId;
+    notifyListeners();
+  }
+
   void fillDummyData(CurrencyConstants currenyConstantsProvider) {
     if (currenyConstantsProvider.currency == "₹") {
       // tickerList = [
@@ -275,6 +299,31 @@ class SearchProvider extends ChangeNotifier {
   //   tickerList.clear();
   //   notifyListeners();
   // }
+
+  Future<bool> fetchWatchList() async {
+    try {
+      watchList.clear();
+
+      WatchListDataResponse? res =
+      await WatchlistRestApiService().fetchWatchList();
+
+      if (res.message!.toLowerCase() == "success") {
+        watchList = res.data ?? [];
+        // otpResponse = res;
+        // Fluttertoast.showToast(msg: res.message ?? "");
+        return true;
+      } else {
+        return false;
+      }
+
+      return false;
+    } on HttpApiException catch (err) {
+      print(err.errorSuggestion);
+      print(err.errorTitle);
+      print(err.errorCode);
+      return false;
+    }
+  }
 
   Future<void> getSectorList() async {
     try {
@@ -492,8 +541,21 @@ class SearchProvider extends ChangeNotifier {
         }
       }
 
+      bool _isAddedToWatchList = false;
+      String wlId = "";
+      if (watchList.isNotEmpty) {
+        for (int j = 0; j < watchList.length; j++) {
+          if (watchList[j].wlTickerId == tickerList[i].tickerId) {
+            _isAddedToWatchList = true;
+            wlId = watchList[j].wlId.toString();
+          }
+        }
+      }
+
       tempTickerList.add(TickerModel(
         isSelected: _isSelected,
+        wlId: wlId,
+        isAddedToWatchList: _isAddedToWatchList,
         tickerId: int.tryParse(tickerList[i].tickerId.toString()) ?? 0,
         tickerExchange: tickerList[i].tickerExchange ?? "",
         tickerIssuerName: tickerList[i].tickerIssuerName ?? "",
