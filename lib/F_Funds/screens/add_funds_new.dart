@@ -30,15 +30,14 @@ class AddFundsNew extends StatefulWidget {
   final bool isAuthenticationPresent;
   const AddFundsNew(
       {super.key,
-        this.isAuthenticationPresent = false,
-        required this.updateIndex});
+      this.isAuthenticationPresent = false,
+      required this.updateIndex});
 
   @override
   State<AddFundsNew> createState() => _AddFundsNewState();
 }
 
 class _AddFundsNewState extends State<AddFundsNew> {
-
   final GlobalKey<ScaffoldState> _key = GlobalKey();
 
   late ThemeProvider themeProvider;
@@ -102,12 +101,12 @@ class _AddFundsNewState extends State<AddFundsNew> {
     showFloatingActionBtn = _paperAmountFocus.hasFocus;
     _updateState();
   }
+
   void _updateState() {
     if (mounted) {
       setState(() {});
     }
   }
-
 
   void _updateButtonState() {
     setState(() {
@@ -141,7 +140,8 @@ class _AddFundsNewState extends State<AddFundsNew> {
   Widget build(BuildContext context) {
     double screenWidth = screenWidthRecognizer(context);
     themeProvider = Provider.of<ThemeProvider>(context, listen: true);
-    customHomeAppBarProvider = Provider.of<CustomHomeAppBarProvider>(context, listen: true);
+    customHomeAppBarProvider =
+        Provider.of<CustomHomeAppBarProvider>(context, listen: true);
     navigationProvider = Provider.of<NavigationProvider>(context, listen: true);
     currencyConstants = Provider.of<CurrencyConstants>(context, listen: true);
     appConfigProvider = Provider.of<AppConfigProvider>(context, listen: true);
@@ -154,7 +154,8 @@ class _AddFundsNewState extends State<AddFundsNew> {
               child: Container(
                 width: screenWidth,
                 child: Scaffold(
-                  drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                  drawer:
+                      NavigationDrawerWidget(updateIndex: widget.updateIndex),
                   key: _key,
                   // backgroundColor: Colors.red,
                   backgroundColor: (themeProvider.defaultTheme)
@@ -190,30 +191,27 @@ class _AddFundsNewState extends State<AddFundsNew> {
                       ListView(
                         shrinkWrap: true,
                         children: [
-
                           SizedBox(
                             height: 45,
                           ),
-
                           SizedBox(
                             height: 10, //65,
                           ),
-
                           Padding(
-                            padding: const EdgeInsets.only(left: 10, right: 10.0),
+                            padding:
+                                const EdgeInsets.only(left: 10, right: 10.0),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "Hi ${username}",
+                                  "Hi, ${username}",
                                   style: TextStyle(
-                                      fontFamily: 'Britanica',
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.w400,
+                                    fontFamily: 'Britanica',
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.w400,
                                     color: Color(0xfff0f0f0),
                                   ),
                                 ),
-
                                 Text(
                                   "Welcome back",
                                   style: GoogleFonts.poppins(
@@ -225,51 +223,34 @@ class _AddFundsNewState extends State<AddFundsNew> {
                               ],
                             ),
                           ),
-
                           SizedBox(
                             height: 15,
                           ),
-
                           Stack(
                             children: [
-
-
-
                               Column(
                                 children: [
-
                                   SizedBox(
                                     height: 100,
                                   ),
-
                                   SizedBox(
                                     height: 10,
                                   ),
-
                                   buildMiddleValuesSection(context),
-
                                   SizedBox(
                                     height: 25,
                                   ),
-
                                   buildAddCashSection(context, screenWidth)
                                 ],
                               ),
-
-
                               buildNAVSection(context, screenWidth),
-
                             ],
                           ),
-
                           SizedBox(
                             height: 40, //65,
                           ),
-
-
                         ],
                       ),
-
                       CustomHomeAppBarWithProviderNew(
                           backButton: false, leadingAction: _triggerDrawer),
                     ],
@@ -278,8 +259,6 @@ class _AddFundsNewState extends State<AddFundsNew> {
               ),
             ),
 
-
-      
             // CustomHomeAppBarWithProvider(
             //     backButton: false, leadingAction: _triggerDrawer),
           ],
@@ -302,11 +281,9 @@ class _AddFundsNewState extends State<AddFundsNew> {
               fontFamily: "Britanica",
             ),
           ),
-
           SizedBox(
             height: 10,
           ),
-
           Text(
             "Enter amount",
             style: GoogleFonts.poppins(
@@ -315,11 +292,9 @@ class _AddFundsNewState extends State<AddFundsNew> {
               color: Color(0xfff8f8f9),
             ),
           ),
-
           SizedBox(
             height: 5,
           ),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -339,8 +314,9 @@ class _AddFundsNewState extends State<AddFundsNew> {
                     borderColor: Color(0xff2c2c31),
                     margin: EdgeInsets.zero,
                     focusNode: _paperAmountFocus,
-                    focusedBorderColor:
-                    (showAddCashFieldError) ? Color(0xffd41f1f) : Color(0xff5cbbff),
+                    focusedBorderColor: (showAddCashFieldError)
+                        ? Color(0xffd41f1f)
+                        : Color(0xff5cbbff),
                     // validator: (value2) {
                     //   if (value2!.isEmpty) {
                     //     // return "* Required";
@@ -382,7 +358,6 @@ class _AddFundsNewState extends State<AddFundsNew> {
                   ),
                 ),
               ),
-
               CustomContainer(
                 padding: 0,
                 paddingEdge: EdgeInsets.zero,
@@ -390,61 +365,53 @@ class _AddFundsNewState extends State<AddFundsNew> {
                 width: 100,
                 height: 40,
                 borderRadius: 12,
-                onTap: paperFundsAmount.text == "" &&
-                    paperFundsAmount.text.isEmpty
-                    ? null
-                    : () {
-                  if (!_isBtnClicked) {
-                    _isBtnClicked = true;
-                    if (paperFundsAmount.text != "" &&
-                        paperFundsAmount
-                            .text.isNotEmpty &&
-                        _paperAmount.currentState!
-                            .validate()) {
-                      addPaperFunds();
-                    }
-                  }
-                },
+                onTap:
+                    paperFundsAmount.text == "" && paperFundsAmount.text.isEmpty
+                        ? null
+                        : () {
+                            if (!_isBtnClicked) {
+                              _isBtnClicked = true;
+                              if (paperFundsAmount.text != "" &&
+                                  paperFundsAmount.text.isNotEmpty &&
+                                  _paperAmount.currentState!.validate()) {
+                                addPaperFunds();
+                              }
+                            }
+                          },
                 child: Center(
-                  child: Text(
-                      "Add",
-                    style: GoogleFonts.poppins(
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xff141414),
-                    )
-                  ),
+                  child: Text("Add",
+                      style: GoogleFonts.poppins(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xff141414),
+                      )),
                 ),
               )
             ],
           )
-
         ],
       ),
     );
   }
 
   Widget buildMiddleValuesSection(BuildContext context) {
-
     double parseAndTrim(String? value) {
       if (value == null || value.isEmpty) return 0.0;
       return double.tryParse(value.trim()) ?? 0.0;
     }
 
     double totalCash = parseAndTrim(
-        _fundsProvider.accountCashDetails?.data?.accountUnallocatedCash) +
+            _fundsProvider.accountCashDetails?.data?.accountUnallocatedCash) +
         parseAndTrim(
             _fundsProvider.accountCashDetails?.data?.accountExtraCashLeft) +
         parseAndTrim(_fundsProvider
             .accountCashDetails?.data?.accountCashNeededForActiveLadders);
-
 
     return Padding(
       padding: const EdgeInsets.only(left: 10.0, right: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -456,7 +423,6 @@ class _AddFundsNewState extends State<AddFundsNew> {
                   fontFamily: "Britanica",
                 ),
               ),
-
               Padding(
                 padding: const EdgeInsets.only(right: 8.0),
                 child: InkWell(
@@ -469,21 +435,18 @@ class _AddFundsNewState extends State<AddFundsNew> {
                   child: Text(
                     "Withdraw",
                     style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      fontFamily: "Britanica",
-                      color: Color(0xff1a94f2)
-                    ),
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: "Britanica",
+                        color: Color(0xff1a94f2)),
                   ),
                 ),
               ),
             ],
           ),
-
           SizedBox(
             height: 10,
           ),
-
           CustomContainer(
             borderColor: Color(0xff2c2c31),
             backgroundColor: Colors.transparent,
@@ -498,7 +461,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
                   decoration: const BoxDecoration(
                     color: Color(0xff2c2c31),
                     borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(16),  // Top-left radius
+                      topLeft: Radius.circular(16), // Top-left radius
                       topRight: Radius.circular(16), // Top-right radius
                     ),
                   ),
@@ -517,15 +480,14 @@ class _AddFundsNewState extends State<AddFundsNew> {
                                 color: Color(0xff8d8d8d),
                               ),
                             ),
-
                             Text(
                               amountToInrFormat(
-                                  context,
-                                  double.tryParse(_fundsProvider
-                                      .accountCashDetails
-                                      ?.data
-                                      ?.accountCashLeft ??
-                                      "0.0")) ??
+                                      context,
+                                      double.tryParse(_fundsProvider
+                                              .accountCashDetails
+                                              ?.data
+                                              ?.accountCashLeft ??
+                                          "0.0")) ??
                                   "N/A",
                               style: GoogleFonts.poppins(
                                 fontWeight: FontWeight.w500,
@@ -533,7 +495,6 @@ class _AddFundsNewState extends State<AddFundsNew> {
                                 color: Color(0xfff0f0f0),
                               ),
                             ),
-
                           ],
                         ),
 
@@ -573,19 +534,17 @@ class _AddFundsNewState extends State<AddFundsNew> {
                     ),
                   ),
                 ),
-
                 Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: accountDetailsWidget(context),
                 ),
-
                 Divider(
                   color: Color(0xff2c2c31),
                   thickness: 1,
                 ),
-
                 Padding(
-                  padding: const EdgeInsets.only(left: 10, right: 10.0, bottom: 15, top: 5),
+                  padding: const EdgeInsets.only(
+                      left: 10, right: 10.0, bottom: 15, top: 5),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -596,11 +555,9 @@ class _AddFundsNewState extends State<AddFundsNew> {
                             size: 18,
                             color: Color(0xffa2b0bc),
                           ),
-
                           SizedBox(
                             width: 3,
                           ),
-
                           Text(
                             "More info",
                             style: GoogleFonts.poppins(
@@ -646,7 +603,6 @@ class _AddFundsNewState extends State<AddFundsNew> {
   }
 
   Widget accountDetailsWidget(BuildContext context) {
-
     _customHomeAppBarProvider =
         Provider.of<CustomHomeAppBarProvider>(context, listen: true);
 
@@ -656,7 +612,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
     }
 
     double totalCash = parseAndTrim(
-        _fundsProvider.accountCashDetails?.data?.accountUnallocatedCash) +
+            _fundsProvider.accountCashDetails?.data?.accountUnallocatedCash) +
         parseAndTrim(
             _fundsProvider.accountCashDetails?.data?.accountExtraCashLeft) +
         parseAndTrim(_fundsProvider
@@ -667,10 +623,10 @@ class _AddFundsNewState extends State<AddFundsNew> {
         amountToInrFormat(
             context,
             double.tryParse(_fundsProvider
-                .accountCashDetails?.data?.accountUnallocatedCash ??
+                    .accountCashDetails?.data?.accountUnallocatedCash ??
                 "0.0")),
         _customHomeAppBarProvider?.accountInfoBarFieldVisibility
-            .showUnallocatedCashLeftForTrading ??
+                .showUnallocatedCashLeftForTrading ??
             false,
         'showUnallocatedCashLeftForTrading',
         "Unallocated Cash refers to the cash that has not yet been utilized in creating any ladder. This amount remains accessible and can be allocated towards future ladder creation or cash withdrawal.",
@@ -680,10 +636,10 @@ class _AddFundsNewState extends State<AddFundsNew> {
         amountToInrFormat(
             context,
             double.tryParse(_fundsProvider.accountCashDetails?.data
-                ?.accountCashNeededForActiveLadders ??
+                    ?.accountCashNeededForActiveLadders ??
                 "0.0")),
         _customHomeAppBarProvider?.accountInfoBarFieldVisibility
-            .showCashNeededForActiveLadders ??
+                .showCashNeededForActiveLadders ??
             false,
         'showCashNeededForActiveLadders',
         "Cash Needed for Ladders represents the funds reserved for upcoming trades within your ladders. This amount will be utilized to execute future transactions, ensuring your strategies are adequately funded.",
@@ -692,7 +648,7 @@ class _AddFundsNewState extends State<AddFundsNew> {
         "Extra cash(c)left/(d)generated",
         "${amountToInrFormat(context, double.tryParse(_fundsProvider.accountCashDetails?.data?.accountExtraCashGenerated ?? "0.0")) ?? "N/A"}/${amountToInrFormat(context, double.tryParse(_fundsProvider.accountCashDetails?.data?.accountExtraCashLeft ?? "0.0")) ?? "N/A"}",
         _customHomeAppBarProvider
-            ?.accountInfoBarFieldVisibility.showExtraCash ??
+                ?.accountInfoBarFieldVisibility.showExtraCash ??
             false,
         'showExtraCash',
         "Extra cash left refers to the cash generated from order execution through your ladder strategy. This cash can be utilized for creating new ladders or can be withdrawn. \n Extra cash generated represents the total extra cash generated till now for the account. This value remains unchanged, reflecting the total extra cash generated.",
@@ -702,13 +658,13 @@ class _AddFundsNewState extends State<AddFundsNew> {
       [
         "Cash for new ladders(a+c)",
         amountToInrFormat(
-            context,
-            double.tryParse(_fundsProvider
-                .accountCashDetails?.data?.accountCashForNewLadders ??
-                "0.0")) ??
+                context,
+                double.tryParse(_fundsProvider
+                        .accountCashDetails?.data?.accountCashForNewLadders ??
+                    "0.0")) ??
             "N/A",
         _customHomeAppBarProvider
-            ?.accountInfoBarFieldVisibility.showCashForNewLadders ??
+                ?.accountInfoBarFieldVisibility.showCashForNewLadders ??
             false,
         'showCashForNewLadders',
         "Cash for New Ladder refers to the total cash in your account that can be used to create new ladders. It is the sum of Unallocated Cash, which is yet to be utilized, and Extra Cash Left from the ladders.",
@@ -716,13 +672,13 @@ class _AddFundsNewState extends State<AddFundsNew> {
       [
         "Funds in play",
         amountToInrFormat(
-            context,
-            double.tryParse(_fundsProvider
-                .accountCashDetails?.data?.accountFundsInPlay ??
-                "0.0")) ??
+                context,
+                double.tryParse(_fundsProvider
+                        .accountCashDetails?.data?.accountFundsInPlay ??
+                    "0.0")) ??
             "N/A",
         _customHomeAppBarProvider
-            ?.accountInfoBarFieldVisibility.showFundsInPlay ??
+                ?.accountInfoBarFieldVisibility.showFundsInPlay ??
             false,
         'showFundsInPlay',
         "Funds in Play helps you track the amount of cash to be withdrawn from your account to break even on your initial investment. It provides an overview of how close you are to recovering your original funds."
@@ -731,7 +687,6 @@ class _AddFundsNewState extends State<AddFundsNew> {
 
     return Column(
       children: [
-
         for (var details in accountDetailsStrings) ...[
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -751,20 +706,17 @@ class _AddFundsNewState extends State<AddFundsNew> {
                               'showUnallocatedCashLeftForTrading') {
                             _customHomeAppBarProvider
                                 ?.accountInfoBarFieldVisibility
-                                .showUnallocatedCashLeftForTrading =
-                                checked;
+                                .showUnallocatedCashLeftForTrading = checked;
                           } else if (details[3] ==
                               'showCashNeededForActiveLadders') {
                             _customHomeAppBarProvider
                                 ?.accountInfoBarFieldVisibility
-                                .showCashNeededForActiveLadders =
-                                checked;
+                                .showCashNeededForActiveLadders = checked;
                           } else if (details[3] == 'showExtraCash') {
                             _customHomeAppBarProvider
                                 ?.accountInfoBarFieldVisibility
                                 .showExtraCash = checked;
-                          } else if (details[3] ==
-                              'showCashForNewLadders') {
+                          } else if (details[3] == 'showCashForNewLadders') {
                             _customHomeAppBarProvider
                                 ?.accountInfoBarFieldVisibility
                                 .showCashForNewLadders = checked;
@@ -775,18 +727,18 @@ class _AddFundsNewState extends State<AddFundsNew> {
                           }
                           _customHomeAppBarProvider!
                               .updateAccountInfoBarFieldVisibility(
-                              _customHomeAppBarProvider!
-                                  .accountInfoBarFieldVisibility);
+                                  _customHomeAppBarProvider!
+                                      .accountInfoBarFieldVisibility);
                           // });
                         }
                       },
-                      checkColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
-                      fillColor:
-                      WidgetStateColor.resolveWith((states) {
+                      checkColor: (themeProvider.defaultTheme)
+                          ? Colors.white
+                          : Colors.black,
+                      fillColor: WidgetStateColor.resolveWith((states) {
                         return states.contains(WidgetState.selected)
                             ? Colors.white // Selected color
-                            : Colors
-                            .black; // Transparent when unselected
+                            : Colors.black; // Transparent when unselected
                       }),
                     ),
                   ),
@@ -794,13 +746,15 @@ class _AddFundsNewState extends State<AddFundsNew> {
                   Row(
                     children: [
                       Text(
-                          details[0],
-                          style: GoogleFonts.poppins(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                            color: (details[2])?Color(0xfff0f0f0):Color(0xff8d8d8d),
-                          ),
-                          // style: fundsPageFontSize
+                        details[0],
+                        style: GoogleFonts.poppins(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          color: (details[2])
+                              ? Color(0xfff0f0f0)
+                              : Color(0xff8d8d8d),
+                        ),
+                        // style: fundsPageFontSize
                       ),
                       SizedBox(
                         width: 27,
@@ -827,10 +781,10 @@ class _AddFundsNewState extends State<AddFundsNew> {
                 details[1],
                 textAlign: TextAlign.end,
                 style: GoogleFonts.poppins(
-                    fontSize: 12,
+                  fontSize: 12,
                   fontWeight: FontWeight.w500,
                   // color: Color(0xfff0f0f0)
-                  color: (details[2])?Color(0xfff0f0f0):Color(0xff8d8d8d),
+                  color: (details[2]) ? Color(0xfff0f0f0) : Color(0xff8d8d8d),
                 ),
               ),
               // Expanded(
@@ -840,11 +794,9 @@ class _AddFundsNewState extends State<AddFundsNew> {
             ],
           ),
         ],
-
         SizedBox(
           height: 10,
         ),
-
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -857,7 +809,6 @@ class _AddFundsNewState extends State<AddFundsNew> {
                 color: Color(0xfff0f0f0),
               ),
             ),
-
             Text(
               "${amountToInrFormat(context, totalCash)}",
               // amountToInrFormat(
@@ -873,188 +824,174 @@ class _AddFundsNewState extends State<AddFundsNew> {
             ),
           ],
         ),
-
         SizedBox(
           height: 5,
         ),
-
         IntrinsicHeight(
-
-          child: Padding(
-              padding: const EdgeInsets.only(left: 15.0),
-              child: Row(
-                  children: [
-
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 16.5),
-                      child: Container(
-                        width: 1, // Thickness of the vertical line
-                        // height: double.infinity, // Make it stretch to fit the Column
-                        color: Colors.white, // Line color
-                      ),
+            child: Padding(
+                padding: const EdgeInsets.only(left: 15.0),
+                child: Row(children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16.5),
+                    child: Container(
+                      width: 1, // Thickness of the vertical line
+                      // height: double.infinity, // Make it stretch to fit the Column
+                      color: Colors.white, // Line color
                     ),
-
-
-
-                    Expanded(
-                        child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-
-                              for (var details in totalCashItems) ...[
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 0.0),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Row(
-                                        children: [
-
-                                          Container(
-                                            height: 1,
-                                            width: 10,
-                                            color: Colors.white
-                                          ),
-
-                                          SizedBox(
-                                            height: 34,
-                                            width: 24,
-                                            child: Checkbox(
-                                              checkColor: (themeProvider.defaultTheme)?Colors.white:Colors.black,
-                                              value: details[2],
-                                              onChanged: (bool? checked) {
-                                                if (checked != null) {
-                                                  // setState(() {
-                                                  // Update the respective visibility field dynamically
-                                                  if (details[3] ==
-                                                      'showUnallocatedCashLeftForTrading') {
-                                                    _customHomeAppBarProvider
-                                                        ?.accountInfoBarFieldVisibility
-                                                        .showUnallocatedCashLeftForTrading =
-                                                        checked;
-                                                  } else if (details[3] ==
-                                                      'showCashNeededForActiveLadders') {
-                                                    _customHomeAppBarProvider
-                                                        ?.accountInfoBarFieldVisibility
-                                                        .showCashNeededForActiveLadders =
-                                                        checked;
-                                                  } else if (details[3] ==
-                                                      'showExtraCash') {
-                                                    _customHomeAppBarProvider
-                                                        ?.accountInfoBarFieldVisibility
-                                                        .showExtraCash = checked;
-                                                  } else if (details[3] ==
-                                                      'showCashForNewLadders') {
-                                                    _customHomeAppBarProvider
-                                                        ?.accountInfoBarFieldVisibility
-                                                        .showCashForNewLadders = checked;
-                                                  } else if (details[3] ==
-                                                      'showFundsInPlay') {
-                                                    _customHomeAppBarProvider
-                                                        ?.accountInfoBarFieldVisibility
-                                                        .showFundsInPlay = checked;
-                                                  }
-                                                  _customHomeAppBarProvider!
-                                                      .updateAccountInfoBarFieldVisibility(
-                                                      _customHomeAppBarProvider!
-                                                          .accountInfoBarFieldVisibility);
-                                                  // });
-                                                }
-                                              },
-                                              fillColor:
-                                              WidgetStateColor.resolveWith((states) {
-                                                return states.contains(WidgetState.selected)
-                                                    ? Colors.white // Selected color
-                                                    : Colors
-                                                    .black; // Transparent when unselected
-                                              }),
-                                            ),
-                                          ),
-                                          SizedBox(width: 5),
-                                          Row(
-                                            children: [
-                                              Text(
-                                                details[0],
-                                                style: GoogleFonts.poppins(
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w400,
-                                                  // color: Color(0xfff0f0f0),
-                                                  color: (details[2])?Color(0xfff0f0f0):Color(0xff8d8d8d),
-                                                ),
-                                              ),
-                                              SizedBox(
-                                                width: 27,
-                                                height: 27,
-                                                child: InfoIconDisplay().infoIconDisplay(
-                                                    context, details[0], details[4],
-                                                    color: (themeProvider.defaultTheme)
-                                                        ? Colors.black
-                                                        : Colors.white),
-                                              )
-                                            ],
-                                          ),
-                                        ],
+                  ),
+                  Expanded(
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                        for (var details in totalCashItems) ...[
+                          Padding(
+                            padding: const EdgeInsets.only(left: 0.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                        height: 1,
+                                        width: 10,
+                                        color: Colors.white),
+                                    SizedBox(
+                                      height: 34,
+                                      width: 24,
+                                      child: Checkbox(
+                                        checkColor: (themeProvider.defaultTheme)
+                                            ? Colors.white
+                                            : Colors.black,
+                                        value: details[2],
+                                        onChanged: (bool? checked) {
+                                          if (checked != null) {
+                                            // setState(() {
+                                            // Update the respective visibility field dynamically
+                                            if (details[3] ==
+                                                'showUnallocatedCashLeftForTrading') {
+                                              _customHomeAppBarProvider
+                                                      ?.accountInfoBarFieldVisibility
+                                                      .showUnallocatedCashLeftForTrading =
+                                                  checked;
+                                            } else if (details[3] ==
+                                                'showCashNeededForActiveLadders') {
+                                              _customHomeAppBarProvider
+                                                      ?.accountInfoBarFieldVisibility
+                                                      .showCashNeededForActiveLadders =
+                                                  checked;
+                                            } else if (details[3] ==
+                                                'showExtraCash') {
+                                              _customHomeAppBarProvider
+                                                  ?.accountInfoBarFieldVisibility
+                                                  .showExtraCash = checked;
+                                            } else if (details[3] ==
+                                                'showCashForNewLadders') {
+                                              _customHomeAppBarProvider
+                                                  ?.accountInfoBarFieldVisibility
+                                                  .showCashForNewLadders = checked;
+                                            } else if (details[3] ==
+                                                'showFundsInPlay') {
+                                              _customHomeAppBarProvider
+                                                  ?.accountInfoBarFieldVisibility
+                                                  .showFundsInPlay = checked;
+                                            }
+                                            _customHomeAppBarProvider!
+                                                .updateAccountInfoBarFieldVisibility(
+                                                    _customHomeAppBarProvider!
+                                                        .accountInfoBarFieldVisibility);
+                                            // });
+                                          }
+                                        },
+                                        fillColor: WidgetStateColor.resolveWith(
+                                            (states) {
+                                          return states.contains(
+                                                  WidgetState.selected)
+                                              ? Colors.white // Selected color
+                                              : Colors
+                                                  .black; // Transparent when unselected
+                                        }),
                                       ),
-
-                                      // Expanded(
-                                      //   flex: 2,
-                                      //   child:
-                                      // ),
-                                      Text(
-                                        (details[1].length < 16)
-                                            ? details[1]
-                                            : details[1].toString().replaceAll("/", "\n/ "),
-                                        textAlign: TextAlign.end,
-                                        style: GoogleFonts.poppins(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w500,
-                                          // color: Color(0xfff0f0f0)
-                                          color: (details[2])?Color(0xfff0f0f0):Color(0xff8d8d8d),
+                                    ),
+                                    SizedBox(width: 5),
+                                    Row(
+                                      children: [
+                                        Text(
+                                          details[0],
+                                          style: GoogleFonts.poppins(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w400,
+                                            // color: Color(0xfff0f0f0),
+                                            color: (details[2])
+                                                ? Color(0xfff0f0f0)
+                                                : Color(0xff8d8d8d),
+                                          ),
                                         ),
-                                      ),
-                                      // Expanded(
-                                      //   child: ,
-                                      // ),
-                                      // SizedBox(width: 5),
-                                    ],
+                                        SizedBox(
+                                          width: 27,
+                                          height: 27,
+                                          child: InfoIconDisplay()
+                                              .infoIconDisplay(context,
+                                                  details[0], details[4],
+                                                  color: (themeProvider
+                                                          .defaultTheme)
+                                                      ? Colors.black
+                                                      : Colors.white),
+                                        )
+                                      ],
+                                    ),
+                                  ],
+                                ),
+
+                                // Expanded(
+                                //   flex: 2,
+                                //   child:
+                                // ),
+                                Text(
+                                  (details[1].length < 16)
+                                      ? details[1]
+                                      : details[1]
+                                          .toString()
+                                          .replaceAll("/", "\n/ "),
+                                  textAlign: TextAlign.end,
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    // color: Color(0xfff0f0f0)
+                                    color: (details[2])
+                                        ? Color(0xfff0f0f0)
+                                        : Color(0xff8d8d8d),
                                   ),
                                 ),
-                              ]
-                            ]
-                        )
-                    )
-
-
-                  ]
-              )
-          )
-
-        )
-
-
-
-
+                                // Expanded(
+                                //   child: ,
+                                // ),
+                                // SizedBox(width: 5),
+                              ],
+                            ),
+                          ),
+                        ]
+                      ]))
+                ])))
       ],
     );
   }
 
   Widget buildNAVSection(BuildContext context, double screenWidth) {
-
     double positionValues =
         customHomeAppBarProvider.getUserAccountDetails?.data?.positionValues ??
             0.0;
     double unsoldStockCost = (customHomeAppBarProvider
-        .getUserAccountDetails?.data?.accountUnsoldStocksCost ??
+            .getUserAccountDetails?.data?.accountUnsoldStocksCost ??
         0.0);
     double cashNeededForActiveLadder = (customHomeAppBarProvider
-        .getUserAccountDetails?.data?.accountCashNeededForActiveLadders ??
+            .getUserAccountDetails?.data?.accountCashNeededForActiveLadders ??
         0.0);
     double cashNeededForInactiveLadder = (customHomeAppBarProvider
-        .getUserAccountDetails?.data?.accountCashNeededForInactiveLadders ??
+            .getUserAccountDetails?.data?.accountCashNeededForInactiveLadders ??
         0.0);
 
     double cashForNewLadder = (customHomeAppBarProvider
-        .getUserAccountDetails?.data?.accountCashForNewLadders ??
+            .getUserAccountDetails?.data?.accountCashForNewLadders ??
         0.0);
     double netAssetValue =
         positionValues + cashForNewLadder + cashNeededForActiveLadder;
@@ -1069,7 +1006,8 @@ class _AddFundsNewState extends State<AddFundsNew> {
           paddingEdge: EdgeInsets.zero,
           margin: EdgeInsets.zero,
           padding: 0,
-          backgroundColor: Color(0xff163c5b), //Color(0xff1a94f2).withOpacity(0.3),
+          backgroundColor:
+              Color(0xff163c5b), //Color(0xff1a94f2).withOpacity(0.3),
           borderRadius: 16,
           child: Padding(
             padding: const EdgeInsets.all(10.0),
@@ -1095,108 +1033,165 @@ class _AddFundsNewState extends State<AddFundsNew> {
                               color: Color(0xffffffff),
                             ),
                           ),
-        
                           SizedBox(
                             height: 3,
                           ),
-        
                           Text(
                             "${amountToInrFormat(context, netAssetValue)}",
                             style: TextStyle(
-                              fontWeight: FontWeight.w400,
-                              fontSize: 20,
-                              color: Color(0xfff0f0f0),
-                              fontFamily: "Britanica"
-                            ),
+                                fontWeight: FontWeight.w400,
+                                fontSize: 20,
+                                color: Color(0xfff0f0f0),
+                                fontFamily: "Britanica"),
                           ),
-        
                           Text(
                             "Primary (INR)",
                             style: GoogleFonts.poppins(
-                              fontWeight: FontWeight.w400,
-                              fontSize: 10,
-                              color: Color(0xffffffff).withOpacity(0.6)
-                            ),
+                                fontWeight: FontWeight.w400,
+                                fontSize: 10,
+                                color: Color(0xffffffff).withOpacity(0.6)),
                           )
                         ],
                       ),
-        
-                      (isNAVExpanded)?Icon(
-                        Icons.keyboard_arrow_up
-                      ):Icon(
-                        Icons.keyboard_arrow_down,
-                      )
+                      (isNAVExpanded)
+                          ? Icon(Icons.keyboard_arrow_up)
+                          : Icon(
+                              Icons.keyboard_arrow_down,
+                            )
                     ],
                   ),
                 ),
-        
                 SizedBox(
                   height: 10,
                 ),
-        
-                (isNAVExpanded)?Column(
-                  children: [
-                    _currencyFieldsWidget("Position Value", positionValues),
-        
-                    _currencyFieldsWidget("Unsold stocks cost", customHomeAppBarProvider.getUserAccountDetails?.data?.accountUnsoldStocksCost),
-        
-                    _currencyFieldsWidget("Unrealized Profit", accountUnrealizedProfit,),
-        
-                    _currencyFieldsWidget("Realized Profit", customHomeAppBarProvider.getUserAccountDetails?.data?.accountRealizedProfit),
-        
-                    _currencyFieldsWidget("NAV", netAssetValue),
-
-                    Padding(
-                      padding: const EdgeInsets.only(left: 12.0),
-                      child: Column(
+                (isNAVExpanded)
+                    ? Column(
                         children: [
-                          if (Provider.of<CustomHomeAppBarProvider>(context).accountInfoBarFieldVisibility.showUnallocatedCashLeftForTrading)
-                            _currencyFieldsWidget("(a)Unallocated cash", customHomeAppBarProvider.getUserAccountDetails?.data?.accountUnallocatedCash),
+                          _currencyFieldsWidget(
+                              "Position Value", positionValues),
 
-                          if (Provider.of<CustomHomeAppBarProvider>(context).accountInfoBarFieldVisibility.showCashNeededForActiveLadders)
-                            _currencyFieldsWidget("(b)Cash needed for ladders", customHomeAppBarProvider.getUserAccountDetails?.data?.accountCashNeededForActiveLadders),
+                          _currencyFieldsWidget(
+                              "Unsold stocks cost",
+                              customHomeAppBarProvider.getUserAccountDetails
+                                  ?.data?.accountUnsoldStocksCost),
 
-                          if (Provider.of<CustomHomeAppBarProvider>(context).accountInfoBarFieldVisibility.showExtraCash)
-                            _extraCashWidget("Extra cash (c)left/(d)generated", customHomeAppBarProvider.getUserAccountDetails?.data?.accountExtraCashLeft, customHomeAppBarProvider.getUserAccountDetails?.data?.accountExtraCashGenerated),
+                          _currencyFieldsWidget(
+                            "Unrealized Profit",
+                            accountUnrealizedProfit,
+                          ),
+
+                          _currencyFieldsWidget(
+                              "Realized Profit",
+                              customHomeAppBarProvider.getUserAccountDetails
+                                  ?.data?.accountRealizedProfit),
+
+                          _currencyFieldsWidget("NAV", netAssetValue),
+
+                          Padding(
+                            padding: const EdgeInsets.only(left: 12.0),
+                            child: Column(
+                              children: [
+                                if (Provider.of<CustomHomeAppBarProvider>(
+                                        context)
+                                    .accountInfoBarFieldVisibility
+                                    .showUnallocatedCashLeftForTrading)
+                                  _currencyFieldsWidget(
+                                      "(a)Unallocated cash",
+                                      customHomeAppBarProvider
+                                          .getUserAccountDetails
+                                          ?.data
+                                          ?.accountUnallocatedCash),
+                                if (Provider.of<CustomHomeAppBarProvider>(
+                                        context)
+                                    .accountInfoBarFieldVisibility
+                                    .showCashNeededForActiveLadders)
+                                  _currencyFieldsWidget(
+                                      "(b)Cash needed for ladders",
+                                      customHomeAppBarProvider
+                                          .getUserAccountDetails
+                                          ?.data
+                                          ?.accountCashNeededForActiveLadders),
+                                if (Provider.of<CustomHomeAppBarProvider>(
+                                        context)
+                                    .accountInfoBarFieldVisibility
+                                    .showExtraCash)
+                                  _extraCashWidget(
+                                      "Extra cash (c)left/(d)generated",
+                                      customHomeAppBarProvider
+                                          .getUserAccountDetails
+                                          ?.data
+                                          ?.accountExtraCashLeft,
+                                      customHomeAppBarProvider
+                                          .getUserAccountDetails
+                                          ?.data
+                                          ?.accountExtraCashGenerated),
+                              ],
+                            ),
+                          ),
+
+                          if (Provider.of<CustomHomeAppBarProvider>(context)
+                              .accountInfoBarFieldVisibility
+                              .showCashForNewLadders)
+                            _currencyFieldsWidget(
+                                "Cash for new ladders(a+c)",
+                                customHomeAppBarProvider.getUserAccountDetails
+                                    ?.data?.accountCashForNewLadders),
+
+                          if (Provider.of<CustomHomeAppBarProvider>(context)
+                              .accountInfoBarFieldVisibility
+                              .showFundsInPlay)
+                            _currencyFieldsWidget(
+                                "Funds in play",
+                                customHomeAppBarProvider.getUserAccountDetails
+                                    ?.data?.accountFundsInPlay),
+
+                          Divider(
+                            color: (themeProvider.defaultTheme)
+                                ? Colors.white
+                                : Colors.white,
+                            thickness: 2,
+                            height: 13,
+                            endIndent: 5,
+                            indent: 5,
+                          ),
+
+                          // Divider(
+                          //   color: Color(0xff2c2c31),
+                          //   thickness: 1,
+                          // ),
+
+                          _unitsFieldWidget(
+                              "Number of tickers",
+                              customHomeAppBarProvider.getUserAccountDetails
+                                  ?.data?.accountSelectedTickersCount),
+
+                          _unitsFieldWidget(
+                              "Active ladders",
+                              customHomeAppBarProvider.getUserAccountDetails
+                                  ?.data?.accountActiveLaddersCount),
+
+                          _unitsFieldWidget(
+                              "Inactive ladders",
+                              customHomeAppBarProvider.getUserAccountDetails
+                                  ?.data?.accountInactiveLaddersCount),
+
+                          _unitsFieldWidget(
+                              "Cash Empty ladders",
+                              customHomeAppBarProvider.getUserAccountDetails
+                                  ?.data?.accountCashEmptyCount),
+
+                          _unitsFieldWidget(
+                              "Trades",
+                              customHomeAppBarProvider.getUserAccountDetails
+                                  ?.data?.accountUnsettledTradesCount),
+
+                          _unitsFieldWidget(
+                              "Orders",
+                              customHomeAppBarProvider.getUserAccountDetails
+                                  ?.data?.accountOpenOrdersCount),
                         ],
-                      ),
-                    ),
-        
-
-        
-                    if (Provider.of<CustomHomeAppBarProvider>(context).accountInfoBarFieldVisibility.showCashForNewLadders)
-                      _currencyFieldsWidget("Cash for new ladders(a+c)", customHomeAppBarProvider.getUserAccountDetails?.data?.accountCashForNewLadders),
-        
-                    if (Provider.of<CustomHomeAppBarProvider>(context).accountInfoBarFieldVisibility.showFundsInPlay)
-                      _currencyFieldsWidget("Funds in play", customHomeAppBarProvider.getUserAccountDetails?.data?.accountFundsInPlay),
-        
-                    Divider(
-                      color: (themeProvider.defaultTheme) ? Colors.white : Colors.white,
-                      thickness: 2,
-                      height: 13,
-                      endIndent: 5,
-                      indent: 5,
-                    ),
-
-                    // Divider(
-                    //   color: Color(0xff2c2c31),
-                    //   thickness: 1,
-                    // ),
-        
-                    _unitsFieldWidget("Number of tickers", customHomeAppBarProvider.getUserAccountDetails?.data?.accountSelectedTickersCount),
-        
-                    _unitsFieldWidget("Active ladders", customHomeAppBarProvider.getUserAccountDetails?.data?.accountActiveLaddersCount),
-        
-                    _unitsFieldWidget("Inactive ladders", customHomeAppBarProvider.getUserAccountDetails?.data?.accountInactiveLaddersCount),
-        
-                    _unitsFieldWidget("Cash Empty ladders", customHomeAppBarProvider.getUserAccountDetails?.data?.accountCashEmptyCount),
-        
-                    _unitsFieldWidget("Trades", customHomeAppBarProvider.getUserAccountDetails?.data?.accountUnsettledTradesCount),
-        
-                    _unitsFieldWidget("Orders", customHomeAppBarProvider.getUserAccountDetails?.data?.accountOpenOrdersCount),
-        
-                  ],
-                ):Container()
+                      )
+                    : Container()
               ],
             ),
           ),
