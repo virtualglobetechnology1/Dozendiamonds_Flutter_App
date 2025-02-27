@@ -82,10 +82,11 @@ class _SplashScreenState extends State<SplashScreen> {
   checkNavigation() async {
     bool value = await appConfigProvider.checkServerStatus();
 
-    if(connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
-        connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
-        connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
-        connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn)){
+    // if(connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
+    //     connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
+    //     connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
+    //     connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn)){
+    if(true){
       print("inside wifi");
 
       if (value == false) {

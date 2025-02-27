@@ -176,10 +176,12 @@ class _CommonScreenState extends State<CommonScreen> {
       return Scaffold(body: AccountBlockedScreen()); // Blocked account screen
     }
 
-    return (connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
-        connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
-        connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
-        connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn))?Scaffold(
+    return
+      // (connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
+      //   connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
+      //   connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
+      //   connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn))?
+    (true)?Scaffold(
       backgroundColor: const Color(0xFF15181F),
       drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
       body: Stack(

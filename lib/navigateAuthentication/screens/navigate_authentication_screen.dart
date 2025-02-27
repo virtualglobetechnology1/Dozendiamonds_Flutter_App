@@ -88,10 +88,12 @@ class _NavigateAuthenticationScreenState
         Provider.of<NavigateAuthenticationProvider>(context, listen: true);
     connectivityProvider = Provider.of<ConnectivityProvider>(context, listen: true);
 
-    return (connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
-        connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
-        connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
-        connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn))?Scaffold(
+    return
+      // (connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
+      //   connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
+      //   connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
+      //   connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn))?
+      (true)?Scaffold(
       body: pages[navigateAuthenticationProvider.selectedIndex],
     ):NoInternetScreen();
   }
