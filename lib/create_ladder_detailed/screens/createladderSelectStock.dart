@@ -620,30 +620,33 @@ class _CreateLadderSelectStockState extends State<CreateLadderSelectStock> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceAround,
                                 children: [
-                                  ElevatedButton(
-                                    onPressed: () {
-                                      if (!_isBtnClicked) {
-                                        displayDialog(
-                                          context,
-                                          LadderDetailsRequest(
-                                              ladId: stockLadderProvData
-                                                  .ladderDetails?[i].ladId),
-                                          stockLadderProvData.clpTickerId,
-                                        );
-                                        _isBtnClicked = true;
-                                      }
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                      minimumSize: Size(0, 0),
-                                      fixedSize: Size(70, 20),
+                                  Container(
+                                    height: 18,
+                                    child: ElevatedButton(
+                                      onPressed: () {
+                                        if (!_isBtnClicked) {
+                                          displayDialog(
+                                            context,
+                                            LadderDetailsRequest(
+                                                ladId: stockLadderProvData
+                                                    .ladderDetails?[i].ladId),
+                                            stockLadderProvData.clpTickerId,
+                                          );
+                                          _isBtnClicked = true;
+                                        }
+                                      },
+                                      // style: ElevatedButton.styleFrom(
+                                      //   minimumSize: Size(0, 0),
+                                      //   fixedSize: Size(70, 20),
+                                      // ),
+                                      child: Text("Review",
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: (themeProvider.defaultTheme)
+                                                ? Colors.white
+                                                : Colors.white,
+                                          )),
                                     ),
-                                    child: Text("Review",
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: (themeProvider.defaultTheme)
-                                              ? Colors.white
-                                              : Colors.white,
-                                        )),
                                   ),
                                   SizedBox(
                                     width: 10,

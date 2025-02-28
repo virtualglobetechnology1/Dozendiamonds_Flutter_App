@@ -25,6 +25,7 @@ import '../models/ladder_creation_stock_list_with_parameters.dart';
 import '../models/ladder_creation_tickers_response.dart';
 import '../models/ladder_details_request.dart';
 import '../models/ladder_details_response.dart';
+import '../models/stock_recommended_parameters_response.dart';
 
 class RestApiService {
   AuthenticationRestApiService authentication = AuthenticationRestApiService();
@@ -160,7 +161,9 @@ class RestApiService {
       var accessToken = await _generateToken;
 
       final userId = await getUserID();
-      var url = Uri.parse("$baseUrl$userId/get-ladder-details");
+      // var url = Uri.parse("$baseUrl$userId/get-ladder-details");
+      var url = Uri.parse("$baseUrl_v2$userId/get-ladder-details");
+      // var url = Uri.parse("$baseUrl_v2$userId/ladder-implementation/fetch");
       var payload = json.encode(ladderDetailsRequest.toJson());
       var response = await http.post(url, body: payload, headers: {
         "Content-Type": "application/json",
@@ -271,4 +274,34 @@ class RestApiService {
       throw e;
     }
   }
+
+  // Future<StockRecommendedParametersResponse> addStockRecommendationParameters(
+  //     Map<String, dynamic>? requestBody) async {
+  //   // String tempbaseUrl_v2 = "https://2fw8x25q-3000.inc1.devtunnels.ms/api/v1/user/";
+  //   try {
+  //     var accessToken = await _generateToken;
+  //
+  //     final userId = await getUserID();
+  //     var url = Uri.parse("$baseUrl_v2$userId/stock-recommendation/parameters");
+  //     // var url = Uri.parse("https://2fw8x25q-3000.inc1.devtunnels.ms/api/v1/user/959/watchlist/add");
+  //     var payload = json.encode(requestBody);
+  //     var response = await http.post(url, body: payload, headers: {
+  //       "Content-Type": "application/json",
+  //       ApiConstant.authorizationHeaderKeyName: accessToken,
+  //     });
+  //
+  //     print("below is addStockRecommendationParameters");
+  //     print(url);
+  //     print(payload);
+  //     print(response.body);
+  //     if (httpStatusChecker(response)) {
+  //       return StockRecommendedParametersResponse.fromJson(jsonDecode(response.body));
+  //
+  //     } else {
+  //       throw HttpApiException(errorCode: 404);
+  //     }
+  //   } catch (e) {
+  //     throw e;
+  //   }
+  // }
 }
