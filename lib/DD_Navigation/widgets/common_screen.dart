@@ -15,6 +15,7 @@ import 'package:dozen_diamond/socket_manager/stateManagement/web_socket_service_
 
 import '../../ZI_Search/screens/ladder_intro_screen1.dart';
 import '../../ZI_Search/screens/search_page_new.dart';
+import '../../ZI_Search/screens/stock_by_sector_page_new.dart';
 import '../../ZZZZ_main/stateManagement/notification_provider.dart';
 import '../../global/screens/no_internet_screen.dart';
 import '../../global/stateManagement/connectivity_provider.dart';
@@ -107,7 +108,8 @@ class _CommonScreenState extends State<CommonScreen> {
         CreateLadder3(),
         CreateLadder4(),
         CreateLadderEasyMain(),
-        StockBySectorPage(refreshProviderState: true),
+        // StockBySectorPage(refreshProviderState: true),
+        StockBySectorPageNew(refreshProviderState: true),
         LadderAddOrWithdrawCashScreen(),
         MergeLadderScreen(),
         BrokerSetupSuccessfull(),

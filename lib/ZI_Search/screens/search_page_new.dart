@@ -16,6 +16,7 @@ import '../../global/constants/currency_constants.dart';
 import '../../global/constants/shared_preferences_manager.dart';
 import '../../global/functions/screenWidthRecoginzer.dart';
 import '../../global/widgets/my_text_field.dart';
+import '../../kyc/widgets/custom_bottom_sheets.dart';
 import '../../watchlist/stateManagement/watchlist_provider.dart';
 import '../models/selected_stock_model.dart';
 import '../stateManagement/search_provider.dart';
@@ -111,6 +112,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
     await searchProvider.getSelectedStockList(_currencyConstantsProvider!);
     searchProvider.searchingStockByNameNew(searchProvider.currentPage);
     searchProvider.getSectorList();
+    double screenWidth = screenWidthRecognizer(context);
 
     _navigationProvider =
         Provider.of<NavigationProvider>(context, listen: false);
@@ -135,10 +137,15 @@ class _SearchPageNewState extends State<SearchPageNew> {
       });
 
       Future.delayed(Duration.zero).then((value) async {
-        await showDialog(
-            context: context,
-            builder: (ctx) => filterDialogbox(context),
-            barrierDismissible: false);
+        // await showDialog(
+        //     context: context,
+        //     builder: (ctx) => filterDialogbox(context),
+        //     barrierDismissible: false);
+        CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+            buildFilterBottomSheet(context, screenWidth),
+            context,
+            height: 350
+        );
       });
     } else {
       setState(() {
@@ -309,7 +316,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                                       title: 'Search for stocks',
                                       description: "Type the name of the stock you want. You can also add multiple stocks at a time.",
                                       child: buildSearchField(context, screenWidth)
-                                  ):buildTopSection(context),
+                                  ):buildTopSection(context, screenWidth),
 
                                   SizedBox(
                                     height: 15,
@@ -342,7 +349,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
     );
   }
 
-  Widget buildTopSection(BuildContext context) {
+  Widget buildTopSection(BuildContext context, double screenWidth) {
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16.0),
       child: Row(
@@ -417,10 +424,17 @@ class _SearchPageNewState extends State<SearchPageNew> {
 
               InkWell(
                 onTap: () async {
-                  await showDialog(
-                    context: context,
-                    builder: (ctx) => filterDialogbox(context),
-                    barrierDismissible: false);
+                  // await showDialog(
+                  //   context: context,
+                  //   builder: (ctx) => filterDialogbox(context),
+                  //   barrierDismissible: false);
+
+                  CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                      buildFilterBottomSheet(context, screenWidth),
+                      context,
+                      height: 350
+                  );
+
                 },
                 child: Icon(
                   Icons.filter_list,
@@ -991,15 +1005,7 @@ class _SearchPageNewState extends State<SearchPageNew> {
                                   ? Colors.black
                                   : Colors.white
                                   : Colors.grey,
-                              // color: themeProvider.defaultTheme
-                              //     ? e != 'Select stocks by Sector'
-                              //         ? Colors.grey
-                              //         : Colors.black
-                              //     : e == 'Select stocks by Sector' ||
-                              //             e ==
-                              //                 "Select stocks by Name/Ticker"
-                              //         ? Colors.white
-                              //         : Colors.grey,
+
                               fontSize: 16),
                         ),
                         onTap: () async {
@@ -1369,10 +1375,15 @@ class _SearchPageNewState extends State<SearchPageNew> {
                   });
 
                   Future.delayed(Duration.zero).then((value) async {
-                    await showDialog(
-                        context: context,
-                        builder: (ctx) => filterDialogbox(context),
-                        barrierDismissible: false);
+                    // await showDialog(
+                    //     context: context,
+                    //     builder: (ctx) => filterDialogbox(context),
+                    //     barrierDismissible: false);
+                    CustomBottomSheets.showBottomSheetWithHeightWithoutClose(
+                        buildFilterBottomSheet(context, screenWidth),
+                        context,
+                        height: 350
+                    );
                   });
 
                 },
@@ -1612,6 +1623,193 @@ class _SearchPageNewState extends State<SearchPageNew> {
             else
               const SizedBox()
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildFilterBottomSheet(BuildContext context, double screenWidth) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Color(0xff2c2c31),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+
+      child: Padding(
+        padding: const EdgeInsets.only(left: 16, right: 16.0),
+        child: Column(
+            children: [
+
+              SizedBox(
+                height: 15,
+              ),
+
+              Row(
+                  children: [
+                    Icon(
+                      Icons.filter_list,
+                    ),
+
+                    SizedBox(
+                      width: 10,
+                    ),
+
+                    Text(
+                      "Filters",
+                      style: TextStyle(
+                          fontWeight: FontWeight.w400,
+                          fontSize: 18,
+                          fontFamily: "Britanica",
+                          color: Color(0xfff0f0f0)
+                      ),
+                    )
+                  ]
+              ),
+
+              SizedBox(
+                height: 12,
+              ),
+
+              Divider(
+                thickness: 1,
+                color: Color(0xfff0f0f0),
+              ),
+
+              SizedBox(
+                height: 18,
+              ),
+
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: searchProvider.filterList
+                    .map(
+                      (e) => InkWell(
+                        onTap: () {
+                          switch (e) {
+                            case "Select stocks by Sector":
+                              {
+                                Navigator.pop(context);
+                                showDialog(
+                                    context: context,
+                                    builder: (ctx) =>
+                                        sectorListDialogBox());
+                                break;
+                              }
+
+                            case "Select stocks by Name/Ticker":
+                              {
+                                Navigator.pop(context);
+                                break;
+                              }
+                            default:
+                              {
+                                Fluttertoast.showToast(
+                                    msg: 'This feature will unlock soon!');
+                              }
+                          }
+                        },
+                        child: Column(
+                                            children: [
+                        Row(
+                          children: [
+                            // Icon(
+                            //   Icons.circle_outlined,
+                            //   color: Color(0xfff0f0f0),
+                            // ),
+                            Icon(
+                              e == 'Select stocks by Sector' ||
+                                  e == "Select stocks by Name/Ticker"
+                                  ? Icons.arrow_forward_ios_rounded
+                                  : Icons.lock,
+                              size: 18,
+                              color: themeProvider.defaultTheme
+                                  ? Colors.black
+                                  : Colors.white,
+                            ),
+
+                            SizedBox(
+                              width: 6,
+                            ),
+
+                            Text(
+                              "$e",
+                              style: GoogleFonts.poppins(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 16,
+                                color: e == 'Select stocks by Sector' ||
+                                    e == "Select stocks by Name/Ticker"
+                                    ? (themeProvider.defaultTheme)
+                                    ? Colors.black
+                                    : Colors.white
+                                    : Colors.grey,
+                              ),
+                            )
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 25,
+                        ),
+                                            ],
+                                          ),
+                      ),
+                )
+                    .toList(),
+              ),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  // InkWell(
+                  //   onTap: () {
+                  //     Navigator.pop(context);
+                  //   },
+                  //   child: Text(
+                  //     "Close",
+                  //     style: GoogleFonts.poppins(
+                  //         fontWeight: FontWeight.w500,
+                  //         fontSize: 16.5,
+                  //         color: Color(0xfff0f0f0)
+                  //     ),
+                  //   ),
+                  // ),
+                  //
+                  SizedBox(
+                    width: 18,
+                  ),
+                  //
+                  CustomContainer(
+                    backgroundColor: Color(0xfff0f0f0),
+                    borderRadius: 12,
+                    paddingEdge: EdgeInsets.zero,
+                    margin: EdgeInsets.zero,
+                    padding: 0,
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 32, right: 32, top: 8, bottom: 8.0),
+                      child: Text(
+                        "Close",
+                        style: GoogleFonts.poppins(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16.5,
+                            color: Color(0xff1a1a25)
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  SizedBox(
+                    width: 18,
+                  ),
+                ],
+              ),
+
+
+            ]
         ),
       ),
     );
