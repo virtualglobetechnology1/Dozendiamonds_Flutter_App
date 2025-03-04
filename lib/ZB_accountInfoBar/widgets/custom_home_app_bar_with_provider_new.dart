@@ -103,7 +103,24 @@ class _CustomHomeAppBarWithProviderNewState extends State<CustomHomeAppBarWithPr
           height: 45,
           child: AppBar(
             backgroundColor: Color(0xff2C2C31),
-            leading: InkWell(
+            leading: (widget.backButton)?IconButton(
+              onPressed: widget.isForPop
+                  ? () {
+                Navigator.pop(context);
+              }
+                  : () {
+                widget.backIndex == -1
+                    ? navigationProvider.selectedIndex--
+                    : navigationProvider.selectedIndex =
+                    widget.backIndex;
+              },
+              icon: Icon(
+                Icons.arrow_back_ios,
+                color: (themeProvider.defaultTheme)
+                    ? Colors.white
+                    : Colors.white,
+              ),
+            ):InkWell(
               onTap: () {
                 widget.leadingAction!();
                 // _key.currentState!.openDrawer();

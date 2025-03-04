@@ -85,8 +85,8 @@ class Data extends ApiRequestResponse {
 
   double calculatePositionValues() {
     double totalCurrentStockValues = 0.0;
-    print(
-        "length of the currentPrice ${currentPrices.length} and ${positionValueRequiredParameters.length}");
+    // print(
+    //     "length of the currentPrice ${currentPrices.length} and ${positionValueRequiredParameters.length}");
     for (int i = 0; i < currentPrices.length; i++) {
       for (int j = 0; j < positionValueRequiredParameters.length; j++) {
         if (currentPrices[i].usTickerId ==
@@ -296,10 +296,10 @@ class CurrentPrices extends ApiRequestResponse {
       this.usLtpProvidedByBroker});
 
   CurrentPrices fromJson(Map<String, dynamic> json) {
-    usTickerId = json['us_ticker_id'];
+    usTickerId = ((json['us_ticker_id'] is int))?json['us_ticker_id']:0;
     userId = json['user_id'];
-    usSimulatedPrice = double.tryParse(json['us_simulated_price']);
-    usLtpProvidedByBroker = double.tryParse(json['us_ltp_provided_by_broker']);
+    usSimulatedPrice = double.tryParse(json['us_simulated_price'] ?? "0.0");
+    usLtpProvidedByBroker = double.tryParse(json['us_ltp_provided_by_broker'] ?? "0.0");
     return this;
   }
 
