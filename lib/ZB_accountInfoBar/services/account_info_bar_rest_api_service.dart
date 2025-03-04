@@ -31,8 +31,10 @@ class AccountInfoBarRestApiService {
         "Content-Type": "application/json",
         ApiConstant.authorizationHeaderKeyName: accessToken,
       });
+      print("below is valueeeee");
+      log(response.body);
       if (httpStatusChecker(response)) {
-        log(response.body);
+
         return AccountInfoBarDetailsResponse()
             .fromJson(jsonDecode(response.body));
       } else {
