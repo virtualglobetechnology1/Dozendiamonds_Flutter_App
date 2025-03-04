@@ -143,6 +143,27 @@ class WebSocketServiceProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  List<String> _blockedMessage = [];
+  List<String> get blockedMessage => _blockedMessage;
+  set blockedMessage(List<String> value) {
+    _blockedMessage = value;
+    notifyListeners();
+  }
+
+  bool _showAnotherLoginButton = true;
+  bool get showAnotherLoginButton => _showAnotherLoginButton;
+  set showAnotherLoginButton(bool value) {
+    _showAnotherLoginButton = value;
+    notifyListeners();
+  }
+
+  String _iconBase64 = "";
+  String get iconBase64 => _iconBase64;
+  set iconBase64(String value) {
+    _iconBase64 = value;
+    notifyListeners();
+  }
+
   Future<void> connect() async {
     print("inside connect socket");
     String domain = ApiConstant.wsDomain;
@@ -169,11 +190,12 @@ class WebSocketServiceProvider with ChangeNotifier {
           _lastTradedPriceResponseMap[ddStockSocketDataResponse.ddStock![i]
               .tickerId] = _ddStockSocketDataResponse.ddStock![i].tickerPrice;
 
-          upDownStockPrice[ddStockSocketDataResponse.ddStock![i]
-              .tickerId] = _ddStockSocketDataResponse.ddStock![i].upDownPrice;
+          upDownStockPrice[ddStockSocketDataResponse.ddStock![i].tickerId] =
+              _ddStockSocketDataResponse.ddStock![i].upDownPrice;
 
-          upDownStockPercentage[ddStockSocketDataResponse.ddStock![i]
-              .tickerId] = _ddStockSocketDataResponse.ddStock![i].upDownPercentage;
+          upDownStockPercentage[
+                  ddStockSocketDataResponse.ddStock![i].tickerId] =
+              _ddStockSocketDataResponse.ddStock![i].upDownPercentage;
         }
         notifyListeners();
       } catch (e) {
@@ -217,7 +239,11 @@ class WebSocketServiceProvider with ChangeNotifier {
         print("here is the event $event");
         GenericSocketResponse genericSocketResponse =
             GenericSocketResponse().fromJson(decodedJson);
-        _isBlocked = genericSocketResponse.isBlocked ?? false;
+        isBlocked = genericSocketResponse.isBlocked ?? false;
+        blockedMessage = genericSocketResponse.message ?? [];
+        showAnotherLoginButton =
+            genericSocketResponse.showAnotherLoginButton ?? true;
+        iconBase64 = genericSocketResponse.iconBase64 ?? "";
       });
     } catch (e) {
       throw e;
