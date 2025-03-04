@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-// Import necessary files
 import 'package:dozen_diamond/DD_Navigation/stateManagement/navigation_provider.dart';
 import 'package:dozen_diamond/global/constants/data_string.dart';
 import 'package:dozen_diamond/generic_socket/screens/blockScreen.dart';
@@ -73,20 +72,14 @@ class CommonScreen extends StatefulWidget {
 
 class _CommonScreenState extends State<CommonScreen> {
   int selectedIndex = 0;
-  bool isBlocked = false;
   String deviceUniqueId = "";
   late NavigationProvider navigationProvider;
   late WebSocketServiceProvider webSocketServiceProvider;
   final DataStrings dataStrings = DataStrings();
 
-  late NotificationProvider notificationProvider = Provider.of<NotificationProvider>(context);
   late ConnectivityProvider connectivityProvider;
 
   List get pages => [
-        // AddFunds(
-        //   updateIndex: navigationProvider.onItemTapped,
-        //   isAuthenticationPresent: true,
-        // ),
         AddFundsNew(
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
@@ -100,7 +93,6 @@ class _CommonScreenState extends State<CommonScreen> {
           selectedTicker: widget.selectedTicker,
         ),
         SelectAnalysisType(),
-        // SearchPage(updateIndex: () {}, refreshProviderState: true),
         SearchPageNew(updateIndex: () {}, refreshProviderState: true),
         CreateLadderSelectStock(),
         CreateLadder2(),
@@ -116,10 +108,6 @@ class _CommonScreenState extends State<CommonScreen> {
         AdjustStepSizeScreen(),
         AdjustOrderSizeScreen(),
         MoveFundsToLadderScreen(),
-        // WatchlistScreen(
-        //   updateIndex: navigationProvider.onItemTapped,
-        //   isAuthenticationPresent: true,
-        // ),
         WatchlistScreenNew(
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
@@ -128,40 +116,27 @@ class _CommonScreenState extends State<CommonScreen> {
         MonitorScreen(
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
-        ), // 20
+        ),
         StrategiesScreen(
           updateIndex: navigationProvider.onItemTapped,
           isAuthenticationPresent: true,
-        ), // 21
-
-        LadderIntroScreen1(updateIndex: () {}, refreshProviderState: true), //22
+        ),
+        LadderIntroScreen1(updateIndex: () {}, refreshProviderState: true),
       ];
 
   @override
   void initState() {
     super.initState();
-    _checkIfBlocked(); // Async check for block status
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Provider.of<WebSocketServiceProvider>(context, listen: false)
-          .startFetching();
+      webSocketServiceProvider =
+          Provider.of<WebSocketServiceProvider>(context, listen: false);
+      webSocketServiceProvider.startFetching();
       AppConfigProvider appConfigProvider =
           Provider.of<AppConfigProvider>(context, listen: false);
-      notificationProvider = Provider.of<NotificationProvider>(context, listen: false);
-      appConfigProvider.getAppConfig().then((onValue){
-        // if(Platform.isIOS || Platform.isAndroid) {
-        //   AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(context, listen: false);
-        //   appConfigProvider.handleAppUpdate(context);
-        // }
-      });
+      appConfigProvider.getAppConfig();
+      webSocketServiceProvider.accountBlockage();
     });
-  }
-
-  Future<void> _checkIfBlocked() async {
-    deviceUniqueId = await GenericRestApiService().getPlatformUniqueId();
-    isBlocked =
-        await GenericRestApiService().genericSocketRestService(deviceUniqueId);
-    print("isBlocked is here $isBlocked");
-    setState(() {}); // Update UI based on block status
   }
 
   @override
@@ -170,40 +145,45 @@ class _CommonScreenState extends State<CommonScreen> {
     webSocketServiceProvider =
         Provider.of<WebSocketServiceProvider>(context, listen: true);
 
-    connectivityProvider = Provider.of<ConnectivityProvider>(context, listen: true);
+    connectivityProvider =
+        Provider.of<ConnectivityProvider>(context, listen: true);
 
-    if (webSocketServiceProvider.isBlocked) {
-      return Scaffold(body: AccountBlockedScreen()); // Blocked account screen
-    }
+    print(
+        "these is the socketProvider ${webSocketServiceProvider.isBlocked} and ${webSocketServiceProvider.showAnotherLoginButton}");
 
     return
-      // (connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
-      //   connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
-      //   connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
-      //   connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn))?
-    (true)?Scaffold(
-      backgroundColor: const Color(0xFF15181F),
-      drawer: NavigationDrawerWidget(updateIndex: widget.updateIndex),
-      body: Stack(
-        children: [
-          Column(
-            children: [
-              Expanded(
-                child: pages[navigationProvider.selectedIndex], // Main content
-              ),
-              // const BottomNavigationbar(), // Bottom navigation bar
-              const BottomNavBarNew(), // Bottom navigation bar
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Text(
-              (kIsWeb == true) ? "${dataStrings.version}" : "",
-              style: const TextStyle(fontSize: 22, color: Colors.white),
-            ),
-          ),
-        ],
-      ),
-    ):NoInternetScreen();
+        // (connectivityProvider.connectionStatus.contains(ConnectivityResult.wifi) ||
+        //   connectivityProvider.connectionStatus.contains(ConnectivityResult.mobile) ||
+        //   connectivityProvider.connectionStatus.contains(ConnectivityResult.ethernet) ||
+        //   connectivityProvider.connectionStatus.contains(ConnectivityResult.vpn))?
+        (true)
+            ? (webSocketServiceProvider.isBlocked)
+                ? Scaffold(body: AccountBlockedScreen())
+                : Scaffold(
+                    backgroundColor: const Color(0xFF15181F),
+                    drawer:
+                        NavigationDrawerWidget(updateIndex: widget.updateIndex),
+                    body: Stack(
+                      children: [
+                        Column(
+                          children: [
+                            Expanded(
+                              child: pages[navigationProvider.selectedIndex],
+                            ),
+                            const BottomNavBarNew(),
+                          ],
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(
+                            (kIsWeb == true) ? "${dataStrings.version}" : "",
+                            style: const TextStyle(
+                                fontSize: 22, color: Colors.white),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+            : NoInternetScreen();
   }
 }
