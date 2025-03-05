@@ -172,7 +172,7 @@ class _LadderCreationOptionScreenState
                       .clpInitialPurchasePrice!.text,
                   ladCashAllocated:
                       // widget.value.cashAllocatedControllerList[i].text,
-                  createLadderProvider.cashAllocatedControllerList[createLadderProvider.ladderCreationScreen1[i]]!.text,
+                  createLadderProvider.cashAllocatedControllerList[createLadderProvider.ladderCreationScreen1[i].clpTickerId]!.text,
                 ),
               );
             }
